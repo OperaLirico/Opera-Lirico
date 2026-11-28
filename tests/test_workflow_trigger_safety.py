@@ -18,7 +18,12 @@ class WorkflowTriggerSafetyTests(unittest.TestCase):
 
     def test_daily_scrape_checks_out_latest_main_not_stale_push_sha(self):
         workflow = (ROOT / ".github" / "workflows" / "daily-scrape-and-publish.yml").read_text(encoding="utf-8")
-        self.assertRegex(workflow, r"uses: actions/checkout@(?:v5|[0-9a-f]{40})(?: # v5)?\s+with:\s+ref: main")
+        # Keep requiring a pinned checkout action (SHA or the existing v5 tag),
+        # but do not hard-code the human-readable version comment to v5.
+        self.assertRegex(
+            workflow,
+            r"uses: actions/checkout@(?:v5|[0-9a-f]{40})(?: # v[^\s]+)?\s+with:\s+ref: main",
+        )
 
     def test_p2_pilot_only_reruns_for_pilot_code_or_dependency_changes(self):
         workflow = (ROOT / ".github" / "workflows" / "p2-p4-extraction-pilot.yml").read_text(encoding="utf-8")
@@ -37,9 +42,6 @@ class WorkflowTriggerSafetyTests(unittest.TestCase):
         self.assertNotIn("github.event.workflow_run", workflow)
 
     def test_failure_alert_only_listens_to_operationally_critical_workflows(self):
-        # The digest is scheduled (it scans the last 24h instead of firing on every
-        # completion), but it must still report only the workflows whose failure
-        # actually blocks production. Noisy jobs are filtered out by name.
         workflow = (ROOT / ".github" / "workflows" / "workflow-failure-alert.yml").read_text(encoding="utf-8")
         self.assertIn("  schedule:", workflow)
         for name in (
@@ -55,7 +57,7 @@ class WorkflowTriggerSafetyTests(unittest.TestCase):
         workflow = (ROOT / ".github" / "workflows" / "weekly-source-coverage.yml").read_text(encoding="utf-8")
         self.assertIn('workflows: ["Daily source refresh"]', workflow)
         self.assertIn('"audit_source_coverage.py"', workflow)
-        self.assertIn('group: weekly-source-coverage', workflow)
+        self.assertIn("group: weekly-source-coverage", workflow)
 
 
     def test_rea_upstream_watch_tracks_official_upstream_and_mcp_contracts(self):
