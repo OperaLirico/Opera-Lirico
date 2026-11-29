@@ -1,0 +1,16 @@
+title = "OperaLab secret scanning allowlist"
+
+[extend]
+useDefault = true
+
+# Cloudflare Web Analytics requires a site token in its public browser beacon.
+# This is a public site identifier, not an account API token or credential.
+[[allowlists]]
+targetRules = ["generic-api-key"]
+description = "Public Cloudflare Web Analytics site token embedded in the official client-side beacon configuration."
+condition = "AND"
+regexTarget = "line"
+regexes = [
+  '''data-cf-beacon''',
+  '''cloudflareWebAnalyticsToken''',
+]
