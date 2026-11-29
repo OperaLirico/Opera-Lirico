@@ -27,6 +27,17 @@ class AnalyticsWatchdogFreshnessTests(unittest.TestCase):
         self.assertEqual(notes, [])
         self.assertTrue(all("72 小时" in item for item in problems))
 
+    def test_stale_data_with_moderate_traffic_is_warning_not_outage(self):
+        problems, notes = assess_traffic_freshness(
+            pageviews_7d=18,
+            pageviews_last_48h=0,
+            latest_date=date(2026, 11, 25),
+            today=date(2026, 11, 29),
+        )
+        self.assertEqual(problems, [])
+        self.assertEqual(len(notes), 1)
+        self.assertIn("流量不足以单独证明埋点中断", notes[0])
+
     def test_recent_pageviews_do_not_create_a_warning(self):
         problems, notes = assess_traffic_freshness(
             pageviews_7d=98,
