@@ -1,4 +1,2 @@
-# Historical test fixture uses the same public Cloudflare Web Analytics site token.
-# These exact fingerprints are limited to the two known test-fixture commits.
 ae8a7c78014dfeb1077ebe087c4a56f079ce8388:tests/test_analytics_instrumentation.py:generic-api-key:15
 df256d9059200695121fd64b254349762fc604e9:tests/test_analytics_instrumentation.py:generic-api-key:15
