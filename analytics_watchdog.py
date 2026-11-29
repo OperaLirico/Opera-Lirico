@@ -77,10 +77,15 @@ def assess_traffic_freshness(
                 "最近 48 小时浏览量为 0，且最近统计日期已超出 72 小时容忍窗口"
             )
 
-    if pageviews_7d >= 10 and latest_date and latest_date < today - timedelta(days=2):
-        problems.append(
-            f"最新统计停留在 {latest_date.isoformat()}，已超过 72 小时没有新数据"
+    if latest_date and latest_date < today - timedelta(days=2):
+        message = (
+            f"最新统计停留在 {latest_date.isoformat()}，已超过 72 小时没有新数据；"
+            "当前流量不足以单独证明埋点中断"
         )
+        if pageviews_7d >= 30:
+            problems.append(message)
+        elif pageviews_7d >= 10:
+            notes.append(message + "，按低/中流量观察项处理")
 
     return problems, notes
 
