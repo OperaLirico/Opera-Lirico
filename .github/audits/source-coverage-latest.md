@@ -2,17 +2,17 @@
 
 - Cycle: 2026-W49
 - Started: 2026-11-30T10:52:29+01:00
-- Last updated: 2026-11-30T10:52:58+01:00
+- Last updated: 2026-11-30T10:53:39+01:00
 - Status: **in_progress**
-- Coverage: **12/48** checked; 36 remaining
+- Coverage: **24/48** checked; 24 remaining
 - Failed/restricted/extraction errors: 1 (restricted: 1)
-- Changed normalized text hashes: 6
-- Sources with anomalies: 6
-- Registered sources: 8; candidate queue entries: 4
-- Source review classifications: auto_approved_official=3, auto_approved_third_party=2, duplicate_candidate=1, irrelevant_candidate=3, pending_manual_review=3
-- Official + relevant: 3
-- Third-party + relevant: 1
-- Needs review / irrelevant / unclassified: 3
+- Changed normalized text hashes: 11
+- Sources with anomalies: 11
+- Registered sources: 20; candidate queue entries: 4
+- Source review classifications: auto_approved_official=8, auto_approved_third_party=3, duplicate_candidate=1, irrelevant_candidate=7, needs_review=2, pending_manual_review=3
+- Official + relevant: 8
+- Third-party + relevant: 2
+- Needs review / irrelevant / unclassified: 9
 - Duplicate candidates (registered): 1
 - Inventory SHA-256: b790f41c8eb6aead51e38bd529617ee6565734d402a34b44783cafa1753cf684 (inventory identity only)
 
@@ -55,6 +55,36 @@ Keyword/vocal signals are discovery clues only. Source identity and relevance ar
 - URL: https://www.fondazioneaida.it/lavora-con-noi/
 - Status: ok / HTTP 200
 - Last success: 2026-11-30T10:52:29+01:00
+- Anomalies: normalized_page_text_changed
+
+### Audizioni attori e attrici per la commedia brillante "Napule è" (source-117)
+- URL: https://www.attoricasting.it/casting-teatro/audizioni-attori-e-attrici-per-la-commedia-brillante-napule-e/91421/
+- Status: ok / HTTP 200
+- Last success: 2026-11-30T10:53:01+01:00
+- Anomalies: normalized_page_text_changed
+
+### Concorsi 2026 / Primo Oboe - Orchestra della Toscana (source-120)
+- URL: https://www.orchestradellatoscana.it/concorsi-2026-primo-oboe/
+- Status: ok / HTTP 200
+- Last success: 2026-11-30T10:53:01+01:00
+- Anomalies: normalized_page_text_changed
+
+### Casting Robin Hood: cercasi attori, cantanti e ballerini per spettacol (source-121)
+- URL: https://www.provinispettacolo.it/casting-robin-hood-prima-della-leggenda-piemonte/
+- Status: ok / HTTP 200
+- Last success: 2026-11-30T10:53:01+01:00
+- Anomalies: normalized_page_text_changed
+
+### Teatro La Fenice - 招募与选拔 (source-16)
+- URL: https://www.teatrolafenice.it/fondazione-teatro-la-fenice/lavora-con-noi/
+- Status: ok / HTTP 200
+- Last success: 2026-11-30T10:53:01+01:00
+- Anomalies: normalized_page_text_changed
+
+### Teatro Lirico di Cagliari - 招募与选拔 (source-17)
+- URL: https://www.liricocagliari.it/trasparenza/
+- Status: ok / HTTP 200
+- Last success: 2026-11-30T10:53:01+01:00
 - Anomalies: normalized_page_text_changed
 
 ## Coverage limitations
