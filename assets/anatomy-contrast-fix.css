@@ -66,3 +66,53 @@ body.anatomy-page .lab-hero .lab-crumb{
     line-height:1.8;
   }
 }
+
+
+/* Final readability pass: anatomy page text must be legible before any interaction.
+   The hero lede is intentionally static; scroll-based half-ink highlighting is removed. */
+html body.anatomy-page .lab-hero .lab-crumb,
+html body.anatomy-page .lab-hero .lab-crumb a { color:#40564c !important; }
+html body.anatomy-page .lab-hero .lab-kicker { color:#765039 !important; }
+html body.anatomy-page .lab-hero h1 { color:#182f28 !important; }
+html body.anatomy-page .lab-hero .anatomy-hero-lede,
+html body.anatomy-page .lab-hero p.anatomy-hero-lede,
+html body.anatomy-page .lab-hero .anatomy-hero-lede * {
+  color:#344b40 !important;
+  opacity:1 !important;
+  font-size:clamp(16px,1.35vw,18px) !important;
+  line-height:1.85 !important;
+  font-weight:500 !important;
+  text-shadow:none !important;
+}
+html body.anatomy-page .lab-hero .lab-hero-link,
+html body.anatomy-page .lab-hero .lab-hero-link:visited {
+  background:#17483c !important;
+  color:#ffffff !important;
+  opacity:1 !important;
+}
+html body.anatomy-page .anatomy-section-number {
+  color:#244b3b !important;
+  background:#e8f0e9 !important;
+}
+html body.anatomy-page .anatomy-section-head h2 {
+  color:#183b34 !important;
+  opacity:1 !important;
+}
+html body.anatomy-page .anatomy-section-head p {
+  color:#40564c !important;
+  opacity:1 !important;
+  font-size:14px !important;
+  line-height:1.8 !important;
+}
+@media(prefers-color-scheme:dark) {
+  html body.anatomy-page .lab-hero .lab-crumb,
+  html body.anatomy-page .lab-hero .lab-crumb a { color:#c2d0c7 !important; }
+  html body.anatomy-page .lab-hero .lab-kicker { color:#e0bd8e !important; }
+  html body.anatomy-page .lab-hero h1 { color:#f0f3ef !important; }
+  html body.anatomy-page .lab-hero .anatomy-hero-lede,
+  html body.anatomy-page .lab-hero p.anatomy-hero-lede,
+  html body.anatomy-page .lab-hero .anatomy-hero-lede * { color:#d5e0d9 !important; }
+  html body.anatomy-page .anatomy-section-number { color:#d8e9de !important; background:#24382e !important; }
+  html body.anatomy-page .anatomy-section-head h2 { color:#edf3ee !important; }
+  html body.anatomy-page .anatomy-section-head p { color:#c4d2c9 !important; }
+}
