@@ -45,6 +45,19 @@ class OpportunityDataTests(unittest.TestCase):
                 self.assertTrue(item["source_name"].strip())
                 self.assertTrue(item["evidence"])
 
+    def test_conservatory_admission_filters_use_explicit_official_text(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertIn('id="consLevelFilter"', html)
+        self.assertIn('id="consAudienceFilter"', html)
+        self.assertIn("consLevelFilter", APP)
+        self.assertIn("consAudienceFilter", APP)
+        self.assertIn("studenti internazionali", APP)
+        self.assertIn("triennio", APP)
+        self.assertIn("biennio", APP)
+        self.assertIn("propedeutic", APP)
+        self.assertIn(".cons-filter-label", styles)
+
     def test_published_records_must_be_verified_official(self):
         for item in DATA["items"]:
             if item["publication_status"] == "published":

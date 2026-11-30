@@ -188,6 +188,16 @@
       </div>
       <div class="cons-toolbar">
         <label class="searchbox"><span aria-hidden="true">⌕</span><input id="consSearchInput" type="search" placeholder="搜索城市或院校名称，例如：米兰、博洛尼亚" autocomplete="off" aria-label="搜索院校"></label>
+        <label class="cons-filter-label">课程层级
+          <select id="consLevelFilter" aria-label="按课程层级筛选">
+            <option value="all">全部层级</option><option value="triennio">本科三年制 Triennio</option><option value="biennio">硕士两年制 Biennio</option><option value="propedeutico">预科课程 Propedeutico</option>
+          </select>
+        </label>
+        <label class="cons-filter-label">申请人群
+          <select id="consAudienceFilter" aria-label="按申请人群筛选">
+            <option value="all">全部申请人</option><option value="international">仅明确标注国际学生</option>
+          </select>
+        </label>
         <button id="consDateOnly" class="ghost-toggle" type="button" aria-pressed="false">只显示有明确日期的院校</button>
         <button id="consExpandAll" class="ghost-toggle" type="button" aria-pressed="false">展开全部院校</button>
       </div>

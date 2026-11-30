@@ -39,6 +39,8 @@ let manualNotes = {};
 let zhNotes = {};
 let consQuery = '';
 let consDateOnly = false;
+let consLevelFilter = 'all';
+let consAudienceFilter = 'all';
 let academyQuery = '';
 let academyDateOnly = false;
 let installPrompt = null;
@@ -611,12 +613,20 @@ function consCard(c){
    </div>
  </details>`;
 }
-function filterInstitutionRecords(records,query,dateOnly){
+function filterInstitutionRecords(records,query,dateOnly,levelFilter='all',audienceFilter='all'){
   const q=normalizeSearch(query);
   return records.filter(c=>{
     const zh=c.zh||{};
     const searchable=[c.city,c.school,c.status,zh.state,...visibleCurrentLines(c.deadline_lines),...visibleCurrentLines(c.exam_dates),...visibleCurrentLines(c.requirements),...visibleCurrentLines(c.fallback_lines),...visibleCurrentLines(zh.d),...visibleCurrentLines(zh.x),...visibleCurrentLines(zh.r),...visibleCurrentLines(Array.isArray(zh.notes)?zh.notes:[zh.notes||''])].filter(Boolean).join(' ');
     if(q&&!normalizeSearch(searchable).includes(q))return false;
+    const sourceText=normalizeSearch(searchable);
+    const levelMatch=levelFilter==='all'||
+      (levelFilter==='triennio'&&/\btriennio\b/.test(sourceText))||
+      (levelFilter==='biennio'&&/\bbiennio\b/.test(sourceText))||
+      (levelFilter==='propedeutico'&&/\bpropedeutic/.test(sourceText));
+    if(!levelMatch)return false;
+    const internationalMatch=/studenti internazionali|international students|extra ue|non eu|non-eu|international applicants/.test(sourceText);
+    if(audienceFilter==='international'&&!internationalMatch)return false;
     if(dateOnly){
       const z=c.zh||{};
       const hasDate=Boolean(isoFromText(visibleCurrentLines(c.deadline_lines).join(' '))||isoFromText(visibleCurrentLines(c.exam_dates).join(' '))||zhIsoFromText(visibleCurrentLines(z.d).join(' '))||zhIsoFromText(visibleCurrentLines(z.x).join(' ')));
@@ -638,7 +648,7 @@ function renderConservatori(){
   const schools=conservatoriData.filter(c=>(c.number||0)<300);
   const readable=schools.filter(c=>c.status==='ok');
   $('#conservatoriCount').textContent=`${readable.length}/${schools.length} 所院校有可用资料`;
-  const filtered=filterInstitutionRecords(schools,consQuery,consDateOnly);
+  const filtered=filterInstitutionRecords(schools,consQuery,consDateOnly,consLevelFilter,consAudienceFilter);
   const groups=filtered.length?[{title:'公立音乐学院',hint:'Conservatorio',items:filtered}]:[];
   wrap.innerHTML=groups.map(g=>`<section class="cons-group"><div class="cons-group-head"><h3>${g.title}</h3><span>${g.hint} · ${g.items.length} 所</span></div><div class="cons-list">${g.items.map(consCard).join('')}</div></section>`).join('');
   const emptyBox=$('#conservatoriEmpty');
@@ -845,6 +855,10 @@ if(academyExpand)academyExpand.addEventListener('click',()=>{
   academyExpand.textContent=on?'收起全部项目':'展开全部项目';
   $('#academyGroups .cons-card').forEach(card=>{card.open=on;});
 });
+const consLevel=$('#consLevelFilter');
+if(consLevel)consLevel.addEventListener('change',event=>{consLevelFilter=event.target.value;renderConservatori();});
+const consAudience=$('#consAudienceFilter');
+if(consAudience)consAudience.addEventListener('change',event=>{consAudienceFilter=event.target.value;renderConservatori();});
 const consToggle=$('#consDateOnly');
 if(consToggle)consToggle.addEventListener('click',()=>{consDateOnly=!consDateOnly;consToggle.setAttribute('aria-pressed',String(consDateOnly));renderConservatori();});
 const expandAll=$('#consExpandAll');
