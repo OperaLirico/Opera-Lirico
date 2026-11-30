@@ -174,3 +174,83 @@ html body.anatomy-page .anatomy-section-head .anatomy-section-number {
     -webkit-text-fill-color: #c4d2c9 !important;
   }
 }
+
+
+/* Match OperaLab homepage palette and guarantee readable text on first paint.
+   The previous green overrides are intentionally superseded here. */
+html body.anatomy-page {
+  --ink: #2b2424 !important;
+  --ink-soft: #6c605d !important;
+  --paper: #f8f5ef !important;
+  --paper-2: #fffdf9 !important;
+  --line: #e6ddd3 !important;
+  --brand: #642d3d !important;
+  --brand-2: #7c3c4c !important;
+  --gold: #a77b4f !important;
+  --action: #642d3d !important;
+  color: #2b2424 !important;
+  background: #f8f5ef !important;
+}
+html body.anatomy-page .anatomy-hero {
+  opacity: 1 !important;
+  padding: 28px 0 22px !important;
+  margin: 0 0 26px !important;
+  border-bottom: 1px solid #e6ddd3 !important;
+  background: transparent !important;
+}
+html body.anatomy-page .anatomy-hero h1,
+html body.anatomy-page .anatomy-section-head h2 {
+  color: #2b2424 !important;
+  -webkit-text-fill-color: #2b2424 !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  opacity: 1 !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  text-shadow: none !important;
+}
+html body.anatomy-page .anatomy-hero-lede,
+html body.anatomy-page .anatomy-section-head p {
+  color: #514744 !important;
+  -webkit-text-fill-color: #514744 !important;
+  background: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  line-height: 1.8 !important;
+}
+html body.anatomy-page .anatomy-section-head {
+  opacity: 1 !important;
+  align-items: flex-start !important;
+  gap: 14px !important;
+  margin: 0 0 18px !important;
+}
+html body.anatomy-page .anatomy-section-number {
+  color: #642d3d !important;
+  -webkit-text-fill-color: #642d3d !important;
+  background: #f1e7e3 !important;
+  border: 1px solid #e6d5d1 !important;
+}
+html body.anatomy-page .lab-hero-link {
+  background: #642d3d !important;
+  border: 1px solid #642d3d !important;
+  color: #fffdf9 !important;
+  -webkit-text-fill-color: #fffdf9 !important;
+}
+html body.anatomy-page .lab-hero-link:hover {
+  background: #7c3c4c !important;
+  border-color: #7c3c4c !important;
+}
+html body.anatomy-page :is(.anatomy-hero h1,.anatomy-hero-lede,.anatomy-section-head,.anatomy-section-head h2,.anatomy-section-head p) {
+  animation: none !important;
+  transition: none !important;
+}
+@media (max-width: 700px) {
+  html body.anatomy-page .anatomy-hero { padding: 22px 0 18px !important; }
+  html body.anatomy-page .anatomy-hero h1 { font-size: clamp(30px,8vw,38px) !important; }
+  html body.anatomy-page .anatomy-section-head { gap: 10px !important; }
+  html body.anatomy-page .anatomy-section-head h2 { font-size: 23px !important; }
+  html body.anatomy-page .anatomy-section-head p { font-size: 14px !important; }
+}
