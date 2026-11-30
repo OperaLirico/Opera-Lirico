@@ -79,6 +79,12 @@ button{font:inherit;color:inherit}
 .opportunity-original{font-size:11px!important;color:var(--ink-soft)!important;margin-top:-7px;line-height:1.5}
 .opportunity-card p{font-size:13px;color:var(--ink-soft)}
 .card-meta{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;letter-spacing:.04em;color:var(--ink-soft)}
+.opportunity-filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--paper-2)}
+.opportunity-filter-search{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--ink-soft);flex:1 1 220px;min-width:180px}
+.opportunity-filter-search input{width:100%;min-width:0;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);padding:8px 13px;font:inherit}
+.opportunity-filter-search input:focus-visible{outline:2px solid var(--action);outline-offset:3px}
+.opportunity-verified{font-size:11px!important;color:var(--ink-soft)!important;margin:0}
+@media(max-width:620px){.opportunity-filters{align-items:stretch}.opportunity-filters .music-voice-filter,.opportunity-filter-search{width:100%;justify-content:space-between}.opportunity-filter-search input{flex:1 1 auto}}
 .card-link{margin-top:auto;font-size:13px;text-decoration:none;color:var(--brand-2);border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between}
 .card-link:hover{color:var(--gold)}
 .empty{border:1px dashed var(--line);border-radius:12px;padding:26px;text-align:center;color:var(--ink-soft);font-size:13px}
