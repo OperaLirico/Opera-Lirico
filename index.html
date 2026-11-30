@@ -131,6 +131,21 @@
         <div><div class="eyebrow">Auditions · Competitions</div><h2>近期开放项目</h2><p>这里整理目前开放报名的声乐机会，包括试唱、比赛和培训项目。截止日期按意大利当地时间显示；报名前请查看主办方最新公告，确认具体要求。</p></div>
         <span id="opportunityCount" class="count-pill">—</span>
       </div>
+      <div class="opportunity-filters" role="group" aria-label="筛选开放机会">
+        <label class="music-voice-filter">项目类型
+          <select id="opportunityTypeFilter" aria-label="按项目类型筛选">
+            <option value="all">全部类型</option><option value="opera_role">歌剧角色</option><option value="choir">合唱团</option><option value="vocal_competition">声乐比赛</option><option value="young_artist">青年艺术家项目</option><option value="conservatory_admission">音乐学院招生</option><option value="other_vocal">其他声乐机会</option>
+          </select>
+        </label>
+        <label class="music-voice-filter">声部
+          <select id="opportunityVoiceFilter" aria-label="按声部筛选">
+            <option value="all">全部声部</option><option value="soprano">女高音</option><option value="mezzo_soprano">女中音</option><option value="contralto">女低音</option><option value="countertenor">假声男高音</option><option value="tenor">男高音</option><option value="baritone">男中音</option><option value="bass">男低音</option><option value="all_voices">不限声部</option><option value="unspecified">声部未注明</option>
+          </select>
+        </label>
+        <label class="opportunity-filter-search">关键词
+          <input id="opportunitySearch" type="search" placeholder="搜索城市、剧院或项目" autocomplete="off" aria-label="搜索开放机会">
+        </label>
+      </div>
       <div id="opportunities" class="opportunity-list" aria-live="polite"></div>
     </section>
     <section class="shell wrap section music-section panel" id="music-library" hidden>
