@@ -8,8 +8,11 @@
 | 2026-11-23 | `Leonxlnx/taste-skill` | `6c0b5c78` | 仅 README 增一行赞助者头像，SKILL.md 与 scripts 未变 | 不需要，保持现有 vendored 版本 |
 | 2026-11-23 | `JuliusBrussee/caveman` | `b89752f6` | 245 个文件：engine/proxy/packages 与 caveman-compress 的 SKILL.md、compress.py、validate.py，压缩行为有实质改动 | 未同步（本仓库未引入该技能） |
 | 2026-11-23 | `vercel-labs/agent-skills` | `5a37a632` | 只改 `skills/web-design-guidelines`：1.0.0→1.1.0，规则改为内置快照（附 SHA-256）；我们采用的三个技能未动 | 不需要 |
+| 2026-11-30 | `Leonxlnx/taste-skill` | `952435f6` | 仅 README 增两行赞助商（SerpApi、BrandPush.co）与两个赞助方 SVG；SKILL.md、scripts、references 全未动 | 不需要 |
+| 2026-11-30 | `JuliusBrussee/caveman` | `41d4d9af` | 4.2.0→5.1.0：131 个文件，新增 `engine/trim2` 纯 Go 上下文行选择器（含 model.bin）、proxy 多处改造、`benchmarks/trim2-bench`、v5.0.0/v5.1.0 发布说明；`NOTICE`/`LICENSING.md` 新增内嵌第三方组件声明（Apache-2.0 模型 + BSD-3-Clause 的 Go math.Exp） | 未同步（本仓库未引入；若本地装了代理，需按 5.x 重装） |
+| 2026-11-30 | `hypit-ai/hypit` | `9b52efd4` | 新增 `packages/noiz-audio`（TTS / Voice Design / Voice Clone）与 `packages/provider-hypihub`；改了 `skills/hypit/references/` 两个文件（`craft/voice-and-performance.md`、`production/audio-clips.md`），技能行为有变化；LICENSE 未改 | 未同步（本仓库未引入） |
 
-本周结论：6 个仓库里 3 个有新提交，均不需要同步，未发现 LICENSE 变更。
+本周结论：6 个仓库里 3 个有新提交（taste / caveman / hypit），都不需要往本仓库同步；caveman 升到 5.1.0 并新增内嵌组件的许可声明，值得单独看一眼。
 
 ## 巡检范围
 
