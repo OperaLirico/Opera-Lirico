@@ -1,0 +1,68 @@
+/* Anatomy hero contrast repair: word-highlight's resting 50% ink was too faint
+   on the warm paper background before scroll activation. Keep the editorial motion,
+   but make every word readable from first paint. */
+body.anatomy-page .lab-hero .mo-wh__text,
+body.anatomy-page .lab-hero [data-moment="word-highlight"]{
+  color:#26352f;
+  font-size:clamp(17px,1.55vw,20px);
+  line-height:1.85;
+  font-weight:500;
+  letter-spacing:0;
+  max-width:68ch;
+}
+body.anatomy-page .lab-hero .mo-wh .mo-w,
+body.anatomy-page .lab-hero [data-moment="word-highlight"] .mo-w,
+body.anatomy-page .lab-hero .mo-wh .mo-w.is-on,
+body.anatomy-page .lab-hero [data-moment="word-highlight"] .mo-w.is-on{
+  color:#26352f;
+}
+body.anatomy-page .lab-hero .mo-wh strong .mo-w,
+body.anatomy-page .lab-hero [data-moment="word-highlight"] strong .mo-w,
+body.anatomy-page .lab-hero .mo-wh strong .mo-w.is-on,
+body.anatomy-page .lab-hero [data-moment="word-highlight"] strong .mo-w.is-on{
+  color:#7a3040;
+}
+body.anatomy-page .anatomy-section-head h2{
+  color:#26352f;
+  font-size:clamp(25px,2.7vw,34px);
+  line-height:1.3;
+}
+body.anatomy-page .anatomy-section-head p{
+  color:#53645b;
+  font-size:14px;
+  line-height:1.75;
+}
+body.anatomy-page .lab-kicker{
+  color:#76513c;
+  font-weight:750;
+}
+body.anatomy-page .lab-hero .lab-crumb{
+  color:#53645b;
+}
+@media(prefers-color-scheme:dark){
+  body.anatomy-page .lab-hero .mo-wh__text,
+  body.anatomy-page .lab-hero [data-moment="word-highlight"],
+  body.anatomy-page .lab-hero .mo-wh .mo-w,
+  body.anatomy-page .lab-hero [data-moment="word-highlight"] .mo-w,
+  body.anatomy-page .lab-hero .mo-wh .mo-w.is-on,
+  body.anatomy-page .lab-hero [data-moment="word-highlight"] .mo-w.is-on{
+    color:#e8eee9;
+  }
+  body.anatomy-page .lab-hero .mo-wh strong .mo-w,
+  body.anatomy-page .lab-hero [data-moment="word-highlight"] strong .mo-w,
+  body.anatomy-page .lab-hero .mo-wh strong .mo-w.is-on,
+  body.anatomy-page .lab-hero [data-moment="word-highlight"] strong .mo-w.is-on{
+    color:#e4a99b;
+  }
+  body.anatomy-page .anatomy-section-head h2{color:#e8eee9}
+  body.anatomy-page .anatomy-section-head p,
+  body.anatomy-page .lab-hero .lab-crumb{color:#bdc9c1}
+  body.anatomy-page .lab-kicker{color:#dfbb87}
+}
+@media(max-width:600px){
+  body.anatomy-page .lab-hero .mo-wh__text,
+  body.anatomy-page .lab-hero [data-moment="word-highlight"]{
+    font-size:16px;
+    line-height:1.8;
+  }
+}
