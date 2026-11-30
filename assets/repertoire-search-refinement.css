@@ -1,0 +1,167 @@
+/* OperaLab repertoire search — editorial hierarchy + responsive repair */
+#music-library .music-search{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:stretch;
+  gap:10px;
+  margin-top:22px;
+}
+#music-library .music-search-field{
+  min-width:0;
+  width:100%;
+  flex:initial;
+  min-height:48px;
+  padding:0 16px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--paper-2);
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+#music-library .music-search-field:focus-within{
+  border-color:var(--brand-2);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--brand-2) 12%,transparent);
+}
+#music-library .music-search-field>span{
+  flex:0 0 auto;
+  font-size:19px;
+  line-height:1;
+  color:var(--ink-soft);
+}
+#music-library .music-search-field input{
+  width:100%;
+  min-width:0;
+  font-size:15px;
+  line-height:1.5;
+}
+#music-library .music-search button[type=submit]{
+  min-width:78px;
+  min-height:48px;
+  padding:0 20px;
+  border-radius:12px;
+  font-weight:650;
+  letter-spacing:.02em;
+  white-space:nowrap;
+  transition:transform .18s ease,background .18s ease;
+}
+#music-library .music-search button[type=submit]:active{transform:translateY(1px)}
+#music-library .music-filter-row{
+  display:flex;
+  justify-content:flex-start;
+  align-items:center;
+  margin-top:14px;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--paper-2);
+}
+#music-library .music-voice-filter{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  font-size:13px;
+  color:var(--ink-soft);
+}
+#music-library .music-voice-filter>span{
+  font-weight:600;
+  color:var(--ink);
+}
+#music-library .music-voice-filter select{
+  min-height:36px;
+  max-width:220px;
+  padding:6px 32px 6px 12px;
+  border-radius:8px;
+  background:var(--paper);
+  font-size:13px;
+}
+#music-library .chipbar{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:18px;
+  padding-top:16px;
+  border-top:1px solid var(--line);
+  font-size:13px;
+  line-height:1.5;
+}
+#music-library .chipbar>span{
+  flex:0 0 100%;
+  margin-bottom:1px;
+  color:var(--ink);
+  font-weight:650;
+  letter-spacing:.01em;
+}
+#music-library .search-chip{
+  min-height:34px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:6px 12px;
+  border-radius:8px;
+  background:var(--paper-2);
+  color:var(--brand-2);
+  font-size:12px;
+  line-height:1.4;
+  white-space:normal;
+  text-align:center;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+#music-library .search-chip:hover{
+  background:var(--paper);
+  transform:translateY(-1px);
+}
+#music-library .search-chip:focus-visible,
+#music-library .music-search button:focus-visible,
+#music-library .music-voice-filter select:focus-visible{
+  outline:2px solid var(--action);
+  outline-offset:3px;
+}
+@media(max-width:520px){
+  #music-library .music-search{
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:8px;
+    margin-top:17px;
+  }
+  #music-library .music-search-field{
+    min-height:46px;
+    padding-inline:12px;
+    gap:7px;
+  }
+  #music-library .music-search-field input{font-size:14px}
+  #music-library .music-search button[type=submit]{
+    min-width:68px;
+    min-height:46px;
+    padding-inline:13px;
+    font-size:13px;
+  }
+  #music-library .music-filter-row{
+    margin-top:12px;
+    padding:10px 12px;
+  }
+  #music-library .music-voice-filter{gap:9px;font-size:12px}
+  #music-library .music-voice-filter select{
+    flex:1;
+    min-width:0;
+    max-width:none;
+  }
+  #music-library .chipbar{
+    gap:8px;
+    margin-top:16px;
+    padding-top:14px;
+  }
+  #music-library .chipbar>span{margin-bottom:2px}
+  #music-library .search-chip{
+    min-height:32px;
+    padding:5px 10px;
+    font-size:11px;
+  }
+}
+@media(max-width:350px){
+  #music-library .music-search{grid-template-columns:minmax(0,1fr)}
+  #music-library .music-search button[type=submit]{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  #music-library .music-search-field,
+  #music-library .music-search button[type=submit],
+  #music-library .search-chip{transition:none}
+}
