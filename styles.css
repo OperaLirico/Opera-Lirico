@@ -366,3 +366,20 @@ footer a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(
 .nl-note{margin:0;font-size:11px;color:var(--ink-soft)}
 .nl-note a{color:var(--brand)}
 @media(max-width:620px){.newsletter-form{flex:1 1 auto;max-width:none;width:100%}}
+
+/* OperaLab readability fix: conservatory expanded details stay light in dark-mode browsers. */
+@media (prefers-color-scheme:dark){
+  .cons-zh{
+    background:#f7f3e9;
+    border-left-color:#b58b55;
+  }
+  .cons-zh p{color:#29231f!important}
+  .cons-zh .zh-key{color:#76501f!important}
+  .cons-orig{
+    background:#fffdf8;
+    border-color:#ded5c5;
+    color:#39332c;
+  }
+  .cons-orig-wrap summary{color:#554b40}
+  .cons-orig .orig-key{color:#76501f}
+}
