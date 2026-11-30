@@ -105,7 +105,7 @@
     <a class="master-hero-cta" href="#masterList">查看近期课程 <span aria-hidden="true">↓</span></a>
   </div>
 </section>
-<section id="masterList" class="master-list-section wrap" aria-labelledby="master-list-title"><div class="master-list-inner"><div class="master-list-overview"><div class="master-list-head"><div><span class="eyebrow">UPCOMING · VERIFIED</span><h2 id="master-list-title">近期课程</h2><p>按开课时间排列。每张课程卡片提供导师、地点、费用及官方信息入口。</p></div><span id="masterCount" class="master-count">正在载入…</span></div></div><div class="master-list-results"><div id="masterCards" class="master-list" aria-live="polite"><div class="master-empty">正在载入已核验的大师班信息…</div></div><nav id="masterPagination" class="master-pagination" aria-label="课程分页" hidden><button id="masterPrev" type="button" disabled>← 上一页</button><span id="masterPageStatus" aria-live="polite">1 / 1</span><button id="masterNext" type="button" disabled>下一页 →</button></nav></div></div></section>
+<section id="masterList" class="master-list-section wrap" aria-labelledby="master-list-title"><div class="master-list-inner"><div class="master-list-overview"><div class="master-list-head"><div><span class="eyebrow">UPCOMING · VERIFIED</span><h2 id="master-list-title">近期课程</h2><p>按开课时间排列。所有已核验课程连续展示，按开课时间排列；可直接向下浏览导师、地点、费用及官方报名入口。</p></div><span id="masterCount" class="master-count">正在载入…</span></div></div><div class="master-list-results"><div id="masterCards" class="master-list" aria-live="polite"><div class="master-empty">正在载入已核验的大师班信息…</div></div></div></div></section>
 </main>
 <footer class="closing wrap"><div class="footer-inner"><div class="footer-copy"><strong>OperaLab.</strong><p>为中国声乐学习者整理欧洲大师班与专业进修信息。课程详情、费用和报名条件以主办方公告为准。</p><nav aria-label="页脚导航"><a href="./">首页</a><a href="voice-anatomy.html">发声解剖</a><a href="larynx-mechanism.html">喉部机制</a><a href="privacy.html">隐私说明</a></nav><small>官方来源优先 · 已核验项目持续更新</small></div></div></footer>
 <script>
@@ -144,31 +144,9 @@ async function init(){
   const items=(data.items||[]).filter(x=>{const eventEnd=x.end_at||x.start_at;const eventNotPast=!eventEnd||Date.parse(eventEnd)>=today;const applicationStillOpen=!x.application_deadline_at||Date.parse(x.application_deadline_at)>=today;return x.publisher_status==="official"&&x.review_status==="verified"&&x.publication_status==="published"&&eventNotPast&&applicationStillOpen;}).sort((a,b)=>{const da=Date.parse(a.start_at),db=Date.parse(b.start_at);if(!Number.isFinite(da))return Number.isFinite(db)?1:0;if(!Number.isFinite(db))return -1;return da-db;});
   document.getElementById("masterCountHero").textContent=items.length+" 个已核验课程";
   if(!items.length){document.getElementById("masterCount").textContent="暂无有效课程";root.innerHTML='<div class="master-empty">目前没有仍在有效期内的已核验课程。你可以查看主办方官网，或稍后再来查看更新。</div>';return;}
-  let page=0;
-  const pageSize=()=>window.matchMedia("(max-width: 680px)").matches?1:window.matchMedia("(max-width: 900px)").matches?2:6;
-  const pager=document.getElementById("masterPagination");
-  const draw=()=>{
-   const size=pageSize(),pages=Math.max(1,Math.ceil(items.length/size));
-   const listSection=document.getElementById("masterList");if(listSection){listSection.dataset.pages=pages>1?"2":"1";listSection.style.setProperty("--h",pages>1?"2":"1");}
-   page=Math.min(page,pages-1);
-   root.innerHTML=items.slice(page*size,(page+1)*size).map(renderCard).join("");
-   const timeline=document.getElementById("masterTimeline");
-   if(timeline)timeline.innerHTML=items.slice(0,3).map(item=>{
-    const date=item.date_label_zh||fmt(item.start_at)||"日期待公布";
-    const title=item.title_zh||item.title||"声乐课程";
-    const place=formatLocation(item.location||"");
-    return '<article class="master-timeline-item"><img class="master-timeline-icon" src="icon.svg" width="32" height="32" alt="" aria-hidden="true"><time>'+esc(date)+'</time><div><strong>'+esc(title)+'</strong><small>'+esc(place||"地点待公布")+'</small></div></article>';
-   }).join("");
-   document.getElementById("masterCount").textContent=items.length+" 个已核验课程";
-   document.getElementById("masterPageStatus").textContent=(page+1)+" / "+pages;
-   document.getElementById("masterPrev").disabled=page===0;
-   document.getElementById("masterNext").disabled=page>=pages-1;
-   pager.hidden=pages<=1;
-  };
-  document.getElementById("masterPrev").addEventListener("click",()=>{page=Math.max(0,page-1);draw();document.getElementById("masterList").scrollIntoView({behavior:"smooth",block:"start"});});
-  document.getElementById("masterNext").addEventListener("click",()=>{page++;draw();document.getElementById("masterList").scrollIntoView({behavior:"smooth",block:"start"});});
-  window.addEventListener("resize",draw,{passive:true});
-  draw();
+  root.innerHTML=items.map(renderCard).join("");
+  document.getElementById("masterCount").textContent=items.length+" 个已核验课程";
+
  }catch(e){document.getElementById("masterCountHero").textContent="课程数据暂时不可用";document.getElementById("masterCount").textContent="载入失败";root.innerHTML='<div class="master-empty">暂时无法载入大师班资料。请稍后重试；这不会影响其他板块的使用。</div>';console.error("Masterclass page load failed:",e);}
 }
 init();
