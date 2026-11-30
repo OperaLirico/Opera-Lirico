@@ -128,6 +128,20 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertIn("12月20日", record["notes"])
         self.assertTrue(record["official_pdf_url"].endswith("BandoSelezione_2Contralti_TM_2026.pdf"))
 
+    def test_opportunity_discovery_filters_and_verification_freshness_are_wired(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertIn('id="opportunityTypeFilter"', html)
+        self.assertIn('id="opportunityVoiceFilter"', html)
+        self.assertIn('id="opportunitySearch"', html)
+        self.assertIn("opportunityTypeFilter", APP)
+        self.assertIn("opportunityVoiceFilter", APP)
+        self.assertIn("opportunitySearch", APP)
+        self.assertIn("最近核验：", APP)
+        self.assertIn("建议再次核对官方公告", APP)
+        self.assertIn(".opportunity-filters", styles)
+        self.assertIn(".opportunity-verified", styles)
+
     def test_published_records_have_an_application_or_official_pdf_link(self):
         for item in DATA.get("items", []):
             if item.get("publication_status") == "published":
