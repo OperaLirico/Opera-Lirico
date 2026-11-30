@@ -1,18 +1,18 @@
 # Weekly source coverage audit
 
-- Cycle: 2026-W48
-- Started: 2026-11-25T14:19:16+01:00
-- Last updated: 2026-11-25T14:21:43+01:00
-- Status: **completed**
-- Coverage: **48/48** checked; 0 remaining
-- Failed/restricted/extraction errors: 0 (restricted: 0)
-- Change comparison: first baseline; no previous complete weekly scan exists yet
-- Sources with anomalies: 0
-- Registered sources: 44; candidate queue entries: 4
-- Source review classifications: auto_approved_official=25, auto_approved_third_party=6, duplicate_candidate=1, irrelevant_candidate=9, needs_review=4, pending_manual_review=3
-- Official + relevant: 25
-- Third-party + relevant: 5
-- Needs review / irrelevant / unclassified: 13
+- Cycle: 2026-W49
+- Started: 2026-11-30T10:52:29+01:00
+- Last updated: 2026-11-30T10:52:58+01:00
+- Status: **in_progress**
+- Coverage: **12/48** checked; 36 remaining
+- Failed/restricted/extraction errors: 1 (restricted: 1)
+- Changed normalized text hashes: 6
+- Sources with anomalies: 6
+- Registered sources: 8; candidate queue entries: 4
+- Source review classifications: auto_approved_official=3, auto_approved_third_party=2, duplicate_candidate=1, irrelevant_candidate=3, pending_manual_review=3
+- Official + relevant: 3
+- Third-party + relevant: 1
+- Needs review / irrelevant / unclassified: 3
 - Duplicate candidates (registered): 1
 - Inventory SHA-256: b790f41c8eb6aead51e38bd529617ee6565734d402a34b44783cafa1753cf684 (inventory identity only)
 
@@ -21,7 +21,42 @@ Keyword/vocal signals are discovery clues only. Source identity and relevance ar
 
 ## Exceptions and changes
 
-No fetch failures detected. This is the initial baseline; content changes cannot be compared until a later complete weekly scan.
+### Provinispettacolo — Musica (candidate-1)
+- URL: https://www.provinispettacolo.it/casting/musica/
+- Status: ok / HTTP 200
+- Last success: 2026-11-30T10:52:29+01:00
+- Anomalies: normalized_page_text_changed
+
+### Bando audizioni per eventuali assunzioni a tempo determinato Orchestra (candidate-4)
+- URL: https://orchestrasinfonicasiciliana.it/it/audizioni/bando-audizioni-eventuali-assunzioni-tempo-determinato-orchestra-lanno-2027
+- Status: ok / HTTP 200
+- Last success: 2026-11-30T10:52:29+01:00
+- Anomalies: normalized_page_text_changed
+
+### Teatro alla Scala (source-1)
+- URL: https://www.teatroallascala.org/it/il-teatro/lavora-con-noi/concorsi-e-audizioni-coro.html
+- Status: restricted / HTTP 403
+- Last success: 2026-11-25T14:19:16+01:00
+- Anomalies: previously_accessible_now_failed, normalized_page_text_changed
+
+### Teatro Lirico Sperimentale di Spoleto (source-10)
+- URL: https://www.tls-belli.it/
+- Status: ok / HTTP 200
+- Last success: 2026-11-30T10:52:29+01:00
+- Anomalies: normalized_page_text_changed
+
+### Audizioni Cantanti Lirici e Professori d'Orchestra a cura di Opera e L (source-102)
+- URL: https://www.castingeprovini.com/audizioni-cantanti-lirici-professori-dorchestra-roma/
+- Status: ok / HTTP 200
+- Last success: 2026-11-30T10:52:29+01:00
+- Anomalies: normalized_page_text_changed
+
+### Lavora con noi - Fondazione Aida (source-115)
+- URL: https://www.fondazioneaida.it/lavora-con-noi/
+- Status: ok / HTTP 200
+- Last success: 2026-11-30T10:52:29+01:00
+- Anomalies: normalized_page_text_changed
+
 ## Coverage limitations
 
 - Pending candidates are monitored separately and are not promoted to approved sources by this scan.
