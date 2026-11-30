@@ -129,6 +129,10 @@ button{font:inherit;color:inherit}
 .music-empty p{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
 /* conservatori */
 .cons-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.cons-filter-label{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-soft)}
+.cons-filter-label select{max-width:210px;border:1px solid var(--line);border-radius:999px;background:var(--paper-2);color:var(--brand);padding:8px 12px;font:inherit}
+.cons-filter-label select:focus-visible{outline:2px solid var(--action);outline-offset:3px}
+@media(max-width:620px){.cons-toolbar{align-items:stretch}.cons-toolbar .searchbox{flex-basis:100%}.cons-filter-label{width:100%;justify-content:space-between}.cons-filter-label select{flex:1;min-width:0}}
 .searchbox{display:flex;align-items:center;gap:8px;flex:1 1 280px;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
 .searchbox input{flex:1;border:0;background:none;outline:none;font-size:14px;min-width:0}
 .ghost-toggle{border:1px solid var(--line);background:var(--paper-2);border-radius:999px;padding:7px 14px;font-size:12px;color:var(--ink-soft);cursor:pointer}
