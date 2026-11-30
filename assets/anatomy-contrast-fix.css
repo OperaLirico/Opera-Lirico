@@ -1,68 +1,196 @@
-/* Anatomy hero contrast repair: word-highlight's resting 50% ink was too faint
-   on the warm paper background before scroll activation. Keep the editorial motion,
-   but make every word readable from first paint. */
+/* Anatomy page contrast system
+   Keep the warm editorial palette, but make all instructional text readable
+   without relying on scroll-triggered animation or browser color blending. */
+:root {
+  --anatomy-ink: #263a32;
+  --anatomy-body: #43584e;
+  --anatomy-muted: #52665c;
+  --anatomy-soft: #5b6d63;
+  --anatomy-accent: #713747;
+  --anatomy-kicker: #76513c;
+}
+
+/* Hero and scroll-highlight text: readable on first paint and before activation. */
+body.anatomy-page .lab-hero .anatomy-hero-lede,
 body.anatomy-page .lab-hero .mo-wh__text,
-body.anatomy-page .lab-hero [data-moment="word-highlight"]{
-  color:#26352f;
-  font-size:clamp(17px,1.55vw,20px);
-  line-height:1.85;
-  font-weight:500;
-  letter-spacing:0;
-  max-width:68ch;
+body.anatomy-page .lab-hero [data-moment="word-highlight"],
+body.anatomy-page .lab-hero [data-moment="word-highlight"] > .container > p {
+  color: var(--anatomy-body) !important;
+  font-size: clamp(16px, 1.55vw, 19px);
+  line-height: 1.85;
+  font-weight: 500;
+  letter-spacing: 0;
+  max-width: 68ch;
 }
 body.anatomy-page .lab-hero .mo-wh .mo-w,
+body.anatomy-page .lab-hero .mo-wh__text .mo-w,
 body.anatomy-page .lab-hero [data-moment="word-highlight"] .mo-w,
+body.anatomy-page .lab-hero [data-moment="word-highlight"] > .container > p .mo-w,
 body.anatomy-page .lab-hero .mo-wh .mo-w.is-on,
-body.anatomy-page .lab-hero [data-moment="word-highlight"] .mo-w.is-on{
-  color:#26352f;
+body.anatomy-page .lab-hero [data-moment="word-highlight"] .mo-w.is-on {
+  color: var(--anatomy-body) !important;
+  opacity: 1 !important;
 }
 body.anatomy-page .lab-hero .mo-wh strong .mo-w,
-body.anatomy-page .lab-hero [data-moment="word-highlight"] strong .mo-w,
-body.anatomy-page .lab-hero .mo-wh strong .mo-w.is-on,
-body.anatomy-page .lab-hero [data-moment="word-highlight"] strong .mo-w.is-on{
-  color:#7a3040;
+body.anatomy-page .lab-hero [data-moment="word-highlight"] strong .mo-w {
+  color: var(--anatomy-accent) !important;
 }
-body.anatomy-page .anatomy-section-head h2{
-  color:#26352f;
-  font-size:clamp(25px,2.7vw,34px);
-  line-height:1.3;
+body.anatomy-page .lab-kicker { color: var(--anatomy-kicker) !important; }
+body.anatomy-page .lab-crumb,
+body.anatomy-page .lab-crumb a { color: var(--anatomy-muted) !important; }
+
+/* Main section hierarchy and explanatory copy. */
+body.anatomy-page .anatomy-section-head h2,
+body.anatomy-page .body-detail h2,
+body.anatomy-page .breath-lab h2,
+body.anatomy-page .lab-info h2,
+body.anatomy-page .anatomy-source-subtitle {
+  color: var(--anatomy-ink) !important;
 }
-body.anatomy-page .anatomy-section-head p{
-  color:#53645b;
-  font-size:14px;
-  line-height:1.75;
+body.anatomy-page .anatomy-section-head p,
+body.anatomy-page .body-detail p,
+body.anatomy-page .body-detail ul,
+body.anatomy-page .breath-lab > p,
+body.anatomy-page .lab-info p,
+body.anatomy-page .lab-info li,
+body.anatomy-page .lab-step,
+body.anatomy-page .breath-readout {
+  color: var(--anatomy-body) !important;
 }
-body.anatomy-page .lab-kicker{
-  color:#76513c;
-  font-weight:750;
+body.anatomy-page .body-detail .detail-kicker,
+body.anatomy-page .body-detail h3,
+body.anatomy-page .body-detail .detail-link,
+body.anatomy-page .plate-note b {
+  color: var(--anatomy-accent) !important;
 }
-body.anatomy-page .lab-hero .lab-crumb{
-  color:#53645b;
+body.anatomy-page .body-detail .organ-en,
+body.anatomy-page .model-caption,
+body.anatomy-page .model-credit,
+body.anatomy-page .figure-subtitle,
+body.anatomy-page .figure-caption,
+body.anatomy-page .figure-caption .caption-note,
+body.anatomy-page .side-caption,
+body.anatomy-page .plate-note,
+body.anatomy-page .body-system-note,
+body.anatomy-page .lab-note {
+  color: var(--anatomy-muted) !important;
 }
-@media(prefers-color-scheme:dark){
+
+/* Labels and controls: retain clear active/inactive states. */
+body.anatomy-page .body-figure-head strong,
+body.anatomy-page .lab-controls label,
+body.anatomy-page .anatomy-labels {
+  color: var(--anatomy-ink) !important;
+}
+body.anatomy-page .body-figure-head span { color: var(--anatomy-muted) !important; }
+body.anatomy-page .model-tab,
+body.anatomy-page .organ-chip,
+body.anatomy-page .lab-btn {
+  color: #314b40 !important;
+  border-color: #b9c9bd !important;
+  background-color: #fff !important;
+}
+body.anatomy-page .model-tab[aria-pressed="true"],
+body.anatomy-page .organ-chip[aria-pressed="true"],
+body.anatomy-page .lab-btn[aria-pressed="true"],
+body.anatomy-page .lab-btn.primary {
+  color: #fff !important;
+  background-color: #294d40 !important;
+  border-color: #294d40 !important;
+}
+body.anatomy-page .lab-tag { color: #3e5e50 !important; }
+body.anatomy-page .lab-readout { color: var(--anatomy-body) !important; }
+
+/* Keep SVG labels legible against their light anatomical plates. */
+body.anatomy-page .anatomy-labels text,
+body.anatomy-page .anatomy-svg text,
+body.anatomy-page .side-svg text {
+  fill: #34483e;
+}
+body.anatomy-page .anatomy-labels .label-en {
+  fill: #53665b !important;
+}
+
+/* Dark appearance uses a separate high-contrast palette. */
+@media (prefers-color-scheme: dark) {
+  body.anatomy-page .lab-hero .anatomy-hero-lede,
   body.anatomy-page .lab-hero .mo-wh__text,
   body.anatomy-page .lab-hero [data-moment="word-highlight"],
+  body.anatomy-page .lab-hero [data-moment="word-highlight"] > .container > p,
   body.anatomy-page .lab-hero .mo-wh .mo-w,
-  body.anatomy-page .lab-hero [data-moment="word-highlight"] .mo-w,
-  body.anatomy-page .lab-hero .mo-wh .mo-w.is-on,
-  body.anatomy-page .lab-hero [data-moment="word-highlight"] .mo-w.is-on{
-    color:#e8eee9;
+  body.anatomy-page .lab-hero .mo-wh__text .mo-w,
+  body.anatomy-page .lab-hero [data-moment="word-highlight"] .mo-w {
+    color: #e5ece7 !important;
   }
   body.anatomy-page .lab-hero .mo-wh strong .mo-w,
-  body.anatomy-page .lab-hero [data-moment="word-highlight"] strong .mo-w,
-  body.anatomy-page .lab-hero .mo-wh strong .mo-w.is-on,
-  body.anatomy-page .lab-hero [data-moment="word-highlight"] strong .mo-w.is-on{
-    color:#e4a99b;
+  body.anatomy-page .lab-hero [data-moment="word-highlight"] strong .mo-w {
+    color: #e6b2a7 !important;
   }
-  body.anatomy-page .anatomy-section-head h2{color:#e8eee9}
+  body.anatomy-page .lab-kicker { color: #e2c29a !important; }
+  body.anatomy-page .lab-crumb,
+  body.anatomy-page .lab-crumb a,
   body.anatomy-page .anatomy-section-head p,
-  body.anatomy-page .lab-hero .lab-crumb{color:#bdc9c1}
-  body.anatomy-page .lab-kicker{color:#dfbb87}
+  body.anatomy-page .body-detail p,
+  body.anatomy-page .body-detail ul,
+  body.anatomy-page .breath-lab > p,
+  body.anatomy-page .lab-info p,
+  body.anatomy-page .lab-info li,
+  body.anatomy-page .lab-step,
+  body.anatomy-page .breath-readout,
+  body.anatomy-page .body-detail .organ-en,
+  body.anatomy-page .model-caption,
+  body.anatomy-page .model-credit,
+  body.anatomy-page .figure-subtitle,
+  body.anatomy-page .figure-caption,
+  body.anatomy-page .figure-caption .caption-note,
+  body.anatomy-page .side-caption,
+  body.anatomy-page .plate-note,
+  body.anatomy-page .body-system-note,
+  body.anatomy-page .lab-note {
+    color: #c2cec6 !important;
+  }
+  body.anatomy-page .anatomy-section-head h2,
+  body.anatomy-page .body-detail h2,
+  body.anatomy-page .breath-lab h2,
+  body.anatomy-page .lab-info h2,
+  body.anatomy-page .anatomy-source-subtitle,
+  body.anatomy-page .body-figure-head strong,
+  body.anatomy-page .lab-controls label {
+    color: #edf2ee !important;
+  }
+  body.anatomy-page .body-figure-head span { color: #c2cec6 !important; }
+  body.anatomy-page .body-detail .detail-kicker,
+  body.anatomy-page .body-detail h3,
+  body.anatomy-page .body-detail .detail-link {
+    color: #e6b2a7 !important;
+  }
+  body.anatomy-page .model-tab,
+  body.anatomy-page .organ-chip,
+  body.anatomy-page .lab-btn {
+    color: #e5ece7 !important;
+    background-color: #202c26 !important;
+    border-color: #53665b !important;
+  }
+  body.anatomy-page .model-tab[aria-pressed="true"],
+  body.anatomy-page .organ-chip[aria-pressed="true"],
+  body.anatomy-page .lab-btn[aria-pressed="true"],
+  body.anatomy-page .lab-btn.primary {
+    color: #14221b !important;
+    background-color: #a8cbbb !important;
+    border-color: #a8cbbb !important;
+  }
+  body.anatomy-page .lab-tag { color: #d3e2d8 !important; }
+  body.anatomy-page .lab-readout { color: #d2ded6 !important; }
+  body.anatomy-page .anatomy-labels text,
+  body.anatomy-page .anatomy-svg text,
+  body.anatomy-page .side-svg text { fill: #e0e9e2; }
+  body.anatomy-page .anatomy-labels .label-en { fill: #c2cec6 !important; }
 }
-@media(max-width:600px){
+@media (max-width: 600px) {
+  body.anatomy-page .lab-hero .anatomy-hero-lede,
   body.anatomy-page .lab-hero .mo-wh__text,
-  body.anatomy-page .lab-hero [data-moment="word-highlight"]{
-    font-size:16px;
-    line-height:1.8;
+  body.anatomy-page .lab-hero [data-moment="word-highlight"] {
+    font-size: 16px;
+    line-height: 1.8;
   }
 }
