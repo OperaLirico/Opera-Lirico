@@ -44,6 +44,9 @@ let academyDateOnly = false;
 let installPrompt = null;
 
 let opportunities = [];
+let opportunityTypeFilter = 'all';
+let opportunityVoiceFilter = 'all';
+let opportunitySearch = '';
 
 function esc(text=''){return String(text).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 /* Public-facing excerpts retain their source record unchanged while omitting precise street numbers and postcodes. */
@@ -428,7 +431,7 @@ function publishedOpportunity(record){
   let imageUrl='',imageSourceUrl='';
   if(imageAllowed){try{const parsed=new URL(imageCandidate);if(parsed.protocol==='https:')imageUrl=parsed.href;}catch(error){}}
   try{const source=new URL(record.image_source_url||'');if(['https:','http:'].includes(source.protocol))imageSourceUrl=source.href;}catch(error){}
-  return {title:record.title_zh||record.title,originalTitle:record.title_zh?record.title:'',category:categories[record.opportunity_type]||'声乐机会',place:record.location||'地点以公告为准',deadline,summary:details.join('；')||'详情请以主办方公告为准。',url:record.announcement_url,applicationUrl:record.application_url,officialPdfUrl:record.official_pdf_url,source:record.source_name,imageUrl,imageSourceUrl,imageAlt:record.image_alt_zh||((record.title_zh||record.title)+' 官方图片')};
+  return {title:record.title_zh||record.title,originalTitle:record.title_zh?record.title:'',category:categories[record.opportunity_type]||'声乐机会',type:record.opportunity_type,voiceTypes:record.voice_types||[],verifiedAt:record.last_verified_at||record.checked_at,place:record.location||'地点以公告为准',deadline,summary:details.join('；')||'详情请以主办方公告为准。',url:record.announcement_url,applicationUrl:record.application_url,officialPdfUrl:record.official_pdf_url,source:record.source_name,imageUrl,imageSourceUrl,imageAlt:record.image_alt_zh||((record.title_zh||record.title)+' 官方图片')};
 }
 function renderCalls(){
   const now=Date.now();
@@ -439,6 +442,8 @@ function renderCalls(){
     return {
       title:`${c.city} · ${c.school}`,
       category:'学院报名中',
+      type:'conservatory_admission',
+      voiceTypes:[],
       place:c.city,
       deadline:`${iso}T23:59:00+01:00`,
       summary:(c.zh&&((c.zh.d||[])[0]||(c.zh.x||[])[0]))||(c.deadline_lines||[])[0]||'',
@@ -449,10 +454,22 @@ function renderCalls(){
   const verified=opportunities.map(publishedOpportunity).filter(Boolean);
   const merged=[...derived,...verified].sort((a,b)=>new Date(a.deadline)-new Date(b.deadline));
   const current=merged.filter(o=>new Date(o.deadline).getTime()>=now);
+  const query=normalizeSearch(opportunitySearch);
+  const filtered=current.filter(o=>{
+    const typeMatch=opportunityTypeFilter==='all'||o.type===opportunityTypeFilter;
+    const voiceMatch=opportunityVoiceFilter==='all'||(o.voiceTypes||[]).includes(opportunityVoiceFilter);
+    const haystack=normalizeSearch([o.title,o.originalTitle,o.place,o.source,o.category].filter(Boolean).join(' '));
+    return typeMatch&&voiceMatch&&(!query||haystack.includes(query));
+  });
   const pill=$('#opportunityCount');
-  if(pill)pill.textContent=`${current.length} 项开放报名`;
+  if(pill)pill.textContent=filtered.length===current.length?`${current.length} 项开放报名`:`${filtered.length} / ${current.length} 项匹配`;
   const box=$('#opportunities');
-  if(box)box.innerHTML=current.length?current.map(o=>`<article class="opportunity-card">${o.imageUrl?'<figure class="opportunity-media"><img class="opportunity-poster" src="'+esc(o.imageUrl)+'" alt="'+esc(o.imageAlt)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">'+(o.imageSourceUrl?'<figcaption><a href="'+esc(o.imageSourceUrl)+'" target="_blank" rel="noopener noreferrer">图片来源 ↗</a></figcaption>':'')+'</figure>':''}<div class="card-top"><span class="badge">${esc(o.category)}</span><span class="deadline">报名截止：${formatDate(o.deadline)}${countdown(String(o.deadline).slice(0,10))}</span></div><h3>${esc(o.title)}</h3>${o.originalTitle?`<p class="opportunity-original">${esc(o.originalTitle)}</p>`:'' }<p>${esc(humanText(o.summary))}</p><div class="card-meta"><span>⌖ ${esc(o.place)}</span><span>${esc(o.source)}</span></div><a class="card-link" href="${esc(o.url)}" target="_blank" rel="noopener">查看主办方公告 <span>↗</span></a>${o.applicationUrl?`<a class="card-link" href="${esc(o.applicationUrl)}" target="_blank" rel="noopener">在线申请 <span>↗</span></a>`:'' }${o.officialPdfUrl?`<a class="card-link" href="${esc(o.officialPdfUrl)}" target="_blank" rel="noopener">下载官方简章 PDF <span>↗</span></a>`:''}</article>`).join(''):'<div class="empty">现在没有确认在招的项目。可以先看考试那栏，挑几个能提前准备的。</div>';
+  if(box)box.innerHTML=filtered.length?filtered.map(o=>{
+    const verifiedAt=o.verifiedAt?Date.parse(o.verifiedAt):NaN;
+    const isStale=Number.isFinite(verifiedAt)&&now-verifiedAt>7*24*60*60*1000;
+    const verificationNote=Number.isFinite(verifiedAt)?'<p class="opportunity-verified">最近核验：'+esc(formatDate(o.verifiedAt))+(isStale?' · 建议再次核对官方公告':'')+'</p>':'';
+    return `<article class="opportunity-card">${o.imageUrl?'<figure class="opportunity-media"><img class="opportunity-poster" src="'+esc(o.imageUrl)+'" alt="'+esc(o.imageAlt)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">'+(o.imageSourceUrl?'<figcaption><a href="'+esc(o.imageSourceUrl)+'" target="_blank" rel="noopener noreferrer">图片来源 ↗</a></figcaption>':'')+'</figure>':''}<div class="card-top"><span class="badge">${esc(o.category)}</span><span class="deadline">报名截止：${formatDate(o.deadline)}${countdown(String(o.deadline).slice(0,10))}</span></div><h3>${esc(o.title)}</h3>${o.originalTitle?`<p class="opportunity-original">${esc(o.originalTitle)}</p>`:'' }<p>${esc(humanText(o.summary))}</p><div class="card-meta"><span>⌖ ${esc(o.place)}</span><span>${esc(o.source)}</span></div>${verificationNote}<a class="card-link" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">查看主办方公告 <span>↗</span></a>${o.applicationUrl?`<a class="card-link" href="${esc(o.applicationUrl)}" target="_blank" rel="noopener noreferrer">在线申请 <span>↗</span></a>`:'' }${o.officialPdfUrl?`<a class="card-link" href="${esc(o.officialPdfUrl)}" target="_blank" rel="noopener noreferrer">下载官方简章 PDF <span>↗</span></a>`:''}</article>`;
+  }).join(''):'<div class="empty">'+(current.length?'没有符合这些筛选条件的项目，请调整声部、类型或关键词。':'现在没有确认在招的项目。可以先看考试那栏，挑几个能提前准备的。')+'</div>';
   renderTiles();
 }
 
@@ -805,6 +822,12 @@ function bindPanelLinks(){
 }
 bindPanelLinks();
 $('#refreshButton').addEventListener('click',()=>{loadConservatori();loadRepertoire();});
+const opportunityTypeSelect=$('#opportunityTypeFilter');
+if(opportunityTypeSelect)opportunityTypeSelect.addEventListener('change',event=>{opportunityTypeFilter=event.target.value;renderCalls();});
+const opportunityVoiceSelect=$('#opportunityVoiceFilter');
+if(opportunityVoiceSelect)opportunityVoiceSelect.addEventListener('change',event=>{opportunityVoiceFilter=event.target.value;renderCalls();});
+const opportunitySearchInput=$('#opportunitySearch');
+if(opportunitySearchInput)opportunitySearchInput.addEventListener('input',event=>{opportunitySearch=event.target.value;renderCalls();});
 const europeInput=$('#europeSearchInput');
 if(europeInput)europeInput.addEventListener('input',event=>{europeQuery=event.target.value;renderEuropeInstitutions();});
 const europeSelect=$('#europeCountryFilter');
