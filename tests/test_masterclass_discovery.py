@@ -116,10 +116,13 @@ class MasterclassDiscoveryTests(unittest.TestCase):
         self.assertIsNone(candidate)
 
     def test_future_date_filter_rejects_expired_and_accepts_upcoming_dates(self):
-        self.assertFalse(has_future_date("10 Novembre 2026"))
-        self.assertTrue(has_future_date("30 Dicembre 2026"))
-        self.assertTrue(has_future_date("January 7, 2027"))
-        self.assertFalse(has_future_date("October 1, 2026"))
+        reference_day = date(2026, 11, 15)
+        self.assertFalse(has_future_date("10 Novembre 2026", today=reference_day))
+        self.assertTrue(has_future_date("30 Novembre 2026", today=reference_day))
+        self.assertTrue(has_future_date("January 7, 2027", today=reference_day))
+        self.assertFalse(has_future_date("October 1, 2026", today=reference_day))
+        self.assertFalse(has_future_date("15 Novembre 2026", today=reference_day))
+        self.assertTrue(has_future_date("16 Novembre 2026", today=reference_day))
 
     def test_canonical_url_removes_fragment(self):
         self.assertEqual(
