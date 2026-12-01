@@ -1,19 +1,19 @@
 {
-  "generated_at": "2026-11-11T11:04:33+01:00",
+  "generated_at": "2026-12-01T12:07:53+01:00",
   "tool": "Poppler pdfsig",
   "manifest_path": ".github/audits/pdf-integrity-manifest.json",
-  "manifest_sha256": "916c395fc737ac01ebf8e1276968f2818dd6cbb8cf30c7b4c210402253e6ac73",
-  "file_count": 8,
+  "manifest_sha256": "f014c28a62500de74ad1a03db3420c0a3f371a23cce6ec8a697ebe3744609179",
+  "file_count": 6,
   "inspection_error_count": 0,
   "inconclusive_inspection_count": 0,
-  "signature_present_file_count": 2,
-  "no_signature_detected_file_count": 6,
-  "signature_count": 3,
-  "cryptographically_valid_signature_count": 2,
+  "signature_present_file_count": 1,
+  "no_signature_detected_file_count": 5,
+  "signature_count": 1,
+  "cryptographically_valid_signature_count": 0,
   "invalid_signature_count": 1,
   "inconclusive_signature_count": 0,
   "trusted_certificate_count": 0,
-  "untrusted_or_unknown_certificate_count": 2,
+  "untrusted_or_unknown_certificate_count": 0,
   "publisher_identity_verified_count": 0,
   "important_limitation": "Signature presence, cryptographic integrity and certificate trust are separate. No certificate subject is mapped to an official institution; publisher identity remains not_verified.",
   "files": [
@@ -21,17 +21,6 @@
       "local_path": "data/pdfs/4-bando-di-ammissione-a.a.-2026-2027.pdf",
       "source_url": "https://consbo.it/wp-content/uploads/2026/03/Bando-di-ammissione-a.a.-2026-2027.pdf",
       "manifest_sha256": "99f2b3c65f714cfd7c28b2e16f44414e680b8ba1314a03d88b9286f1f9df7b0d",
-      "manifest_integrity_status": "valid_pdf_bytes",
-      "publisher_identity_status": "not_verified",
-      "inspection_status": "success_no_signature",
-      "return_code": 2,
-      "signature_presence": "not_detected",
-      "signatures": []
-    },
-    {
-      "local_path": "data/pdfs/11-allegato-a-bando-afam030.pdf",
-      "source_url": "https://www.consme.it/images/bandi_e_graduatorie/2026_2027/ALLEGATO%20A%20BANDO%20AFAM030.pdf",
-      "manifest_sha256": "291c23409e1a450e8210ce2d0d9deb57581744ba3048921ff0a26f51cd47f98a",
       "manifest_integrity_status": "valid_pdf_bytes",
       "publisher_identity_status": "not_verified",
       "inspection_status": "success_no_signature",
@@ -61,46 +50,6 @@
           "signature_validation_text": "Digest Mismatch.",
           "certificate_trust_status": "not_reported",
           "certificate_validation_text": null,
-          "publisher_identity_status": "not_verified"
-        }
-      ]
-    },
-    {
-      "local_path": "data/pdfs/52-061126-121739-bando200oreaa20262027signed.pdf",
-      "source_url": "https://consvi.it/public/061126-121739-bando200oreaa20262027signed.pdf",
-      "manifest_sha256": "83a423a72c1a506ee14f6b6fb2e25d451dca6c06dbe4e110ec6b1ef6637911cc",
-      "manifest_integrity_status": "valid_pdf_bytes",
-      "publisher_identity_status": "not_verified",
-      "inspection_status": "success",
-      "return_code": 0,
-      "signature_presence": "present",
-      "signatures": [
-        {
-          "signature_number": 1,
-          "field_name": "Signature1",
-          "signer_common_name": "Stefano Lorenzetti",
-          "signer_distinguished_name": "dnQualifier=WSREF-78947754410846,CN=Stefano Lorenzetti,serialNumber=TINIT-LRNSFN60E12D612J,givenName=Stefano,SN=Lorenzetti,C=IT",
-          "signing_time": "Nov 06 2026 09:49:13",
-          "hash_algorithm": "SHA-256",
-          "signature_type": "ETSI.CAdES.detached",
-          "signature_integrity_status": "valid",
-          "signature_validation_text": "Signature is Valid.",
-          "certificate_trust_status": "untrusted_or_unknown",
-          "certificate_validation_text": "Certificate issuer is unknown.",
-          "publisher_identity_status": "not_verified"
-        },
-        {
-          "signature_number": 2,
-          "field_name": "Signature2",
-          "signer_common_name": "Conservatorio di Musica Arrigo Pedrollo di Vicenza",
-          "signer_distinguished_name": "dnQualifier=WSREF-76884142356384,CN=Conservatorio di Musica Arrigo Pedrollo di Vicenza,OU=CONTA' SAN DOMENICO 33,OU=36100 - VICENZA,OID.2.5.4.97=VATIT-95002760247,O=Conservatorio di Musica Arrigo Pedrollo di Vicenza,C=IT",
-          "signing_time": "Nov 06 2026 11:00:28",
-          "hash_algorithm": "SHA-256",
-          "signature_type": "ETSI.CAdES.detached",
-          "signature_integrity_status": "valid",
-          "signature_validation_text": "Signature is Valid.",
-          "certificate_trust_status": "untrusted_or_unknown",
-          "certificate_validation_text": "Certificate issuer is unknown.",
           "publisher_identity_status": "not_verified"
         }
       ]
