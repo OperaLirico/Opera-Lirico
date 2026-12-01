@@ -23,7 +23,7 @@ class MasterclassUnderlineTests(unittest.TestCase):
         self.assertIn('border-bottom:0!important', PAGE)
 
     def test_homepage_masterclass_tile_has_no_underline_in_all_link_states(self):
-        self.assertIn('styles.css?v=ux19', HOME)
+        self.assertIn('styles.css?v=ux20', HOME)
         self.assertIn('taste-home.css?v=1', HOME)
         clean_css = (ROOT / 'assets' / 'opera-clean.css').read_text(encoding="utf-8")
         self.assertIn('.home-card-grid .tile', clean_css)
