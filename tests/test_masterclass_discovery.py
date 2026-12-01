@@ -1,6 +1,6 @@
 import json
 import unittest
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 
 from discover_masterclasses import canonical_url, has_future_date, is_already_published, make_candidate, preserve_review_state, slug
