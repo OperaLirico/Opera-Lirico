@@ -8,7 +8,7 @@ HOME = (ROOT / "index.html").read_text(encoding="utf-8")
 
 class MasterclassUnderlineTests(unittest.TestCase):
     def test_page_uses_versioned_stylesheet_and_scoped_page_class(self):
-        self.assertIn('styles.css?v=ux17', PAGE)
+        self.assertRegex(PAGE, r"href=[\"\']styles\.css\?v=[^\"\']+[\"\']")
         self.assertIn('<body class="master-page">', PAGE)
 
     def test_masterclass_page_hides_past_events_without_an_end_date(self):
