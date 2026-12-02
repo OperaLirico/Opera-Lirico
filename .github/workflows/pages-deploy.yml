@@ -34,6 +34,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
+    # Daily source refresh already deploys its own generated public-data snapshot.
+    # Avoid a second Pages deployment for that same bot commit.
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]' || !contains(github.event.head_commit.message, 'Refresh official source snapshots and quality audits')
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
