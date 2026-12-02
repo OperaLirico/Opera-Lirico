@@ -36,6 +36,9 @@ jobs:
 
             // Production-only alerts. PR quality-gate failures remain visible
             // on their PR and are not emailed as production incidents.
+            const PR_ONLY = new Set(["Source quality tests"]);
+            core.info(`PR-only quality-gate failures are intentionally excluded from production alerts: ${PR_ONLY.size}.`);
+
             const CRITICAL = new Set([
               "Daily source refresh",
               "Deploy GitHub Pages",
