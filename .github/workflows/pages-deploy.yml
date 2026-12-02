@@ -10,6 +10,16 @@ on:
       - "skills/**"
       - ".agents/**"
       - "**/*.md"
+      # Internal automation state and review queues do not change the public site.
+      - ".github/**"
+      - "data/repertoire_candidates.json"
+      - "data/masterclass_candidates.json"
+      - "data/source_candidates.json"
+      - "data/sources.json"
+      - "data/sources_extra.json"
+      - "data/source_fetch_policies.json"
+      - "data/conservatori_extra.json"
+      - "data/europe_institutions.json"
   workflow_dispatch:
 permissions:
   actions: read
@@ -24,6 +34,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
+    # Daily source refresh already deploys its own generated public-data snapshot.
+    # Avoid a second Pages deployment for that same bot commit.
+    if: github.event_name != 'push' || github.actor != 'github-actions[bot]' || !contains(github.event.head_commit.message, 'Refresh official source snapshots and quality audits')
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

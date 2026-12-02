@@ -13,6 +13,7 @@ class WorkflowSeparationTests(unittest.TestCase):
         self.assertIn('"scrape_sources.py"', workflow)
         self.assertNotIn('"app.js"', workflow)
         self.assertNotIn('"data/**"', workflow)
+        # The daily refresh deploys its generated snapshot; Pages handles other site changes.
         self.assertIn("pages: write", workflow)
         self.assertIn("upload-pages-artifact", workflow)
         self.assertIn("group: github-pages-deploy", workflow)
@@ -27,6 +28,9 @@ class WorkflowSeparationTests(unittest.TestCase):
         self.assertIn('"skills/**"', workflow)
         self.assertIn('".agents/**"', workflow)
         self.assertIn('"**/*.md"', workflow)
+        self.assertIn('".github/**"', workflow)
+        self.assertIn('"data/repertoire_candidates.json"', workflow)
+        self.assertIn('"data/masterclass_candidates.json"', workflow)
         self.assertIn("group: github-pages-deploy", workflow)
         self.assertRegex(workflow, r"actions/deploy-pages@(?:v5|[0-9a-f]{40})(?: # v5)?")
         self.assertNotIn("scrape_sources.py", workflow)
