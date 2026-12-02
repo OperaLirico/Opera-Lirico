@@ -1,8 +1,7 @@
 name: Workflow failure digest
 
-# Replaces the previous per-run alert, which started once for every completion of
-# eight workflows and produced mostly empty runs.
-# Now it runs once a day and stays silent unless something actually failed.
+# One daily operational digest. Existing issue content is updated in place;
+# repeated comments are deliberately avoided because each comment emails watchers.
 
 on:
   schedule:
@@ -22,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Summarize failures from the last 24 hours
+      - name: Update the single operational failure record
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         with:
           script: |
@@ -34,82 +33,110 @@ jobs:
               per_page: 100
             });
             const runs = data.workflow_runs || [];
-            // Only operationally critical workflows are reported. Noisy or
-            // self-healing jobs (social drafts, coverage, pilots) would turn this
-            // log into a place people stop reading, which is worse than silence.
+
+            // Production-only alerts. PR quality-gate failures remain visible
+            // on their PR and are not emailed as production incidents.
             const CRITICAL = new Set([
               "Daily source refresh",
               "Deploy GitHub Pages",
               "Deploy private operations dashboard",
               "Discover masterclasses",
-              "Source quality tests",
               "System health check",
               "KV backup",
               "Analytics watchdog",
             ]);
-            const failed = runs.filter(run => run.conclusion === "failure" && CRITICAL.has(run.name));
-            const ignored = runs.filter(run => run.conclusion === "failure" && !CRITICAL.has(run.name)).length;
-            core.info(`Runs in the last 24h: ${runs.length}. Critical failures: ${failed.length}. Non-critical failures left to self-heal: ${ignored}.`);
 
-            // Silent when everything is green: no issue, no comment, no notification.
-            if (failed.length === 0) {
-              core.info("No failures in the last 24 hours; nothing to report.");
-              return;
+            // One latest completed result per workflow avoids reporting an
+            // earlier failed attempt when a later run has already recovered.
+            const latestByWorkflow = new Map();
+            for (const run of runs
+              .filter(item => item.status === "completed")
+              .sort((a, b) => new Date(a.created_at) - new Date(b.created_at))) {
+              latestByWorkflow.set(run.workflow_id, run);
             }
+            const failed = [...latestByWorkflow.values()].filter(run =>
+              run.conclusion === "failure" &&
+              CRITICAL.has(run.name) &&
+              run.head_branch === "main" &&
+              new Date(run.created_at).getTime() >= Date.now() - 24 * 60 * 60 * 1000
+            );
 
-            const MAX_DETAIL = 10;
-            const lines = [];
-            for (const run of failed.slice(0, MAX_DETAIL)) {
-              let stepLine = "";
-              try {
-                const jobs = await github.rest.actions.listJobsForWorkflowRun({
-                  owner: context.repo.owner,
-                  repo: context.repo.repo,
-                  run_id: run.id,
-                  per_page: 100
-                });
-                // Report step names only. Never copy raw job logs into an issue: logs may contain secrets.
-                const failedSteps = (jobs.data.jobs || [])
-                  .filter(job => job.conclusion === "failure")
-                  .flatMap(job => (job.steps || [])
-                    .filter(step => step.conclusion === "failure")
-                    .map(step => String(step.name || "Unnamed step").replace(/[\r\n`]/g, " ").slice(0, 120)));
-                if (failedSteps.length) {
-                  stepLine = `\n  - Failed step(s): ${failedSteps.map(name => `\`${name}\``).join(", ")}`;
-                }
-              } catch (error) {
-                stepLine = "";
-              }
-              lines.push(`- **${run.name}** \u00b7 [#${run.run_number}](${run.html_url}) \u00b7 \`${run.head_branch || "unknown"}\` \u00b7 ${run.event}${stepLine}`);
-            }
-
-            const title = "Opera Lirico \u2014 automation failure log";
-            const body = [
-              "",
-              `### Daily failure digest (${new Date().toISOString().slice(0, 10)})`,
-              `- Failures in the last 24 hours: **${failed.length}** of ${runs.length} runs`,
-              failed.length > MAX_DETAIL ? `- Showing the most recent ${MAX_DETAIL}; open the Actions tab for the rest` : "",
-              "",
-              lines.join("\n"),
-              "",
-              "This issue is an alert log only. Review the linked run before changing production data or rerunning the workflow."
-            ].filter(Boolean).join("\n");
-
+            const title = "Opera Lirico — automation failure log";
             const { data: issues } = await github.rest.issues.listForRepo({
               owner: context.repo.owner,
               repo: context.repo.repo,
               state: "open",
               per_page: 100
             });
-            const existing = issues.find(issue => !issue.pull_request && issue.title === title);
+            const existing = issues.find(issue =>
+              !issue.pull_request && issue.title === title
+            );
+
+            if (failed.length === 0) {
+              core.info("No unresolved critical production failures in the latest 24-hour window.");
+              if (existing) {
+                const body = [
+                  "## OperaLab automation status",
+                  "",
+                  `- Checked: ${new Date().toISOString()}`,
+                  "- Current state: no unresolved critical production workflow failures in the last 24 hours.",
+                  "- This record is updated in place; no daily comment or repeat email is generated.",
+                ].join("\n");
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: existing.number,
+                  body
+                });
+              }
+              return;
+            }
+
+            const lines = [];
+            for (const run of failed.slice(0, 10)) {
+              let stepLine = "";
+              try {
+                const { data: jobs } = await github.rest.actions.listJobsForWorkflowRun({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  run_id: run.id,
+                  per_page: 100
+                });
+                const failedSteps = (jobs.jobs || [])
+                  .filter(job => job.conclusion === "failure")
+                  .flatMap(job => (job.steps || [])
+                    .filter(step => step.conclusion === "failure")
+                    .map(step => String(step.name || "Unnamed step").replace(/[\r\n`]/g, " ").slice(0, 120)));
+                if (failedSteps.length) {
+                  stepLine = `\n  - Failed step(s): ${failedSteps.join(", ")}`;
+                }
+              } catch (error) {
+                stepLine = "";
+              }
+              lines.push(`- **${run.name}** · [#${run.run_number}](${run.html_url}) · ${run.event}${stepLine}`);
+            }
+
+            const body = [
+              "## OperaLab automation failure digest",
+              "",
+              `- Checked: ${new Date().toISOString()}`,
+              `- Unresolved critical workflows: **${failed.length}**`,
+              "",
+              ...lines,
+              "",
+              "Only the latest completed main-branch run per critical workflow is listed.",
+              "Review the linked run before changing production data or rerunning a workflow.",
+              "This issue is updated in place; it does not receive a new comment for every daily check."
+            ].join("\n");
+
             if (existing) {
-              await github.rest.issues.createComment({
+              await github.rest.issues.update({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 issue_number: existing.number,
                 body
               });
-              core.info(`Added daily digest to issue #${existing.number}`);
+              core.info(`Updated the existing failure record #${existing.number} without adding a notification-producing comment.`);
             } else {
               const { data: issue } = await github.rest.issues.create({
                 owner: context.repo.owner,
@@ -117,5 +144,5 @@ jobs:
                 title,
                 body
               });
-              core.info(`Created failure log issue #${issue.number}`);
+              core.info(`Created the single failure record #${issue.number}.`);
             }
