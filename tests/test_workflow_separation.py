@@ -13,9 +13,10 @@ class WorkflowSeparationTests(unittest.TestCase):
         self.assertIn('"scrape_sources.py"', workflow)
         self.assertNotIn('"app.js"', workflow)
         self.assertNotIn('"data/**"', workflow)
-        self.assertIn("pages: write", workflow)
-        self.assertIn("upload-pages-artifact", workflow)
-        self.assertIn("group: github-pages-deploy", workflow)
+        # Data refresh owns data collection; the single Pages workflow owns deployment.
+        self.assertNotIn("pages: write", workflow)
+        self.assertNotIn("upload-pages-artifact", workflow)
+        self.assertNotIn("actions/deploy-pages", workflow)
 
     def test_pages_deploy_handles_site_content_without_running_scrapers(self):
         workflow = (ROOT / ".github/workflows/pages-deploy.yml").read_text(encoding="utf-8")
@@ -27,6 +28,9 @@ class WorkflowSeparationTests(unittest.TestCase):
         self.assertIn('"skills/**"', workflow)
         self.assertIn('".agents/**"', workflow)
         self.assertIn('"**/*.md"', workflow)
+        self.assertIn('".github/**"', workflow)
+        self.assertIn('"data/repertoire_candidates.json"', workflow)
+        self.assertIn('"data/masterclass_candidates.json"', workflow)
         self.assertIn("group: github-pages-deploy", workflow)
         self.assertRegex(workflow, r"actions/deploy-pages@(?:v5|[0-9a-f]{40})(?: # v5)?")
         self.assertNotIn("scrape_sources.py", workflow)
