@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-13",
+  "updated_at": "2026-12-03",
   "policy": "Discovery only. These pages are leads, not automatic approval. Every opportunity must be verified against the original organizer before publication.",
   "sources": [
     {
@@ -93,6 +93,36 @@
       "publisher_status": "official",
       "source_type": "organizer",
       "title_hint": "Accademia d'Arte Lirica Osimo 2026–2027 masterclass programme and applications"
+    },
+    {
+      "id": "liricamente-canto-corsi",
+      "name": "Liricamente — Masterclass e corsi di canto",
+      "url": "https://www.liricamente.it/modulo-bando-concorsi-audizioni-masterclass-corsi.asp",
+      "publisher_status": "third_party",
+      "source_type": "discovery_directory",
+      "title_hint": "Masterclass, corsi di canto, audizioni e concorsi in Italia"
+    },
+    {
+      "id": "opera-auditions-italy",
+      "name": "OperaAuditions — Italy",
+      "url": "https://operaauditions.com/competitions/italy",
+      "publisher_status": "third_party",
+      "source_type": "discovery_directory",
+      "title_hint": "Opera singing competitions and auditions in Italy"
+    },
+    {
+      "id": "anfols-foundations",
+      "name": "ANFOLS — Fondazioni lirico-sinfoniche",
+      "url": "https://www.anfols.it/fondazioni-lirico-sinfoniche/",
+      "publisher_status": "official",
+      "source_type": "institution_directory"
+    },
+    {
+      "id": "fials-lyric-institutions",
+      "name": "FIALS — Istituzioni lirico-orchestrali",
+      "url": "https://www.fials.org/it/documenti-e-risorse/fondazioni-lirico-sinfoniche/",
+      "publisher_status": "third_party",
+      "source_type": "institution_directory"
     }
   ]
 }
