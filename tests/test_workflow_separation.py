@@ -13,10 +13,10 @@ class WorkflowSeparationTests(unittest.TestCase):
         self.assertIn('"scrape_sources.py"', workflow)
         self.assertNotIn('"app.js"', workflow)
         self.assertNotIn('"data/**"', workflow)
-        # Data refresh owns data collection; the single Pages workflow owns deployment.
-        self.assertNotIn("pages: write", workflow)
-        self.assertNotIn("upload-pages-artifact", workflow)
-        self.assertNotIn("actions/deploy-pages", workflow)
+        # The daily refresh deploys its generated snapshot; Pages handles other site changes.
+        self.assertIn("pages: write", workflow)
+        self.assertIn("upload-pages-artifact", workflow)
+        self.assertIn("group: github-pages-deploy", workflow)
 
     def test_pages_deploy_handles_site_content_without_running_scrapers(self):
         workflow = (ROOT / ".github/workflows/pages-deploy.yml").read_text(encoding="utf-8")
