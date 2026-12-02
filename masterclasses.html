@@ -71,6 +71,49 @@
 .master-link-primary:hover,.master-link-primary:focus-visible{background:var(--brand-2)!important}
 .master-empty{grid-column:1/-1;padding:30px;border:1px dashed var(--line);border-radius:14px;color:var(--ink-soft);text-align:center;line-height:1.8}
 @media(max-width:620px){.master-wrap{padding:26px 16px 54px}.master-head{padding:23px 20px}.master-card{padding:20px}.master-card h2{font-size:20px}.master-verified{margin-left:0}.master-source{flex-wrap:wrap}.master-fact{grid-template-columns:70px minmax(0,1fr)}}
+
+/* OperaLab wine visual system: readable on mobile and consistent with the homepage */
+body.master-page{
+  --ink:#231b19;--ink-soft:#584a46;--paper:#f8f2e9;--paper-2:#fffcf6;
+  --line:#e2d6c5;--brand:#5b2230;--brand-2:#7a3040;
+  --gold:#8d6430;--gold-soft:#c19553;
+}
+body.master-page .master-head{
+  background:radial-gradient(ellipse at 90% 10%,rgba(193,149,83,.16),transparent 42%),linear-gradient(135deg,rgba(91,34,48,.055),rgba(255,252,246,.96));
+}
+body.master-page .master-intro-note{background:rgba(91,34,48,.06)}
+body.master-page .master-intro-note strong,
+body.master-page .master-kind,
+body.master-page .master-date,
+body.master-page .master-card-icon,
+body.master-page .master-fee,
+body.master-page .master-link,
+body.master-page .master-back{color:#5b2230}
+body.master-page .master-date{background:rgba(91,34,48,.075);border-color:rgba(91,34,48,.18)}
+body.master-page .master-card-icon{background:#f4e9dc}
+body.master-page .master-description,
+body.master-page .master-fact dt,
+body.master-page .master-fact dd,
+body.master-page .master-original,
+body.master-page .master-checked,
+body.master-page .master-empty{color:#584a46}
+body.master-page .master-verified{color:#5b2230}
+body.master-page .master-card:before{background:linear-gradient(180deg,#c19553,#5b2230)}
+body.master-page .master-link-primary,
+body.master-page .master-hero-cta{background:#5b2230!important;border-color:#5b2230!important;color:#fff!important}
+body.master-page .master-link-primary:hover,
+body.master-page .master-hero-cta:hover{background:#7a3040!important;border-color:#7a3040!important}
+body.master-page .master-link:not(.master-link-primary){border-color:#e2d6c5!important;background:#fffcf6;color:#5b2230!important}
+body.master-page .master-link:not(.master-link-primary):hover{background:#5b2230!important;color:#fff!important}
+@media(max-width:620px){
+  body.master-page .master-kind,body.master-page .master-date,
+  body.master-page .master-description,body.master-page .master-fact dt,
+  body.master-page .master-fact dd,body.master-page .master-original,
+  body.master-page .master-checked,body.master-page .master-verified,
+  body.master-page .master-source{font-size:12px}
+  body.master-page .master-card h2{color:#5b2230}
+}
+
 </style>
 <link rel="stylesheet" href="taste-interior.css?v=1">
 <link rel="stylesheet" href="assets/motion/motion.css">
