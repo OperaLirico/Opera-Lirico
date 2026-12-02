@@ -76,8 +76,9 @@ def clean(value: str) -> str:
     return re.sub(r"\s+", " ", value or "").strip()
 
 
-def has_future_date(value: str) -> bool:
-    today = datetime.now(ZoneInfo("Europe/Rome")).date()
+def has_future_date(value: str, today: date | None = None) -> bool:
+    # Optional reference date keeps tests deterministic; production uses Rome local date.
+    today = today or datetime.now(ZoneInfo("Europe/Rome")).date()
     for day, month, year in NUMERIC_DATE_RE.findall(value):
         try:
             if date(int(year), int(month), int(day)) >= today:

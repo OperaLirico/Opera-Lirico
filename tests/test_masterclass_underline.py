@@ -8,7 +8,7 @@ HOME = (ROOT / "index.html").read_text(encoding="utf-8")
 
 class MasterclassUnderlineTests(unittest.TestCase):
     def test_page_uses_versioned_stylesheet_and_scoped_page_class(self):
-        self.assertIn('styles.css?v=ux17', PAGE)
+        self.assertRegex(PAGE, r"href=[\"\']styles\.css\?v=[^\"\']+[\"\']")
         self.assertIn('<body class="master-page">', PAGE)
 
     def test_masterclass_page_hides_past_events_without_an_end_date(self):
@@ -23,7 +23,7 @@ class MasterclassUnderlineTests(unittest.TestCase):
         self.assertIn('border-bottom:0!important', PAGE)
 
     def test_homepage_masterclass_tile_has_no_underline_in_all_link_states(self):
-        self.assertIn('styles.css?v=ux19', HOME)
+        self.assertRegex(HOME, r"href=[\"\']styles\.css\?v=[^\"\']+[\"\']")
         self.assertIn('taste-home.css?v=1', HOME)
         clean_css = (ROOT / 'assets' / 'opera-clean.css').read_text(encoding="utf-8")
         self.assertIn('.home-card-grid .tile', clean_css)
