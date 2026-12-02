@@ -1,13 +1,11 @@
 name: Self-heal failed automations
 
-# L4 layer 2 (part 1): the digest only reports failures; this workflow retries
-# them. Only scheduled production jobs are in scope, each run is retried at most
-# twice, and the job never touches itself. A retry is cheap; a silent week of
-# stale data is not.
+# Retry only likely transient failures from scheduled production jobs.
+# Deterministic tests, configuration errors, and PR checks are never retried.
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "17 */2 * * *"
   workflow_dispatch:
 
 permissions:
@@ -23,25 +21,53 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Retry failed scheduled workflows within the last 6 hours
+      - name: Retry eligible transient failures once
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         with:
           script: |
-            const WINDOW_HOURS = 6;
-            const MAX_ATTEMPTS = 3;      // original run + 2 automatic retries
-            const MAX_RERUNS_PER_SWEEP = 4;
-            const SAFE = new Set([
-              "System health check",
-              "Daily source refresh",
-              "Discover masterclasses",
-              "Generate social content drafts",
-              "KV backup",
-              "Weekly source coverage",
-              "Weekly source discovery",
-              "Weekly email digest (draft only)",
-              "Analytics watchdog",
-              "Deploy private operations dashboard",
-            ]);
+            const WINDOW_HOURS = 2;
+            const MAX_ATTEMPTS = 2; // original run + one retry
+            const MAX_RERUNS_PER_SWEEP = 2;
+
+            // A workflow may be retried only when its failed step is known to
+            // involve a transient network, dependency, or artifact operation.
+            // Test suites and deterministic validation steps are intentionally
+            // absent: rerunning them only creates more noise.
+            const RETRYABLE_STEPS = {
+              "Daily source refresh": new Set([
+                "Install scraping dependencies",
+                "Scrape public source pages",
+                "Refresh discovered audition sources",
+                "Scrape conservatory admission pages",
+                "Mirror the official bando PDFs into the site",
+              ]),
+              "Discover masterclasses": new Set([
+                "Install dependencies",
+                "Refresh and safely save review queue",
+              ]),
+              "KV backup": new Set([
+                "Export and encrypt KV data",
+                "Upload encrypted backup",
+                "Retry encrypted backup upload",
+                "Download uploaded backup for restore verification",
+                "Verify uploaded backup decrypts and passes payload checks",
+              ]),
+              "Weekly source coverage": new Set([
+                "Install scraping dependencies",
+                "Run all coverage batches and persist checkpoints",
+              ]),
+              "Weekly source discovery": new Set([
+                "Install scraping dependencies",
+                "Discover Italian conservatories",
+                "Discover European music institutions",
+                "Discover and screen audition source candidates",
+                "Save source registry refresh and pending candidates",
+              ]),
+              "Generate social content drafts": new Set([
+                "Install image renderer and CJK fonts",
+                "Upload drafts to the private operations dashboard",
+              ]),
+            };
 
             const since = new Date(Date.now() - WINDOW_HOURS * 60 * 60 * 1000).toISOString();
             const { data } = await github.rest.actions.listWorkflowRunsForRepo({
@@ -51,22 +77,50 @@ jobs:
               per_page: 100,
             });
 
-            const failed = (data.workflow_runs || []).filter(run =>
-              run.conclusion === "failure" && SAFE.has(run.name)
+            // Inspect only the latest completed run for each workflow. A later
+            // success means the workflow has already recovered.
+            const latestByWorkflow = new Map();
+            for (const run of (data.workflow_runs || [])
+              .filter(item => item.status === "completed")
+              .sort((a, b) => new Date(a.created_at) - new Date(b.created_at))) {
+              latestByWorkflow.set(run.workflow_id, run);
+            }
+
+            const candidates = [...latestByWorkflow.values()].filter(run =>
+              run.conclusion === "failure" &&
+              run.event === "schedule" &&
+              run.head_branch === "main" &&
+              RETRYABLE_STEPS[run.name] &&
+              (run.run_attempt || 1) < MAX_ATTEMPTS
             );
-            core.info(`Failures in the last ${WINDOW_HOURS}h: ${failed.length}.`);
 
             const lines = [];
             let rerun = 0;
-            for (const run of failed) {
+            for (const run of candidates) {
               if (rerun >= MAX_RERUNS_PER_SWEEP) {
-                lines.push(`- skipped **${run.name}** #${run.run_number}: sweep budget reached`);
+                lines.push(`- skipped **${run.name}** #${run.run_number}: sweep limit reached`);
                 continue;
               }
-              if ((run.run_attempt || 1) >= MAX_ATTEMPTS) {
-                lines.push(`- gave up on **${run.name}** #${run.run_number}: attempt ${run.run_attempt} already`);
+
+              const { data: jobs } = await github.rest.actions.listJobsForWorkflowRun({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                run_id: run.id,
+                per_page: 100,
+              });
+              const failedSteps = (jobs.jobs || [])
+                .filter(job => job.conclusion === "failure")
+                .flatMap(job => (job.steps || [])
+                  .filter(step => step.conclusion === "failure")
+                  .map(step => step.name));
+
+              const allowed = RETRYABLE_STEPS[run.name];
+              const eligible = failedSteps.length > 0 && failedSteps.every(name => allowed.has(name));
+              if (!eligible) {
+                lines.push(`- no retry for **${run.name}** #${run.run_number}: failed step is a test, validation, or non-retryable operation (${failedSteps.join(", ") || "no step detail"})`);
                 continue;
               }
+
               try {
                 await github.rest.actions.reRunWorkflowFailedJobs({
                   owner: context.repo.owner,
@@ -74,19 +128,20 @@ jobs:
                   run_id: run.id,
                 });
                 rerun += 1;
-                lines.push(`- re-ran **${run.name}** #${run.run_number} (attempt ${run.run_attempt || 1} → ${(run.run_attempt || 1) + 1})`);
+                lines.push(`- retried **${run.name}** #${run.run_number} once after eligible transient step failure`);
               } catch (error) {
-                lines.push(`- could not re-run **${run.name}** #${run.run_number}: ${String(error.message || error).slice(0, 120)}`);
+                lines.push(`- retry request failed for **${run.name}** #${run.run_number}: ${String(error.message || error).slice(0, 120)}`);
               }
             }
 
             const summary = [
-              `## Self-heal sweep`,
-              `- Failures found: **${failed.length}**`,
-              `- Re-run attempts: **${rerun}**`,
-              lines.length ? lines.join("\n") : "- Nothing to heal.",
+              "## Self-heal sweep",
+              `- Lookback: ${WINDOW_HOURS} hours`,
+              `- Eligible retries started: **${rerun}**`,
+              lines.length ? lines.join("\n") : "- No eligible transient failures.",
               "",
-              "Retries are capped at two per run; anything still red lands in the daily failure-digest issue.",
+              "- At most one retry per scheduled run.",
+              "- Test failures, PR runs, configuration errors, and non-retryable steps are not retried.",
             ].join("\n");
             await core.summary.addRaw(summary).write();
             core.info(summary);
