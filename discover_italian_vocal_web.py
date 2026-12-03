@@ -146,10 +146,14 @@ def parse_feed(xml_text: str, region: str, query_label: str, discovered_at: str)
         if INSTRUMENTAL_ONLY_RE.search(combined_text) and not EXPLICIT_VOICE_RE.search(combined_text):
             continue
         category, publisher_type = classify(title, description, source_url)
+        event_region, region_confidence = resolve_region(title, description)
         items.append({
             "title": title,
             "description": description[:1200],
-            "region": region,
+            "region": event_region,
+            "region_confidence": region_confidence,
+            "query_region": region,
+            "query_regions": [region],
             "category": category,
             "publisher_name": source_name,
             "publisher_url": source_url,
@@ -203,6 +207,7 @@ def merge_leads(existing: list[dict], incoming: list[dict]) -> tuple[list[dict],
             item["first_discovered_at"] = previous.get("first_discovered_at", previous.get("discovered_at"))
             item["last_seen_at"] = item["discovered_at"]
             item["query_regions"] = sorted(set(previous.get("query_regions", [previous.get("query_region", "Italia")]) + item.get("query_regions", [])))
+            item["discovery_queries"] = sorted(set(previous.get("discovery_queries", [previous.get("discovery_query", "")]) + item.get("discovery_queries", [])))
             if previous.get("region") != "unverified" and item.get("region") == "unverified":
                 item["region"] = previous["region"]
                 item["region_confidence"] = previous.get("region_confidence", "title_or_description_match")
