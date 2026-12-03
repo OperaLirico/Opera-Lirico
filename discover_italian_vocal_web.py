@@ -19,10 +19,12 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "data" / "italy_discovery_leads.json"
+SEED_FILE = ROOT / "data" / "italian_conservatory_seeds.json"
 BASE_URL = "https://news.google.com/rss/search"
 TIMEOUT = 25
 DELAY_SECONDS = 1.0
 REGION_BATCH_SIZE = 7
+INSTITUTION_BATCH_SIZE = 4
 MAX_LEADS = 2500
 
 REGIONS = [
@@ -75,7 +77,7 @@ VOCAL_RE = re.compile(
 )
 EXPLICIT_VOICE_RE = re.compile(
     r"canto|cantant|soprano|mezzosoprano|contralto|tenore|baritono|basso|"
-    r"vocal|voice|opera singer|cantante liric", re.I,
+    r"vocal|voice|opera singer|cantante liric|opera studio|accademia lirica", re.I,
 )
 INSTRUMENTAL_ONLY_RE = re.compile(
     r"violino|violin|viola(?!ce)|violoncello|cello|pianoforte|piano|flauto|"
@@ -83,7 +85,12 @@ INSTRUMENTAL_ONLY_RE = re.compile(
 )
 MASTERCLASS_RE = re.compile(r"master.?class|corso di canto|perfezionamento|vocal course|voice intensive", re.I)
 AUDITION_RE = re.compile(r"audizion|audition|casting|selezion|concorso|competition|open call", re.I)
-SOCIAL_HOST_RE = re.compile(r"(^|\.)instagram\.com$|(^|\.)facebook\.com$|(^|\.)tiktok\.com$", re.I)
+SOCIAL_HOST_RE = re.compile(r"(^|\\.)instagram\\.com$|(^|\\.)facebook\\.com$|(^|\\.)tiktok\\.com$", re.I)
+BROADCAST_TV_RE = re.compile(
+    r"x\\s*factor|italia['’]s got talent|the voice (?:of italy|italia)|"
+    r"talent show|reality show|audizioni televisive|xfactorrewatch",
+    re.I,
+)
 
 
 def now_iso() -> str:
@@ -142,6 +149,11 @@ def parse_feed(xml_text: str, region: str, query_label: str, discovered_at: str)
         published = clean(node.findtext("pubDate", default=""))
         combined_text = f"{title} {description}"
         if not title or not article_url or not VOCAL_RE.search(combined_text):
+            continue
+        # Exclude entertainment-show clips and generic hearings misread as singer auditions.
+        if BROADCAST_TV_RE.search(combined_text):
+            continue
+        if AUDITION_RE.search(combined_text) and not EXPLICIT_VOICE_RE.search(combined_text):
             continue
         # A generic masterclass label must not pull in instrumental-only courses.
         if INSTRUMENTAL_ONLY_RE.search(combined_text) and not EXPLICIT_VOICE_RE.search(combined_text):
@@ -245,13 +257,43 @@ def select_region_batch(start_index: int, batch_size: int = REGION_BATCH_SIZE) -
     return [REGIONS[(start + offset) % len(REGIONS)] for offset in range(count)]
 
 
+def load_institution_seeds() -> list[dict]:
+    try:
+        data = json.loads(SEED_FILE.read_text(encoding="utf-8"))
+        institutions = data.get("institutions")
+        if not isinstance(institutions, list) or not institutions:
+            raise ValueError("institutions must be a non-empty list")
+        if any(not row.get("name") or not row.get("region") or not row.get("official_website") for row in institutions):
+            raise ValueError("each institution needs name, region and official_website")
+        return institutions
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        raise RuntimeError(f"Invalid official institution seed file: {SEED_FILE}: {exc}") from exc
+
+
+def select_institution_batch(start_index: int, batch_size: int = INSTITUTION_BATCH_SIZE) -> list[dict]:
+    institutions = load_institution_seeds()
+    if batch_size < 1:
+        raise ValueError("batch_size must be positive")
+    start = start_index % len(institutions)
+    count = min(batch_size, len(institutions) - start)
+    return institutions[start:start + count]
+
+
 def run_discovery() -> dict:
     discovered_at = now_iso()
     data = load_output()
     start_index = int(data.get("next_region_index", 0) or 0)
     selected_regions = select_region_batch(start_index)
     next_region_index = (start_index + len(selected_regions)) % len(REGIONS)
+    institution_seeds = load_institution_seeds()
+    institution_start = int(data.get("next_institution_index", 0) or 0)
+    selected_institutions = select_institution_batch(institution_start)
+    next_institution_index = (institution_start + len(selected_institutions)) % len(institution_seeds)
     queries = [(region, f"{VOCAL_TERMS} {region} Italia", f"region:{region}") for region in selected_regions]
+    for institution in selected_institutions:
+        domain = host_of(institution["official_website"])
+        query = f'site:{domain} ("canto" OR "scuola di canto" OR "masterclass" OR "audizioni" OR "ammissioni")'
+        queries.append((institution["region"], query, f'institution:{institution["name"]}'))
     queries.extend([
         ("Italia", NATIONAL_TERMS, "national:vocal-opportunities"),
         ("Italia", SOCIAL_TERMS, "social:public-instagram-index"),
@@ -275,6 +317,9 @@ def run_discovery() -> dict:
         "regions_queried": len(selected_regions),
         "regions_selected": selected_regions,
         "next_region_index": next_region_index,
+        "institutions_queried": len(selected_institutions),
+        "institution_names_queried": [row["name"] for row in selected_institutions],
+        "next_institution_index": next_institution_index,
         "leads_seen": len(incoming),
         "new_leads": added,
         "query_errors": errors,
@@ -285,6 +330,7 @@ def run_discovery() -> dict:
         "updated_at": now_iso(),
         "regions": REGIONS,
         "next_region_index": next_region_index,
+        "next_institution_index": next_institution_index,
         "items": merged,
     })
     data["runs"] = ([run] + data.get("runs", []))[:90]
