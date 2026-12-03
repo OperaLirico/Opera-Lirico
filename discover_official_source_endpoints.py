@@ -8,7 +8,7 @@ crawl arbitrary site paths or auto-publish content.
 from __future__ import annotations
 
 import argparse
-from datetime import datetime
+from datetime import datetime, timedelta
 from html.parser import HTMLParser
 import json
 import re
@@ -26,7 +26,7 @@ CONSERVATORY_FILE = ROOT / "data" / "italian_conservatory_seeds.json"
 NETWORK_FILE = ROOT / "data" / "italian_music_network_seeds.json"
 OUTPUT = ROOT / "data" / "italy_official_source_endpoints.json"
 USER_AGENT = "OperaLab-OfficialSourceMonitor/1.0"
-BATCH_SIZE = 4
+BATCH_SIZE = 6
 REQUEST_DELAY = 0.3
 TIMEOUT = 8
 MAX_SITEMAPS_PER_SOURCE = 2
@@ -285,15 +285,59 @@ def merge_results(existing: list[dict], incoming: list[dict]) -> list[dict]:
     return sorted(by_url.values(), key=lambda row: row.get("last_seen_at", ""), reverse=True)[:10000]
 
 
+def source_check_interval_hours(source: dict) -> int:
+    """Adapt refresh frequency to source health and signal density."""
+    status = source.get("scan_status", "ok")
+    if status == "blocked_by_robots":
+        return 24 * 30
+    if status == "robots_unavailable" or status == "error" or source.get("errors"):
+        return 24
+    if source.get("rss_feeds"):
+        return 24
+    if source.get("candidate_page_count", len(source.get("candidate_pages", []))) > 0:
+        return 48
+    if source.get("sitemap_status") == "found":
+        return 72
+    return 24 * 7
+
+
+def parse_datetime(value: str, fallback_tz) -> datetime | None:
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(value)
+        return parsed if parsed.tzinfo else parsed.replace(tzinfo=fallback_tz)
+    except (TypeError, ValueError):
+        return None
+
+
+def select_due_sources(
+    sources: list[dict],
+    source_state: dict[str, dict],
+    now: datetime,
+    limit: int = BATCH_SIZE,
+) -> list[dict]:
+    due: list[tuple[datetime, str, dict]] = []
+    oldest = datetime.min.replace(tzinfo=now.tzinfo)
+    for source in sources:
+        previous = source_state.get(source["domain"], {})
+        next_check = parse_datetime(previous.get("next_check_at", ""), now.tzinfo)
+        if next_check is None or next_check <= now:
+            due.append((next_check or oldest, source["domain"], source))
+    due.sort(key=lambda row: (row[0], row[1]))
+    return [row[2] for row in due[:max(0, limit)]]
+
+
 def run_monitor() -> dict:
     sources = load_sources()
     data = {"schema_version": 1, "sources": [], "items": [], "runs": []}
     if OUTPUT.exists():
         data = json.loads(OUTPUT.read_text(encoding="utf-8"))
     source_state = {row.get("domain"): row for row in data.get("sources", []) if row.get("domain")}
-    start = int(data.get("next_source_index", 0) or 0) % max(1, len(sources))
-    selected = [sources[(start + offset) % len(sources)] for offset in range(min(BATCH_SIZE, len(sources)))]
-    checked_at = now_iso()
+    checked_dt = datetime.now(ZoneInfo("Europe/Rome"))
+    checked_at = checked_dt.isoformat(timespec="seconds")
+    due_sources = select_due_sources(sources, source_state, checked_dt, limit=len(sources))
+    selected = due_sources[:BATCH_SIZE]
     incoming = []
     for index, source in enumerate(selected):
         try:
@@ -307,11 +351,15 @@ def run_monitor() -> dict:
         if index < len(selected) - 1:
             time.sleep(REQUEST_DELAY)
     for result in incoming:
+        interval_hours = source_check_interval_hours(result)
+        result["check_interval_hours"] = interval_hours
+        result["next_check_at"] = (checked_dt + timedelta(hours=interval_hours)).isoformat(timespec="seconds")
         source_state[result["domain"]] = result
     items = merge_results(data.get("items", []), incoming)
     run = {
         "started_at": checked_at,
         "sources_available": len(sources),
+        "due_sources_available": len(due_sources),
         "sources_checked": len(selected),
         "domains_checked": [row["domain"] for row in selected],
         "sitemaps_found": sum(row.get("sitemap_status") == "found" for row in incoming),
@@ -324,7 +372,7 @@ def run_monitor() -> dict:
         "schema_version": 1,
         "updated_at": now_iso(),
         "source_count": len(sources),
-        "next_source_index": (start + len(selected)) % max(1, len(sources)),
+        "next_source_index": (int(data.get("next_source_index", 0) or 0) + len(selected)) % max(1, len(sources)),
         "sources": sorted(source_state.values(), key=lambda row: row["domain"]),
         "items": items,
     })
