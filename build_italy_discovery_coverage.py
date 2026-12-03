@@ -61,11 +61,20 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
             for row in institutions + network_orgs
             if website_domain(row)
         }
+        regional_aiam_profiles = [
+            row for row in network_orgs
+            if row.get("directory_profile_url") and "AIAM" in (row.get("directories") or [row.get("directory")])
+        ]
         region_rows.append({
             "region": region,
             "mur_institution_seeds": len(institutions),
             "music_network_seeds": len(network_orgs),
             "aiam_member_seeds": sum(has_directory(row, "AIAM") for row in network_orgs),
+            "aiam_member_profiles_available": len(regional_aiam_profiles),
+            "aiam_member_profiles_scanned": sum(row.get("website_discovery_status") == "scanned" for row in regional_aiam_profiles),
+            "aiam_member_profiles_pending": sum(row.get("website_discovery_status") not in {"scanned", "no_profile", "robots_blocked"} for row in regional_aiam_profiles),
+            "aiam_website_candidates": sum(len(row.get("website_candidates", [])) for row in regional_aiam_profiles),
+            "aiam_official_websites_verified": sum(row.get("official_website_status") == "verified_from_AIAM_profile" for row in regional_aiam_profiles),
             "agis_atit_seeds": sum(has_directory(row, "AGIS_ATIT") for row in network_orgs),
             "confederazione_lirica_seeds": sum(has_directory(row, "Confederazione Lirica") for row in network_orgs),
             "official_website_seeds": len(regional_official_domains),
@@ -108,6 +117,14 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
             "mur_institution_seeds": len(conservatories),
             "music_network_seeds": len(organizations),
             "aiam_member_seeds": sum("AIAM" in (row.get("directories") or [row.get("directory")]) for row in organizations),
+            "aiam_member_profiles_available": sum(bool(row.get("directory_profile_url")) for row in organizations),
+            "aiam_member_profiles_scanned": sum(row.get("website_discovery_status") == "scanned" for row in organizations),
+            "aiam_member_profiles_pending": sum(
+                bool(row.get("directory_profile_url")) and row.get("website_discovery_status") not in {"scanned", "no_profile", "robots_blocked"}
+                for row in organizations
+            ),
+            "aiam_website_candidates": sum(len(row.get("website_candidates", [])) for row in organizations),
+            "aiam_official_websites_verified": sum(row.get("official_website_status") == "verified_from_AIAM_profile" for row in organizations),
             "agis_atit_seeds": sum("AGIS_ATIT" in (row.get("directories") or [row.get("directory")]) for row in organizations),
             "confederazione_lirica_seeds": sum("Confederazione Lirica" in (row.get("directories") or [row.get("directory")]) for row in organizations),
             "official_website_seeds": len({
