@@ -161,6 +161,7 @@ function renderDiscoveryCoverage(data){
   ["已审核页面",summary.official_pages_reviewed,"程序已成功读取"],
   ["潜在声乐机会",summary.official_vocal_opportunity_candidates,"仍需人工核验"],
   ["待提取 PDF 链接",summary.official_pdf_link_candidates,"从官方公告页发现"],
+  ["关联声乐公告",summary.official_related_announcement_candidates,"从官方页面正文链接中发现"],
   ["AIAM 资料页已检查",summary.aiam_member_profiles_scanned,"共 "+fmt(summary.aiam_member_profiles_available)+" 个资料页；待检查 "+fmt(summary.aiam_member_profiles_pending)],
   ["识别到报名截止日",summary.official_pages_with_application_deadline,"已区分报名截止与活动日期"],
   ["识别到活动日期",summary.official_pages_with_classified_event_dates,"来自官方页面日期语义分析"],
@@ -178,7 +179,7 @@ function renderDiscoveryCoverage(data){
   ["大区","region"],["学院","mur_institution_seeds"],["机构种子","music_network_seeds"],
   ["监控官网","official_sites_monitored"],["候选页面","official_candidate_pages"],
   ["已审核","official_pages_reviewed"],["PDF待提取","official_pdf_link_candidates"],
-  ["潜在机会","official_vocal_opportunity_candidates"],["含报名截止日","official_pages_with_application_deadline"],
+  ["关联公告","official_related_announcement_candidates"],["潜在机会","official_vocal_opportunity_candidates"],["含报名截止日","official_pages_with_application_deadline"],
   ["含活动日期","official_pages_with_classified_event_dates"],["已定位线索","located_discovery_leads"]
  ];
  const thead=document.createElement("thead"),headRow=document.createElement("tr");
