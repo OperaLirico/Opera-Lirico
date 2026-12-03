@@ -17,7 +17,7 @@ class ItalyDiscoveryCoverageTests(unittest.TestCase):
                 {"name": "A", "region": "Veneto", "official_website": "https://a.example/"},
                 {"name": "B", "region": "Veneto", "official_website": "https://b.example/"},
             ]}), encoding="utf-8")
-            network.write_text(json.dumps({"organizations": [
+            network.write_text(json.dumps({"aiam_directory_refresh": {"status": "success", "last_success_at": "2026-12-03T10:00:00+01:00"}, "organizations": [
                 {"name": "C", "region": "Umbria", "directory": "AIAM", "directory_profile_url": "https://www.aiam-musica.it/socio/c", "website_discovery_status": "scanned", "website_candidates": [{"url": "https://c.example/"}]},
                 {"name": "D", "region": "Veneto", "directory": "AGIS_ATIT", "official_website": "https://example.it"},
             ]}), encoding="utf-8")
@@ -65,7 +65,9 @@ class ItalyDiscoveryCoverageTests(unittest.TestCase):
             }), encoding="utf-8")
             p.write_text(json.dumps({"pages": [
                 {"regions": ["Veneto"], "fetch_status": "ok",
-                 "classification": "potential_vocal_opportunity", "extraction_status": "pdf_text"},
+                 "classification": "potential_vocal_opportunity", "extraction_status": "pdf_text",
+                 "application_deadline_candidates": ["2027-01-15"],
+                 "classified_event_date_candidates": ["2027-02-20"]},
                 {"regions": ["Veneto"], "fetch_status": "ok",
                  "classification": "not_vocal", "extraction_status": "pdf_no_text_requires_ocr"},
             ]}), encoding="utf-8")
@@ -80,6 +82,9 @@ class ItalyDiscoveryCoverageTests(unittest.TestCase):
         self.assertEqual(veneto["official_pdf_pages_extracted"], 1)
         self.assertEqual(veneto["official_pdf_needs_ocr"], 1)
         self.assertEqual(report["national_summary"]["official_sites_discovered"], 1)
+        self.assertEqual(report["national_summary"]["official_pages_with_application_deadline"], 1)
+        self.assertEqual(report["national_summary"]["official_pages_with_classified_event_dates"], 1)
+        self.assertEqual(report["national_summary"]["aiam_directory_refresh_status"], "success")
         self.assertEqual(report["national_summary"]["official_vocal_opportunity_candidates"], 1)
 
     def test_empty_lead_queue_is_supported(self):
