@@ -119,14 +119,14 @@ def parse_aiam_directory(html: str) -> list[dict]:
 def merge_members(existing: list[dict], discovered: list[dict]) -> list[dict]:
     merged: dict[tuple[str, str], dict] = {}
     for row in existing:
-        key = (re.sub(r"\\W+", "", row.get("name", "").casefold()), row.get("region", ""))
+        key = (re.sub(r"\W+", "", row.get("name", "").casefold()), row.get("region", ""))
         if key[0]:
             item = dict(row)
             item["directories"] = sorted(set(item.get("directories", []) + ([item["directory"]] if item.get("directory") else [])))
             item["source_directory_urls"] = sorted(set(item.get("source_directory_urls", []) + ([item["source_directory_url"]] if item.get("source_directory_url") else [])))
             merged[key] = item
     for row in discovered:
-        key = (re.sub(r"\\W+", "", row["name"].casefold()), row["region"])
+        key = (re.sub(r"\W+", "", row["name"].casefold()), row["region"])
         prior = merged.get(key, {})
         item = {**prior, **row}
         directories = set(prior.get("directories", [])) | set(row.get("directories", []))
