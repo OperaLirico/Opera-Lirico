@@ -1,5 +1,5 @@
 import unittest
-from discover_italian_vocal_web import (REGIONS, classify, load_institution_seeds, merge_leads, parse_feed, resolve_region, select_institution_batch)
+from discover_italian_vocal_web import (REGIONS, classify, load_institution_seeds, merge_leads, parse_feed, resolve_region, select_institution_batch, freshness_status)
 
 
 class ItalianVocalDiscoveryTests(unittest.TestCase):
@@ -68,6 +68,22 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
         self.assertEqual(rows[0]["query_region"], "Umbria")
         self.assertEqual(rows[0]["review_status"], "pending_source_verification")
         self.assertEqual(rows[0]["publication_status"], "not_publishable")
+
+    def test_institution_course_catalogue_page_is_not_mislabelled_as_an_opportunity(self):
+        xml = """<rss><channel><item>
+          <title>Canto Jazz - Conservatorio Alfredo Casella</title>
+          <link>https://consaq.it/canto-jazz</link>
+          <description>Descrizione del corso di canto jazz.</description>
+          <source url="https://www.consaq.it/">Conservatorio Casella</source>
+        </item></channel></rss>"""
+        rows = parse_feed(xml, "Abruzzo", "institution:Conservatorio Casella", "now")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["category"], "institutional_vocal_reference")
+
+    def test_source_date_is_marked_stale_or_recent(self):
+        self.assertEqual(freshness_status("Tue, 01 Dec 2026 10:00:00 GMT"), "recent")
+        self.assertEqual(freshness_status("Tue, 01 Dec 2020 10:00:00 GMT"), "stale")
+        self.assertEqual(freshness_status(""), "unknown")
 
     def test_parse_feed_rejects_reality_tv_auditions_even_if_voice_terms_appear(self):
         xml = """<rss><channel><item>
