@@ -7,13 +7,14 @@ It deliberately stores leads separately from the production opportunity database
 from __future__ import annotations
 
 import argparse
+from email.utils import parsedate_to_datetime
 import json
 import re
 import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -85,6 +86,7 @@ INSTRUMENTAL_ONLY_RE = re.compile(
 )
 MASTERCLASS_RE = re.compile(r"master.?class|corso di canto|perfezionamento|vocal course|voice intensive", re.I)
 AUDITION_RE = re.compile(r"audizion|audition|casting|selezion|concorso|competition|open call", re.I)
+OPPORTUNITY_SIGNAL_RE = re.compile(r"bando|ammission|iscrizion|audizion|audition|casting|selezion|concorso|competition|open call|master.?class|borsa|premio|graduatoria|prova di ammissione|esame di ammissione", re.I)
 SOCIAL_HOST_RE = re.compile(r"(^|\.)instagram\.com$|(^|\.)facebook\.com$|(^|\.)tiktok\.com$", re.I)
 BROADCAST_TV_RE = re.compile(
     r"x\s*factor|italia['’]s got talent|the voice (?:of italy|italia)|"
@@ -136,6 +138,19 @@ def classify(title: str, description: str, source_url: str) -> tuple[str, str]:
     return "vocal_opportunity_or_event", publisher_type
 
 
+def freshness_status(published_at: str) -> str:
+    if not published_at:
+        return "unknown"
+    try:
+        published = parsedate_to_datetime(published_at)
+        if published.tzinfo is None:
+            published = published.replace(tzinfo=timezone.utc)
+        age = datetime.now(timezone.utc) - published.astimezone(timezone.utc)
+        return "stale" if age > timedelta(days=365) else "recent"
+    except (TypeError, ValueError, OverflowError):
+        return "unknown"
+
+
 def parse_feed(xml_text: str, region: str, query_label: str, discovered_at: str) -> list[dict]:
     root = ET.fromstring(xml_text)
     items: list[dict] = []
@@ -159,6 +174,8 @@ def parse_feed(xml_text: str, region: str, query_label: str, discovered_at: str)
         if INSTRUMENTAL_ONLY_RE.search(combined_text) and not EXPLICIT_VOICE_RE.search(combined_text):
             continue
         category, publisher_type = classify(title, description, source_url)
+        if query_label.startswith("institution:") and not OPPORTUNITY_SIGNAL_RE.search(combined_text):
+            category = "institutional_vocal_reference"
         event_region, region_confidence = resolve_region(title, description)
         items.append({
             "title": title,
@@ -174,6 +191,7 @@ def parse_feed(xml_text: str, region: str, query_label: str, discovered_at: str)
             "publisher_type": publisher_type,
             "article_url": article_url,
             "published_at_source": published,
+            "freshness_status": freshness_status(published),
             "discovered_at": discovered_at,
             "discovered_by": "google_news_rss",
             "discovery_query": query_label,
