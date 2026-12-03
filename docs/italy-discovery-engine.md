@@ -86,3 +86,17 @@ Duplicate records now retain the full set of discovery query labels as well as q
 The rolling-365-day query run completed successfully: 17 queries, 7 regions, 4 MUR institution domains, 4 AIAM/opera-network organizations, 170 feed entries, 5 new unique leads and zero provider errors. All 23 focused discovery tests passed.
 
 The queue now contains 534 unique article URLs. Audit results: zero duplicate URLs, zero invalid region values, zero missing required fields, and all 534 records remain pending source verification / not publishable. Source publication freshness: 214 recent and 320 stale. Event-date extraction found 31 records with explicit date candidates: 29 marked `past_dates_only`, 2 `contains_future_date`, and 503 `unknown`. These date labels are only review hints; a past date in a snippet does not prove an application deadline has passed, and unknown does not mean the event has no date.
+
+## Regional coverage snapshot (2026-12-03)
+
+The discovery workflow now builds `data/italy_discovery_coverage.json` after each discovery run using `build_italy_discovery_coverage.py`. The report has one row for each of the 20 Italian regions and separates:
+- MUR public conservatory seed counts;
+- curated AIAM / opera-network seed counts;
+- leads whose event location was actually resolved to that region;
+- institutional-reference leads versus opportunity candidates;
+- leads with unverified locations;
+- publisher-domain distribution, review states, publication states and source freshness.
+
+The report deliberately does not convert seed counts into a percentage of all Italian organizations, nor does it call located search leads verified opportunities. A region with a seed is not necessarily fully monitored, and a lead with an unverified location is not necessarily irrelevant. The snapshot is a measurement baseline for future source discovery and monitoring, not a completeness certificate.
+
+The workflow runs the two dependency-free regression suites for the Italian vocal discovery parser and coverage report. It does not run the entire repository test suite in this workflow because unrelated test modules require optional packages (including lxml and Scrapling) that are not installed in this lightweight job.
