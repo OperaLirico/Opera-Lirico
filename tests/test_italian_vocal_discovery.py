@@ -1,5 +1,5 @@
 import unittest
-from discover_italian_vocal_web import REGIONS, classify, merge_leads, parse_feed
+from discover_italian_vocal_web import REGIONS, classify, merge_leads, parse_feed, resolve_region
 
 
 class ItalianVocalDiscoveryTests(unittest.TestCase):
@@ -8,6 +8,11 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
         self.assertIn("Umbria", REGIONS)
         self.assertIn("Sicilia", REGIONS)
         self.assertIn("Valle d'Aosta", REGIONS)
+
+    def test_region_is_inferred_from_event_not_search_query(self):
+        self.assertEqual(resolve_region("Masterclass a Chieti", "")[0], "Abruzzo")
+        self.assertEqual(resolve_region("Concorso lirico nelle Marche", "")[0], "Marche")
+        self.assertEqual(resolve_region("Masterclass online", "")[0], "unverified")
 
     def test_parse_feed_keeps_social_media_as_unverified_lead(self):
         xml = """<?xml version="1.0"?>
@@ -22,6 +27,8 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["category"], "masterclass")
         self.assertEqual(rows[0]["publisher_type"], "social_media")
+        self.assertEqual(rows[0]["region"], "Umbria")
+        self.assertEqual(rows[0]["query_region"], "Umbria")
         self.assertEqual(rows[0]["review_status"], "pending_source_verification")
         self.assertEqual(rows[0]["publication_status"], "not_publishable")
 
@@ -34,25 +41,34 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
         </item></channel></rss>"""
         self.assertEqual(parse_feed(xml, "Lazio", "test", "now"), [])
 
-    def test_merge_preserves_manual_review_state(self):
+    def test_merge_preserves_manual_review_state_and_query_regions(self):
         old = [{
             "article_url": "https://example.org/event",
             "review_status": "verified",
             "publication_status": "published",
             "review_notes": "Checked against organizer",
             "discovered_at": "old",
+            "query_region": "Veneto",
+            "query_regions": ["Veneto"],
+            "region": "unverified",
         }]
         fresh = [{
             "article_url": "https://example.org/event",
             "review_status": "pending_source_verification",
             "publication_status": "not_publishable",
             "discovered_at": "new",
+            "query_region": "Marche",
+            "query_regions": ["Marche"],
+            "region": "Marche",
+            "region_confidence": "title_or_description_match",
         }]
         merged, added = merge_leads(old, fresh)
         self.assertEqual(added, 0)
         self.assertEqual(merged[0]["review_status"], "verified")
         self.assertEqual(merged[0]["publication_status"], "published")
         self.assertEqual(merged[0]["review_notes"], "Checked against organizer")
+        self.assertEqual(merged[0]["query_regions"], ["Marche", "Veneto"])
+        self.assertEqual(merged[0]["region"], "Marche")
 
     def test_classifies_auditions_separately(self):
         category, _ = classify("Audizioni per cantanti lirici", "", "https://theatre.example")
