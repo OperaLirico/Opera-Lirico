@@ -29,6 +29,13 @@ BATCH_SIZE = 10
 TIMEOUT = 5
 MAX_BYTES = 1_000_000
 REQUEST_DELAY = 0.25
+PUBLIC_EMAIL_DOMAINS = {
+    "gmail.com", "googlemail.com", "hotmail.com", "outlook.com", "live.com",
+    "live.it", "yahoo.com", "yahoo.it", "libero.it", "virgilio.it", "alice.it",
+    "tin.it", "tiscali.it", "fastwebnet.it", "icloud.com", "me.com", "aol.com",
+    "proton.me", "protonmail.com", "pec.it", "aruba.it",
+}
+EMAIL_DOMAIN_RE = re.compile(r"[A-Z0-9._%+-]+@([A-Z0-9.-]+\.[A-Z]{2,})", re.I)
 SOCIAL_HOSTS = {
     "facebook.com", "instagram.com", "linkedin.com", "youtube.com", "youtu.be",
     "x.com", "twitter.com", "tiktok.com", "threads.net", "t.me", "wa.me",
@@ -99,7 +106,24 @@ def extract_profile_links(html: str, profile_url: str) -> dict:
                 socials.append(href)
             continue
         if href not in {row["url"] for row in websites}:
-            websites.append({"url": href, "anchor_text": link["text"][:160]})
+            websites.append({
+                "url": href,
+                "anchor_text": link["text"][:160],
+                "discovery_basis": "member_profile_external_link",
+            })
+    existing_hosts = {host_of(row["url"]) for row in websites}
+    for match in EMAIL_DOMAIN_RE.finditer(html):
+        domain = match.group(1).casefold().removeprefix("www.")
+        if domain == profile_host or domain in PUBLIC_EMAIL_DOMAINS or domain in existing_hosts:
+            continue
+        if not re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}", domain):
+            continue
+        websites.append({
+            "url": "https://" + domain + "/",
+            "anchor_text": "机构联系邮箱域名",
+            "discovery_basis": "contact_email_domain",
+        })
+        existing_hosts.add(domain)
     return {"website_candidates": websites[:8], "social_profiles": socials[:8]}
 
 
@@ -246,7 +270,11 @@ def run_discovery(path: Path = NETWORK_FILE, html_by_url: dict[str, str] | None 
                     row["official_website"] = site_root(verification.get("final_url") or candidate["url"])
                     row["official_website_evidence_url"] = final_profile_url
                     row["official_website_verified_at"] = checked_at
-                    row["official_website_verification_method"] = "AIAM member profile link plus organization identity match"
+                    row["official_website_verification_method"] = (
+                        "AIAM profile contact email domain plus organization identity match"
+                        if candidate.get("discovery_basis") == "contact_email_domain"
+                        else "AIAM member profile link plus organization identity match"
+                    )
                     row["official_website_status"] = "verified_from_AIAM_profile"
                     verified_count += 1
                     break
