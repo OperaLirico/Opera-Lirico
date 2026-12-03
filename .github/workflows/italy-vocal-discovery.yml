@@ -39,6 +39,7 @@ jobs:
       - name: Search public web indexes across Italy
         run: python discover_italian_vocal_web.py
       - name: Save discovery leads without touching publication data
+        if: github.event_name != 'pull_request'
         shell: bash
         run: |
           set -euo pipefail
