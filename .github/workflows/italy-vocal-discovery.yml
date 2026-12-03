@@ -5,6 +5,7 @@ on:
     paths:
       - "discover_italian_vocal_web.py"
       - "data/italian_conservatory_seeds.json"
+      - "data/italian_music_network_seeds.json"
       - "tests/test_italian_vocal_discovery.py"
       - ".github/workflows/italy-vocal-discovery.yml"
   push:
@@ -38,7 +39,7 @@ jobs:
           python-version: "3.12"
       - name: Run discovery tests
         run: python -m unittest discover -s tests -p 'test_italian_vocal_discovery.py' -v
-      # Seven regions and four MUR-listed conservatory sites per run; the batches rotate independently.
+      # Seven regions, four MUR-listed conservatory sites and four music-network organizations per run; batches rotate independently.
       - name: Search public web indexes across Italy
         run: python discover_italian_vocal_web.py
       - name: Save discovery leads without touching publication data
