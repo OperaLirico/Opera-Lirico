@@ -1,6 +1,10 @@
 import unittest
+from datetime import datetime, timezone
 
-from discover_official_source_endpoints import parse_rss_links, parse_sitemap, parse_sitemap_records, relevant_pages
+from discover_official_source_endpoints import (
+    parse_rss_links, parse_sitemap, parse_sitemap_records, relevant_pages,
+    select_due_sources, source_check_interval_hours,
+)
 
 
 class OfficialSourceEndpointTests(unittest.TestCase):
@@ -42,6 +46,24 @@ class OfficialSourceEndpointTests(unittest.TestCase):
     def test_rss_autodiscovery_resolves_relative_urls(self):
         html = '<link rel="alternate" type="application/rss+xml" href="/feed.xml">'
         self.assertEqual(parse_rss_links(html, "https://example.it/"), ["https://example.it/feed.xml"])
+
+    def test_adaptive_source_intervals_reflect_activity_and_health(self):
+        self.assertEqual(source_check_interval_hours({"rss_feeds": ["https://example.it/feed.xml"]}), 24)
+        self.assertEqual(source_check_interval_hours({"candidate_page_count": 4}), 48)
+        self.assertEqual(source_check_interval_hours({"sitemap_status": "found"}), 72)
+        self.assertEqual(source_check_interval_hours({"scan_status": "error"}), 24)
+        self.assertEqual(source_check_interval_hours({"scan_status": "blocked_by_robots"}), 720)
+        self.assertEqual(source_check_interval_hours({}), 168)
+
+    def test_due_source_selection_skips_sources_not_yet_due(self):
+        now = datetime(2026, 12, 3, 12, tzinfo=timezone.utc)
+        sources = [{"domain": "a.example"}, {"domain": "b.example"}, {"domain": "c.example"}]
+        state = {
+            "a.example": {"next_check_at": "2026-12-02T12:00:00+00:00"},
+            "b.example": {"next_check_at": "2026-12-04T12:00:00+00:00"},
+        }
+        selected = select_due_sources(sources, state, now, limit=3)
+        self.assertEqual([row["domain"] for row in selected], ["c.example", "a.example"])
 
     def test_irrelevant_sitemap_urls_are_not_candidates(self):
         urls = ["https://example.it/privacy", "https://example.it/about-us"]
