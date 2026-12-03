@@ -1,0 +1,63 @@
+name: Italy-wide vocal discovery
+
+on:
+  pull_request:
+    paths:
+      - "discover_italian_vocal_web.py"
+      - "tests/test_italian_vocal_discovery.py"
+      - ".github/workflows/italy-vocal-discovery.yml"
+  push:
+    branches: [main]
+    paths:
+      - "discover_italian_vocal_web.py"
+      - "tests/test_italian_vocal_discovery.py"
+      - ".github/workflows/italy-vocal-discovery.yml"
+  schedule:
+    - cron: "15 5,13,21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: italy-wide-vocal-discovery
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Run discovery tests
+        run: python -m unittest discover -s tests -p 'test_italian_vocal_discovery.py' -v
+      - name: Search public web indexes across Italy
+        run: python discover_italian_vocal_web.py
+      - name: Save discovery leads without touching publication data
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git add data/italy_discovery_leads.json
+            if git diff --cached --quiet; then
+              echo "No discovery lead changes."
+              exit 0
+            fi
+            git commit -m 'Refresh Italy-wide vocal discovery leads'
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git reset --hard origin/main
+            sleep $((attempt * 3))
+          done
+          echo "::error::Could not persist discovery leads after 3 attempts."
+          exit 1

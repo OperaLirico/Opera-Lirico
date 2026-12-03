@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""Discover new Italian vocal-opportunity leads through public search-index RSS.
+
+This is a discovery layer, not a publisher-verification or auto-publication path.
+It deliberately stores leads separately from the production opportunity database.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent
+OUTPUT = ROOT / "data" / "italy_discovery_leads.json"
+BASE_URL = "https://news.google.com/rss/search"
+TIMEOUT = 25
+DELAY_SECONDS = 0.35
+MAX_LEADS = 2500
+
+REGIONS = [
+    "Abruzzo", "Basilicata", "Calabria", "Campania", "Emilia-Romagna",
+    "Friuli-Venezia Giulia", "Lazio", "Liguria", "Lombardia", "Marche",
+    "Molise", "Piemonte", "Puglia", "Sardegna", "Sicilia", "Toscana",
+    "Trentino-Alto Adige", "Umbria", "Valle d'Aosta", "Veneto",
+]
+VOCAL_TERMS = (
+    '"masterclass canto" OR "masterclass canto lirico" OR "corso di canto" '
+    'OR "canto lirico" OR "cantanti lirici" OR "audizione canto" '
+    'OR "audizioni cantanti" OR "giovani artisti" OR "opera studio" '
+    'OR "accademia lirica" OR "corso di perfezionamento"'
+)
+SOCIAL_TERMS = (
+    'site:instagram.com ("masterclass canto" OR "canto lirico" OR '
+    '"cantanti lirici" OR "audizioni" OR "opera studio") Italia'
+)
+NATIONAL_TERMS = (
+    '"masterclass canto lirico" OR "masterclass internazionale di canto" '
+    'OR "corso di perfezionamento vocale" OR "audizioni cantanti lirici" '
+    'OR "opera studio" OR "accademia lirica"'
+)
+VOCAL_RE = re.compile(
+    r"master.?class|canto|cantant|soprano|mezzosoprano|contralto|tenore|"
+    r"baritono|basso|vocal|voice|opera studio|accademia lirica|"
+    r"giovani artisti|audizion|audition|perfezionamento",
+    re.I,
+)
+EXPLICIT_VOICE_RE = re.compile(
+    r"canto|cantant|soprano|mezzosoprano|contralto|tenore|baritono|basso|"
+    r"vocal|voice|opera singer|cantante liric", re.I,
+)
+INSTRUMENTAL_ONLY_RE = re.compile(
+    r"violino|violin|viola(?!ce)|violoncello|cello|pianoforte|piano|flauto|"
+    r"clarinetto|oboe|fagotto|tromba|trombone|corno|arpa|chitarra|percussioni", re.I,
+)
+MASTERCLASS_RE = re.compile(r"master.?class|corso di canto|perfezionamento|vocal course|voice intensive", re.I)
+AUDITION_RE = re.compile(r"audizion|audition|casting|selezion|concorso|competition|open call", re.I)
+SOCIAL_HOST_RE = re.compile(r"(^|\.)instagram\.com$|(^|\.)facebook\.com$|(^|\.)tiktok\.com$", re.I)
+
+
+def now_iso() -> str:
+    return datetime.now(ZoneInfo("Europe/Rome")).isoformat(timespec="seconds")
+
+
+def clean(value: str) -> str:
+    return re.sub(r"\s+", " ", value or "").strip()
+
+
+def host_of(url: str) -> str:
+    try:
+        return (urllib.parse.urlparse(url).hostname or "").lower().removeprefix("www.")
+    except ValueError:
+        return ""
+
+
+def classify(title: str, description: str, source_url: str) -> tuple[str, str]:
+    text = f"{title} {description}"
+    host = host_of(source_url)
+    publisher_type = "social_media" if SOCIAL_HOST_RE.search(host) else "web"
+    if MASTERCLASS_RE.search(text):
+        return "masterclass", publisher_type
+    if AUDITION_RE.search(text):
+        return "audition_or_competition", publisher_type
+    return "vocal_opportunity_or_event", publisher_type
+
+
+def parse_feed(xml_text: str, region: str, query_label: str, discovered_at: str) -> list[dict]:
+    root = ET.fromstring(xml_text)
+    items: list[dict] = []
+    for node in root.findall("./channel/item"):
+        title = clean(node.findtext("title", default=""))
+        description = clean(re.sub(r"<[^>]+>", " ", node.findtext("description", default="")))
+        source_node = node.find("source")
+        source_name = clean(source_node.text if source_node is not None and source_node.text else "")
+        source_url = source_node.attrib.get("url", "") if source_node is not None else ""
+        article_url = clean(node.findtext("link", default=""))
+        published = clean(node.findtext("pubDate", default=""))
+        combined_text = f"{title} {description}"
+        if not title or not article_url or not VOCAL_RE.search(combined_text):
+            continue
+        # A generic masterclass label must not pull in instrumental-only courses.
+        if INSTRUMENTAL_ONLY_RE.search(combined_text) and not EXPLICIT_VOICE_RE.search(combined_text):
+            continue
+        category, publisher_type = classify(title, description, source_url)
+        items.append({
+            "title": title,
+            "description": description[:1200],
+            "region": region,
+            "category": category,
+            "publisher_name": source_name,
+            "publisher_url": source_url,
+            "publisher_domain": host_of(source_url),
+            "publisher_type": publisher_type,
+            "article_url": article_url,
+            "published_at_source": published,
+            "discovered_at": discovered_at,
+            "discovered_by": "google_news_rss",
+            "discovery_query": query_label,
+            "review_status": "pending_source_verification",
+            "publication_status": "not_publishable",
+        })
+    return items
+
+
+def fetch_feed(query: str) -> str:
+    params = urllib.parse.urlencode({"q": query, "hl": "it", "gl": "IT", "ceid": "IT:it"})
+    request = urllib.request.Request(
+        f"{BASE_URL}?{params}",
+        headers={"User-Agent": "OperaLab-Discovery/1.0 (+https://operalirico.github.io/Opera-Lirico/)"},
+    )
+    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+        return response.read().decode("utf-8", errors="replace")
+
+
+def merge_leads(existing: list[dict], incoming: list[dict]) -> tuple[list[dict], int]:
+    by_url = {item.get("article_url"): item for item in existing if item.get("article_url")}
+    added = 0
+    for item in incoming:
+        key = item["article_url"]
+        previous = by_url.get(key)
+        if previous:
+            # Preserve human review decisions and original discovery timestamp.
+            for field in ("review_status", "publication_status", "review_notes", "verified_official_url"):
+                if field in previous:
+                    item[field] = previous[field]
+            item["first_discovered_at"] = previous.get("first_discovered_at", previous.get("discovered_at"))
+            item["last_seen_at"] = item["discovered_at"]
+        else:
+            item["first_discovered_at"] = item["discovered_at"]
+            item["last_seen_at"] = item["discovered_at"]
+            added += 1
+        by_url[key] = item
+    merged = sorted(by_url.values(), key=lambda x: x.get("last_seen_at", ""), reverse=True)
+    return merged[:MAX_LEADS], added
+
+
+def load_output() -> dict:
+    if not OUTPUT.exists():
+        return {"schema_version": 1, "updated_at": None, "regions": REGIONS, "items": [], "runs": []}
+    try:
+        data = json.loads(OUTPUT.read_text(encoding="utf-8"))
+        if not isinstance(data.get("items"), list):
+            raise ValueError("items must be a list")
+        return data
+    except (OSError, json.JSONDecodeError, ValueError):
+        raise RuntimeError(f"Refusing to overwrite unreadable discovery file: {OUTPUT}")
+
+
+def run_discovery() -> dict:
+    discovered_at = now_iso()
+    queries = [(region, f"{VOCAL_TERMS} {region} Italia", f"region:{region}") for region in REGIONS]
+    queries.extend([
+        ("Italia", NATIONAL_TERMS, "national:vocal-opportunities"),
+        ("Italia", SOCIAL_TERMS, "social:public-instagram-index"),
+    ])
+    incoming: list[dict] = []
+    errors: list[dict] = []
+    for index, (region, query, label) in enumerate(queries):
+        try:
+            xml_text = fetch_feed(query)
+            found = parse_feed(xml_text, region, label, discovered_at)
+            incoming.extend(found)
+        except Exception as exc:  # retain failures as observable coverage data
+            errors.append({"query": label, "error": f"{type(exc).__name__}: {exc}"[:500]})
+        if index < len(queries) - 1:
+            time.sleep(DELAY_SECONDS)
+
+    data = load_output()
+    merged, added = merge_leads(data.get("items", []), incoming)
+    run = {
+        "started_at": discovered_at,
+        "queries_attempted": len(queries),
+        "regions_queried": len(REGIONS),
+        "leads_seen": len(incoming),
+        "new_leads": added,
+        "query_errors": errors,
+        "engine": "google_news_rss",
+    }
+    data.update({
+        "schema_version": 1,
+        "updated_at": now_iso(),
+        "regions": REGIONS,
+        "items": merged,
+    })
+    data["runs"] = ([run] + data.get("runs", []))[:90]
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return run
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true", help="Fetch and report without writing the queue")
+    args = parser.parse_args()
+    if args.dry_run:
+        original = OUTPUT.read_bytes() if OUTPUT.exists() else None
+        run = run_discovery()
+        if original is None:
+            OUTPUT.unlink(missing_ok=True)
+        else:
+            OUTPUT.write_bytes(original)
+    else:
+        run = run_discovery()
+    print(json.dumps(run, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
