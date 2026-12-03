@@ -3,6 +3,16 @@ from discover_italian_vocal_web import REGIONS, classify, merge_leads, parse_fee
 
 
 class ItalianVocalDiscoveryTests(unittest.TestCase):
+    def test_three_rotating_batches_cover_all_twenty_regions(self):
+        from discover_italian_vocal_web import select_region_batch
+        first = select_region_batch(0, 7)
+        second = select_region_batch(7, 7)
+        third = select_region_batch(14, 7)
+        self.assertEqual(len(first), 7)
+        self.assertEqual(len(second), 7)
+        self.assertEqual(len(third), 6)
+        self.assertEqual(len(set(first + second + third)), 20)
+
     def test_inventory_covers_all_twenty_regions(self):
         self.assertEqual(len(REGIONS), 20)
         self.assertIn("Umbria", REGIONS)
@@ -13,7 +23,6 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
         self.assertEqual(resolve_region("Masterclass a Chieti", "")[0], "Abruzzo")
         self.assertEqual(resolve_region("Concorso lirico nelle Marche", "")[0], "Marche")
         self.assertEqual(resolve_region("Masterclass online", "")[0], "unverified")
-
 
     def test_multiple_city_matches_remain_unverified(self):
         region, confidence = resolve_region("Masterclass tra Venezia e Perugia", "")
