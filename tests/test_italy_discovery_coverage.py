@@ -14,8 +14,8 @@ class ItalyDiscoveryCoverageTests(unittest.TestCase):
             network = root / "network.json"
             leads = root / "leads.json"
             conservatories.write_text(json.dumps({"institutions": [
-                {"name": "A", "region": "Veneto"},
-                {"name": "B", "region": "Veneto"},
+                {"name": "A", "region": "Veneto", "official_website": "https://a.example/"},
+                {"name": "B", "region": "Veneto", "official_website": "https://b.example/"},
             ]}), encoding="utf-8")
             network.write_text(json.dumps({"organizations": [
                 {"name": "C", "region": "Umbria", "directory": "AIAM"},
