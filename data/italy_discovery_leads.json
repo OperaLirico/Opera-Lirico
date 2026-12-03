@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T19:59:23+01:00",
+  "updated_at": "2026-12-03T20:09:05+01:00",
   "regions": [
     "Abruzzo",
     "Basilicata",
@@ -29,7 +29,7 @@
       "description": "PREMIO TALENTO – CONCORSO EUROPEO DI CANTO LIRICO 2027 &nbsp;&nbsp; Consorzio Marche Spettacolo",
       "region": "Marche",
       "region_confidence": "title_or_description_match",
-      "query_region": "Sardegna",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -62,13 +62,13 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Sardegna",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Liguria",
         "region:Lombardia",
@@ -77,6 +77,11 @@
         "region:Piemonte",
         "region:Puglia",
         "region:Sardegna",
+        "region:Sicilia",
+        "region:Toscana",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
         "region:Veneto"
       ]
     },
@@ -85,7 +90,7 @@
       "description": "Concorso Internazionale Cantanti Lirici \"Amici della Musica\" &nbsp;&nbsp; Comune di Alcamo",
       "region": "Sicilia",
       "region_confidence": "title_or_description_match",
-      "query_region": "Sardegna",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -118,13 +123,13 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Sardegna",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Liguria",
         "region:Lombardia",
@@ -133,6 +138,11 @@
         "region:Piemonte",
         "region:Puglia",
         "region:Sardegna",
+        "region:Sicilia",
+        "region:Toscana",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
         "region:Veneto"
       ]
     },
@@ -141,7 +151,7 @@
       "description": "Masterclass di canto lirico con Carmela Remigio &nbsp;&nbsp; ChietiToday",
       "region": "Abruzzo",
       "region_confidence": "title_or_description_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -174,18 +184,22 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Molise",
         "region:Piemonte",
         "region:Puglia",
-        "region:Valle d'Aosta"
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
+        "region:Veneto"
       ]
     },
     {
@@ -193,7 +207,7 @@
       "description": "FABIO ARMILIATO INVITA I CANTANTI LIRICI DI TUTTO IL MONDO AL CONCORSO INTERNAZIONALE “REMIGIO PAONE” 2026 &nbsp;&nbsp; Zarabazà",
       "region": "unverified",
       "region_confidence": "no_location_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -226,18 +240,22 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Molise",
         "region:Piemonte",
         "region:Puglia",
-        "region:Valle d'Aosta"
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
+        "region:Veneto"
       ]
     },
     {
@@ -245,7 +263,7 @@
       "description": "5° CONCORSO DI CANTO LIRICO | Mola di Bari &nbsp;&nbsp; il Tacco di Bacco",
       "region": "Puglia",
       "region_confidence": "title_or_description_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -278,18 +296,22 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Molise",
         "region:Piemonte",
         "region:Puglia",
-        "region:Valle d'Aosta"
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
+        "region:Veneto"
       ]
     },
     {
@@ -297,7 +319,7 @@
       "description": "Aperte le iscrizioni al I Concorso Internazionale di Canto Lirico “Remigio Paone”Formia &nbsp;&nbsp; IlGiornaledelLazio.it",
       "region": "Lazio",
       "region_confidence": "title_or_description_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -330,18 +352,22 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Molise",
         "region:Piemonte",
         "region:Puglia",
-        "region:Valle d'Aosta"
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
+        "region:Veneto"
       ]
     },
     {
@@ -349,7 +375,7 @@
       "description": "Premio Remigio Paone, a Formia il Concorso di Canto Lirico &nbsp;&nbsp; Ondaweb TV",
       "region": "unverified",
       "region_confidence": "no_location_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -382,18 +408,22 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Molise",
         "region:Piemonte",
         "region:Puglia",
-        "region:Valle d'Aosta"
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
+        "region:Veneto"
       ]
     },
     {
@@ -401,7 +431,7 @@
       "description": "Vincitori concorso internazionale per cantanti lirici “Città di Alcamo” &nbsp;&nbsp; Comune di Alcamo",
       "region": "Sicilia",
       "region_confidence": "title_or_description_match",
-      "query_region": "Sardegna",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -434,13 +464,13 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Sardegna",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Liguria",
         "region:Lombardia",
@@ -449,6 +479,11 @@
         "region:Piemonte",
         "region:Puglia",
         "region:Sardegna",
+        "region:Sicilia",
+        "region:Toscana",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
         "region:Veneto"
       ]
     },
@@ -457,7 +492,7 @@
       "description": "Canto lirico, Specializzazione di 3° livello: iscrizioni a. a. 2025/27 entro il 5 ottobre 2025 &nbsp;&nbsp; GBOPERA",
       "region": "unverified",
       "region_confidence": "no_location_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -492,18 +527,22 @@
         "2025-10-05"
       ],
       "event_date_status": "past_dates_only",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Molise",
         "region:Piemonte",
         "region:Puglia",
-        "region:Valle d'Aosta"
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
+        "region:Veneto"
       ]
     },
     {
@@ -511,7 +550,7 @@
       "description": "Concorso internazionale di Canto lirico 'Giuditta Pasta' di Saronno &nbsp;&nbsp; Il Giornale della Musica",
       "region": "unverified",
       "region_confidence": "no_location_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -544,18 +583,22 @@
       "freshness_status": "stale",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Molise",
         "region:Piemonte",
         "region:Puglia",
-        "region:Valle d'Aosta"
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
+        "region:Veneto"
       ]
     },
     {
@@ -563,7 +606,7 @@
       "description": "Concorso di Canto lirico e da Camera intitolato a Maria Teresa Agnesi &nbsp;&nbsp; Musicamore",
       "region": "unverified",
       "region_confidence": "no_location_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -596,18 +639,22 @@
       "freshness_status": "stale",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Molise",
         "region:Piemonte",
         "region:Puglia",
-        "region:Valle d'Aosta"
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
+        "region:Veneto"
       ]
     },
     {
@@ -615,7 +662,7 @@
       "description": "A Treviso torna il Concorso Internazionale per cantanti \"Toti Dal Monte\" &nbsp;&nbsp; Teatro Stabile del Veneto",
       "region": "Veneto",
       "region_confidence": "title_or_description_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -648,18 +695,22 @@
       "freshness_status": "stale",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Molise",
         "region:Piemonte",
         "region:Puglia",
-        "region:Valle d'Aosta"
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
+        "region:Veneto"
       ]
     },
     {
@@ -667,7 +718,7 @@
       "description": "A Torrita il Concorso Internazionale di Canto Lirico “Giulio Neri” &nbsp;&nbsp; Siena Free",
       "region": "Toscana",
       "region_confidence": "title_or_description_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -700,18 +751,22 @@
       "freshness_status": "stale",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Molise",
         "region:Piemonte",
         "region:Puglia",
-        "region:Valle d'Aosta"
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
+        "region:Veneto"
       ]
     },
     {
@@ -719,7 +774,7 @@
       "description": "A Bitonto il canto lirico parla coreano: ecco chi ha vinto il concorso \"Tommaso Traetta\" &nbsp;&nbsp; Borderline24.com",
       "region": "unverified",
       "region_confidence": "no_location_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -752,18 +807,22 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Molise",
         "region:Piemonte",
         "region:Puglia",
-        "region:Valle d'Aosta"
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
+        "region:Veneto"
       ]
     },
     {
@@ -771,7 +830,7 @@
       "description": "Opera e Lirica: audizioni a Roma per cantanti lirici e Professori d’Orchestra &nbsp;&nbsp; AttoriCasting",
       "region": "Lazio",
       "region_confidence": "title_or_description_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -804,18 +863,22 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Molise",
         "region:Piemonte",
         "region:Puglia",
-        "region:Valle d'Aosta"
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
+        "region:Veneto"
       ]
     },
     {
@@ -823,7 +886,7 @@
       "description": "Rinviate le audizioni per cantanti lirici &nbsp;&nbsp; Sferisterio - Macerata Opera Festival",
       "region": "Marche",
       "region_confidence": "title_or_description_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -856,18 +919,22 @@
       "freshness_status": "stale",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Molise",
         "region:Piemonte",
         "region:Puglia",
-        "region:Valle d'Aosta"
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
+        "region:Veneto"
       ]
     },
     {
@@ -875,7 +942,7 @@
       "description": "“Dal Belcanto al Virtuosismo”: torna a Molfetta la Masterclass internazionale in Canto Lirico con il soprano Sara Allegretta &nbsp;&nbsp; MolfettaViva",
       "region": "unverified",
       "region_confidence": "no_location_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -908,18 +975,22 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Molise",
         "region:Piemonte",
         "region:Puglia",
-        "region:Valle d'Aosta"
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
+        "region:Veneto"
       ]
     },
     {
@@ -927,7 +998,7 @@
       "description": "Castelfiorentino: sono 115 i partecipanti per il Premio Internazionale di Canto Lirico 'Umberto Borsò' 2026 &nbsp;&nbsp; gonews.it",
       "region": "unverified",
       "region_confidence": "no_location_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -960,18 +1031,22 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Molise",
         "region:Piemonte",
         "region:Puglia",
-        "region:Valle d'Aosta"
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
+        "region:Veneto"
       ]
     },
     {
@@ -979,7 +1054,7 @@
       "description": "Concluso il 16° Concorso Internazionale Tito Schipa per giovani cantanti lirici: ecco i vincitori dei ruoli della Stagione lirica 2024 – Provincia di Lecce &nbsp;&nbsp; Provincia di Lecce",
       "region": "Puglia",
       "region_confidence": "title_or_description_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -1012,17 +1087,20 @@
       "freshness_status": "stale",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Molise",
         "region:Piemonte",
         "region:Puglia",
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
         "region:Veneto"
       ]
     },
@@ -1031,7 +1109,7 @@
       "description": "Premio Internazionale di Canto Lirico “Umberto Borsò”, edizione 2026 &nbsp;&nbsp; Comune di Castelfiorentino",
       "region": "unverified",
       "region_confidence": "no_location_match",
-      "query_region": "Sardegna",
+      "query_region": "Valle d'Aosta",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -1046,6 +1124,7 @@
         "Molise",
         "Sardegna",
         "Sicilia",
+        "Toscana",
         "Umbria",
         "Valle d'Aosta",
         "Veneto"
@@ -1060,18 +1139,20 @@
       "freshness_status": "stale",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Sardegna",
+      "discovery_query": "region:Valle d'Aosta",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Liguria",
         "region:Lombardia",
         "region:Marche",
         "region:Sardegna",
+        "region:Toscana",
+        "region:Valle d'Aosta",
         "region:Veneto"
       ]
     },
@@ -1094,13 +1175,13 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
       "discovery_query": "social:public-instagram-index",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "social:public-instagram-index"
       ]
@@ -1124,13 +1205,13 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
       "discovery_query": "social:public-instagram-index",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "social:public-instagram-index"
       ]
@@ -1157,13 +1238,13 @@
         "2026-12-15"
       ],
       "event_date_status": "contains_future_date",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
       "discovery_query": "social:public-instagram-index",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "social:public-instagram-index"
       ]
@@ -1189,13 +1270,13 @@
         "2026-11-17"
       ],
       "event_date_status": "past_dates_only",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
       "discovery_query": "social:public-instagram-index",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "social:public-instagram-index"
       ]
@@ -1219,13 +1300,13 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
       "discovery_query": "social:public-instagram-index",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "social:public-instagram-index"
       ]
@@ -1249,13 +1330,13 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
       "discovery_query": "social:public-instagram-index",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "social:public-instagram-index"
       ]
@@ -1299,13 +1380,13 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
       "discovery_query": "national:vocal-opportunities",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "national:vocal-opportunities",
         "region:Liguria",
@@ -1314,7 +1395,13 @@
         "region:Molise",
         "region:Piemonte",
         "region:Puglia",
-        "region:Sardegna"
+        "region:Sardegna",
+        "region:Sicilia",
+        "region:Toscana",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
+        "region:Veneto"
       ]
     },
     {
@@ -1336,13 +1423,13 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
       "discovery_query": "national:vocal-opportunities",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "national:vocal-opportunities"
       ]
@@ -1386,18 +1473,22 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
       "discovery_query": "national:vocal-opportunities",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "national:vocal-opportunities",
         "region:Molise",
         "region:Piemonte",
-        "region:Puglia"
+        "region:Puglia",
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Veneto"
       ]
     },
     {
@@ -1439,13 +1530,13 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
       "discovery_query": "national:vocal-opportunities",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "national:vocal-opportunities",
         "region:Liguria",
@@ -1454,7 +1545,13 @@
         "region:Molise",
         "region:Piemonte",
         "region:Puglia",
-        "region:Sardegna"
+        "region:Sardegna",
+        "region:Sicilia",
+        "region:Toscana",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
+        "region:Veneto"
       ]
     },
     {
@@ -1476,13 +1573,13 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
       "discovery_query": "national:vocal-opportunities",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "national:vocal-opportunities"
       ]
@@ -1506,13 +1603,13 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
       "discovery_query": "national:vocal-opportunities",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "national:vocal-opportunities"
       ]
@@ -1522,7 +1619,7 @@
       "description": "Accademia lirica della Fondazione Teatro Massimo di Palermo: aperte le selezioni! &nbsp;&nbsp; Fondazione Teatro Massimo",
       "region": "Sicilia",
       "region_confidence": "title_or_description_match",
-      "query_region": "Sardegna",
+      "query_region": "Valle d'Aosta",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -1538,6 +1635,7 @@
         "Molise",
         "Sardegna",
         "Sicilia",
+        "Toscana",
         "Umbria",
         "Valle d'Aosta"
       ],
@@ -1551,19 +1649,21 @@
       "freshness_status": "stale",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Sardegna",
+      "discovery_query": "region:Valle d'Aosta",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "national:vocal-opportunities",
         "region:Liguria",
         "region:Lombardia",
         "region:Marche",
-        "region:Sardegna"
+        "region:Sardegna",
+        "region:Toscana",
+        "region:Valle d'Aosta"
       ]
     },
     {
@@ -1571,7 +1671,7 @@
       "description": "Esito Selezione per l'Accademia Lirica &nbsp;&nbsp; Fondazione Teatro Massimo",
       "region": "unverified",
       "region_confidence": "no_location_match",
-      "query_region": "Sardegna",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -1605,13 +1705,13 @@
       "freshness_status": "stale",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Sardegna",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "national:vocal-opportunities",
         "region:Liguria",
@@ -1620,7 +1720,13 @@
         "region:Molise",
         "region:Piemonte",
         "region:Puglia",
-        "region:Sardegna"
+        "region:Sardegna",
+        "region:Sicilia",
+        "region:Toscana",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Valle d'Aosta",
+        "region:Veneto"
       ]
     },
     {
@@ -1628,7 +1734,7 @@
       "description": "Esito della selezione Accademia lirica &nbsp;&nbsp; Fondazione Teatro Massimo",
       "region": "unverified",
       "region_confidence": "no_location_match",
-      "query_region": "Sardegna",
+      "query_region": "Valle d'Aosta",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -1644,6 +1750,7 @@
         "Molise",
         "Sardegna",
         "Sicilia",
+        "Toscana",
         "Umbria",
         "Valle d'Aosta"
       ],
@@ -1657,19 +1764,21 @@
       "freshness_status": "stale",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Sardegna",
+      "discovery_query": "region:Valle d'Aosta",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "national:vocal-opportunities",
         "region:Liguria",
         "region:Lombardia",
         "region:Marche",
-        "region:Sardegna"
+        "region:Sardegna",
+        "region:Toscana",
+        "region:Valle d'Aosta"
       ]
     },
     {
@@ -1677,7 +1786,7 @@
       "description": "AUDIZIONI PER CANTANTI LIRICI 16, 19 e 20 settembre – iscrizioni entro il 31 agosto &nbsp;&nbsp; Lucca Giovane",
       "region": "Toscana",
       "region_confidence": "title_or_description_match",
-      "query_region": "Sardegna",
+      "query_region": "Valle d'Aosta",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -1692,6 +1801,7 @@
         "Molise",
         "Sardegna",
         "Sicilia",
+        "Toscana",
         "Umbria",
         "Valle d'Aosta"
       ],
@@ -1705,19 +1815,21 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Sardegna",
+      "discovery_query": "region:Valle d'Aosta",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:11:01+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Abruzzo",
         "region:Liguria",
         "region:Lombardia",
         "region:Marche",
-        "region:Sardegna"
+        "region:Sardegna",
+        "region:Toscana",
+        "region:Valle d'Aosta"
       ]
     },
     {
@@ -1725,7 +1837,7 @@
       "description": "I Concorso Internazionale di Canto Lirico “Remigio Paone” - Napoli Village - Quotidiano di Informazioni Online &nbsp;&nbsp; Napoli Village",
       "region": "Campania",
       "region_confidence": "title_or_description_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -1758,18 +1870,22 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:11:01+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Calabria",
         "region:Molise",
         "region:Piemonte",
-        "region:Puglia"
+        "region:Puglia",
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Veneto"
       ]
     },
     {
@@ -1777,7 +1893,7 @@
       "description": "Teatro Massimo di Palermo, aperte le selezioni per giovani cantanti lirici: domande entro il 7 settembre &nbsp;&nbsp; Radio Taormina",
       "region": "Sicilia",
       "region_confidence": "title_or_description_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -1810,18 +1926,22 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:11:01+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Calabria",
         "region:Molise",
         "region:Piemonte",
-        "region:Puglia"
+        "region:Puglia",
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Veneto"
       ]
     },
     {
@@ -1829,7 +1949,7 @@
       "description": "“Le avventure di Pinocchio”: audizioni per 8 cantanti lirici al Teatro Marrucino &nbsp;&nbsp; AttoriCasting",
       "region": "Piemonte",
       "region_confidence": "title_or_description_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -1862,18 +1982,22 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:11:01+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Calabria",
         "region:Molise",
         "region:Piemonte",
-        "region:Puglia"
+        "region:Puglia",
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Veneto"
       ]
     },
     {
@@ -1881,7 +2005,7 @@
       "description": "La XIV edizione del Concorso Internazionale del Canto Lirico dedicato al baritono viterbese “Fausto Ricci” (VIDEO) &nbsp;&nbsp; TusciaTimes.eu",
       "region": "Puglia",
       "region_confidence": "title_or_description_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -1914,18 +2038,22 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:11:01+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Calabria",
         "region:Molise",
         "region:Piemonte",
-        "region:Puglia"
+        "region:Puglia",
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Veneto"
       ]
     },
     {
@@ -1933,7 +2061,7 @@
       "description": "FORMIA | Nasce il Concorso Internazionale di Canto Lirico dedicato a Remigio Paone &nbsp;&nbsp; Mondoreale",
       "region": "unverified",
       "region_confidence": "no_location_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -1966,18 +2094,22 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:11:01+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Calabria",
         "region:Molise",
         "region:Piemonte",
-        "region:Puglia"
+        "region:Puglia",
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Veneto"
       ]
     },
     {
@@ -1985,7 +2117,7 @@
       "description": "ECCO I VINCITORI DEL PREMIO NAZIONALE DELLE ARTI / CANTO LIRICO 2025 &nbsp;&nbsp; NordestNews |",
       "region": "unverified",
       "region_confidence": "no_location_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -2018,18 +2150,22 @@
       "freshness_status": "stale",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:11:01+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Calabria",
         "region:Molise",
         "region:Piemonte",
-        "region:Puglia"
+        "region:Puglia",
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Veneto"
       ]
     },
     {
@@ -2037,7 +2173,7 @@
       "description": "Compagnia Italiana di Operette, selezione per attori, ballerini e cantanti lirici &nbsp;&nbsp; AttoriCasting",
       "region": "Piemonte",
       "region_confidence": "title_or_description_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -2070,18 +2206,22 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:11:01+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Calabria",
         "region:Molise",
         "region:Piemonte",
-        "region:Puglia"
+        "region:Puglia",
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Veneto"
       ]
     },
     {
@@ -2089,7 +2229,7 @@
       "description": "Cantanti lirici: aperte le audizioni a Villa Boscogrande &nbsp;&nbsp; Balarm.it",
       "region": "unverified",
       "region_confidence": "no_location_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -2122,18 +2262,22 @@
       "freshness_status": "stale",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:11:01+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Calabria",
         "region:Molise",
         "region:Piemonte",
-        "region:Puglia"
+        "region:Puglia",
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Veneto"
       ]
     },
     {
@@ -2141,7 +2285,7 @@
       "description": "Scurcola Marsicana ospita il concorso internazionale di Canto Lirico \"Vincenzo De Giorgio\" &nbsp;&nbsp; MarsicaLive",
       "region": "unverified",
       "region_confidence": "no_location_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -2174,18 +2318,22 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:11:01+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Calabria",
         "region:Molise",
         "region:Piemonte",
-        "region:Puglia"
+        "region:Puglia",
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
+        "region:Veneto"
       ]
     },
     {
@@ -2193,7 +2341,7 @@
       "description": "Concorso per Giovani Cantanti Lirici Zandonai, oggi la presentazione &nbsp;&nbsp; Ufficio Stampa della Provincia autonoma di Trento",
       "region": "Trentino-Alto Adige",
       "region_confidence": "title_or_description_match",
-      "query_region": "Puglia",
+      "query_region": "Veneto",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -2205,6 +2353,8 @@
         "Puglia",
         "Sicilia",
         "Toscana",
+        "Trentino-Alto Adige",
+        "Umbria",
         "Veneto"
       ],
       "category": "audition_or_competition",
@@ -2217,16 +2367,19 @@
       "freshness_status": "stale",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Veneto",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Molise",
         "region:Puglia",
+        "region:Sicilia",
+        "region:Trentino-Alto Adige",
+        "region:Umbria",
         "region:Veneto"
       ]
     },
@@ -2235,7 +2388,7 @@
       "description": "16° Concorso Internazionale Tito Schipa per giovani cantanti lirici. Domande fino al 13 settembre &nbsp;&nbsp; Provincia di Lecce",
       "region": "Puglia",
       "region_confidence": "title_or_description_match",
-      "query_region": "Sardegna",
+      "query_region": "Valle d'Aosta",
       "query_regions": [
         "Calabria",
         "Emilia-Romagna",
@@ -2244,6 +2397,7 @@
         "Lombardia",
         "Marche",
         "Sardegna",
+        "Toscana",
         "Umbria",
         "Valle d'Aosta",
         "Veneto"
@@ -2258,17 +2412,19 @@
       "freshness_status": "stale",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Sardegna",
+      "discovery_query": "region:Valle d'Aosta",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Liguria",
         "region:Marche",
         "region:Sardegna",
+        "region:Toscana",
+        "region:Valle d'Aosta",
         "region:Veneto"
       ]
     },
@@ -2277,7 +2433,7 @@
       "description": "Audizioni al Teatro Marrucino di Chieti: cantanti lirici per \"Le avventure di Pinocchio\" &nbsp;&nbsp; AttoriCasting",
       "region": "Abruzzo",
       "region_confidence": "title_or_description_match",
-      "query_region": "Puglia",
+      "query_region": "Umbria",
       "query_regions": [
         "Abruzzo",
         "Basilicata",
@@ -2289,6 +2445,7 @@
         "Puglia",
         "Sicilia",
         "Toscana",
+        "Umbria",
         "Veneto"
       ],
       "category": "audition_or_competition",
@@ -2301,18 +2458,436 @@
       "freshness_status": "recent",
       "event_date_candidates": [],
       "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
       "discovered_by": "google_news_rss",
-      "discovery_query": "region:Puglia",
+      "discovery_query": "region:Umbria",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T19:54:00+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
       "discovery_queries": [
         "region:Liguria",
         "region:Molise",
-        "region:Puglia"
+        "region:Puglia",
+        "region:Sicilia",
+        "region:Umbria"
       ]
+    },
+    {
+      "title": "Le audizioni per l’anno accademico 2026/2027 della MTA – Musical Times Academy sono ufficialmente aperte. Un percorso di formazione professionale nel musical theatre dove canto, danza e recitazione si incontrano ogni giorno per formare performer com - Instagram",
+      "description": "Le audizioni per l’anno accademico 2026/2027 della MTA – Musical Times Academy sono ufficialmente aperte. Un percorso di formazione professionale nel musical theatre dove canto, danza e recitazione si incontrano ogni giorno per formare performer com &nbsp;&nbsp; Instagram",
+      "region": "unverified",
+      "region_confidence": "no_location_match",
+      "query_region": "Italia",
+      "query_regions": [
+        "Italia"
+      ],
+      "category": "audition_or_competition",
+      "publisher_name": "Instagram",
+      "publisher_url": "https://www.instagram.com",
+      "publisher_domain": "instagram.com",
+      "publisher_type": "social_media",
+      "article_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBvY2RBQU00S3VlWHRsYl9ZTGppS2ZSRWwxSi1BRkpQUVMxeHQzdGtsMXo2U281N2dvWDdwV2tNOWpRLUlEeTZMWTdGYWtBQi1vRmc?oc=5",
+      "published_at_source": "Fri, 06 Mar 2026 08:00:00 GMT",
+      "freshness_status": "recent",
+      "event_date_candidates": [],
+      "event_date_status": "unknown",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
+      "discovered_by": "google_news_rss",
+      "discovery_query": "social:public-instagram-index",
+      "review_status": "pending_source_verification",
+      "publication_status": "not_publishable",
+      "first_discovered_at": "2026-12-03T19:57:23+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
+      "discovery_queries": [
+        "social:public-instagram-index"
+      ]
+    },
+    {
+      "title": "A Formia il I Concorso Internazionale di Canto Lirico “Remigio Paone” - Inchiostro Virtuale",
+      "description": "A Formia il I Concorso Internazionale di Canto Lirico “Remigio Paone” &nbsp;&nbsp; Inchiostro Virtuale",
+      "region": "unverified",
+      "region_confidence": "no_location_match",
+      "query_region": "Veneto",
+      "query_regions": [
+        "Abruzzo",
+        "Emilia-Romagna",
+        "Friuli-Venezia Giulia",
+        "Lombardia",
+        "Marche",
+        "Molise",
+        "Piemonte",
+        "Puglia",
+        "Sardegna",
+        "Trentino-Alto Adige",
+        "Valle d'Aosta",
+        "Veneto"
+      ],
+      "category": "audition_or_competition",
+      "publisher_name": "Inchiostro Virtuale",
+      "publisher_url": "https://inchiostrovirtuale.it",
+      "publisher_domain": "inchiostrovirtuale.it",
+      "publisher_type": "web",
+      "article_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOOTNvTnRqUXRicjZjMDNHWUNZODRCekYyMmstaHMyWnlHaEVQNjBlUEtFck44NjdZZGpHTkdHV3BBWTA1Tm4tSk1SbUt5cmVyYnlkUVNmckhFbHlFN2tfcDVNUmlCWU9pUU5VYVNHRzlZczdrUHBDRjBGZWV3c0FrblNHNEY5WkdlN2hsVlBTSTFBQm1uZHBqTWd1Y08zWXM?oc=5",
+      "published_at_source": "Thu, 10 Sep 2026 07:00:00 GMT",
+      "freshness_status": "recent",
+      "event_date_candidates": [],
+      "event_date_status": "unknown",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
+      "discovered_by": "google_news_rss",
+      "discovery_query": "region:Veneto",
+      "review_status": "pending_source_verification",
+      "publication_status": "not_publishable",
+      "first_discovered_at": "2026-12-03T09:02:07+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
+      "discovery_queries": [
+        "region:Piemonte",
+        "region:Trentino-Alto Adige",
+        "region:Valle d'Aosta",
+        "region:Veneto"
+      ]
+    },
+    {
+      "title": "Sono ufficialmente aperte le iscrizioni al 1° Concorso Internazionale di Canto Lirico “Alida Ferrarini”, in programma il 26–27 giugno 2026 presso il Teatro Alida Ferrarini di Villafranca di Verona, organizzato da @veniceoperaarts. Il concorso nasce con l’obiettiv - Instagram",
+      "description": "Sono ufficialmente aperte le iscrizioni al 1° Concorso Internazionale di Canto Lirico “Alida Ferrarini”, in programma il 26–27 giugno 2026 presso il Teatro Alida Ferrarini di Villafranca di Verona, organizzato da @veniceoperaarts. Il concorso nasce con l’obiettiv &nbsp;&nbsp; Instagram",
+      "region": "Veneto",
+      "region_confidence": "title_or_description_match",
+      "query_region": "Italia",
+      "query_regions": [
+        "Italia"
+      ],
+      "category": "audition_or_competition",
+      "publisher_name": "Instagram",
+      "publisher_url": "https://www.instagram.com",
+      "publisher_domain": "instagram.com",
+      "publisher_type": "social_media",
+      "article_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFB2U1lfS19TaFd5RXhNRHBKTU9mdWd0X0NQVUlxTHhRRDNoWXc3SldITDJWSG9MZC1SbmVpUHN4VTVNdjJybzVYcHExcXFTUXRGV2c?oc=5",
+      "published_at_source": "Mon, 16 Feb 2026 08:00:00 GMT",
+      "freshness_status": "recent",
+      "event_date_candidates": [
+        "2026-06-26",
+        "2026-06-27"
+      ],
+      "event_date_status": "past_dates_only",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
+      "discovered_by": "google_news_rss",
+      "discovery_query": "social:public-instagram-index",
+      "review_status": "pending_source_verification",
+      "publication_status": "not_publishable",
+      "first_discovered_at": "2026-12-03T09:02:07+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
+      "discovery_queries": [
+        "social:public-instagram-index"
+      ]
+    },
+    {
+      "title": "🎶 CANTANTI LIRICI, IL VOSTRO FUTURO PUÒ INIZIARE A FORMIA! Non perdete l’opportunità di partecipare al I Concorso Internazionale di Canto Lirico “Remigio Paone – Alla scoperta delle voci del futuro”, nell’ambito della X Edizione del Premio Remigio - Instagram",
+      "description": "🎶 CANTANTI LIRICI, IL VOSTRO FUTURO PUÒ INIZIARE A FORMIA! Non perdete l’opportunità di partecipare al I Concorso Internazionale di Canto Lirico “Remigio Paone – Alla scoperta delle voci del futuro”, nell’ambito della X Edizione del Premio Remigio &nbsp;&nbsp; Instagram",
+      "region": "unverified",
+      "region_confidence": "no_location_match",
+      "query_region": "Italia",
+      "query_regions": [
+        "Italia"
+      ],
+      "category": "audition_or_competition",
+      "publisher_name": "Instagram",
+      "publisher_url": "https://www.instagram.com",
+      "publisher_domain": "instagram.com",
+      "publisher_type": "social_media",
+      "article_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFB1ZUlMTjlXSjFvVVp1Y1VEeGQybDE1Nl92cTRKYWNjbk56SHpJNnE1Wm5NcndHNjZjTThUeDVmVzA3N1RETzZleVY1Q2hOMVZRVVE?oc=5",
+      "published_at_source": "Mon, 30 Nov 2026 18:56:48 GMT",
+      "freshness_status": "recent",
+      "event_date_candidates": [],
+      "event_date_status": "unknown",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
+      "discovered_by": "google_news_rss",
+      "discovery_query": "social:public-instagram-index",
+      "review_status": "pending_source_verification",
+      "publication_status": "not_publishable",
+      "first_discovered_at": "2026-12-03T09:02:07+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
+      "discovery_queries": [
+        "social:public-instagram-index"
+      ]
+    },
+    {
+      "title": "‼️BANDO AUDIZIONI CANTANTI‼️ per l’Elisir d’amore di Gaetano Donizetti 2027 Europa InCanto indice audizioni di canto lirico finalizzate alla selezione dei ruoli principali per l’opera L’ELISIR D’AMORE di G.Donizetti che sarà realizzata in versione original - Instagram",
+      "description": "‼️BANDO AUDIZIONI CANTANTI‼️ per l’Elisir d’amore di Gaetano Donizetti 2027 Europa InCanto indice audizioni di canto lirico finalizzate alla selezione dei ruoli principali per l’opera L’ELISIR D’AMORE di G.Donizetti che sarà realizzata in versione original &nbsp;&nbsp; Instagram",
+      "region": "unverified",
+      "region_confidence": "no_location_match",
+      "query_region": "Italia",
+      "query_regions": [
+        "Italia"
+      ],
+      "category": "audition_or_competition",
+      "publisher_name": "Instagram",
+      "publisher_url": "https://www.instagram.com",
+      "publisher_domain": "instagram.com",
+      "publisher_type": "social_media",
+      "article_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1QY0dtVUdjOWFGN2hGbGVxT0hUM2pKc2tvZElPZEFBZ2NIUEM5TEQ4ZEc1Y2VnWTdoZGdDN25DLS1hcjBYZXV0MHlvQ0NOQURoaDJBTDJn?oc=5",
+      "published_at_source": "Thu, 10 Sep 2026 07:00:00 GMT",
+      "freshness_status": "recent",
+      "event_date_candidates": [],
+      "event_date_status": "unknown",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
+      "discovered_by": "google_news_rss",
+      "discovery_query": "social:public-instagram-index",
+      "review_status": "pending_source_verification",
+      "publication_status": "not_publishable",
+      "first_discovered_at": "2026-12-03T19:54:00+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
+      "discovery_queries": [
+        "social:public-instagram-index"
+      ]
+    },
+    {
+      "title": "28th July 1st August WORKSHOP MUSCOLARE Info: m3pstaff@gmail.com #operasingersofinstagram #tecnicavocal #vocalcoach #vocalcoaching #vocaltechnique @comune_monte_castello_di_vibio @teatropiupiccolodelmondo - Instagram",
+      "description": "28th July 1st August WORKSHOP MUSCOLARE Info: m3pstaff@gmail.com #operasingersofinstagram #tecnicavocal #vocalcoach #vocalcoaching #vocaltechnique @comune_monte_castello_di_vibio @teatropiupiccolodelmondo &nbsp;&nbsp; Instagram",
+      "region": "unverified",
+      "region_confidence": "no_location_match",
+      "query_region": "Italia",
+      "query_regions": [
+        "Italia"
+      ],
+      "category": "masterclass",
+      "publisher_name": "Instagram",
+      "publisher_url": "https://www.instagram.com",
+      "publisher_domain": "instagram.com",
+      "publisher_type": "social_media",
+      "article_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5rWDVDUnJYaXpoREdZRHBiQnlMczlFS0U2X3FGOVcxTHNZTlVKZHZfdlA3YmdrMm9DaXZ6bjN6aFdyOHFqNF9tU3g5b2pFWm4wQVhSUlR3?oc=5",
+      "published_at_source": "Fri, 15 May 2026 07:00:00 GMT",
+      "freshness_status": "recent",
+      "event_date_candidates": [],
+      "event_date_status": "unknown",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
+      "discovered_by": "google_news_rss",
+      "discovery_query": "social:public-instagram-index",
+      "review_status": "pending_source_verification",
+      "publication_status": "not_publishable",
+      "first_discovered_at": "2026-12-03T19:54:00+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
+      "discovery_queries": [
+        "social:public-instagram-index"
+      ]
+    },
+    {
+      "title": "MASTER ON LINE - info: m3pstaff@gmail.com #operasingersofinstagram #tecnicavocal #vocalcoach #vocalcoaching #vocaltechnique - Instagram",
+      "description": "MASTER ON LINE - info: m3pstaff@gmail.com #operasingersofinstagram #tecnicavocal #vocalcoach #vocalcoaching #vocaltechnique &nbsp;&nbsp; Instagram",
+      "region": "unverified",
+      "region_confidence": "no_location_match",
+      "query_region": "Italia",
+      "query_regions": [
+        "Italia"
+      ],
+      "category": "vocal_opportunity_or_event",
+      "publisher_name": "Instagram",
+      "publisher_url": "https://www.instagram.com",
+      "publisher_domain": "instagram.com",
+      "publisher_type": "social_media",
+      "article_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5NVDVMRDZnZURWeGg3TTh0RlVQandaTGtNT1I0VE8zQ0pKcGcwMzVLaE85MU1qa0xvd3oyZk05anRIVFp1NjVoVlVDTi1pMzJpVmp1alZ3?oc=5",
+      "published_at_source": "Mon, 25 May 2026 07:00:00 GMT",
+      "freshness_status": "recent",
+      "event_date_candidates": [],
+      "event_date_status": "unknown",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
+      "discovered_by": "google_news_rss",
+      "discovery_query": "social:public-instagram-index",
+      "review_status": "pending_source_verification",
+      "publication_status": "not_publishable",
+      "first_discovered_at": "2026-12-03T19:54:00+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00",
+      "discovery_queries": [
+        "social:public-instagram-index"
+      ]
+    },
+    {
+      "title": "MASTERCLASS DI CLARINETTO E CLARINETTO BASSO - Conservatorio di Musica \"Luca Marenzio\"",
+      "description": "MASTERCLASS DI CLARINETTO E CLARINETTO BASSO &nbsp;&nbsp; Conservatorio di Musica \"Luca Marenzio\"",
+      "region": "unverified",
+      "region_confidence": "no_location_match",
+      "query_region": "Lombardia",
+      "query_regions": [
+        "Lombardia"
+      ],
+      "category": "masterclass",
+      "publisher_name": "Conservatorio di Musica \"Luca Marenzio\"",
+      "publisher_url": "https://www.consbs.it",
+      "publisher_domain": "consbs.it",
+      "publisher_type": "web",
+      "article_url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNdlRiSlBoR1d6MXhzcjFCdzhhTTVNaXhYYU9hekE4MU1nYmY4TUhWRnFDQTFBUWRUZTVXblJxUVE0WXZrZTQxcjBaakVCUzVTWHVaTm4xYWtHNlh3ZFZ4d212RmhENWJ1bTZucVY3cGxBbnJPRElEVzJhY1JleXFWM3VWR1ZERU0?oc=5",
+      "published_at_source": "Sun, 25 Oct 2026 18:02:34 GMT",
+      "freshness_status": "recent",
+      "event_date_candidates": [],
+      "event_date_status": "unknown",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
+      "discovered_by": "google_news_rss",
+      "discovery_query": "institution:Conservatorio statale di musica di Brescia “Luca Marenzio”",
+      "review_status": "pending_source_verification",
+      "publication_status": "not_publishable",
+      "first_discovered_at": "2026-12-03T20:08:44+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00"
+    },
+    {
+      "title": "Selezione di studenti per l’individuazione del cast dei Cantanti per la realizzazione dell’Opera \"La prova di un’opera seria\" – farsa in un atto di Francesco Gnecco Anno Accademico 2025/26 - Conservatorio di Musica \"Luca Marenzio\"",
+      "description": "Selezione di studenti per l’individuazione del cast dei Cantanti per la realizzazione dell’Opera \"La prova di un’opera seria\" – farsa in un atto di Francesco Gnecco Anno Accademico 2025/26 &nbsp;&nbsp; Conservatorio di Musica \"Luca Marenzio\"",
+      "region": "unverified",
+      "region_confidence": "no_location_match",
+      "query_region": "Lombardia",
+      "query_regions": [
+        "Lombardia"
+      ],
+      "category": "audition_or_competition",
+      "publisher_name": "Conservatorio di Musica \"Luca Marenzio\"",
+      "publisher_url": "https://www.consbs.it",
+      "publisher_domain": "consbs.it",
+      "publisher_type": "web",
+      "article_url": "https://news.google.com/rss/articles/CBMipAJBVV95cUxQOXI0Z055czVpR3lDa3V1b0E0dThrcURCUF9Rb2RSWEotcmdaM1RhSmxXRlAtbGVoYWVFWUlUTU9NcW1mcGZJNlBuektQd3hsT3pNVFpiRmNkSU5UZ2hnVE50UlBpNjdGWGNsa3FDQWVkaXN5VXV6dVF1d2VkZFJGbERaRUNZdGw1Yk5ObWZnTjlrc0VPTHZFbHhHWVRteGRZYUtWYXdLTTJXU1FWU2FJdmV0WDAyOXQzb0htb21NZDB0X3ktZ0wwOGpLbjRoSklVRmtrUUF3WUF5NVdQVzZnVHA3QWtFTno2UWtPNThkdFlkUVJ1QzdrbnZ2bnpCVk5Rd1ZUSXA5NVM2cW10YUVIV29iV2RNNlEzQ2pZdDBNSUdfZkRS?oc=5",
+      "published_at_source": "Wed, 10 Dec 2025 11:35:50 GMT",
+      "freshness_status": "recent",
+      "event_date_candidates": [],
+      "event_date_status": "unknown",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
+      "discovered_by": "google_news_rss",
+      "discovery_query": "institution:Conservatorio statale di musica di Brescia “Luca Marenzio”",
+      "review_status": "pending_source_verification",
+      "publication_status": "not_publishable",
+      "first_discovered_at": "2026-12-03T20:08:44+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00"
+    },
+    {
+      "title": "Bando di mobilità del personale afam per l’a.A. 2026/2027 personale docente - AFAM048, “Coro”, nel profilo “Didattica del canto corale” - Conservatorio di Como",
+      "description": "Bando di mobilità del personale afam per l’a.A. 2026/2027 personale docente - AFAM048, “Coro”, nel profilo “Didattica del canto corale” &nbsp;&nbsp; Conservatorio di Como",
+      "region": "Lombardia",
+      "region_confidence": "title_or_description_match",
+      "query_region": "Lombardia",
+      "query_regions": [
+        "Lombardia"
+      ],
+      "category": "institutional_vocal_reference",
+      "publisher_name": "Conservatorio di Como",
+      "publisher_url": "https://conservatoriocomo.it",
+      "publisher_domain": "conservatoriocomo.it",
+      "publisher_type": "web",
+      "article_url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE85cmRHQnQ0eGZELWZRLV9IXzViRjlnODM0NWVvemhPbzlEUDUzeFlhQlRZN2xkVGxNaG85Qnp5cTNCU1FCTU1iMkI3ME9JcEZEZGx4TEFpaXZDSGpVNzFpMU54VjJVNDQ?oc=5",
+      "published_at_source": "Tue, 04 Aug 2026 07:00:00 GMT",
+      "freshness_status": "recent",
+      "event_date_candidates": [],
+      "event_date_status": "unknown",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
+      "discovered_by": "google_news_rss",
+      "discovery_query": "institution:Conservatorio statale di musica di Como “Giuseppe Verdi”",
+      "review_status": "pending_source_verification",
+      "publication_status": "not_publishable",
+      "first_discovered_at": "2026-12-03T20:08:44+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00"
+    },
+    {
+      "title": "Benedetto Contrabbasso! - Conservatorio di Como",
+      "description": "Benedetto Contrabbasso! &nbsp;&nbsp; Conservatorio di Como",
+      "region": "Lombardia",
+      "region_confidence": "title_or_description_match",
+      "query_region": "Lombardia",
+      "query_regions": [
+        "Lombardia"
+      ],
+      "category": "institutional_vocal_reference",
+      "publisher_name": "Conservatorio di Como",
+      "publisher_url": "https://conservatoriocomo.it",
+      "publisher_domain": "conservatoriocomo.it",
+      "publisher_type": "web",
+      "article_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8xeU00Q3hrYThIQk9ZSDd5bDZOOWVuSFNWanF4eGRoWVNYVXpSdUQyQzlwX29Hclo0dThNMV9rYl9CYlNNS29Jd255V3BneDRxRDVfQXNJR2E1alFlREw0eXdBRWRfMlRyYktn?oc=5",
+      "published_at_source": "Fri, 03 Jul 2026 07:00:00 GMT",
+      "freshness_status": "recent",
+      "event_date_candidates": [],
+      "event_date_status": "unknown",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
+      "discovered_by": "google_news_rss",
+      "discovery_query": "institution:Conservatorio statale di musica di Como “Giuseppe Verdi”",
+      "review_status": "pending_source_verification",
+      "publication_status": "not_publishable",
+      "first_discovered_at": "2026-12-03T20:08:44+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00"
+    },
+    {
+      "title": "Bando per il reclutamento a tempo indeterminato a.A. 2026/2027 AFAM051 Pratica Pianistica e della Lettura Vocale e Pianistica - Profilo Pratica e Lettura Pianistica (ex COTP/03) - Conservatorio di Como",
+      "description": "Bando per il reclutamento a tempo indeterminato a.A. 2026/2027 AFAM051 Pratica Pianistica e della Lettura Vocale e Pianistica - Profilo Pratica e Lettura Pianistica (ex COTP/03) &nbsp;&nbsp; Conservatorio di Como",
+      "region": "Lombardia",
+      "region_confidence": "title_or_description_match",
+      "query_region": "Lombardia",
+      "query_regions": [
+        "Lombardia"
+      ],
+      "category": "vocal_opportunity_or_event",
+      "publisher_name": "Conservatorio di Como",
+      "publisher_url": "https://conservatoriocomo.it",
+      "publisher_domain": "conservatoriocomo.it",
+      "publisher_type": "web",
+      "article_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5iQUhWallqTTBwb2dzVzljOEZPaFFzcndnUzRYODVfZEgwTlV2VFVQUXFQVThEcFhBdS1seFlidHhVMnBiTGg3S1B6TERXMjZsNV9CUFZzZ3V4MDBCSm1PdnJOUjRNX1JFMTdj?oc=5",
+      "published_at_source": "Wed, 02 Sep 2026 07:00:00 GMT",
+      "freshness_status": "recent",
+      "event_date_candidates": [],
+      "event_date_status": "unknown",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
+      "discovered_by": "google_news_rss",
+      "discovery_query": "institution:Conservatorio statale di musica di Como “Giuseppe Verdi”",
+      "review_status": "pending_source_verification",
+      "publication_status": "not_publishable",
+      "first_discovered_at": "2026-12-03T20:08:44+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00"
+    },
+    {
+      "title": "IL SOPRANO ROBERTA INVERNIZZI E L’ENSEMBLE BAROCCO DI NAPOLI PER LA SCARLATTI - Terronian Magazine",
+      "description": "IL SOPRANO ROBERTA INVERNIZZI E L’ENSEMBLE BAROCCO DI NAPOLI PER LA SCARLATTI &nbsp;&nbsp; Terronian Magazine",
+      "region": "Campania",
+      "region_confidence": "title_or_description_match",
+      "query_region": "Campania",
+      "query_regions": [
+        "Campania"
+      ],
+      "category": "institutional_vocal_reference",
+      "publisher_name": "Terronian Magazine",
+      "publisher_url": "https://www.terronianmagazine.com",
+      "publisher_domain": "terronianmagazine.com",
+      "publisher_type": "web",
+      "article_url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQcWFKMkMxNkNaMVBFUHZWODZ2dHp6UUQxaHlPZy15Qkk3V2pORlZTWGtNRkh1TTJVZnBWSTFDa0R5MDJ4eVRJQUU5bW8yNWswLTZnUVlhc2xUUEVfWC1FVDdnVTlOa1QzYTFPNm1CdkhMLTNkQ3ZORF9IOVI4SmRDdlBzQ00zUmR0cFpCeTNQLURvQkhkTF9qN0xic2lGWkhIcGZBTlRkX250bEpGX1lFeg?oc=5",
+      "published_at_source": "Mon, 02 Feb 2026 08:00:00 GMT",
+      "freshness_status": "recent",
+      "event_date_candidates": [],
+      "event_date_status": "unknown",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
+      "discovered_by": "google_news_rss",
+      "discovery_query": "music_network:Associazione Alessandro Scarlatti",
+      "review_status": "pending_source_verification",
+      "publication_status": "not_publishable",
+      "first_discovered_at": "2026-12-03T20:08:44+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00"
+    },
+    {
+      "title": "——» @alidaferrarini Sono orgoglioso ed emozionato di annunciare l’apertura della PRIMA EDIZIONE DEL CONCORSO INTERNAZIONALE PER CANTANTI LIRICI ‘ALIDA FERRARINI’ 2026, nel quale sarò anche in giuria e parte integrante dell’organico assi - Instagram",
+      "description": "——» @alidaferrarini Sono orgoglioso ed emozionato di annunciare l’apertura della PRIMA EDIZIONE DEL CONCORSO INTERNAZIONALE PER CANTANTI LIRICI ‘ALIDA FERRARINI’ 2026, nel quale sarò anche in giuria e parte integrante dell’organico assi &nbsp;&nbsp; Instagram",
+      "region": "unverified",
+      "region_confidence": "no_location_match",
+      "query_region": "Italia",
+      "query_regions": [
+        "Italia"
+      ],
+      "category": "audition_or_competition",
+      "publisher_name": "Instagram",
+      "publisher_url": "https://www.instagram.com",
+      "publisher_domain": "instagram.com",
+      "publisher_type": "social_media",
+      "article_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5vMGpFLU1VMnRPcEhlVk5iVnJOVmpIZVNraWozZHBwWFYwbkVIVjJPUHlFVEV6QUQ3TGNTa0JRYy1iTEFmZzNqdEliUkd1X2hnTVE?oc=5",
+      "published_at_source": "Tue, 10 Mar 2026 07:00:00 GMT",
+      "freshness_status": "recent",
+      "event_date_candidates": [],
+      "event_date_status": "unknown",
+      "discovered_at": "2026-12-03T20:08:44+01:00",
+      "discovered_by": "google_news_rss",
+      "discovery_query": "social:public-instagram-index",
+      "review_status": "pending_source_verification",
+      "publication_status": "not_publishable",
+      "first_discovered_at": "2026-12-03T20:08:44+01:00",
+      "last_seen_at": "2026-12-03T20:08:44+01:00"
     },
     {
       "title": "🎶 AUDIZIONI CANTANTI — STABAT MATER DI G.B. PERGOLESI 🎼 L'Orchestra Sinfonica Federiciana indice un’audizione conoscitiva e di selezione per cantanti lirici (Soprano e Contralto/Mezzosoprano) in vista della prossima produzione dello Stabat Mater - Instagram",
@@ -2369,36 +2944,6 @@
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_discovered_at": "2026-12-03T09:05:02+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
-      "discovery_queries": [
-        "social:public-instagram-index"
-      ]
-    },
-    {
-      "title": "Le audizioni per l’anno accademico 2026/2027 della MTA – Musical Times Academy sono ufficialmente aperte. Un percorso di formazione professionale nel musical theatre dove canto, danza e recitazione si incontrano ogni giorno per formare performer com - Instagram",
-      "description": "Le audizioni per l’anno accademico 2026/2027 della MTA – Musical Times Academy sono ufficialmente aperte. Un percorso di formazione professionale nel musical theatre dove canto, danza e recitazione si incontrano ogni giorno per formare performer com &nbsp;&nbsp; Instagram",
-      "region": "unverified",
-      "region_confidence": "no_location_match",
-      "query_region": "Italia",
-      "query_regions": [
-        "Italia"
-      ],
-      "category": "audition_or_competition",
-      "publisher_name": "Instagram",
-      "publisher_url": "https://www.instagram.com",
-      "publisher_domain": "instagram.com",
-      "publisher_type": "social_media",
-      "article_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBvY2RBQU00S3VlWHRsYl9ZTGppS2ZSRWwxSi1BRkpQUVMxeHQzdGtsMXo2U281N2dvWDdwV2tNOWpRLUlEeTZMWTdGYWtBQi1vRmc?oc=5",
-      "published_at_source": "Fri, 06 Mar 2026 08:00:00 GMT",
-      "freshness_status": "recent",
-      "event_date_candidates": [],
-      "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
-      "discovered_by": "google_news_rss",
-      "discovery_query": "social:public-instagram-index",
-      "review_status": "pending_source_verification",
-      "publication_status": "not_publishable",
-      "first_discovered_at": "2026-12-03T19:57:23+01:00",
       "last_seen_at": "2026-12-03T19:59:02+01:00",
       "discovery_queries": [
         "social:public-instagram-index"
@@ -2590,48 +3135,6 @@
       "last_seen_at": "2026-12-03T19:59:02+01:00",
       "discovery_queries": [
         "social:public-instagram-index"
-      ]
-    },
-    {
-      "title": "A Formia il I Concorso Internazionale di Canto Lirico “Remigio Paone” - Inchiostro Virtuale",
-      "description": "A Formia il I Concorso Internazionale di Canto Lirico “Remigio Paone” &nbsp;&nbsp; Inchiostro Virtuale",
-      "region": "unverified",
-      "region_confidence": "no_location_match",
-      "query_region": "Piemonte",
-      "query_regions": [
-        "Abruzzo",
-        "Emilia-Romagna",
-        "Friuli-Venezia Giulia",
-        "Lombardia",
-        "Marche",
-        "Molise",
-        "Piemonte",
-        "Puglia",
-        "Sardegna",
-        "Trentino-Alto Adige",
-        "Valle d'Aosta",
-        "Veneto"
-      ],
-      "category": "audition_or_competition",
-      "publisher_name": "Inchiostro Virtuale",
-      "publisher_url": "https://inchiostrovirtuale.it",
-      "publisher_domain": "inchiostrovirtuale.it",
-      "publisher_type": "web",
-      "article_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOOTNvTnRqUXRicjZjMDNHWUNZODRCekYyMmstaHMyWnlHaEVQNjBlUEtFck44NjdZZGpHTkdHV3BBWTA1Tm4tSk1SbUt5cmVyYnlkUVNmckhFbHlFN2tfcDVNUmlCWU9pUU5VYVNHRzlZczdrUHBDRjBGZWV3c0FrblNHNEY5WkdlN2hsVlBTSTFBQm1uZHBqTWd1Y08zWXM?oc=5",
-      "published_at_source": "Thu, 10 Sep 2026 07:00:00 GMT",
-      "freshness_status": "recent",
-      "event_date_candidates": [],
-      "event_date_status": "unknown",
-      "discovered_at": "2026-12-03T19:59:02+01:00",
-      "discovered_by": "google_news_rss",
-      "discovery_query": "region:Piemonte",
-      "review_status": "pending_source_verification",
-      "publication_status": "not_publishable",
-      "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:59:02+01:00",
-      "discovery_queries": [
-        "region:Piemonte",
-        "region:Valle d'Aosta"
       ]
     },
     {
@@ -3329,69 +3832,6 @@
       "event_date_status": "unknown"
     },
     {
-      "title": "Sono ufficialmente aperte le iscrizioni al 1° Concorso Internazionale di Canto Lirico “Alida Ferrarini”, in programma il 26–27 giugno 2026 presso il Teatro Alida Ferrarini di Villafranca di Verona, organizzato da @veniceoperaarts. Il concorso nasce con l’obiettiv - Instagram",
-      "description": "Sono ufficialmente aperte le iscrizioni al 1° Concorso Internazionale di Canto Lirico “Alida Ferrarini”, in programma il 26–27 giugno 2026 presso il Teatro Alida Ferrarini di Villafranca di Verona, organizzato da @veniceoperaarts. Il concorso nasce con l’obiettiv &nbsp;&nbsp; Instagram",
-      "region": "Veneto",
-      "region_confidence": "title_or_description_match",
-      "query_region": "Italia",
-      "query_regions": [
-        "Italia"
-      ],
-      "category": "audition_or_competition",
-      "publisher_name": "Instagram",
-      "publisher_url": "https://www.instagram.com",
-      "publisher_domain": "instagram.com",
-      "publisher_type": "social_media",
-      "article_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFB2U1lfS19TaFd5RXhNRHBKTU9mdWd0X0NQVUlxTHhRRDNoWXc3SldITDJWSG9MZC1SbmVpUHN4VTVNdjJybzVYcHExcXFTUXRGV2c?oc=5",
-      "published_at_source": "Mon, 16 Feb 2026 08:00:00 GMT",
-      "freshness_status": "recent",
-      "discovered_at": "2026-12-03T19:56:12+01:00",
-      "discovered_by": "google_news_rss",
-      "discovery_query": "social:public-instagram-index",
-      "review_status": "pending_source_verification",
-      "publication_status": "not_publishable",
-      "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:56:12+01:00",
-      "discovery_queries": [
-        "social:public-instagram-index"
-      ],
-      "event_date_candidates": [
-        "2026-06-26",
-        "2026-06-27"
-      ],
-      "event_date_status": "past_dates_only"
-    },
-    {
-      "title": "🎶 CANTANTI LIRICI, IL VOSTRO FUTURO PUÒ INIZIARE A FORMIA! Non perdete l’opportunità di partecipare al I Concorso Internazionale di Canto Lirico “Remigio Paone – Alla scoperta delle voci del futuro”, nell’ambito della X Edizione del Premio Remigio - Instagram",
-      "description": "🎶 CANTANTI LIRICI, IL VOSTRO FUTURO PUÒ INIZIARE A FORMIA! Non perdete l’opportunità di partecipare al I Concorso Internazionale di Canto Lirico “Remigio Paone – Alla scoperta delle voci del futuro”, nell’ambito della X Edizione del Premio Remigio &nbsp;&nbsp; Instagram",
-      "region": "unverified",
-      "region_confidence": "no_location_match",
-      "query_region": "Italia",
-      "query_regions": [
-        "Italia"
-      ],
-      "category": "audition_or_competition",
-      "publisher_name": "Instagram",
-      "publisher_url": "https://www.instagram.com",
-      "publisher_domain": "instagram.com",
-      "publisher_type": "social_media",
-      "article_url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFB1ZUlMTjlXSjFvVVp1Y1VEeGQybDE1Nl92cTRKYWNjbk56SHpJNnE1Wm5NcndHNjZjTThUeDVmVzA3N1RETzZleVY1Q2hOMVZRVVE?oc=5",
-      "published_at_source": "Mon, 30 Nov 2026 18:56:48 GMT",
-      "freshness_status": "recent",
-      "discovered_at": "2026-12-03T19:56:12+01:00",
-      "discovered_by": "google_news_rss",
-      "discovery_query": "social:public-instagram-index",
-      "review_status": "pending_source_verification",
-      "publication_status": "not_publishable",
-      "first_discovered_at": "2026-12-03T09:02:07+01:00",
-      "last_seen_at": "2026-12-03T19:56:12+01:00",
-      "discovery_queries": [
-        "social:public-instagram-index"
-      ],
-      "event_date_candidates": [],
-      "event_date_status": "unknown"
-    },
-    {
       "title": "La fondazione Teatro Massimo lancia l'Accademia lirica per giovani talenti: pubblicato il bando - PalermoToday",
       "description": "La fondazione Teatro Massimo lancia l'Accademia lirica per giovani talenti: pubblicato il bando &nbsp;&nbsp; PalermoToday",
       "region": "unverified",
@@ -3417,96 +3857,6 @@
       "last_seen_at": "2026-12-03T19:56:12+01:00",
       "discovery_queries": [
         "national:vocal-opportunities"
-      ],
-      "event_date_candidates": [],
-      "event_date_status": "unknown"
-    },
-    {
-      "title": "‼️BANDO AUDIZIONI CANTANTI‼️ per l’Elisir d’amore di Gaetano Donizetti 2027 Europa InCanto indice audizioni di canto lirico finalizzate alla selezione dei ruoli principali per l’opera L’ELISIR D’AMORE di G.Donizetti che sarà realizzata in versione original - Instagram",
-      "description": "‼️BANDO AUDIZIONI CANTANTI‼️ per l’Elisir d’amore di Gaetano Donizetti 2027 Europa InCanto indice audizioni di canto lirico finalizzate alla selezione dei ruoli principali per l’opera L’ELISIR D’AMORE di G.Donizetti che sarà realizzata in versione original &nbsp;&nbsp; Instagram",
-      "region": "unverified",
-      "region_confidence": "no_location_match",
-      "query_region": "Italia",
-      "query_regions": [
-        "Italia"
-      ],
-      "category": "audition_or_competition",
-      "publisher_name": "Instagram",
-      "publisher_url": "https://www.instagram.com",
-      "publisher_domain": "instagram.com",
-      "publisher_type": "social_media",
-      "article_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1QY0dtVUdjOWFGN2hGbGVxT0hUM2pKc2tvZElPZEFBZ2NIUEM5TEQ4ZEc1Y2VnWTdoZGdDN25DLS1hcjBYZXV0MHlvQ0NOQURoaDJBTDJn?oc=5",
-      "published_at_source": "Thu, 10 Sep 2026 07:00:00 GMT",
-      "freshness_status": "recent",
-      "discovered_at": "2026-12-03T19:56:12+01:00",
-      "discovered_by": "google_news_rss",
-      "discovery_query": "social:public-instagram-index",
-      "review_status": "pending_source_verification",
-      "publication_status": "not_publishable",
-      "first_discovered_at": "2026-12-03T19:54:00+01:00",
-      "last_seen_at": "2026-12-03T19:56:12+01:00",
-      "discovery_queries": [
-        "social:public-instagram-index"
-      ],
-      "event_date_candidates": [],
-      "event_date_status": "unknown"
-    },
-    {
-      "title": "28th July 1st August WORKSHOP MUSCOLARE Info: m3pstaff@gmail.com #operasingersofinstagram #tecnicavocal #vocalcoach #vocalcoaching #vocaltechnique @comune_monte_castello_di_vibio @teatropiupiccolodelmondo - Instagram",
-      "description": "28th July 1st August WORKSHOP MUSCOLARE Info: m3pstaff@gmail.com #operasingersofinstagram #tecnicavocal #vocalcoach #vocalcoaching #vocaltechnique @comune_monte_castello_di_vibio @teatropiupiccolodelmondo &nbsp;&nbsp; Instagram",
-      "region": "unverified",
-      "region_confidence": "no_location_match",
-      "query_region": "Italia",
-      "query_regions": [
-        "Italia"
-      ],
-      "category": "masterclass",
-      "publisher_name": "Instagram",
-      "publisher_url": "https://www.instagram.com",
-      "publisher_domain": "instagram.com",
-      "publisher_type": "social_media",
-      "article_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5rWDVDUnJYaXpoREdZRHBiQnlMczlFS0U2X3FGOVcxTHNZTlVKZHZfdlA3YmdrMm9DaXZ6bjN6aFdyOHFqNF9tU3g5b2pFWm4wQVhSUlR3?oc=5",
-      "published_at_source": "Fri, 15 May 2026 07:00:00 GMT",
-      "freshness_status": "recent",
-      "discovered_at": "2026-12-03T19:56:12+01:00",
-      "discovered_by": "google_news_rss",
-      "discovery_query": "social:public-instagram-index",
-      "review_status": "pending_source_verification",
-      "publication_status": "not_publishable",
-      "first_discovered_at": "2026-12-03T19:54:00+01:00",
-      "last_seen_at": "2026-12-03T19:56:12+01:00",
-      "discovery_queries": [
-        "social:public-instagram-index"
-      ],
-      "event_date_candidates": [],
-      "event_date_status": "unknown"
-    },
-    {
-      "title": "MASTER ON LINE - info: m3pstaff@gmail.com #operasingersofinstagram #tecnicavocal #vocalcoach #vocalcoaching #vocaltechnique - Instagram",
-      "description": "MASTER ON LINE - info: m3pstaff@gmail.com #operasingersofinstagram #tecnicavocal #vocalcoach #vocalcoaching #vocaltechnique &nbsp;&nbsp; Instagram",
-      "region": "unverified",
-      "region_confidence": "no_location_match",
-      "query_region": "Italia",
-      "query_regions": [
-        "Italia"
-      ],
-      "category": "vocal_opportunity_or_event",
-      "publisher_name": "Instagram",
-      "publisher_url": "https://www.instagram.com",
-      "publisher_domain": "instagram.com",
-      "publisher_type": "social_media",
-      "article_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5NVDVMRDZnZURWeGg3TTh0RlVQandaTGtNT1I0VE8zQ0pKcGcwMzVLaE85MU1qa0xvd3oyZk05anRIVFp1NjVoVlVDTi1pMzJpVmp1alZ3?oc=5",
-      "published_at_source": "Mon, 25 May 2026 07:00:00 GMT",
-      "freshness_status": "recent",
-      "discovered_at": "2026-12-03T19:56:12+01:00",
-      "discovered_by": "google_news_rss",
-      "discovery_query": "social:public-instagram-index",
-      "review_status": "pending_source_verification",
-      "publication_status": "not_publishable",
-      "first_discovered_at": "2026-12-03T19:54:00+01:00",
-      "last_seen_at": "2026-12-03T19:56:12+01:00",
-      "discovery_queries": [
-        "social:public-instagram-index"
       ],
       "event_date_candidates": [],
       "event_date_status": "unknown"
@@ -16224,6 +16574,40 @@
   ],
   "runs": [
     {
+      "started_at": "2026-12-03T20:08:44+01:00",
+      "queries_attempted": 16,
+      "regions_queried": 6,
+      "regions_selected": [
+        "Sicilia",
+        "Toscana",
+        "Trentino-Alto Adige",
+        "Umbria",
+        "Valle d'Aosta",
+        "Veneto"
+      ],
+      "next_region_index": 0,
+      "institutions_queried": 4,
+      "institution_names_queried": [
+        "Conservatorio statale di musica di Milano “Giuseppe Verdi”",
+        "Politecnico delle Arti di Bergamo – sezione musicale “Gaetano Donizetti-Giacomo Carrara”",
+        "Conservatorio statale di musica di Brescia “Luca Marenzio”",
+        "Conservatorio statale di musica di Como “Giuseppe Verdi”"
+      ],
+      "next_institution_index": 32,
+      "music_network_queried": 4,
+      "music_network_names_queried": [
+        "Associazione Alessandro Scarlatti",
+        "Associazione Musicale Vincenzo Bellini",
+        "Associazione Zenit 2000",
+        "Associazione Siciliana Amici della Musica"
+      ],
+      "next_music_network_index": 20,
+      "leads_seen": 183,
+      "new_leads": 7,
+      "query_errors": [],
+      "engine": "google_news_rss"
+    },
+    {
       "started_at": "2026-12-03T19:59:02+01:00",
       "queries_attempted": 17,
       "regions_queried": 7,
@@ -16507,7 +16891,7 @@
     }
   ],
   "data_quality_note": "All first-batch region labels are intentionally unverified. Search-query region is not proof of event location; region will be assigned only when event text contains a location clue.",
-  "next_region_index": 14,
-  "next_institution_index": 28,
-  "next_music_network_index": 16
+  "next_region_index": 0,
+  "next_institution_index": 32,
+  "next_music_network_index": 20
 }

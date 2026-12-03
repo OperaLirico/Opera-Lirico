@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-03T20:09:05+01:00",
+  "measurement_note": "Inventory and discovery diagnostics only. Seed counts are not the total number of Italian organizations; located leads are not verified opportunities; unverified location does not mean the lead is irrelevant.",
+  "national_summary": {
+    "regions_tracked": 20,
+    "regions_with_mur_seed": 20,
+    "regions_with_music_network_seed": 11,
+    "mur_institution_seeds": 72,
+    "music_network_seeds": 30,
+    "unique_discovery_leads": 541,
+    "leads_with_resolved_region": 202,
+    "leads_with_unverified_region": 339,
+    "distinct_publisher_domains_in_leads": 162,
+    "top_publisher_domains": [
+      {
+        "domain": "instagram.com",
+        "lead_count": 127
+      },
+      {
+        "domain": "consalerno.it",
+        "lead_count": 33
+      },
+      {
+        "domain": "conservatorio.pr.it",
+        "lead_count": 23
+      },
+      {
+        "domain": "consvv.it",
+        "lead_count": 22
+      },
+      {
+        "domain": "conservatoriocosenza.it",
+        "lead_count": 20
+      },
+      {
+        "domain": "madernalettimi.it",
+        "lead_count": 19
+      },
+      {
+        "domain": "conservatorioferrara.it",
+        "lead_count": 17
+      },
+      {
+        "domain": "consbo.it",
+        "lead_count": 15
+      },
+      {
+        "domain": "conservatoriopotenza.it",
+        "lead_count": 14
+      },
+      {
+        "domain": "teatromassimo.it",
+        "lead_count": 12
+      },
+      {
+        "domain": "consaq.it",
+        "lead_count": 10
+      },
+      {
+        "domain": "conservatorio.bn.it",
+        "lead_count": 9
+      },
+      {
+        "domain": "conservatoriomatera.it",
+        "lead_count": 6
+      },
+      {
+        "domain": "giornaledellamusica.it",
+        "lead_count": 5
+      },
+      {
+        "domain": "conservatoriosantacecilia.it",
+        "lead_count": 5
+      },
+      {
+        "domain": "verdiravenna.it",
+        "lead_count": 5
+      },
+      {
+        "domain": "attoricasting.it",
+        "lead_count": 4
+      },
+      {
+        "domain": "provincia.le.it",
+        "lead_count": 4
+      },
+      {
+        "domain": "vecchitonelli.it",
+        "lead_count": 4
+      },
+      {
+        "domain": "artribune.com",
+        "lead_count": 4
+      }
+    ],
+    "review_status_counts": {
+      "pending_source_verification": 541
+    },
+    "publication_status_counts": {
+      "not_publishable": 541
+    },
+    "source_freshness_counts": {
+      "recent": 221,
+      "stale": 320
+    }
+  },
+  "regions": [
+    {
+      "region": "Abruzzo",
+      "mur_institution_seeds": 3,
+      "music_network_seeds": 1,
+      "located_discovery_leads": 13,
+      "institutional_reference_leads": 11,
+      "opportunity_candidate_leads": 2
+    },
+    {
+      "region": "Basilicata",
+      "mur_institution_seeds": 2,
+      "music_network_seeds": 0,
+      "located_discovery_leads": 23,
+      "institutional_reference_leads": 13,
+      "opportunity_candidate_leads": 10
+    },
+    {
+      "region": "Calabria",
+      "mur_institution_seeds": 4,
+      "music_network_seeds": 1,
+      "located_discovery_leads": 33,
+      "institutional_reference_leads": 26,
+      "opportunity_candidate_leads": 7
+    },
+    {
+      "region": "Campania",
+      "mur_institution_seeds": 4,
+      "music_network_seeds": 5,
+      "located_discovery_leads": 45,
+      "institutional_reference_leads": 32,
+      "opportunity_candidate_leads": 13
+    },
+    {
+      "region": "Emilia-Romagna",
+      "mur_institution_seeds": 8,
+      "music_network_seeds": 4,
+      "located_discovery_leads": 25,
+      "institutional_reference_leads": 18,
+      "opportunity_candidate_leads": 7
+    },
+    {
+      "region": "Friuli-Venezia Giulia",
+      "mur_institution_seeds": 2,
+      "music_network_seeds": 0,
+      "located_discovery_leads": 7,
+      "institutional_reference_leads": 6,
+      "opportunity_candidate_leads": 1
+    },
+    {
+      "region": "Lazio",
+      "mur_institution_seeds": 3,
+      "music_network_seeds": 4,
+      "located_discovery_leads": 11,
+      "institutional_reference_leads": 6,
+      "opportunity_candidate_leads": 5
+    },
+    {
+      "region": "Liguria",
+      "mur_institution_seeds": 2,
+      "music_network_seeds": 0,
+      "located_discovery_leads": 0,
+      "institutional_reference_leads": 0,
+      "opportunity_candidate_leads": 0
+    },
+    {
+      "region": "Lombardia",
+      "mur_institution_seeds": 8,
+      "music_network_seeds": 2,
+      "located_discovery_leads": 6,
+      "institutional_reference_leads": 2,
+      "opportunity_candidate_leads": 4
+    },
+    {
+      "region": "Marche",
+      "mur_institution_seeds": 2,
+      "music_network_seeds": 0,
+      "located_discovery_leads": 5,
+      "institutional_reference_leads": 1,
+      "opportunity_candidate_leads": 4
+    },
+    {
+      "region": "Molise",
+      "mur_institution_seeds": 1,
+      "music_network_seeds": 0,
+      "located_discovery_leads": 0,
+      "institutional_reference_leads": 0,
+      "opportunity_candidate_leads": 0
+    },
+    {
+      "region": "Piemonte",
+      "mur_institution_seeds": 4,
+      "music_network_seeds": 2,
+      "located_discovery_leads": 6,
+      "institutional_reference_leads": 0,
+      "opportunity_candidate_leads": 6
+    },
+    {
+      "region": "Puglia",
+      "mur_institution_seeds": 5,
+      "music_network_seeds": 0,
+      "located_discovery_leads": 7,
+      "institutional_reference_leads": 1,
+      "opportunity_candidate_leads": 6
+    },
+    {
+      "region": "Sardegna",
+      "mur_institution_seeds": 2,
+      "music_network_seeds": 0,
+      "located_discovery_leads": 0,
+      "institutional_reference_leads": 0,
+      "opportunity_candidate_leads": 0
+    },
+    {
+      "region": "Sicilia",
+      "mur_institution_seeds": 6,
+      "music_network_seeds": 6,
+      "located_discovery_leads": 9,
+      "institutional_reference_leads": 2,
+      "opportunity_candidate_leads": 7
+    },
+    {
+      "region": "Toscana",
+      "mur_institution_seeds": 4,
+      "music_network_seeds": 3,
+      "located_discovery_leads": 5,
+      "institutional_reference_leads": 2,
+      "opportunity_candidate_leads": 3
+    },
+    {
+      "region": "Trentino-Alto Adige",
+      "mur_institution_seeds": 2,
+      "music_network_seeds": 0,
+      "located_discovery_leads": 1,
+      "institutional_reference_leads": 0,
+      "opportunity_candidate_leads": 1
+    },
+    {
+      "region": "Umbria",
+      "mur_institution_seeds": 2,
+      "music_network_seeds": 1,
+      "located_discovery_leads": 3,
+      "institutional_reference_leads": 1,
+      "opportunity_candidate_leads": 2
+    },
+    {
+      "region": "Valle d'Aosta",
+      "mur_institution_seeds": 1,
+      "music_network_seeds": 0,
+      "located_discovery_leads": 0,
+      "institutional_reference_leads": 0,
+      "opportunity_candidate_leads": 0
+    },
+    {
+      "region": "Veneto",
+      "mur_institution_seeds": 7,
+      "music_network_seeds": 1,
+      "located_discovery_leads": 3,
+      "institutional_reference_leads": 0,
+      "opportunity_candidate_leads": 3
+    }
+  ]
+}
