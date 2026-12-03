@@ -59,6 +59,38 @@ class OfficialPageExtractionTests(unittest.TestCase):
         self.assertTrue(result["has_voice_signal"])
         self.assertTrue(result["has_opportunity_signal"])
 
+    def test_separates_application_deadline_from_event_date(self):
+        result = classify_page(
+            "Bando per cantanti lirici",
+            "",
+            "Le domande devono pervenire entro il 15 gennaio 2027. "
+            "Le audizioni si terranno il 20 febbraio 2027.",
+            "https://example.it/bando-cantanti",
+        )
+        roles = {row["date"]: row["role"] for row in result["date_mentions"]}
+        self.assertEqual(roles["2027-01-15"], "application_deadline")
+        self.assertEqual(roles["2027-02-20"], "event_date")
+        self.assertEqual(result["application_deadline_candidates"], ["2027-01-15"])
+        self.assertEqual(result["classified_event_date_candidates"], ["2027-02-20"])
+
+    def test_excludes_orchestra_recruitment_without_singer_specific_signal(self):
+        result = classify_page(
+            "Bando selezione orchestra esterni",
+            "",
+            "Selezione per orchestra e musicisti. Le prove includono esercizi di canto.",
+            "https://example.it/bando-orchestra",
+        )
+        self.assertEqual(result["classification"], "excluded_instrumental_only")
+
+    def test_keeps_orchestra_context_when_singers_are_explicit(self):
+        result = classify_page(
+            "Audizioni per tenori con orchestra",
+            "",
+            "Bando per cantanti lirici: selezione di tenori e soprani.",
+            "https://example.it/audizioni-tenori",
+        )
+        self.assertEqual(result["classification"], "potential_vocal_opportunity")
+
     def test_excludes_teacher_recruitment(self):
         result = classify_page(
             "Bando docenti AFAM canto",
