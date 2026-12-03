@@ -264,7 +264,7 @@ def run_monitor() -> dict:
     })
     data["runs"] = ([run] + data.get("runs", []))[:90]
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return run
 
 
