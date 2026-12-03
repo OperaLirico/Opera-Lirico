@@ -3,6 +3,8 @@ name: Italy-wide vocal discovery
 on:
   pull_request:
     paths:
+      - "discover_italian_vocal_web.py"
+      - "tests/test_italian_vocal_discovery.py"
       - ".github/workflows/italy-vocal-discovery.yml"
   push:
     branches: [main]
