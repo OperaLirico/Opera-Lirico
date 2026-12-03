@@ -394,7 +394,10 @@ def select_page_batch(
         if row.get("url") not in reviewed_urls
         and row.get("url") not in selected_urls
         and not PDF_CANDIDATE_RE.search(row.get("url", ""))
-        and HIGH_VALUE_PAGE_RE.search(row.get("url", ""))
+        and (
+            row.get("evidence_type") == "official_related_announcement_link"
+            or HIGH_VALUE_PAGE_RE.search(row.get("url", ""))
+        )
     ]
     high_value.sort(key=recency, reverse=True)
     for row in high_value[:max(1, batch_size // 4)]:
