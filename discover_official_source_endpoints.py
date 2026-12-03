@@ -29,7 +29,7 @@ USER_AGENT = "OperaLab-OfficialSourceMonitor/1.0"
 BATCH_SIZE = 4
 REQUEST_DELAY = 0.3
 TIMEOUT = 8
-MAX_SITEMAPS_PER_SOURCE = 1
+MAX_SITEMAPS_PER_SOURCE = 2
 MAX_CHILD_SITEMAPS = 2
 MAX_PAGES_PER_SOURCE = 80
 RELEVANT_URL_RE = re.compile(
@@ -110,7 +110,13 @@ def parse_sitemap(xml_text: str) -> tuple[str, list[str]]:
 
 
 def relevant_pages(urls: list[str], limit: int = MAX_PAGES_PER_SOURCE) -> list[str]:
-    return [url for url in urls if RELEVANT_URL_RE.search(urllib.parse.urlsplit(url).path)][:limit]
+    candidates = []
+    for url in urls:
+        parts = urllib.parse.urlsplit(url)
+        searchable = parts.path + ("?" + parts.query if parts.query else "")
+        if RELEVANT_URL_RE.search(searchable):
+            candidates.append(url)
+    return candidates[:limit]
 
 
 def fetch_text(url: str) -> tuple[str, int, str]:
