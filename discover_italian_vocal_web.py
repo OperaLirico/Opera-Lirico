@@ -86,7 +86,8 @@ INSTRUMENTAL_ONLY_RE = re.compile(
 )
 MASTERCLASS_RE = re.compile(r"master.?class|corso di canto|perfezionamento|vocal course|voice intensive", re.I)
 AUDITION_RE = re.compile(r"audizion|audition|casting|selezion|concorso|competition|open call", re.I)
-OPPORTUNITY_SIGNAL_RE = re.compile(r"bando|ammission|iscrizion|audizion|audition|casting|selezion|concorso|competition|open call|master.?class|borsa|premio|graduatoria|prova di ammissione|esame di ammissione", re.I)
+OPPORTUNITY_SIGNAL_RE = re.compile(r"bando|ammission|iscrizion|audizion|audition|casting|selezion|concorso|competition|open call|master.?class|borsa|premio|prova di ammissione|esame di ammissione", re.I)
+FACULTY_ADMIN_RE = re.compile(r"graduatoria d[’\u0027]istituto|docenza|incarico di insegnamento|personale docente|bando docenti", re.I)
 SOCIAL_HOST_RE = re.compile(r"(^|\.)instagram\.com$|(^|\.)facebook\.com$|(^|\.)tiktok\.com$", re.I)
 BROADCAST_TV_RE = re.compile(
     r"x\s*factor|italia['’]s got talent|the voice (?:of italy|italia)|"
@@ -174,7 +175,9 @@ def parse_feed(xml_text: str, region: str, query_label: str, discovered_at: str)
         if INSTRUMENTAL_ONLY_RE.search(combined_text) and not EXPLICIT_VOICE_RE.search(combined_text):
             continue
         category, publisher_type = classify(title, description, source_url)
-        if query_label.startswith("institution:") and not OPPORTUNITY_SIGNAL_RE.search(combined_text):
+        if query_label.startswith("institution:") and (
+            FACULTY_ADMIN_RE.search(combined_text) or not OPPORTUNITY_SIGNAL_RE.search(combined_text)
+        ):
             category = "institutional_vocal_reference"
         event_region, region_confidence = resolve_region(title, description)
         items.append({
