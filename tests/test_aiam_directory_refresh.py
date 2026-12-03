@@ -16,12 +16,19 @@ class AiamDirectoryRefreshTests(unittest.TestCase):
             f"<a>Veneto</a><h6><a>Associazione Musicale {i}, Padova</a></h6>" for i in range(100)
         )
         html += "<a>36 East 20th Street</a><a>aiam-musica@pec.it</a>"
+        html += "<a>Veneto</a><h6><a>Via della Giuliana</a></h6>"
+        html += "<h6><a>Per saperne di più su questi scopi</a></h6>"
+        html += "<h6><a>Personalizza consenso</a></h6><h6><a>{title}</a></h6>"
         rows = parse_aiam_directory(html)
         self.assertEqual(rows[0]["region"], "Piemonte")
         self.assertTrue(any(row["name"] == "Academia Montis Regalis" and row["city"] == "Mondovì" for row in rows))
         self.assertTrue(any(row["region"] == "Emilia-Romagna" for row in rows))
         self.assertTrue(any(row["region"] == "Valle d'Aosta" for row in rows))
-        self.assertFalse(any("East 20th" in row["name"] or "@" in row["name"] for row in rows))
+        self.assertFalse(any(
+            "East 20th" in row["name"] or "@" in row["name"] or
+            row["name"] in {"Via della Giuliana", "Per saperne di più su questi scopi", "Personalizza consenso", "{title}"}
+            for row in rows
+        ))
 
     def test_refuses_partial_or_changed_directory_markup(self):
         with self.assertRaises(ValueError):
