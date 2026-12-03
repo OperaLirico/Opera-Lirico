@@ -280,11 +280,62 @@ def extraction_start_index(data: dict) -> int:
     return int(data.get("next_page_index", 0) or 0)
 
 
-def select_page_batch(items: list[dict], start_index: int, batch_size: int = BATCH_SIZE) -> list[dict]:
+PDF_CANDIDATE_RE = re.compile(r"\.pdf(?:$|[?#])", re.I)
+HIGH_VALUE_PAGE_RE = re.compile(
+    r"audizion|audition|casting|master.?class|canto|cantant|opera.?studio|"
+    r"selezion|open.?call|borsa|ammission|concorso",
+    re.I,
+)
+
+
+def select_page_batch(
+    items: list[dict],
+    start_index: int,
+    batch_size: int = BATCH_SIZE,
+    reviewed_urls: set[str] | None = None,
+) -> list[dict]:
     if not items or batch_size < 1:
         return []
+    reviewed_urls = reviewed_urls or set()
+    selected: list[dict] = []
+    selected_urls: set[str] = set()
+
+    def recency(row: dict) -> str:
+        return row.get("sitemap_lastmod") or row.get("last_seen_at") or row.get("first_discovered_at") or ""
+
+    pdfs = [
+        row for row in items
+        if row.get("url") not in reviewed_urls
+        and (row.get("evidence_type") == "official_page_pdf_link" or PDF_CANDIDATE_RE.search(row.get("url", "")))
+    ]
+    pdfs.sort(key=recency, reverse=True)
+    for row in pdfs[:max(1, batch_size // 2)]:
+        selected.append(row)
+        selected_urls.add(row.get("url", ""))
+
+    high_value = [
+        row for row in items
+        if row.get("url") not in reviewed_urls
+        and row.get("url") not in selected_urls
+        and not PDF_CANDIDATE_RE.search(row.get("url", ""))
+        and HIGH_VALUE_PAGE_RE.search(row.get("url", ""))
+    ]
+    high_value.sort(key=recency, reverse=True)
+    for row in high_value[:max(1, batch_size // 4)]:
+        selected.append(row)
+        selected_urls.add(row.get("url", ""))
+
     start = start_index % len(items)
-    return [items[(start + offset) % len(items)] for offset in range(min(batch_size, len(items)))]
+    for offset in range(len(items)):
+        row = items[(start + offset) % len(items)]
+        url = row.get("url", "")
+        if url in selected_urls:
+            continue
+        selected.append(row)
+        selected_urls.add(url)
+        if len(selected) >= batch_size:
+            break
+    return selected[:batch_size]
 
 
 def merge_page_reviews(existing: list[dict], incoming: list[dict]) -> list[dict]:
@@ -319,7 +370,7 @@ def run_extraction() -> dict:
         data = json.loads(OUTPUT.read_text(encoding="utf-8"))
     candidates = endpoint_doc.get("items", [])
     start = extraction_start_index(data)
-    selected = select_page_batch(candidates, start)
+    selected = select_page_batch(candidates, start, reviewed_urls={row.get("url", "") for row in data.get("pages", [])})
     sources = {row["domain"]: row for row in endpoint_doc.get("sources", [])}
     robots_cache: dict[str, tuple[urllib.robotparser.RobotFileParser | None, str]] = {}
     extracted_at = now_iso()
