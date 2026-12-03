@@ -47,7 +47,7 @@ class ItalyDiscoveryCoverageTests(unittest.TestCase):
     def test_report_includes_official_source_monitoring_metrics(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            c, n, l, e = (root / name for name in ("c.json", "n.json", "l.json", "e.json"))
+            c, n, l, e, p = (root / name for name in ("c.json", "n.json", "l.json", "e.json", "p.json"))
             c.write_text('{"institutions":[]}', encoding="utf-8")
             n.write_text('{"organizations":[]}', encoding="utf-8")
             l.write_text('{"items":[]}', encoding="utf-8")
@@ -58,13 +58,21 @@ class ItalyDiscoveryCoverageTests(unittest.TestCase):
                 }],
                 "items": [{"url": "https://example.it/bandi/canto", "regions": ["Veneto"]}],
             }), encoding="utf-8")
-            report = build_report(c, n, l, e)
+            p.write_text(json.dumps({"pages": [{
+                "regions": ["Veneto"], "fetch_status": "ok",
+                "classification": "potential_vocal_opportunity", "extraction_status": "pdf_text",
+            }]}), encoding="utf-8")
+            report = build_report(c, n, l, e, p)
         veneto = next(row for row in report["regions"] if row["region"] == "Veneto")
         self.assertEqual(veneto["official_sites_monitored"], 1)
         self.assertEqual(veneto["official_sitemaps_found"], 1)
         self.assertEqual(veneto["official_rss_feeds_found"], 1)
         self.assertEqual(veneto["official_candidate_pages"], 1)
+        self.assertEqual(veneto["official_pages_reviewed"], 1)
+        self.assertEqual(veneto["official_vocal_opportunity_candidates"], 1)
+        self.assertEqual(veneto["official_pdf_pages_extracted"], 1)
         self.assertEqual(report["national_summary"]["official_sites_discovered"], 1)
+        self.assertEqual(report["national_summary"]["official_vocal_opportunity_candidates"], 1)
 
     def test_empty_lead_queue_is_supported(self):
         with tempfile.TemporaryDirectory() as directory:
