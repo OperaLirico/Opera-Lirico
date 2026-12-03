@@ -27,10 +27,13 @@ def read_json(path: Path) -> dict:
         return json.load(handle)
 
 
-def build_report(conservatory_path: Path, network_path: Path, leads_path: Path) -> dict:
+def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, endpoints_path: Path | None = None) -> dict:
     conservatories = read_json(conservatory_path).get("institutions", [])
     organizations = read_json(network_path).get("organizations", [])
     leads_doc = read_json(leads_path)
+    endpoints_doc = read_json(endpoints_path) if endpoints_path and endpoints_path.exists() else {}
+    endpoint_sources = endpoints_doc.get("sources", [])
+    endpoint_items = endpoints_doc.get("items", [])
     leads = leads_doc.get("items", leads_doc.get("leads", [])) if isinstance(leads_doc, dict) else leads_doc
     if not isinstance(leads, list):
         raise ValueError("discovery leads must be a JSON list in the items field")
@@ -43,6 +46,8 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path) 
         def has_directory(row: dict, directory: str) -> bool:
             return directory in (row.get("directories") or [row.get("directory")])
 
+        regional_endpoints = [row for row in endpoint_sources if region in row.get("regions", [])]
+        regional_endpoint_items = [row for row in endpoint_items if region in row.get("regions", [])]
         region_rows.append({
             "region": region,
             "mur_institution_seeds": len(institutions),
@@ -51,6 +56,10 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path) 
             "agis_atit_seeds": sum(has_directory(row, "AGIS_ATIT") for row in network_orgs),
             "confederazione_lirica_seeds": sum(has_directory(row, "Confederazione Lirica") for row in network_orgs),
             "official_website_seeds": sum(bool(row.get("official_website")) for row in network_orgs),
+            "official_sites_monitored": sum(row.get("scan_status") in {"ok", "blocked_by_robots"} for row in regional_endpoints),
+            "official_sitemaps_found": sum(row.get("sitemap_status") == "found" for row in regional_endpoints),
+            "official_rss_feeds_found": sum(len(row.get("rss_feeds", [])) for row in regional_endpoints),
+            "official_candidate_pages": len(regional_endpoint_items),
             "located_discovery_leads": len(located_leads),
             "institutional_reference_leads": sum(row.get("category") == "institutional_vocal_reference" for row in located_leads),
             "opportunity_candidate_leads": sum(row.get("category") != "institutional_vocal_reference" for row in located_leads),
@@ -84,6 +93,12 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path) 
             "agis_atit_seeds": sum("AGIS_ATIT" in (row.get("directories") or [row.get("directory")]) for row in organizations),
             "confederazione_lirica_seeds": sum("Confederazione Lirica" in (row.get("directories") or [row.get("directory")]) for row in organizations),
             "official_website_seeds": sum(bool(row.get("official_website")) for row in organizations),
+            "official_sites_discovered": len(endpoint_sources),
+            "official_sites_checked": sum(bool(row.get("checked_at")) for row in endpoint_sources),
+            "official_sitemaps_found": sum(row.get("sitemap_status") == "found" for row in endpoint_sources),
+            "official_rss_feeds_found": sum(len(row.get("rss_feeds", [])) for row in endpoint_sources),
+            "official_candidate_pages": len(endpoint_items),
+            "official_source_errors": sum(bool(row.get("errors")) for row in endpoint_sources),
             "unique_discovery_leads": len(leads),
             "leads_with_resolved_region": located,
             "leads_with_unverified_region": len(leads) - located,
@@ -105,9 +120,10 @@ def main() -> None:
     parser.add_argument("--conservatories", type=Path, default=ROOT / "data/italian_conservatory_seeds.json")
     parser.add_argument("--network", type=Path, default=ROOT / "data/italian_music_network_seeds.json")
     parser.add_argument("--leads", type=Path, default=ROOT / "data/italy_discovery_leads.json")
+    parser.add_argument("--endpoints", type=Path, default=ROOT / "data/italy_official_source_endpoints.json")
     parser.add_argument("--output", type=Path, default=ROOT / "data/italy_discovery_coverage.json")
     args = parser.parse_args()
-    report = build_report(args.conservatories, args.network, args.leads)
+    report = build_report(args.conservatories, args.network, args.leads, args.endpoints)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     summary = report["national_summary"]
