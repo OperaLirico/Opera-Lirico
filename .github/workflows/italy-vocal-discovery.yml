@@ -10,6 +10,8 @@ on:
       - "extract_official_opportunity_pages.py"
       - "tests/test_official_opportunity_pages.py"
       - "refresh_italian_music_network_seeds.py"
+      - "discover_aiam_member_websites.py"
+      - "tests/test_aiam_member_website_discovery.py"
       - "tests/test_aiam_directory_refresh.py"
       - "tests/test_italy_discovery_coverage.py"
       - "data/italian_conservatory_seeds.json"
@@ -56,11 +58,14 @@ jobs:
           python-version: "3.12"
       - name: Refresh the AIAM member directory
         run: python refresh_italian_music_network_seeds.py
+      - name: Discover official websites from AIAM member profiles
+        run: python discover_aiam_member_websites.py
       - name: Run discovery, directory and coverage tests
         run: |
           python -m unittest discover -s tests -p 'test_italian_vocal_discovery.py' -v
           python -m unittest discover -s tests -p 'test_italy_discovery_coverage.py' -v
           python -m unittest discover -s tests -p 'test_aiam_directory_refresh.py' -v
+          python -m unittest discover -s tests -p 'test_aiam_member_website_discovery.py' -v
           python -m unittest discover -s tests -p 'test_official_source_endpoints.py' -v
           python -m unittest discover -s tests -p 'test_official_opportunity_pages.py' -v
       # Seven regions, four MUR-listed conservatory sites and ten music-network organizations per run; batches rotate independently.
