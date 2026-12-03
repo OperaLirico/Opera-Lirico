@@ -19,6 +19,7 @@ class AiamDirectoryRefreshTests(unittest.TestCase):
         html += "<a>Veneto</a><h6><a>Via della Giuliana</a></h6>"
         html += "<h6><a>Per saperne di più su questi scopi</a></h6>"
         html += "<h6><a>Personalizza consenso</a></h6><h6><a>{title}</a></h6>"
+        html += "<h6><a>Umbria</a></h6><h6><a>Antecedente Stagione Concertistica</a></h6>"
         rows = parse_aiam_directory(html)
         self.assertEqual(rows[0]["region"], "Piemonte")
         self.assertTrue(any(row["name"] == "Academia Montis Regalis" and row["city"] == "Mondovì" for row in rows))
@@ -26,7 +27,7 @@ class AiamDirectoryRefreshTests(unittest.TestCase):
         self.assertTrue(any(row["region"] == "Valle d'Aosta" for row in rows))
         self.assertFalse(any(
             "East 20th" in row["name"] or "@" in row["name"] or
-            row["name"] in {"Via della Giuliana", "Per saperne di più su questi scopi", "Personalizza consenso", "{title}"}
+            row["name"] in {"Via della Giuliana", "Per saperne di più su questi scopi", "Personalizza consenso", "{title}", "Umbria", "Antecedente Stagione Concertistica"}
             for row in rows
         ))
 
