@@ -58,7 +58,7 @@ jobs:
           python -m unittest discover -s tests -p 'test_italy_discovery_coverage.py' -v
           python -m unittest discover -s tests -p 'test_aiam_directory_refresh.py' -v
           python -m unittest discover -s tests -p 'test_official_source_endpoints.py' -v
-      # Seven regions, four MUR-listed conservatory sites and four music-network organizations per run; batches rotate independently.
+      # Seven regions, four MUR-listed conservatory sites and ten music-network organizations per run; batches rotate independently.
       - name: Monitor official websites, sitemaps and RSS endpoints
         run: python discover_official_source_endpoints.py
       - name: Search public web indexes across Italy
