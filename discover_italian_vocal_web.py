@@ -55,8 +55,8 @@ REGION_ALIASES = {
 VOCAL_TERMS = (
     '"masterclass canto" OR "masterclass canto lirico" OR "corso di canto" '
     'OR "canto lirico" OR "cantanti lirici" OR "audizione canto" '
-    'OR "audizioni cantanti" OR "giovani artisti" OR "opera studio" '
-    'OR "accademia lirica" OR "corso di perfezionamento"'
+    'OR "audizioni cantanti" OR "opera studio" OR "accademia lirica" '
+    'OR "cantante lirico"'
 )
 SOCIAL_TERMS = (
     'site:instagram.com ("masterclass canto" OR "canto lirico" OR '
