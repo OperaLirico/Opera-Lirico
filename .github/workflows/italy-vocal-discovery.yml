@@ -56,12 +56,25 @@ jobs:
             fi
             git commit -m 'Refresh Italy-wide vocal discovery leads'
             git fetch origin main
-            git rebase origin/main
+            if ! git rebase origin/main; then
+              echo "::warning::Concurrent main update caused a data conflict; restarting from the latest main."
+              git rebase --abort || true
+              git reset --hard origin/main
+              if [ "$attempt" -lt 3 ]; then
+                python discover_italian_vocal_web.py
+                continue
+              fi
+              echo "::error::Could not rebase discovery data after 3 attempts."
+              exit 1
+            fi
             if git push origin HEAD:main; then
               exit 0
             fi
+            echo "::warning::Main advanced during push; refreshing discovery against latest main."
             git reset --hard origin/main
-            sleep $((attempt * 3))
+            if [ "$attempt" -lt 3 ]; then
+              python discover_italian_vocal_web.py
+            fi
           done
           echo "::error::Could not persist discovery leads after 3 attempts."
           exit 1
