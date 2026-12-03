@@ -150,7 +150,7 @@ def refresh(output: Path = OUTPUT, html: str | None = None) -> dict:
     )
     document["organization_count"] = len(merged)
     document["organizations"] = merged
-    output.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    output.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {"aiam_members_parsed": len(discovered), "combined_organizations": len(merged)}
 
 
