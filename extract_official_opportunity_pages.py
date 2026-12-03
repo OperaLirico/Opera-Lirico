@@ -226,7 +226,7 @@ def merge_page_reviews(existing: list[dict], incoming: list[dict]) -> list[dict]
                 item["review_status"] = "pending_source_verification"
                 item["publication_status"] = "not_publishable"
         else:
-            item["review_status"] = prior.get("review_status", row["review_status"])
+            item["review_status"] = prior.get("review_status") or row.get("review_status", "pending_source_verification")
             item["publication_status"] = prior.get("publication_status", "not_publishable")
         by_url[row["url"]] = item
     return sorted(by_url.values(), key=lambda row: row.get("last_seen_at", ""), reverse=True)[:15000]
