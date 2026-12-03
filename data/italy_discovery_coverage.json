@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T23:02:19+01:00",
+  "generated_at": "2026-12-03T23:06:40+01:00",
   "measurement_note": "Inventory and discovery diagnostics only. Seed counts are not the total number of Italian organizations; located leads are not verified opportunities; unverified location does not mean the lead is irrelevant.",
   "national_summary": {
     "regions_tracked": 20,
@@ -12,21 +12,22 @@
     "agis_atit_seeds": 15,
     "confederazione_lirica_seeds": 5,
     "official_website_seeds": 15,
-    "official_sites_discovered": 24,
-    "official_sites_checked": 24,
-    "official_sitemaps_found": 13,
-    "official_rss_feeds_found": 3,
-    "official_candidate_pages": 703,
-    "official_pages_reviewed": 36,
-    "official_vocal_opportunity_candidates": 16,
+    "official_sites_discovered": 28,
+    "official_sites_checked": 28,
+    "official_sitemaps_found": 16,
+    "official_rss_feeds_found": 5,
+    "official_candidate_pages": 943,
+    "official_pages_reviewed": 48,
+    "official_vocal_opportunity_candidates": 20,
     "official_vocal_references": 0,
     "official_pdf_pages_extracted": 0,
+    "official_pdf_needs_ocr": 0,
     "official_page_fetch_errors": 0,
     "official_source_errors": 6,
-    "unique_discovery_leads": 627,
-    "leads_with_resolved_region": 237,
-    "leads_with_unverified_region": 390,
-    "distinct_publisher_domains_in_leads": 197,
+    "unique_discovery_leads": 635,
+    "leads_with_resolved_region": 239,
+    "leads_with_unverified_region": 396,
+    "distinct_publisher_domains_in_leads": 200,
     "top_publisher_domains": [
       {
         "domain": "instagram.com",
@@ -93,6 +94,10 @@
         "lead_count": 6
       },
       {
+        "domain": "conservatoriopollini.it",
+        "lead_count": 5
+      },
+      {
         "domain": "conservatoriocagliari.it",
         "lead_count": 5
       },
@@ -103,20 +108,16 @@
       {
         "domain": "conservatoriosantacecilia.it",
         "lead_count": 5
-      },
-      {
-        "domain": "verdiravenna.it",
-        "lead_count": 5
       }
     ],
     "review_status_counts": {
-      "pending_source_verification": 627
+      "pending_source_verification": 635
     },
     "publication_status_counts": {
-      "not_publishable": 627
+      "not_publishable": 635
     },
     "source_freshness_counts": {
-      "recent": 304,
+      "recent": 312,
       "stale": 323
     }
   },
@@ -136,6 +137,7 @@
       "official_pages_reviewed": 0,
       "official_vocal_opportunity_candidates": 0,
       "official_pdf_pages_extracted": 0,
+      "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 13,
       "institutional_reference_leads": 11,
       "opportunity_candidate_leads": 2
@@ -155,6 +157,7 @@
       "official_pages_reviewed": 0,
       "official_vocal_opportunity_candidates": 0,
       "official_pdf_pages_extracted": 0,
+      "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 23,
       "institutional_reference_leads": 13,
       "opportunity_candidate_leads": 10
@@ -167,13 +170,14 @@
       "agis_atit_seeds": 0,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 0,
-      "official_sites_monitored": 1,
-      "official_sitemaps_found": 1,
+      "official_sites_monitored": 2,
+      "official_sitemaps_found": 2,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 25,
+      "official_candidate_pages": 105,
       "official_pages_reviewed": 4,
       "official_vocal_opportunity_candidates": 0,
       "official_pdf_pages_extracted": 0,
+      "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 33,
       "institutional_reference_leads": 26,
       "opportunity_candidate_leads": 7
@@ -186,13 +190,14 @@
       "agis_atit_seeds": 0,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 0,
-      "official_sites_monitored": 1,
+      "official_sites_monitored": 2,
       "official_sitemaps_found": 1,
-      "official_rss_feeds_found": 0,
+      "official_rss_feeds_found": 2,
       "official_candidate_pages": 80,
       "official_pages_reviewed": 0,
       "official_vocal_opportunity_candidates": 0,
       "official_pdf_pages_extracted": 0,
+      "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 48,
       "institutional_reference_leads": 35,
       "opportunity_candidate_leads": 13
@@ -212,6 +217,7 @@
       "official_pages_reviewed": 0,
       "official_vocal_opportunity_candidates": 0,
       "official_pdf_pages_extracted": 0,
+      "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 32,
       "institutional_reference_leads": 23,
       "opportunity_candidate_leads": 9
@@ -231,6 +237,7 @@
       "official_pages_reviewed": 0,
       "official_vocal_opportunity_candidates": 0,
       "official_pdf_pages_extracted": 0,
+      "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 7,
       "institutional_reference_leads": 6,
       "opportunity_candidate_leads": 1
@@ -250,8 +257,9 @@
       "official_pages_reviewed": 0,
       "official_vocal_opportunity_candidates": 0,
       "official_pdf_pages_extracted": 0,
-      "located_discovery_leads": 14,
-      "institutional_reference_leads": 8,
+      "official_pdf_needs_ocr": 0,
+      "located_discovery_leads": 15,
+      "institutional_reference_leads": 9,
       "opportunity_candidate_leads": 6
     },
     {
@@ -269,6 +277,7 @@
       "official_pages_reviewed": 0,
       "official_vocal_opportunity_candidates": 0,
       "official_pdf_pages_extracted": 0,
+      "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 0,
       "institutional_reference_leads": 0,
       "opportunity_candidate_leads": 0
@@ -281,13 +290,14 @@
       "agis_atit_seeds": 3,
       "confederazione_lirica_seeds": 1,
       "official_website_seeds": 3,
-      "official_sites_monitored": 3,
-      "official_sitemaps_found": 3,
+      "official_sites_monitored": 4,
+      "official_sitemaps_found": 4,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 89,
-      "official_pages_reviewed": 8,
-      "official_vocal_opportunity_candidates": 3,
+      "official_candidate_pages": 169,
+      "official_pages_reviewed": 20,
+      "official_vocal_opportunity_candidates": 7,
       "official_pdf_pages_extracted": 0,
+      "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 7,
       "institutional_reference_leads": 3,
       "opportunity_candidate_leads": 4
@@ -307,6 +317,7 @@
       "official_pages_reviewed": 12,
       "official_vocal_opportunity_candidates": 3,
       "official_pdf_pages_extracted": 0,
+      "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 5,
       "institutional_reference_leads": 1,
       "opportunity_candidate_leads": 4
@@ -326,6 +337,7 @@
       "official_pages_reviewed": 0,
       "official_vocal_opportunity_candidates": 0,
       "official_pdf_pages_extracted": 0,
+      "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 3,
       "institutional_reference_leads": 3,
       "opportunity_candidate_leads": 0
@@ -338,13 +350,14 @@
       "agis_atit_seeds": 1,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 1,
-      "official_sites_monitored": 0,
-      "official_sitemaps_found": 0,
+      "official_sites_monitored": 1,
+      "official_sitemaps_found": 1,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 0,
+      "official_candidate_pages": 80,
       "official_pages_reviewed": 0,
       "official_vocal_opportunity_candidates": 0,
       "official_pdf_pages_extracted": 0,
+      "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 15,
       "institutional_reference_leads": 6,
       "opportunity_candidate_leads": 9
@@ -364,6 +377,7 @@
       "official_pages_reviewed": 0,
       "official_vocal_opportunity_candidates": 0,
       "official_pdf_pages_extracted": 0,
+      "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 8,
       "institutional_reference_leads": 2,
       "opportunity_candidate_leads": 6
@@ -383,6 +397,7 @@
       "official_pages_reviewed": 0,
       "official_vocal_opportunity_candidates": 0,
       "official_pdf_pages_extracted": 0,
+      "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 2,
       "institutional_reference_leads": 2,
       "opportunity_candidate_leads": 0
@@ -402,6 +417,7 @@
       "official_pages_reviewed": 0,
       "official_vocal_opportunity_candidates": 0,
       "official_pdf_pages_extracted": 0,
+      "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 9,
       "institutional_reference_leads": 2,
       "opportunity_candidate_leads": 7
@@ -421,6 +437,7 @@
       "official_pages_reviewed": 0,
       "official_vocal_opportunity_candidates": 0,
       "official_pdf_pages_extracted": 0,
+      "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 5,
       "institutional_reference_leads": 2,
       "opportunity_candidate_leads": 3
@@ -440,6 +457,7 @@
       "official_pages_reviewed": 0,
       "official_vocal_opportunity_candidates": 0,
       "official_pdf_pages_extracted": 0,
+      "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 1,
       "institutional_reference_leads": 0,
       "opportunity_candidate_leads": 1
@@ -459,6 +477,7 @@
       "official_pages_reviewed": 0,
       "official_vocal_opportunity_candidates": 0,
       "official_pdf_pages_extracted": 0,
+      "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 3,
       "institutional_reference_leads": 1,
       "opportunity_candidate_leads": 2
@@ -478,6 +497,7 @@
       "official_pages_reviewed": 0,
       "official_vocal_opportunity_candidates": 0,
       "official_pdf_pages_extracted": 0,
+      "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 2,
       "institutional_reference_leads": 0,
       "opportunity_candidate_leads": 2
@@ -497,8 +517,9 @@
       "official_pages_reviewed": 12,
       "official_vocal_opportunity_candidates": 10,
       "official_pdf_pages_extracted": 0,
-      "located_discovery_leads": 7,
-      "institutional_reference_leads": 3,
+      "official_pdf_needs_ocr": 0,
+      "located_discovery_leads": 8,
+      "institutional_reference_leads": 4,
       "opportunity_candidate_leads": 4
     }
   ]
