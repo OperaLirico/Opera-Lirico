@@ -47,11 +47,14 @@ REGION_MAP = {
 class AnchorCollector(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
-        self.anchors: list[str] = []
+        self.anchors: list[tuple[str, bool]] = []
         self._inside = False
+        self._inside_h6 = False
         self._parts: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() == "h6":
+            self._inside_h6 = True
         if tag.lower() == "a":
             self._inside = True
             self._parts = []
@@ -62,11 +65,13 @@ class AnchorCollector(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         if tag.lower() == "a" and self._inside:
-            value = re.sub(r"\\s+", " ", " ".join(self._parts)).strip()
+            value = re.sub(r"\s+", " ", " ".join(self._parts)).strip()
             if value:
-                self.anchors.append(value)
+                self.anchors.append((value, self._inside_h6))
             self._inside = False
             self._parts = []
+        if tag.lower() == "h6":
+            self._inside_h6 = False
 
 
 def parse_aiam_directory(html: str) -> list[dict]:
@@ -75,15 +80,16 @@ def parse_aiam_directory(html: str) -> list[dict]:
     members: list[dict] = []
     current_region: str | None = None
     seen: set[tuple[str, str]] = set()
-    for anchor in parser.anchors:
-        normalized_region = REGION_MAP.get(anchor.casefold().strip())
-        if normalized_region:
-            current_region = normalized_region
+    for anchor, is_member_heading in parser.anchors:
+        if not is_member_heading:
+            normalized_region = REGION_MAP.get(anchor.casefold().strip())
+            if normalized_region:
+                current_region = normalized_region
             continue
         if not current_region:
             continue
-        name = re.sub(r"\\s+", " ", anchor).strip(" \t\\r\\n·")
-        if not name or len(name) < 3:
+        name = re.sub(r"\s+", " ", anchor).strip(" ·")
+        if not name or len(name) < 3 or "@" in name:
             continue
         key = (name.casefold(), current_region)
         if key in seen:
