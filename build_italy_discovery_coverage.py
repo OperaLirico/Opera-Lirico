@@ -11,6 +11,7 @@ import json
 from collections import Counter
 from datetime import datetime
 from pathlib import Path
+import urllib.parse
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
@@ -25,6 +26,10 @@ REGIONS = [
 def read_json(path: Path) -> dict:
     with path.open(encoding="utf-8") as handle:
         return json.load(handle)
+
+
+def website_domain(row: dict) -> str:
+    return (urllib.parse.urlsplit(row.get("official_website", "")).hostname or "").casefold().removeprefix("www.")
 
 
 def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, endpoints_path: Path | None = None, page_reviews_path: Path | None = None) -> dict:
@@ -51,6 +56,11 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
         regional_endpoints = [row for row in endpoint_sources if region in row.get("regions", [])]
         regional_endpoint_items = [row for row in endpoint_items if region in row.get("regions", [])]
         regional_page_reviews = [row for row in page_reviews if region in row.get("regions", [])]
+        regional_official_domains = {
+            website_domain(row)
+            for row in institutions + network_orgs
+            if website_domain(row)
+        }
         region_rows.append({
             "region": region,
             "mur_institution_seeds": len(institutions),
@@ -58,7 +68,7 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
             "aiam_member_seeds": sum(has_directory(row, "AIAM") for row in network_orgs),
             "agis_atit_seeds": sum(has_directory(row, "AGIS_ATIT") for row in network_orgs),
             "confederazione_lirica_seeds": sum(has_directory(row, "Confederazione Lirica") for row in network_orgs),
-            "official_website_seeds": sum(bool(row.get("official_website")) for row in network_orgs),
+            "official_website_seeds": len(regional_official_domains),
             "official_sites_monitored": sum(row.get("scan_status") in {"ok", "blocked_by_robots"} for row in regional_endpoints),
             "official_sitemaps_found": sum(row.get("sitemap_status") == "found" for row in regional_endpoints),
             "official_rss_feeds_found": sum(len(row.get("rss_feeds", [])) for row in regional_endpoints),
@@ -99,7 +109,11 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
             "aiam_member_seeds": sum("AIAM" in (row.get("directories") or [row.get("directory")]) for row in organizations),
             "agis_atit_seeds": sum("AGIS_ATIT" in (row.get("directories") or [row.get("directory")]) for row in organizations),
             "confederazione_lirica_seeds": sum("Confederazione Lirica" in (row.get("directories") or [row.get("directory")]) for row in organizations),
-            "official_website_seeds": sum(bool(row.get("official_website")) for row in organizations),
+            "official_website_seeds": len({
+                website_domain(row)
+                for row in conservatories + organizations
+                if website_domain(row)
+            }),
             "official_sites_discovered": len(endpoint_sources),
             "official_sites_checked": sum(bool(row.get("checked_at")) for row in endpoint_sources),
             "official_sitemaps_found": sum(row.get("sitemap_status") == "found" for row in endpoint_sources),
