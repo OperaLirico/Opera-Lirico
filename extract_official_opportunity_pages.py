@@ -218,7 +218,7 @@ def merge_page_reviews(existing: list[dict], incoming: list[dict]) -> list[dict]
         prior = by_url.get(row["url"], {})
         item = {**prior, **row}
         item["first_seen_at"] = prior.get("first_seen_at", row["extracted_at"])
-        if prior.get("content_sha256") and prior.get("content_sha256") != row.get("content_sha256"):
+        if row.get("content_sha256") and prior.get("content_sha256") and prior.get("content_sha256") != row.get("content_sha256"):
             if prior.get("review_status") in {"verified", "approved", "published"}:
                 item["review_status"] = "needs_re_review"
                 item["publication_status"] = "not_publishable"
