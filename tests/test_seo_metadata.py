@@ -19,7 +19,7 @@ class SeoAndSharingTests(unittest.TestCase):
         self.assertIn('招募与比赛', HOME)
         self.assertNotIn('Italia Audizioni', HOME)
         self.assertIn('rel="canonical" href="https://operalirico.github.io/Opera-Lirico/"', HOME)
-        self.assertRegex(HOME, r'property="og:image" content="https://operalirico\\.github\\.io/Opera-Lirico/og-image\\.png(?:\\?v=\\d+)?"')
+        self.assertIn('property="og:image" content="https://operalirico.github.io/Opera-Lirico/og-image.png?v=5"', HOME)
         self.assertIn('name="twitter:card" content="summary_large_image"', HOME)
         self.assertIn('"@type": "WebSite"', HOME)
 
