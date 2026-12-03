@@ -69,8 +69,8 @@ class OfficialPageExtractionTests(unittest.TestCase):
         self.assertEqual(result["classification"], "excluded_faculty_admin")
 
     def test_extractor_version_resets_rotation_for_reprocessing(self):
-        self.assertEqual(extraction_start_index({"extractor_version": 1, "next_page_index": 48}), 0)
-        self.assertEqual(extraction_start_index({"extractor_version": 2, "next_page_index": 48}), 48)
+        self.assertEqual(extraction_start_index({"extractor_version": 2, "next_page_index": 48}), 0)
+        self.assertEqual(extraction_start_index({"extractor_version": 3, "next_page_index": 48}), 48)
 
     def test_generic_meta_description_cannot_create_a_false_positive(self):
         result = classify_page(
