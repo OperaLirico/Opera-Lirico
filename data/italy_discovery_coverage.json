@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T23:37:58+01:00",
+  "generated_at": "2026-12-03T23:42:47+01:00",
   "measurement_note": "Inventory and discovery diagnostics only. Seed counts are not the total number of Italian organizations; located leads are not verified opportunities; unverified location does not mean the lead is irrelevant.",
   "national_summary": {
     "regions_tracked": 20,
@@ -10,30 +10,30 @@
     "music_network_seeds": 285,
     "aiam_member_seeds": 266,
     "aiam_member_profiles_available": 252,
-    "aiam_member_profiles_scanned": 10,
-    "aiam_member_profiles_pending": 242,
-    "aiam_website_candidates": 40,
-    "aiam_official_websites_verified": 8,
+    "aiam_member_profiles_scanned": 20,
+    "aiam_member_profiles_pending": 232,
+    "aiam_website_candidates": 93,
+    "aiam_official_websites_verified": 15,
     "agis_atit_seeds": 15,
     "confederazione_lirica_seeds": 5,
-    "official_website_seeds": 95,
-    "official_sites_discovered": 32,
-    "official_sites_checked": 32,
-    "official_sitemaps_found": 19,
+    "official_website_seeds": 102,
+    "official_sites_discovered": 38,
+    "official_sites_checked": 38,
+    "official_sitemaps_found": 25,
     "official_rss_feeds_found": 5,
-    "official_candidate_pages": 1294,
-    "official_pdf_link_candidates": 77,
-    "official_pages_reviewed": 72,
-    "official_vocal_opportunity_candidates": 27,
-    "official_vocal_references": 0,
+    "official_candidate_pages": 1375,
+    "official_pdf_link_candidates": 78,
+    "official_pages_reviewed": 84,
+    "official_vocal_opportunity_candidates": 32,
+    "official_vocal_references": 3,
     "official_pdf_pages_extracted": 0,
     "official_pdf_needs_ocr": 0,
     "official_page_fetch_errors": 0,
-    "official_source_errors": 6,
-    "unique_discovery_leads": 638,
-    "leads_with_resolved_region": 241,
+    "official_source_errors": 7,
+    "unique_discovery_leads": 644,
+    "leads_with_resolved_region": 247,
     "leads_with_unverified_region": 397,
-    "distinct_publisher_domains_in_leads": 200,
+    "distinct_publisher_domains_in_leads": 202,
     "top_publisher_domains": [
       {
         "domain": "instagram.com",
@@ -44,12 +44,12 @@
         "lead_count": 33
       },
       {
-        "domain": "conservatorio.pr.it",
+        "domain": "consvv.it",
         "lead_count": 23
       },
       {
-        "domain": "consvv.it",
-        "lead_count": 22
+        "domain": "conservatorio.pr.it",
+        "lead_count": 23
       },
       {
         "domain": "conservatoriocosenza.it",
@@ -76,12 +76,12 @@
         "lead_count": 12
       },
       {
-        "domain": "consaq.it",
+        "domain": "conservatorio.bn.it",
         "lead_count": 10
       },
       {
-        "domain": "conservatorio.bn.it",
-        "lead_count": 9
+        "domain": "consaq.it",
+        "lead_count": 10
       },
       {
         "domain": "conservatoriomatera.it",
@@ -100,6 +100,10 @@
         "lead_count": 6
       },
       {
+        "domain": "sanpietroamajella.it",
+        "lead_count": 5
+      },
+      {
         "domain": "conservatoriopollini.it",
         "lead_count": 5
       },
@@ -110,21 +114,17 @@
       {
         "domain": "conservatoriolecce.it",
         "lead_count": 5
-      },
-      {
-        "domain": "conservatoriosantacecilia.it",
-        "lead_count": 5
       }
     ],
     "review_status_counts": {
-      "pending_source_verification": 638
+      "pending_source_verification": 644
     },
     "publication_status_counts": {
-      "not_publishable": 638
+      "not_publishable": 644
     },
     "source_freshness_counts": {
-      "recent": 313,
-      "stale": 325
+      "recent": 318,
+      "stale": 326
     }
   },
   "regions": [
@@ -141,10 +141,10 @@
       "agis_atit_seeds": 0,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 11,
-      "official_sites_monitored": 0,
-      "official_sitemaps_found": 0,
+      "official_sites_monitored": 3,
+      "official_sitemaps_found": 3,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 0,
+      "official_candidate_pages": 43,
       "official_pdf_link_candidates": 0,
       "official_pages_reviewed": 0,
       "official_vocal_opportunity_candidates": 0,
@@ -186,13 +186,13 @@
       "music_network_seeds": 6,
       "aiam_member_seeds": 6,
       "aiam_member_profiles_available": 6,
-      "aiam_member_profiles_scanned": 0,
-      "aiam_member_profiles_pending": 6,
-      "aiam_website_candidates": 0,
-      "aiam_official_websites_verified": 0,
+      "aiam_member_profiles_scanned": 1,
+      "aiam_member_profiles_pending": 5,
+      "aiam_website_candidates": 6,
+      "aiam_official_websites_verified": 1,
       "agis_atit_seeds": 0,
       "confederazione_lirica_seeds": 0,
-      "official_website_seeds": 4,
+      "official_website_seeds": 5,
       "official_sites_monitored": 2,
       "official_sitemaps_found": 2,
       "official_rss_feeds_found": 0,
@@ -202,8 +202,8 @@
       "official_vocal_opportunity_candidates": 0,
       "official_pdf_pages_extracted": 0,
       "official_pdf_needs_ocr": 0,
-      "located_discovery_leads": 33,
-      "institutional_reference_leads": 26,
+      "located_discovery_leads": 35,
+      "institutional_reference_leads": 28,
       "opportunity_candidate_leads": 7
     },
     {
@@ -212,24 +212,24 @@
       "music_network_seeds": 22,
       "aiam_member_seeds": 22,
       "aiam_member_profiles_available": 22,
-      "aiam_member_profiles_scanned": 0,
-      "aiam_member_profiles_pending": 22,
-      "aiam_website_candidates": 0,
-      "aiam_official_websites_verified": 0,
+      "aiam_member_profiles_scanned": 9,
+      "aiam_member_profiles_pending": 13,
+      "aiam_website_candidates": 47,
+      "aiam_official_websites_verified": 6,
       "agis_atit_seeds": 0,
       "confederazione_lirica_seeds": 0,
-      "official_website_seeds": 4,
-      "official_sites_monitored": 2,
-      "official_sitemaps_found": 1,
+      "official_website_seeds": 10,
+      "official_sites_monitored": 5,
+      "official_sitemaps_found": 4,
       "official_rss_feeds_found": 2,
-      "official_candidate_pages": 80,
-      "official_pdf_link_candidates": 0,
-      "official_pages_reviewed": 0,
-      "official_vocal_opportunity_candidates": 0,
+      "official_candidate_pages": 118,
+      "official_pdf_link_candidates": 1,
+      "official_pages_reviewed": 12,
+      "official_vocal_opportunity_candidates": 5,
       "official_pdf_pages_extracted": 0,
       "official_pdf_needs_ocr": 0,
-      "located_discovery_leads": 48,
-      "institutional_reference_leads": 35,
+      "located_discovery_leads": 49,
+      "institutional_reference_leads": 36,
       "opportunity_candidate_leads": 13
     },
     {
@@ -358,8 +358,8 @@
       "official_vocal_opportunity_candidates": 7,
       "official_pdf_pages_extracted": 0,
       "official_pdf_needs_ocr": 0,
-      "located_discovery_leads": 7,
-      "institutional_reference_leads": 3,
+      "located_discovery_leads": 10,
+      "institutional_reference_leads": 6,
       "opportunity_candidate_leads": 4
     },
     {
