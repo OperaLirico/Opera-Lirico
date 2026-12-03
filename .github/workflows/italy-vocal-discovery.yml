@@ -4,6 +4,9 @@ on:
   pull_request:
     paths:
       - "discover_italian_vocal_web.py"
+      - "build_italy_discovery_coverage.py"
+      - "data/italy_discovery_coverage.json"
+      - "tests/test_italy_discovery_coverage.py"
       - "data/italian_conservatory_seeds.json"
       - "data/italian_music_network_seeds.json"
       - "tests/test_italian_vocal_discovery.py"
@@ -38,12 +41,14 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
-      - name: Run discovery tests
-        run: python -m unittest discover -s tests -p 'test_italian_vocal_discovery.py' -v
+      - name: Run discovery and coverage tests
+        run: python -m unittest discover -s tests -p 'test_*.py' -v
       # Seven regions, four MUR-listed conservatory sites and four music-network organizations per run; batches rotate independently.
       - name: Search public web indexes across Italy
         run: python discover_italian_vocal_web.py
-      - name: Save discovery leads without touching publication data
+      - name: Build regional coverage snapshot
+        run: python build_italy_discovery_coverage.py
+      - name: Save discovery leads and coverage snapshot without touching publication data
         if: github.event_name != 'pull_request'
         shell: bash
         run: |
@@ -51,7 +56,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for attempt in 1 2 3; do
-            git add data/italy_discovery_leads.json
+            git add data/italy_discovery_leads.json data/italy_discovery_coverage.json
             if git diff --cached --quiet; then
               echo "No discovery lead changes."
               exit 0
