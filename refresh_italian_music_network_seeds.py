@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Refresh the AIAM institutional discovery seeds from its public member directory.
+
+Membership is used only to discover possible source websites and announcements.
+It is not evidence that a member currently offers a singer opportunity.
+"""
+from __future__ import annotations
+
+import argparse
+from html.parser import HTMLParser
+import json
+import re
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+OUTPUT = ROOT / "data" / "italian_music_network_seeds.json"
+AIAM_URL = "https://www.aiam-musica.it/soci-elenco"
+MIN_EXPECTED_MEMBERS = 100
+REGION_MAP = {
+    "abruzzo": "Abruzzo",
+    "basilicata": "Basilicata",
+    "calabria": "Calabria",
+    "campania": "Campania",
+    "emilia romagna": "Emilia-Romagna",
+    "emilia-romagna": "Emilia-Romagna",
+    "friuli venezia giulia": "Friuli-Venezia Giulia",
+    "friuli-venezia giulia": "Friuli-Venezia Giulia",
+    "lazio": "Lazio",
+    "liguria": "Liguria",
+    "lombardia": "Lombardia",
+    "marche": "Marche",
+    "molise": "Molise",
+    "piemonte": "Piemonte",
+    "puglia": "Puglia",
+    "sardegna": "Sardegna",
+    "sicilia": "Sicilia",
+    "toscana": "Toscana",
+    "trentino alto adige": "Trentino-Alto Adige",
+    "trentino-alto adige": "Trentino-Alto Adige",
+    "valle d'aosta": "Valle d'Aosta",
+    "valle d’aosta": "Valle d'Aosta",
+    "veneto": "Veneto",
+}
+
+
+class AnchorCollector(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.anchors: list[str] = []
+        self._inside = False
+        self._parts: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() == "a":
+            self._inside = True
+            self._parts = []
+
+    def handle_data(self, data: str) -> None:
+        if self._inside:
+            self._parts.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag.lower() == "a" and self._inside:
+            value = re.sub(r"\\s+", " ", " ".join(self._parts)).strip()
+            if value:
+                self.anchors.append(value)
+            self._inside = False
+            self._parts = []
+
+
+def parse_aiam_directory(html: str) -> list[dict]:
+    parser = AnchorCollector()
+    parser.feed(html)
+    members: list[dict] = []
+    current_region: str | None = None
+    seen: set[tuple[str, str]] = set()
+    for anchor in parser.anchors:
+        normalized_region = REGION_MAP.get(anchor.casefold().strip())
+        if normalized_region:
+            current_region = normalized_region
+            continue
+        if not current_region:
+            continue
+        name = re.sub(r"\\s+", " ", anchor).strip(" \t\\r\\n·")
+        if not name or len(name) < 3:
+            continue
+        key = (name.casefold(), current_region)
+        if key in seen:
+            continue
+        seen.add(key)
+        city = ""
+        if ", " in name:
+            name, city = name.rsplit(", ", 1)
+            name = name.strip()
+            city = city.strip()
+        members.append({
+            "name": name,
+            "region": current_region,
+            "city": city,
+            "directory": "AIAM",
+            "source_directory_url": AIAM_URL,
+            "discovery_status": "seeded_not_yet_queried",
+        })
+    if len(members) < MIN_EXPECTED_MEMBERS:
+        raise ValueError(
+            f"AIAM directory parser found only {len(members)} members; "
+            "refusing to overwrite the existing seed inventory"
+        )
+    return members
+
+
+def merge_members(existing: list[dict], discovered: list[dict]) -> list[dict]:
+    merged: dict[tuple[str, str], dict] = {}
+    for row in existing:
+        key = (re.sub(r"\\W+", "", row.get("name", "").casefold()), row.get("region", ""))
+        if key[0]:
+            merged[key] = dict(row)
+    for row in discovered:
+        key = (re.sub(r"\\W+", "", row["name"].casefold()), row["region"])
+        prior = merged.get(key, {})
+        merged[key] = {**prior, **row}
+        if prior.get("discovery_status") == "queried":
+            merged[key]["discovery_status"] = "queried"
+    return sorted(merged.values(), key=lambda row: (row["region"], row["name"].casefold()))
+
+
+def fetch_directory() -> str:
+    request = urllib.request.Request(
+        AIAM_URL,
+        headers={"User-Agent": "OperaLab-SourceDiscovery/1.0 (+https://operalirico.github.io/Opera-Lirico/)"},
+    )
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return response.read().decode("utf-8", errors="replace")
+
+
+def refresh(output: Path = OUTPUT, html: str | None = None) -> dict:
+    document = json.loads(output.read_text(encoding="utf-8"))
+    existing = document.get("organizations", [])
+    discovered = parse_aiam_directory(fetch_directory() if html is None else html)
+    merged = merge_members(existing, discovered)
+    document["schema_version"] = 2
+    document["source_name"] = "AIAM – Associazione Italiana Attività Musicali; Confederazione Italiana per la Lirica"
+    document["source_urls"] = sorted(set(document.get("source_urls", []) + [AIAM_URL]))
+    document["notes"] = (
+        "AIAM member entries are refreshed from its public directory. The directory's "
+        "membership total changes over time; do not hardcode a historic count. The existing "
+        "curated Confederazione Italiana per la Lirica entries are retained. Membership is "
+        "only a source-discovery lead, not proof of singer-specific opportunities."
+    )
+    document["organization_count"] = len(merged)
+    document["organizations"] = merged
+    output.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    return {"aiam_members_parsed": len(discovered), "combined_organizations": len(merged)}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=OUTPUT)
+    args = parser.parse_args()
+    print(json.dumps(refresh(args.output), ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
