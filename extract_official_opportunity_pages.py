@@ -62,10 +62,10 @@ SINGER_SPECIFIC_RE = re.compile(
 )
 MONTH_PATTERN = "|".join(ITALIAN_MONTHS)
 DATE_MENTION_RE = re.compile(
-    rf"(?<!\\d)(?:20\\d{{2}}-\\d{{1,2}}-\\d{{1,2}}|"
-    rf"\\d{{1,2}}[./-]\\d{{1,2}}[./-]20\\d{{2}}|"
-    rf"\\d{{1,2}}(?:\\s*(?:e|al|,|/|–|-)\\s*\\d{{1,2}})?\\s+(?:di\\s+)?"
-    rf"(?:{MONTH_PATTERN})\\s+20\\d{{2}})(?!\\d)",
+    rf"(?<!\d)(?:20\d{{2}}-\d{{1,2}}-\d{{1,2}}|"
+    rf"\d{{1,2}}[./-]\d{{1,2}}[./-]20\d{{2}}|"
+    rf"\d{{1,2}}(?:\s*(?:e|al|,|/|–|-)\s*\d{{1,2}})?\s+(?:di\s+)?"
+    rf"(?:{MONTH_PATTERN})\s+20\d{{2}})(?!\d)",
     re.I,
 )
 DEADLINE_CONTEXT_RE = re.compile(
