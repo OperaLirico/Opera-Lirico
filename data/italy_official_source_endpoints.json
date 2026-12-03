@@ -1,0 +1,1845 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "domain": "boccherini.it",
+      "official_website": "https://www.boccherini.it/",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "checked_at": "2026-12-03T22:46:13+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.boccherini.it/sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.boccherini.it/post-sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.boccherini.it/page-sitemap.xml",
+          "http_status": 200
+        }
+      ],
+      "sitemap_status": "found",
+      "rss_feeds": [],
+      "candidate_pages": [
+        "https://www.boccherini.it/betsabea-faccini-vince-linternational-music-competition-di-cortemilia/",
+        "https://www.boccherini.it/giornata-nazionale-dellalta-formazione-musicale-concerto-di-protesta/",
+        "https://www.boccherini.it/guitar-festival-masterclass-concerto-e-seminario-con-carlo-marchione/",
+        "https://www.boccherini.it/concerti-e-masterclass-boccherini-bass-festival-2016/",
+        "https://www.boccherini.it/thomas-petrucci-vince-il-primo-premio-del-concorso-la-chitarra-volante/",
+        "https://www.boccherini.it/boccherini-open-day-con-il-premio-oscar-dario-marianelli/",
+        "https://www.boccherini.it/leonardo-macerini-vince-il-concorso-riviera-della-versilia-2016/",
+        "https://www.boccherini.it/la-musica-vocale-e-strumentale-di-pietro-rigacci/",
+        "https://www.boccherini.it/corso-di-musicoterapia/",
+        "https://www.boccherini.it/concerto-con-giovani-cantanti-americani/",
+        "https://www.boccherini.it/i-vincitori-2015-della-borsa-di-studio-offerta-dallaml/",
+        "https://www.boccherini.it/premio-abbado-2015/",
+        "https://www.boccherini.it/concerto-conclusivo-della-masterclass-di-aquiles-delle-vigne/",
+        "https://www.boccherini.it/le-masterclass-open-gold-2015/",
+        "https://www.boccherini.it/concerto-degli-allievi-della-masterclass-di-flauto-di-paolo-taballione/",
+        "https://www.boccherini.it/concerti-degli-allievi-delle-masterclass-di-canto-e-pianoforte/",
+        "https://www.boccherini.it/11-settembre-raphael-wallfisch-torna-a-lucca-con-altri-grandi-artisti/",
+        "https://www.boccherini.it/scarpetti-e-monti-vincono-il-premio-la-zietta-2013/",
+        "https://www.boccherini.it/ad-arianna-tarantino-la-borsa-di-studio-della-fidapa-lucca/",
+        "https://www.boccherini.it/agnese-manfredini-si-aggiudica-la-decima-edizione-del-concorso-giovani-talenti-della-musica-alda-rossi-da-rios-organizzato-dal-soroptimist-international-di-lucca/",
+        "https://www.boccherini.it/francesco-gatti-si-aggiudica-il-premio-distretto-rotary-toscana/",
+        "https://www.boccherini.it/tre-allievi-dellistituto-boccherini-premiati-al-concorso-riviera-etrusca/",
+        "https://www.boccherini.it/alessio-ciprietti-colleziona-ancora-un-successo-al-concorso-paolo-zuccotti-di-firenze/",
+        "https://www.boccherini.it/open-gold-largo-ai-giovani-doppio-concerto-con-gli-allievi-delle-masterclass/",
+        "https://www.boccherini.it/concerto-degli-allievi-della-masterclass-di-canto/",
+        "https://www.boccherini.it/avanti-tutta-crescono-le-iscrizioni-le-collaborazioni-e-i-premi-vinti-dagli-allievi-dellistituto/",
+        "https://www.boccherini.it/alla-violinista-dawon-ghang-la-borsa-di-studio-della-fidapa-lucca/",
+        "https://www.boccherini.it/nellanno-del-centenario-dalla-nascita-concerto-in-memoria-di-renzo-gori-docente-di-solfeggio-e-canto-corale-al-boccherini/",
+        "https://www.boccherini.it/a-carlotta-dalia-la-borsa-di-studio-della-fidapa-lucca/",
+        "https://www.boccherini.it/settimana-ricca-di-concerti-seminari-e-masterclass-dedicati-alla-chitarra-e-una-mostra-di-liuteria/",
+        "https://www.boccherini.it/le-voci-degli-allievi-della-masterclass-di-canto-del-m-laura-niculescu/",
+        "https://www.boccherini.it/i-ragazzi-dellissm-l-boccherini-vincono-importanti-concorsi-e-selezioni-nazionali-e-internazionali/",
+        "https://www.boccherini.it/gli-allievi-del-corso-di-chitarra-dellissm-l-boccherini-protagonisti-di-due-concerti/",
+        "https://www.boccherini.it/borsa-di-studio-rotary-club-lucca-il-vincitore-alessio-ciprietti-in-concerto/",
+        "https://www.boccherini.it/sei-concerti-allauditorium-caruso-del-gran-teatro-puccini-con-i-giovani-artisti-del-conservatorio-lucchese/",
+        "https://www.boccherini.it/una-tre-giorni-allinsegna-dei-giovani-con-i-concerti-dei-vincitori-delle-borse-di-studio-cutrufo-e-alice-benvenuti-onlus-e-degli-allievi-delle-masterclass/",
+        "https://www.boccherini.it/open-gold-una-serata-dedicata-al-bel-canto-con-il-concerto-degli-allievi-di-laura-niculescu-dopo-il-successo-del-trio-formato-da-liebermann-ardinghi-e-de-simone/",
+        "https://www.boccherini.it/alessio-ciprietti-conquista-un-ottimo-secondo-posto-al-premio-a-speranza-di-taranto/",
+        "https://www.boccherini.it/tredici-allievi-del-boccherini-ammessi-al-corso-di-formazione-orchestrale-della-fondazione-festival-pucciniano/",
+        "https://www.boccherini.it/la-cantante-afgana-mashal-arman-ospite-al-boccherini/",
+        "https://www.boccherini.it/premio-fidapa-2021-a-fiamma-nola-e-marianna-giulio/",
+        "https://www.boccherini.it/nicola-farnesi-premiato-al-concorso-internazionale-di-canto-titta-ruffo/",
+        "https://www.boccherini.it/francisco-flores-allievo-della-professoressa-elena-giannesi-ha-vinto-laudizione-per-entrare-nella-camerata-del-valle-del-mexico-a-citta-del-messico/",
+        "https://www.boccherini.it/stagione-open-2022-concerti-conferenze-e-masterclass-per-tre-intense-giornate-con-il-guitar-festival/",
+        "https://www.boccherini.it/borsa-di-studo-innamorarsi-della-musica/",
+        "https://www.boccherini.it/tre-giorni-di-eventi-con-il-guitar-festival-tra-concerti-seminari-masterclass-e-proiezioni/",
+        "https://www.boccherini.it/pierpaolo-buggiani-primo-premio-assoluto-al-rospigliosi/",
+        "https://www.boccherini.it/gabriele-luciano-vincitore-al-concorso-citta-di-vimodrone/",
+        "https://www.boccherini.it/allex-allieva-clara-polito-il-premio-alessandro-scarlatti-citta-di-palermo-per-la-carriera-internazionale/",
+        "https://www.boccherini.it/qu-yilin-allieva-della-classe-di-clarinetto-del-m-remo-pieri-primo-premio-al-citta-di-belluno/",
+        "https://www.boccherini.it/gilberto-rossetti-vince-il-primo-premio-al-concorso-internazionale-rospogliosi/",
+        "https://www.boccherini.it/da-lunedi-9-a-mercoledi-11-maggio-cineforum-seminari-masterclass-e-concerti-al-guitar-festival-dellissm-l-boccherini/",
+        "https://www.boccherini.it/francesco-di-rosa-oboe-solista-dellorchestra-dellaccademia-di-s-cecilia-in-concerto/",
+        "https://www.boccherini.it/il-pianista-metteo-bussi-allievo-del-m-palese-si-aggiudica-il-primio-premio-al-crescendo-nella-categoria-a/",
+        "https://www.boccherini.it/alessio-ciprietti-e-primo-premio-assoluto-al-concorso-internazionale-baldi-di-bologna/",
+        "https://www.boccherini.it/marianna-giulio-e-nicola-farnesi-premiati-a-orvieto-al-concorso-spazio-musica/",
+        "https://www.boccherini.it/presentato-ufficialmente-il-nuovo-corso-di-laurea-in-musica-applicata-allimmagine/",
+        "https://www.boccherini.it/open-gold-il-pianista-josu-de-solaun-vincitore-del-prestigioso-concorso-internzionale-enescu-in-concerto-allauditorium-del-suffragio/",
+        "https://www.boccherini.it/open-gold-un-concerto-audizione-per-cantanti-lirici-e-il-gran-finale-con-lorchestra-dellistituto/",
+        "https://www.boccherini.it/qu-yilin-e-gabriele-petriccioli-allievi-del-m-remo-pieri-si-sono-distinti-al-xii-concorso-internazionale-citta-di-massa/",
+        "https://www.boccherini.it/guitar-festival-tre-intense-giornate-dedicate-alla-chitarra-classica-con-concerti-incontri-con-lautore-e-masterclass/",
+        "https://www.boccherini.it/a-lucca-il-premio-boccherini-primo-concorso-internazionale-di-violoncello-in-italia/",
+        "https://www.boccherini.it/wp-content/uploads/2023/04/Premio-Boccherini_2-e1681381525886.jpg",
+        "https://www.boccherini.it/dance-meeting-2023-lorchestra-del-conservatorio-boccherini-e-il-balletto-di-roma-in-il-lago-dei-cigni-ovvero-il-canto-rivisitazione-del-classico-di-cajkovskij/",
+        "https://www.boccherini.it/vox-lucensis-ventuno-cori-da-tutto-il-mondo-per-la-seconda-edizione-del-concorso-internazionale/",
+        "https://www.boccherini.it/wp-content/uploads/2023/05/Lucca2022-083-Competition-scaled.jpg",
+        "https://www.boccherini.it/tre-giornate-di-masterclass-e-concerti-con-zoran-dukic-pierre-bibault-steve-goss-e-ismo-eskelinen-a-chiudere-il-guitar-festival/",
+        "https://www.boccherini.it/una-serata-dedicata-alla-lirica-e-al-bel-canto-grazie-alla-collaborazione-tra-il-boccherini-e-laccademia-vocale-malfatti/",
+        "https://www.boccherini.it/wp-content/uploads/2023/07/Accademia-Malfatti_2-e1688463393586.jpg",
+        "https://www.boccherini.it/master-mai-premio-mercurio-di-argento/",
+        "https://www.boccherini.it/concorso-pubblico-per-il-nuovo-direttore-della-biblioteca/",
+        "https://www.boccherini.it/greta-buonamici-secondo-premio-al-concorso-casa-museo-enrico-caruso/",
+        "https://www.boccherini.it/primo-concorso-internazionale-di-canto-premio-giacomo-puccini/",
+        "https://www.boccherini.it/wp-content/uploads/2024/01/Premio-Puccini.jpeg",
+        "https://www.boccherini.it/dal-23-al-26-marzo-si-tiene-il-3-concorso-corale-internazionale-vox-lucensis/",
+        "https://www.boccherini.it/wp-content/uploads/2024/03/Lucca2023-264-Competition-e1709807565605.jpg",
+        "https://www.boccherini.it/concorso-internazionale-di-canto-giacomo-puccini-a-lucca-oltre-80-cantanti-da-tutto-il-mondo/",
+        "https://www.boccherini.it/wp-content/uploads/2024/03/Concorso-Puccini-scaled-e1711715567813.jpg",
+        "https://www.boccherini.it/concorso-giacomo-puccini-vince-elizaveta-shuvalova-allieva-del-conservatorio-di-pesaro/",
+        "https://www.boccherini.it/il-conservatorio-commenta-lordinanza-del-tar-sulla-vicenda-del-bando-del-comitato-per-le-celebrazioni-pucciniane/"
+      ],
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 80
+    },
+    {
+      "domain": "briccialditerni.it",
+      "official_website": "https://www.briccialditerni.it/",
+      "source_names": [
+        "Conservatorio statale di musica di Terni “Giulio Briccialdi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "checked_at": "2026-12-03T22:46:13+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.briccialditerni.it/sitemap.xml",
+          "http_status": 200
+        }
+      ],
+      "sitemap_status": "unavailable",
+      "rss_feeds": [],
+      "candidate_pages": [],
+      "scan_status": "ok",
+      "errors": [
+        "sitemap_parse:ParseError:not well-formed (invalid token): line 35, column 14"
+      ],
+      "candidate_page_count": 0
+    },
+    {
+      "domain": "comune.rovigo.it",
+      "official_website": "https://www.comune.rovigo.it/",
+      "source_names": [
+        "Teatro Sociale di Rovigo"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "checked_at": "2026-12-03T22:46:13+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.comune.rovigo.it/sitemap.xml",
+          "http_status": 200
+        }
+      ],
+      "sitemap_status": "unavailable",
+      "rss_feeds": [],
+      "candidate_pages": [],
+      "scan_status": "ok",
+      "errors": [
+        "sitemap_parse:ParseError:mismatched tag: line 11, column 61"
+      ],
+      "candidate_page_count": 0
+    },
+    {
+      "domain": "cons.bz.it",
+      "official_website": "https://www.cons.bz.it/",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "checked_at": "2026-12-03T22:46:13+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.cons.bz.it/sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.cons.bz.it/it/wp-sitemap-posts-post-1.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.cons.bz.it/it/wp-sitemap-posts-page-1.xml",
+          "http_status": 200
+        }
+      ],
+      "sitemap_status": "found",
+      "rss_feeds": [],
+      "candidate_pages": [
+        "https://www.cons.bz.it/it/2020/09/10/graduatorie-definitive-esami-di-ammissione-a-a-2020-21/",
+        "https://www.cons.bz.it/it/2020/07/08/graduatorie-esami-di-ammissione-a-a-2020-21-sessione-estiva/",
+        "https://www.cons.bz.it/it/2020/02/07/bando-per-lassegnazione-di-15-borse-di-studio-destinate-agli-studenti-di-pianoforte-regolarmente-iscritti-nella-a-2019-2020-ai-corsi-di-i-e-ii-livello-speciali-talenti-pre-accadem/",
+        "https://www.cons.bz.it/it/2020/02/03/concorso-per-musica-da-camera-kammermusik-wettbewerb-soroptimist-2020-deadline-02-03-2020/",
+        "https://www.cons.bz.it/it/2019/09/19/percorso-formativo-specifico-per-lacquisizione-di-24-cfa-nelle-discipline-antropo-psico-pedagogiche-e-nelle-metodologie-e-tecnologie-didattiche/",
+        "https://www.cons.bz.it/it/2021/07/13/iscrizione-on-line-agli-esami-di-ammissione-a-a-2021-22-seconda-sessione-di-ammissione/",
+        "https://www.cons.bz.it/it/2021/10/29/martin-wieser-ha-vinto-il-premio-achievement-menzione-donore-al-4-new-talent-british-international-youth-music-competition-and-festival/",
+        "https://www.cons.bz.it/it/2022/02/17/xvi-premio-nazionale-delle-arti-edizione-2022-sezione-pianoforte/",
+        "https://www.cons.bz.it/it/2022/04/13/dipartimento-di-musica-antica-corso-accademico-di-primo-livello-triennio-in-prepolifonia/",
+        "https://www.cons.bz.it/it/2022/09/23/xvi-premio-delle-arti-edizione-2022-sezione-pianoforte-concerti-finali/",
+        "https://www.cons.bz.it/it/informazione-legale/",
+        "https://www.cons.bz.it/it/studio/dipartimenti-corsi-di-studio/canto-e-teatro-musicale/",
+        "https://www.cons.bz.it/it/studio/ammissioni-e-iscrizioni/",
+        "https://www.cons.bz.it/it/studio/ammissioni-e-iscrizioni/ammissioni/",
+        "https://www.cons.bz.it/it/studio/ammissioni-e-iscrizioni/iscrizioni/",
+        "https://www.cons.bz.it/it/studio/offerta-formativa/corsi-nell-ambito-della-formazione-permanente-e-ricorrente/",
+        "https://www.cons.bz.it/it/studio/offerta-formativa/corsi-propedeutici/programmi-esami-di-ammissione-corsi-propedeutici/",
+        "https://www.cons.bz.it/it/studio/offerta-formativa/percorso-abilitante-60-crediti/",
+        "https://www.cons.bz.it/it/studio/ammissioni-e-iscrizioni/ammissioni-a-a-sessione-maggio/",
+        "https://www.cons.bz.it/it/studio/offerta-formativa/corsi-accademici-di-primo-livello/programmi-di-ammissione-ai-corsi-accademici-di-i-livello/",
+        "https://www.cons.bz.it/it/studio/offerta-formativa/corsi-accademici-di-secondo-livello/requisiti-e-programmi-di-ammissione-ai-corsi-accademici-di-ii-livello/",
+        "https://www.cons.bz.it/it/studio/ammissioni-e-iscrizioni/immatricolazione-al-primo-anno/",
+        "https://www.cons.bz.it/it/produzione-e-ricerca/xvi-premio-nazionale-delle-arti-edizione-2022/",
+        "https://www.cons.bz.it/it/studio/ammissioni-e-iscrizioni/risultati-a-a-sessione-maggio/",
+        "https://www.cons.bz.it/it/studio/ammissioni-e-iscrizioni/ammissioni-a-a-sessione-settembre/",
+        "https://www.cons.bz.it/it/studio/ammissioni-e-iscrizioni/risultati-a-a-sessione-settembre/"
+      ],
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 26
+    }
+  ],
+  "items": [
+    {
+      "url": "https://www.boccherini.it/betsabea-faccini-vince-linternational-music-competition-di-cortemilia/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/giornata-nazionale-dellalta-formazione-musicale-concerto-di-protesta/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/guitar-festival-masterclass-concerto-e-seminario-con-carlo-marchione/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/concerti-e-masterclass-boccherini-bass-festival-2016/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/thomas-petrucci-vince-il-primo-premio-del-concorso-la-chitarra-volante/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/boccherini-open-day-con-il-premio-oscar-dario-marianelli/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/leonardo-macerini-vince-il-concorso-riviera-della-versilia-2016/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/la-musica-vocale-e-strumentale-di-pietro-rigacci/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/corso-di-musicoterapia/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/concerto-con-giovani-cantanti-americani/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/i-vincitori-2015-della-borsa-di-studio-offerta-dallaml/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/premio-abbado-2015/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/concerto-conclusivo-della-masterclass-di-aquiles-delle-vigne/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/le-masterclass-open-gold-2015/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/concerto-degli-allievi-della-masterclass-di-flauto-di-paolo-taballione/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/concerti-degli-allievi-delle-masterclass-di-canto-e-pianoforte/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/11-settembre-raphael-wallfisch-torna-a-lucca-con-altri-grandi-artisti/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/scarpetti-e-monti-vincono-il-premio-la-zietta-2013/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/ad-arianna-tarantino-la-borsa-di-studio-della-fidapa-lucca/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/agnese-manfredini-si-aggiudica-la-decima-edizione-del-concorso-giovani-talenti-della-musica-alda-rossi-da-rios-organizzato-dal-soroptimist-international-di-lucca/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/francesco-gatti-si-aggiudica-il-premio-distretto-rotary-toscana/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/tre-allievi-dellistituto-boccherini-premiati-al-concorso-riviera-etrusca/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/alessio-ciprietti-colleziona-ancora-un-successo-al-concorso-paolo-zuccotti-di-firenze/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/open-gold-largo-ai-giovani-doppio-concerto-con-gli-allievi-delle-masterclass/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/concerto-degli-allievi-della-masterclass-di-canto/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/avanti-tutta-crescono-le-iscrizioni-le-collaborazioni-e-i-premi-vinti-dagli-allievi-dellistituto/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/alla-violinista-dawon-ghang-la-borsa-di-studio-della-fidapa-lucca/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/nellanno-del-centenario-dalla-nascita-concerto-in-memoria-di-renzo-gori-docente-di-solfeggio-e-canto-corale-al-boccherini/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/a-carlotta-dalia-la-borsa-di-studio-della-fidapa-lucca/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/settimana-ricca-di-concerti-seminari-e-masterclass-dedicati-alla-chitarra-e-una-mostra-di-liuteria/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/le-voci-degli-allievi-della-masterclass-di-canto-del-m-laura-niculescu/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/i-ragazzi-dellissm-l-boccherini-vincono-importanti-concorsi-e-selezioni-nazionali-e-internazionali/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/gli-allievi-del-corso-di-chitarra-dellissm-l-boccherini-protagonisti-di-due-concerti/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/borsa-di-studio-rotary-club-lucca-il-vincitore-alessio-ciprietti-in-concerto/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/sei-concerti-allauditorium-caruso-del-gran-teatro-puccini-con-i-giovani-artisti-del-conservatorio-lucchese/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/una-tre-giorni-allinsegna-dei-giovani-con-i-concerti-dei-vincitori-delle-borse-di-studio-cutrufo-e-alice-benvenuti-onlus-e-degli-allievi-delle-masterclass/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/open-gold-una-serata-dedicata-al-bel-canto-con-il-concerto-degli-allievi-di-laura-niculescu-dopo-il-successo-del-trio-formato-da-liebermann-ardinghi-e-de-simone/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/alessio-ciprietti-conquista-un-ottimo-secondo-posto-al-premio-a-speranza-di-taranto/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/tredici-allievi-del-boccherini-ammessi-al-corso-di-formazione-orchestrale-della-fondazione-festival-pucciniano/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/la-cantante-afgana-mashal-arman-ospite-al-boccherini/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/premio-fidapa-2021-a-fiamma-nola-e-marianna-giulio/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/nicola-farnesi-premiato-al-concorso-internazionale-di-canto-titta-ruffo/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/francisco-flores-allievo-della-professoressa-elena-giannesi-ha-vinto-laudizione-per-entrare-nella-camerata-del-valle-del-mexico-a-citta-del-messico/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/stagione-open-2022-concerti-conferenze-e-masterclass-per-tre-intense-giornate-con-il-guitar-festival/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/borsa-di-studo-innamorarsi-della-musica/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/tre-giorni-di-eventi-con-il-guitar-festival-tra-concerti-seminari-masterclass-e-proiezioni/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/pierpaolo-buggiani-primo-premio-assoluto-al-rospigliosi/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/gabriele-luciano-vincitore-al-concorso-citta-di-vimodrone/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/allex-allieva-clara-polito-il-premio-alessandro-scarlatti-citta-di-palermo-per-la-carriera-internazionale/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/qu-yilin-allieva-della-classe-di-clarinetto-del-m-remo-pieri-primo-premio-al-citta-di-belluno/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/gilberto-rossetti-vince-il-primo-premio-al-concorso-internazionale-rospogliosi/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/da-lunedi-9-a-mercoledi-11-maggio-cineforum-seminari-masterclass-e-concerti-al-guitar-festival-dellissm-l-boccherini/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/francesco-di-rosa-oboe-solista-dellorchestra-dellaccademia-di-s-cecilia-in-concerto/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/il-pianista-metteo-bussi-allievo-del-m-palese-si-aggiudica-il-primio-premio-al-crescendo-nella-categoria-a/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/alessio-ciprietti-e-primo-premio-assoluto-al-concorso-internazionale-baldi-di-bologna/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/marianna-giulio-e-nicola-farnesi-premiati-a-orvieto-al-concorso-spazio-musica/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/presentato-ufficialmente-il-nuovo-corso-di-laurea-in-musica-applicata-allimmagine/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/open-gold-il-pianista-josu-de-solaun-vincitore-del-prestigioso-concorso-internzionale-enescu-in-concerto-allauditorium-del-suffragio/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/open-gold-un-concerto-audizione-per-cantanti-lirici-e-il-gran-finale-con-lorchestra-dellistituto/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/qu-yilin-e-gabriele-petriccioli-allievi-del-m-remo-pieri-si-sono-distinti-al-xii-concorso-internazionale-citta-di-massa/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/guitar-festival-tre-intense-giornate-dedicate-alla-chitarra-classica-con-concerti-incontri-con-lautore-e-masterclass/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/a-lucca-il-premio-boccherini-primo-concorso-internazionale-di-violoncello-in-italia/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/wp-content/uploads/2023/04/Premio-Boccherini_2-e1681381525886.jpg",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/dance-meeting-2023-lorchestra-del-conservatorio-boccherini-e-il-balletto-di-roma-in-il-lago-dei-cigni-ovvero-il-canto-rivisitazione-del-classico-di-cajkovskij/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/vox-lucensis-ventuno-cori-da-tutto-il-mondo-per-la-seconda-edizione-del-concorso-internazionale/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/wp-content/uploads/2023/05/Lucca2022-083-Competition-scaled.jpg",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/tre-giornate-di-masterclass-e-concerti-con-zoran-dukic-pierre-bibault-steve-goss-e-ismo-eskelinen-a-chiudere-il-guitar-festival/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/una-serata-dedicata-alla-lirica-e-al-bel-canto-grazie-alla-collaborazione-tra-il-boccherini-e-laccademia-vocale-malfatti/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/wp-content/uploads/2023/07/Accademia-Malfatti_2-e1688463393586.jpg",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/master-mai-premio-mercurio-di-argento/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/concorso-pubblico-per-il-nuovo-direttore-della-biblioteca/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/greta-buonamici-secondo-premio-al-concorso-casa-museo-enrico-caruso/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/primo-concorso-internazionale-di-canto-premio-giacomo-puccini/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/wp-content/uploads/2024/01/Premio-Puccini.jpeg",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/dal-23-al-26-marzo-si-tiene-il-3-concorso-corale-internazionale-vox-lucensis/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/wp-content/uploads/2024/03/Lucca2023-264-Competition-e1709807565605.jpg",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/concorso-internazionale-di-canto-giacomo-puccini-a-lucca-oltre-80-cantanti-da-tutto-il-mondo/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/wp-content/uploads/2024/03/Concorso-Puccini-scaled-e1711715567813.jpg",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/concorso-giacomo-puccini-vince-elizaveta-shuvalova-allieva-del-conservatorio-di-pesaro/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.boccherini.it/il-conservatorio-commenta-lordinanza-del-tar-sulla-vicenda-del-bando-del-comitato-per-le-celebrazioni-pucciniane/",
+      "source_domain": "boccherini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Lucca “Luigi Boccherini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/2020/09/10/graduatorie-definitive-esami-di-ammissione-a-a-2020-21/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/2020/07/08/graduatorie-esami-di-ammissione-a-a-2020-21-sessione-estiva/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/2020/02/07/bando-per-lassegnazione-di-15-borse-di-studio-destinate-agli-studenti-di-pianoforte-regolarmente-iscritti-nella-a-2019-2020-ai-corsi-di-i-e-ii-livello-speciali-talenti-pre-accadem/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/2020/02/03/concorso-per-musica-da-camera-kammermusik-wettbewerb-soroptimist-2020-deadline-02-03-2020/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/2019/09/19/percorso-formativo-specifico-per-lacquisizione-di-24-cfa-nelle-discipline-antropo-psico-pedagogiche-e-nelle-metodologie-e-tecnologie-didattiche/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/2021/07/13/iscrizione-on-line-agli-esami-di-ammissione-a-a-2021-22-seconda-sessione-di-ammissione/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/2021/10/29/martin-wieser-ha-vinto-il-premio-achievement-menzione-donore-al-4-new-talent-british-international-youth-music-competition-and-festival/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/2022/02/17/xvi-premio-nazionale-delle-arti-edizione-2022-sezione-pianoforte/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/2022/04/13/dipartimento-di-musica-antica-corso-accademico-di-primo-livello-triennio-in-prepolifonia/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/2022/09/23/xvi-premio-delle-arti-edizione-2022-sezione-pianoforte-concerti-finali/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/informazione-legale/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/studio/dipartimenti-corsi-di-studio/canto-e-teatro-musicale/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/studio/ammissioni-e-iscrizioni/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/studio/ammissioni-e-iscrizioni/ammissioni/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/studio/ammissioni-e-iscrizioni/iscrizioni/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/studio/offerta-formativa/corsi-nell-ambito-della-formazione-permanente-e-ricorrente/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/studio/offerta-formativa/corsi-propedeutici/programmi-esami-di-ammissione-corsi-propedeutici/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/studio/offerta-formativa/percorso-abilitante-60-crediti/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/studio/ammissioni-e-iscrizioni/ammissioni-a-a-sessione-maggio/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/studio/offerta-formativa/corsi-accademici-di-primo-livello/programmi-di-ammissione-ai-corsi-accademici-di-i-livello/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/studio/offerta-formativa/corsi-accademici-di-secondo-livello/requisiti-e-programmi-di-ammissione-ai-corsi-accademici-di-ii-livello/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/studio/ammissioni-e-iscrizioni/immatricolazione-al-primo-anno/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/produzione-e-ricerca/xvi-premio-nazionale-delle-arti-edizione-2022/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/studio/ammissioni-e-iscrizioni/risultati-a-a-sessione-maggio/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/studio/ammissioni-e-iscrizioni/ammissioni-a-a-sessione-settembre/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cons.bz.it/it/studio/ammissioni-e-iscrizioni/risultati-a-a-sessione-settembre/",
+      "source_domain": "cons.bz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Bolzano “Claudio Monteverdi”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:46:13+01:00",
+      "last_seen_at": "2026-12-03T22:46:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    }
+  ],
+  "runs": [
+    {
+      "started_at": "2026-12-03T22:46:13+01:00",
+      "sources_available": 87,
+      "sources_checked": 4,
+      "domains_checked": [
+        "boccherini.it",
+        "briccialditerni.it",
+        "comune.rovigo.it",
+        "cons.bz.it"
+      ],
+      "sitemaps_found": 2,
+      "rss_feeds_found": 0,
+      "candidate_pages_seen": 106,
+      "errors": [
+        "sitemap_parse:ParseError:not well-formed (invalid token): line 35, column 14",
+        "sitemap_parse:ParseError:mismatched tag: line 11, column 61"
+      ],
+      "blocked_or_unavailable": 0
+    }
+  ],
+  "updated_at": "2026-12-03T22:46:33+01:00",
+  "source_count": 87,
+  "next_source_index": 4
+}
