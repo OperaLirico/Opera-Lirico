@@ -89,7 +89,7 @@ def parse_aiam_directory(html: str) -> list[dict]:
         if not current_region:
             continue
         name = re.sub(r"\s+", " ", anchor).strip(" ·")
-        if not name or len(name) < 3 or "@" in name:
+        if not is_plausible_member_name(name):
             continue
         key = (name.casefold(), current_region)
         if key in seen:
@@ -118,11 +118,16 @@ def parse_aiam_directory(html: str) -> list[dict]:
 
 def is_plausible_member_name(value: str) -> bool:
     name = re.sub(r"\s+", " ", value or "").strip()
-    if len(name) < 3 or len(name) > 160 or "@" in name:
+    if len(name) < 3 or len(name) > 160 or "@" in name or re.search(r"[{}<>]", name):
         return False
     if re.search(r"\b\d+\s+(?:east|west|north|south|street|road|avenue|via|viale|piazza)\b", name, re.I):
         return False
-    if name.casefold() in {"contact address", "general inquiries", "social media"}:
+    if re.match(r"^(?:via|viale|piazza|corso|strada|street|road)\b", name, re.I):
+        return False
+    lowered = name.casefold()
+    if lowered.startswith(("per saperne di più", "personalizza consenso", "leggi di più", "scopri di più")):
+        return False
+    if lowered in {"contact address", "general inquiries", "social media", "personalizza", "privacy", "cookie", "contatti", "home"}:
         return False
     return True
 
