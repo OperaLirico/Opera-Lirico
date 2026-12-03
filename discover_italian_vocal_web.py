@@ -90,6 +90,7 @@ INSTRUMENTAL_ONLY_RE = re.compile(
 MASTERCLASS_RE = re.compile(r"master.?class|corso di canto|perfezionamento|vocal course|voice intensive|workshop|stage di canto|laboratorio vocale", re.I)
 AUDITION_RE = re.compile(r"audizion|audition|casting|selezion|concorso|competition|open call", re.I)
 OPPORTUNITY_SIGNAL_RE = re.compile(r"bando|ammission|iscrizion|audizion|audition|casting|selezion|concorso|competition|open call|master.?class|master on line|workshop|stage di canto|laboratorio vocale|vocal workshop|borsa|premio|prova di ammissione|esame di ammissione", re.I)
+ITALIAN_MONTHS = {name: index for index, name in enumerate(("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"), start=1)}
 FACULTY_ADMIN_RE = re.compile(r"graduatoria d[’\u0027]istituto|docenza|incarico di insegnamento|personale docente|bando docenti|concorso pubblico.{0,100}docent|docente AFAM|profilo di docente|reclutamento.{0,80}docent|posti?.{0,40}docent", re.I)
 SOCIAL_HOST_RE = re.compile(r"(^|\.)instagram\.com$|(^|\.)facebook\.com$|(^|\.)tiktok\.com$", re.I)
 BROADCAST_TV_RE = re.compile(
@@ -163,6 +164,49 @@ def freshness_status(published_at: str) -> str:
         return "unknown"
 
 
+def extract_event_dates(text: str) -> list[str]:
+    """Extract explicit Italian/numeric dates from a result title and snippet."""
+    found: set[str] = set()
+    for match in re.finditer(r"(?<!\\d)(20\\d{2})-(0?[1-9]|1[0-2])-([0-2]?\\d|3[01])(?!\\d)", text or ""):
+        try:
+            found.add(date(int(match.group(1)), int(match.group(2)), int(match.group(3))).isoformat())
+        except ValueError:
+            continue
+    for match in re.finditer(r"(?<!\\d)([0-3]?\\d)[./-]([01]?\\d)[./-](20\\d{2})(?!\\d)", text or ""):
+        try:
+            found.add(date(int(match.group(3)), int(match.group(2)), int(match.group(1))).isoformat())
+        except ValueError:
+            continue
+    month_pattern = "|".join(ITALIAN_MONTHS)
+    pattern = rf"(?<!\\d)([0-3]?\\d)(?:\\s*(?:e|al|,|/|–|-)\\s*([0-3]?\\d))?\\s+(?:di\\s+)?({month_pattern})\\s+(20\\d{{2}})(?!\\d)"
+    for match in re.finditer(pattern, text or "", re.I):
+        month = ITALIAN_MONTHS[match.group(3).casefold()]
+        year = int(match.group(4))
+        for day_value in (match.group(1), match.group(2)):
+            if not day_value:
+                continue
+            try:
+                found.add(date(year, month, int(day_value)).isoformat())
+            except ValueError:
+                continue
+    return sorted(found)
+
+
+def event_date_status(event_dates: list[str], today: date | None = None) -> str:
+    if not event_dates:
+        return "unknown"
+    reference_day = today or datetime.now(ZoneInfo("Europe/Rome")).date()
+    parsed = []
+    for value in event_dates:
+        try:
+            parsed.append(date.fromisoformat(value))
+        except (TypeError, ValueError):
+            continue
+    if not parsed:
+        return "unknown"
+    return "contains_future_date" if any(value >= reference_day for value in parsed) else "past_dates_only"
+
+
 def parse_feed(xml_text: str, region: str, query_label: str, discovered_at: str) -> list[dict]:
     root = ET.fromstring(xml_text)
     items: list[dict] = []
@@ -200,6 +244,7 @@ def parse_feed(xml_text: str, region: str, query_label: str, discovered_at: str)
                 # A vocal biography, profile or generic news item is not an application opportunity.
                 continue
         event_region, region_confidence = resolve_region(title, description)
+        event_dates = extract_event_dates(combined_text)
         items.append({
             "title": title,
             "description": description[:1200],
@@ -215,6 +260,8 @@ def parse_feed(xml_text: str, region: str, query_label: str, discovered_at: str)
             "article_url": article_url,
             "published_at_source": published,
             "freshness_status": freshness_status(published),
+            "event_date_candidates": event_dates,
+            "event_date_status": event_date_status(event_dates),
             "discovered_at": discovered_at,
             "discovered_by": "google_news_rss",
             "discovery_query": query_label,
@@ -261,7 +308,9 @@ def merge_leads(existing: list[dict], incoming: list[dict]) -> tuple[list[dict],
             item["first_discovered_at"] = previous.get("first_discovered_at", previous.get("discovered_at"))
             item["last_seen_at"] = item["discovered_at"]
             item["query_regions"] = sorted(set(previous.get("query_regions", [previous.get("query_region", "Italia")]) + item.get("query_regions", [])))
-            item["discovery_queries"] = sorted(set(previous.get("discovery_queries", [previous.get("discovery_query", "")]) + item.get("discovery_queries", [])))
+            previous_queries = previous.get("discovery_queries") or [previous.get("discovery_query", "")]
+            incoming_queries = item.get("discovery_queries") or [item.get("discovery_query", "")]
+            item["discovery_queries"] = sorted(set(previous_queries + incoming_queries) - {""})
             if previous.get("region") != "unverified" and item.get("region") == "unverified":
                 item["region"] = previous["region"]
                 item["region_confidence"] = previous.get("region_confidence", "title_or_description_match")
@@ -284,6 +333,16 @@ def load_output() -> dict:
         data = json.loads(OUTPUT.read_text(encoding="utf-8"))
         if not isinstance(data.get("items"), list):
             raise ValueError("items must be a list")
+        for item in data["items"]:
+            text_value = f"{item.get('title', '')} {item.get('description', '')}"
+            dates = item.get("event_date_candidates")
+            if not isinstance(dates, list):
+                dates = extract_event_dates(text_value)
+                item["event_date_candidates"] = dates
+            if not item.get("event_date_status"):
+                item["event_date_status"] = event_date_status(dates)
+            if not item.get("freshness_status"):
+                item["freshness_status"] = freshness_status(item.get("published_at_source", ""))
         return data
     except (OSError, json.JSONDecodeError, ValueError):
         raise RuntimeError(f"Refusing to overwrite unreadable discovery file: {OUTPUT}")
