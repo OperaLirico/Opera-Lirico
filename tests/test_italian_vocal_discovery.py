@@ -111,6 +111,37 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
         self.assertEqual(freshness_status("Tue, 01 Dec 2020 10:00:00 GMT"), "stale")
         self.assertEqual(freshness_status(""), "unknown")
 
+    def test_vocal_biography_without_an_opportunity_signal_is_excluded(self):
+        xml = """<rss><channel><item>
+          <title>Cantanti lirici nuoresi: il tenore racconta la sua carriera</title>
+          <link>https://news.example/tenore-profile</link>
+          <description>Profilo di un cantante lirico e della sua carriera artistica.</description>
+          <source url="https://news.example/">News</source>
+        </item></channel></rss>"""
+        self.assertEqual(parse_feed(xml, "Sardegna", "region:Sardegna", "now"), [])
+
+    def test_teacher_recruitment_notice_is_not_a_singer_audition(self):
+        xml = """<rss><channel><item>
+          <title>Concorso pubblico per docente AFAM032 Canto pop</title>
+          <link>https://conservatorio.example/docente-canto</link>
+          <description>Reclutamento per un posto di personale docente.</description>
+          <source url="https://conservatorio.example/">Conservatorio</source>
+        </item></channel></rss>"""
+        rows = parse_feed(xml, "Campania", "institution:Conservatorio", "now")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["category"], "institutional_vocal_reference")
+
+    def test_network_query_keeps_a_real_vocal_workshop(self):
+        xml = """<rss><channel><item>
+          <title>Workshop di canto lirico per giovani cantanti</title>
+          <link>https://academy.example/workshop-canto</link>
+          <description>Workshop di canto lirico con iscrizioni aperte.</description>
+          <source url="https://academy.example/">Academy</source>
+        </item></channel></rss>"""
+        rows = parse_feed(xml, "Toscana", "music_network:Accademia", "now")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["category"], "masterclass")
+
     def test_parse_feed_rejects_reality_tv_auditions_even_if_voice_terms_appear(self):
         xml = """<rss><channel><item>
           <title>Audizioni X Factor: il soprano ospite canta una romanza</title>
