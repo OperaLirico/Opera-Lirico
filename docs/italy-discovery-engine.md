@@ -39,3 +39,12 @@ The first run exposed an attribution bug: results were initially labelled with t
 ## Official institution seed inventory
 
 `data/italian_conservatory_seeds.json` contains the 72 public music conservatories/institutions listed on the MUR public conservatories page, including their official website links and region. MUR states that these public institutions are present in all 20 regions and that the list was updated on 20 October 2026. Each discovery run checks four institution domains in rotation for voice-related admissions, auditions, masterclasses and singing-course notices. A full pass takes 18 successful runs; at three scheduled runs per day this is approximately six days. The source remains a seed inventory: private teachers, independent academies, opera houses and festivals require separate discovery layers.
+
+
+## Second-stage validation (2026-12-03)
+
+The expanded engine now checks 7 rotating regions, 4 MUR institution domains, one national query and one public-Instagram-index query per full run (12 queries when the final regional batch contains 6 regions). The latest successful run attempted 13 queries, searched 7 regions and 4 institution domains, saw 302 feed entries, added 36 unique leads and recorded zero query errors. The immediately preceding expanded runs also completed without query errors.
+
+The retained queue contains 353 unique article URLs, with no duplicate URLs, missing required fields or invalid region labels in the current audit. 156 items are marked recent and 197 stale (source publication date older than 365 days). 116 items are social-media-hosted leads. All 353 remain pending source verification and not publishable. These are discovery records, not 353 confirmed opportunities.
+
+A concurrent manual update exposed a persistence race during rebase. The workflow now aborts a conflicting rebase, resets to the latest main, reruns discovery against the newest queue and retries the save. The recovery path has been exercised successfully. The discovery test suite currently contains 16 passing tests.
