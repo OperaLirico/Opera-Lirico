@@ -35,6 +35,45 @@ class OfficialSourceEndpointTests(unittest.TestCase):
             ],
         )
 
+    def test_parses_rss_items_and_selects_vocal_announcements(self):
+        xml = """<?xml version="1.0"?>
+        <rss version="2.0"><channel>
+          <item><title>Audizioni per cantanti lirici</title>
+            <link>https://example.it/2027/01/avviso-generale</link>
+            <description>Selezione per voci liriche</description>
+            <pubDate>Tue, 01 Dec 2026 10:00:00 GMT</pubDate>
+          </item>
+          <item><title>Concerto pianistico</title>
+            <link>https://example.it/news/piano</link>
+            <description>Recital di pianoforte</description>
+          </item>
+        </channel></rss>"""
+        kind, records = parse_sitemap_records(xml)
+        self.assertEqual(kind, "rss")
+        self.assertEqual(len(records), 2)
+        url = records[0]["url"]
+        self.assertEqual(
+            relevant_pages([url], content_relevant_urls={url}),
+            [url],
+        )
+
+    def test_repairs_unescaped_ampersands_in_sitemap_urls(self):
+        xml = """<urlset><url>
+          <loc>https://example.it/bando?lang=it&year=2027</loc>
+          <lastmod>2026-12-01</lastmod>
+        </url></urlset>"""
+        kind, records = parse_sitemap_records(xml)
+        self.assertEqual(kind, "urlset")
+        self.assertEqual(records[0]["url"], "https://example.it/bando?lang=it&year=2027")
+
+    def test_recovers_urls_from_malformed_sitemap_markup(self):
+        xml = """<urlset><url>
+          <loc>https://example.it/audizioni-canto-2027</loc>
+          </wrong></url></urlset>"""
+        kind, records = parse_sitemap_records(xml)
+        self.assertEqual(kind, "urlset")
+        self.assertEqual(records[0]["url"], "https://example.it/audizioni-canto-2027")
+
     def test_sitemap_index_extracts_child_sitemaps(self):
         xml = """<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
           <sitemap><loc>https://example.it/sitemap-pages.xml</loc></sitemap>
