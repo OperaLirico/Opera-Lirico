@@ -241,7 +241,7 @@ def select_region_batch(start_index: int, batch_size: int = REGION_BATCH_SIZE) -
     if batch_size < 1:
         raise ValueError("batch_size must be positive")
     start = start_index % len(REGIONS)
-    count = min(batch_size, len(REGIONS))
+    count = min(batch_size, len(REGIONS) - start)
     return [REGIONS[(start + offset) % len(REGIONS)] for offset in range(count)]
 
 
