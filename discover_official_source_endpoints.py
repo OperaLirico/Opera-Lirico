@@ -97,16 +97,28 @@ def parse_rss_links(html: str, base_url: str) -> list[str]:
     return sorted({urllib.parse.urljoin(base_url, link) for link in parser.links})
 
 
-def parse_sitemap(xml_text: str) -> tuple[str, list[str]]:
+def parse_sitemap_records(xml_text: str) -> tuple[str, list[dict]]:
     root = ET.fromstring(xml_text)
     tag = root.tag.rsplit("}", 1)[-1].casefold()
     if tag not in {"urlset", "sitemapindex"}:
         raise ValueError(f"unsupported sitemap root: {tag}")
-    locs = []
-    for node in root.iter():
-        if node.tag.rsplit("}", 1)[-1].casefold() == "loc" and node.text:
-            locs.append(node.text.strip())
-    return tag, list(dict.fromkeys(locs))
+    records: list[dict] = []
+    seen: set[str] = set()
+    for entry in list(root):
+        fields = {
+            child.tag.rsplit("}", 1)[-1].casefold(): (child.text or "").strip()
+            for child in list(entry)
+        }
+        loc = fields.get("loc", "")
+        if loc and loc not in seen:
+            seen.add(loc)
+            records.append({"url": loc, "lastmod": fields.get("lastmod", "")})
+    return tag, records
+
+
+def parse_sitemap(xml_text: str) -> tuple[str, list[str]]:
+    kind, records = parse_sitemap_records(xml_text)
+    return kind, [row["url"] for row in records]
 
 
 NON_HTML_ASSET_RE = re.compile(
@@ -121,9 +133,19 @@ HIGH_VALUE_URL_RE = re.compile(
 PDF_URL_RE = re.compile(r"\\.pdf(?:$|[?#])", re.I)
 
 
-def relevant_pages(urls: list[str], limit: int = MAX_PAGES_PER_SOURCE) -> list[str]:
-    candidates: list[tuple[int, str]] = []
+def sitemap_date_rank(value: str) -> int:
+    match = re.match(r"^(\\d{4})-(\\d{2})-(\\d{2})", value or "")
+    return int("".join(match.groups())) if match else 0
+
+
+def relevant_pages(
+    urls: list[str],
+    limit: int = MAX_PAGES_PER_SOURCE,
+    lastmod_by_url: dict[str, str] | None = None,
+) -> list[str]:
+    candidates: list[tuple[int, int, str]] = []
     seen: set[str] = set()
+    lastmod_by_url = lastmod_by_url or {}
     for url in urls:
         if url in seen:
             continue
@@ -134,9 +156,9 @@ def relevant_pages(urls: list[str], limit: int = MAX_PAGES_PER_SOURCE) -> list[s
         if NON_HTML_ASSET_RE.search(searchable) or (not is_pdf and not RELEVANT_URL_RE.search(searchable)):
             continue
         priority = 0 if is_pdf else (1 if HIGH_VALUE_URL_RE.search(searchable) else 2)
-        candidates.append((priority, url))
-    candidates.sort(key=lambda item: (item[0], item[1]))
-    return [url for _, url in candidates[:limit]]
+        candidates.append((priority, -sitemap_date_rank(lastmod_by_url.get(url, "")), url))
+    candidates.sort()
+    return [url for _, _, url in candidates[:limit]]
 
 
 def fetch_text(url: str) -> tuple[str, int, str]:
@@ -174,6 +196,7 @@ def scan_source(source: dict, checked_at: str) -> dict:
         "sitemap_status": "not_checked",
         "rss_feeds": [],
         "candidate_pages": [],
+        "candidate_page_lastmod": {},
         "scan_status": "ok",
         "errors": [],
     }
@@ -189,6 +212,7 @@ def scan_source(source: dict, checked_at: str) -> dict:
         urllib.parse.urljoin(root, "/sitemap_index.xml"),
     ]
     discovered_urls: list[str] = []
+    discovered_lastmod: dict[str, str] = {}
     checked = 0
     for sitemap_url in sitemap_urls[:MAX_SITEMAPS_PER_SOURCE]:
         if not rp.can_fetch(USER_AGENT, sitemap_url):
@@ -199,26 +223,40 @@ def scan_source(source: dict, checked_at: str) -> dict:
         if status != 200 or not text:
             continue
         try:
-            kind, locs = parse_sitemap(text)
+            kind, records = parse_sitemap_records(text)
             if kind == "urlset":
-                discovered_urls.extend(locs)
+                for record in records:
+                    discovered_urls.append(record["url"])
+                    if record.get("lastmod"):
+                        discovered_lastmod[record["url"]] = record["lastmod"]
             else:
-                for child_url in locs[:MAX_CHILD_SITEMAPS]:
+                for child_url in [row["url"] for row in records[:MAX_CHILD_SITEMAPS]]:
                     if not rp.can_fetch(USER_AGENT, child_url):
                         continue
                     child_text, child_status, _ = fetch_text(child_url)
                     result["sitemaps_checked"].append({"url": child_url, "http_status": child_status})
                     if child_status == 200 and child_text:
-                        child_kind, child_locs = parse_sitemap(child_text)
+                        child_kind, child_records = parse_sitemap_records(child_text)
                         if child_kind == "urlset":
-                            discovered_urls.extend(child_locs)
+                            for record in child_records:
+                                discovered_urls.append(record["url"])
+                                if record.get("lastmod"):
+                                    discovered_lastmod[record["url"]] = record["lastmod"]
             result["sitemap_status"] = "found"
         except (ET.ParseError, ValueError) as exc:
             result["errors"].append(f"sitemap_parse:{type(exc).__name__}:{exc}"[:300])
     if result["sitemap_status"] == "not_checked":
         result["sitemap_status"] = "unavailable" if checked else "not_allowed"
 
-    result["candidate_pages"] = relevant_pages(list(dict.fromkeys(discovered_urls)))
+    result["candidate_pages"] = relevant_pages(
+        list(dict.fromkeys(discovered_urls)),
+        lastmod_by_url=discovered_lastmod,
+    )
+    result["candidate_page_lastmod"] = {
+        url: discovered_lastmod[url]
+        for url in result["candidate_pages"]
+        if discovered_lastmod.get(url)
+    }
     if result["sitemap_status"] != "found":
         homepage_text, homepage_status, final_home = fetch_text(root)
         if homepage_status == 200 and homepage_text:
@@ -239,6 +277,7 @@ def merge_results(existing: list[dict], incoming: list[dict]) -> list[dict]:
                 "regions": source["regions"],
                 "first_discovered_at": prior.get("first_discovered_at", source["checked_at"]),
                 "last_seen_at": source["checked_at"],
+                "sitemap_lastmod": source.get("candidate_page_lastmod", {}).get(url, prior.get("sitemap_lastmod", "")),
                 "evidence_type": "official_sitemap",
                 "verification_status": "pending_official_page_review",
                 "publication_status": "not_publishable",
