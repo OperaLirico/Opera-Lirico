@@ -44,6 +44,28 @@ class ItalyDiscoveryCoverageTests(unittest.TestCase):
         self.assertEqual(report["national_summary"]["leads_with_unverified_region"], 1)
         self.assertIn("not the total number", report["measurement_note"])
 
+    def test_report_includes_official_source_monitoring_metrics(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            c, n, l, e = (root / name for name in ("c.json", "n.json", "l.json", "e.json"))
+            c.write_text('{"institutions":[]}', encoding="utf-8")
+            n.write_text('{"organizations":[]}', encoding="utf-8")
+            l.write_text('{"items":[]}', encoding="utf-8")
+            e.write_text(json.dumps({
+                "sources": [{
+                    "domain": "example.it", "regions": ["Veneto"], "checked_at": "2026-12-03T10:00:00+01:00",
+                    "scan_status": "ok", "sitemap_status": "found", "rss_feeds": ["https://example.it/feed.xml"],
+                }],
+                "items": [{"url": "https://example.it/bandi/canto", "regions": ["Veneto"]}],
+            }), encoding="utf-8")
+            report = build_report(c, n, l, e)
+        veneto = next(row for row in report["regions"] if row["region"] == "Veneto")
+        self.assertEqual(veneto["official_sites_monitored"], 1)
+        self.assertEqual(veneto["official_sitemaps_found"], 1)
+        self.assertEqual(veneto["official_rss_feeds_found"], 1)
+        self.assertEqual(veneto["official_candidate_pages"], 1)
+        self.assertEqual(report["national_summary"]["official_sites_discovered"], 1)
+
     def test_empty_lead_queue_is_supported(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
