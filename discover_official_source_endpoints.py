@@ -11,6 +11,7 @@ import argparse
 from datetime import datetime, timedelta
 from html.parser import HTMLParser
 import json
+import html
 import re
 import time
 import urllib.error
@@ -98,22 +99,106 @@ def parse_rss_links(html: str, base_url: str) -> list[str]:
 
 
 def parse_sitemap_records(xml_text: str) -> tuple[str, list[dict]]:
-    root = ET.fromstring(xml_text)
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError as original_error:
+        repaired = re.sub(
+            r"&(?!amp;|lt;|gt;|quot;|apos;|#\\d+;|#x[0-9a-f]+;)",
+            "&amp;",
+            xml_text,
+            flags=re.I,
+        )
+        try:
+            root = ET.fromstring(repaired)
+        except ET.ParseError:
+            recovered = parse_sitemap_records_regex(xml_text)
+            if recovered:
+                return recovered
+            raise original_error
+
     tag = root.tag.rsplit("}", 1)[-1].casefold()
-    if tag not in {"urlset", "sitemapindex"}:
-        raise ValueError(f"unsupported sitemap root: {tag}")
     records: list[dict] = []
     seen: set[str] = set()
-    for entry in list(root):
-        fields = {
-            child.tag.rsplit("}", 1)[-1].casefold(): (child.text or "").strip()
-            for child in list(entry)
-        }
-        loc = fields.get("loc", "")
-        if loc and loc not in seen:
-            seen.add(loc)
-            records.append({"url": loc, "lastmod": fields.get("lastmod", "")})
-    return tag, records
+    if tag in {"urlset", "sitemapindex"}:
+        for entry in list(root):
+            fields = {
+                child.tag.rsplit("}", 1)[-1].casefold(): (child.text or "").strip()
+                for child in list(entry)
+            }
+            loc = fields.get("loc", "")
+            if loc and loc not in seen:
+                seen.add(loc)
+                records.append({"url": loc, "lastmod": fields.get("lastmod", "")})
+        return tag, records
+
+    if tag == "rss":
+        for item in root.iter():
+            if item.tag.rsplit("}", 1)[-1].casefold() != "item":
+                continue
+            fields = {
+                child.tag.rsplit("}", 1)[-1].casefold(): (child.text or "").strip()
+                for child in list(item)
+            }
+            url = fields.get("link", "")
+            if url and url not in seen:
+                seen.add(url)
+                records.append({
+                    "url": url,
+                    "lastmod": fields.get("pubdate", "") or fields.get("date", ""),
+                    "title": fields.get("title", ""),
+                    "description": fields.get("description", ""),
+                })
+        return "rss", records
+
+    if tag == "feed":
+        for entry in list(root):
+            if entry.tag.rsplit("}", 1)[-1].casefold() != "entry":
+                continue
+            fields = {}
+            url = ""
+            for child in list(entry):
+                child_name = child.tag.rsplit("}", 1)[-1].casefold()
+                if child_name == "link" and not url:
+                    url = child.attrib.get("href", "") or (child.text or "").strip()
+                else:
+                    fields[child_name] = (child.text or "").strip()
+            if url and url not in seen:
+                seen.add(url)
+                records.append({
+                    "url": url,
+                    "lastmod": fields.get("updated", "") or fields.get("published", ""),
+                    "title": fields.get("title", ""),
+                    "description": fields.get("summary", "") or fields.get("content", ""),
+                })
+        return "feed", records
+
+    raise ValueError(f"unsupported sitemap root: {tag}")
+
+
+def parse_sitemap_records_regex(xml_text: str) -> tuple[str, list[dict]] | None:
+    root_match = re.search(r"<(?:[\\w.-]+:)?(urlset|sitemapindex)\\b", xml_text, re.I)
+    if not root_match:
+        return None
+    kind = root_match.group(1).casefold()
+    entry_tag = "url" if kind == "urlset" else "sitemap"
+    entry_re = re.compile(
+        rf"<(?:[\\w.-]+:)?{entry_tag}\\b[^>]*>(.*?)</(?:[\\w.-]+:)?{entry_tag}\\s*>",
+        re.I | re.S,
+    )
+    records = []
+    seen = set()
+    for match in entry_re.finditer(xml_text):
+        block = match.group(1)
+        loc_match = re.search(r"<(?:[\\w.-]+:)?loc\\b[^>]*>(.*?)</(?:[\\w.-]+:)?loc\\s*>", block, re.I | re.S)
+        if not loc_match:
+            continue
+        url = html.unescape(re.sub(r"<[^>]+>", "", loc_match.group(1)).strip())
+        lastmod_match = re.search(r"<(?:[\\w.-]+:)?lastmod\\b[^>]*>(.*?)</(?:[\\w.-]+:)?lastmod\\s*>", block, re.I | re.S)
+        lastmod = html.unescape(lastmod_match.group(1).strip()) if lastmod_match else ""
+        if url and url not in seen:
+            seen.add(url)
+            records.append({"url": url, "lastmod": lastmod})
+    return (kind, records) if records else None
 
 
 def parse_sitemap(xml_text: str) -> tuple[str, list[str]]:
@@ -142,10 +227,12 @@ def relevant_pages(
     urls: list[str],
     limit: int = MAX_PAGES_PER_SOURCE,
     lastmod_by_url: dict[str, str] | None = None,
+    content_relevant_urls: set[str] | None = None,
 ) -> list[str]:
     candidates: list[tuple[int, int, str]] = []
     seen: set[str] = set()
     lastmod_by_url = lastmod_by_url or {}
+    content_relevant_urls = content_relevant_urls or set()
     for url in urls:
         if url in seen:
             continue
@@ -153,9 +240,10 @@ def relevant_pages(
         parts = urllib.parse.urlsplit(url)
         searchable = parts.path + ("?" + parts.query if parts.query else "")
         is_pdf = bool(PDF_URL_RE.search(searchable))
-        if NON_HTML_ASSET_RE.search(searchable) or (not is_pdf and not RELEVANT_URL_RE.search(searchable)):
+        content_relevant = url in content_relevant_urls
+        if NON_HTML_ASSET_RE.search(searchable) or (not is_pdf and not RELEVANT_URL_RE.search(searchable) and not content_relevant):
             continue
-        priority = 0 if is_pdf else (1 if HIGH_VALUE_URL_RE.search(searchable) else 2)
+        priority = 0 if is_pdf else (1 if HIGH_VALUE_URL_RE.search(searchable) or content_relevant else 2)
         candidates.append((priority, -sitemap_date_rank(lastmod_by_url.get(url, "")), url))
     candidates.sort()
     return [url for _, _, url in candidates[:limit]]
@@ -197,6 +285,7 @@ def scan_source(source: dict, checked_at: str) -> dict:
         "rss_feeds": [],
         "candidate_pages": [],
         "candidate_page_lastmod": {},
+        "candidate_page_evidence": {},
         "scan_status": "ok",
         "errors": [],
     }
@@ -213,54 +302,100 @@ def scan_source(source: dict, checked_at: str) -> dict:
     ]
     discovered_urls: list[str] = []
     discovered_lastmod: dict[str, str] = {}
+    discovered_evidence: dict[str, str] = {}
+    content_relevant_urls: set[str] = set()
     checked = 0
+
+    def add_url(record: dict, evidence_type: str, content_relevant: bool = False) -> None:
+        url = record.get("url", "")
+        if not url:
+            return
+        discovered_urls.append(url)
+        discovered_evidence[url] = evidence_type
+        if record.get("lastmod"):
+            discovered_lastmod[url] = record["lastmod"]
+        if content_relevant:
+            content_relevant_urls.add(url)
+
+    def ingest_feed(feed_url: str, records: list[dict]) -> None:
+        if feed_url not in result["rss_feeds"]:
+            result["rss_feeds"].append(feed_url)
+        for record in records:
+            text = record.get("title", "") + " " + record.get("description", "")
+            url = record.get("url", "")
+            relevant = bool(RELEVANT_FEED_CONTENT_RE.search(text))
+            path_relevant = bool(RELEVANT_URL_RE.search(urllib.parse.urlsplit(url).path))
+            is_pdf = bool(PDF_URL_RE.search(url))
+            if relevant or path_relevant or is_pdf:
+                add_url(record, "official_rss", content_relevant=relevant)
+
+    def ingest_sitemap_records(kind: str, records: list[dict], parent_url: str) -> None:
+        if kind == "urlset":
+            for record in records:
+                add_url(record, "official_sitemap")
+        elif kind in {"rss", "feed"}:
+            ingest_feed(parent_url, records)
+
     for sitemap_url in sitemap_urls[:MAX_SITEMAPS_PER_SOURCE]:
         if not rp.can_fetch(USER_AGENT, sitemap_url):
             continue
-        text, status, final_url = fetch_text(sitemap_url)
+        text, status, _ = fetch_text(sitemap_url)
         result["sitemaps_checked"].append({"url": sitemap_url, "http_status": status})
         checked += 1
         if status != 200 or not text:
             continue
         try:
             kind, records = parse_sitemap_records(text)
-            if kind == "urlset":
-                for record in records:
-                    discovered_urls.append(record["url"])
-                    if record.get("lastmod"):
-                        discovered_lastmod[record["url"]] = record["lastmod"]
-            else:
+            if kind == "sitemapindex":
+                result["sitemap_status"] = "found"
                 for child_url in [row["url"] for row in records[:MAX_CHILD_SITEMAPS]]:
                     if not rp.can_fetch(USER_AGENT, child_url):
                         continue
                     child_text, child_status, _ = fetch_text(child_url)
                     result["sitemaps_checked"].append({"url": child_url, "http_status": child_status})
-                    if child_status == 200 and child_text:
-                        child_kind, child_records = parse_sitemap_records(child_text)
-                        if child_kind == "urlset":
-                            for record in child_records:
-                                discovered_urls.append(record["url"])
-                                if record.get("lastmod"):
-                                    discovered_lastmod[record["url"]] = record["lastmod"]
-            result["sitemap_status"] = "found"
+                    if child_status != 200 or not child_text:
+                        continue
+                    child_kind, child_records = parse_sitemap_records(child_text)
+                    ingest_sitemap_records(child_kind, child_records, child_url)
+            else:
+                ingest_sitemap_records(kind, records, sitemap_url)
+                result["sitemap_status"] = "found" if kind == "urlset" else "rss_found"
         except (ET.ParseError, ValueError) as exc:
             result["errors"].append(f"sitemap_parse:{type(exc).__name__}:{exc}"[:300])
+
     if result["sitemap_status"] == "not_checked":
         result["sitemap_status"] = "unavailable" if checked else "not_allowed"
+
+    if result["sitemap_status"] not in {"found", "rss_found"}:
+        homepage_text, homepage_status, final_home = fetch_text(root)
+        if homepage_status == 200 and homepage_text:
+            for feed_url in parse_rss_links(homepage_text, final_home)[:MAX_SITEMAPS_PER_SOURCE]:
+                if not rp.can_fetch(USER_AGENT, feed_url):
+                    continue
+                feed_text, feed_status, _ = fetch_text(feed_url)
+                if feed_status != 200 or not feed_text:
+                    continue
+                try:
+                    feed_kind, feed_records = parse_sitemap_records(feed_text)
+                    if feed_kind in {"rss", "feed"}:
+                        ingest_feed(feed_url, feed_records)
+                except (ET.ParseError, ValueError) as exc:
+                    result["errors"].append(f"rss_parse:{type(exc).__name__}:{exc}"[:300])
 
     result["candidate_pages"] = relevant_pages(
         list(dict.fromkeys(discovered_urls)),
         lastmod_by_url=discovered_lastmod,
+        content_relevant_urls=content_relevant_urls,
     )
     result["candidate_page_lastmod"] = {
         url: discovered_lastmod[url]
         for url in result["candidate_pages"]
         if discovered_lastmod.get(url)
     }
-    if result["sitemap_status"] != "found":
-        homepage_text, homepage_status, final_home = fetch_text(root)
-        if homepage_status == 200 and homepage_text:
-            result["rss_feeds"] = parse_rss_links(homepage_text, final_home)
+    result["candidate_page_evidence"] = {
+        url: discovered_evidence.get(url, "official_sitemap")
+        for url in result["candidate_pages"]
+    }
     result["candidate_page_count"] = len(result["candidate_pages"])
     return result
 
@@ -278,7 +413,7 @@ def merge_results(existing: list[dict], incoming: list[dict]) -> list[dict]:
                 "first_discovered_at": prior.get("first_discovered_at", source["checked_at"]),
                 "last_seen_at": source["checked_at"],
                 "sitemap_lastmod": source.get("candidate_page_lastmod", {}).get(url, prior.get("sitemap_lastmod", "")),
-                "evidence_type": "official_sitemap",
+                "evidence_type": source.get("candidate_page_evidence", {}).get(url, "official_sitemap"),
                 "verification_status": "pending_official_page_review",
                 "publication_status": "not_publishable",
             }
@@ -376,7 +511,7 @@ def run_monitor() -> dict:
         "due_sources_available": len(due_sources),
         "sources_checked": len(selected),
         "domains_checked": [row["domain"] for row in selected],
-        "sitemaps_found": sum(row.get("sitemap_status") == "found" for row in incoming),
+        "sitemaps_found": sum(row.get("sitemap_status") in {"found", "rss_found"} for row in incoming),
         "rss_feeds_found": sum(len(row.get("rss_feeds", [])) for row in incoming),
         "candidate_pages_seen": sum(len(row.get("candidate_pages", [])) for row in incoming),
         "errors": [error for row in incoming for error in row.get("errors", [])],
