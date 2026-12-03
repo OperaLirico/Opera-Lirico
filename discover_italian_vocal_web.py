@@ -51,6 +51,14 @@ VOCAL_RE = re.compile(
     r"giovani artisti|audizion|audition|perfezionamento",
     re.I,
 )
+EXPLICIT_VOICE_RE = re.compile(
+    r"canto|cantant|soprano|mezzosoprano|contralto|tenore|baritono|basso|"
+    r"vocal|voice|opera singer|cantante liric", re.I,
+)
+INSTRUMENTAL_ONLY_RE = re.compile(
+    r"violino|violin|viola(?!ce)|violoncello|cello|pianoforte|piano|flauto|"
+    r"clarinetto|oboe|fagotto|tromba|trombone|corno|arpa|chitarra|percussioni", re.I,
+)
 MASTERCLASS_RE = re.compile(r"master.?class|corso di canto|perfezionamento|vocal course|voice intensive", re.I)
 AUDITION_RE = re.compile(r"audizion|audition|casting|selezion|concorso|competition|open call", re.I)
 SOCIAL_HOST_RE = re.compile(r"(^|\.)instagram\.com$|(^|\.)facebook\.com$|(^|\.)tiktok\.com$", re.I)
@@ -93,7 +101,11 @@ def parse_feed(xml_text: str, region: str, query_label: str, discovered_at: str)
         source_url = source_node.attrib.get("url", "") if source_node is not None else ""
         article_url = clean(node.findtext("link", default=""))
         published = clean(node.findtext("pubDate", default=""))
-        if not title or not article_url or not VOCAL_RE.search(f"{title} {description}"):
+        combined_text = f"{title} {description}"
+        if not title or not article_url or not VOCAL_RE.search(combined_text):
+            continue
+        # A generic masterclass label must not pull in instrumental-only courses.
+        if INSTRUMENTAL_ONLY_RE.search(combined_text) and not EXPLICIT_VOICE_RE.search(combined_text):
             continue
         category, publisher_type = classify(title, description, source_url)
         items.append({
