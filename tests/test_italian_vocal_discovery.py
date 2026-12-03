@@ -80,6 +80,17 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["category"], "institutional_vocal_reference")
 
+    def test_conservatory_staff_rankings_are_not_singer_opportunities(self):
+        xml = """<rss><channel><item>
+          <title>Graduatoria d'istituto provvisoria AFAM020 Canto</title>
+          <link>https://conservatorio.example/graduatoria</link>
+          <description>Graduatoria per personale docente.</description>
+          <source url="https://conservatorio.example/">Conservatorio</source>
+        </item></channel></rss>"""
+        rows = parse_feed(xml, "Calabria", "institution:Conservatorio", "now")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["category"], "institutional_vocal_reference")
+
     def test_source_date_is_marked_stale_or_recent(self):
         self.assertEqual(freshness_status("Tue, 01 Dec 2026 10:00:00 GMT"), "recent")
         self.assertEqual(freshness_status("Tue, 01 Dec 2020 10:00:00 GMT"), "stale")
