@@ -62,23 +62,38 @@ def clean_text(value: str) -> str:
 
 
 class PageParser(HTMLParser):
-    SKIP_TAGS = {"script", "style", "noscript", "svg", "nav", "footer", "header"}
+    SKIP_TAGS = {"script", "style", "noscript", "svg", "nav", "footer", "header", "aside"}
+    CONTENT_CLASSES = {
+        "entry-content", "post-content", "article-content", "main-content",
+        "page-content", "site-main", "content-area", "primary-content", "primary",
+    }
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.title_parts: list[str] = []
-        self.heading_parts: list[str] = []
-        self.text_parts: list[str] = []
+        self.content_heading_parts: list[str] = []
+        self.fallback_heading_parts: list[str] = []
+        self.content_text_parts: list[str] = []
+        self.fallback_text_parts: list[str] = []
         self.meta_description = ""
         self.in_title = False
         self.in_heading = False
         self.skip_depth = 0
+        self.content_depth = 0
+        self.tag_stack: list[tuple[str, bool, bool]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         tag = tag.lower()
         values = {key.lower(): value or "" for key, value in attrs}
-        if tag in self.SKIP_TAGS:
+        classes = set(values.get("class", "").casefold().split())
+        identifiers = set(values.get("id", "").casefold().split())
+        is_skip = tag in self.SKIP_TAGS
+        is_content = tag in {"main", "article"} or bool((classes | identifiers) & self.CONTENT_CLASSES)
+        self.tag_stack.append((tag, is_skip, is_content))
+        if is_skip:
             self.skip_depth += 1
+        if is_content:
+            self.content_depth += 1
         if tag == "title":
             self.in_title = True
         if tag in {"h1", "h2"}:
@@ -92,26 +107,43 @@ class PageParser(HTMLParser):
             self.in_title = False
         if tag in {"h1", "h2"}:
             self.in_heading = False
-        if tag in self.SKIP_TAGS and self.skip_depth:
-            self.skip_depth -= 1
+        for index in range(len(self.tag_stack) - 1, -1, -1):
+            stacked_tag, is_skip, is_content = self.tag_stack.pop()
+            if is_skip and self.skip_depth:
+                self.skip_depth -= 1
+            if is_content and self.content_depth:
+                self.content_depth -= 1
+            if stacked_tag == tag:
+                break
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
 
     def handle_data(self, data: str) -> None:
         if self.in_title:
             self.title_parts.append(data)
         if self.in_heading:
-            self.heading_parts.append(data)
+            if self.content_depth:
+                self.content_heading_parts.append(data)
+            else:
+                self.fallback_heading_parts.append(data)
         if not self.skip_depth:
-            self.text_parts.append(data)
+            self.fallback_text_parts.append(data)
+            if self.content_depth:
+                self.content_text_parts.append(data)
 
 
 def extract_html_page(html: str) -> dict:
     parser = PageParser()
     parser.feed(html)
+    content_text = parser.content_text_parts or parser.fallback_text_parts
+    content_headings = parser.content_heading_parts or parser.fallback_heading_parts
     return {
         "title": clean_text(" ".join(parser.title_parts))[:500],
-        "heading": clean_text(" ".join(parser.heading_parts))[:500],
+        "heading": clean_text(" ".join(content_headings))[:500],
         "meta_description": clean_text(parser.meta_description)[:1000],
-        "text": clean_text(" ".join(parser.text_parts))[:MAX_TEXT],
+        "text": clean_text(" ".join(content_text))[:MAX_TEXT],
     }
 
 
