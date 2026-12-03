@@ -115,13 +115,29 @@ def merge_members(existing: list[dict], discovered: list[dict]) -> list[dict]:
     for row in existing:
         key = (re.sub(r"\\W+", "", row.get("name", "").casefold()), row.get("region", ""))
         if key[0]:
-            merged[key] = dict(row)
+            item = dict(row)
+            item["directories"] = sorted(set(item.get("directories", []) + ([item["directory"]] if item.get("directory") else [])))
+            item["source_directory_urls"] = sorted(set(item.get("source_directory_urls", []) + ([item["source_directory_url"]] if item.get("source_directory_url") else [])))
+            merged[key] = item
     for row in discovered:
         key = (re.sub(r"\\W+", "", row["name"].casefold()), row["region"])
         prior = merged.get(key, {})
-        merged[key] = {**prior, **row}
+        item = {**prior, **row}
+        directories = set(prior.get("directories", [])) | set(row.get("directories", []))
+        if prior.get("directory"):
+            directories.add(prior["directory"])
+        if row.get("directory"):
+            directories.add(row["directory"])
+        urls = set(prior.get("source_directory_urls", [])) | set(row.get("source_directory_urls", []))
+        if prior.get("source_directory_url"):
+            urls.add(prior["source_directory_url"])
+        if row.get("source_directory_url"):
+            urls.add(row["source_directory_url"])
+        item["directories"] = sorted(directories)
+        item["source_directory_urls"] = sorted(urls)
         if prior.get("discovery_status") == "queried":
-            merged[key]["discovery_status"] = "queried"
+            item["discovery_status"] = "queried"
+        merged[key] = item
     return sorted(merged.values(), key=lambda row: (row["region"], row["name"].casefold()))
 
 
@@ -145,7 +161,7 @@ def refresh(output: Path = OUTPUT, html: str | None = None) -> dict:
     document["notes"] = (
         "AIAM member entries are refreshed from its public directory. The directory's "
         "membership total changes over time; do not hardcode a historic count. The existing "
-        "curated Confederazione Italiana per la Lirica entries are retained. Membership is "
+        "curated Confederazione Italiana per la Lirica and AGIS ATIT entries are retained. Multiple directory memberships are preserved. Membership is "
         "only a source-discovery lead, not proof of singer-specific opportunities."
     )
     document["organization_count"] = len(merged)
