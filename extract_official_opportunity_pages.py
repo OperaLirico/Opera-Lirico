@@ -184,7 +184,8 @@ def extract_pdf(data: bytes) -> tuple[str, str]:
     try:
         reader = PdfReader(BytesIO(data), strict=False)
         text = "\n".join((page.extract_text() or "") for page in reader.pages[:MAX_PDF_PAGES])
-        return clean_text(text)[:MAX_TEXT], "pdf_text"
+        cleaned = clean_text(text)
+        return cleaned[:MAX_TEXT], ("pdf_text" if cleaned else "pdf_no_text_requires_ocr")
     except Exception as exc:
         return "", f"pdf_parse_error:{type(exc).__name__}"
 
