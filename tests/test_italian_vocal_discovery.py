@@ -13,6 +13,12 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
         self.assertEqual(len(third), 6)
         self.assertEqual(len(set(first + second + third)), 20)
 
+    def test_region_batch_wraps_after_last_region_without_overlap(self):
+        from discover_italian_vocal_web import select_region_batch
+        tail = select_region_batch(18, 7)
+        self.assertEqual(tail, ["Valle d'Aosta", "Veneto"])
+        self.assertEqual(select_region_batch(0, 7)[0], "Abruzzo")
+
     def test_inventory_covers_all_twenty_regions(self):
         self.assertEqual(len(REGIONS), 20)
         self.assertIn("Umbria", REGIONS)
