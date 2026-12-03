@@ -31,10 +31,12 @@ class AiamMemberWebsiteDiscoveryTests(unittest.TestCase):
         <a href="https://example.org/">Sito ufficiale</a>
         <a href="https://www.facebook.com/example">Facebook</a>
         <a href="mailto:info@example.org">Email</a>
+        <p>Contatti: contact@coro-lirico.it, another@gmail.com</p>
         """
         result = extract_profile_links(html, "https://www.aiam-musica.it/socio/example")
         self.assertEqual(result["website_candidates"], [
-            {"url": "https://example.org/", "anchor_text": "Sito ufficiale"}
+            {"url": "https://example.org/", "anchor_text": "Sito ufficiale", "discovery_basis": "member_profile_external_link"},
+            {"url": "https://coro-lirico.it/", "anchor_text": "机构联系邮箱域名", "discovery_basis": "contact_email_domain"}
         ])
         self.assertEqual(result["social_profiles"], ["https://www.facebook.com/example"])
 
