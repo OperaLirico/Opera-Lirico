@@ -122,7 +122,7 @@ def parse_sitemap(xml_text: str) -> tuple[str, list[str]]:
 
 
 NON_HTML_ASSET_RE = re.compile(
-    r"\\.(?:jpe?g|png|gif|webp|svg|avif|bmp|tiff?|mp3|wav|mp4|mov|avi|zip|rar|docx?|xlsx?|pptx?)(?:$|[?#])",
+    r"\.(?:jpe?g|png|gif|webp|svg|avif|bmp|tiff?|mp3|wav|mp4|mov|avi|zip|rar|docx?|xlsx?|pptx?)(?:$|[?#])",
     re.I,
 )
 HIGH_VALUE_URL_RE = re.compile(
@@ -130,11 +130,11 @@ HIGH_VALUE_URL_RE = re.compile(
     r"selezion|open.?call|borsa|ammission",
     re.I,
 )
-PDF_URL_RE = re.compile(r"\\.pdf(?:$|[?#])", re.I)
+PDF_URL_RE = re.compile(r"\.pdf(?:$|[?#])", re.I)
 
 
 def sitemap_date_rank(value: str) -> int:
-    match = re.match(r"^(\\d{4})-(\\d{2})-(\\d{2})", value or "")
+    match = re.match(r"^(\d{4})-(\\d{2})-(\\d{2})", value or "")
     return int("".join(match.groups())) if match else 0
 
 
