@@ -24,7 +24,7 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - name: Check out repository
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -34,6 +34,7 @@ jobs:
           python-version: "3.12"
       - name: Run discovery tests
         run: python -m unittest discover -s tests -p 'test_italian_vocal_discovery.py' -v
+      # Seven regions per run; three daily runs rotate through all 20 regions.
       - name: Search public web indexes across Italy
         run: python discover_italian_vocal_web.py
       - name: Save discovery leads without touching publication data
