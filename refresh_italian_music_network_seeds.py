@@ -10,6 +10,7 @@ import argparse
 from html.parser import HTMLParser
 import json
 import re
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -48,10 +49,11 @@ REGION_MAP = {
 class AnchorCollector(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
-        self.anchors: list[tuple[str, bool]] = []
+        self.anchors: list[tuple[str, bool, str]] = []
         self._inside = False
         self._inside_h6 = False
         self._parts: list[str] = []
+        self._href = ""
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         if tag.lower() == "h6":
@@ -59,6 +61,7 @@ class AnchorCollector(HTMLParser):
         if tag.lower() == "a":
             self._inside = True
             self._parts = []
+            self._href = dict(attrs).get("href") or ""
 
     def handle_data(self, data: str) -> None:
         if self._inside:
@@ -68,9 +71,10 @@ class AnchorCollector(HTMLParser):
         if tag.lower() == "a" and self._inside:
             value = re.sub(r"\s+", " ", " ".join(self._parts)).strip()
             if value:
-                self.anchors.append((value, self._inside_h6))
+                self.anchors.append((value, self._inside_h6, self._href))
             self._inside = False
             self._parts = []
+            self._href = ""
         if tag.lower() == "h6":
             self._inside_h6 = False
 
@@ -81,7 +85,7 @@ def parse_aiam_directory(html: str) -> list[dict]:
     members: list[dict] = []
     current_region: str | None = None
     seen: set[tuple[str, str]] = set()
-    for anchor, is_member_heading in parser.anchors:
+    for anchor, is_member_heading, href in parser.anchors:
         if not is_member_heading:
             normalized_region = REGION_MAP.get(anchor.casefold().strip())
             if normalized_region:
@@ -101,14 +105,18 @@ def parse_aiam_directory(html: str) -> list[dict]:
             name, city = name.rsplit(", ", 1)
             name = name.strip()
             city = city.strip()
-        members.append({
+        member = {
             "name": name,
             "region": current_region,
             "city": city,
             "directory": "AIAM",
             "source_directory_url": AIAM_URL,
             "discovery_status": "seeded_not_yet_queried",
-        })
+        }
+        profile_url = urllib.parse.urljoin(AIAM_URL, href)
+        if urllib.parse.urlsplit(profile_url).hostname == "www.aiam-musica.it" and "/socio/" in urllib.parse.urlsplit(profile_url).path:
+            member["directory_profile_url"] = profile_url
+        members.append(member)
     if len(members) < MIN_EXPECTED_MEMBERS:
         raise ValueError(
             f"AIAM directory parser found only {len(members)} members; "
