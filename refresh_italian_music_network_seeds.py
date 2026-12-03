@@ -125,7 +125,11 @@ def is_plausible_member_name(value: str) -> bool:
     if re.match(r"^(?:via|viale|piazza|corso|strada|street|road)\b", name, re.I):
         return False
     lowered = name.casefold()
+    if lowered in {region.casefold() for region in REGION_MAP.values()}:
+        return False
     if lowered.startswith(("per saperne di più", "personalizza consenso", "leggi di più", "scopri di più")):
+        return False
+    if "stagione concertistica" in lowered and not any(token in lowered for token in ("associazione", "fondazione", "teatro")):
         return False
     if lowered in {"contact address", "general inquiries", "social media", "personalizza", "privacy", "cookie", "contatti", "home"}:
         return False
