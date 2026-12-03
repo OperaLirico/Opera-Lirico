@@ -1,0 +1,338 @@
+#!/usr/bin/env python3
+"""Fetch and classify official sitemap candidates without auto-publishing them."""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime
+from email.utils import parsedate_to_datetime
+from hashlib import sha256
+from html.parser import HTMLParser
+from io import BytesIO
+import json
+import re
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import urllib.robotparser
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from discover_italian_vocal_web import extract_event_dates, event_date_status
+
+ROOT = Path(__file__).resolve().parent
+ENDPOINTS = ROOT / "data" / "italy_official_source_endpoints.json"
+OUTPUT = ROOT / "data" / "italy_official_page_reviews.json"
+USER_AGENT = "OperaLab-OfficialPageReview/1.0"
+BATCH_SIZE = 12
+TIMEOUT = 10
+DELAY = 0.3
+MAX_BYTES = 5_000_000
+MAX_PDF_PAGES = 10
+MAX_TEXT = 20_000
+VOICE_RE = re.compile(
+    r"canto lirico|canto|cantant|soprano|mezzosoprano|contralto|tenore|baritono|basso|"
+    r"vocal|voice|opera singer|opera studio|cantante liric",
+    re.I,
+)
+OPPORTUNITY_RE = re.compile(
+    r"bando|audizion|audition|casting|selezion|concorso|competition|open call|"
+    r"master.?class|iscrizion|ammission|workshop|stage di canto|laboratorio vocale|"
+    r"borsa di studio|premio|prova di ammissione|young artist",
+    re.I,
+)
+FACULTY_ADMIN_RE = re.compile(
+    r"reclutamento.{0,80}docent|bando docenti|personale docente|incarico di insegnamento|"
+    r"graduatoria d[’']istituto|concorso pubblico.{0,100}docent",
+    re.I,
+)
+INSTRUMENTAL_ONLY_RE = re.compile(
+    r"violino|violin|violoncello|cello|pianoforte|flauto|clarinetto|oboe|fagotto|"
+    r"tromba|trombone|arpa|chitarra|percussioni",
+    re.I,
+)
+
+
+def now_iso() -> str:
+    return datetime.now(ZoneInfo("Europe/Rome")).isoformat(timespec="seconds")
+
+
+def clean_text(value: str) -> str:
+    return re.sub(r"\s+", " ", value or "").strip()
+
+
+class PageParser(HTMLParser):
+    SKIP_TAGS = {"script", "style", "noscript", "svg", "nav", "footer", "header"}
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.title_parts: list[str] = []
+        self.heading_parts: list[str] = []
+        self.text_parts: list[str] = []
+        self.meta_description = ""
+        self.in_title = False
+        self.in_heading = False
+        self.skip_depth = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        tag = tag.lower()
+        values = {key.lower(): value or "" for key, value in attrs}
+        if tag in self.SKIP_TAGS:
+            self.skip_depth += 1
+        if tag == "title":
+            self.in_title = True
+        if tag in {"h1", "h2"}:
+            self.in_heading = True
+        if tag == "meta" and values.get("name", "").casefold() in {"description", "og:description"}:
+            self.meta_description = values.get("content", "")[:1000]
+
+    def handle_endtag(self, tag: str) -> None:
+        tag = tag.lower()
+        if tag == "title":
+            self.in_title = False
+        if tag in {"h1", "h2"}:
+            self.in_heading = False
+        if tag in self.SKIP_TAGS and self.skip_depth:
+            self.skip_depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        if self.in_title:
+            self.title_parts.append(data)
+        if self.in_heading:
+            self.heading_parts.append(data)
+        if not self.skip_depth:
+            self.text_parts.append(data)
+
+
+def extract_html_page(html: str) -> dict:
+    parser = PageParser()
+    parser.feed(html)
+    return {
+        "title": clean_text(" ".join(parser.title_parts))[:500],
+        "heading": clean_text(" ".join(parser.heading_parts))[:500],
+        "meta_description": clean_text(parser.meta_description)[:1000],
+        "text": clean_text(" ".join(parser.text_parts))[:MAX_TEXT],
+    }
+
+
+def classify_page(title: str, description: str, text: str, url: str) -> dict:
+    combined = " ".join((title, description, text[:MAX_TEXT]))
+    has_voice = bool(VOICE_RE.search(combined))
+    has_opportunity = bool(OPPORTUNITY_RE.search(combined))
+    is_faculty_admin = bool(FACULTY_ADMIN_RE.search(combined))
+    instrumental_only = bool(INSTRUMENTAL_ONLY_RE.search(combined)) and not has_voice
+    if is_faculty_admin:
+        classification = "excluded_faculty_admin"
+    elif instrumental_only:
+        classification = "excluded_instrumental_only"
+    elif has_voice and has_opportunity:
+        classification = "potential_vocal_opportunity"
+    elif has_voice:
+        classification = "vocal_reference"
+    else:
+        classification = "not_vocal"
+    dates = extract_event_dates(combined)
+    return {
+        "classification": classification,
+        "has_voice_signal": has_voice,
+        "has_opportunity_signal": has_opportunity,
+        "event_date_candidates": dates,
+        "event_date_status": event_date_status(dates),
+    }
+
+
+def get_robots(root: str) -> tuple[urllib.robotparser.RobotFileParser | None, str]:
+    robots_url = urllib.parse.urljoin(root, "/robots.txt")
+    request = urllib.request.Request(robots_url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+            text = response.read(500_000).decode("utf-8", errors="replace")
+        parser = urllib.robotparser.RobotFileParser()
+        parser.set_url(robots_url)
+        parser.parse(text.splitlines())
+        return parser, "loaded"
+    except urllib.error.HTTPError as exc:
+        if exc.code == 404:
+            parser = urllib.robotparser.RobotFileParser()
+            parser.set_url(robots_url)
+            parser.parse([])
+            return parser, "missing_assume_allowed"
+        return None, f"http_{exc.code}"
+    except Exception as exc:
+        return None, f"error_{type(exc).__name__}"
+
+
+def fetch_page(url: str) -> tuple[bytes, int, str, str, str]:
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/pdf,*/*"})
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+            body = response.read(MAX_BYTES + 1)
+            if len(body) > MAX_BYTES:
+                return b"", response.status, response.headers.get("Content-Type", ""), response.geturl(), "too_large"
+            return body, response.status, response.headers.get("Content-Type", ""), response.geturl(), response.headers.get("Last-Modified", "")
+    except urllib.error.HTTPError as exc:
+        return b"", exc.code, exc.headers.get("Content-Type", ""), url, ""
+    except Exception as exc:
+        return b"", 0, "", url, f"{type(exc).__name__}: {exc}"[:300]
+
+
+def extract_pdf(data: bytes) -> tuple[str, str]:
+    try:
+        from pypdf import PdfReader
+    except ImportError:
+        return "", "pdf_parser_unavailable"
+    try:
+        reader = PdfReader(BytesIO(data), strict=False)
+        text = "\n".join((page.extract_text() or "") for page in reader.pages[:MAX_PDF_PAGES])
+        return clean_text(text)[:MAX_TEXT], "pdf_text"
+    except Exception as exc:
+        return "", f"pdf_parse_error:{type(exc).__name__}"
+
+
+def page_text(body: bytes, content_type: str, url: str) -> tuple[dict, str]:
+    is_pdf = "pdf" in content_type.casefold() or url.casefold().endswith(".pdf") or body.startswith(b"%PDF-")
+    if is_pdf:
+        text, status = extract_pdf(body)
+        return {
+            "title": "",
+            "heading": "",
+            "meta_description": "",
+            "text": text,
+        }, status
+    charset_match = re.search(r"charset=([\w-]+)", content_type, re.I)
+    encoding = charset_match.group(1) if charset_match else "utf-8"
+    html = body.decode(encoding, errors="replace")
+    return extract_html_page(html), "html"
+
+
+def select_page_batch(items: list[dict], start_index: int, batch_size: int = BATCH_SIZE) -> list[dict]:
+    if not items or batch_size < 1:
+        return []
+    start = start_index % len(items)
+    return [items[(start + offset) % len(items)] for offset in range(min(batch_size, len(items)))]
+
+
+def merge_page_reviews(existing: list[dict], incoming: list[dict]) -> list[dict]:
+    by_url = {row["url"]: row for row in existing if row.get("url")}
+    for row in incoming:
+        prior = by_url.get(row["url"], {})
+        item = {**prior, **row}
+        item["first_seen_at"] = prior.get("first_seen_at", row["extracted_at"])
+        if prior.get("content_sha256") and prior.get("content_sha256") != row.get("content_sha256"):
+            if prior.get("review_status") in {"verified", "approved", "published"}:
+                item["review_status"] = "needs_re_review"
+                item["publication_status"] = "not_publishable"
+            else:
+                item["review_status"] = "pending_source_verification"
+                item["publication_status"] = "not_publishable"
+        else:
+            item["review_status"] = prior.get("review_status", row["review_status"])
+            item["publication_status"] = prior.get("publication_status", "not_publishable")
+        by_url[row["url"]] = item
+    return sorted(by_url.values(), key=lambda row: row.get("last_seen_at", ""), reverse=True)[:15000]
+
+
+def run_extraction() -> dict:
+    endpoint_doc = json.loads(ENDPOINTS.read_text(encoding="utf-8"))
+    data = {"schema_version": 1, "pages": [], "runs": []}
+    if OUTPUT.exists():
+        data = json.loads(OUTPUT.read_text(encoding="utf-8"))
+    candidates = endpoint_doc.get("items", [])
+    start = int(data.get("next_page_index", 0) or 0)
+    selected = select_page_batch(candidates, start)
+    sources = {row["domain"]: row for row in endpoint_doc.get("sources", [])}
+    robots_cache: dict[str, tuple[urllib.robotparser.RobotFileParser | None, str]] = {}
+    extracted_at = now_iso()
+    incoming: list[dict] = []
+    errors: list[dict] = []
+    for index, candidate in enumerate(selected):
+        domain = candidate.get("source_domain", "")
+        source = sources.get(domain, {})
+        root = source.get("official_website", f"https://{domain}/")
+        if domain not in robots_cache:
+            robots_cache[domain] = get_robots(root)
+        robot, robot_status = robots_cache[domain]
+        if robot is None or not robot.can_fetch(USER_AGENT, candidate["url"]):
+            incoming.append({
+                "url": candidate["url"], "source_domain": domain,
+                "regions": candidate.get("regions", []), "source_names": candidate.get("source_names", []),
+                "extracted_at": extracted_at, "last_seen_at": extracted_at,
+                "fetch_status": "blocked_or_robots_unavailable", "robots_status": robot_status,
+                "classification": "not_reviewed", "review_status": "pending_source_verification",
+                "publication_status": "not_publishable",
+            })
+            continue
+        body, status, content_type, final_url, last_modified = fetch_page(candidate["url"])
+        if status != 200 or not body:
+            error = last_modified if status == 0 else f"HTTP {status}"
+            errors.append({"url": candidate["url"], "error": error})
+            incoming.append({
+                "url": candidate["url"], "source_domain": domain,
+                "regions": candidate.get("regions", []), "source_names": candidate.get("source_names", []),
+                "extracted_at": extracted_at, "last_seen_at": extracted_at,
+                "fetch_status": "fetch_error", "fetch_error": error,
+                "classification": "not_reviewed", "review_status": "pending_source_verification",
+                "publication_status": "not_publishable",
+            })
+        else:
+            extracted, extraction_status = page_text(body, content_type, final_url)
+            classification = classify_page(extracted["title"] or extracted["heading"], extracted["meta_description"], extracted["text"], final_url)
+            incoming.append({
+                "url": candidate["url"], "final_url": final_url,
+                "source_domain": domain,
+                "regions": candidate.get("regions", []), "source_names": candidate.get("source_names", []),
+                "extracted_at": extracted_at, "last_seen_at": extracted_at,
+                "last_modified": last_modified,
+                "fetch_status": "ok", "content_type": content_type,
+                "extraction_status": extraction_status,
+                "title": extracted["title"] or extracted["heading"],
+                "meta_description": extracted["meta_description"],
+                "content_excerpt": extracted["text"][:2500],
+                "content_sha256": sha256(body).hexdigest(),
+                **classification,
+                "review_status": "pending_source_verification",
+                "publication_status": "not_publishable",
+            })
+        if index < len(selected) - 1:
+            time.sleep(DELAY)
+
+    merged = merge_page_reviews(data.get("pages", []), incoming)
+    run = {
+        "started_at": extracted_at,
+        "candidate_pages_available": len(candidates),
+        "pages_checked": len(selected),
+        "potential_vocal_opportunities": sum(row.get("classification") == "potential_vocal_opportunity" for row in incoming),
+        "vocal_references": sum(row.get("classification") == "vocal_reference" for row in incoming),
+        "pdf_pages": sum(row.get("extraction_status") == "pdf_text" for row in incoming),
+        "fetch_errors": len(errors),
+        "errors": errors[:30],
+    }
+    data.update({
+        "schema_version": 1,
+        "updated_at": now_iso(),
+        "candidate_pages_available": len(candidates),
+        "next_page_index": (start + len(selected)) % max(1, len(candidates)),
+        "pages": merged,
+    })
+    data["runs"] = ([run] + data.get("runs", []))[:90]
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return run
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    original = OUTPUT.read_bytes() if args.dry_run and OUTPUT.exists() else None
+    run = run_extraction()
+    if args.dry_run:
+        if original is None:
+            OUTPUT.unlink(missing_ok=True)
+        else:
+            OUTPUT.write_bytes(original)
+    print(json.dumps(run, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
