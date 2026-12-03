@@ -38,7 +38,7 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
 
     def test_music_network_seed_directory_has_curated_opera_and_music_organizations(self):
         organizations = load_music_network_seeds()
-        self.assertEqual(len(organizations), 30)
+        self.assertGreaterEqual(len(organizations), 250)
         self.assertTrue(all(row["name"] and row["city"] for row in organizations))
         self.assertTrue({row["region"] for row in organizations}.issubset(set(REGIONS)))
 
@@ -48,7 +48,7 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
         self.assertEqual(len(first), 4)
         self.assertEqual(len(second), 4)
         self.assertEqual(len({row["name"] for row in first + second}), 8)
-        tail = select_music_network_batch(28, 4)
+        tail = select_music_network_batch(len(organizations) - 2, 4)
         self.assertEqual(len(tail), 2)
 
     def test_inventory_covers_all_twenty_regions(self):
