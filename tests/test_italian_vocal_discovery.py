@@ -1,6 +1,6 @@
 import unittest
 from datetime import date
-from discover_italian_vocal_web import (REGIONS, classify, load_institution_seeds, merge_leads, parse_feed, resolve_region, select_institution_batch, freshness_status, load_music_network_seeds, select_music_network_batch, with_recency, extract_event_dates, event_date_status)
+from discover_italian_vocal_web import (REGIONS, classify, load_institution_seeds, merge_leads, parse_feed, resolve_region, select_institution_batch, freshness_status, load_music_network_seeds, music_network_query, select_music_network_batch, with_recency, extract_event_dates, event_date_status)
 
 
 class ItalianVocalDiscoveryTests(unittest.TestCase):
