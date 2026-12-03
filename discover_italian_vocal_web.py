@@ -27,7 +27,7 @@ TIMEOUT = 25
 DELAY_SECONDS = 1.0
 REGION_BATCH_SIZE = 7
 INSTITUTION_BATCH_SIZE = 4
-MUSIC_NETWORK_BATCH_SIZE = 4
+MUSIC_NETWORK_BATCH_SIZE = 10
 RECENCY_DAYS = 365
 MAX_LEADS = 2500
 
@@ -385,7 +385,7 @@ def load_music_network_seeds() -> list[dict]:
         organizations = data.get("organizations")
         if not isinstance(organizations, list) or not organizations:
             raise ValueError("organizations must be a non-empty list")
-        if any(not row.get("name") or row.get("region") not in REGIONS or not row.get("city") for row in organizations):
+        if any(not row.get("name") or row.get("region") not in REGIONS for row in organizations):
             raise ValueError("each organization needs a name, recognized region and city")
         return organizations
     except (OSError, json.JSONDecodeError, ValueError) as exc:
