@@ -1,6 +1,6 @@
 import unittest
 
-from extract_official_opportunity_pages import classify_page, extract_html_page, merge_page_reviews, select_page_batch
+from extract_official_opportunity_pages import classify_page, extract_html_page, extraction_start_index, merge_page_reviews, select_page_batch
 
 
 class OfficialPageExtractionTests(unittest.TestCase):
@@ -57,6 +57,19 @@ class OfficialPageExtractionTests(unittest.TestCase):
         )
         self.assertEqual(result["classification"], "excluded_faculty_admin")
 
+    def test_extractor_version_resets_rotation_for_reprocessing(self):
+        self.assertEqual(extraction_start_index({"extractor_version": 1, "next_page_index": 48}), 0)
+        self.assertEqual(extraction_start_index({"extractor_version": 2, "next_page_index": 48}), 48)
+
+    def test_generic_meta_description_cannot_create_a_false_positive(self):
+        result = classify_page(
+            "Bando Erasmus mobilita",
+            "Masterclass per tenori e soprani",
+            "Avviso per la mobilita internazionale degli studenti e la presentazione delle domande Erasmus.",
+            "https://example.it/erasmus",
+        )
+        self.assertEqual(result["classification"], "not_vocal")
+
     def test_rotating_page_batch_is_bounded_and_wraps(self):
         items = [{"url": str(i)} for i in range(5)]
         batch = select_page_batch(items, 4, 3)
@@ -86,9 +99,11 @@ class OfficialPageExtractionTests(unittest.TestCase):
             "extracted_at": "2026-12-03T10:00:00+01:00", "last_seen_at": "2026-12-03T10:00:00+01:00",
             "review_status": "pending_source_verification", "publication_status": "not_publishable",
         }]
+        incoming[0]["content_excerpt"] = "x" * 1000
         merged = merge_page_reviews(existing, incoming)
         self.assertEqual(merged[0]["review_status"], "needs_re_review")
         self.assertEqual(merged[0]["publication_status"], "not_publishable")
+        self.assertEqual(len(merged[0]["content_excerpt"]), 700)
 
 
 if __name__ == "__main__":
