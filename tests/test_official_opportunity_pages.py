@@ -44,6 +44,20 @@ class OfficialPageExtractionTests(unittest.TestCase):
         batch = select_page_batch(items, 4, 3)
         self.assertEqual([row["url"] for row in batch], ["4", "0", "1"])
 
+    def test_fetch_error_does_not_invalidate_prior_approval(self):
+        existing = [{
+            "url": "https://example.it/audizione", "content_sha256": "same",
+            "review_status": "approved", "publication_status": "published",
+        }]
+        incoming = [{
+            "url": "https://example.it/audizione", "fetch_status": "fetch_error",
+            "extracted_at": "2026-12-03T10:00:00+01:00", "last_seen_at": "2026-12-03T10:00:00+01:00",
+        }]
+        merged = merge_page_reviews(existing, incoming)
+        self.assertEqual(merged[0]["review_status"], "approved")
+        self.assertEqual(merged[0]["publication_status"], "published")
+        self.assertEqual(merged[0]["content_sha256"], "same")
+
     def test_changed_page_invalidates_prior_approval(self):
         existing = [{
             "url": "https://example.it/audizione", "content_sha256": "old",
