@@ -109,14 +109,34 @@ def parse_sitemap(xml_text: str) -> tuple[str, list[str]]:
     return tag, list(dict.fromkeys(locs))
 
 
+NON_HTML_ASSET_RE = re.compile(
+    r"\\.(?:jpe?g|png|gif|webp|svg|avif|bmp|tiff?|mp3|wav|mp4|mov|avi|zip|rar|docx?|xlsx?|pptx?)(?:$|[?#])",
+    re.I,
+)
+HIGH_VALUE_URL_RE = re.compile(
+    r"audizion|audition|casting|master.?class|canto|cantant|opera.?studio|"
+    r"selezion|open.?call|borsa|ammission",
+    re.I,
+)
+PDF_URL_RE = re.compile(r"\\.pdf(?:$|[?#])", re.I)
+
+
 def relevant_pages(urls: list[str], limit: int = MAX_PAGES_PER_SOURCE) -> list[str]:
-    candidates = []
+    candidates: list[tuple[int, str]] = []
+    seen: set[str] = set()
     for url in urls:
+        if url in seen:
+            continue
+        seen.add(url)
         parts = urllib.parse.urlsplit(url)
         searchable = parts.path + ("?" + parts.query if parts.query else "")
-        if RELEVANT_URL_RE.search(searchable):
-            candidates.append(url)
-    return candidates[:limit]
+        is_pdf = bool(PDF_URL_RE.search(searchable))
+        if NON_HTML_ASSET_RE.search(searchable) or (not is_pdf and not RELEVANT_URL_RE.search(searchable)):
+            continue
+        priority = 0 if is_pdf else (1 if HIGH_VALUE_URL_RE.search(searchable) else 2)
+        candidates.append((priority, url))
+    candidates.sort(key=lambda item: (item[0], item[1]))
+    return [url for _, url in candidates[:limit]]
 
 
 def fetch_text(url: str) -> tuple[str, int, str]:
