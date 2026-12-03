@@ -1,6 +1,10 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
-from refresh_italian_music_network_seeds import merge_members, parse_aiam_directory
+from refresh_italian_music_network_seeds import merge_members, parse_aiam_directory, refresh
 
 
 class AiamDirectoryRefreshTests(unittest.TestCase):
@@ -36,6 +40,26 @@ class AiamDirectoryRefreshTests(unittest.TestCase):
     def test_refuses_partial_or_changed_directory_markup(self):
         with self.assertRaises(ValueError):
             parse_aiam_directory("<a>Piemonte</a><a>One Member, Torino</a>")
+
+    def test_remote_directory_failure_retains_cached_inventory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "network.json"
+            original = {
+                "organizations": [
+                    {"name": "Konzert Opera Florence", "region": "Toscana", "directory": "AIAM"},
+                    {"name": "Confederazione Member", "region": "Veneto", "directory": "Confederazione Lirica"},
+                ],
+                "organization_count": 2,
+            }
+            path.write_text(json.dumps(original), encoding="utf-8")
+            with patch("refresh_italian_music_network_seeds.fetch_directory", return_value="<html>temporary challenge</html>"):
+                result = refresh(path)
+            updated = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(result["refresh_status"], "stale_cache_retained")
+        self.assertEqual(result["combined_organizations"], 2)
+        self.assertEqual(updated["organizations"], original["organizations"])
+        self.assertEqual(updated["aiam_directory_refresh"]["status"], "stale_cache_retained")
+        self.assertEqual(updated["aiam_directory_refresh"]["cached_aiam_members"], 1)
 
     def test_merge_retains_curated_sources_and_review_progress(self):
         existing = [
