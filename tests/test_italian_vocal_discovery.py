@@ -1,6 +1,6 @@
 import unittest
 from datetime import date
-from discover_italian_vocal_web import (REGIONS, classify, load_institution_seeds, merge_leads, parse_feed, resolve_region, select_institution_batch, freshness_status, load_music_network_seeds, select_music_network_batch, with_recency)
+from discover_italian_vocal_web import (REGIONS, classify, load_institution_seeds, merge_leads, parse_feed, resolve_region, select_institution_batch, freshness_status, load_music_network_seeds, select_music_network_batch, with_recency, extract_event_dates, event_date_status)
 
 
 class ItalianVocalDiscoveryTests(unittest.TestCase):
@@ -107,6 +107,14 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["category"], "institutional_vocal_reference")
 
+    def test_event_date_extraction_and_past_future_status(self):
+        dates = extract_event_dates("Audizioni il 29 novembre 2026; masterclass 14 e 15 dicembre 2026")
+        self.assertEqual(dates, ["2026-11-29", "2026-12-14", "2026-12-15"])
+        self.assertEqual(event_date_status(["2026-11-29"], today=date(2026, 12, 3)), "past_dates_only")
+        self.assertEqual(event_date_status(["2026-12-14"], today=date(2026, 12, 3)), "contains_future_date")
+        self.assertEqual(extract_event_dates("Concorso il 25/01/2027"), ["2027-01-25"])
+        self.assertEqual(event_date_status([], today=date(2026, 12, 3)), "unknown")
+
     def test_search_queries_are_limited_to_a_rolling_365_day_window(self):
         self.assertEqual(
             with_recency('"masterclass canto" Italia', today=date(2026, 12, 3)),
@@ -186,6 +194,7 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
             "query_region": "Veneto",
             "query_regions": ["Veneto"],
             "region": "unverified",
+            "discovery_query": "region:Veneto",
         }]
         fresh = [{
             "article_url": "https://example.org/event",
@@ -196,11 +205,13 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
             "query_regions": ["Marche"],
             "region": "Marche",
             "region_confidence": "title_or_description_match",
+            "discovery_query": "region:Marche",
         }]
         merged, added = merge_leads(old, fresh)
         self.assertEqual(added, 0)
         self.assertEqual(merged[0]["review_status"], "verified")
         self.assertEqual(merged[0]["publication_status"], "published")
+        self.assertEqual(merged[0]["discovery_queries"], ["region:Marche", "region:Veneto"])
         self.assertEqual(merged[0]["review_notes"], "Checked against organizer")
         self.assertEqual(merged[0]["query_regions"], ["Marche", "Veneto"])
         self.assertEqual(merged[0]["region"], "Marche")
