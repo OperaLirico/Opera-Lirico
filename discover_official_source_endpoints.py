@@ -216,6 +216,11 @@ HIGH_VALUE_URL_RE = re.compile(
     re.I,
 )
 PDF_URL_RE = re.compile(r"\.pdf(?:$|[?#])", re.I)
+RELEVANT_FEED_CONTENT_RE = re.compile(
+    r"bando|audizion|audition|casting|master.?class|canto|cantant|opera.?studio|"
+    r"selezion|open.?call|borsa|ammission|concorso|iscrizion|workshop|stage di canto|laboratorio vocale",
+    re.I,
+)
 
 
 def sitemap_date_rank(value: str) -> int:
