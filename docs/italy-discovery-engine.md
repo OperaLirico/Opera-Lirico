@@ -67,3 +67,8 @@ The parser labels results from these directory-based queries as institutional re
 The 17-query live run passed all 18 tests, returned 383 feed entries, added 96 unique leads and recorded zero query errors. Of the 96 new records, 74 were institutional references and 22 were classified as opportunity/event leads (6 auditions/competitions, 11 vocal opportunities/events, 5 masterclasses). 71 of the new records had source dates older than 365 days; 25 were recent. The queue audit found 0 duplicate URLs, 0 invalid region labels and 0 records missing required fields. All records remain pending verification and not publishable.
 
 Manual review found two false-positive patterns: singer biographies without an actual opportunity, and conservatory recruitment notices for teaching staff. The parser now requires an explicit opportunity signal for regional/national/social leads and excludes faculty recruitment from singer-opportunity categories. Regression tests cover both cases. A follow-up live run is required to measure the effect on precision.
+
+
+## Search-window control
+
+All discovery-provider queries now include a rolling `after:YYYY-MM-DD` cutoff set to 365 days before the Italy-local run date. This reduces repeated retrieval of long-expired notices at source-query time; the existing per-record freshness label remains as a second check. Older records already in the queue are retained for audit and source-history purposes.
