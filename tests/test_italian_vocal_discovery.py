@@ -1,5 +1,6 @@
 import unittest
-from discover_italian_vocal_web import (REGIONS, classify, load_institution_seeds, merge_leads, parse_feed, resolve_region, select_institution_batch, freshness_status, load_music_network_seeds, select_music_network_batch)
+from datetime import date
+from discover_italian_vocal_web import (REGIONS, classify, load_institution_seeds, merge_leads, parse_feed, resolve_region, select_institution_batch, freshness_status, load_music_network_seeds, select_music_network_batch, with_recency)
 
 
 class ItalianVocalDiscoveryTests(unittest.TestCase):
@@ -105,6 +106,12 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
         rows = parse_feed(xml, "Calabria", "institution:Conservatorio", "now")
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["category"], "institutional_vocal_reference")
+
+    def test_search_queries_are_limited_to_a_rolling_365_day_window(self):
+        self.assertEqual(
+            with_recency('"masterclass canto" Italia', today=date(2026, 12, 3)),
+            '"masterclass canto" Italia after:2025-12-03',
+        )
 
     def test_source_date_is_marked_stale_or_recent(self):
         self.assertEqual(freshness_status("Tue, 01 Dec 2026 10:00:00 GMT"), "recent")
