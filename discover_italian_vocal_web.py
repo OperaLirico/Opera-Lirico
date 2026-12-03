@@ -85,9 +85,9 @@ INSTRUMENTAL_ONLY_RE = re.compile(
 )
 MASTERCLASS_RE = re.compile(r"master.?class|corso di canto|perfezionamento|vocal course|voice intensive", re.I)
 AUDITION_RE = re.compile(r"audizion|audition|casting|selezion|concorso|competition|open call", re.I)
-SOCIAL_HOST_RE = re.compile(r"(^|\\.)instagram\\.com$|(^|\\.)facebook\\.com$|(^|\\.)tiktok\\.com$", re.I)
+SOCIAL_HOST_RE = re.compile(r"(^|\.)instagram\.com$|(^|\.)facebook\.com$|(^|\.)tiktok\.com$", re.I)
 BROADCAST_TV_RE = re.compile(
-    r"x\\s*factor|italia['’]s got talent|the voice (?:of italy|italia)|"
+    r"x\s*factor|italia['’]s got talent|the voice (?:of italy|italia)|"
     r"talent show|reality show|audizioni televisive|xfactorrewatch",
     re.I,
 )
@@ -114,7 +114,7 @@ def resolve_region(title: str, description: str) -> tuple[str, str]:
     matches = []
     for region, aliases in REGION_ALIASES.items():
         for alias in aliases:
-            pattern = rf"(?<!\\w){re.escape(alias.casefold())}(?!\\w)"
+            pattern = rf"(?<!\w){re.escape(alias.casefold())}(?!\w)"
             if re.search(pattern, text):
                 matches.append(region)
                 break
