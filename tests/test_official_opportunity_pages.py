@@ -86,6 +86,24 @@ class OfficialPageExtractionTests(unittest.TestCase):
         batch = select_page_batch(items, 4, 3)
         self.assertEqual([row["url"] for row in batch], ["4", "0", "1"])
 
+    def test_prioritizes_unreviewed_pdfs_and_singer_pages(self):
+        items = [
+            {"url": "https://example.it/news/general"},
+            {"url": "https://example.it/files/old.pdf", "evidence_type": "official_page_pdf_link"},
+            {"url": "https://example.it/bandi/audizioni-canto-2027"},
+            {"url": "https://example.it/files/new.pdf", "evidence_type": "official_page_pdf_link", "last_seen_at": "2026-12-03T10:00:00+01:00"},
+            {"url": "https://example.it/masterclass-canto-2027"},
+            {"url": "https://example.it/news/other"},
+        ]
+        batch = select_page_batch(
+            items, 0, 4,
+            reviewed_urls={"https://example.it/files/old.pdf"},
+        )
+        self.assertEqual(batch[0]["url"], "https://example.it/files/new.pdf")
+        self.assertIn("audizioni-canto", batch[1]["url"])
+        self.assertEqual(len(batch), 4)
+        self.assertEqual(len({row["url"] for row in batch}), 4)
+
     def test_fetch_error_does_not_invalidate_prior_approval(self):
         existing = [{
             "url": "https://example.it/audizione", "content_sha256": "same",
