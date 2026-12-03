@@ -20,6 +20,19 @@ on:
       - "data/source_fetch_policies.json"
       - "data/conservatori_extra.json"
       - "data/europe_institutions.json"
+      # Italy-wide discovery engine and its review queues are backend-only.
+      - "discover_italian_vocal_web.py"
+      - "build_italy_discovery_coverage.py"
+      - "discover_official_source_endpoints.py"
+      - "extract_official_opportunity_pages.py"
+      - "refresh_italian_music_network_seeds.py"
+      - "tests/**"
+      - "data/italian_conservatory_seeds.json"
+      - "data/italian_music_network_seeds.json"
+      - "data/italy_discovery_leads.json"
+      - "data/italy_discovery_coverage.json"
+      - "data/italy_official_source_endpoints.json"
+      - "data/italy_official_page_reviews.json"
   workflow_dispatch:
 permissions:
   actions: read
