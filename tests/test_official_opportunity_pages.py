@@ -19,6 +19,27 @@ class OfficialPageExtractionTests(unittest.TestCase):
         self.assertNotIn("ignore this script", page["text"])
         self.assertNotIn("Menu", page["text"])
 
+    def test_extracts_related_vocal_announcement_links_from_main_content_only(self):
+        html = """
+        <html><head><title>Student orchestra collaboration</title></head>
+        <body>
+          <main>
+            <article>
+              <h1>Student collaboration notice</h1>
+              <a href="/bando-audizione-cantanti-esterni">Bando di AUDIZIONE per cantanti lirici esterni</a>
+            </article>
+          </main>
+          <aside>
+            <a href="/sidebar-audizione-cantanti">Bando di AUDIZIONE per cantanti lirici</a>
+          </aside>
+        </body></html>
+        """
+        result = extract_html_page(html, "https://example.it/student-notice")
+        self.assertEqual(result["related_announcement_links"], [{
+            "url": "https://example.it/bando-audizione-cantanti-esterni",
+            "anchor_text": "Bando di AUDIZIONE per cantanti lirici esterni",
+        }])
+
     def test_extracts_same_site_pdf_links_but_not_external_or_image_assets(self):
         html = """
         <html><body><main>
