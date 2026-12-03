@@ -32,7 +32,7 @@ MAX_BYTES = 5_000_000
 MAX_PDF_PAGES = 10
 MAX_TEXT = 20_000
 VOICE_RE = re.compile(
-    r"canto lirico|canto|cantant|soprano|mezzosoprano|contralto|tenore|baritono|basso|"
+    r"canto lirico|canto|cantant|soprano|mezzosoprano|contralto|tenore|tenor|baritono|basso|"
     r"vocal|voice|opera singer|opera studio|cantante liric",
     re.I,
 )
