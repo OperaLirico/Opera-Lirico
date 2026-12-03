@@ -86,7 +86,7 @@ INSTRUMENTAL_ONLY_RE = re.compile(
     r"violino|violin|viola(?!ce)|violoncello|cello|pianoforte|piano|flauto|"
     r"clarinetto|oboe|fagotto|tromba|trombone|corno|arpa|chitarra|percussioni", re.I,
 )
-MASTERCLASS_RE = re.compile(r"master.?class|corso di canto|perfezionamento|vocal course|voice intensive", re.I)
+MASTERCLASS_RE = re.compile(r"master.?class|corso di canto|perfezionamento|vocal course|voice intensive|workshop|stage di canto|laboratorio vocale", re.I)
 AUDITION_RE = re.compile(r"audizion|audition|casting|selezion|concorso|competition|open call", re.I)
 OPPORTUNITY_SIGNAL_RE = re.compile(r"bando|ammission|iscrizion|audizion|audition|casting|selezion|concorso|competition|open call|master.?class|master on line|workshop|stage di canto|laboratorio vocale|vocal workshop|borsa|premio|prova di ammissione|esame di ammissione", re.I)
 FACULTY_ADMIN_RE = re.compile(r"graduatoria d[’\u0027]istituto|docenza|incarico di insegnamento|personale docente|bando docenti|concorso pubblico.{0,100}docent|docente AFAM|profilo di docente|reclutamento.{0,80}docent|posti?.{0,40}docent", re.I)
