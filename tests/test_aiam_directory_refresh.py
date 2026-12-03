@@ -33,6 +33,8 @@ class AiamDirectoryRefreshTests(unittest.TestCase):
              "directory": "AIAM", "discovery_status": "queried"},
             {"name": "Confederazione Lirica Member", "region": "Veneto", "city": "Verona",
              "directory": "Confederazione Lirica"},
+            {"name": "36 East 20th Street", "region": "Emilia-Romagna", "directory": "AIAM"},
+            {"name": "aiam-musica@pec.it", "region": "Lazio", "directory": "AIAM"},
         ]
         discovered = [
             {"name": "Konzert Opera Florence", "region": "Toscana", "city": "Firenze",
@@ -45,6 +47,7 @@ class AiamDirectoryRefreshTests(unittest.TestCase):
         self.assertEqual(florence["discovery_status"], "queried")
         self.assertIn("AIAM", florence["directories"])
         self.assertTrue(any(row["directory"] == "Confederazione Lirica" for row in merged))
+        self.assertFalse(any("@" in row["name"] or "East 20th" in row["name"] for row in merged))
 
 
 if __name__ == "__main__":
