@@ -28,3 +28,9 @@ Results are written to `data/italy_discovery_leads.json`, separately from the ex
 5. Add notification rules for newly verified, time-sensitive opportunities.
 
 The success metric is not the number of URLs checked. Track newly discovered publishers, new event leads, verified leads, regional coverage, time-to-detection, and false-positive/duplicate rates.
+
+## First live-search validation (2026-12-03)
+
+The first run attempted 22 queries (20 regional, one national and one Instagram-focused), saw 1,037 feed entries and produced 188 unique lead records, including 61 Instagram-hosted results. Four requests returned HTTP 429. A second run saw 1,128 feed entries and 55 new unique leads, including two 429 responses. These counts are search diagnostics, not verified opportunities.
+
+The first run exposed an attribution bug: results were initially labelled with the region of the search query, even when the event itself named a different place. All existing first-batch region values have been reset to `unverified`. The current parser assigns a region only when the event title or description contains a recognized regional/city clue; it stores the query region separately. Ambiguous or absent location evidence remains `unverified`. Search terms are restricted to explicit vocal signals to reduce unrelated performing-arts noise.
