@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""Build an evidence-based regional coverage snapshot for OperaLab discovery.
+
+This report measures known seed inventory and discovered leads. It does not claim
+that a region or the Italian opportunity ecosystem is completely covered.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent
+REGIONS = [
+    "Abruzzo", "Basilicata", "Calabria", "Campania", "Emilia-Romagna",
+    "Friuli-Venezia Giulia", "Lazio", "Liguria", "Lombardia", "Marche",
+    "Molise", "Piemonte", "Puglia", "Sardegna", "Sicilia", "Toscana",
+    "Trentino-Alto Adige", "Umbria", "Valle d'Aosta", "Veneto",
+]
+
+
+def read_json(path: Path) -> dict:
+    with path.open(encoding="utf-8") as handle:
+        return json.load(handle)
+
+
+def build_report(conservatory_path: Path, network_path: Path, leads_path: Path) -> dict:
+    conservatories = read_json(conservatory_path).get("institutions", [])
+    organizations = read_json(network_path).get("organizations", [])
+    leads_doc = read_json(leads_path)
+    leads = leads_doc.get("leads", leads_doc if isinstance(leads_doc, list) else [])
+
+    region_rows = []
+    for region in REGIONS:
+        institutions = [row for row in conservatories if row.get("region") == region]
+        network_orgs = [row for row in organizations if row.get("region") == region]
+        located_leads = [row for row in leads if row.get("region") == region]
+        region_rows.append({
+            "region": region,
+            "mur_institution_seeds": len(institutions),
+            "music_network_seeds": len(network_orgs),
+            "located_discovery_leads": len(located_leads),
+            "institutional_reference_leads": sum(row.get("category") == "institutional_vocal_reference" for row in located_leads),
+            "opportunity_candidate_leads": sum(row.get("category") != "institutional_vocal_reference" for row in located_leads),
+        })
+
+    domains = Counter(
+        row.get("publisher_domain")
+        for row in leads
+        if row.get("publisher_domain")
+    )
+    review_states = Counter(row.get("review_status", "unknown") for row in leads)
+    publication_states = Counter(row.get("publication_status", "unknown") for row in leads)
+    freshness = Counter(row.get("freshness_status", "unknown") for row in leads)
+    located = sum(row.get("region") in REGIONS for row in leads)
+
+    return {
+        "schema_version": 1,
+        "generated_at": datetime.now(ZoneInfo("Europe/Rome")).isoformat(timespec="seconds"),
+        "measurement_note": (
+            "Inventory and discovery diagnostics only. Seed counts are not the total number "
+            "of Italian organizations; located leads are not verified opportunities; "
+            "unverified location does not mean the lead is irrelevant."
+        ),
+        "national_summary": {
+            "regions_tracked": len(REGIONS),
+            "regions_with_mur_seed": sum(row["mur_institution_seeds"] > 0 for row in region_rows),
+            "regions_with_music_network_seed": sum(row["music_network_seeds"] > 0 for row in region_rows),
+            "mur_institution_seeds": len(conservatories),
+            "music_network_seeds": len(organizations),
+            "unique_discovery_leads": len(leads),
+            "leads_with_resolved_region": located,
+            "leads_with_unverified_region": len(leads) - located,
+            "distinct_publisher_domains_in_leads": len(domains),
+            "top_publisher_domains": [
+                {"domain": domain, "lead_count": count}
+                for domain, count in domains.most_common(20)
+            ],
+            "review_status_counts": dict(sorted(review_states.items())),
+            "publication_status_counts": dict(sorted(publication_states.items())),
+            "source_freshness_counts": dict(sorted(freshness.items())),
+        },
+        "regions": region_rows,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--conservatories", type=Path, default=ROOT / "data/italian_conservatory_seeds.json")
+    parser.add_argument("--network", type=Path, default=ROOT / "data/italian_music_network_seeds.json")
+    parser.add_argument("--leads", type=Path, default=ROOT / "data/italy_discovery_leads.json")
+    parser.add_argument("--output", type=Path, default=ROOT / "data/italy_discovery_coverage.json")
+    args = parser.parse_args()
+    report = build_report(args.conservatories, args.network, args.leads)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    summary = report["national_summary"]
+    print(
+        "Coverage snapshot: "
+        f"{summary['regions_with_mur_seed']}/20 regions with MUR seeds; "
+        f"{summary['regions_with_music_network_seed']}/20 with music-network seeds; "
+        f"{summary['unique_discovery_leads']} leads; "
+        f"{summary['leads_with_resolved_region']} with resolved event region."
+    )
+
+
+if __name__ == "__main__":
+    main()
