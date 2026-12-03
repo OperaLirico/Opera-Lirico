@@ -18,7 +18,7 @@ class ItalyDiscoveryCoverageTests(unittest.TestCase):
                 {"name": "B", "region": "Veneto", "official_website": "https://b.example/"},
             ]}), encoding="utf-8")
             network.write_text(json.dumps({"organizations": [
-                {"name": "C", "region": "Umbria", "directory": "AIAM"},
+                {"name": "C", "region": "Umbria", "directory": "AIAM", "directory_profile_url": "https://www.aiam-musica.it/socio/c", "website_discovery_status": "scanned", "website_candidates": [{"url": "https://c.example/"}]},
                 {"name": "D", "region": "Veneto", "directory": "AGIS_ATIT", "official_website": "https://example.it"},
             ]}), encoding="utf-8")
             leads.write_text(json.dumps({"items": [
@@ -36,6 +36,9 @@ class ItalyDiscoveryCoverageTests(unittest.TestCase):
         self.assertEqual(report["national_summary"]["regions_with_mur_seed"], 1)
         self.assertEqual(report["national_summary"]["regions_with_music_network_seed"], 2)
         self.assertEqual(report["national_summary"]["aiam_member_seeds"], 1)
+        self.assertEqual(report["national_summary"]["aiam_member_profiles_available"], 1)
+        self.assertEqual(report["national_summary"]["aiam_member_profiles_scanned"], 1)
+        self.assertEqual(report["national_summary"]["aiam_website_candidates"], 1)
         self.assertEqual(report["national_summary"]["agis_atit_seeds"], 1)
         self.assertEqual(report["national_summary"]["official_website_seeds"], 3)
         veneto = next(row for row in report["regions"] if row["region"] == "Veneto")
