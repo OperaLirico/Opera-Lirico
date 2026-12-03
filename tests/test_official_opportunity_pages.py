@@ -19,6 +19,24 @@ class OfficialPageExtractionTests(unittest.TestCase):
         self.assertNotIn("ignore this script", page["text"])
         self.assertNotIn("Menu", page["text"])
 
+    def test_prefers_main_article_and_excludes_sidebar_noise(self):
+        html = """
+        <html><body>
+          <header><h1>Menu Canto Masterclass</h1></header>
+          <main><article class="entry-content">
+            <h1>Avviso amministrativo generale</h1>
+            <p>La segreteria comunica gli orari di apertura.</p>
+          </article><aside>Masterclass per pianoforte e canto lirico</aside></main>
+          <footer>Audizioni per soprani e tenori</footer>
+        </body></html>
+        """
+        page = extract_html_page(html)
+        self.assertIn("orari di apertura", page["text"])
+        self.assertNotIn("Masterclass", page["text"])
+        self.assertNotIn("Audizioni", page["text"])
+        classification = classify_page(page["title"] or page["heading"], page["meta_description"], page["text"], "https://example.it/news")
+        self.assertEqual(classification["classification"], "not_vocal")
+
     def test_classifies_voice_and_opportunity_signals(self):
         result = classify_page(
             "Audizioni per cantanti lirici",
