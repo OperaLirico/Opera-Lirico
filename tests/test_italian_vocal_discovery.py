@@ -146,6 +146,15 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["category"], "institutional_vocal_reference")
 
+    def test_music_network_query_checks_official_domain_when_available(self):
+        query = music_network_query({
+            "name": "Opera Theatre Example",
+            "official_website": "https://www.example-opera.it/",
+        })
+        self.assertIn('site:example-opera.it', query)
+        self.assertIn('"Opera Theatre Example"', query)
+        self.assertIn("masterclass", query)
+
     def test_network_query_keeps_a_real_vocal_workshop(self):
         xml = """<rss><channel><item>
           <title>Workshop di canto lirico per giovani cantanti</title>
