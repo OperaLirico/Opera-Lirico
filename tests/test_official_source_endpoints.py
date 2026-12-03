@@ -87,7 +87,8 @@ class OfficialSourceEndpointTests(unittest.TestCase):
         self.assertEqual(parse_rss_links(html, "https://example.it/"), ["https://example.it/feed.xml"])
 
     def test_adaptive_source_intervals_reflect_activity_and_health(self):
-        self.assertEqual(source_check_interval_hours({"rss_feeds": ["https://example.it/feed.xml"]}), 24)
+        self.assertEqual(source_check_interval_hours({"rss_feeds": ["https://example.it/feed.xml"], "candidate_page_count": 3}), 24)
+        self.assertEqual(source_check_interval_hours({"rss_feeds": ["https://example.it/feed.xml"], "candidate_page_count": 0}), 72)
         self.assertEqual(source_check_interval_hours({"candidate_page_count": 4}), 48)
         self.assertEqual(source_check_interval_hours({"sitemap_status": "found"}), 72)
         self.assertEqual(source_check_interval_hours({"scan_status": "error"}), 24)
@@ -103,6 +104,15 @@ class OfficialSourceEndpointTests(unittest.TestCase):
         }
         selected = select_due_sources(sources, state, now, limit=3)
         self.assertEqual([row["domain"] for row in selected], ["c.example", "a.example"])
+
+    def test_ignores_wordpress_comment_feeds(self):
+        html = """
+        <html><head>
+          <link rel="alternate" type="application/rss+xml" href="/feed/">
+          <link rel="alternate" type="application/rss+xml" href="/comments/feed/">
+        </head></html>
+        """
+        self.assertEqual(parse_rss_links(html, "https://example.it/"), ["https://example.it/feed/"])
 
     def test_irrelevant_sitemap_urls_are_not_candidates(self):
         urls = ["https://example.it/privacy", "https://example.it/about-us"]
