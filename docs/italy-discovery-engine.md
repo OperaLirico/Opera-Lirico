@@ -23,9 +23,10 @@ Results are written to `data/italy_discovery_leads.json`, separately from the ex
 
 1. Add more independent public discovery providers where access is permitted and operationally sustainable.
 2. Seed and reconcile the 72 public music conservatories/institutions listed by MUR (official website links copied from the MUR register). Four official institution domains are queried per run; this is a discovery seed list, not proof that every institution has a current vocal opportunity.
-3. Add source-level monitoring for RSS, sitemaps, announcements, PDFs and public event calendars.
-4. Add a review dashboard with lead age, region coverage, provider errors, duplicates and unresolved leads.
-5. Add notification rules for newly verified, time-sensitive opportunities.
+3. Query a rotating subset of 30 curated organizations from AIAM and the Confederazione Italiana per la Lirica directories. Four organization names are queried per run with explicit vocal/opera opportunity terms. Membership is a source-discovery clue, not evidence that an organization currently offers singer opportunities.
+4. Add source-level monitoring for RSS, sitemaps, announcements, PDFs and public event calendars.
+5. Add a review dashboard with lead age, region coverage, provider errors, duplicates and unresolved leads.
+6. Add notification rules for newly verified, time-sensitive opportunities.
 
 The success metric is not the number of URLs checked. Track newly discovered publishers, new event leads, verified leads, regional coverage, time-to-detection, and false-positive/duplicate rates.
 
@@ -48,3 +49,14 @@ The expanded engine now checks 7 rotating regions, 4 MUR institution domains, on
 The retained queue contains 353 unique article URLs, with no duplicate URLs, missing required fields or invalid region labels in the current audit. 156 items are marked recent and 197 stale (source publication date older than 365 days). 116 items are social-media-hosted leads. All 353 remain pending source verification and not publishable. These are discovery records, not 353 confirmed opportunities.
 
 A concurrent manual update exposed a persistence race during rebase. The workflow now aborts a conflicting rebase, resets to the latest main, reruns discovery against the newest queue and retries the save. The recovery path has been exercised successfully. The discovery test suite currently contains 16 passing tests.
+
+
+## Music-network organization discovery (2026-12-03)
+
+Added `data/italian_music_network_seeds.json`, a curated 30-organization subset from the AIAM member directory and the Confederazione Italiana per la Lirica member directory. It prioritizes opera/vocal, academy, festival and music-presenting organizations across multiple regions. Four organization names are searched per run using explicit voice/opera terms; the 30-name list completes in 8 successful runs. These are organization-discovery seeds, not verified opportunities and not a complete copy of either association's membership.
+
+Directory references:
+- AIAM member list: https://www.aiam-musica.it/soci-elenco
+- Confederazione Italiana per la Lirica: https://www.confederazioneperlalirica.it/associati/
+
+The parser labels results from these directory-based queries as institutional references unless a concrete opportunity signal is present. All results remain pending source verification and not publishable.
