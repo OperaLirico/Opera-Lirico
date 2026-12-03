@@ -54,7 +54,7 @@ class ItalyDiscoveryCoverageTests(unittest.TestCase):
             root = Path(directory)
             c, n, l, e, p = (root / name for name in ("c.json", "n.json", "l.json", "e.json", "p.json"))
             c.write_text('{"institutions":[]}', encoding="utf-8")
-            n.write_text('{"organizations":[]}', encoding="utf-8")
+            n.write_text('{"organizations":[], "aiam_directory_refresh":{"status":"success","last_success_at":"2026-12-03T10:00:00+01:00"}}', encoding="utf-8")
             l.write_text('{"items":[]}', encoding="utf-8")
             e.write_text(json.dumps({
                 "sources": [{
