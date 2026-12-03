@@ -75,7 +75,7 @@ class ProfileParser(HTMLParser):
         if tag.casefold() == "a" and self._anchor is not None:
             self.links.append({
                 "href": self._anchor["href"],
-                "text": re.sub(r"\\s+", " ", " ".join(self._anchor["text"])).strip(),
+                "text": re.sub(r"\s+", " ", " ".join(self._anchor["text"])).strip(),
             })
             self._anchor = None
 
@@ -264,7 +264,7 @@ def run_discovery(path: Path = NETWORK_FILE, html_by_url: dict[str, str] | None 
         "errors": errors[:20],
     }] + document.get("website_discovery_runs", []))[:90]
     document["organization_count"] = len(organizations)
-    path.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    path.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {
         "profiles_available": len(pending),
         "profiles_checked": len(selected_indices),
