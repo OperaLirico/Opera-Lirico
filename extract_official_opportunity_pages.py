@@ -131,6 +131,7 @@ class PageParser(HTMLParser):
                 "href": values.get("href", ""),
                 "title": values.get("title", ""),
                 "text": [],
+                "in_content": bool(self.content_depth and not self.skip_depth),
             })
         if tag == "title":
             self.in_title = True
@@ -186,6 +187,7 @@ def extract_html_page(html: str, base_url: str = "") -> dict:
     content_headings = parser.content_heading_parts or parser.fallback_heading_parts
     base_host = (urllib.parse.urlsplit(base_url).hostname or "").casefold().removeprefix("www.")
     pdf_links: list[str] = []
+    related_announcement_links: list[dict] = []
     for anchor in parser.links:
         href = urllib.parse.urljoin(base_url, anchor["href"])
         parts = urllib.parse.urlsplit(href)
@@ -199,12 +201,25 @@ def extract_html_page(html: str, base_url: str = "") -> dict:
         if href.startswith(("http://", "https://")) and same_site and (is_pdf or labelled_pdf):
             if href not in pdf_links:
                 pdf_links.append(href)
+        signal_text = anchor_label + " " + parts.path
+        if (
+            href.startswith(("http://", "https://"))
+            and same_site
+            and anchor.get("in_content")
+            and not is_pdf
+            and VOICE_RE.search(signal_text)
+            and OPPORTUNITY_RE.search(signal_text)
+            and href.rstrip("/") != base_url.rstrip("/")
+        ):
+            if href not in {row["url"] for row in related_announcement_links}:
+                related_announcement_links.append({"url": href, "anchor_text": clean_text(anchor_label)[:240]})
     return {
         "title": clean_text(" ".join(parser.title_parts))[:500],
         "heading": clean_text(" ".join(content_headings))[:500],
         "meta_description": clean_text(parser.meta_description)[:1000],
         "text": clean_text(" ".join(content_text))[:MAX_TEXT],
         "pdf_links": pdf_links[:20],
+        "related_announcement_links": related_announcement_links[:20],
     }
 
 
@@ -469,6 +484,9 @@ def run_extraction() -> dict:
         else:
             extracted, extraction_status = page_text(body, content_type, final_url)
             classification = classify_page(extracted["title"] or extracted["heading"], extracted["meta_description"], extracted["text"], final_url)
+            related_links = extracted.get("related_announcement_links", [])
+            if related_links and not VOICE_RE.search(extracted["title"] or extracted["heading"]):
+                classification["classification"] = "vocal_reference"
             incoming.append({
                 "url": candidate["url"], "final_url": final_url,
                 "source_domain": domain,
@@ -481,6 +499,7 @@ def run_extraction() -> dict:
                 "meta_description": extracted["meta_description"],
                 "content_excerpt": extracted["text"][:2500],
                 "pdf_links": extracted.get("pdf_links", []),
+                "related_announcement_links": extracted.get("related_announcement_links", []),
                 "content_sha256": sha256(body).hexdigest(),
                 **classification,
                 "review_status": "pending_source_verification",
@@ -491,6 +510,7 @@ def run_extraction() -> dict:
 
     merged = merge_page_reviews(data.get("pages", []), incoming)
     discovered_pdf_items = []
+    discovered_related_items = []
     known_urls = {row.get("url") for row in endpoint_doc.get("items", [])}
     for page in incoming:
         if page.get("fetch_status") != "ok":
@@ -510,8 +530,26 @@ def run_extraction() -> dict:
                 "verification_status": "pending_official_page_review",
                 "publication_status": "not_publishable",
             })
-    if discovered_pdf_items:
-        endpoint_doc["items"] = endpoint_doc.get("items", []) + discovered_pdf_items
+        for related in page.get("related_announcement_links", []):
+            related_url = related.get("url", "")
+            if not related_url or related_url in known_urls:
+                continue
+            known_urls.add(related_url)
+            discovered_related_items.append({
+                "url": related_url,
+                "source_domain": page.get("source_domain", ""),
+                "source_names": page.get("source_names", []),
+                "regions": page.get("regions", []),
+                "first_discovered_at": extracted_at,
+                "last_seen_at": extracted_at,
+                "anchor_text": related.get("anchor_text", ""),
+                "evidence_type": "official_related_announcement_link",
+                "verification_status": "pending_official_page_review",
+                "publication_status": "not_publishable",
+            })
+    new_endpoint_items = discovered_pdf_items + discovered_related_items
+    if new_endpoint_items:
+        endpoint_doc["items"] = endpoint_doc.get("items", []) + new_endpoint_items
         endpoint_doc["updated_at"] = now_iso()
         ENDPOINTS.write_text(json.dumps(endpoint_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     run = {
@@ -523,6 +561,7 @@ def run_extraction() -> dict:
         "pdf_pages": sum(row.get("extraction_status") == "pdf_text" for row in incoming),
         "fetch_errors": len(errors),
         "pdf_links_discovered": len(discovered_pdf_items),
+        "related_announcement_links_discovered": len(discovered_related_items),
         "errors": errors[:30],
     }
     data.update({
