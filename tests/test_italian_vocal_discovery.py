@@ -14,6 +14,12 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
         self.assertEqual(resolve_region("Concorso lirico nelle Marche", "")[0], "Marche")
         self.assertEqual(resolve_region("Masterclass online", "")[0], "unverified")
 
+
+    def test_multiple_city_matches_remain_unverified(self):
+        region, confidence = resolve_region("Masterclass tra Venezia e Perugia", "")
+        self.assertEqual(region, "unverified")
+        self.assertEqual(confidence, "multiple_region_matches")
+
     def test_parse_feed_keeps_social_media_as_unverified_lead(self):
         xml = """<?xml version="1.0"?>
         <rss><channel><item>
