@@ -401,6 +401,16 @@ def select_music_network_batch(start_index: int, batch_size: int = MUSIC_NETWORK
     return organizations[start:start + count]
 
 
+def music_network_query(organization: dict) -> str:
+    """Search both the named organization and its official domain when known."""
+    terms = "(canto OR lirica OR opera OR masterclass OR audizioni OR audizione OR concorso OR selezione)"
+    name_query = f'"{organization["name"]}" {terms}'
+    domain = host_of(organization.get("official_website", ""))
+    if domain:
+        return f'({name_query}) OR (site:{domain} {terms})'
+    return name_query
+
+
 def run_discovery() -> dict:
     discovered_at = now_iso()
     data = load_output()
@@ -421,10 +431,7 @@ def run_discovery() -> dict:
         query = f'site:{domain} ("canto" OR "scuola di canto" OR "masterclass" OR "audizioni" OR "ammissioni")'
         queries.append((institution["region"], query, f'institution:{institution["name"]}'))
     for organization in selected_music_network:
-        query = (
-            f'"{organization["name"]}" '
-            '(canto OR lirica OR opera OR masterclass OR audizioni OR audizione OR concorso OR selezione)'
-        )
+        query = music_network_query(organization)
         queries.append((organization["region"], query, f'music_network:{organization["name"]}'))
     queries.extend([
         ("Italia", NATIONAL_TERMS, "national:vocal-opportunities"),
