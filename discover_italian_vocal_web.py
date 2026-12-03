@@ -21,11 +21,13 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "data" / "italy_discovery_leads.json"
 SEED_FILE = ROOT / "data" / "italian_conservatory_seeds.json"
+MUSIC_NETWORK_SEED_FILE = ROOT / "data" / "italian_music_network_seeds.json"
 BASE_URL = "https://news.google.com/rss/search"
 TIMEOUT = 25
 DELAY_SECONDS = 1.0
 REGION_BATCH_SIZE = 7
 INSTITUTION_BATCH_SIZE = 4
+MUSIC_NETWORK_BATCH_SIZE = 4
 MAX_LEADS = 2500
 
 REGIONS = [
@@ -175,7 +177,7 @@ def parse_feed(xml_text: str, region: str, query_label: str, discovered_at: str)
         if INSTRUMENTAL_ONLY_RE.search(combined_text) and not EXPLICIT_VOICE_RE.search(combined_text):
             continue
         category, publisher_type = classify(title, description, source_url)
-        if query_label.startswith("institution:") and (
+        if query_label.startswith(("institution:", "music_network:")) and (
             FACULTY_ADMIN_RE.search(combined_text) or not OPPORTUNITY_SIGNAL_RE.search(combined_text)
         ):
             category = "institutional_vocal_reference"
@@ -300,6 +302,28 @@ def select_institution_batch(start_index: int, batch_size: int = INSTITUTION_BAT
     return institutions[start:start + count]
 
 
+def load_music_network_seeds() -> list[dict]:
+    try:
+        data = json.loads(MUSIC_NETWORK_SEED_FILE.read_text(encoding="utf-8"))
+        organizations = data.get("organizations")
+        if not isinstance(organizations, list) or not organizations:
+            raise ValueError("organizations must be a non-empty list")
+        if any(not row.get("name") or row.get("region") not in REGIONS or not row.get("city") for row in organizations):
+            raise ValueError("each organization needs a name, recognized region and city")
+        return organizations
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        raise RuntimeError(f"Invalid music network seed file: {MUSIC_NETWORK_SEED_FILE}: {exc}") from exc
+
+
+def select_music_network_batch(start_index: int, batch_size: int = MUSIC_NETWORK_BATCH_SIZE) -> list[dict]:
+    organizations = load_music_network_seeds()
+    if batch_size < 1:
+        raise ValueError("batch_size must be positive")
+    start = start_index % len(organizations)
+    count = min(batch_size, len(organizations) - start)
+    return organizations[start:start + count]
+
+
 def run_discovery() -> dict:
     discovered_at = now_iso()
     data = load_output()
@@ -310,11 +334,21 @@ def run_discovery() -> dict:
     institution_start = int(data.get("next_institution_index", 0) or 0)
     selected_institutions = select_institution_batch(institution_start)
     next_institution_index = (institution_start + len(selected_institutions)) % len(institution_seeds)
+    music_network_seeds = load_music_network_seeds()
+    music_network_start = int(data.get("next_music_network_index", 0) or 0)
+    selected_music_network = select_music_network_batch(music_network_start)
+    next_music_network_index = (music_network_start + len(selected_music_network)) % len(music_network_seeds)
     queries = [(region, f"{VOCAL_TERMS} {region} Italia", f"region:{region}") for region in selected_regions]
     for institution in selected_institutions:
         domain = host_of(institution["official_website"])
         query = f'site:{domain} ("canto" OR "scuola di canto" OR "masterclass" OR "audizioni" OR "ammissioni")'
         queries.append((institution["region"], query, f'institution:{institution["name"]}'))
+    for organization in selected_music_network:
+        query = (
+            f'"{organization["name"]}" '
+            '(canto OR lirica OR opera OR masterclass OR audizioni OR audizione OR concorso OR selezione)'
+        )
+        queries.append((organization["region"], query, f'music_network:{organization["name"]}'))
     queries.extend([
         ("Italia", NATIONAL_TERMS, "national:vocal-opportunities"),
         ("Italia", SOCIAL_TERMS, "social:public-instagram-index"),
@@ -341,6 +375,9 @@ def run_discovery() -> dict:
         "institutions_queried": len(selected_institutions),
         "institution_names_queried": [row["name"] for row in selected_institutions],
         "next_institution_index": next_institution_index,
+        "music_network_queried": len(selected_music_network),
+        "music_network_names_queried": [row["name"] for row in selected_music_network],
+        "next_music_network_index": next_music_network_index,
         "leads_seen": len(incoming),
         "new_leads": added,
         "query_errors": errors,
@@ -352,6 +389,7 @@ def run_discovery() -> dict:
         "regions": REGIONS,
         "next_region_index": next_region_index,
         "next_institution_index": next_institution_index,
+        "next_music_network_index": next_music_network_index,
         "items": merged,
     })
     data["runs"] = ([run] + data.get("runs", []))[:90]
