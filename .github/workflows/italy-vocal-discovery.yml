@@ -37,7 +37,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Run discovery tests
-        run: python -m unittest tests.test_italian_vocal_discovery -v
+        run: python -m unittest discover -s tests -p 'test_italian_vocal_discovery.py' -v
       - name: Search public web indexes across Italy
         run: python discover_italian_vocal_web.py
       - name: Save discovery leads without touching publication data
