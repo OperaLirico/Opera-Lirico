@@ -23,6 +23,8 @@ on:
       - "build_italy_discovery_coverage.py"
       - "discover_official_source_endpoints.py"
       - "tests/test_official_source_endpoints.py"
+      - "extract_official_opportunity_pages.py"
+      - "tests/test_official_opportunity_pages.py"
       - "refresh_italian_music_network_seeds.py"
       - "tests/test_aiam_directory_refresh.py"
       - "tests/test_italy_discovery_coverage.py"
