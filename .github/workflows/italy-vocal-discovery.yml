@@ -5,7 +5,6 @@ on:
     paths:
       - "discover_italian_vocal_web.py"
       - "build_italy_discovery_coverage.py"
-      - "data/italy_discovery_coverage.json"
       - "tests/test_italy_discovery_coverage.py"
       - "data/italian_conservatory_seeds.json"
       - "data/italian_music_network_seeds.json"
