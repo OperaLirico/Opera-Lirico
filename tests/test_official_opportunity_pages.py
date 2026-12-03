@@ -1,0 +1,63 @@
+import unittest
+
+from extract_official_opportunity_pages import classify_page, extract_html_page, merge_page_reviews, select_page_batch
+
+
+class OfficialPageExtractionTests(unittest.TestCase):
+    def test_extracts_title_description_and_visible_text(self):
+        html = """
+        <html><head><title>Audizioni per cantanti lirici</title>
+        <meta name="description" content="Selezione per soprani e tenori"></head>
+        <body><nav>Menu</nav><h1>Audizioni 2027</h1>
+        <p>Selezione per soprano, tenore e baritono.</p>
+        <script>ignore this script</script></body></html>
+        """
+        page = extract_html_page(html)
+        self.assertEqual(page["title"], "Audizioni per cantanti lirici")
+        self.assertIn("Selezione per soprani", page["meta_description"])
+        self.assertIn("soprano", page["text"])
+        self.assertNotIn("ignore this script", page["text"])
+        self.assertNotIn("Menu", page["text"])
+
+    def test_classifies_voice_and_opportunity_signals(self):
+        result = classify_page(
+            "Audizioni per cantanti lirici",
+            "Bando per soprani e tenori",
+            "Selezione aperta per canto lirico, audizioni a giugno 2027",
+            "https://example.it/audizioni-canto",
+        )
+        self.assertEqual(result["classification"], "potential_vocal_opportunity")
+        self.assertTrue(result["has_voice_signal"])
+        self.assertTrue(result["has_opportunity_signal"])
+
+    def test_excludes_teacher_recruitment(self):
+        result = classify_page(
+            "Bando docenti AFAM canto",
+            "",
+            "Reclutamento personale docente per incarico di insegnamento canto",
+            "https://example.it/bando-docenti",
+        )
+        self.assertEqual(result["classification"], "excluded_faculty_admin")
+
+    def test_rotating_page_batch_is_bounded_and_wraps(self):
+        items = [{"url": str(i)} for i in range(5)]
+        batch = select_page_batch(items, 4, 3)
+        self.assertEqual([row["url"] for row in batch], ["4", "0", "1"])
+
+    def test_changed_page_invalidates_prior_approval(self):
+        existing = [{
+            "url": "https://example.it/audizione", "content_sha256": "old",
+            "review_status": "approved", "publication_status": "published",
+        }]
+        incoming = [{
+            "url": "https://example.it/audizione", "content_sha256": "new",
+            "extracted_at": "2026-12-03T10:00:00+01:00", "last_seen_at": "2026-12-03T10:00:00+01:00",
+            "review_status": "pending_source_verification", "publication_status": "not_publishable",
+        }]
+        merged = merge_page_reviews(existing, incoming)
+        self.assertEqual(merged[0]["review_status"], "needs_re_review")
+        self.assertEqual(merged[0]["publication_status"], "not_publishable")
+
+
+if __name__ == "__main__":
+    unittest.main()
