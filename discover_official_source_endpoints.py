@@ -1,0 +1,286 @@
+#!/usr/bin/env python3
+"""Discover official announcement endpoints from MUR and curated institutional websites.
+
+This monitor respects robots.txt, checks sitemap and RSS discovery metadata, and
+stores candidate URLs separately from publishable opportunities. It does not
+crawl arbitrary site paths or auto-publish content.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime
+from html.parser import HTMLParser
+import json
+import re
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import urllib.robotparser
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent
+CONSERVATORY_FILE = ROOT / "data" / "italian_conservatory_seeds.json"
+NETWORK_FILE = ROOT / "data" / "italian_music_network_seeds.json"
+OUTPUT = ROOT / "data" / "italy_official_source_endpoints.json"
+USER_AGENT = "OperaLab-OfficialSourceMonitor/1.0"
+BATCH_SIZE = 8
+REQUEST_DELAY = 0.6
+TIMEOUT = 20
+MAX_SITEMAPS_PER_SOURCE = 3
+MAX_CHILD_SITEMAPS = 4
+MAX_PAGES_PER_SOURCE = 80
+RELEVANT_URL_RE = re.compile(
+    r"bando|audizion|audition|concorso|competition|master.?class|canto|vocal|"
+    r"ammission|selezion|opera.?studio|accademia|borsa|premio|young.?artist|"
+    r"artisti|cantant|call.?for|iscrizion|formazione|corso",
+    re.I,
+)
+
+
+def now_iso() -> str:
+    return datetime.now(ZoneInfo("Europe/Rome")).isoformat(timespec="seconds")
+
+
+def host_of(url: str) -> str:
+    return (urllib.parse.urlsplit(url).hostname or "").lower().removeprefix("www.")
+
+
+def site_root(url: str) -> str:
+    parts = urllib.parse.urlsplit(url)
+    return urllib.parse.urlunsplit((parts.scheme or "https", parts.netloc, "/", "", ""))
+
+
+def load_sources() -> list[dict]:
+    conservatories = json.loads(CONSERVATORY_FILE.read_text(encoding="utf-8")).get("institutions", [])
+    network = json.loads(NETWORK_FILE.read_text(encoding="utf-8")).get("organizations", [])
+    by_host: dict[str, dict] = {}
+    for row in conservatories + network:
+        url = row.get("official_website", "")
+        host = host_of(url)
+        if not host:
+            continue
+        item = by_host.setdefault(host, {
+            "domain": host,
+            "official_website": site_root(url),
+            "source_names": [],
+            "regions": [],
+        })
+        if row.get("name") and row["name"] not in item["source_names"]:
+            item["source_names"].append(row["name"])
+        if row.get("region") and row["region"] not in item["regions"]:
+            item["regions"].append(row["region"])
+    return sorted(by_host.values(), key=lambda row: row["domain"])
+
+
+class RssLinkParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.links: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag.lower() != "link":
+            return
+        values = {key.lower(): value or "" for key, value in attrs}
+        rel = values.get("rel", "").casefold().split()
+        mime = values.get("type", "").casefold()
+        if "alternate" in rel and ("rss" in mime or "atom" in mime):
+            if values.get("href"):
+                self.links.append(values["href"])
+
+
+def parse_rss_links(html: str, base_url: str) -> list[str]:
+    parser = RssLinkParser()
+    parser.feed(html)
+    return sorted({urllib.parse.urljoin(base_url, link) for link in parser.links})
+
+
+def parse_sitemap(xml_text: str) -> tuple[str, list[str]]:
+    root = ET.fromstring(xml_text)
+    tag = root.tag.rsplit("}", 1)[-1].casefold()
+    if tag not in {"urlset", "sitemapindex"}:
+        raise ValueError(f"unsupported sitemap root: {tag}")
+    locs = []
+    for node in root.iter():
+        if node.tag.rsplit("}", 1)[-1].casefold() == "loc" and node.text:
+            locs.append(node.text.strip())
+    return tag, list(dict.fromkeys(locs))
+
+
+def relevant_pages(urls: list[str], limit: int = MAX_PAGES_PER_SOURCE) -> list[str]:
+    return [url for url in urls if RELEVANT_URL_RE.search(urllib.parse.urlsplit(url).path)][:limit]
+
+
+def fetch_text(url: str) -> tuple[str, int, str]:
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+            return response.read(2_500_001).decode("utf-8", errors="replace"), response.status, response.geturl()
+    except urllib.error.HTTPError as exc:
+        return "", exc.code, url
+
+
+def robots_parser(robots_url: str) -> tuple[urllib.robotparser.RobotFileParser, str]:
+    parser = urllib.robotparser.RobotFileParser()
+    parser.set_url(robots_url)
+    text, status, _ = fetch_text(robots_url)
+    if status == 404:
+        parser.parse([])
+        return parser, "robots_missing_assume_allowed"
+    if status != 200:
+        parser.parse(["User-agent: *", "Disallow: /"])
+        return parser, f"robots_unavailable_http_{status}"
+    parser.parse(text.splitlines())
+    return parser, "robots_loaded"
+
+
+def scan_source(source: dict, checked_at: str) -> dict:
+    root = source["official_website"]
+    robots_url = urllib.parse.urljoin(root, "/robots.txt")
+    rp, robots_status = robots_parser(robots_url)
+    result = {
+        **source,
+        "checked_at": checked_at,
+        "robots_status": robots_status,
+        "sitemaps_checked": [],
+        "sitemap_status": "not_checked",
+        "rss_feeds": [],
+        "candidate_pages": [],
+        "scan_status": "ok",
+        "errors": [],
+    }
+    if robots_status.startswith("robots_unavailable"):
+        result["scan_status"] = "robots_unavailable"
+        return result
+    if not rp.can_fetch(USER_AGENT, root):
+        result["scan_status"] = "blocked_by_robots"
+        return result
+
+    sitemap_urls = rp.site_maps() or [
+        urllib.parse.urljoin(root, "/sitemap.xml"),
+        urllib.parse.urljoin(root, "/sitemap_index.xml"),
+    ]
+    discovered_urls: list[str] = []
+    checked = 0
+    for sitemap_url in sitemap_urls[:MAX_SITEMAPS_PER_SOURCE]:
+        if not rp.can_fetch(USER_AGENT, sitemap_url):
+            continue
+        text, status, final_url = fetch_text(sitemap_url)
+        result["sitemaps_checked"].append({"url": sitemap_url, "http_status": status})
+        checked += 1
+        if status != 200 or not text:
+            continue
+        try:
+            kind, locs = parse_sitemap(text)
+            if kind == "urlset":
+                discovered_urls.extend(locs)
+            else:
+                for child_url in locs[:MAX_CHILD_SITEMAPS]:
+                    if not rp.can_fetch(USER_AGENT, child_url):
+                        continue
+                    child_text, child_status, _ = fetch_text(child_url)
+                    result["sitemaps_checked"].append({"url": child_url, "http_status": child_status})
+                    if child_status == 200 and child_text:
+                        child_kind, child_locs = parse_sitemap(child_text)
+                        if child_kind == "urlset":
+                            discovered_urls.extend(child_locs)
+            result["sitemap_status"] = "found"
+        except (ET.ParseError, ValueError) as exc:
+            result["errors"].append(f"sitemap_parse:{type(exc).__name__}:{exc}"[:300])
+    if result["sitemap_status"] == "not_checked":
+        result["sitemap_status"] = "unavailable" if checked else "not_allowed"
+
+    result["candidate_pages"] = relevant_pages(list(dict.fromkeys(discovered_urls)))
+    homepage_text, homepage_status, final_home = fetch_text(root)
+    if homepage_status == 200 and homepage_text:
+        result["rss_feeds"] = parse_rss_links(homepage_text, final_home)
+    result["candidate_page_count"] = len(result["candidate_pages"])
+    return result
+
+
+def merge_results(existing: list[dict], incoming: list[dict]) -> list[dict]:
+    by_url = {row["url"]: row for row in existing if row.get("url")}
+    for source in incoming:
+        for url in source.get("candidate_pages", []):
+            prior = by_url.get(url, {})
+            by_url[url] = {
+                "url": url,
+                "source_domain": source["domain"],
+                "source_names": source["source_names"],
+                "regions": source["regions"],
+                "first_discovered_at": prior.get("first_discovered_at", source["checked_at"]),
+                "last_seen_at": source["checked_at"],
+                "evidence_type": "official_sitemap",
+                "verification_status": "pending_official_page_review",
+                "publication_status": "not_publishable",
+            }
+    return sorted(by_url.values(), key=lambda row: row.get("last_seen_at", ""), reverse=True)[:10000]
+
+
+def run_monitor() -> dict:
+    sources = load_sources()
+    data = {"schema_version": 1, "sources": [], "items": [], "runs": []}
+    if OUTPUT.exists():
+        data = json.loads(OUTPUT.read_text(encoding="utf-8"))
+    source_state = {row.get("domain"): row for row in data.get("sources", []) if row.get("domain")}
+    start = int(data.get("next_source_index", 0) or 0) % max(1, len(sources))
+    selected = [sources[(start + offset) % len(sources)] for offset in range(min(BATCH_SIZE, len(sources)))]
+    checked_at = now_iso()
+    incoming = []
+    for index, source in enumerate(selected):
+        try:
+            incoming.append(scan_source(source, checked_at))
+        except Exception as exc:
+            incoming.append({
+                **source, "checked_at": checked_at, "scan_status": "error",
+                "errors": [f"{type(exc).__name__}: {exc}"[:300]],
+                "candidate_pages": [], "rss_feeds": [], "sitemaps_checked": [],
+            })
+        if index < len(selected) - 1:
+            time.sleep(REQUEST_DELAY)
+    for result in incoming:
+        source_state[result["domain"]] = result
+    items = merge_results(data.get("items", []), incoming)
+    run = {
+        "started_at": checked_at,
+        "sources_available": len(sources),
+        "sources_checked": len(selected),
+        "domains_checked": [row["domain"] for row in selected],
+        "sitemaps_found": sum(row.get("sitemap_status") == "found" for row in incoming),
+        "rss_feeds_found": sum(len(row.get("rss_feeds", [])) for row in incoming),
+        "candidate_pages_seen": sum(len(row.get("candidate_pages", [])) for row in incoming),
+        "errors": [error for row in incoming for error in row.get("errors", [])],
+        "blocked_or_unavailable": sum(row.get("scan_status") != "ok" for row in incoming),
+    }
+    data.update({
+        "schema_version": 1,
+        "updated_at": now_iso(),
+        "source_count": len(sources),
+        "next_source_index": (start + len(selected)) % max(1, len(sources)),
+        "sources": sorted(source_state.values(), key=lambda row: row["domain"]),
+        "items": items,
+    })
+    data["runs"] = ([run] + data.get("runs", []))[:90]
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    return run
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args()
+    original = OUTPUT.read_bytes() if args.dry_run and OUTPUT.exists() else None
+    run = run_monitor()
+    if args.dry_run:
+        if original is None:
+            OUTPUT.unlink(missing_ok=True)
+        else:
+            OUTPUT.write_bytes(original)
+    print(json.dumps(run, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
