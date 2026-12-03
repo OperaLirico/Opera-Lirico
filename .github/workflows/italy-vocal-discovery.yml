@@ -66,7 +66,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           for attempt in 1 2 3; do
-            git add data/italy_discovery_leads.json data/italy_discovery_coverage.json
+            git add data/italy_discovery_leads.json data/italy_discovery_coverage.json data/italian_music_network_seeds.json
             if git diff --cached --quiet; then
               echo "No discovery lead changes."
               exit 0
