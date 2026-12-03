@@ -158,17 +158,17 @@ def extract_html_page(html: str, base_url: str = "") -> dict:
     parser.feed(html)
     content_text = parser.content_text_parts or parser.fallback_text_parts
     content_headings = parser.content_heading_parts or parser.fallback_heading_parts
-    base_host = (urllib.parse.urlsplit(base_url).hostname or "").casefold()
+    base_host = (urllib.parse.urlsplit(base_url).hostname or "").casefold().removeprefix("www.")
     pdf_links: list[str] = []
     for anchor in parser.links:
         href = urllib.parse.urljoin(base_url, anchor["href"])
         parts = urllib.parse.urlsplit(href)
         anchor_label = " ".join((anchor.get("text", ""), anchor.get("title", "")))
-        is_pdf = bool(re.search(r"\\.pdf(?:$|[?#])", parts.path + ("?" + parts.query if parts.query else ""), re.I))
-        labelled_pdf = bool(re.search(r"\\bpdf\\b", anchor_label, re.I))
+        is_pdf = bool(re.search(r"\.pdf(?:$|[?#])", parts.path + ("?" + parts.query if parts.query else ""), re.I))
+        labelled_pdf = bool(re.search(r"\bpdf\b", anchor_label, re.I))
         same_site = bool(parts.hostname) and (
-            parts.hostname.casefold() == base_host
-            or (base_host and parts.hostname.casefold().endswith("." + base_host))
+            parts.hostname.casefold().removeprefix("www.") == base_host
+            or (base_host and parts.hostname.casefold().removeprefix("www.").endswith("." + base_host))
         )
         if href.startswith(("http://", "https://")) and same_site and (is_pdf or labelled_pdf):
             if href not in pdf_links:
@@ -401,7 +401,7 @@ def run_extraction() -> dict:
     if discovered_pdf_items:
         endpoint_doc["items"] = endpoint_doc.get("items", []) + discovered_pdf_items
         endpoint_doc["updated_at"] = now_iso()
-        ENDPOINTS.write_text(json.dumps(endpoint_doc, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        ENDPOINTS.write_text(json.dumps(endpoint_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     run = {
         "started_at": extracted_at,
         "candidate_pages_available": len(candidates),
