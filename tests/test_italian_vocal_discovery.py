@@ -1,5 +1,5 @@
 import unittest
-from discover_italian_vocal_web import REGIONS, classify, merge_leads, parse_feed, resolve_region
+from discover_italian_vocal_web import (REGIONS, classify, load_institution_seeds, merge_leads, parse_feed, resolve_region, select_institution_batch)
 
 
 class ItalianVocalDiscoveryTests(unittest.TestCase):
@@ -18,6 +18,22 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
         tail = select_region_batch(18, 7)
         self.assertEqual(tail, ["Valle d'Aosta", "Veneto"])
         self.assertEqual(select_region_batch(0, 7)[0], "Abruzzo")
+
+    def test_official_mur_seed_inventory_has_72_institutions_in_all_regions(self):
+        seeds = load_institution_seeds()
+        self.assertEqual(len(seeds), 72)
+        self.assertEqual({row["region"] for row in seeds}, set(REGIONS))
+        self.assertTrue(all(row["official_website"].startswith("https://") for row in seeds))
+
+    def test_institution_batches_rotate_without_losing_seeds(self):
+        first = select_institution_batch(0, 4)
+        second = select_institution_batch(4, 4)
+        self.assertEqual(len(first), 4)
+        self.assertEqual(len(second), 4)
+        self.assertEqual(len({row["name"] for row in first + second}), 8)
+        tail = select_institution_batch(70, 4)
+        self.assertEqual(len(tail), 2)
+        self.assertEqual(select_institution_batch(0, 4)[0]["name"], first[0]["name"])
 
     def test_inventory_covers_all_twenty_regions(self):
         self.assertEqual(len(REGIONS), 20)
@@ -52,6 +68,24 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
         self.assertEqual(rows[0]["query_region"], "Umbria")
         self.assertEqual(rows[0]["review_status"], "pending_source_verification")
         self.assertEqual(rows[0]["publication_status"], "not_publishable")
+
+    def test_parse_feed_rejects_reality_tv_auditions_even_if_voice_terms_appear(self):
+        xml = """<rss><channel><item>
+          <title>Audizioni X Factor: il soprano ospite canta una romanza</title>
+          <link>https://news.google.com/rss/articles/tv-noise</link>
+          <description>Audizioni televisive e contenuti di intrattenimento.</description>
+          <source url="https://www.instagram.com/">Instagram</source>
+        </item></channel></rss>"""
+        self.assertEqual(parse_feed(xml, "Italia", "social:test", "now"), [])
+
+    def test_parse_feed_rejects_generic_auditions_without_vocal_opportunity_context(self):
+        xml = """<rss><channel><item>
+          <title>Audizioni al Congresso: dichiarazioni dell'amministratore</title>
+          <link>https://news.google.com/rss/articles/non-vocal</link>
+          <description>Discussione e audizione pubblica.</description>
+          <source url="https://example.org">Example</source>
+        </item></channel></rss>"""
+        self.assertEqual(parse_feed(xml, "Italia", "test", "now"), [])
 
     def test_parse_feed_ignores_non_vocal_noise(self):
         xml = """<rss><channel><item>
