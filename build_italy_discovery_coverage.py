@@ -34,7 +34,8 @@ def website_domain(row: dict) -> str:
 
 def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, endpoints_path: Path | None = None, page_reviews_path: Path | None = None) -> dict:
     conservatories = read_json(conservatory_path).get("institutions", [])
-    organizations = read_json(network_path).get("organizations", [])
+    network_doc = read_json(network_path)
+    organizations = network_doc.get("organizations", [])
     leads_doc = read_json(leads_path)
     endpoints_doc = read_json(endpoints_path) if endpoints_path and endpoints_path.exists() else {}
     endpoint_sources = endpoints_doc.get("sources", [])
@@ -78,13 +79,15 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
             "agis_atit_seeds": sum(has_directory(row, "AGIS_ATIT") for row in network_orgs),
             "confederazione_lirica_seeds": sum(has_directory(row, "Confederazione Lirica") for row in network_orgs),
             "official_website_seeds": len(regional_official_domains),
-            "official_sites_monitored": sum(row.get("scan_status") in {"ok", "blocked_by_robots"} for row in regional_endpoints),
-            "official_sitemaps_found": sum(row.get("sitemap_status") == "found" for row in regional_endpoints),
+            "official_sites_monitored": sum(bool(row.get("checked_at")) for row in regional_endpoints),
+            "official_sitemaps_found": sum(row.get("sitemap_status") in {"found", "rss_found"} for row in regional_endpoints),
             "official_rss_feeds_found": sum(len(row.get("rss_feeds", [])) for row in regional_endpoints),
             "official_candidate_pages": len(regional_endpoint_items),
             "official_pdf_link_candidates": sum(row.get("evidence_type") == "official_page_pdf_link" for row in regional_endpoint_items),
             "official_pages_reviewed": sum(row.get("fetch_status") == "ok" for row in regional_page_reviews),
             "official_vocal_opportunity_candidates": sum(row.get("classification") == "potential_vocal_opportunity" for row in regional_page_reviews),
+            "official_pages_with_application_deadline": sum(bool(row.get("application_deadline_candidates")) for row in regional_page_reviews),
+            "official_pages_with_classified_event_dates": sum(bool(row.get("classified_event_date_candidates")) for row in regional_page_reviews),
             "official_pdf_pages_extracted": sum(row.get("extraction_status") == "pdf_text" for row in regional_page_reviews),
             "official_pdf_needs_ocr": sum(row.get("extraction_status") == "pdf_no_text_requires_ocr" for row in regional_page_reviews),
             "located_discovery_leads": len(located_leads),
@@ -116,6 +119,9 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
             "regions_with_music_network_seed": sum(row["music_network_seeds"] > 0 for row in region_rows),
             "mur_institution_seeds": len(conservatories),
             "music_network_seeds": len(organizations),
+            "aiam_directory_refresh_status": network_doc.get("aiam_directory_refresh", {}).get("status", "unknown"),
+            "aiam_directory_last_success_at": network_doc.get("aiam_directory_refresh", {}).get("last_success_at"),
+            "aiam_directory_last_attempt_at": network_doc.get("aiam_directory_refresh", {}).get("last_attempt_at"),
             "aiam_member_seeds": sum("AIAM" in (row.get("directories") or [row.get("directory")]) for row in organizations),
             "aiam_member_profiles_available": sum(bool(row.get("directory_profile_url")) for row in organizations),
             "aiam_member_profiles_scanned": sum(row.get("website_discovery_status") == "scanned" for row in organizations),
@@ -134,12 +140,18 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
             }),
             "official_sites_discovered": len(endpoint_sources),
             "official_sites_checked": sum(bool(row.get("checked_at")) for row in endpoint_sources),
-            "official_sitemaps_found": sum(row.get("sitemap_status") == "found" for row in endpoint_sources),
+            "official_sitemaps_found": sum(row.get("sitemap_status") in {"found", "rss_found"} for row in endpoint_sources),
             "official_rss_feeds_found": sum(len(row.get("rss_feeds", [])) for row in endpoint_sources),
             "official_candidate_pages": len(endpoint_items),
             "official_pdf_link_candidates": sum(row.get("evidence_type") == "official_page_pdf_link" for row in endpoint_items),
             "official_pages_reviewed": sum(row.get("fetch_status") == "ok" for row in page_reviews),
             "official_vocal_opportunity_candidates": sum(row.get("classification") == "potential_vocal_opportunity" for row in page_reviews),
+            "official_pages_with_application_deadline": sum(bool(row.get("application_deadline_candidates")) for row in page_reviews),
+            "official_pages_with_classified_event_dates": sum(bool(row.get("classified_event_date_candidates")) for row in page_reviews),
+            "official_pages_with_unknown_date_roles": sum(
+                any(mention.get("role") == "unknown" for mention in row.get("date_mentions", []))
+                for row in page_reviews
+            ),
             "official_vocal_references": sum(row.get("classification") == "vocal_reference" for row in page_reviews),
             "official_pdf_pages_extracted": sum(row.get("extraction_status") == "pdf_text" for row in page_reviews),
             "official_pdf_needs_ocr": sum(row.get("extraction_status") == "pdf_no_text_requires_ocr" for row in page_reviews),
