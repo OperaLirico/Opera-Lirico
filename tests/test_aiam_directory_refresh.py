@@ -41,6 +41,7 @@ class AiamDirectoryRefreshTests(unittest.TestCase):
         self.assertEqual(len(merged), 3)
         florence = next(row for row in merged if row["name"] == "Konzert Opera Florence")
         self.assertEqual(florence["discovery_status"], "queried")
+        self.assertIn("AIAM", florence["directories"])
         self.assertTrue(any(row["directory"] == "Confederazione Lirica" for row in merged))
 
 
