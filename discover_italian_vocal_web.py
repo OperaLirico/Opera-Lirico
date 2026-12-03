@@ -167,18 +167,18 @@ def freshness_status(published_at: str) -> str:
 def extract_event_dates(text: str) -> list[str]:
     """Extract explicit Italian/numeric dates from a result title and snippet."""
     found: set[str] = set()
-    for match in re.finditer(r"(?<!\\d)(20\\d{2})-(0?[1-9]|1[0-2])-([0-2]?\\d|3[01])(?!\\d)", text or ""):
+    for match in re.finditer(r"(?<!\d)(20\d{2})-(0?[1-9]|1[0-2])-([0-2]?\d|3[01])(?!\d)", text or ""):
         try:
             found.add(date(int(match.group(1)), int(match.group(2)), int(match.group(3))).isoformat())
         except ValueError:
             continue
-    for match in re.finditer(r"(?<!\\d)([0-3]?\\d)[./-]([01]?\\d)[./-](20\\d{2})(?!\\d)", text or ""):
+    for match in re.finditer(r"(?<!\d)([0-3]?\d)[./-]([01]?\d)[./-](20\d{2})(?!\d)", text or ""):
         try:
             found.add(date(int(match.group(3)), int(match.group(2)), int(match.group(1))).isoformat())
         except ValueError:
             continue
     month_pattern = "|".join(ITALIAN_MONTHS)
-    pattern = rf"(?<!\\d)([0-3]?\\d)(?:\\s*(?:e|al|,|/|–|-)\\s*([0-3]?\\d))?\\s+(?:di\\s+)?({month_pattern})\\s+(20\\d{{2}})(?!\\d)"
+    pattern = rf"(?<!\d)([0-3]?\d)(?:\s*(?:e|al|,|/|–|-)\s*([0-3]?\d))?\s+(?:di\s+)?({month_pattern})\s+(20\d{{2}})(?!\d)"
     for match in re.finditer(pattern, text or "", re.I):
         month = ITALIAN_MONTHS[match.group(3).casefold()]
         year = int(match.group(4))
