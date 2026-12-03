@@ -5,6 +5,8 @@ on:
     paths:
       - "discover_italian_vocal_web.py"
       - "build_italy_discovery_coverage.py"
+      - "refresh_italian_music_network_seeds.py"
+      - "tests/test_aiam_directory_refresh.py"
       - "tests/test_italy_discovery_coverage.py"
       - "data/italian_conservatory_seeds.json"
       - "data/italian_music_network_seeds.json"
@@ -42,10 +44,13 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
-      - name: Run discovery and coverage tests
+      - name: Refresh the AIAM member directory
+        run: python refresh_italian_music_network_seeds.py
+      - name: Run discovery, directory and coverage tests
         run: |
           python -m unittest discover -s tests -p 'test_italian_vocal_discovery.py' -v
           python -m unittest discover -s tests -p 'test_italy_discovery_coverage.py' -v
+          python -m unittest discover -s tests -p 'test_aiam_directory_refresh.py' -v
       # Seven regions, four MUR-listed conservatory sites and four music-network organizations per run; batches rotate independently.
       - name: Search public web indexes across Italy
         run: python discover_italian_vocal_web.py
