@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T22:49:45+01:00",
+  "generated_at": "2026-12-03T22:51:29+01:00",
   "measurement_note": "Inventory and discovery diagnostics only. Seed counts are not the total number of Italian organizations; located leads are not verified opportunities; unverified location does not mean the lead is irrelevant.",
   "national_summary": {
     "regions_tracked": 20,
@@ -12,16 +12,16 @@
     "agis_atit_seeds": 15,
     "confederazione_lirica_seeds": 5,
     "official_website_seeds": 15,
-    "official_sites_discovered": 8,
-    "official_sites_checked": 8,
-    "official_sitemaps_found": 3,
+    "official_sites_discovered": 12,
+    "official_sites_checked": 12,
+    "official_sitemaps_found": 7,
     "official_rss_feeds_found": 0,
-    "official_candidate_pages": 186,
+    "official_candidate_pages": 350,
     "official_source_errors": 4,
-    "unique_discovery_leads": 593,
-    "leads_with_resolved_region": 228,
-    "leads_with_unverified_region": 365,
-    "distinct_publisher_domains_in_leads": 182,
+    "unique_discovery_leads": 600,
+    "leads_with_resolved_region": 230,
+    "leads_with_unverified_region": 370,
+    "distinct_publisher_domains_in_leads": 186,
     "top_publisher_domains": [
       {
         "domain": "instagram.com",
@@ -105,13 +105,13 @@
       }
     ],
     "review_status_counts": {
-      "pending_source_verification": 593
+      "pending_source_verification": 600
     },
     "publication_status_counts": {
-      "not_publishable": 593
+      "not_publishable": 600
     },
     "source_freshness_counts": {
-      "recent": 272,
+      "recent": 279,
       "stale": 321
     }
   },
@@ -188,13 +188,13 @@
       "agis_atit_seeds": 4,
       "confederazione_lirica_seeds": 2,
       "official_website_seeds": 4,
-      "official_sites_monitored": 0,
-      "official_sitemaps_found": 0,
+      "official_sites_monitored": 1,
+      "official_sitemaps_found": 1,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 0,
-      "located_discovery_leads": 31,
+      "official_candidate_pages": 80,
+      "located_discovery_leads": 32,
       "institutional_reference_leads": 23,
-      "opportunity_candidate_leads": 8
+      "opportunity_candidate_leads": 9
     },
     {
       "region": "Friuli-Venezia Giulia",
@@ -224,8 +224,8 @@
       "official_sitemaps_found": 0,
       "official_rss_feeds_found": 0,
       "official_candidate_pages": 0,
-      "located_discovery_leads": 12,
-      "institutional_reference_leads": 6,
+      "located_discovery_leads": 13,
+      "institutional_reference_leads": 7,
       "opportunity_candidate_leads": 6
     },
     {
@@ -252,10 +252,10 @@
       "agis_atit_seeds": 3,
       "confederazione_lirica_seeds": 1,
       "official_website_seeds": 3,
-      "official_sites_monitored": 0,
-      "official_sitemaps_found": 0,
+      "official_sites_monitored": 2,
+      "official_sitemaps_found": 2,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 0,
+      "official_candidate_pages": 81,
       "located_discovery_leads": 7,
       "institutional_reference_leads": 3,
       "opportunity_candidate_leads": 4
@@ -428,10 +428,10 @@
       "agis_atit_seeds": 2,
       "confederazione_lirica_seeds": 1,
       "official_website_seeds": 2,
-      "official_sites_monitored": 1,
-      "official_sitemaps_found": 0,
+      "official_sites_monitored": 2,
+      "official_sitemaps_found": 1,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 0,
+      "official_candidate_pages": 3,
       "located_discovery_leads": 3,
       "institutional_reference_leads": 0,
       "opportunity_candidate_leads": 3
