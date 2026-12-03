@@ -25,6 +25,7 @@ ENDPOINTS = ROOT / "data" / "italy_official_source_endpoints.json"
 OUTPUT = ROOT / "data" / "italy_official_page_reviews.json"
 USER_AGENT = "OperaLab-OfficialPageReview/1.0"
 BATCH_SIZE = 12
+EXTRACTOR_VERSION = 2
 TIMEOUT = 10
 DELAY = 0.3
 MAX_BYTES = 5_000_000
@@ -43,7 +44,8 @@ OPPORTUNITY_RE = re.compile(
 )
 FACULTY_ADMIN_RE = re.compile(
     r"reclutamento.{0,80}docent|bando docenti|personale docente|incarico di insegnamento|"
-    r"graduatoria d[’']istituto|concorso pubblico.{0,100}docent",
+    r"graduatoria d[’']istituto|concorso pubblico.{0,100}docent|"
+    r"bando.{0,100}insegnament|selezione.{0,100}insegnament|docenza",
     re.I,
 )
 INSTRUMENTAL_ONLY_RE = re.compile(
@@ -63,6 +65,8 @@ def clean_text(value: str) -> str:
 
 class PageParser(HTMLParser):
     SKIP_TAGS = {"script", "style", "noscript", "svg", "nav", "footer", "header", "aside"}
+    SKIP_CLASSES = {"sidebar", "widget-area", "related-posts", "related-content", "site-navigation", "main-navigation", "breadcrumb", "cookie-banner", "cookie-notice", "cookie-consent"}
+    SKIP_IDS = {"secondary", "sidebar", "site-header", "site-footer", "navigation", "menu"}
     CONTENT_CLASSES = {
         "entry-content", "post-content", "article-content", "main-content",
         "page-content", "site-main", "content-area", "primary-content", "primary",
@@ -87,7 +91,7 @@ class PageParser(HTMLParser):
         values = {key.lower(): value or "" for key, value in attrs}
         classes = set(values.get("class", "").casefold().split())
         identifiers = set(values.get("id", "").casefold().split())
-        is_skip = tag in self.SKIP_TAGS
+        is_skip = tag in self.SKIP_TAGS or bool(classes & self.SKIP_CLASSES) or bool(identifiers & self.SKIP_IDS)
         is_content = tag in {"main", "article"} or bool((classes | identifiers) & self.CONTENT_CLASSES)
         self.tag_stack.append((tag, is_skip, is_content))
         if is_skip:
@@ -148,7 +152,8 @@ def extract_html_page(html: str) -> dict:
 
 
 def classify_page(title: str, description: str, text: str, url: str) -> dict:
-    combined = " ".join((title, description, text[:MAX_TEXT]))
+    primary_text = text if len(clean_text(text)) >= 80 else description
+    combined = " ".join((title, primary_text[:MAX_TEXT]))
     has_voice = bool(VOICE_RE.search(combined))
     has_opportunity = bool(OPPORTUNITY_RE.search(combined))
     is_faculty_admin = bool(FACULTY_ADMIN_RE.search(combined))
@@ -238,6 +243,12 @@ def page_text(body: bytes, content_type: str, url: str) -> tuple[dict, str]:
     return extract_html_page(html), "html"
 
 
+def extraction_start_index(data: dict) -> int:
+    if data.get("extractor_version") != EXTRACTOR_VERSION:
+        return 0
+    return int(data.get("next_page_index", 0) or 0)
+
+
 def select_page_batch(items: list[dict], start_index: int, batch_size: int = BATCH_SIZE) -> list[dict]:
     if not items or batch_size < 1:
         return []
@@ -262,6 +273,11 @@ def merge_page_reviews(existing: list[dict], incoming: list[dict]) -> list[dict]
             item["review_status"] = prior.get("review_status") or row.get("review_status", "pending_source_verification")
             item["publication_status"] = prior.get("publication_status", "not_publishable")
         by_url[row["url"]] = item
+    for item in by_url.values():
+        if item.get("content_excerpt"):
+            item["content_excerpt"] = item["content_excerpt"][:700]
+        if item.get("meta_description"):
+            item["meta_description"] = item["meta_description"][:500]
     return sorted(by_url.values(), key=lambda row: row.get("last_seen_at", ""), reverse=True)[:15000]
 
 
@@ -271,7 +287,7 @@ def run_extraction() -> dict:
     if OUTPUT.exists():
         data = json.loads(OUTPUT.read_text(encoding="utf-8"))
     candidates = endpoint_doc.get("items", [])
-    start = int(data.get("next_page_index", 0) or 0)
+    start = extraction_start_index(data)
     selected = select_page_batch(candidates, start)
     sources = {row["domain"]: row for row in endpoint_doc.get("sources", [])}
     robots_cache: dict[str, tuple[urllib.robotparser.RobotFileParser | None, str]] = {}
@@ -342,6 +358,7 @@ def run_extraction() -> dict:
     }
     data.update({
         "schema_version": 1,
+        "extractor_version": EXTRACTOR_VERSION,
         "updated_at": now_iso(),
         "candidate_pages_available": len(candidates),
         "next_page_index": (start + len(selected)) % max(1, len(candidates)),
