@@ -103,7 +103,7 @@ def parse_sitemap_records(xml_text: str) -> tuple[str, list[dict]]:
         root = ET.fromstring(xml_text)
     except ET.ParseError as original_error:
         repaired = re.sub(
-            r"&(?!amp;|lt;|gt;|quot;|apos;|#\\d+;|#x[0-9a-f]+;)",
+            r"&(?!amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-f]+;)",
             "&amp;",
             xml_text,
             flags=re.I,
@@ -176,24 +176,24 @@ def parse_sitemap_records(xml_text: str) -> tuple[str, list[dict]]:
 
 
 def parse_sitemap_records_regex(xml_text: str) -> tuple[str, list[dict]] | None:
-    root_match = re.search(r"<(?:[\\w.-]+:)?(urlset|sitemapindex)\\b", xml_text, re.I)
+    root_match = re.search(r"<(?:[\w.-]+:)?(urlset|sitemapindex)\b", xml_text, re.I)
     if not root_match:
         return None
     kind = root_match.group(1).casefold()
     entry_tag = "url" if kind == "urlset" else "sitemap"
     entry_re = re.compile(
-        rf"<(?:[\\w.-]+:)?{entry_tag}\\b[^>]*>(.*?)</(?:[\\w.-]+:)?{entry_tag}\\s*>",
+        rf"<(?:[\w.-]+:)?{entry_tag}\b[^>]*>(.*?)</(?:[\w.-]+:)?{entry_tag}\s*>",
         re.I | re.S,
     )
     records = []
     seen = set()
     for match in entry_re.finditer(xml_text):
         block = match.group(1)
-        loc_match = re.search(r"<(?:[\\w.-]+:)?loc\\b[^>]*>(.*?)</(?:[\\w.-]+:)?loc\\s*>", block, re.I | re.S)
+        loc_match = re.search(r"<(?:[\w.-]+:)?loc\b[^>]*>(.*?)</(?:[\w.-]+:)?loc\s*>", block, re.I | re.S)
         if not loc_match:
             continue
         url = html.unescape(re.sub(r"<[^>]+>", "", loc_match.group(1)).strip())
-        lastmod_match = re.search(r"<(?:[\\w.-]+:)?lastmod\\b[^>]*>(.*?)</(?:[\\w.-]+:)?lastmod\\s*>", block, re.I | re.S)
+        lastmod_match = re.search(r"<(?:[\w.-]+:)?lastmod\b[^>]*>(.*?)</(?:[\w.-]+:)?lastmod\s*>", block, re.I | re.S)
         lastmod = html.unescape(lastmod_match.group(1).strip()) if lastmod_match else ""
         if url and url not in seen:
             seen.add(url)
