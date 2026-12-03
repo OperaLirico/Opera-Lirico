@@ -25,7 +25,7 @@ ENDPOINTS = ROOT / "data" / "italy_official_source_endpoints.json"
 OUTPUT = ROOT / "data" / "italy_official_page_reviews.json"
 USER_AGENT = "OperaLab-OfficialPageReview/1.0"
 BATCH_SIZE = 12
-EXTRACTOR_VERSION = 3
+EXTRACTOR_VERSION = 4
 TIMEOUT = 10
 DELAY = 0.3
 MAX_BYTES = 5_000_000
@@ -228,8 +228,8 @@ def classify_date_mentions(text: str) -> list[dict]:
     seen: set[tuple[str, str]] = set()
     for match in DATE_MENTION_RE.finditer(text or ""):
         dates = extract_event_dates(match.group(0))
-        before = text[max(0, match.start() - 140):match.start()]
-        after = text[match.end():min(len(text), match.end() + 100)]
+        before = text[max(0, match.start() - 45):match.start()]
+        after = text[match.end():min(len(text), match.end() + 45)]
         before_local = re.split(r"[.!?;\n]", before)[-1]
         after_local = re.split(r"[.!?;\n]", after)[0]
         context = before_local + " " + after_local
@@ -449,7 +449,15 @@ def run_extraction() -> dict:
         data = json.loads(OUTPUT.read_text(encoding="utf-8"))
     candidates = endpoint_doc.get("items", [])
     start = extraction_start_index(data)
-    selected = select_page_batch(candidates, start, reviewed_urls={row.get("url", "") for row in data.get("pages", [])})
+    selected = select_page_batch(
+        candidates,
+        start,
+        reviewed_urls={
+            row.get("url", "")
+            for row in data.get("pages", [])
+            if int(row.get("extractor_version", 0) or 0) >= EXTRACTOR_VERSION
+        },
+    )
     sources = {row["domain"]: row for row in endpoint_doc.get("sources", [])}
     robots_cache: dict[str, tuple[urllib.robotparser.RobotFileParser | None, str]] = {}
     extracted_at = now_iso()
