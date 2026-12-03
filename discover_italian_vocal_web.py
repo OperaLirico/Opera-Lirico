@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "data" / "italy_discovery_leads.json"
 BASE_URL = "https://news.google.com/rss/search"
 TIMEOUT = 25
-DELAY_SECONDS = 0.35
+DELAY_SECONDS = 1.0
 MAX_LEADS = 2500
 
 REGIONS = [
@@ -30,11 +30,33 @@ REGIONS = [
     "Molise", "Piemonte", "Puglia", "Sardegna", "Sicilia", "Toscana",
     "Trentino-Alto Adige", "Umbria", "Valle d'Aosta", "Veneto",
 ]
+REGION_ALIASES = {
+    "Abruzzo": ["Abruzzo", "L'Aquila", "Pescara", "Teramo", "Chieti"],
+    "Basilicata": ["Basilicata", "Potenza", "Matera"],
+    "Calabria": ["Calabria", "Catanzaro", "Cosenza", "Reggio Calabria", "Crotone", "Vibo Valentia"],
+    "Campania": ["Campania", "Napoli", "Avellino", "Benevento", "Caserta", "Salerno"],
+    "Emilia-Romagna": ["Emilia-Romagna", "Bologna", "Parma", "Modena", "Ferrara", "Ravenna", "Rimini", "Piacenza", "Reggio Emilia", "Forlì", "Cesena"],
+    "Friuli-Venezia Giulia": ["Friuli-Venezia Giulia", "Trieste", "Udine", "Gorizia", "Pordenone"],
+    "Lazio": ["Lazio", "Roma", "Latina", "Frosinone", "Viterbo", "Rieti"],
+    "Liguria": ["Liguria", "Genova", "La Spezia", "Savona", "Imperia"],
+    "Lombardia": ["Lombardia", "Milano", "Brescia", "Bergamo", "Como", "Cremona", "Mantova", "Pavia", "Monza", "Varese"],
+    "Marche": ["Marche", "Ancona", "Pesaro", "Urbino", "Macerata", "Fermo", "Ascoli Piceno"],
+    "Molise": ["Molise", "Campobasso", "Isernia"],
+    "Piemonte": ["Piemonte", "Torino", "Alessandria", "Cuneo", "Novara", "Asti", "Vercelli"],
+    "Puglia": ["Puglia", "Bari", "Lecce", "Foggia", "Taranto", "Brindisi", "Andria"],
+    "Sardegna": ["Sardegna", "Cagliari", "Sassari", "Nuoro", "Oristano", "Olbia"],
+    "Sicilia": ["Sicilia", "Palermo", "Catania", "Messina", "Trapani", "Siracusa", "Agrigento", "Ragusa", "Alcamo"],
+    "Toscana": ["Toscana", "Firenze", "Siena", "Pisa", "Lucca", "Arezzo", "Livorno", "Grosseto", "Prato", "Pistoia", "Massa", "Carrara", "Maremma", "Amiata"],
+    "Trentino-Alto Adige": ["Trentino-Alto Adige", "Trentino", "Alto Adige", "Südtirol", "Trento", "Bolzano", "Rovereto", "Merano"],
+    "Umbria": ["Umbria", "Perugia", "Terni", "Spoleto", "Assisi"],
+    "Valle d'Aosta": ["Valle d'Aosta", "Val d'Aosta", "Aosta"],
+    "Veneto": ["Veneto", "Venezia", "Mestre", "Verona", "Padova", "Vicenza", "Treviso", "Rovigo", "Belluno"],
+}
 VOCAL_TERMS = (
     '"masterclass canto" OR "masterclass canto lirico" OR "corso di canto" '
     'OR "canto lirico" OR "cantanti lirici" OR "audizione canto" '
-    'OR "audizioni cantanti" OR "giovani artisti" OR "opera studio" '
-    'OR "accademia lirica" OR "corso di perfezionamento"'
+    'OR "audizioni cantanti" OR "opera studio" OR "accademia lirica" '
+    'OR "cantante lirico"'
 )
 SOCIAL_TERMS = (
     'site:instagram.com ("masterclass canto" OR "canto lirico" OR '
@@ -46,9 +68,8 @@ NATIONAL_TERMS = (
     'OR "opera studio" OR "accademia lirica"'
 )
 VOCAL_RE = re.compile(
-    r"master.?class|canto|cantant|soprano|mezzosoprano|contralto|tenore|"
-    r"baritono|basso|vocal|voice|opera studio|accademia lirica|"
-    r"giovani artisti|audizion|audition|perfezionamento",
+    r"canto|cantant|soprano|mezzosoprano|contralto|tenore|baritono|basso|"
+    r"vocal|voice|opera studio|accademia lirica|opera singer|cantante liric",
     re.I,
 )
 EXPLICIT_VOICE_RE = re.compile(
@@ -77,6 +98,23 @@ def host_of(url: str) -> str:
         return (urllib.parse.urlparse(url).hostname or "").lower().removeprefix("www.")
     except ValueError:
         return ""
+
+
+def resolve_region(title: str, description: str) -> tuple[str, str]:
+    """Assign a region only when the result itself contains a regional/city clue."""
+    text = f" {title} {description} ".casefold()
+    matches = []
+    for region, aliases in REGION_ALIASES.items():
+        for alias in aliases:
+            pattern = rf"(?<!\\w){re.escape(alias.casefold())}(?!\\w)"
+            if re.search(pattern, text):
+                matches.append(region)
+                break
+    if len(matches) == 1:
+        return matches[0], "title_or_description_match"
+    if len(matches) > 1:
+        return "unverified", "multiple_region_matches"
+    return "unverified", "no_location_match"
 
 
 def classify(title: str, description: str, source_url: str) -> tuple[str, str]:
@@ -134,8 +172,21 @@ def fetch_feed(query: str) -> str:
         f"{BASE_URL}?{params}",
         headers={"User-Agent": "OperaLab-Discovery/1.0 (+https://operalirico.github.io/Opera-Lirico/)"},
     )
-    with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-        return response.read().decode("utf-8", errors="replace")
+    last_error = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+                return response.read().decode("utf-8", errors="replace")
+        except Exception as exc:
+            last_error = exc
+            if getattr(exc, "code", None) == 429 and attempt < 2:
+                time.sleep(12 * (attempt + 1))
+                continue
+            if attempt < 2 and getattr(exc, "code", None) in (500, 502, 503, 504):
+                time.sleep(4 * (attempt + 1))
+                continue
+            raise
+    raise last_error
 
 
 def merge_leads(existing: list[dict], incoming: list[dict]) -> tuple[list[dict], int]:
@@ -151,6 +202,13 @@ def merge_leads(existing: list[dict], incoming: list[dict]) -> tuple[list[dict],
                     item[field] = previous[field]
             item["first_discovered_at"] = previous.get("first_discovered_at", previous.get("discovered_at"))
             item["last_seen_at"] = item["discovered_at"]
+            item["query_regions"] = sorted(set(previous.get("query_regions", [previous.get("query_region", "Italia")]) + item.get("query_regions", [])))
+            if previous.get("region") != "unverified" and item.get("region") == "unverified":
+                item["region"] = previous["region"]
+                item["region_confidence"] = previous.get("region_confidence", "title_or_description_match")
+            elif previous.get("region") != "unverified" and item.get("region") != "unverified" and previous.get("region") != item.get("region"):
+                item["region"] = "unverified"
+                item["region_confidence"] = "multiple_region_matches"
         else:
             item["first_discovered_at"] = item["discovered_at"]
             item["last_seen_at"] = item["discovered_at"]
