@@ -198,7 +198,7 @@ def run_discovery(path: Path = NETWORK_FILE, html_by_url: dict[str, str] | None 
     pending = [
         index for index, row in enumerate(organizations)
         if row.get("directory_profile_url")
-        and row.get("website_discovery_status") not in {"scanned", "no_profile"}
+        and row.get("website_discovery_status") not in {"scanned", "no_profile", "robots_blocked"}
     ]
     if not pending:
         return {"profiles_available": 0, "profiles_checked": 0, "websites_verified": 0, "errors": []}
