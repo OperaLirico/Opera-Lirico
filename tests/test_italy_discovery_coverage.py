@@ -58,10 +58,12 @@ class ItalyDiscoveryCoverageTests(unittest.TestCase):
                 }],
                 "items": [{"url": "https://example.it/bandi/canto", "regions": ["Veneto"]}],
             }), encoding="utf-8")
-            p.write_text(json.dumps({"pages": [{
-                "regions": ["Veneto"], "fetch_status": "ok",
-                "classification": "potential_vocal_opportunity", "extraction_status": "pdf_text",
-            }]}), encoding="utf-8")
+            p.write_text(json.dumps({"pages": [
+                {"regions": ["Veneto"], "fetch_status": "ok",
+                 "classification": "potential_vocal_opportunity", "extraction_status": "pdf_text"},
+                {"regions": ["Veneto"], "fetch_status": "ok",
+                 "classification": "not_vocal", "extraction_status": "pdf_no_text_requires_ocr"},
+            ]}), encoding="utf-8")
             report = build_report(c, n, l, e, p)
         veneto = next(row for row in report["regions"] if row["region"] == "Veneto")
         self.assertEqual(veneto["official_sites_monitored"], 1)
@@ -71,6 +73,7 @@ class ItalyDiscoveryCoverageTests(unittest.TestCase):
         self.assertEqual(veneto["official_pages_reviewed"], 1)
         self.assertEqual(veneto["official_vocal_opportunity_candidates"], 1)
         self.assertEqual(veneto["official_pdf_pages_extracted"], 1)
+        self.assertEqual(veneto["official_pdf_needs_ocr"], 1)
         self.assertEqual(report["national_summary"]["official_sites_discovered"], 1)
         self.assertEqual(report["national_summary"]["official_vocal_opportunity_candidates"], 1)
 
