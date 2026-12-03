@@ -215,8 +215,8 @@ def classify_date_mentions(text: str) -> list[dict]:
         dates = extract_event_dates(match.group(0))
         before = text[max(0, match.start() - 140):match.start()]
         after = text[match.end():min(len(text), match.end() + 100)]
-        before_local = re.split(r"[.!?;\\n]", before)[-1]
-        after_local = re.split(r"[.!?;\\n]", after)[0]
+        before_local = re.split(r"[.!?;\n]", before)[-1]
+        after_local = re.split(r"[.!?;\n]", after)[0]
         context = before_local + " " + after_local
         if DEADLINE_CONTEXT_RE.search(before_local) or DEADLINE_CONTEXT_RE.search(after_local):
             role = "application_deadline"
