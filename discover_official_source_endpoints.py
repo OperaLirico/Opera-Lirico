@@ -95,7 +95,11 @@ class RssLinkParser(HTMLParser):
 def parse_rss_links(html: str, base_url: str) -> list[str]:
     parser = RssLinkParser()
     parser.feed(html)
-    return sorted({urllib.parse.urljoin(base_url, link) for link in parser.links})
+    return sorted({
+        url for url in {urllib.parse.urljoin(base_url, link) for link in parser.links}
+        if not re.search(r"/comments/feed/?$", urllib.parse.urlsplit(url).path, re.I)
+        and "feed=comments" not in urllib.parse.urlsplit(url).query.casefold()
+    })
 
 
 def parse_sitemap_records(xml_text: str) -> tuple[str, list[dict]]:
@@ -432,10 +436,13 @@ def source_check_interval_hours(source: dict) -> int:
         return 24 * 30
     if status == "robots_unavailable" or status == "error" or source.get("errors"):
         return 24
-    if source.get("rss_feeds"):
+    has_candidates = source.get("candidate_page_count", len(source.get("candidate_pages", []))) > 0
+    if source.get("rss_feeds") and has_candidates:
         return 24
-    if source.get("candidate_page_count", len(source.get("candidate_pages", []))) > 0:
+    if has_candidates:
         return 48
+    if source.get("rss_feeds"):
+        return 72
     if source.get("sitemap_status") == "found":
         return 72
     return 24 * 7
