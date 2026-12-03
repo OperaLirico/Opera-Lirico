@@ -26,6 +26,7 @@ on:
       - "discover_official_source_endpoints.py"
       - "extract_official_opportunity_pages.py"
       - "refresh_italian_music_network_seeds.py"
+      - "discover_aiam_member_websites.py"
       - "tests/**"
       - "data/italian_conservatory_seeds.json"
       - "data/italian_music_network_seeds.json"
