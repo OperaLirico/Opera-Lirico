@@ -224,9 +224,1382 @@
       "scan_status": "ok",
       "errors": [],
       "candidate_page_count": 26
+    },
+    {
+      "domain": "consalerno.it",
+      "official_website": "https://www.consalerno.it/",
+      "source_names": [
+        "Conservatorio statale di musica di Salerno “Giuseppe Martucci”"
+      ],
+      "regions": [
+        "Campania"
+      ],
+      "checked_at": "2026-12-03T22:48:54+01:00",
+      "scan_status": "error",
+      "errors": [
+        "URLError: <urlopen error [Errno -2] Name or service not known>"
+      ],
+      "candidate_pages": [],
+      "rss_feeds": [],
+      "sitemaps_checked": []
+    },
+    {
+      "domain": "consaosta.it",
+      "official_website": "https://www.consaosta.it/",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "checked_at": "2026-12-03T22:48:54+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.consaosta.it/sitemap_index.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.consaosta.it/post-sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.consaosta.it/page-sitemap.xml",
+          "http_status": 200
+        }
+      ],
+      "sitemap_status": "found",
+      "rss_feeds": [],
+      "candidate_pages": [
+        "https://www.consaosta.it/masterclass-sul-lied-e-la-chanson-francese-18-dicembre-2018-13-aprile-2019/",
+        "https://www.consaosta.it/si-pubblica-il-bando-per-linsegnamento-della-disciplina-lingua-inglese-a-a-2019-2020-al-seguente-link-bando-inglese/",
+        "https://www.consaosta.it/premio-nazionale-delle-arti-2018-2019-xiv-edizione-proclamazione-vincitore/",
+        "https://www.consaosta.it/esito-xiii-edizione-premio-nazionale-delle-arti/",
+        "https://www.consaosta.it/premio-nazionale-delle-arti-2018/",
+        "https://www.consaosta.it/iscrizioni-esami-corsi-accademici/",
+        "https://www.consaosta.it/iscrizioni-esami-certificazioni-di-competenza-allievi-privatisti/",
+        "https://www.consaosta.it/iscrizioni-esami-di-ammissione-corsi-di-base-propedeutici-e-accademici-aa-2020-2021/",
+        "https://www.consaosta.it/iscrizioni-esami-corsi-pre-accademici-e-propedeutici-allievi-interni/",
+        "https://www.consaosta.it/iscrizioni-esami-ministeriali-corsi-vecchio-ordinamento/",
+        "https://www.consaosta.it/decreto-del-direttore-n-1-del-7-gennaio-2020-nomina-commissione-bando-lingua-inglese/",
+        "https://www.consaosta.it/bando-per-linsegnamento-della-disciplina-lingua-inglese-a-a-2019-2020-graduatoria-provvisoria/",
+        "https://www.consaosta.it/bando-per-accompagnatore-al-pianoforte-a-a-2019-2020-prova-pratica/",
+        "https://www.consaosta.it/bando-per-linsegnamento-della-disciplina-lingua-inglese-a-a-2019-2020/",
+        "https://www.consaosta.it/bando-mobilita-per-studio-erasmus-a-a-2020-21/",
+        "https://www.consaosta.it/bando-per-accompagnatore-al-pianoforte-a-a-2019-2020/",
+        "https://www.consaosta.it/bandi-di-concorso-per-assegni-di-studio-e-contributo-alloggio-a-a-2019-2020/",
+        "https://www.consaosta.it/orari-disciplina-musica-dinsieme-vocale-e-repertorio-corale-aa-2019-2020/",
+        "https://www.consaosta.it/bandi-di-concorso-concernenti-le-modalita-per-lattribuzione-di-assegni-di-studio-e-contributi-alloggio-a-favore-di-studenti-universitari-a-a-2018-2019/",
+        "https://www.consaosta.it/premio-nazionale-delle-arti-2018-2019-xiv-edizione-riapertura-iscrizioni/",
+        "https://www.consaosta.it/graduatoria-nuove-ammissioni-2019-2020/",
+        "https://www.consaosta.it/premio-nazionale-delle-arti-2018-2019-xiv-edizione-calendario-prove-e-decreto-nomina-commissione/",
+        "https://www.consaosta.it/iscrizione-esami-corsi-pre-accademici-e-vecchio-ordinamento/",
+        "https://www.consaosta.it/bando-tirocinio-allestero/",
+        "https://www.consaosta.it/bando-tirocinio-allestero-2/",
+        "https://www.consaosta.it/iscrizione-ai-corsi-a-a-2019-2020/",
+        "https://www.consaosta.it/prossime-scadenze-iscrizione-esami/",
+        "https://www.consaosta.it/bando-per-accompagnatore-al-pianoforte-a-a-2018-2019/",
+        "https://www.consaosta.it/erasmus-bando-mobilta-studenti-per-studio-2019-2020/",
+        "https://www.consaosta.it/masterclass-di-tromba-21-aprile-2020-22-aprile-2020/",
+        "https://www.consaosta.it/masterclass-di-musica-vocale-da-camera-06-aprile-2020-08-aprile-2020/",
+        "https://www.consaosta.it/masterclass-di-trombone-06-aprile-2020/",
+        "https://www.consaosta.it/masterclass-di-tromba-31-marzo-2020-01-aprile-2020/",
+        "https://www.consaosta.it/masterclass-di-flauto-23-marzo-2020-24-marzo-2020/",
+        "https://www.consaosta.it/masterclass-dinsieme-per-archi-16-marzo-2020-19-marzo-2020/",
+        "https://www.consaosta.it/masterclass-di-trombone-18-febbraio-2020-26-maggio-2020/",
+        "https://www.consaosta.it/masterclass-di-canto-10-febbraio-2020-12-febbraio-2020/",
+        "https://www.consaosta.it/masterclass-di-clarinetto-21-gennaio-2020/",
+        "https://www.consaosta.it/masterclass-di-trombone-14-gennaio-2020-14-gennaio-2020/",
+        "https://www.consaosta.it/masterclass-di-clarinetto-05-settembre-2019-06-settembre-2019/",
+        "https://www.consaosta.it/masterclass-di-corno-04-giugno-2019-05-giugno-2019/",
+        "https://www.consaosta.it/masterclass-di-chitarra-25-maggio-2019-25-maggio-2019/",
+        "https://www.consaosta.it/masterclass-di-tromba-15-maggio-2019-16-maggio-2019/",
+        "https://www.consaosta.it/masterclass-di-trombone-18-aprile-2019-18-aprile-2019/",
+        "https://www.consaosta.it/masterclass-di-bassotuba-15-aprile-2019-16-aprile-2019/",
+        "https://www.consaosta.it/masterclass-di-trombone-11-aprile-2019-11-aprile-2019/",
+        "https://www.consaosta.it/masterclass-di-fisarmonica-10-aprile-2019-11-aprile-2019/",
+        "https://www.consaosta.it/masterclass-di-tromba-05-dicembre-2018-06-dicembre-2018/",
+        "https://www.consaosta.it/masterclass-di-trombone-16-maggio-2018-16-maggio-2018/",
+        "https://www.consaosta.it/masterclass-saxophone-a-la-francaise-12-aprile-2018-13-aprile-2018/",
+        "https://www.consaosta.it/masterclass-di-corno-10-aprile-2018-11-aprile-2018/",
+        "https://www.consaosta.it/masterclass-di-canto-27-marzo-2018-29-marzo-2018/",
+        "https://www.consaosta.it/masterclass-di-trombone-26-marzo-2018-27-marzo-2018/",
+        "https://www.consaosta.it/masterclass-di-chitarra-10-marzo-2018-26-maggio-2018/",
+        "https://www.consaosta.it/masterclass-assieme-fiati-02-marzo-2018-04-marzo-2018/",
+        "https://www.consaosta.it/masterclass-musica-dinsieme-per-ottoni-25-febbraio-2018-01-marzo-2018/",
+        "https://www.consaosta.it/masterclass-di-clarinetto-15-febbraio-2018/",
+        "https://www.consaosta.it/masterclass-di-tromba-31-maggio-2017/",
+        "https://www.consaosta.it/masterclass-di-trombone-29-maggio-2017/",
+        "https://www.consaosta.it/masterclass-di-tromba-29-maggio-2017/",
+        "https://www.consaosta.it/masterclass-di-bassotuba-29-maggio-2017/",
+        "https://www.consaosta.it/masterclass-di-corno-19-maggio-2017-19-maggio-2017/",
+        "https://www.consaosta.it/masterclass-di-fisarmonica-01-aprile-2017/",
+        "https://www.consaosta.it/masterclass-di-chitarra-01-aprile-2017/",
+        "https://www.consaosta.it/masterclass-di-trombone-22-marzo-2017/",
+        "https://www.consaosta.it/masterclass-di-clarinetto-18-marzo-2017/",
+        "https://www.consaosta.it/masterclass-di-tromba-06-febbraio-2017-07-febbraio-2017/",
+        "https://www.consaosta.it/masterclass-di-chitarra-20-gennaio-2017/",
+        "https://www.consaosta.it/masterclass-di-ottoni-17-dicembre-2016-20-dicembre-2016/",
+        "https://www.consaosta.it/masterclass-di-saxofono-07-dicembre-2016/",
+        "https://www.consaosta.it/masterclass-le-percussioni-in-orchestra-25-ottobre-2016-27-ottobre-2016/",
+        "https://www.consaosta.it/masterclass-di-chitarra-10-giugno-2016/",
+        "https://www.consaosta.it/masterclass-di-canto-05-maggio-2016/",
+        "https://www.consaosta.it/masterclass-di-clarinetto-dal-memet-al-glicibarifono-seconda-parte-29-aprile-2016/",
+        "https://www.consaosta.it/masterclass-di-chitarra-16-aprile-2016/",
+        "https://www.consaosta.it/masterclass-di-ottoni-16-febbraio-2016-24-maggio-2016/",
+        "https://www.consaosta.it/masterclass-di-corno/",
+        "https://www.consaosta.it/masterclass-di-sassofono-29-aprile-2020-30-aprile-2020/",
+        "https://www.consaosta.it/riduzione-30-su-quote-di-frequenza-aa-2020-2021-e-iscrizioni-agli-esami-di-diploma-accademico-i-e-ii-livello-aa-2019-2020/",
+        "https://www.consaosta.it/bando-per-borse-di-diritto-allo-studio/"
+      ],
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 80
+    },
+    {
+      "domain": "consaq.it",
+      "official_website": "https://www.consaq.it/",
+      "source_names": [
+        "Conservatorio statale di musica dell’Aquila “Alfredo Casella”"
+      ],
+      "regions": [
+        "Abruzzo"
+      ],
+      "checked_at": "2026-12-03T22:48:54+01:00",
+      "scan_status": "error",
+      "errors": [
+        "TimeoutError: The read operation timed out"
+      ],
+      "candidate_pages": [],
+      "rss_feeds": [],
+      "sitemaps_checked": []
+    },
+    {
+      "domain": "consba.it",
+      "official_website": "https://www.consba.it/",
+      "source_names": [
+        "Conservatorio statale di musica di Bari “Niccolò Piccinni”"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "checked_at": "2026-12-03T22:48:54+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.consba.it/sitemap.xml",
+          "http_status": 404
+        }
+      ],
+      "sitemap_status": "unavailable",
+      "rss_feeds": [],
+      "candidate_pages": [],
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 0
     }
   ],
   "items": [
+    {
+      "url": "https://www.consaosta.it/masterclass-sul-lied-e-la-chanson-francese-18-dicembre-2018-13-aprile-2019/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/si-pubblica-il-bando-per-linsegnamento-della-disciplina-lingua-inglese-a-a-2019-2020-al-seguente-link-bando-inglese/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/premio-nazionale-delle-arti-2018-2019-xiv-edizione-proclamazione-vincitore/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/esito-xiii-edizione-premio-nazionale-delle-arti/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/premio-nazionale-delle-arti-2018/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/iscrizioni-esami-corsi-accademici/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/iscrizioni-esami-certificazioni-di-competenza-allievi-privatisti/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/iscrizioni-esami-di-ammissione-corsi-di-base-propedeutici-e-accademici-aa-2020-2021/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/iscrizioni-esami-corsi-pre-accademici-e-propedeutici-allievi-interni/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/iscrizioni-esami-ministeriali-corsi-vecchio-ordinamento/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/decreto-del-direttore-n-1-del-7-gennaio-2020-nomina-commissione-bando-lingua-inglese/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/bando-per-linsegnamento-della-disciplina-lingua-inglese-a-a-2019-2020-graduatoria-provvisoria/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/bando-per-accompagnatore-al-pianoforte-a-a-2019-2020-prova-pratica/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/bando-per-linsegnamento-della-disciplina-lingua-inglese-a-a-2019-2020/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/bando-mobilita-per-studio-erasmus-a-a-2020-21/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/bando-per-accompagnatore-al-pianoforte-a-a-2019-2020/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/bandi-di-concorso-per-assegni-di-studio-e-contributo-alloggio-a-a-2019-2020/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/orari-disciplina-musica-dinsieme-vocale-e-repertorio-corale-aa-2019-2020/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/bandi-di-concorso-concernenti-le-modalita-per-lattribuzione-di-assegni-di-studio-e-contributi-alloggio-a-favore-di-studenti-universitari-a-a-2018-2019/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/premio-nazionale-delle-arti-2018-2019-xiv-edizione-riapertura-iscrizioni/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/graduatoria-nuove-ammissioni-2019-2020/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/premio-nazionale-delle-arti-2018-2019-xiv-edizione-calendario-prove-e-decreto-nomina-commissione/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/iscrizione-esami-corsi-pre-accademici-e-vecchio-ordinamento/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/bando-tirocinio-allestero/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/bando-tirocinio-allestero-2/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/iscrizione-ai-corsi-a-a-2019-2020/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/prossime-scadenze-iscrizione-esami/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/bando-per-accompagnatore-al-pianoforte-a-a-2018-2019/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/erasmus-bando-mobilta-studenti-per-studio-2019-2020/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-tromba-21-aprile-2020-22-aprile-2020/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-musica-vocale-da-camera-06-aprile-2020-08-aprile-2020/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-trombone-06-aprile-2020/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-tromba-31-marzo-2020-01-aprile-2020/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-flauto-23-marzo-2020-24-marzo-2020/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-dinsieme-per-archi-16-marzo-2020-19-marzo-2020/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-trombone-18-febbraio-2020-26-maggio-2020/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-canto-10-febbraio-2020-12-febbraio-2020/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-clarinetto-21-gennaio-2020/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-trombone-14-gennaio-2020-14-gennaio-2020/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-clarinetto-05-settembre-2019-06-settembre-2019/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-corno-04-giugno-2019-05-giugno-2019/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-chitarra-25-maggio-2019-25-maggio-2019/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-tromba-15-maggio-2019-16-maggio-2019/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-trombone-18-aprile-2019-18-aprile-2019/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-bassotuba-15-aprile-2019-16-aprile-2019/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-trombone-11-aprile-2019-11-aprile-2019/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-fisarmonica-10-aprile-2019-11-aprile-2019/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-tromba-05-dicembre-2018-06-dicembre-2018/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-trombone-16-maggio-2018-16-maggio-2018/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-saxophone-a-la-francaise-12-aprile-2018-13-aprile-2018/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-corno-10-aprile-2018-11-aprile-2018/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-canto-27-marzo-2018-29-marzo-2018/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-trombone-26-marzo-2018-27-marzo-2018/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-chitarra-10-marzo-2018-26-maggio-2018/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-assieme-fiati-02-marzo-2018-04-marzo-2018/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-musica-dinsieme-per-ottoni-25-febbraio-2018-01-marzo-2018/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-clarinetto-15-febbraio-2018/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-tromba-31-maggio-2017/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-trombone-29-maggio-2017/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-tromba-29-maggio-2017/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-bassotuba-29-maggio-2017/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-corno-19-maggio-2017-19-maggio-2017/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-fisarmonica-01-aprile-2017/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-chitarra-01-aprile-2017/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-trombone-22-marzo-2017/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-clarinetto-18-marzo-2017/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-tromba-06-febbraio-2017-07-febbraio-2017/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-chitarra-20-gennaio-2017/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-ottoni-17-dicembre-2016-20-dicembre-2016/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-saxofono-07-dicembre-2016/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-le-percussioni-in-orchestra-25-ottobre-2016-27-ottobre-2016/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-chitarra-10-giugno-2016/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-canto-05-maggio-2016/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-clarinetto-dal-memet-al-glicibarifono-seconda-parte-29-aprile-2016/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-chitarra-16-aprile-2016/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-ottoni-16-febbraio-2016-24-maggio-2016/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-corno/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/masterclass-di-sassofono-29-aprile-2020-30-aprile-2020/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/riduzione-30-su-quote-di-frequenza-aa-2020-2021-e-iscrizioni-agli-esami-di-diploma-accademico-i-e-ii-livello-aa-2019-2020/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consaosta.it/bando-per-borse-di-diritto-allo-studio/",
+      "source_domain": "consaosta.it",
+      "source_names": [
+        "Conservatoire de la Vallée d’Aoste"
+      ],
+      "regions": [
+        "Valle d'Aosta"
+      ],
+      "first_discovered_at": "2026-12-03T22:48:54+01:00",
+      "last_seen_at": "2026-12-03T22:48:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
     {
       "url": "https://www.boccherini.it/betsabea-faccini-vince-linternational-music-competition-di-cortemilia/",
       "source_domain": "boccherini.it",
@@ -1820,6 +3193,25 @@
   ],
   "runs": [
     {
+      "started_at": "2026-12-03T22:48:54+01:00",
+      "sources_available": 87,
+      "sources_checked": 4,
+      "domains_checked": [
+        "consalerno.it",
+        "consaosta.it",
+        "consaq.it",
+        "consba.it"
+      ],
+      "sitemaps_found": 1,
+      "rss_feeds_found": 0,
+      "candidate_pages_seen": 80,
+      "errors": [
+        "URLError: <urlopen error [Errno -2] Name or service not known>",
+        "TimeoutError: The read operation timed out"
+      ],
+      "blocked_or_unavailable": 2
+    },
+    {
       "started_at": "2026-12-03T22:46:13+01:00",
       "sources_available": 87,
       "sources_checked": 4,
@@ -1839,7 +3231,7 @@
       "blocked_or_unavailable": 0
     }
   ],
-  "updated_at": "2026-12-03T22:46:33+01:00",
+  "updated_at": "2026-12-03T22:49:16+01:00",
   "source_count": 87,
-  "next_source_index": 4
+  "next_source_index": 8
 }

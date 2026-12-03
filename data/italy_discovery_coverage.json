@@ -1,27 +1,27 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T22:47:11+01:00",
+  "generated_at": "2026-12-03T22:49:45+01:00",
   "measurement_note": "Inventory and discovery diagnostics only. Seed counts are not the total number of Italian organizations; located leads are not verified opportunities; unverified location does not mean the lead is irrelevant.",
   "national_summary": {
     "regions_tracked": 20,
     "regions_with_mur_seed": 20,
     "regions_with_music_network_seed": 20,
     "mur_institution_seeds": 72,
-    "music_network_seeds": 293,
-    "aiam_member_seeds": 274,
+    "music_network_seeds": 286,
+    "aiam_member_seeds": 267,
     "agis_atit_seeds": 15,
     "confederazione_lirica_seeds": 5,
     "official_website_seeds": 15,
-    "official_sites_discovered": 4,
-    "official_sites_checked": 4,
-    "official_sitemaps_found": 2,
+    "official_sites_discovered": 8,
+    "official_sites_checked": 8,
+    "official_sitemaps_found": 3,
     "official_rss_feeds_found": 0,
-    "official_candidate_pages": 106,
-    "official_source_errors": 2,
-    "unique_discovery_leads": 578,
-    "leads_with_resolved_region": 220,
-    "leads_with_unverified_region": 358,
-    "distinct_publisher_domains_in_leads": 177,
+    "official_candidate_pages": 186,
+    "official_source_errors": 4,
+    "unique_discovery_leads": 593,
+    "leads_with_resolved_region": 228,
+    "leads_with_unverified_region": 365,
+    "distinct_publisher_domains_in_leads": 182,
     "top_publisher_domains": [
       {
         "domain": "instagram.com",
@@ -72,6 +72,10 @@
         "lead_count": 9
       },
       {
+        "domain": "giornaledellamusica.it",
+        "lead_count": 6
+      },
+      {
         "domain": "conservatoriodimonopoli.org",
         "lead_count": 6
       },
@@ -80,7 +84,7 @@
         "lead_count": 6
       },
       {
-        "domain": "giornaledellamusica.it",
+        "domain": "conservatoriocagliari.it",
         "lead_count": 5
       },
       {
@@ -98,21 +102,17 @@
       {
         "domain": "attoricasting.it",
         "lead_count": 4
-      },
-      {
-        "domain": "provincia.le.it",
-        "lead_count": 4
       }
     ],
     "review_status_counts": {
-      "pending_source_verification": 578
+      "pending_source_verification": 593
     },
     "publication_status_counts": {
-      "not_publishable": 578
+      "not_publishable": 593
     },
     "source_freshness_counts": {
-      "recent": 258,
-      "stale": 320
+      "recent": 272,
+      "stale": 321
     }
   },
   "regions": [
@@ -167,8 +167,8 @@
     {
       "region": "Campania",
       "mur_institution_seeds": 4,
-      "music_network_seeds": 23,
-      "aiam_member_seeds": 23,
+      "music_network_seeds": 22,
+      "aiam_member_seeds": 22,
       "agis_atit_seeds": 0,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 0,
@@ -183,8 +183,8 @@
     {
       "region": "Emilia-Romagna",
       "mur_institution_seeds": 8,
-      "music_network_seeds": 36,
-      "aiam_member_seeds": 30,
+      "music_network_seeds": 31,
+      "aiam_member_seeds": 25,
       "agis_atit_seeds": 4,
       "confederazione_lirica_seeds": 2,
       "official_website_seeds": 4,
@@ -192,9 +192,9 @@
       "official_sitemaps_found": 0,
       "official_rss_feeds_found": 0,
       "official_candidate_pages": 0,
-      "located_discovery_leads": 25,
-      "institutional_reference_leads": 18,
-      "opportunity_candidate_leads": 7
+      "located_discovery_leads": 31,
+      "institutional_reference_leads": 23,
+      "opportunity_candidate_leads": 8
     },
     {
       "region": "Friuli-Venezia Giulia",
@@ -215,8 +215,8 @@
     {
       "region": "Lazio",
       "mur_institution_seeds": 3,
-      "music_network_seeds": 29,
-      "aiam_member_seeds": 29,
+      "music_network_seeds": 28,
+      "aiam_member_seeds": 28,
       "agis_atit_seeds": 0,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 0,
@@ -316,7 +316,7 @@
       "agis_atit_seeds": 0,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 0,
-      "official_sites_monitored": 0,
+      "official_sites_monitored": 1,
       "official_sitemaps_found": 0,
       "official_rss_feeds_found": 0,
       "official_candidate_pages": 0,
@@ -336,8 +336,8 @@
       "official_sitemaps_found": 0,
       "official_rss_feeds_found": 0,
       "official_candidate_pages": 0,
-      "located_discovery_leads": 0,
-      "institutional_reference_leads": 0,
+      "located_discovery_leads": 2,
+      "institutional_reference_leads": 2,
       "opportunity_candidate_leads": 0
     },
     {
@@ -412,10 +412,10 @@
       "agis_atit_seeds": 0,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 0,
-      "official_sites_monitored": 0,
-      "official_sitemaps_found": 0,
+      "official_sites_monitored": 1,
+      "official_sitemaps_found": 1,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 0,
+      "official_candidate_pages": 80,
       "located_discovery_leads": 0,
       "institutional_reference_leads": 0,
       "opportunity_candidate_leads": 0
