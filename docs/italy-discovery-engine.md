@@ -100,3 +100,11 @@ The discovery workflow now builds `data/italy_discovery_coverage.json` after eac
 The report deliberately does not convert seed counts into a percentage of all Italian organizations, nor does it call located search leads verified opportunities. A region with a seed is not necessarily fully monitored, and a lead with an unverified location is not necessarily irrelevant. The snapshot is a measurement baseline for future source discovery and monitoring, not a completeness certificate.
 
 The workflow runs the two dependency-free regression suites for the Italian vocal discovery parser and coverage report. It does not run the entire repository test suite in this workflow because unrelated test modules require optional packages (including lxml and Scrapling) that are not installed in this lightweight job.
+
+## AIAM directory expansion
+
+The workflow refreshes `data/italian_music_network_seeds.json` from the public AIAM member directory before each discovery cycle. The parser is deliberately dependency-free (Python standard library), checks that a substantial directory was parsed before replacing the inventory, normalizes regional names, merges with the curated Confederazione Italiana per la Lirica entries, and preserves existing query progress. It does not assign official websites or claim that all members are vocal organizations.
+
+AIAM membership figures differ across the association's current public pages and older AGIS/AIAM materials (the current AIAM "Chi siamo" page reports 255 members; the current member directory is the operational roster). Therefore the workflow does not hardcode a historic total. Every member is a potential discovery lead only; the vocal query terms and opportunity filters remain mandatory before a result can enter the candidate queue.
+
+The music-network batch has increased from 4 to 10 organizations per run. At three scheduled runs per day, the refreshed roster is progressively queried rather than fully queried in a single expensive run. This increases discovery breadth while keeping the request load bounded.
