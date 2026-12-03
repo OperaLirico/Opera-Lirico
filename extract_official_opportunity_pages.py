@@ -85,6 +85,8 @@ class PageParser(HTMLParser):
         self.skip_depth = 0
         self.content_depth = 0
         self.tag_stack: list[tuple[str, bool, bool]] = []
+        self.anchor_stack: list[dict] = []
+        self.links: list[dict] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         tag = tag.lower()
@@ -98,6 +100,12 @@ class PageParser(HTMLParser):
             self.skip_depth += 1
         if is_content:
             self.content_depth += 1
+        if tag == "a":
+            self.anchor_stack.append({
+                "href": values.get("href", ""),
+                "title": values.get("title", ""),
+                "text": [],
+            })
         if tag == "title":
             self.in_title = True
         if tag in {"h1", "h2"}:
@@ -107,6 +115,11 @@ class PageParser(HTMLParser):
 
     def handle_endtag(self, tag: str) -> None:
         tag = tag.lower()
+        if tag == "a" and self.anchor_stack:
+            anchor = self.anchor_stack.pop()
+            anchor["text"] = clean_text(" ".join(anchor["text"]))
+            if anchor.get("href"):
+                self.links.append(anchor)
         if tag == "title":
             self.in_title = False
         if tag in {"h1", "h2"}:
@@ -125,6 +138,8 @@ class PageParser(HTMLParser):
         self.handle_endtag(tag)
 
     def handle_data(self, data: str) -> None:
+        for anchor in self.anchor_stack:
+            anchor["text"].append(data)
         if self.in_title:
             self.title_parts.append(data)
         if self.in_heading:
@@ -138,16 +153,32 @@ class PageParser(HTMLParser):
                 self.content_text_parts.append(data)
 
 
-def extract_html_page(html: str) -> dict:
+def extract_html_page(html: str, base_url: str = "") -> dict:
     parser = PageParser()
     parser.feed(html)
     content_text = parser.content_text_parts or parser.fallback_text_parts
     content_headings = parser.content_heading_parts or parser.fallback_heading_parts
+    base_host = (urllib.parse.urlsplit(base_url).hostname or "").casefold()
+    pdf_links: list[str] = []
+    for anchor in parser.links:
+        href = urllib.parse.urljoin(base_url, anchor["href"])
+        parts = urllib.parse.urlsplit(href)
+        anchor_label = " ".join((anchor.get("text", ""), anchor.get("title", "")))
+        is_pdf = bool(re.search(r"\\.pdf(?:$|[?#])", parts.path + ("?" + parts.query if parts.query else ""), re.I))
+        labelled_pdf = bool(re.search(r"\\bpdf\\b", anchor_label, re.I))
+        same_site = bool(parts.hostname) and (
+            parts.hostname.casefold() == base_host
+            or (base_host and parts.hostname.casefold().endswith("." + base_host))
+        )
+        if href.startswith(("http://", "https://")) and same_site and (is_pdf or labelled_pdf):
+            if href not in pdf_links:
+                pdf_links.append(href)
     return {
         "title": clean_text(" ".join(parser.title_parts))[:500],
         "heading": clean_text(" ".join(content_headings))[:500],
         "meta_description": clean_text(parser.meta_description)[:1000],
         "text": clean_text(" ".join(content_text))[:MAX_TEXT],
+        "pdf_links": pdf_links[:20],
     }
 
 
@@ -240,7 +271,7 @@ def page_text(body: bytes, content_type: str, url: str) -> tuple[dict, str]:
     charset_match = re.search(r"charset=([\w-]+)", content_type, re.I)
     encoding = charset_match.group(1) if charset_match else "utf-8"
     html = body.decode(encoding, errors="replace")
-    return extract_html_page(html), "html"
+    return extract_html_page(html, url), "html"
 
 
 def extraction_start_index(data: dict) -> int:
@@ -337,6 +368,7 @@ def run_extraction() -> dict:
                 "title": extracted["title"] or extracted["heading"],
                 "meta_description": extracted["meta_description"],
                 "content_excerpt": extracted["text"][:2500],
+                "pdf_links": extracted.get("pdf_links", []),
                 "content_sha256": sha256(body).hexdigest(),
                 **classification,
                 "review_status": "pending_source_verification",
@@ -346,6 +378,30 @@ def run_extraction() -> dict:
             time.sleep(DELAY)
 
     merged = merge_page_reviews(data.get("pages", []), incoming)
+    discovered_pdf_items = []
+    known_urls = {row.get("url") for row in endpoint_doc.get("items", [])}
+    for page in incoming:
+        if page.get("fetch_status") != "ok":
+            continue
+        for pdf_url in page.get("pdf_links", []):
+            if pdf_url in known_urls:
+                continue
+            known_urls.add(pdf_url)
+            discovered_pdf_items.append({
+                "url": pdf_url,
+                "source_domain": page.get("source_domain", ""),
+                "source_names": page.get("source_names", []),
+                "regions": page.get("regions", []),
+                "first_discovered_at": extracted_at,
+                "last_seen_at": extracted_at,
+                "evidence_type": "official_page_pdf_link",
+                "verification_status": "pending_official_page_review",
+                "publication_status": "not_publishable",
+            })
+    if discovered_pdf_items:
+        endpoint_doc["items"] = endpoint_doc.get("items", []) + discovered_pdf_items
+        endpoint_doc["updated_at"] = now_iso()
+        ENDPOINTS.write_text(json.dumps(endpoint_doc, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
     run = {
         "started_at": extracted_at,
         "candidate_pages_available": len(candidates),
@@ -354,6 +410,7 @@ def run_extraction() -> dict:
         "vocal_references": sum(row.get("classification") == "vocal_reference" for row in incoming),
         "pdf_pages": sum(row.get("extraction_status") == "pdf_text" for row in incoming),
         "fetch_errors": len(errors),
+        "pdf_links_discovered": len(discovered_pdf_items),
         "errors": errors[:30],
     }
     data.update({
