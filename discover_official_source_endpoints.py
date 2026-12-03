@@ -26,11 +26,11 @@ CONSERVATORY_FILE = ROOT / "data" / "italian_conservatory_seeds.json"
 NETWORK_FILE = ROOT / "data" / "italian_music_network_seeds.json"
 OUTPUT = ROOT / "data" / "italy_official_source_endpoints.json"
 USER_AGENT = "OperaLab-OfficialSourceMonitor/1.0"
-BATCH_SIZE = 8
-REQUEST_DELAY = 0.6
-TIMEOUT = 20
-MAX_SITEMAPS_PER_SOURCE = 3
-MAX_CHILD_SITEMAPS = 4
+BATCH_SIZE = 4
+REQUEST_DELAY = 0.3
+TIMEOUT = 8
+MAX_SITEMAPS_PER_SOURCE = 1
+MAX_CHILD_SITEMAPS = 2
 MAX_PAGES_PER_SOURCE = 80
 RELEVANT_URL_RE = re.compile(
     r"bando|audizion|audition|concorso|competition|master.?class|canto|vocal|"
@@ -193,9 +193,10 @@ def scan_source(source: dict, checked_at: str) -> dict:
         result["sitemap_status"] = "unavailable" if checked else "not_allowed"
 
     result["candidate_pages"] = relevant_pages(list(dict.fromkeys(discovered_urls)))
-    homepage_text, homepage_status, final_home = fetch_text(root)
-    if homepage_status == 200 and homepage_text:
-        result["rss_feeds"] = parse_rss_links(homepage_text, final_home)
+    if result["sitemap_status"] != "found":
+        homepage_text, homepage_status, final_home = fetch_text(root)
+        if homepage_status == 200 and homepage_text:
+            result["rss_feeds"] = parse_rss_links(homepage_text, final_home)
     result["candidate_page_count"] = len(result["candidate_pages"])
     return result
 
