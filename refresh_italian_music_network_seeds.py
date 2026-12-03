@@ -116,9 +116,22 @@ def parse_aiam_directory(html: str) -> list[dict]:
     return members
 
 
+def is_plausible_member_name(value: str) -> bool:
+    name = re.sub(r"\s+", " ", value or "").strip()
+    if len(name) < 3 or len(name) > 160 or "@" in name:
+        return False
+    if re.search(r"\b\d+\s+(?:east|west|north|south|street|road|avenue|via|viale|piazza)\b", name, re.I):
+        return False
+    if name.casefold() in {"contact address", "general inquiries", "social media"}:
+        return False
+    return True
+
+
 def merge_members(existing: list[dict], discovered: list[dict]) -> list[dict]:
     merged: dict[tuple[str, str], dict] = {}
     for row in existing:
+        if not is_plausible_member_name(row.get("name", "")):
+            continue
         key = (re.sub(r"\W+", "", row.get("name", "").casefold()), row.get("region", ""))
         if key[0]:
             item = dict(row)
