@@ -3,6 +3,8 @@ name: Italy-wide vocal discovery
 on:
   pull_request:
     paths:
+      - "discover_italian_vocal_web.py"
+      - "tests/test_italian_vocal_discovery.py"
       - ".github/workflows/italy-vocal-discovery.yml"
   push:
     branches: [main]
@@ -19,7 +21,7 @@ permissions:
 
 concurrency:
   group: italy-wide-vocal-discovery
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   discover:
@@ -37,6 +39,7 @@ jobs:
       - name: Search public web indexes across Italy
         run: python discover_italian_vocal_web.py
       - name: Save discovery leads without touching publication data
+        if: github.event_name != 'pull_request'
         shell: bash
         run: |
           set -euo pipefail
