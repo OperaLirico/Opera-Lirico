@@ -1,17 +1,21 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T20:10:19+01:00",
+  "generated_at": "2026-12-03T22:42:41+01:00",
   "measurement_note": "Inventory and discovery diagnostics only. Seed counts are not the total number of Italian organizations; located leads are not verified opportunities; unverified location does not mean the lead is irrelevant.",
   "national_summary": {
     "regions_tracked": 20,
     "regions_with_mur_seed": 20,
-    "regions_with_music_network_seed": 11,
+    "regions_with_music_network_seed": 20,
     "mur_institution_seeds": 72,
-    "music_network_seeds": 30,
-    "unique_discovery_leads": 557,
-    "leads_with_resolved_region": 212,
-    "leads_with_unverified_region": 345,
-    "distinct_publisher_domains_in_leads": 169,
+    "music_network_seeds": 293,
+    "aiam_member_seeds": 274,
+    "agis_atit_seeds": 15,
+    "confederazione_lirica_seeds": 5,
+    "official_website_seeds": 15,
+    "unique_discovery_leads": 565,
+    "leads_with_resolved_region": 218,
+    "leads_with_unverified_region": 347,
+    "distinct_publisher_domains_in_leads": 174,
     "top_publisher_domains": [
       {
         "domain": "instagram.com",
@@ -95,13 +99,13 @@
       }
     ],
     "review_status_counts": {
-      "pending_source_verification": 557
+      "pending_source_verification": 565
     },
     "publication_status_counts": {
-      "not_publishable": 557
+      "not_publishable": 565
     },
     "source_freshness_counts": {
-      "recent": 237,
+      "recent": 245,
       "stale": 320
     }
   },
@@ -109,7 +113,11 @@
     {
       "region": "Abruzzo",
       "mur_institution_seeds": 3,
-      "music_network_seeds": 1,
+      "music_network_seeds": 11,
+      "aiam_member_seeds": 11,
+      "agis_atit_seeds": 0,
+      "confederazione_lirica_seeds": 0,
+      "official_website_seeds": 0,
       "located_discovery_leads": 13,
       "institutional_reference_leads": 11,
       "opportunity_candidate_leads": 2
@@ -117,7 +125,11 @@
     {
       "region": "Basilicata",
       "mur_institution_seeds": 2,
-      "music_network_seeds": 0,
+      "music_network_seeds": 4,
+      "aiam_member_seeds": 4,
+      "agis_atit_seeds": 0,
+      "confederazione_lirica_seeds": 0,
+      "official_website_seeds": 0,
       "located_discovery_leads": 23,
       "institutional_reference_leads": 13,
       "opportunity_candidate_leads": 10
@@ -125,7 +137,11 @@
     {
       "region": "Calabria",
       "mur_institution_seeds": 4,
-      "music_network_seeds": 1,
+      "music_network_seeds": 6,
+      "aiam_member_seeds": 6,
+      "agis_atit_seeds": 0,
+      "confederazione_lirica_seeds": 0,
+      "official_website_seeds": 0,
       "located_discovery_leads": 33,
       "institutional_reference_leads": 26,
       "opportunity_candidate_leads": 7
@@ -133,15 +149,23 @@
     {
       "region": "Campania",
       "mur_institution_seeds": 4,
-      "music_network_seeds": 5,
-      "located_discovery_leads": 46,
-      "institutional_reference_leads": 33,
+      "music_network_seeds": 23,
+      "aiam_member_seeds": 23,
+      "agis_atit_seeds": 0,
+      "confederazione_lirica_seeds": 0,
+      "official_website_seeds": 0,
+      "located_discovery_leads": 47,
+      "institutional_reference_leads": 34,
       "opportunity_candidate_leads": 13
     },
     {
       "region": "Emilia-Romagna",
       "mur_institution_seeds": 8,
-      "music_network_seeds": 4,
+      "music_network_seeds": 36,
+      "aiam_member_seeds": 30,
+      "agis_atit_seeds": 4,
+      "confederazione_lirica_seeds": 2,
+      "official_website_seeds": 4,
       "located_discovery_leads": 25,
       "institutional_reference_leads": 18,
       "opportunity_candidate_leads": 7
@@ -149,7 +173,11 @@
     {
       "region": "Friuli-Venezia Giulia",
       "mur_institution_seeds": 2,
-      "music_network_seeds": 0,
+      "music_network_seeds": 15,
+      "aiam_member_seeds": 15,
+      "agis_atit_seeds": 0,
+      "confederazione_lirica_seeds": 0,
+      "official_website_seeds": 0,
       "located_discovery_leads": 7,
       "institutional_reference_leads": 6,
       "opportunity_candidate_leads": 1
@@ -157,7 +185,11 @@
     {
       "region": "Lazio",
       "mur_institution_seeds": 3,
-      "music_network_seeds": 4,
+      "music_network_seeds": 29,
+      "aiam_member_seeds": 29,
+      "agis_atit_seeds": 0,
+      "confederazione_lirica_seeds": 0,
+      "official_website_seeds": 0,
       "located_discovery_leads": 12,
       "institutional_reference_leads": 6,
       "opportunity_candidate_leads": 6
@@ -165,7 +197,11 @@
     {
       "region": "Liguria",
       "mur_institution_seeds": 2,
-      "music_network_seeds": 0,
+      "music_network_seeds": 7,
+      "aiam_member_seeds": 6,
+      "agis_atit_seeds": 1,
+      "confederazione_lirica_seeds": 0,
+      "official_website_seeds": 1,
       "located_discovery_leads": 0,
       "institutional_reference_leads": 0,
       "opportunity_candidate_leads": 0
@@ -173,7 +209,11 @@
     {
       "region": "Lombardia",
       "mur_institution_seeds": 8,
-      "music_network_seeds": 2,
+      "music_network_seeds": 30,
+      "aiam_member_seeds": 26,
+      "agis_atit_seeds": 3,
+      "confederazione_lirica_seeds": 1,
+      "official_website_seeds": 3,
       "located_discovery_leads": 7,
       "institutional_reference_leads": 3,
       "opportunity_candidate_leads": 4
@@ -181,7 +221,11 @@
     {
       "region": "Marche",
       "mur_institution_seeds": 2,
-      "music_network_seeds": 0,
+      "music_network_seeds": 4,
+      "aiam_member_seeds": 4,
+      "agis_atit_seeds": 0,
+      "confederazione_lirica_seeds": 0,
+      "official_website_seeds": 0,
       "located_discovery_leads": 5,
       "institutional_reference_leads": 1,
       "opportunity_candidate_leads": 4
@@ -189,7 +233,11 @@
     {
       "region": "Molise",
       "mur_institution_seeds": 1,
-      "music_network_seeds": 0,
+      "music_network_seeds": 2,
+      "aiam_member_seeds": 2,
+      "agis_atit_seeds": 0,
+      "confederazione_lirica_seeds": 0,
+      "official_website_seeds": 0,
       "located_discovery_leads": 3,
       "institutional_reference_leads": 3,
       "opportunity_candidate_leads": 0
@@ -197,15 +245,23 @@
     {
       "region": "Piemonte",
       "mur_institution_seeds": 4,
-      "music_network_seeds": 2,
-      "located_discovery_leads": 10,
-      "institutional_reference_leads": 2,
-      "opportunity_candidate_leads": 8
+      "music_network_seeds": 19,
+      "aiam_member_seeds": 18,
+      "agis_atit_seeds": 1,
+      "confederazione_lirica_seeds": 0,
+      "official_website_seeds": 1,
+      "located_discovery_leads": 15,
+      "institutional_reference_leads": 6,
+      "opportunity_candidate_leads": 9
     },
     {
       "region": "Puglia",
       "mur_institution_seeds": 5,
-      "music_network_seeds": 0,
+      "music_network_seeds": 15,
+      "aiam_member_seeds": 15,
+      "agis_atit_seeds": 0,
+      "confederazione_lirica_seeds": 0,
+      "official_website_seeds": 0,
       "located_discovery_leads": 7,
       "institutional_reference_leads": 1,
       "opportunity_candidate_leads": 6
@@ -213,7 +269,11 @@
     {
       "region": "Sardegna",
       "mur_institution_seeds": 2,
-      "music_network_seeds": 0,
+      "music_network_seeds": 8,
+      "aiam_member_seeds": 7,
+      "agis_atit_seeds": 1,
+      "confederazione_lirica_seeds": 0,
+      "official_website_seeds": 1,
       "located_discovery_leads": 0,
       "institutional_reference_leads": 0,
       "opportunity_candidate_leads": 0
@@ -221,7 +281,11 @@
     {
       "region": "Sicilia",
       "mur_institution_seeds": 6,
-      "music_network_seeds": 6,
+      "music_network_seeds": 29,
+      "aiam_member_seeds": 29,
+      "agis_atit_seeds": 1,
+      "confederazione_lirica_seeds": 0,
+      "official_website_seeds": 1,
       "located_discovery_leads": 9,
       "institutional_reference_leads": 2,
       "opportunity_candidate_leads": 7
@@ -229,7 +293,11 @@
     {
       "region": "Toscana",
       "mur_institution_seeds": 4,
-      "music_network_seeds": 3,
+      "music_network_seeds": 22,
+      "aiam_member_seeds": 20,
+      "agis_atit_seeds": 1,
+      "confederazione_lirica_seeds": 1,
+      "official_website_seeds": 1,
       "located_discovery_leads": 5,
       "institutional_reference_leads": 2,
       "opportunity_candidate_leads": 3
@@ -237,7 +305,11 @@
     {
       "region": "Trentino-Alto Adige",
       "mur_institution_seeds": 2,
-      "music_network_seeds": 0,
+      "music_network_seeds": 6,
+      "aiam_member_seeds": 5,
+      "agis_atit_seeds": 1,
+      "confederazione_lirica_seeds": 0,
+      "official_website_seeds": 1,
       "located_discovery_leads": 1,
       "institutional_reference_leads": 0,
       "opportunity_candidate_leads": 1
@@ -246,6 +318,10 @@
       "region": "Umbria",
       "mur_institution_seeds": 2,
       "music_network_seeds": 1,
+      "aiam_member_seeds": 1,
+      "agis_atit_seeds": 0,
+      "confederazione_lirica_seeds": 0,
+      "official_website_seeds": 0,
       "located_discovery_leads": 3,
       "institutional_reference_leads": 1,
       "opportunity_candidate_leads": 2
@@ -253,7 +329,11 @@
     {
       "region": "Valle d'Aosta",
       "mur_institution_seeds": 1,
-      "music_network_seeds": 0,
+      "music_network_seeds": 2,
+      "aiam_member_seeds": 2,
+      "agis_atit_seeds": 0,
+      "confederazione_lirica_seeds": 0,
+      "official_website_seeds": 0,
       "located_discovery_leads": 0,
       "institutional_reference_leads": 0,
       "opportunity_candidate_leads": 0
@@ -261,7 +341,11 @@
     {
       "region": "Veneto",
       "mur_institution_seeds": 7,
-      "music_network_seeds": 1,
+      "music_network_seeds": 24,
+      "aiam_member_seeds": 21,
+      "agis_atit_seeds": 2,
+      "confederazione_lirica_seeds": 1,
+      "official_website_seeds": 2,
       "located_discovery_leads": 3,
       "institutional_reference_leads": 0,
       "opportunity_candidate_leads": 3

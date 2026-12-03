@@ -1,313 +1,799 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "source_name": "AIAM – Associazione Italiana Attività Musicali; Confederazione Italiana per la Lirica",
   "source_urls": [
     "https://www.agisweb.it/associazioni/",
     "https://www.aiam-musica.it/soci-elenco",
     "https://www.confederazioneperlalirica.it/associati/"
   ],
-  "notes": "Curated subset of member organizations with plausible opera, vocal, academy, festival or performing-arts relevance. Membership is a discovery lead, not proof that the organization offers singer opportunities. Names and regions are taken from the two association directories; query results still require official-source verification. AGIS ATIT traditional opera theatres have been added as a separately attributed source network; source membership is a discovery lead, not evidence of a current opportunity.",
-  "organization_count": 45,
+  "notes": "AIAM member entries are refreshed from its public directory. The directory's membership total changes over time; do not hardcode a historic count. The existing curated Confederazione Italiana per la Lirica and AGIS ATIT entries are retained. Multiple directory memberships are preserved. Membership is only a source-discovery lead, not proof of singer-specific opportunities.",
+  "organization_count": 293,
   "organizations": [
     {
-      "name": "Accademia Musicale Chigiana",
-      "region": "Toscana",
-      "city": "Siena",
+      "name": "Amici della Musica Fedele Fenaroli",
+      "region": "Abruzzo",
+      "city": "Lanciano",
       "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     },
     {
-      "name": "AMA Calabria",
-      "region": "Calabria",
-      "city": "Lamezia Terme",
+      "name": "Associazione Luzmek",
+      "region": "Abruzzo",
+      "city": "Canzano",
       "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     },
     {
-      "name": "Associazione Opera",
-      "region": "Sicilia",
-      "city": "Siracusa",
+      "name": "Camerata Musicale Sulmonese",
+      "region": "Abruzzo",
+      "city": "Sulmona",
       "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     },
     {
-      "name": "Coro Lirico Siciliano",
-      "region": "Sicilia",
-      "city": "Barcellona Pozzo di Gotto",
+      "name": "Ente Manifestazioni Pescaresi",
+      "region": "Abruzzo",
+      "city": "Pescara",
       "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
-    },
-    {
-      "name": "Europa InCanto",
-      "region": "Lazio",
-      "city": "Roma",
-      "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
-    },
-    {
-      "name": "Festival Barocco Alessandro Stradella",
-      "region": "Lazio",
-      "city": "Nepi",
-      "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
-    },
-    {
-      "name": "Festival delle Nazioni",
-      "region": "Umbria",
-      "city": "Città di Castello",
-      "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     },
     {
       "name": "Guardiagrele Opera",
       "region": "Abruzzo",
       "city": "Guardiagrele",
       "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
     },
     {
-      "name": "Konzert Opera Florence",
-      "region": "Toscana",
-      "city": "Firenze",
+      "name": "Harmonia Novissima",
+      "region": "Abruzzo",
+      "city": "Avezzano",
       "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     },
     {
-      "name": "La Cantoria",
-      "region": "Lazio",
-      "city": "Roma",
+      "name": "Orchestra da camera “Benedetto Marcello”",
+      "region": "Abruzzo",
+      "city": "Teramo",
       "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     },
     {
-      "name": "La Lira di Orfeo",
-      "region": "Lombardia",
-      "city": "Lodi",
+      "name": "Società Aquilana dei Concerti Bonaventura Barattelli",
+      "region": "Abruzzo",
+      "city": "L’Aquila",
       "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     },
     {
-      "name": "Fondazione Teatro Carlo Coccia",
-      "region": "Piemonte",
-      "city": "Novara",
+      "name": "Società del Teatro e della Musica Luigi Barbara",
+      "region": "Abruzzo",
+      "city": "Pescara",
       "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     },
     {
-      "name": "Fondazione Teatro Rossini",
-      "region": "Emilia-Romagna",
-      "city": "Lugo",
+      "name": "Società del Teatro e della Musica Primo Riccitelli",
+      "region": "Abruzzo",
+      "city": "Teramo",
       "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     },
     {
-      "name": "Fondazione Pietà de Turchini",
+      "name": "Solisti Aquilani",
+      "region": "Abruzzo",
+      "city": "L’Aquila",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Accademia Ducale Centro Studi Musicali",
+      "region": "Basilicata",
+      "city": "Pietragalla",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione R. D’Ambrosio",
+      "region": "Basilicata",
+      "city": "Matera",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Centro di Divulgazione Musicale “Prof. Ruggero Rizzitelli” ETS",
+      "region": "Basilicata",
+      "city": "Avigliano",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "M.A.T.È. e Solisti Lucani ETS",
+      "region": "Basilicata",
+      "city": "Matera",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Accademia Senocrito",
+      "region": "Calabria",
+      "city": "Gerace",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "AMA Calabria",
+      "region": "Calabria",
+      "city": "Lamezia Terme",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
+    },
+    {
+      "name": "Associazione Maurizio Quintieri",
+      "region": "Calabria",
+      "city": "Rende",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Cosenza Autentica APS",
+      "region": "Calabria",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Società Beethoven ACAM",
+      "region": "Calabria",
+      "city": "Crotone",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Traiectoriae",
+      "region": "Calabria",
+      "city": "Reggio Calabria",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Accademia di Santa Sofia",
       "region": "Campania",
-      "city": "Napoli",
+      "city": "Benevento",
       "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     },
     {
-      "name": "Fondazione Accademia Perosi",
-      "region": "Piemonte",
-      "city": "Biella",
+      "name": "Accademia Musicale “Jacopo Napoli”",
+      "region": "Campania",
+      "city": "Cava de’ Tirreni",
       "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
-    },
-    {
-      "name": "Fondazione Accademia Incontri con il Maestro",
-      "region": "Emilia-Romagna",
-      "city": "Imola",
-      "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     },
     {
       "name": "Associazione Alessandro Scarlatti",
       "region": "Campania",
       "city": "Napoli",
       "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
     },
     {
-      "name": "Associazione Musicale Vincenzo Bellini",
-      "region": "Sicilia",
-      "city": "Messina",
+      "name": "Associazione Anna Jervolino",
+      "region": "Campania",
+      "city": "Caserta",
       "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Domenico Scarlatti",
+      "region": "Campania",
+      "city": "Napoli",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Flautisti Italiani",
+      "region": "Campania",
+      "city": "Baronissi",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Franco Caracciolo ETS",
+      "region": "Campania",
+      "city": "Montecorvino Pugliano",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Igor Stravinsky",
+      "region": "Campania",
+      "city": "Avellino",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Napoli Capitale Europea della Musica",
+      "region": "Campania",
+      "city": "",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
     },
     {
       "name": "Associazione Zenit 2000",
       "region": "Campania",
       "city": "Avellino",
       "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
     },
     {
-      "name": "Associazione Siciliana Amici della Musica",
-      "region": "Sicilia",
-      "city": "Palermo",
+      "name": "Biogem",
+      "region": "Campania",
+      "city": "Ariano Irpino",
       "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Collegium Philarmonicum",
+      "region": "Campania",
+      "city": "Bacoli",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "CTA Salerno",
+      "region": "Campania",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Dissonanzen",
+      "region": "Campania",
+      "city": "Napoli",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Ensemble Mercadante",
+      "region": "Campania",
+      "city": "Napoli",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione Franco Michele Napolitano",
+      "region": "Campania",
+      "city": "Napoli",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione Pietà de Turchini",
+      "region": "Campania",
+      "city": "Napoli",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": []
+    },
+    {
+      "name": "Fondazione Pietà de’ Turchini",
+      "region": "Campania",
+      "city": "Napoli",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Il Canto di Virgilio",
+      "region": "Campania",
+      "city": "Giugliano in Campania",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     },
     {
       "name": "Maggio della Musica",
       "region": "Campania",
       "city": "Napoli",
       "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
     },
     {
-      "name": "Musicaimmagine",
-      "region": "Lazio",
-      "city": "Roma",
+      "name": "Nuova Orchestra Alessandro Scarlatti",
+      "region": "Campania",
+      "city": "Napoli",
       "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     },
     {
-      "name": "Fondazione Verona per l'Arena",
-      "region": "Veneto",
-      "city": "Verona",
-      "directory": "Confederazione Lirica",
-      "discovery_status": "seeded_not_yet_queried"
+      "name": "Orchestra da Camera di Caserta",
+      "region": "Campania",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Orchestra Filarmonica di Benevento",
+      "region": "Campania",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "36 East 20th Street",
+      "region": "Emilia-Romagna",
+      "city": "6th Floo",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Accademia Bizantina Orchestra",
+      "region": "Emilia-Romagna",
+      "city": "Ravenna",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "aiam-musica@pec.it",
+      "region": "Emilia-Romagna",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     },
     {
       "name": "Amici dei Teatri Modenesi",
       "region": "Emilia-Romagna",
       "city": "Modena",
       "directory": "Confederazione Lirica",
-      "discovery_status": "seeded_not_yet_queried"
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "Confederazione Lirica"
+      ],
+      "source_directory_urls": []
     },
     {
-      "name": "Fondazione Milano per la Scala",
-      "region": "Lombardia",
-      "city": "Milano",
-      "directory": "Confederazione Lirica",
-      "discovery_status": "seeded_not_yet_queried"
+      "name": "Associazione Angelo Mariani",
+      "region": "Emilia-Romagna",
+      "city": "Ravenna",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     },
     {
-      "name": "Amici del Teatro del Maggio Musicale Fiorentino",
-      "region": "Toscana",
-      "city": "Firenze",
-      "directory": "Confederazione Lirica",
-      "discovery_status": "seeded_not_yet_queried"
+      "name": "Bologna Festival",
+      "region": "Emilia-Romagna",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "borgholm@qodeinteractive.com",
+      "region": "Emilia-Romagna",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     },
     {
       "name": "Convivio Musicale Guastallese",
       "region": "Emilia-Romagna",
       "city": "Guastalla",
       "directory": "Confederazione Lirica",
-      "discovery_status": "seeded_not_yet_queried"
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "Confederazione Lirica"
+      ],
+      "source_directory_urls": []
     },
     {
-      "name": "Associazione Napoli Capitale Europea della Musica",
-      "region": "Campania",
-      "city": "Napoli",
-      "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
-    },
-    {
-      "name": "Festival Internazionale del Val di Noto Magie Barocche",
-      "region": "Sicilia",
-      "city": "Catania",
-      "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
-    },
-    {
-      "name": "Filarmonica Laudamo",
-      "region": "Sicilia",
-      "city": "Messina",
-      "directory": "AIAM",
-      "discovery_status": "seeded_not_yet_queried"
-    },
-    {
-      "name": "Fondazione Teatro Donizetti",
-      "region": "Lombardia",
-      "city": "Bergamo",
-      "directory": "AGIS_ATIT",
-      "source_directory_url": "https://www.agisweb.it/associazioni/",
-      "official_website": "https://www.teatrodonizetti.it/",
-      "discovery_status": "seeded_not_yet_queried"
-    },
-    {
-      "name": "Fondazione Haydn di Bolzano e Trento",
-      "region": "Trentino-Alto Adige",
-      "city": "Bolzano",
-      "directory": "AGIS_ATIT",
-      "source_directory_url": "https://www.agisweb.it/associazioni/",
-      "official_website": "https://www.haydn.it/",
-      "discovery_status": "seeded_not_yet_queried"
-    },
-    {
-      "name": "Fondazione Teatro Grande",
-      "region": "Lombardia",
-      "city": "Brescia",
-      "directory": "AGIS_ATIT",
-      "source_directory_url": "https://www.agisweb.it/associazioni/",
-      "official_website": "https://www.teatrogrande.it/",
-      "discovery_status": "seeded_not_yet_queried"
-    },
-    {
-      "name": "Teatro Massimo Bellini",
-      "region": "Sicilia",
-      "city": "Catania",
-      "directory": "AGIS_ATIT",
-      "source_directory_url": "https://www.agisweb.it/associazioni/",
-      "official_website": "https://www.teatromassimobellini.it/",
-      "discovery_status": "seeded_not_yet_queried"
-    },
-    {
-      "name": "Fondazione Teatro Coccia",
-      "region": "Piemonte",
-      "city": "Novara",
-      "directory": "AGIS_ATIT",
-      "source_directory_url": "https://www.agisweb.it/associazioni/",
-      "official_website": "https://www.fondazioneteatrococcia.it/",
-      "discovery_status": "seeded_not_yet_queried"
-    },
-    {
-      "name": "Fondazione Teatro Regio di Parma",
-      "region": "Emilia-Romagna",
-      "city": "Parma",
-      "directory": "AGIS_ATIT",
-      "source_directory_url": "https://www.agisweb.it/associazioni/",
-      "official_website": "https://www.teatroregioparma.it/",
-      "discovery_status": "seeded_not_yet_queried"
-    },
-    {
-      "name": "Fondazione Teatro Fraschini",
-      "region": "Lombardia",
-      "city": "Pavia",
-      "directory": "AGIS_ATIT",
-      "source_directory_url": "https://www.agisweb.it/associazioni/",
-      "official_website": "https://www.teatrofraschini.it/",
-      "discovery_status": "seeded_not_yet_queried"
-    },
-    {
-      "name": "Fondazione Teatro Municipale di Piacenza",
-      "region": "Emilia-Romagna",
-      "city": "Piacenza",
-      "directory": "AGIS_ATIT",
-      "source_directory_url": "https://www.agisweb.it/associazioni/",
-      "official_website": "https://www.teatrimunicipalipiacenza.it/",
-      "discovery_status": "seeded_not_yet_queried"
-    },
-    {
-      "name": "Fondazione Teatro di Pisa",
-      "region": "Toscana",
-      "city": "Pisa",
-      "directory": "AGIS_ATIT",
-      "source_directory_url": "https://www.agisweb.it/associazioni/",
-      "official_website": "https://www.teatrodipisa.pi.it/",
-      "discovery_status": "seeded_not_yet_queried"
-    },
-    {
-      "name": "Fondazione Teatro Dante Alighieri",
+      "name": "Emilia Romagna Concerti",
       "region": "Emilia-Romagna",
       "city": "Ravenna",
-      "directory": "AGIS_ATIT",
-      "source_directory_url": "https://www.agisweb.it/associazioni/",
-      "official_website": "https://www.ravennafestival.org/",
-      "discovery_status": "seeded_not_yet_queried"
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Emilia Romagna Festival",
+      "region": "Emilia-Romagna",
+      "city": "Imola",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione Accademia Incontri con il Maestro",
+      "region": "Emilia-Romagna",
+      "city": "Imola",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": []
+    },
+    {
+      "name": "Fondazione Accademia “Incontri con il Maestro”",
+      "region": "Emilia-Romagna",
+      "city": "Imola",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione Entroterre",
+      "region": "Emilia-Romagna",
+      "city": "Bologna",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     },
     {
       "name": "Fondazione I Teatri",
@@ -316,25 +802,965 @@
       "directory": "AGIS_ATIT",
       "source_directory_url": "https://www.agisweb.it/associazioni/",
       "official_website": "https://www.iteatri.re.it/",
-      "discovery_status": "seeded_not_yet_queried"
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AGIS_ATIT"
+      ],
+      "source_directory_urls": [
+        "https://www.agisweb.it/associazioni/"
+      ]
     },
     {
-      "name": "Teatro Sociale di Rovigo",
-      "region": "Veneto",
-      "city": "Rovigo",
+      "name": "Fondazione Teatro Dante Alighieri",
+      "region": "Emilia-Romagna",
+      "city": "Ravenna",
       "directory": "AGIS_ATIT",
       "source_directory_url": "https://www.agisweb.it/associazioni/",
-      "official_website": "https://www.comune.rovigo.it/teatrosociale",
-      "discovery_status": "seeded_not_yet_queried"
+      "official_website": "https://www.ravennafestival.org/",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AGIS_ATIT"
+      ],
+      "source_directory_urls": [
+        "https://www.agisweb.it/associazioni/"
+      ]
     },
     {
-      "name": "Ente Concerti Marialisa De Carolis",
-      "region": "Sardegna",
-      "city": "Sassari",
+      "name": "Fondazione Teatro Municipale di Piacenza",
+      "region": "Emilia-Romagna",
+      "city": "Piacenza",
       "directory": "AGIS_ATIT",
       "source_directory_url": "https://www.agisweb.it/associazioni/",
-      "official_website": "https://www.marialisadecarolis.it/",
-      "discovery_status": "seeded_not_yet_queried"
+      "official_website": "https://www.teatrimunicipalipiacenza.it/",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AGIS_ATIT"
+      ],
+      "source_directory_urls": [
+        "https://www.agisweb.it/associazioni/"
+      ]
+    },
+    {
+      "name": "Fondazione Teatro Regio di Parma",
+      "region": "Emilia-Romagna",
+      "city": "Parma",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.teatroregioparma.it/",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AGIS_ATIT"
+      ],
+      "source_directory_urls": [
+        "https://www.agisweb.it/associazioni/"
+      ]
+    },
+    {
+      "name": "Fondazione Teatro Rossini",
+      "region": "Emilia-Romagna",
+      "city": "Lugo",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
+    },
+    {
+      "name": "ForlìMusica",
+      "region": "Emilia-Romagna",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Gestisci opzioni",
+      "region": "Emilia-Romagna",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Gestisci servizi",
+      "region": "Emilia-Romagna",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Gestisci {vendor_count} fornitori",
+      "region": "Emilia-Romagna",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Icarus Ensemble",
+      "region": "Emilia-Romagna",
+      "city": "Reggio Emilia",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "info@aiam-musica.it",
+      "region": "Emilia-Romagna",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Jazz Network",
+      "region": "Emilia-Romagna",
+      "city": "Ravenna",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "La Corelli",
+      "region": "Emilia-Romagna",
+      "city": "Ravenna",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Musica Insieme",
+      "region": "Emilia-Romagna",
+      "city": "Bologna",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Orchestra Fondazione Luciano Pavarotti",
+      "region": "Emilia-Romagna",
+      "city": "Modena",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Orchestra Senzaspine",
+      "region": "Emilia-Romagna",
+      "city": "Bologna",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Orchestra Sinfonica d’Este",
+      "region": "Emilia-Romagna",
+      "city": "Ferrara",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Per saperne di più su questi scopi",
+      "region": "Emilia-Romagna",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Personalizza consenso",
+      "region": "Emilia-Romagna",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Società dei Concerti di Parma",
+      "region": "Emilia-Romagna",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Via della Giuliana",
+      "region": "Emilia-Romagna",
+      "city": "32 \n00195 Roma",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Young Musicians European Orchestra",
+      "region": "Emilia-Romagna",
+      "city": "Ravenna",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "{title}",
+      "region": "Emilia-Romagna",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Accademia di Studi Pianistici “Antonio Ricci”",
+      "region": "Friuli-Venezia Giulia",
+      "city": "Udine",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Accademia d’Archi G. G. Arrigoni",
+      "region": "Friuli-Venezia Giulia",
+      "city": "San Vito al Tagliamento",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amici della Musica di Udine",
+      "region": "Friuli-Venezia Giulia",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amici della Musica Salvador Gandino APS",
+      "region": "Friuli-Venezia Giulia",
+      "city": "Porcia",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Barocco Europeo",
+      "region": "Friuli-Venezia Giulia",
+      "city": "Sacile",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Chamber Music",
+      "region": "Friuli-Venezia Giulia",
+      "city": "Trieste",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione Luigi Bon ets",
+      "region": "Friuli-Venezia Giulia",
+      "city": "Colugna di Tavagnacco",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia",
+      "region": "Friuli-Venezia Giulia",
+      "city": "Palmanova",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Italian Accordion Culture",
+      "region": "Friuli-Venezia Giulia",
+      "city": "Foligno",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Mittelfest",
+      "region": "Friuli-Venezia Giulia",
+      "city": "Cividale del Friuli",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Nuova Orchestra da Camera Ferruccio Busoni",
+      "region": "Friuli-Venezia Giulia",
+      "city": "Trieste",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Orchestra Giovanile Filarmonici Friulani",
+      "region": "Friuli-Venezia Giulia",
+      "city": "Gemona del Friuli",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Società dei Concerti di Trieste",
+      "region": "Friuli-Venezia Giulia",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Teatro Comunale di Monfalcone",
+      "region": "Friuli-Venezia Giulia",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Umbria",
+      "region": "Friuli-Venezia Giulia",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Accademia Filarmonica Europea",
+      "region": "Lazio",
+      "city": "Albano Laziale",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Antecedente Stagione Concertistica",
+      "region": "Lazio",
+      "city": "Roma",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Diaphonia",
+      "region": "Lazio",
+      "city": "Roma",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Fryderyk Chopin",
+      "region": "Lazio",
+      "city": "Roma",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Musicale Ernico Simbruina",
+      "region": "Lazio",
+      "city": "Affile",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Musicale Muzio Clementi",
+      "region": "Lazio",
+      "city": "Roma",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Campus Internazionale di Musica",
+      "region": "Lazio",
+      "city": "Latina",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "CIDIM Comitato Nazionale Italiano Musica",
+      "region": "Lazio",
+      "city": "Roma",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "COOP Art",
+      "region": "Lazio",
+      "city": "Roma",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Ensemble Mare Nostrum",
+      "region": "Lazio",
+      "city": "Roma",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Europa InCanto",
+      "region": "Lazio",
+      "city": "Roma",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
+    },
+    {
+      "name": "Fabrica Harmonica",
+      "region": "Lazio",
+      "city": "Terni",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Festina Lente",
+      "region": "Lazio",
+      "city": "Roma",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Festival Barocco Alessandro Stradella",
+      "region": "Lazio",
+      "city": "Nepi",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": []
+    },
+    {
+      "name": "Festival Barocco “Alessandro Stradella”",
+      "region": "Lazio",
+      "city": "Nepi",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Festival delle Nazioni",
+      "region": "Lazio",
+      "city": "Città di Castello",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione Cardinale “Domenico Bartolucci”",
+      "region": "Lazio",
+      "city": "Roma",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione di Partecipazione Umbria Jazz",
+      "region": "Lazio",
+      "city": "Perugia",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "I concerti del parco",
+      "region": "Lazio",
+      "city": "Roma",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "I Filarmonici di Roma",
+      "region": "Lazio",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "La Cantoria",
+      "region": "Lazio",
+      "city": "Roma",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
+    },
+    {
+      "name": "Musicaimmagine",
+      "region": "Lazio",
+      "city": "Roma",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
+    },
+    {
+      "name": "Nogravity",
+      "region": "Lazio",
+      "city": "Roma",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Nuova Consonanza",
+      "region": "Lazio",
+      "city": "Roma",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Orchestra Filarmonica Vittorio Calamani",
+      "region": "Lazio",
+      "city": "Terni",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Orchestra giovanile Fontane di Roma",
+      "region": "Lazio",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Roma Tre Orchestra",
+      "region": "Lazio",
+      "city": "Roma",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Sagra Musicale Umbra",
+      "region": "Lazio",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Umbria",
+      "region": "Lazio",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Felice Romani",
+      "region": "Liguria",
+      "city": "Moneglia",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Pasquale Anfossi",
+      "region": "Liguria",
+      "city": "Genova",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     },
     {
       "name": "Associazione Teatro dell'Opera Giocosa",
@@ -343,7 +1769,2290 @@
       "directory": "AGIS_ATIT",
       "source_directory_url": "https://www.agisweb.it/associazioni/",
       "official_website": "https://www.operagiocosa.it/",
-      "discovery_status": "seeded_not_yet_queried"
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AGIS_ATIT"
+      ],
+      "source_directory_urls": [
+        "https://www.agisweb.it/associazioni/"
+      ]
+    },
+    {
+      "name": "Collegium Pro Musica",
+      "region": "Liguria",
+      "city": "Genova",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Giovine Orchestra Genovese",
+      "region": "Liguria",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Rapallo Musica",
+      "region": "Liguria",
+      "city": "Rapallo",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Società dei Concerti",
+      "region": "Liguria",
+      "city": "La Spezia",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amadeus Arte",
+      "region": "Lombardia",
+      "city": "Pavia",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amici della Musica di Monza",
+      "region": "Lombardia",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "APROM",
+      "region": "Lombardia",
+      "city": "Brescia",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Ars Aeterna",
+      "region": "Lombardia",
+      "city": "Tremezzina",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Ettore Pozzoli",
+      "region": "Lombardia",
+      "city": "Seregno",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Gasparo da Salò",
+      "region": "Lombardia",
+      "city": "Brescia",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Bazzini Consort",
+      "region": "Lombardia",
+      "city": "Brescia",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Comitato Amur",
+      "region": "Lombardia",
+      "city": "Milano",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Early Music Italia",
+      "region": "Lombardia",
+      "city": "Seregno",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Festival Pianistico Internazionale di Brescia e Bergamo",
+      "region": "Lombardia",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione LaFil",
+      "region": "Lombardia",
+      "city": "Milano",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione Milano per la Scala",
+      "region": "Lombardia",
+      "city": "Milano",
+      "directory": "Confederazione Lirica",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "Confederazione Lirica"
+      ],
+      "source_directory_urls": []
+    },
+    {
+      "name": "Fondazione Società del Quartetto di Milano ETS",
+      "region": "Lombardia",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione Teatro Donizetti",
+      "region": "Lombardia",
+      "city": "Bergamo",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.teatrodonizetti.it/",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AGIS_ATIT"
+      ],
+      "source_directory_urls": [
+        "https://www.agisweb.it/associazioni/"
+      ]
+    },
+    {
+      "name": "Fondazione Teatro Fraschini",
+      "region": "Lombardia",
+      "city": "Pavia",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.teatrofraschini.it/",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AGIS_ATIT"
+      ],
+      "source_directory_urls": [
+        "https://www.agisweb.it/associazioni/"
+      ]
+    },
+    {
+      "name": "Fondazione Teatro Grande",
+      "region": "Lombardia",
+      "city": "Brescia",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.teatrogrande.it/",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AGIS_ATIT"
+      ],
+      "source_directory_urls": [
+        "https://www.agisweb.it/associazioni/"
+      ]
+    },
+    {
+      "name": "GhislieriMusica",
+      "region": "Lombardia",
+      "city": "Pavia",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Gioventù Musicale d’Italia",
+      "region": "Lombardia",
+      "city": "Milano",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "La Lira di Orfeo",
+      "region": "Lombardia",
+      "city": "Lodi",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
+    },
+    {
+      "name": "La Società dei Concerti",
+      "region": "Lombardia",
+      "city": "Milano",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Le Altre Note",
+      "region": "Lombardia",
+      "city": "Bormio",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Orchestra da Camera Canova",
+      "region": "Lombardia",
+      "city": "Varese",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Orchestra da Camera di Mantova",
+      "region": "Lombardia",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Orchestra Filarmonica Italiana",
+      "region": "Lombardia",
+      "city": "Rovato",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Orchestra Sinfonica e Coro Sinfonico Giuseppe Verdi di Milano",
+      "region": "Lombardia",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "ProMusica",
+      "region": "Lombardia",
+      "city": "Seregno",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Serate Musicali",
+      "region": "Lombardia",
+      "city": "Cosio Valtellino",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Settimane Barocche di Brescia",
+      "region": "Lombardia",
+      "city": "Botticino",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "SIMC",
+      "region": "Lombardia",
+      "city": "Desenzano del Garda",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Società della Musica",
+      "region": "Lombardia",
+      "city": "Mantova",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amici della Musica Guido Michelli",
+      "region": "Marche",
+      "city": "Ancona",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione LeMuse",
+      "region": "Marche",
+      "city": "Ostra Vetere",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Ente Concerti",
+      "region": "Marche",
+      "city": "Pesaro",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Marche Musica",
+      "region": "Marche",
+      "city": "Ponzano di Fermo",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amici della Musica Walter De Angelis",
+      "region": "Molise",
+      "city": "Campobasso",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "OndeSerene",
+      "region": "Molise",
+      "city": "Termoli",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Academia Montis Regalis",
+      "region": "Piemonte",
+      "city": "Mondovì",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Accademia di Musica",
+      "region": "Piemonte",
+      "city": "Pinerolo",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amici della Musica",
+      "region": "Piemonte",
+      "city": "Savigliano",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amici della Musica Vittorio Cocito",
+      "region": "Piemonte",
+      "city": "Novara",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Camerata Ducale",
+      "region": "Piemonte",
+      "city": "Vercelli",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Concorso Internazionale di Chitarra “Michele Pittaluga”",
+      "region": "Piemonte",
+      "city": "Alessandria",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione Accademia Perosi",
+      "region": "Piemonte",
+      "city": "Biella",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
+    },
+    {
+      "name": "Fondazione Fossano Musica",
+      "region": "Piemonte",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione Teatro Carlo Coccia",
+      "region": "Piemonte",
+      "city": "Novara",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": []
+    },
+    {
+      "name": "Fondazione Teatro Carlo Coccia di Novara",
+      "region": "Piemonte",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione Teatro Coccia",
+      "region": "Piemonte",
+      "city": "Novara",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.fondazioneteatrococcia.it/",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AGIS_ATIT"
+      ],
+      "source_directory_urls": [
+        "https://www.agisweb.it/associazioni/"
+      ]
+    },
+    {
+      "name": "Fondazione Unione Musicale",
+      "region": "Piemonte",
+      "city": "Torino",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "I Musici di Santa Pelagia",
+      "region": "Piemonte",
+      "city": "Torino",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Incontri Musicali Internazionali",
+      "region": "Piemonte",
+      "city": "Alba",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Lingotto Musica",
+      "region": "Piemonte",
+      "city": "Torino",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Musicaviva",
+      "region": "Piemonte",
+      "city": "Torino",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Nuova Antidogma Musica",
+      "region": "Piemonte",
+      "city": "Torino",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Orchestra Filarmonica",
+      "region": "Piemonte",
+      "city": "Torino",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Società del Quartetto",
+      "region": "Piemonte",
+      "city": "Vercelli",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amici della Musica Arcangelo Speranza",
+      "region": "Puglia",
+      "city": "Taranto",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amici della Musica di San Severo",
+      "region": "Puglia",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amici della Musica “Mauro Giuliani”",
+      "region": "Puglia",
+      "city": "Barletta",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Auditorium",
+      "region": "Puglia",
+      "city": "Castellana Grotte",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Cultura e Musica “G. Curci”",
+      "region": "Puglia",
+      "city": "Barletta",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Giovanni Colafemmina",
+      "region": "Puglia",
+      "city": "Acquaviva della Fonti",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Giovanni Padovano",
+      "region": "Puglia",
+      "city": "Mola di Bari",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione “W. A. Mozart” Aps",
+      "region": "Puglia",
+      "city": "Tricare",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Camerata Musicale Salentina",
+      "region": "Puglia",
+      "city": "Lecce",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Hermes ETS",
+      "region": "Puglia",
+      "city": "Trani",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Labs Molfetta",
+      "region": "Puglia",
+      "city": "Brindisi",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Orchestra Filarmonica Pugliese",
+      "region": "Puglia",
+      "city": "Molfetta",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Orchestra sinfonica di Lecce e del Salento OLES",
+      "region": "Puglia",
+      "city": "Lecce",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "OrchestrAcademy",
+      "region": "Puglia",
+      "city": "Monopoli",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Soundiff",
+      "region": "Puglia",
+      "city": "Barletta",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Accademia Musicale Bernardo De Muro",
+      "region": "Sardegna",
+      "city": "Tempio Pausania",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Arte in Musica",
+      "region": "Sardegna",
+      "city": "Alghero",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Amici della Musica di Cagliari",
+      "region": "Sardegna",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Anton Stadler",
+      "region": "Sardegna",
+      "city": "Iglesias",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Blue Notes Orchestra",
+      "region": "Sardegna",
+      "city": "Sassari",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Ellipsis",
+      "region": "Sardegna",
+      "city": "Sassari",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Ente Concerti Marialisa De Carolis",
+      "region": "Sardegna",
+      "city": "Sassari",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.marialisadecarolis.it/",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AGIS_ATIT"
+      ],
+      "source_directory_urls": [
+        "https://www.agisweb.it/associazioni/"
+      ]
+    },
+    {
+      "name": "Ente Musicale di Ozieri",
+      "region": "Sardegna",
+      "city": "Sassari",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Accademia Filarmonica",
+      "region": "Sicilia",
+      "city": "Messina",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Agricantus",
+      "region": "Sicilia",
+      "city": "Palermo",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amici della Musica",
+      "region": "Sicilia",
+      "city": "Mazara del Vallo",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amici della Musica di Cefalù",
+      "region": "Sicilia",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amici della Musica di Foligno",
+      "region": "Sicilia",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Ars Nova",
+      "region": "Sicilia",
+      "city": "Palermo",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Amici della Musica di Trapani",
+      "region": "Sicilia",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Concerti Città di Noto",
+      "region": "Sicilia",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Kandinskij",
+      "region": "Sicilia",
+      "city": "Palermo",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Luogocomune",
+      "region": "Sicilia",
+      "city": "Giarre",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Musicale Etnea",
+      "region": "Sicilia",
+      "city": "Catania",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Musicale Vincenzo Bellini",
+      "region": "Sicilia",
+      "city": "Messina",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
+    },
+    {
+      "name": "Associazione Musicamente",
+      "region": "Sicilia",
+      "city": "Palermo",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Opera",
+      "region": "Sicilia",
+      "city": "Siracusa",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
+    },
+    {
+      "name": "Associazione Siciliana Amici della Musica",
+      "region": "Sicilia",
+      "city": "Palermo",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
+    },
+    {
+      "name": "Coro Lirico Siciliano",
+      "region": "Sicilia",
+      "city": "Barcellona Pozzo di Gotto",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
+    },
+    {
+      "name": "Curva Minore",
+      "region": "Sicilia",
+      "city": "Palermo",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Festival Internazionale del Val di Noto Magie Barocche",
+      "region": "Sicilia",
+      "city": "Catania",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
+    },
+    {
+      "name": "Filarmonica Laudamo",
+      "region": "Sicilia",
+      "city": "Messina",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
+    },
+    {
+      "name": "Filarmonica Umbra",
+      "region": "Sicilia",
+      "city": "Terni",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione The Brass Group",
+      "region": "Sicilia",
+      "city": "Palermo",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Musikante",
+      "region": "Sicilia",
+      "city": "Gravina di Catania",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Naxos in Musica",
+      "region": "Sicilia",
+      "city": "Giardini Naxos",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Orchestra Barocca Siciliana",
+      "region": "Sicilia",
+      "city": "Siracusa",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Orchestra da Camera di Messina",
+      "region": "Sicilia",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Teatro Massimo Bellini",
+      "region": "Sicilia",
+      "city": "Catania",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "official_website": "https://www.teatromassimobellini.it/",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AGIS_ATIT",
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.agisweb.it/associazioni/",
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Trapani Classica",
+      "region": "Sicilia",
+      "city": "Trapani",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Umbria",
+      "region": "Sicilia",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "UmbriaEnsemble",
+      "region": "Sicilia",
+      "city": "Perugia",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Accademia Musicale Chigiana",
+      "region": "Toscana",
+      "city": "Siena",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
+    },
+    {
+      "name": "Amici del Teatro del Maggio Musicale Fiorentino",
+      "region": "Toscana",
+      "city": "Firenze",
+      "directory": "Confederazione Lirica",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "Confederazione Lirica"
+      ],
+      "source_directory_urls": []
+    },
+    {
+      "name": "Amici della Musica di Livorno",
+      "region": "Toscana",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amici della Musica di Tavarnelle",
+      "region": "Toscana",
+      "city": "Val di Pesa",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amici della Musica Firenze",
+      "region": "Toscana",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Massarosa ETS",
+      "region": "Toscana",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Musicale Lucchese",
+      "region": "Toscana",
+      "city": "Lucca",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Camerata Strumentale Città di Prato",
+      "region": "Toscana",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Filharmonie",
+      "region": "Toscana",
+      "city": "Firenze",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione Guido d’Arezzo",
+      "region": "Toscana",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione Teatro di Pisa",
+      "region": "Toscana",
+      "city": "Pisa",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.teatrodipisa.pi.it/",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AGIS_ATIT"
+      ],
+      "source_directory_urls": [
+        "https://www.agisweb.it/associazioni/"
+      ]
+    },
+    {
+      "name": "Gruppo Aperto Musica Oggi",
+      "region": "Toscana",
+      "city": "Firenze",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Konzert Opera Florence",
+      "region": "Toscana",
+      "city": "Firenze",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ],
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco"
+    },
+    {
+      "name": "Le 7 Note",
+      "region": "Toscana",
+      "city": "Arezzo",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "L’Homme Armé",
+      "region": "Toscana",
+      "city": "Firenze",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Orchestra da Camera Fiorentina",
+      "region": "Toscana",
+      "city": "Firenze",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Orchestra Giovanile Toscana",
+      "region": "Toscana",
+      "city": "Lucca",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Scuola di Musica di Fiesole",
+      "region": "Toscana",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Suoni Riflessi",
+      "region": "Toscana",
+      "city": "Bagno a Ripoli",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Umbria",
+      "region": "Toscana",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Virtuoso & Belcanto",
+      "region": "Toscana",
+      "city": "Lucca",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Visioninmusica",
+      "region": "Toscana",
+      "city": "Terni",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Euregio Klassika",
+      "region": "Trentino-Alto Adige",
+      "city": "Trento",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Filarmonica di Rovereto",
+      "region": "Trentino-Alto Adige",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione Busoni-Mahler",
+      "region": "Trentino-Alto Adige",
+      "city": "Bolzano",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione Haydn di Bolzano e Trento",
+      "region": "Trentino-Alto Adige",
+      "city": "Bolzano",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.haydn.it/",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AGIS_ATIT"
+      ],
+      "source_directory_urls": [
+        "https://www.agisweb.it/associazioni/"
+      ]
+    },
+    {
+      "name": "Società Filarmonica di Trento",
+      "region": "Trentino-Alto Adige",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Transart",
+      "region": "Trentino-Alto Adige",
+      "city": "Bolzano",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Festival delle Nazioni",
+      "region": "Umbria",
+      "city": "Città di Castello",
+      "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": []
+    },
+    {
+      "name": "Amici della Musica di Gressoney",
+      "region": "Valle d'Aosta",
+      "city": "Aosta",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Musica&Muse",
+      "region": "Valle d'Aosta",
+      "city": "Aosta",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amici della Musica di Mestre ETS",
+      "region": "Veneto",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amici della Musica di Padova",
+      "region": "Veneto",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amici della Musica di Perugia",
+      "region": "Veneto",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Amici della Musica di Verona",
+      "region": "Veneto",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Archivio Musicale Guido Alberto Fano",
+      "region": "Veneto",
+      "city": "Venezia",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Asolo Musica",
+      "region": "Veneto",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Associazione Bartolomeo Cristofori",
+      "region": "Veneto",
+      "city": "Padova",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Barco Teatro",
+      "region": "Veneto",
+      "city": "Padova",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Centro d’Arte dell’Università di Padova",
+      "region": "Veneto",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Circolo Culturale Bellunese",
+      "region": "Veneto",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione Musicale Omizzolo Peruzzi",
+      "region": "Veneto",
+      "city": "Padova",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione Musicale Santa Cecilia",
+      "region": "Veneto",
+      "city": "Portogruaro",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Fondazione Verona per l'Arena",
+      "region": "Veneto",
+      "city": "Verona",
+      "directory": "Confederazione Lirica",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "Confederazione Lirica"
+      ],
+      "source_directory_urls": []
+    },
+    {
+      "name": "I Filarmonici Veneti",
+      "region": "Veneto",
+      "city": "Arquà Polesine",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "I Mastri Musici",
+      "region": "Veneto",
+      "city": "Piegaro",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "I Virtuosi Italiani",
+      "region": "Veneto",
+      "city": "San Martino Buon Albergo",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Liszt 2011",
+      "region": "Veneto",
+      "city": "Negrar di Valpolicella",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Musikàmera",
+      "region": "Veneto",
+      "city": "Venezia",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Orchestra del Teatro Olimpico di Vicenza",
+      "region": "Veneto",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Settimane Musicali al Teatro Olimpico",
+      "region": "Veneto",
+      "city": "Vicenza",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
+      "name": "Società del Quartetto di Vicenza",
+      "region": "Veneto",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     },
     {
       "name": "Teatro Comunale Mario del Monaco",
@@ -352,7 +4061,42 @@
       "directory": "AGIS_ATIT",
       "source_directory_url": "https://www.agisweb.it/associazioni/",
       "official_website": "https://www.teatrostabileveneto.it/teatro-del-monaco-treviso",
-      "discovery_status": "seeded_not_yet_queried"
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AGIS_ATIT"
+      ],
+      "source_directory_urls": [
+        "https://www.agisweb.it/associazioni/"
+      ]
+    },
+    {
+      "name": "Teatro Sociale di Rovigo",
+      "region": "Veneto",
+      "city": "Rovigo",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.comune.rovigo.it/teatrosociale",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AGIS_ATIT"
+      ],
+      "source_directory_urls": [
+        "https://www.agisweb.it/associazioni/"
+      ]
+    },
+    {
+      "name": "Umbria",
+      "region": "Veneto",
+      "city": "",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
     }
   ]
 }
