@@ -19,6 +19,17 @@ class OfficialPageExtractionTests(unittest.TestCase):
         self.assertNotIn("ignore this script", page["text"])
         self.assertNotIn("Menu", page["text"])
 
+    def test_extracts_same_site_pdf_links_but_not_external_or_image_assets(self):
+        html = """
+        <html><body><main>
+          <a href="/files/bando-canto-2027.pdf">Scarica il bando PDF</a>
+          <a href="https://other.example/files/rules.pdf">Regolamento PDF</a>
+          <a href="/uploads/masterclass-canto.jpg">Locandina</a>
+        </main></body></html>
+        """
+        page = extract_html_page(html, "https://www.example.it/news/audizioni")
+        self.assertEqual(page["pdf_links"], ["https://www.example.it/files/bando-canto-2027.pdf"])
+
     def test_prefers_main_article_and_excludes_sidebar_noise(self):
         html = """
         <html><body>
