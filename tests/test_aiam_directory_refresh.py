@@ -21,6 +21,10 @@ class AiamDirectoryRefreshTests(unittest.TestCase):
         self.assertTrue(any(row["region"] == "Emilia-Romagna" for row in rows))
         self.assertTrue(any(row["region"] == "Valle d'Aosta" for row in rows))
 
+    def test_refuses_partial_or_changed_directory_markup(self):
+        with self.assertRaises(ValueError):
+            parse_aiam_directory("<a>Piemonte</a><a>One Member, Torino</a>")
+
     def test_merge_retains_curated_sources_and_review_progress(self):
         existing = [
             {"name": "Konzert Opera Florence", "region": "Toscana", "city": "Firenze",
