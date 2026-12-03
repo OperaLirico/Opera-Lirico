@@ -40,10 +40,17 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path) 
         institutions = [row for row in conservatories if row.get("region") == region]
         network_orgs = [row for row in organizations if row.get("region") == region]
         located_leads = [row for row in leads if row.get("region") == region]
+        def has_directory(row: dict, directory: str) -> bool:
+            return directory in (row.get("directories") or [row.get("directory")])
+
         region_rows.append({
             "region": region,
             "mur_institution_seeds": len(institutions),
             "music_network_seeds": len(network_orgs),
+            "aiam_member_seeds": sum(has_directory(row, "AIAM") for row in network_orgs),
+            "agis_atit_seeds": sum(has_directory(row, "AGIS_ATIT") for row in network_orgs),
+            "confederazione_lirica_seeds": sum(has_directory(row, "Confederazione Lirica") for row in network_orgs),
+            "official_website_seeds": sum(bool(row.get("official_website")) for row in network_orgs),
             "located_discovery_leads": len(located_leads),
             "institutional_reference_leads": sum(row.get("category") == "institutional_vocal_reference" for row in located_leads),
             "opportunity_candidate_leads": sum(row.get("category") != "institutional_vocal_reference" for row in located_leads),
@@ -73,6 +80,10 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path) 
             "regions_with_music_network_seed": sum(row["music_network_seeds"] > 0 for row in region_rows),
             "mur_institution_seeds": len(conservatories),
             "music_network_seeds": len(organizations),
+            "aiam_member_seeds": sum("AIAM" in (row.get("directories") or [row.get("directory")]) for row in organizations),
+            "agis_atit_seeds": sum("AGIS_ATIT" in (row.get("directories") or [row.get("directory")]) for row in organizations),
+            "confederazione_lirica_seeds": sum("Confederazione Lirica" in (row.get("directories") or [row.get("directory")]) for row in organizations),
+            "official_website_seeds": sum(bool(row.get("official_website")) for row in organizations),
             "unique_discovery_leads": len(leads),
             "leads_with_resolved_region": located,
             "leads_with_unverified_region": len(leads) - located,
