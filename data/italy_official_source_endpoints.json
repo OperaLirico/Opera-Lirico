@@ -1251,9 +1251,1389 @@
       "scan_status": "ok",
       "errors": [],
       "candidate_page_count": 80
+    },
+    {
+      "domain": "conservatorio.udine.it",
+      "official_website": "https://www.conservatorio.udine.it/",
+      "source_names": [
+        "Conservatorio statale di musica di Udine “Jacopo Tomadini”"
+      ],
+      "regions": [
+        "Friuli-Venezia Giulia"
+      ],
+      "checked_at": "2026-12-03T23:00:06+01:00",
+      "scan_status": "error",
+      "errors": [
+        "TimeoutError: The read operation timed out"
+      ],
+      "candidate_pages": [],
+      "rss_feeds": [],
+      "sitemaps_checked": []
+    },
+    {
+      "domain": "conservatorioadria.it",
+      "official_website": "https://www.conservatorioadria.it/",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "checked_at": "2026-12-03T23:00:06+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "http://conservatorioadria.it/sitemap_index.xml",
+          "http_status": 200
+        },
+        {
+          "url": "http://conservatorioadria.it/post-sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "http://conservatorioadria.it/page-sitemap.xml",
+          "http_status": 200
+        }
+      ],
+      "sitemap_status": "found",
+      "rss_feeds": [],
+      "candidate_pages": [
+        "http://conservatorioadria.it/articoli/perfezionamento/corso-di-alto-perfezionamento-di-violoncello-2025/",
+        "http://conservatorioadria.it/wp-content/uploads/2025/08/Corso-di-Alto-Perfezionamento-di-violoncello-2025-Conservatorio-Adria.jpg",
+        "http://conservatorioadria.it/articoli/albo-oro-studenti/i-premio-xviii-concorso-pianistico-citta-di-riccione-ed-2021/",
+        "http://conservatorioadria.it/wp-content/uploads/2025/05/Gianluca-Bergamasco-vincitore-del-1-premio-Concorso-Pianistico-Citta-di-Riccione-2021-Conservatorio-di-Adria.png",
+        "http://conservatorioadria.it/articoli/perfezionamento/corso-di-alto-perfezionamento-di-clarinetto-2025/",
+        "http://conservatorioadria.it/wp-content/uploads/2025/08/Corso-alto-perfezionamento-clarinetto-2025-Conservatorio-Adria.jpg",
+        "http://conservatorioadria.it/articoli/laboratori-e-masterclass/2-3-e-4-settembre-2025-masterclass-di-storia-del-jazz/",
+        "http://conservatorioadria.it/wp-content/uploads/2025/08/Masterclass-Storia-del-Jazz_settembre-25-Conservatorio-Adria.jpg",
+        "http://conservatorioadria.it/articoli/laboratori-e-masterclass/laboratorio-di-improvvisazione-e-conduction/",
+        "http://conservatorioadria.it/wp-content/uploads/2025/08/masterclass-conduction-2025-Conservatorio-Adriapdf.jpg",
+        "http://conservatorioadria.it/articoli/laboratori-e-masterclass/16-e-23-aprile-2025-masterclass-pianistica-con-il-m-mauro-minguzzi/",
+        "http://conservatorioadria.it/wp-content/uploads/2025/08/Masterclass-pianistica-con-Mauro-Minguzzi_2025-Conservatorio-Adria.jpg",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/rinnovo-iscrizioni-a-a-2025-2026/",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/tutoraggio-ammissioni-e-rinnovo-iscrizioni-a-a-2025-2026/",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/esami-dammissione-a-a-2025-26/",
+        "http://conservatorioadria.it/articoli/laboratori-e-masterclass/2-3-e-4-ottobre-2025-masterclass-di-perfezionamento-pianistico/",
+        "http://conservatorioadria.it/wp-content/uploads/2025/09/Masterclass-Pianistica-RIVERA_page-0001-1.jpg",
+        "http://conservatorioadria.it/articoli/laboratori-e-masterclass/9-e-10-ottobre-2025-ogni-musicista-e-una-startup/",
+        "http://conservatorioadria.it/articoli/news-e-avvisi/riapertura-termini-esami-ammissione-per-a-a-2025-2026/",
+        "http://conservatorioadria.it/articoli/news-e-avvisi/calendario-esami-ammissione-a-a-2025-26/",
+        "http://conservatorioadria.it/articoli/news-erasmus/masterclass-del-prof-giacomo-bigoni-al-conservatorio-di-granada-dall11-al-13-novembre-2025/",
+        "http://conservatorioadria.it/articoli/news-erasmus/erasmus-bandi-di-selezione-per-borse-di-mobilita-2025/",
+        "http://conservatorioadria.it/articoli/news-erasmus/masterclass-di-musica-da-camera-della-prof-ssa-isenarda-de-napoli-presso-luniversita-bela-bartok-di-szeged-ungheria-dal-6-al-9-maggio-2024/",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/bando-sussidi-straordinari-a-a-2025-2026/",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/esercitazioni-corali-e-musica-dinsieme-vocale-e-repertorio-corale-a-a-2025-26-nomina-prof-ssa-dalessio-diana-ex-classe-prof-pavese/",
+        "http://conservatorioadria.it/articoli/news-e-avvisi/avviso-di-pubblicazione-bandi-di-selezione-per-borse-di-mobilita-erasmus-per-lanno-accademico-2026-2027/",
+        "http://conservatorioadria.it/articoli/news-erasmus/bando-di-selezione-per-borse-di-mobilita-erasmus/",
+        "http://conservatorioadria.it/articoli/news-e-avvisi/elenchi-idonei-ai-corsi-di-formazione-di-base-propedeutici-accademici-a-a-2025-2026/",
+        "http://conservatorioadria.it/wp-content/uploads/2025/09/Elenchi-ammissioni-a.a.-25-26.jpg",
+        "http://conservatorioadria.it/articoli/news-e-avvisi/elenchi-idonei-esami-dammissione-ai-corsi-di-formazione-di-base-propedeutici-accademici-a-a-2025-26/",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/iscrizione-esami-di-certificazione-sessione-speciale-a-a-2024-25-corsi-propedeutici-e-di-formazione-di-base/",
+        "http://conservatorioadria.it/wp-content/uploads/2025/12/ISCRIZIONE-ESAMI-SESSIONE-CERTIFICAZIONE-TEORIA.jpg",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/riapertura-corso-crescendo-dal-8-al-14-dicembre-2025/",
+        "http://conservatorioadria.it/articoli/news-e-avvisi/percorso-crescendo/",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/proroga-bando-150-ore-studenti/",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/bando-per-studenti-150-ore/",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/teoria-ritmica-e-percezione-musicale-cotp-06-e-canto-jazz-cfb-nomina-prof-ssa-eleonora-lana-sostituta-del-prof-giuseppe-rigliaco/",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/pratica-organistica-e-canto-gregoriano-codi-20-nomina-prof-barbetta/",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/musica-vocale-da-camera-codi-24-nomina-prof-ssa-zanetti/",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/bando-150-ore-convocazione-candidati-a-a-2025-2026/",
+        "http://conservatorioadria.it/articoli/laboratori-e-masterclass/laboratorio-ensemble-di-arpe/",
+        "http://conservatorioadria.it/articoli/laboratori-e-masterclass/masterclass-di-controfagotto-con-il-m-marion-reinhard/",
+        "http://conservatorioadria.it/wp-content/uploads/2026/02/Masterclass-di-controfagotto-2026.webp",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/il-conservatorio-di-adria-presenta-la-5a-edizione-del-bando-la-tua-idea/",
+        "http://conservatorioadria.it/articoli/news-erasmus/masterclass-con-m-carlos-bonell-e-concerto/",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/scadenza-seconda-rata-e-iscrizione-fuori-corso-2025-2026/",
+        "http://conservatorioadria.it/articoli/news-e-avvisi/iscrizione-certificazione-teoria-propedeutico-aa-2025-26/",
+        "http://conservatorioadria.it/wp-content/uploads/2026/04/ISCRIZIONE-ESAMI-SESSIONE-ESTIVA-CERTIFICAZIONE-TEORIA.jpg",
+        "http://conservatorioadria.it/articoli/news-erasmus/masterclass-del-prof-giovanni-hoffer-al-conservatorio-royal-de-mons/",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/avvio-lezioni-canto-moderno-jazz-cfb-e-crescendo-prof-ssa-caterina-comeglio/",
+        "http://conservatorioadria.it/articoli/news-erasmus/masterclass-e-concerto-pianistico-del-prof-denis-zardi-presso-il-conservatorio-statale-v-sarajishvili-di-tbilisi-georgia/",
+        "http://conservatorioadria.it/articoli/news-erasmus/masterclass-pianistica-con-il-m-michal-drewnowski/",
+        "http://conservatorioadria.it/wp-content/uploads/2026/04/Masterclass-Erasmus-13-16-maggio-2026.webp",
+        "http://conservatorioadria.it/articoli/news-e-avvisi/prova-attitudinale-ammissioni-a-a-2026-2027-convocazione-alunni-scuola-media-a-buzzolla/",
+        "http://conservatorioadria.it/articoli/news-erasmus/masterclass-erasmus-di-percussioni-con-il-m-manuel-campos-dal-esmae-di-porto/",
+        "http://conservatorioadria.it/wp-content/uploads/2026/05/Locandina-Masterclass-Erasmus-percussioni_page-0001.webp",
+        "http://conservatorioadria.it/articoli/news-e-avvisi/esami-dammissione-a-a-2026-27/",
+        "http://conservatorioadria.it/articoli/news-e-avvisi/iscrizione-esami-di-certificazione-teoria-sessione-estiva-a-a-2025-26-corsi-propedeutici-e-di-formazione-di-base/",
+        "http://conservatorioadria.it/wp-content/uploads/2026/06/ISCRIZIONE-ESAMI-SESSIONE-AUTUNNALE-CERTIFICAZIONE-TEORIA.jpg",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/bando-esu-mobilita-internazione-2025-2026/",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/tutoraggio-ammissioni-e-rinnovo-iscrizioni-a-a-2026-2027/",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/rinnovo-iscrizioni-a-a-2026-2027/",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/calendario-tutoraggio-ammissioni-e-rinnovo-iscrizioni-a-a-2026-2027/",
+        "http://conservatorioadria.it/articoli/comunicazioni-studenti/bando-borse-di-studio-e-alloggi-esu-2026-2027/",
+        "http://conservatorioadria.it/articoli/laboratori-e-masterclass/masterclass-di-storia-del-jazz-e-analisi-delle-forme-compositive-e-performative/",
+        "http://conservatorioadria.it/wp-content/uploads/2026/08/Masterclass-Storia-del-Jazz_page-0001.webp",
+        "http://conservatorioadria.it/articoli/news-erasmus/riapertura-termini-per-domande-di-partecipazione-bando-mobilita-erasmus-2/",
+        "http://conservatorioadria.it/articoli/news-e-avvisi/prova-lingua-italiana-ammissioni-2026-2027/",
+        "http://conservatorioadria.it/articoli/news-e-avvisi/borsa-di-dottorato-di-interesse-nazionale-artistic-research-on-musical-heritage/",
+        "http://conservatorioadria.it/articoli/news-e-avvisi/calendario-esami-ammissione-a-a-2026-27/",
+        "http://conservatorioadria.it/articoli/news-erasmus/graduatoria-per-borse-di-mobilita-erasmus-per-staff-per-docenza-e-per-formazione-a-a-2026-2027/",
+        "http://conservatorioadria.it/articoli/news-erasmus/masterclass-di-tromba-del-prof-pier-giorgio-ricci-presso-il-komitas-state-conservatory-di-yerevan-armenia/",
+        "http://conservatorioadria.it/wp-content/uploads/2026/10/Masterclass-di-tromba-scaled.jpg",
+        "http://conservatorioadria.it/articoli/news-erasmus/concerto-e-masterclass-dei-docenti-giacomo-bigoni-e-christian-el-khouri-a-tbilisi/",
+        "http://conservatorioadria.it/articoli/news-e-avvisi/bando-alloggi-le-casette-2026-2027-bando-per-assegnazione-alloggi-per-studenti-le-casette-indetto-dalla-fondazione-m-ferrante-e-rosita-mecenati/",
+        "http://conservatorioadria.it/articoli/news-e-avvisi/il-conservatorio-antonio-buzzolla-conferisce-la-laurea-magistrale-ad-honorem-in-canto-a-riccardo-zanellato/",
+        "http://conservatorioadria.it/articoli/news-e-avvisi/avviso-di-sorteggio-pubblico-dei-commissari-concorso-pubblico-a-tempo-indeterminato-docenti-di-prima-fascia-per-la-a-2026-2027-s-a-d-afam034-musica-da-camera-strumentale-e-vocale-profil/",
+        "http://conservatorioadria.it/articoli/news-e-avvisi/elenchi-idonei-esami-dammissione-ai-corsi-di-formazione-di-base-propedeutici-accademici-a-a-2026-2027/",
+        "http://conservatorioadria.it/articoli/news-e-avvisi/nomina-della-commissione-giudicatrice-per-il-concorso-pubblico-a-tempo-indeterminato-per-docenti-di-prima-fascia-per-la-a-2026-2027-s-a-d-afam034-musica-da-camera-strumentale-e-vocale-pro/",
+        "http://conservatorioadria.it/articoli/news-e-avvisi/nomina-della-commissione-giudicatrice-per-il-concorso-pubblico-a-tempo-indeterminato-per-docenti-di-prima-fascia-per-la-a-2026-2027-s-a-d-afam034-musica-da-camera-strumentale-e-vocale-pro-2/"
+      ],
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 80
+    },
+    {
+      "domain": "conservatoriocagliari.it",
+      "official_website": "https://www.conservatoriocagliari.it/",
+      "source_names": [
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "checked_at": "2026-12-03T23:00:06+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.conservatoriocagliari.it/sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.conservatoriocagliari.it/sitemap_index.xml",
+          "http_status": 200
+        }
+      ],
+      "sitemap_status": "unavailable",
+      "rss_feeds": [],
+      "candidate_pages": [],
+      "scan_status": "ok",
+      "errors": [
+        "sitemap_parse:ParseError:syntax error: line 1, column 0",
+        "sitemap_parse:ParseError:syntax error: line 1, column 0"
+      ],
+      "candidate_page_count": 0
+    },
+    {
+      "domain": "conservatoriocilea.it",
+      "official_website": "https://www.conservatoriocilea.it/",
+      "source_names": [
+        "Conservatorio statale di musica di Reggio Calabria “Francesco Cilea”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "checked_at": "2026-12-03T23:00:06+01:00",
+      "robots_status": "robots_unavailable_http_403",
+      "sitemaps_checked": [],
+      "sitemap_status": "not_checked",
+      "rss_feeds": [],
+      "candidate_pages": [],
+      "scan_status": "robots_unavailable",
+      "errors": []
     }
   ],
   "items": [
+    {
+      "url": "http://conservatorioadria.it/articoli/perfezionamento/corso-di-alto-perfezionamento-di-violoncello-2025/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/wp-content/uploads/2025/08/Corso-di-Alto-Perfezionamento-di-violoncello-2025-Conservatorio-Adria.jpg",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/albo-oro-studenti/i-premio-xviii-concorso-pianistico-citta-di-riccione-ed-2021/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/wp-content/uploads/2025/05/Gianluca-Bergamasco-vincitore-del-1-premio-Concorso-Pianistico-Citta-di-Riccione-2021-Conservatorio-di-Adria.png",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/perfezionamento/corso-di-alto-perfezionamento-di-clarinetto-2025/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/wp-content/uploads/2025/08/Corso-alto-perfezionamento-clarinetto-2025-Conservatorio-Adria.jpg",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/laboratori-e-masterclass/2-3-e-4-settembre-2025-masterclass-di-storia-del-jazz/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/wp-content/uploads/2025/08/Masterclass-Storia-del-Jazz_settembre-25-Conservatorio-Adria.jpg",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/laboratori-e-masterclass/laboratorio-di-improvvisazione-e-conduction/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/wp-content/uploads/2025/08/masterclass-conduction-2025-Conservatorio-Adriapdf.jpg",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/laboratori-e-masterclass/16-e-23-aprile-2025-masterclass-pianistica-con-il-m-mauro-minguzzi/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/wp-content/uploads/2025/08/Masterclass-pianistica-con-Mauro-Minguzzi_2025-Conservatorio-Adria.jpg",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/rinnovo-iscrizioni-a-a-2025-2026/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/tutoraggio-ammissioni-e-rinnovo-iscrizioni-a-a-2025-2026/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/esami-dammissione-a-a-2025-26/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/laboratori-e-masterclass/2-3-e-4-ottobre-2025-masterclass-di-perfezionamento-pianistico/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/wp-content/uploads/2025/09/Masterclass-Pianistica-RIVERA_page-0001-1.jpg",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/laboratori-e-masterclass/9-e-10-ottobre-2025-ogni-musicista-e-una-startup/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-e-avvisi/riapertura-termini-esami-ammissione-per-a-a-2025-2026/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-e-avvisi/calendario-esami-ammissione-a-a-2025-26/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-erasmus/masterclass-del-prof-giacomo-bigoni-al-conservatorio-di-granada-dall11-al-13-novembre-2025/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-erasmus/erasmus-bandi-di-selezione-per-borse-di-mobilita-2025/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-erasmus/masterclass-di-musica-da-camera-della-prof-ssa-isenarda-de-napoli-presso-luniversita-bela-bartok-di-szeged-ungheria-dal-6-al-9-maggio-2024/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/bando-sussidi-straordinari-a-a-2025-2026/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/esercitazioni-corali-e-musica-dinsieme-vocale-e-repertorio-corale-a-a-2025-26-nomina-prof-ssa-dalessio-diana-ex-classe-prof-pavese/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-e-avvisi/avviso-di-pubblicazione-bandi-di-selezione-per-borse-di-mobilita-erasmus-per-lanno-accademico-2026-2027/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-erasmus/bando-di-selezione-per-borse-di-mobilita-erasmus/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-e-avvisi/elenchi-idonei-ai-corsi-di-formazione-di-base-propedeutici-accademici-a-a-2025-2026/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/wp-content/uploads/2025/09/Elenchi-ammissioni-a.a.-25-26.jpg",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-e-avvisi/elenchi-idonei-esami-dammissione-ai-corsi-di-formazione-di-base-propedeutici-accademici-a-a-2025-26/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/iscrizione-esami-di-certificazione-sessione-speciale-a-a-2024-25-corsi-propedeutici-e-di-formazione-di-base/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/wp-content/uploads/2025/12/ISCRIZIONE-ESAMI-SESSIONE-CERTIFICAZIONE-TEORIA.jpg",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/riapertura-corso-crescendo-dal-8-al-14-dicembre-2025/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-e-avvisi/percorso-crescendo/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/proroga-bando-150-ore-studenti/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/bando-per-studenti-150-ore/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/teoria-ritmica-e-percezione-musicale-cotp-06-e-canto-jazz-cfb-nomina-prof-ssa-eleonora-lana-sostituta-del-prof-giuseppe-rigliaco/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/pratica-organistica-e-canto-gregoriano-codi-20-nomina-prof-barbetta/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/musica-vocale-da-camera-codi-24-nomina-prof-ssa-zanetti/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/bando-150-ore-convocazione-candidati-a-a-2025-2026/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/laboratori-e-masterclass/laboratorio-ensemble-di-arpe/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/laboratori-e-masterclass/masterclass-di-controfagotto-con-il-m-marion-reinhard/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/wp-content/uploads/2026/02/Masterclass-di-controfagotto-2026.webp",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/il-conservatorio-di-adria-presenta-la-5a-edizione-del-bando-la-tua-idea/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-erasmus/masterclass-con-m-carlos-bonell-e-concerto/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/scadenza-seconda-rata-e-iscrizione-fuori-corso-2025-2026/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-e-avvisi/iscrizione-certificazione-teoria-propedeutico-aa-2025-26/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/wp-content/uploads/2026/04/ISCRIZIONE-ESAMI-SESSIONE-ESTIVA-CERTIFICAZIONE-TEORIA.jpg",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-erasmus/masterclass-del-prof-giovanni-hoffer-al-conservatorio-royal-de-mons/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/avvio-lezioni-canto-moderno-jazz-cfb-e-crescendo-prof-ssa-caterina-comeglio/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-erasmus/masterclass-e-concerto-pianistico-del-prof-denis-zardi-presso-il-conservatorio-statale-v-sarajishvili-di-tbilisi-georgia/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-erasmus/masterclass-pianistica-con-il-m-michal-drewnowski/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/wp-content/uploads/2026/04/Masterclass-Erasmus-13-16-maggio-2026.webp",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-e-avvisi/prova-attitudinale-ammissioni-a-a-2026-2027-convocazione-alunni-scuola-media-a-buzzolla/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-erasmus/masterclass-erasmus-di-percussioni-con-il-m-manuel-campos-dal-esmae-di-porto/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/wp-content/uploads/2026/05/Locandina-Masterclass-Erasmus-percussioni_page-0001.webp",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-e-avvisi/esami-dammissione-a-a-2026-27/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-e-avvisi/iscrizione-esami-di-certificazione-teoria-sessione-estiva-a-a-2025-26-corsi-propedeutici-e-di-formazione-di-base/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/wp-content/uploads/2026/06/ISCRIZIONE-ESAMI-SESSIONE-AUTUNNALE-CERTIFICAZIONE-TEORIA.jpg",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/bando-esu-mobilita-internazione-2025-2026/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/tutoraggio-ammissioni-e-rinnovo-iscrizioni-a-a-2026-2027/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/rinnovo-iscrizioni-a-a-2026-2027/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/calendario-tutoraggio-ammissioni-e-rinnovo-iscrizioni-a-a-2026-2027/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/comunicazioni-studenti/bando-borse-di-studio-e-alloggi-esu-2026-2027/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/laboratori-e-masterclass/masterclass-di-storia-del-jazz-e-analisi-delle-forme-compositive-e-performative/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/wp-content/uploads/2026/08/Masterclass-Storia-del-Jazz_page-0001.webp",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-erasmus/riapertura-termini-per-domande-di-partecipazione-bando-mobilita-erasmus-2/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-e-avvisi/prova-lingua-italiana-ammissioni-2026-2027/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-e-avvisi/borsa-di-dottorato-di-interesse-nazionale-artistic-research-on-musical-heritage/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-e-avvisi/calendario-esami-ammissione-a-a-2026-27/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-erasmus/graduatoria-per-borse-di-mobilita-erasmus-per-staff-per-docenza-e-per-formazione-a-a-2026-2027/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-erasmus/masterclass-di-tromba-del-prof-pier-giorgio-ricci-presso-il-komitas-state-conservatory-di-yerevan-armenia/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/wp-content/uploads/2026/10/Masterclass-di-tromba-scaled.jpg",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-erasmus/concerto-e-masterclass-dei-docenti-giacomo-bigoni-e-christian-el-khouri-a-tbilisi/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-e-avvisi/bando-alloggi-le-casette-2026-2027-bando-per-assegnazione-alloggi-per-studenti-le-casette-indetto-dalla-fondazione-m-ferrante-e-rosita-mecenati/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-e-avvisi/il-conservatorio-antonio-buzzolla-conferisce-la-laurea-magistrale-ad-honorem-in-canto-a-riccardo-zanellato/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-e-avvisi/avviso-di-sorteggio-pubblico-dei-commissari-concorso-pubblico-a-tempo-indeterminato-docenti-di-prima-fascia-per-la-a-2026-2027-s-a-d-afam034-musica-da-camera-strumentale-e-vocale-profil/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-e-avvisi/elenchi-idonei-esami-dammissione-ai-corsi-di-formazione-di-base-propedeutici-accademici-a-a-2026-2027/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-e-avvisi/nomina-della-commissione-giudicatrice-per-il-concorso-pubblico-a-tempo-indeterminato-per-docenti-di-prima-fascia-per-la-a-2026-2027-s-a-d-afam034-musica-da-camera-strumentale-e-vocale-pro/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://conservatorioadria.it/articoli/news-e-avvisi/nomina-della-commissione-giudicatrice-per-il-concorso-pubblico-a-tempo-indeterminato-per-docenti-di-prima-fascia-per-la-a-2026-2027-s-a-d-afam034-musica-da-camera-strumentale-e-vocale-pro-2/",
+      "source_domain": "conservatorioadria.it",
+      "source_names": [
+        "Conservatorio statale di musica di Adria “Antonio Buzzolla”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-03T23:00:06+01:00",
+      "last_seen_at": "2026-12-03T23:00:06+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
     {
       "url": "https://conservatorio.net/avviso-di-selezione-per-affidamento-dellincarico-di-medico-competente-ai-sensi-della-d-lsg-812008/",
       "source_domain": "conservatorio.net",
@@ -10602,6 +11982,26 @@
   ],
   "runs": [
     {
+      "started_at": "2026-12-03T23:00:06+01:00",
+      "sources_available": 87,
+      "sources_checked": 4,
+      "domains_checked": [
+        "conservatorio.udine.it",
+        "conservatorioadria.it",
+        "conservatoriocagliari.it",
+        "conservatoriocilea.it"
+      ],
+      "sitemaps_found": 1,
+      "rss_feeds_found": 0,
+      "candidate_pages_seen": 80,
+      "errors": [
+        "TimeoutError: The read operation timed out",
+        "sitemap_parse:ParseError:syntax error: line 1, column 0",
+        "sitemap_parse:ParseError:syntax error: line 1, column 0"
+      ],
+      "blocked_or_unavailable": 2
+    },
+    {
       "started_at": "2026-12-03T22:56:21+01:00",
       "sources_available": 87,
       "sources_checked": 4,
@@ -10688,7 +12088,7 @@
       "blocked_or_unavailable": 0
     }
   ],
-  "updated_at": "2026-12-03T22:57:01+01:00",
+  "updated_at": "2026-12-03T23:00:26+01:00",
   "source_count": 87,
-  "next_source_index": 20
+  "next_source_index": 24
 }

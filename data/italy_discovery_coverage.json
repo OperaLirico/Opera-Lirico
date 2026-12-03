@@ -1,32 +1,32 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T22:58:14+01:00",
+  "generated_at": "2026-12-03T23:02:19+01:00",
   "measurement_note": "Inventory and discovery diagnostics only. Seed counts are not the total number of Italian organizations; located leads are not verified opportunities; unverified location does not mean the lead is irrelevant.",
   "national_summary": {
     "regions_tracked": 20,
     "regions_with_mur_seed": 20,
     "regions_with_music_network_seed": 20,
     "mur_institution_seeds": 72,
-    "music_network_seeds": 281,
-    "aiam_member_seeds": 262,
+    "music_network_seeds": 285,
+    "aiam_member_seeds": 266,
     "agis_atit_seeds": 15,
     "confederazione_lirica_seeds": 5,
     "official_website_seeds": 15,
-    "official_sites_discovered": 20,
-    "official_sites_checked": 20,
-    "official_sitemaps_found": 12,
+    "official_sites_discovered": 24,
+    "official_sites_checked": 24,
+    "official_sitemaps_found": 13,
     "official_rss_feeds_found": 3,
-    "official_candidate_pages": 623,
-    "official_pages_reviewed": 24,
-    "official_vocal_opportunity_candidates": 6,
+    "official_candidate_pages": 703,
+    "official_pages_reviewed": 36,
+    "official_vocal_opportunity_candidates": 16,
     "official_vocal_references": 0,
     "official_pdf_pages_extracted": 0,
     "official_page_fetch_errors": 0,
-    "official_source_errors": 4,
-    "unique_discovery_leads": 614,
-    "leads_with_resolved_region": 231,
-    "leads_with_unverified_region": 383,
-    "distinct_publisher_domains_in_leads": 194,
+    "official_source_errors": 6,
+    "unique_discovery_leads": 627,
+    "leads_with_resolved_region": 237,
+    "leads_with_unverified_region": 390,
+    "distinct_publisher_domains_in_leads": 197,
     "top_publisher_domains": [
       {
         "domain": "instagram.com",
@@ -77,6 +77,10 @@
         "lead_count": 9
       },
       {
+        "domain": "conservatorioadria.it",
+        "lead_count": 7
+      },
+      {
         "domain": "giornaledellamusica.it",
         "lead_count": 6
       },
@@ -103,20 +107,16 @@
       {
         "domain": "verdiravenna.it",
         "lead_count": 5
-      },
-      {
-        "domain": "attoricasting.it",
-        "lead_count": 4
       }
     ],
     "review_status_counts": {
-      "pending_source_verification": 614
+      "pending_source_verification": 627
     },
     "publication_status_counts": {
-      "not_publishable": 614
+      "not_publishable": 627
     },
     "source_freshness_counts": {
-      "recent": 291,
+      "recent": 304,
       "stale": 323
     }
   },
@@ -219,8 +219,8 @@
     {
       "region": "Friuli-Venezia Giulia",
       "mur_institution_seeds": 2,
-      "music_network_seeds": 15,
-      "aiam_member_seeds": 15,
+      "music_network_seeds": 14,
+      "aiam_member_seeds": 14,
       "agis_atit_seeds": 0,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 0,
@@ -238,8 +238,8 @@
     {
       "region": "Lazio",
       "mur_institution_seeds": 3,
-      "music_network_seeds": 28,
-      "aiam_member_seeds": 28,
+      "music_network_seeds": 26,
+      "aiam_member_seeds": 26,
       "agis_atit_seeds": 0,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 0,
@@ -376,7 +376,7 @@
       "agis_atit_seeds": 1,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 1,
-      "official_sites_monitored": 1,
+      "official_sites_monitored": 2,
       "official_sitemaps_found": 0,
       "official_rss_feeds_found": 0,
       "official_candidate_pages": 0,
@@ -390,8 +390,8 @@
     {
       "region": "Sicilia",
       "mur_institution_seeds": 6,
-      "music_network_seeds": 29,
-      "aiam_member_seeds": 29,
+      "music_network_seeds": 28,
+      "aiam_member_seeds": 28,
       "agis_atit_seeds": 1,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 1,
@@ -409,8 +409,8 @@
     {
       "region": "Toscana",
       "mur_institution_seeds": 4,
-      "music_network_seeds": 22,
-      "aiam_member_seeds": 20,
+      "music_network_seeds": 21,
+      "aiam_member_seeds": 19,
       "agis_atit_seeds": 1,
       "confederazione_lirica_seeds": 1,
       "official_website_seeds": 1,
@@ -447,8 +447,8 @@
     {
       "region": "Umbria",
       "mur_institution_seeds": 2,
-      "music_network_seeds": 1,
-      "aiam_member_seeds": 1,
+      "music_network_seeds": 11,
+      "aiam_member_seeds": 11,
       "agis_atit_seeds": 0,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 0,
@@ -478,28 +478,28 @@
       "official_pages_reviewed": 0,
       "official_vocal_opportunity_candidates": 0,
       "official_pdf_pages_extracted": 0,
-      "located_discovery_leads": 0,
+      "located_discovery_leads": 2,
       "institutional_reference_leads": 0,
-      "opportunity_candidate_leads": 0
+      "opportunity_candidate_leads": 2
     },
     {
       "region": "Veneto",
       "mur_institution_seeds": 7,
-      "music_network_seeds": 24,
-      "aiam_member_seeds": 21,
+      "music_network_seeds": 23,
+      "aiam_member_seeds": 20,
       "agis_atit_seeds": 2,
       "confederazione_lirica_seeds": 1,
       "official_website_seeds": 2,
-      "official_sites_monitored": 2,
-      "official_sitemaps_found": 1,
+      "official_sites_monitored": 3,
+      "official_sitemaps_found": 2,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 3,
-      "official_pages_reviewed": 0,
-      "official_vocal_opportunity_candidates": 0,
+      "official_candidate_pages": 83,
+      "official_pages_reviewed": 12,
+      "official_vocal_opportunity_candidates": 10,
       "official_pdf_pages_extracted": 0,
-      "located_discovery_leads": 3,
-      "institutional_reference_leads": 0,
-      "opportunity_candidate_leads": 3
+      "located_discovery_leads": 7,
+      "institutional_reference_leads": 3,
+      "opportunity_candidate_leads": 4
     }
   ]
 }
