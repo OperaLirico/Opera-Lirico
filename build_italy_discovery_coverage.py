@@ -32,6 +32,8 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path) 
     organizations = read_json(network_path).get("organizations", [])
     leads_doc = read_json(leads_path)
     leads = leads_doc.get("items", leads_doc.get("leads", [])) if isinstance(leads_doc, dict) else leads_doc
+    if not isinstance(leads, list):
+        raise ValueError("discovery leads must be a JSON list in the items field")
 
     region_rows = []
     for region in REGIONS:
