@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - "discover_italian_vocal_web.py"
+      - "data/italian_conservatory_seeds.json"
       - "tests/test_italian_vocal_discovery.py"
       - ".github/workflows/italy-vocal-discovery.yml"
   schedule:
