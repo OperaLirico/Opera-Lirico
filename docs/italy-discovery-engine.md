@@ -72,3 +72,10 @@ Manual review found two false-positive patterns: singer biographies without an a
 ## Search-window control
 
 All discovery-provider queries now include a rolling `after:YYYY-MM-DD` cutoff set to 365 days before the Italy-local run date. This reduces repeated retrieval of long-expired notices at source-query time; the existing per-record freshness label remains as a second check. Older records already in the queue are retained for audit and source-history purposes.
+
+
+## Event-date extraction and source-query attribution
+
+Each lead now stores `event_date_candidates` extracted from explicit ISO, numeric and Italian-language dates in its title/snippet, plus `event_date_status` (`contains_future_date`, `past_dates_only`, or `unknown`). This is a review aid, not a definitive deadline parser: dates can refer to auditions, event sessions, publication text or application deadlines, so a human still needs to confirm their meaning on the organizer's page. Existing queue records are backfilled during the next discovery run.
+
+Duplicate records now retain the full set of discovery query labels as well as query regions, so the same item found by multiple regional, institution or network searches does not lose its discovery trail.
