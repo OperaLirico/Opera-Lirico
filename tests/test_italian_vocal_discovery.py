@@ -1,5 +1,5 @@
 import unittest
-from discover_italian_vocal_web import (REGIONS, classify, load_institution_seeds, merge_leads, parse_feed, resolve_region, select_institution_batch, freshness_status)
+from discover_italian_vocal_web import (REGIONS, classify, load_institution_seeds, merge_leads, parse_feed, resolve_region, select_institution_batch, freshness_status, load_music_network_seeds, select_music_network_batch)
 
 
 class ItalianVocalDiscoveryTests(unittest.TestCase):
@@ -34,6 +34,21 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
         tail = select_institution_batch(70, 4)
         self.assertEqual(len(tail), 2)
         self.assertEqual(select_institution_batch(0, 4)[0]["name"], first[0]["name"])
+
+    def test_music_network_seed_directory_has_curated_opera_and_music_organizations(self):
+        organizations = load_music_network_seeds()
+        self.assertEqual(len(organizations), 30)
+        self.assertTrue(all(row["name"] and row["city"] for row in organizations))
+        self.assertTrue({row["region"] for row in organizations}.issubset(set(REGIONS)))
+
+    def test_music_network_batches_rotate_without_overlap(self):
+        first = select_music_network_batch(0, 4)
+        second = select_music_network_batch(4, 4)
+        self.assertEqual(len(first), 4)
+        self.assertEqual(len(second), 4)
+        self.assertEqual(len({row["name"] for row in first + second}), 8)
+        tail = select_music_network_batch(28, 4)
+        self.assertEqual(len(tail), 2)
 
     def test_inventory_covers_all_twenty_regions(self):
         self.assertEqual(len(REGIONS), 20)
