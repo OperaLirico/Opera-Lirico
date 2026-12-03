@@ -36,6 +36,7 @@ REGION_MAP = {
     "sardegna": "Sardegna",
     "sicilia": "Sicilia",
     "toscana": "Toscana",
+    "umbria": "Umbria",
     "trentino alto adige": "Trentino-Alto Adige",
     "trentino-alto adige": "Trentino-Alto Adige",
     "valle d'aosta": "Valle d'Aosta",
