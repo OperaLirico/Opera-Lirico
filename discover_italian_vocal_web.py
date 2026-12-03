@@ -14,7 +14,7 @@ import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, date, timezone, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -28,6 +28,7 @@ DELAY_SECONDS = 1.0
 REGION_BATCH_SIZE = 7
 INSTITUTION_BATCH_SIZE = 4
 MUSIC_NETWORK_BATCH_SIZE = 4
+RECENCY_DAYS = 365
 MAX_LEADS = 2500
 
 REGIONS = [
@@ -100,6 +101,14 @@ BROADCAST_TV_RE = re.compile(
 
 def now_iso() -> str:
     return datetime.now(ZoneInfo("Europe/Rome")).isoformat(timespec="seconds")
+
+
+def with_recency(query: str, days: int = RECENCY_DAYS, today: date | None = None) -> str:
+    if days < 1:
+        raise ValueError("days must be positive")
+    reference_day = today or datetime.now(ZoneInfo("Europe/Rome")).date()
+    cutoff = (reference_day - timedelta(days=days)).isoformat()
+    return f"{query} after:{cutoff}"
 
 
 def clean(value: str) -> str:
@@ -366,7 +375,7 @@ def run_discovery() -> dict:
     errors: list[dict] = []
     for index, (region, query, label) in enumerate(queries):
         try:
-            xml_text = fetch_feed(query)
+            xml_text = fetch_feed(with_recency(query))
             found = parse_feed(xml_text, region, label, discovered_at)
             incoming.extend(found)
         except Exception as exc:  # retain failures as observable coverage data
