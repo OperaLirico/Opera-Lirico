@@ -56,7 +56,7 @@ INSTRUMENTAL_ONLY_RE = re.compile(
 
 ORCHESTRA_RE = re.compile(r"orchestra|orchestrale|strumentisti|musicisti|professori d[’']orchestra", re.I)
 SINGER_SPECIFIC_RE = re.compile(
-    r"cantant|soprano|mezzosoprano|contralto|tenore|baritono|basso|voci liriche|"
+    r"cantant|soprano|soprani|mezzosoprano|contralto|tenore|tenor|baritono|basso|voci liriche|"
     r"opera singer|singer|vocalist|voce lirica",
     re.I,
 )
@@ -215,8 +215,10 @@ def classify_date_mentions(text: str) -> list[dict]:
         dates = extract_event_dates(match.group(0))
         before = text[max(0, match.start() - 140):match.start()]
         after = text[match.end():min(len(text), match.end() + 100)]
-        context = before + " " + after
-        if DEADLINE_CONTEXT_RE.search(before) or DEADLINE_CONTEXT_RE.search(after):
+        before_local = re.split(r"[.!?;\\n]", before)[-1]
+        after_local = re.split(r"[.!?;\\n]", after)[0]
+        context = before_local + " " + after_local
+        if DEADLINE_CONTEXT_RE.search(before_local) or DEADLINE_CONTEXT_RE.search(after_local):
             role = "application_deadline"
         elif EVENT_CONTEXT_RE.search(context):
             role = "event_date"
