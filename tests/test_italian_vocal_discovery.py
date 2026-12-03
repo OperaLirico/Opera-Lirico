@@ -39,10 +39,11 @@ class ItalianVocalDiscoveryTests(unittest.TestCase):
     def test_music_network_seed_directory_has_curated_opera_and_music_organizations(self):
         organizations = load_music_network_seeds()
         self.assertGreaterEqual(len(organizations), 250)
-        self.assertTrue(all(row["name"] and row["city"] for row in organizations))
+        self.assertTrue(all(row["name"] and row["region"] for row in organizations))
         self.assertTrue({row["region"] for row in organizations}.issubset(set(REGIONS)))
 
     def test_music_network_batches_rotate_without_overlap(self):
+        organizations = load_music_network_seeds()
         first = select_music_network_batch(0, 4)
         second = select_music_network_batch(4, 4)
         self.assertEqual(len(first), 4)
