@@ -88,8 +88,8 @@ INSTRUMENTAL_ONLY_RE = re.compile(
 )
 MASTERCLASS_RE = re.compile(r"master.?class|corso di canto|perfezionamento|vocal course|voice intensive", re.I)
 AUDITION_RE = re.compile(r"audizion|audition|casting|selezion|concorso|competition|open call", re.I)
-OPPORTUNITY_SIGNAL_RE = re.compile(r"bando|ammission|iscrizion|audizion|audition|casting|selezion|concorso|competition|open call|master.?class|borsa|premio|prova di ammissione|esame di ammissione", re.I)
-FACULTY_ADMIN_RE = re.compile(r"graduatoria d[’\u0027]istituto|docenza|incarico di insegnamento|personale docente|bando docenti", re.I)
+OPPORTUNITY_SIGNAL_RE = re.compile(r"bando|ammission|iscrizion|audizion|audition|casting|selezion|concorso|competition|open call|master.?class|master on line|workshop|stage di canto|laboratorio vocale|vocal workshop|borsa|premio|prova di ammissione|esame di ammissione", re.I)
+FACULTY_ADMIN_RE = re.compile(r"graduatoria d[’\u0027]istituto|docenza|incarico di insegnamento|personale docente|bando docenti|concorso pubblico.{0,100}docent|docente AFAM|profilo di docente|reclutamento.{0,80}docent|posti?.{0,40}docent", re.I)
 SOCIAL_HOST_RE = re.compile(r"(^|\.)instagram\.com$|(^|\.)facebook\.com$|(^|\.)tiktok\.com$", re.I)
 BROADCAST_TV_RE = re.compile(
     r"x\s*factor|italia['’]s got talent|the voice (?:of italy|italia)|"
@@ -177,10 +177,19 @@ def parse_feed(xml_text: str, region: str, query_label: str, discovered_at: str)
         if INSTRUMENTAL_ONLY_RE.search(combined_text) and not EXPLICIT_VOICE_RE.search(combined_text):
             continue
         category, publisher_type = classify(title, description, source_url)
-        if query_label.startswith(("institution:", "music_network:")) and (
-            FACULTY_ADMIN_RE.search(combined_text) or not OPPORTUNITY_SIGNAL_RE.search(combined_text)
-        ):
-            category = "institutional_vocal_reference"
+        has_opportunity_signal = bool(OPPORTUNITY_SIGNAL_RE.search(combined_text))
+        is_institution_query = query_label.startswith(("institution:", "music_network:"))
+        if FACULTY_ADMIN_RE.search(combined_text):
+            if is_institution_query:
+                category = "institutional_vocal_reference"
+            else:
+                continue
+        elif not has_opportunity_signal:
+            if is_institution_query:
+                category = "institutional_vocal_reference"
+            else:
+                # A vocal biography, profile or generic news item is not an application opportunity.
+                continue
         event_region, region_confidence = resolve_region(title, description)
         items.append({
             "title": title,
