@@ -45,7 +45,7 @@ input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10
 .socialActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.socialMeta{font-size:12px;color:var(--muted);margin:4px 0 10px}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11px;color:var(--green)}
 .masterclassQueue{display:grid;gap:14px}.masterclassCard{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fffefa}.masterclassCard h3{font:600 19px Georgia,serif;margin:0 0 6px}.masterclassMeta{font-size:12px;color:var(--muted);margin:5px 0}.masterclassExcerpt{font-size:13px;line-height:1.65;background:#f6f3eb;padding:12px;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}.masterclassNotes{width:100%;min-height:72px;padding:10px;border:1px solid var(--line);border-radius:8px;font:14px/1.6 system-ui,sans-serif;margin-top:10px}.masterclassActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.masterclassState{font-size:12px;color:var(--green);margin-top:8px}
 .workflowList{display:grid;gap:0}.workflowRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.workflowRow:last-child{border:0}.workflowName{font-weight:600}.workflowMeta{font-size:11px;color:var(--muted)}.workflowBadge{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}.workflowBadge.success{color:#236347}.workflowBadge.failure{color:#a13c32}.workflowBadge.running{color:#8a652d}.workflowBadge.neutral{color:var(--muted)}
-.coverageTableWrap{overflow-x:auto}.coverageTable{width:100%;border-collapse:collapse;min-width:760px;font-size:13px}.coverageTable th,.coverageTable td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.coverageTable th{color:var(--muted);font-weight:600}.coverageTable td.num{text-align:right;font-variant-numeric:tabular-nums}@media(max-width:620px){.socialCard{grid-template-columns:1fr}.socialImage{max-width:320px}.socialEditor textarea{min-height:180px}}
+.coverageTableWrap{overflow-x:auto}.coverageTable{width:100%;border-collapse:collapse;min-width:1120px;font-size:13px}.coverageTable th,.coverageTable td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.coverageTable th{color:var(--muted);font-weight:600}.coverageTable td.num{text-align:right;font-variant-numeric:tabular-nums}@media(max-width:620px){.socialCard{grid-template-columns:1fr}.socialImage{max-width:320px}.socialEditor textarea{min-height:180px}}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start}}
 @media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.card{padding:14px}.value{font-size:29px}}
 </style></head><body>
@@ -177,8 +177,9 @@ function renderDiscoveryCoverage(data){
  const columns=[
   ["大区","region"],["学院","mur_institution_seeds"],["机构种子","music_network_seeds"],
   ["监控官网","official_sites_monitored"],["候选页面","official_candidate_pages"],
-  ["已审核","official_pages_reviewed"],["潜在机会","official_vocal_opportunity_candidates"],
-  ["已定位线索","located_discovery_leads"]
+  ["已审核","official_pages_reviewed"],["PDF待提取","official_pdf_link_candidates"],
+  ["潜在机会","official_vocal_opportunity_candidates"],["含报名截止日","official_pages_with_application_deadline"],
+  ["含活动日期","official_pages_with_classified_event_dates"],["已定位线索","located_discovery_leads"]
  ];
  const thead=document.createElement("thead"),headRow=document.createElement("tr");
  columns.forEach(([label])=>{const th=document.createElement("th");th.textContent=label;headRow.append(th);});
