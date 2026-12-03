@@ -156,10 +156,15 @@ function renderDiscoveryCoverage(data){
  const metrics=[
   ["MUR 音乐学院种子",summary.mur_institution_seeds,"覆盖20个大区"],
   ["音乐机构网络",summary.music_network_seeds,"AIAM / 歌剧及音乐组织"],
-  ["官方候选页面",summary.official_candidate_pages,"来自官网 Sitemap"],
+  ["已监控官网域名",summary.official_sites_checked,"来源已进入官网监控队列"],
+  ["官方候选页面",summary.official_candidate_pages,"来自官网 Sitemap / RSS"],
   ["已审核页面",summary.official_pages_reviewed,"程序已成功读取"],
   ["潜在声乐机会",summary.official_vocal_opportunity_candidates,"仍需人工核验"],
-  ["AIAM 官网线索",summary.aiam_official_websites_verified,"经机构身份匹配验证"]
+  ["待提取 PDF 链接",summary.official_pdf_link_candidates,"从官方公告页发现"],
+  ["AIAM 资料页已检查",summary.aiam_member_profiles_scanned,"共 "+fmt(summary.aiam_member_profiles_available)+" 个资料页；待检查 "+fmt(summary.aiam_member_profiles_pending)],
+  ["识别到报名截止日",summary.official_pages_with_application_deadline,"已区分报名截止与活动日期"],
+  ["识别到活动日期",summary.official_pages_with_classified_event_dates,"来自官方页面日期语义分析"],
+  ["AIAM 已验证官网",summary.aiam_official_websites_verified,"经机构身份匹配验证"]
  ];
  metrics.forEach(([label,value,note])=>{
   const card=document.createElement("article");card.className="card";
@@ -189,7 +194,9 @@ function renderDiscoveryCoverage(data){
   tbody.append(row);
  });
  table.append(tbody);
- $("discoveryQuality").textContent="报告更新于 "+(data.generated_at?new Date(data.generated_at).toLocaleString("zh-CN"):"未知时间")+"。统计的是已知机构种子和已发现页面，不代表意大利全部信息源；潜在机会不是已核实、可报名的机会。";
+ const refreshStatus=summary.aiam_directory_refresh_status==="success"?"正常":summary.aiam_directory_refresh_status==="stale_cache_retained"?"本次刷新失败，继续使用缓存目录":"未知";
+ const lastRefresh=summary.aiam_directory_last_success_at?new Date(summary.aiam_directory_last_success_at).toLocaleString("zh-CN"):"未知";
+ $("discoveryQuality").textContent="报告更新于 "+(data.generated_at?new Date(data.generated_at).toLocaleString("zh-CN"):"未知时间")+"。AIAM目录刷新："+refreshStatus+"（最近成功："+lastRefresh+"）。统计的是已知机构种子和已发现页面，不代表意大利全部信息源；潜在机会不是已核实、可报名的机会。";
 }
 async function loadDiscoveryCoverage(){
  const root=$("discoverySummary");
