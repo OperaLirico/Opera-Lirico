@@ -79,3 +79,10 @@ All discovery-provider queries now include a rolling `after:YYYY-MM-DD` cutoff s
 Each lead now stores `event_date_candidates` extracted from explicit ISO, numeric and Italian-language dates in its title/snippet, plus `event_date_status` (`contains_future_date`, `past_dates_only`, or `unknown`). This is a review aid, not a definitive deadline parser: dates can refer to auditions, event sessions, publication text or application deadlines, so a human still needs to confirm their meaning on the organizer's page. Existing queue records are backfilled during the next discovery run.
 
 Duplicate records now retain the full set of discovery query labels as well as query regions, so the same item found by multiple regional, institution or network searches does not lose its discovery trail.
+
+
+## Latest run and queue audit (2026-12-03, 19:59 Europe/Rome)
+
+The rolling-365-day query run completed successfully: 17 queries, 7 regions, 4 MUR institution domains, 4 AIAM/opera-network organizations, 170 feed entries, 5 new unique leads and zero provider errors. All 23 focused discovery tests passed.
+
+The queue now contains 534 unique article URLs. Audit results: zero duplicate URLs, zero invalid region values, zero missing required fields, and all 534 records remain pending source verification / not publishable. Source publication freshness: 214 recent and 320 stale. Event-date extraction found 31 records with explicit date candidates: 29 marked `past_dates_only`, 2 `contains_future_date`, and 503 `unknown`. These date labels are only review hints; a past date in a snippet does not prove an application deadline has passed, and unknown does not mean the event has no date.
