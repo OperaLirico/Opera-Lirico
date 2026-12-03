@@ -61,7 +61,7 @@ class ItalyDiscoveryCoverageTests(unittest.TestCase):
                     "domain": "example.it", "regions": ["Veneto"], "checked_at": "2026-12-03T10:00:00+01:00",
                     "scan_status": "ok", "sitemap_status": "found", "rss_feeds": ["https://example.it/feed.xml"],
                 }],
-                "items": [{"url": "https://example.it/bandi/canto", "regions": ["Veneto"]}],
+                "items": [{"url": "https://example.it/bandi/canto", "regions": ["Veneto"], "evidence_type": "official_related_announcement_link"}],
             }), encoding="utf-8")
             p.write_text(json.dumps({"pages": [
                 {"regions": ["Veneto"], "fetch_status": "ok",
@@ -77,11 +77,13 @@ class ItalyDiscoveryCoverageTests(unittest.TestCase):
         self.assertEqual(veneto["official_sitemaps_found"], 1)
         self.assertEqual(veneto["official_rss_feeds_found"], 1)
         self.assertEqual(veneto["official_candidate_pages"], 1)
+        self.assertEqual(veneto["official_related_announcement_candidates"], 1)
         self.assertEqual(veneto["official_pages_reviewed"], 2)
         self.assertEqual(veneto["official_vocal_opportunity_candidates"], 1)
         self.assertEqual(veneto["official_pdf_pages_extracted"], 1)
         self.assertEqual(veneto["official_pdf_needs_ocr"], 1)
         self.assertEqual(report["national_summary"]["official_sites_discovered"], 1)
+        self.assertEqual(report["national_summary"]["official_related_announcement_candidates"], 1)
         self.assertEqual(report["national_summary"]["official_pages_with_application_deadline"], 1)
         self.assertEqual(report["national_summary"]["official_pages_with_classified_event_dates"], 1)
         self.assertEqual(report["national_summary"]["aiam_directory_refresh_status"], "success")
