@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T20:09:05+01:00",
+  "generated_at": "2026-12-03T20:09:45+01:00",
   "measurement_note": "Inventory and discovery diagnostics only. Seed counts are not the total number of Italian organizations; located leads are not verified opportunities; unverified location does not mean the lead is irrelevant.",
   "national_summary": {
     "regions_tracked": 20,
@@ -8,10 +8,10 @@
     "regions_with_music_network_seed": 11,
     "mur_institution_seeds": 72,
     "music_network_seeds": 30,
-    "unique_discovery_leads": 541,
-    "leads_with_resolved_region": 202,
-    "leads_with_unverified_region": 339,
-    "distinct_publisher_domains_in_leads": 162,
+    "unique_discovery_leads": 544,
+    "leads_with_resolved_region": 204,
+    "leads_with_unverified_region": 340,
+    "distinct_publisher_domains_in_leads": 165,
     "top_publisher_domains": [
       {
         "domain": "instagram.com",
@@ -95,13 +95,13 @@
       }
     ],
     "review_status_counts": {
-      "pending_source_verification": 541
+      "pending_source_verification": 544
     },
     "publication_status_counts": {
-      "not_publishable": 541
+      "not_publishable": 544
     },
     "source_freshness_counts": {
-      "recent": 221,
+      "recent": 224,
       "stale": 320
     }
   },
@@ -134,8 +134,8 @@
       "region": "Campania",
       "mur_institution_seeds": 4,
       "music_network_seeds": 5,
-      "located_discovery_leads": 45,
-      "institutional_reference_leads": 32,
+      "located_discovery_leads": 46,
+      "institutional_reference_leads": 33,
       "opportunity_candidate_leads": 13
     },
     {
@@ -174,8 +174,8 @@
       "region": "Lombardia",
       "mur_institution_seeds": 8,
       "music_network_seeds": 2,
-      "located_discovery_leads": 6,
-      "institutional_reference_leads": 2,
+      "located_discovery_leads": 7,
+      "institutional_reference_leads": 3,
       "opportunity_candidate_leads": 4
     },
     {
