@@ -134,7 +134,7 @@ PDF_URL_RE = re.compile(r"\.pdf(?:$|[?#])", re.I)
 
 
 def sitemap_date_rank(value: str) -> int:
-    match = re.match(r"^(\d{4})-(\\d{2})-(\\d{2})", value or "")
+    match = re.match(r"^(\d{4})-(\d{2})-(\d{2})", value or "")
     return int("".join(match.groups())) if match else 0
 
 
