@@ -12,6 +12,7 @@ on:
       - "**/*.md"
       # Internal automation state and review queues do not change the public site.
       - ".github/**"
+      - "ops-dashboard/**"
       - "data/repertoire_candidates.json"
       - "data/masterclass_candidates.json"
       - "data/source_candidates.json"
