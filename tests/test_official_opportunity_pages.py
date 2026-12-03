@@ -94,6 +94,21 @@ class OfficialPageExtractionTests(unittest.TestCase):
         self.assertEqual(result["application_deadline_candidates"], ["2027-01-15"])
         self.assertEqual(result["classified_event_date_candidates"], ["2027-02-20"])
 
+    def test_date_roles_do_not_leak_across_adjacent_archive_items(self):
+        result = classify_page(
+            "Archivio bandi",
+            "",
+            "Bando 2024, scadenza ore 12 del 24 febbraio 2024. "
+            "ConservatorioMon 2026-06-25T09:13:04+01:00. "
+            "Bando di audizione per cantanti esterni, scadenza 17 dicembre 2026. "
+            "Le audizioni si terranno il 20 febbraio 2027.",
+            "https://example.it/archivio",
+        )
+        roles = {row["date"]: row["role"] for row in result["date_mentions"]}
+        self.assertEqual(roles["2026-06-25"], "unknown")
+        self.assertEqual(roles["2026-12-17"], "application_deadline")
+        self.assertEqual(roles["2027-02-20"], "event_date")
+
     def test_excludes_orchestra_recruitment_without_singer_specific_signal(self):
         result = classify_page(
             "Bando selezione orchestra esterni",
