@@ -6,7 +6,7 @@ This layer broadens discovery beyond the manually curated source registry. It se
 
 ## Schedule
 
-GitHub Actions runs at 05:15, 13:15 and 21:15 UTC (06:15, 14:15 and 22:15 Europe/Rome in winter; 07:15, 15:15 and 23:15 in summer). Each run queries the 20 regional names, one national query and one public-Instagram-index query.
+GitHub Actions runs at 05:15, 13:15 and 21:15 UTC (06:15, 14:15 and 22:15 Europe/Rome in winter; 07:15, 15:15 and 23:15 in summer). Each run queries a rotating batch of 7 regional names, one national query and one public-Instagram-index query. Three runs rotate through all 20 regions within roughly 24 hours, while keeping each provider request batch smaller to reduce HTTP 429 throttling.
 
 ## Data safety
 
