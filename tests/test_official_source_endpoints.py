@@ -1,6 +1,6 @@
 import unittest
 
-from discover_official_source_endpoints import parse_rss_links, parse_sitemap, relevant_pages
+from discover_official_source_endpoints import parse_rss_links, parse_sitemap, parse_sitemap_records, relevant_pages
 
 
 class OfficialSourceEndpointTests(unittest.TestCase):
@@ -14,6 +14,22 @@ class OfficialSourceEndpointTests(unittest.TestCase):
         self.assertEqual(kind, "urlset")
         self.assertEqual(len(urls), 2)
         self.assertEqual(relevant_pages(urls), ["https://example.it/bandi/audizioni-canto-2027"])
+
+    def test_sitemap_lastmod_is_preserved_and_recent_pages_are_prioritized(self):
+        xml = """<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+          <url><loc>https://example.it/audizioni-canto-2025</loc><lastmod>2025-03-01T10:00:00+00:00</lastmod></url>
+          <url><loc>https://example.it/audizioni-canto-2026</loc><lastmod>2026-11-20T10:00:00+00:00</lastmod></url>
+        </urlset>"""
+        kind, records = parse_sitemap_records(xml)
+        self.assertEqual(kind, "urlset")
+        lastmod = {row["url"]: row["lastmod"] for row in records}
+        self.assertEqual(
+            relevant_pages(list(lastmod), lastmod_by_url=lastmod),
+            [
+                "https://example.it/audizioni-canto-2026",
+                "https://example.it/audizioni-canto-2025",
+            ],
+        )
 
     def test_sitemap_index_extracts_child_sitemaps(self):
         xml = """<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
