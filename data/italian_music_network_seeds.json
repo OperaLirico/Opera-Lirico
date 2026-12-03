@@ -2,11 +2,12 @@
   "schema_version": 1,
   "source_name": "AIAM – Associazione Italiana Attività Musicali; Confederazione Italiana per la Lirica",
   "source_urls": [
+    "https://www.agisweb.it/associazioni/",
     "https://www.aiam-musica.it/soci-elenco",
     "https://www.confederazioneperlalirica.it/associati/"
   ],
-  "notes": "Curated subset of member organizations with plausible opera, vocal, academy, festival or performing-arts relevance. Membership is a discovery lead, not proof that the organization offers singer opportunities. Names and regions are taken from the two association directories; query results still require official-source verification.",
-  "organization_count": 30,
+  "notes": "Curated subset of member organizations with plausible opera, vocal, academy, festival or performing-arts relevance. Membership is a discovery lead, not proof that the organization offers singer opportunities. Names and regions are taken from the two association directories; query results still require official-source verification. AGIS ATIT traditional opera theatres have been added as a separately attributed source network; source membership is a discovery lead, not evidence of a current opportunity.",
+  "organization_count": 45,
   "organizations": [
     {
       "name": "Accademia Musicale Chigiana",
@@ -216,6 +217,141 @@
       "region": "Sicilia",
       "city": "Messina",
       "directory": "AIAM",
+      "discovery_status": "seeded_not_yet_queried"
+    },
+    {
+      "name": "Fondazione Teatro Donizetti",
+      "region": "Lombardia",
+      "city": "Bergamo",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.teatrodonizetti.it/",
+      "discovery_status": "seeded_not_yet_queried"
+    },
+    {
+      "name": "Fondazione Haydn di Bolzano e Trento",
+      "region": "Trentino-Alto Adige",
+      "city": "Bolzano",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.haydn.it/",
+      "discovery_status": "seeded_not_yet_queried"
+    },
+    {
+      "name": "Fondazione Teatro Grande",
+      "region": "Lombardia",
+      "city": "Brescia",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.teatrogrande.it/",
+      "discovery_status": "seeded_not_yet_queried"
+    },
+    {
+      "name": "Teatro Massimo Bellini",
+      "region": "Sicilia",
+      "city": "Catania",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.teatromassimobellini.it/",
+      "discovery_status": "seeded_not_yet_queried"
+    },
+    {
+      "name": "Fondazione Teatro Coccia",
+      "region": "Piemonte",
+      "city": "Novara",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.fondazioneteatrococcia.it/",
+      "discovery_status": "seeded_not_yet_queried"
+    },
+    {
+      "name": "Fondazione Teatro Regio di Parma",
+      "region": "Emilia-Romagna",
+      "city": "Parma",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.teatroregioparma.it/",
+      "discovery_status": "seeded_not_yet_queried"
+    },
+    {
+      "name": "Fondazione Teatro Fraschini",
+      "region": "Lombardia",
+      "city": "Pavia",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.teatrofraschini.it/",
+      "discovery_status": "seeded_not_yet_queried"
+    },
+    {
+      "name": "Fondazione Teatro Municipale di Piacenza",
+      "region": "Emilia-Romagna",
+      "city": "Piacenza",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.teatrimunicipalipiacenza.it/",
+      "discovery_status": "seeded_not_yet_queried"
+    },
+    {
+      "name": "Fondazione Teatro di Pisa",
+      "region": "Toscana",
+      "city": "Pisa",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.teatrodipisa.pi.it/",
+      "discovery_status": "seeded_not_yet_queried"
+    },
+    {
+      "name": "Fondazione Teatro Dante Alighieri",
+      "region": "Emilia-Romagna",
+      "city": "Ravenna",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.ravennafestival.org/",
+      "discovery_status": "seeded_not_yet_queried"
+    },
+    {
+      "name": "Fondazione I Teatri",
+      "region": "Emilia-Romagna",
+      "city": "Reggio Emilia",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.iteatri.re.it/",
+      "discovery_status": "seeded_not_yet_queried"
+    },
+    {
+      "name": "Teatro Sociale di Rovigo",
+      "region": "Veneto",
+      "city": "Rovigo",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.comune.rovigo.it/teatrosociale",
+      "discovery_status": "seeded_not_yet_queried"
+    },
+    {
+      "name": "Ente Concerti Marialisa De Carolis",
+      "region": "Sardegna",
+      "city": "Sassari",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.marialisadecarolis.it/",
+      "discovery_status": "seeded_not_yet_queried"
+    },
+    {
+      "name": "Associazione Teatro dell'Opera Giocosa",
+      "region": "Liguria",
+      "city": "Savona",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.operagiocosa.it/",
+      "discovery_status": "seeded_not_yet_queried"
+    },
+    {
+      "name": "Teatro Comunale Mario del Monaco",
+      "region": "Veneto",
+      "city": "Treviso",
+      "directory": "AGIS_ATIT",
+      "source_directory_url": "https://www.agisweb.it/associazioni/",
+      "official_website": "https://www.teatrostabileveneto.it/teatro-del-monaco-treviso",
       "discovery_status": "seeded_not_yet_queried"
     }
   ]
