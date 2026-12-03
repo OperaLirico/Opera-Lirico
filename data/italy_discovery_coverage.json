@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T20:09:45+01:00",
+  "generated_at": "2026-12-03T20:10:19+01:00",
   "measurement_note": "Inventory and discovery diagnostics only. Seed counts are not the total number of Italian organizations; located leads are not verified opportunities; unverified location does not mean the lead is irrelevant.",
   "national_summary": {
     "regions_tracked": 20,
@@ -8,10 +8,10 @@
     "regions_with_music_network_seed": 11,
     "mur_institution_seeds": 72,
     "music_network_seeds": 30,
-    "unique_discovery_leads": 544,
-    "leads_with_resolved_region": 204,
-    "leads_with_unverified_region": 340,
-    "distinct_publisher_domains_in_leads": 165,
+    "unique_discovery_leads": 557,
+    "leads_with_resolved_region": 212,
+    "leads_with_unverified_region": 345,
+    "distinct_publisher_domains_in_leads": 169,
     "top_publisher_domains": [
       {
         "domain": "instagram.com",
@@ -86,22 +86,22 @@
         "lead_count": 4
       },
       {
-        "domain": "vecchitonelli.it",
+        "domain": "conservatorioperosi.it",
         "lead_count": 4
       },
       {
-        "domain": "artribune.com",
+        "domain": "conservatoriotorino.eu",
         "lead_count": 4
       }
     ],
     "review_status_counts": {
-      "pending_source_verification": 544
+      "pending_source_verification": 557
     },
     "publication_status_counts": {
-      "not_publishable": 544
+      "not_publishable": 557
     },
     "source_freshness_counts": {
-      "recent": 224,
+      "recent": 237,
       "stale": 320
     }
   },
@@ -158,9 +158,9 @@
       "region": "Lazio",
       "mur_institution_seeds": 3,
       "music_network_seeds": 4,
-      "located_discovery_leads": 11,
+      "located_discovery_leads": 12,
       "institutional_reference_leads": 6,
-      "opportunity_candidate_leads": 5
+      "opportunity_candidate_leads": 6
     },
     {
       "region": "Liguria",
@@ -190,17 +190,17 @@
       "region": "Molise",
       "mur_institution_seeds": 1,
       "music_network_seeds": 0,
-      "located_discovery_leads": 0,
-      "institutional_reference_leads": 0,
+      "located_discovery_leads": 3,
+      "institutional_reference_leads": 3,
       "opportunity_candidate_leads": 0
     },
     {
       "region": "Piemonte",
       "mur_institution_seeds": 4,
       "music_network_seeds": 2,
-      "located_discovery_leads": 6,
-      "institutional_reference_leads": 0,
-      "opportunity_candidate_leads": 6
+      "located_discovery_leads": 10,
+      "institutional_reference_leads": 2,
+      "opportunity_candidate_leads": 8
     },
     {
       "region": "Puglia",
