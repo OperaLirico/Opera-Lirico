@@ -45,7 +45,7 @@ input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10
 .socialActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.socialMeta{font-size:12px;color:var(--muted);margin:4px 0 10px}.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-size:11px;color:var(--green)}
 .masterclassQueue{display:grid;gap:14px}.masterclassCard{border:1px solid var(--line);border-radius:12px;padding:16px;background:#fffefa}.masterclassCard h3{font:600 19px Georgia,serif;margin:0 0 6px}.masterclassMeta{font-size:12px;color:var(--muted);margin:5px 0}.masterclassExcerpt{font-size:13px;line-height:1.65;background:#f6f3eb;padding:12px;border-radius:8px;margin:10px 0;overflow-wrap:anywhere}.masterclassNotes{width:100%;min-height:72px;padding:10px;border:1px solid var(--line);border-radius:8px;font:14px/1.6 system-ui,sans-serif;margin-top:10px}.masterclassActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.masterclassState{font-size:12px;color:var(--green);margin-top:8px}
 .workflowList{display:grid;gap:0}.workflowRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.workflowRow:last-child{border:0}.workflowName{font-weight:600}.workflowMeta{font-size:11px;color:var(--muted)}.workflowBadge{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}.workflowBadge.success{color:#236347}.workflowBadge.failure{color:#a13c32}.workflowBadge.running{color:#8a652d}.workflowBadge.neutral{color:var(--muted)}
-@media(max-width:620px){.socialCard{grid-template-columns:1fr}.socialImage{max-width:320px}.socialEditor textarea{min-height:180px}}
+.coverageTableWrap{overflow-x:auto}.coverageTable{width:100%;border-collapse:collapse;min-width:760px;font-size:13px}.coverageTable th,.coverageTable td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}.coverageTable th{color:var(--muted);font-weight:600}.coverageTable td.num{text-align:right;font-variant-numeric:tabular-nums}@media(max-width:620px){.socialCard{grid-template-columns:1fr}.socialImage{max-width:320px}.socialEditor textarea{min-height:180px}}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.top{align-items:flex-start}}
 @media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.card{padding:14px}.value{font-size:29px}}
 </style></head><body>
@@ -59,6 +59,11 @@ input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10
 <h1>运营概览</h1><p class="intro">网站访问与邮件订阅 · 数据实时读取，不保存订阅者个人邮箱</p>
 <div id="status" class="status">正在读取数据…</div>
 <section class="section" style="margin-top:0"><h2>自动化运行状态</h2><div class="panel"><p class="hint">最近 20 次 GitHub Actions 运行 · 失败会自动记录并提醒</p><div id="workflowRuns" class="workflowList"><div class="empty">正在读取运行记录…</div></div></div></section>
+<section class="section"><h2>意大利声乐信息源覆盖</h2><div class="panel">
+ <div id="discoverySummary" class="grid"><div class="empty">正在读取覆盖率报告…</div></div>
+ <div id="discoveryQuality" class="hint" role="status" aria-live="polite" style="margin:12px 0">等待覆盖率报告…</div>
+ <div class="coverageTableWrap"><table id="discoveryRegions" class="coverageTable"></table></div>
+</div></section>
 <div class="grid">
 <div class="card"><div class="kicker">PAGE VIEWS · 30 DAYS</div><div class="value" id="pageviews">—</div><div class="hint">过去 30 天页面浏览量</div></div>
 <div class="card"><div class="kicker">VISITS · 30 DAYS</div><div class="value" id="visits">—</div><div class="hint">过去 30 天访问次数（Visits）</div></div>
@@ -144,6 +149,59 @@ function renderWorkflowRuns(items){
   const right=document.createElement("div");right.style.display="flex";right.style.alignItems="center";right.style.gap="8px";right.append(status);if(link.href)right.append(link);
   row.append(left,right);root.append(row);
  });
+}
+function renderDiscoveryCoverage(data){
+ const summary=data.national_summary||{};
+ const root=$("discoverySummary");root.replaceChildren();
+ const metrics=[
+  ["MUR 音乐学院种子",summary.mur_institution_seeds,"覆盖20个大区"],
+  ["音乐机构网络",summary.music_network_seeds,"AIAM / 歌剧及音乐组织"],
+  ["官方候选页面",summary.official_candidate_pages,"来自官网 Sitemap"],
+  ["已审核页面",summary.official_pages_reviewed,"程序已成功读取"],
+  ["潜在声乐机会",summary.official_vocal_opportunity_candidates,"仍需人工核验"],
+  ["AIAM 官网线索",summary.aiam_official_websites_verified,"经机构身份匹配验证"]
+ ];
+ metrics.forEach(([label,value,note])=>{
+  const card=document.createElement("article");card.className="card";
+  const kicker=document.createElement("div");kicker.className="kicker";kicker.textContent=label;
+  const number=document.createElement("div");number.className="value";number.textContent=fmt(value);
+  const hint=document.createElement("div");hint.className="hint";hint.textContent=note;
+  card.append(kicker,number,hint);root.append(card);
+ });
+ const table=$("discoveryRegions");table.replaceChildren();
+ const columns=[
+  ["大区","region"],["学院","mur_institution_seeds"],["机构种子","music_network_seeds"],
+  ["监控官网","official_sites_monitored"],["候选页面","official_candidate_pages"],
+  ["已审核","official_pages_reviewed"],["潜在机会","official_vocal_opportunity_candidates"],
+  ["已定位线索","located_discovery_leads"]
+ ];
+ const thead=document.createElement("thead"),headRow=document.createElement("tr");
+ columns.forEach(([label])=>{const th=document.createElement("th");th.textContent=label;headRow.append(th);});
+ thead.append(headRow);table.append(thead);
+ const tbody=document.createElement("tbody");
+ (data.regions||[]).forEach(region=>{
+  const row=document.createElement("tr");
+  columns.forEach(([label,key],index)=>{
+   const cell=document.createElement("td");cell.textContent=index===0?String(region[key]||""):fmt(region[key]);
+   if(index>0)cell.className="num";
+   row.append(cell);
+  });
+  tbody.append(row);
+ });
+ table.append(tbody);
+ $("discoveryQuality").textContent="报告更新于 "+(data.generated_at?new Date(data.generated_at).toLocaleString("zh-CN"):"未知时间")+"。统计的是已知机构种子和已发现页面，不代表意大利全部信息源；潜在机会不是已核实、可报名的机会。";
+}
+async function loadDiscoveryCoverage(){
+ const root=$("discoverySummary");
+ try{
+  const r=await fetch("/api/discovery/coverage",{cache:"no-store"});
+  if(r.status===401){showLogin();return;}
+  if(!r.ok)throw new Error("覆盖率报告暂时不可用");
+  renderDiscoveryCoverage(await r.json());
+ }catch(err){
+  root.textContent="覆盖率报告暂时不可用："+String(err.message||"读取失败");
+  $("discoveryRegions").replaceChildren();
+ }
 }
 async function loadWorkflowRuns(){
  const root=$("workflowRuns");root.textContent="正在读取运行记录…";
@@ -255,6 +313,7 @@ async function loadData(){
   loadContentQueue();
   loadMasterclassQueue();
   loadWorkflowRuns();
+  loadDiscoveryCoverage();
   $("status").textContent=(issues.length?issues.join("；"):"两项数据源均已连接")+" · 更新于 "+new Date(d.generated_at).toLocaleString("zh-CN");
  }catch(err){$("status").textContent=err.message;}
 }
@@ -812,6 +871,20 @@ export default {
         return json({ updated_at: new Date().toISOString(), runs });
       } catch {
         return json({ error: "workflow_runs_unavailable" }, 502);
+      }
+    }
+    if (url.pathname === "/api/discovery/coverage" && request.method === "GET") {
+      if (!await validSession(request, env.OPS_DASHBOARD_PASSWORD)) return json({ error: "unauthorized" }, 401);
+      try {
+        const coverage = await fetchJson("https://raw.githubusercontent.com/OperaLirico/Opera-Lirico/main/data/italy_discovery_coverage.json", {
+          "User-Agent": "Opera-Lirico-Operations-Dashboard"
+        });
+        if (!coverage || !coverage.national_summary || !Array.isArray(coverage.regions)) {
+          return json({ error: "coverage_report_invalid" }, 502);
+        }
+        return json(coverage);
+      } catch {
+        return json({ error: "coverage_report_unavailable" }, 502);
       }
     }
     if (url.pathname === "/api/data" && request.method === "GET") {
