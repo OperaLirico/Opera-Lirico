@@ -12,14 +12,16 @@ class AiamDirectoryRefreshTests(unittest.TestCase):
         """
         # Lower the safety threshold only by testing the parser's extracted pattern
         # through a realistic repeated directory fixture.
-        html = html.replace("</h6>", "</h6>") + "".join(
+        html = html + "".join(
             f"<a>Veneto</a><h6><a>Associazione Musicale {i}, Padova</a></h6>" for i in range(100)
         )
+        html += "<a>36 East 20th Street</a><a>aiam-musica@pec.it</a>"
         rows = parse_aiam_directory(html)
         self.assertEqual(rows[0]["region"], "Piemonte")
         self.assertTrue(any(row["name"] == "Academia Montis Regalis" and row["city"] == "Mondovì" for row in rows))
         self.assertTrue(any(row["region"] == "Emilia-Romagna" for row in rows))
         self.assertTrue(any(row["region"] == "Valle d'Aosta" for row in rows))
+        self.assertFalse(any("East 20th" in row["name"] or "@" in row["name"] for row in rows))
 
     def test_refuses_partial_or_changed_directory_markup(self):
         with self.assertRaises(ValueError):
