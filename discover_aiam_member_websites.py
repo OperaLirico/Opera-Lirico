@@ -25,8 +25,8 @@ ROOT = Path(__file__).resolve().parent
 NETWORK_FILE = ROOT / "data" / "italian_music_network_seeds.json"
 AIAM_ROOT = "https://www.aiam-musica.it/"
 USER_AGENT = "OperaLab-AIAM-WebsiteDiscovery/1.0"
-BATCH_SIZE = 12
-TIMEOUT = 8
+BATCH_SIZE = 10
+TIMEOUT = 5
 MAX_BYTES = 1_000_000
 REQUEST_DELAY = 0.25
 SOCIAL_HOSTS = {
@@ -237,7 +237,7 @@ def run_discovery(path: Path = NETWORK_FILE, html_by_url: dict[str, str] | None 
         row.pop("website_discovery_error", None)
 
         if not row.get("official_website"):
-            for candidate in extracted["website_candidates"]:
+            for candidate in extracted["website_candidates"][:2]:
                 verification = verify_website(candidate["url"], row["name"]) if html_by_url is None else {
                     "verified": False, "reason": "verification_skipped_in_fixture"
                 }
