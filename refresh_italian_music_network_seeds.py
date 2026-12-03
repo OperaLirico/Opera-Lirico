@@ -7,12 +7,14 @@ It is not evidence that a member currently offers a singer opportunity.
 from __future__ import annotations
 
 import argparse
+from datetime import datetime
 from html.parser import HTMLParser
 import json
 import re
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "data" / "italian_music_network_seeds.json"
@@ -178,6 +180,10 @@ def merge_members(existing: list[dict], discovered: list[dict]) -> list[dict]:
     return sorted(merged.values(), key=lambda row: (row["region"], row["name"].casefold()))
 
 
+def now_iso() -> str:
+    return datetime.now(ZoneInfo("Europe/Rome")).isoformat(timespec="seconds")
+
+
 def fetch_directory() -> str:
     request = urllib.request.Request(
         AIAM_URL,
@@ -190,8 +196,37 @@ def fetch_directory() -> str:
 def refresh(output: Path = OUTPUT, html: str | None = None) -> dict:
     document = json.loads(output.read_text(encoding="utf-8"))
     existing = document.get("organizations", [])
-    discovered = parse_aiam_directory(fetch_directory() if html is None else html)
+    checked_at = now_iso()
+    try:
+        discovered = parse_aiam_directory(fetch_directory() if html is None else html)
+    except Exception as exc:
+        previous_refresh = document.get("aiam_directory_refresh", {})
+        error = f"{type(exc).__name__}: {exc}"[:300]
+        document["aiam_directory_refresh"] = {
+            **previous_refresh,
+            "last_attempt_at": checked_at,
+            "status": "stale_cache_retained",
+            "cached_aiam_members": sum(
+                "AIAM" in (row.get("directories") or [row.get("directory")])
+                for row in existing
+            ),
+            "error": error,
+        }
+        output.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        return {
+            "refresh_status": "stale_cache_retained",
+            "aiam_members_parsed": 0,
+            "combined_organizations": len(existing),
+            "error": error,
+        }
     merged = merge_members(existing, discovered)
+    document["aiam_directory_refresh"] = {
+        "last_attempt_at": checked_at,
+        "last_success_at": checked_at,
+        "status": "success",
+        "parsed_members": len(discovered),
+        "error": None,
+    }
     document["schema_version"] = 2
     document["source_name"] = "AIAM – Associazione Italiana Attività Musicali; Confederazione Italiana per la Lirica"
     document["source_urls"] = sorted(set(document.get("source_urls", []) + [AIAM_URL]))
@@ -204,7 +239,7 @@ def refresh(output: Path = OUTPUT, html: str | None = None) -> dict:
     document["organization_count"] = len(merged)
     document["organizations"] = merged
     output.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    return {"aiam_members_parsed": len(discovered), "combined_organizations": len(merged)}
+    return {"refresh_status": "success", "aiam_members_parsed": len(discovered), "combined_organizations": len(merged)}
 
 
 def main() -> None:
