@@ -70,7 +70,7 @@ class ItalyDiscoveryCoverageTests(unittest.TestCase):
         self.assertEqual(veneto["official_sitemaps_found"], 1)
         self.assertEqual(veneto["official_rss_feeds_found"], 1)
         self.assertEqual(veneto["official_candidate_pages"], 1)
-        self.assertEqual(veneto["official_pages_reviewed"], 1)
+        self.assertEqual(veneto["official_pages_reviewed"], 2)
         self.assertEqual(veneto["official_vocal_opportunity_candidates"], 1)
         self.assertEqual(veneto["official_pdf_pages_extracted"], 1)
         self.assertEqual(veneto["official_pdf_needs_ocr"], 1)
