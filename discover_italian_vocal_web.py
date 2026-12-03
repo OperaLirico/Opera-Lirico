@@ -22,6 +22,7 @@ OUTPUT = ROOT / "data" / "italy_discovery_leads.json"
 BASE_URL = "https://news.google.com/rss/search"
 TIMEOUT = 25
 DELAY_SECONDS = 1.0
+REGION_BATCH_SIZE = 7
 MAX_LEADS = 2500
 
 REGIONS = [
@@ -235,9 +236,22 @@ def load_output() -> dict:
         raise RuntimeError(f"Refusing to overwrite unreadable discovery file: {OUTPUT}")
 
 
+def select_region_batch(start_index: int, batch_size: int = REGION_BATCH_SIZE) -> list[str]:
+    """Rotate through all regions; three daily runs cover all 20 regions."""
+    if batch_size < 1:
+        raise ValueError("batch_size must be positive")
+    start = start_index % len(REGIONS)
+    count = min(batch_size, len(REGIONS))
+    return [REGIONS[(start + offset) % len(REGIONS)] for offset in range(count)]
+
+
 def run_discovery() -> dict:
     discovered_at = now_iso()
-    queries = [(region, f"{VOCAL_TERMS} {region} Italia", f"region:{region}") for region in REGIONS]
+    data = load_output()
+    start_index = int(data.get("next_region_index", 0) or 0)
+    selected_regions = select_region_batch(start_index)
+    next_region_index = (start_index + len(selected_regions)) % len(REGIONS)
+    queries = [(region, f"{VOCAL_TERMS} {region} Italia", f"region:{region}") for region in selected_regions]
     queries.extend([
         ("Italia", NATIONAL_TERMS, "national:vocal-opportunities"),
         ("Italia", SOCIAL_TERMS, "social:public-instagram-index"),
@@ -254,12 +268,13 @@ def run_discovery() -> dict:
         if index < len(queries) - 1:
             time.sleep(DELAY_SECONDS)
 
-    data = load_output()
     merged, added = merge_leads(data.get("items", []), incoming)
     run = {
         "started_at": discovered_at,
         "queries_attempted": len(queries),
-        "regions_queried": len(REGIONS),
+        "regions_queried": len(selected_regions),
+        "regions_selected": selected_regions,
+        "next_region_index": next_region_index,
         "leads_seen": len(incoming),
         "new_leads": added,
         "query_errors": errors,
@@ -269,6 +284,7 @@ def run_discovery() -> dict:
         "schema_version": 1,
         "updated_at": now_iso(),
         "regions": REGIONS,
+        "next_region_index": next_region_index,
         "items": merged,
     })
     data["runs"] = ([run] + data.get("runs", []))[:90]
