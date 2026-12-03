@@ -20,7 +20,7 @@ class ItalyDiscoveryCoverageTests(unittest.TestCase):
             network.write_text(json.dumps({"organizations": [
                 {"name": "C", "region": "Umbria"},
             ]}), encoding="utf-8")
-            leads.write_text(json.dumps({"leads": [
+            leads.write_text(json.dumps({"items": [
                 {"region": "Veneto", "category": "masterclass", "publisher_domain": "example.it",
                  "review_status": "pending_source_verification", "publication_status": "not_publishable",
                  "freshness_status": "recent"},
@@ -44,7 +44,7 @@ class ItalyDiscoveryCoverageTests(unittest.TestCase):
             c, n, l = root / "c.json", root / "n.json", root / "l.json"
             c.write_text('{"institutions":[]}', encoding="utf-8")
             n.write_text('{"organizations":[]}', encoding="utf-8")
-            l.write_text('{"leads":[]}', encoding="utf-8")
+            l.write_text('{"items":[]}', encoding="utf-8")
             report = build_report(c, n, l)
         self.assertEqual(report["national_summary"]["unique_discovery_leads"], 0)
 
