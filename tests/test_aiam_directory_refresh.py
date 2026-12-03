@@ -6,7 +6,7 @@ from refresh_italian_music_network_seeds import merge_members, parse_aiam_direct
 class AiamDirectoryRefreshTests(unittest.TestCase):
     def test_parses_region_then_member_anchor_pairs_and_city(self):
         html = """
-        <a>Piemonte</a><h6><a>Academia Montis Regalis, Mondovì</a></h6>
+        <a>Piemonte</a><h6><a href="/socio/academia-montis-regalis-cn">Academia Montis Regalis, Mondovì</a></h6>
         <a>Emilia Romagna</a><h6><a>Accademia Bizantina Orchestra, Ravenna</a></h6>
         <a>Valle D'Aosta</a><h6><a>Amici della Musica</a></h6>
         """
@@ -22,6 +22,8 @@ class AiamDirectoryRefreshTests(unittest.TestCase):
         html += "<h6><a>Umbria</a></h6><h6><a>Antecedente Stagione Concertistica</a></h6>"
         rows = parse_aiam_directory(html)
         self.assertEqual(rows[0]["region"], "Piemonte")
+        academia = next(row for row in rows if row["name"] == "Academia Montis Regalis")
+        self.assertEqual(academia["directory_profile_url"], "https://www.aiam-musica.it/socio/academia-montis-regalis-cn")
         self.assertTrue(any(row["name"] == "Academia Montis Regalis" and row["city"] == "Mondovì" for row in rows))
         self.assertTrue(any(row["region"] == "Emilia-Romagna" for row in rows))
         self.assertTrue(any(row["region"] == "Valle d'Aosta" for row in rows))
