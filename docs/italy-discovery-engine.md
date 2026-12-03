@@ -120,3 +120,21 @@ The official endpoint monitor builds a deduplicated registry from the 72 MUR ins
 The coverage report now includes official websites checked, sitemaps found, RSS feeds discovered, candidate pages, and source errors. The latest report shows 20/20 regions with at least one institution seed, 286 unique music-network records, 593 unique discovery leads, and 186 official sitemap candidate pages. All 593 opportunity leads remain `pending_source_verification` and `not_publishable`. These counts measure inventory and observed discovery activity, not complete coverage or verified opportunities.
 
 The official endpoint monitor currently identifies candidate URLs only. A later extraction stage must fetch and interpret each candidate page (including PDFs) and attach field-level evidence before any candidate can enter the publishable queue.
+
+## Source-network and extraction hardening (2026-12-03)
+
+The AIAM directory refresh now retains each member's AIAM profile URL, not only its name and region. A separate rotating discovery step checks 12 member profiles per run, extracts outbound website and social links, and verifies a proposed official website only when the destination responds with HTML and its visible identity matches the member name. Social platforms are stored separately. Unverified external links remain candidates and are not added to the official source monitor. Pages disallowed by AIAM robots.txt are not retried on every run.
+
+The official sitemap monitor now:
+- preserves `lastmod` values from sitemap URL entries;
+- prioritizes PDF URLs and singer-specific announcement URLs;
+- prioritizes newer sitemap entries within the same relevance tier;
+- excludes image, audio, video, archive and office-document assets from HTML page candidates.
+
+The official-page extractor now discovers same-site PDF links embedded in official HTML announcements. Those PDF links are added to the separate official endpoint queue for extraction in a later rotation. The extractor version was incremented to 3 so previously reviewed pages are revisited and their PDF links can be collected. External PDF links and social links are not promoted into the official endpoint queue.
+
+Coverage reporting now counts distinct official website domains from both the MUR conservatory registry and the music-network registry, rather than counting only the smaller music-network subset. It also reports AIAM profile coverage, pending member profiles, website candidates and websites verified from AIAM profile evidence. PDF attachment candidates are measured separately from PDFs successfully extracted.
+
+The Italy-wide workflow's regression suite covers the parser, regional report, AIAM directory refresh, AIAM website identity checks, official sitemap parsing and official page/PDF extraction. Backend-only discovery code, tests and review queues are excluded from unnecessary public Pages deployments.
+
+These changes improve discovery quality and reduce wasted review of media assets, but they do not prove complete coverage. AIAM member pages may not expose an official website, some sites may block automated access, and scanned PDFs still require OCR or manual review.
