@@ -6,7 +6,7 @@ This layer broadens discovery beyond the manually curated source registry. It se
 
 ## Schedule
 
-GitHub Actions runs at 05:15, 13:15 and 21:15 UTC (06:15, 14:15 and 22:15 Europe/Rome in winter; 07:15, 15:15 and 23:15 in summer). Each run queries a rotating batch of 7 regional names, one national query and one public-Instagram-index query. Three runs rotate through all 20 regions within roughly 24 hours, while keeping each provider request batch smaller to reduce HTTP 429 throttling.
+GitHub Actions runs at 05:15, 13:15 and 21:15 UTC (06:15, 14:15 and 22:15 Europe/Rome in winter; 07:15, 15:15 and 23:15 in summer). Each run queries a rotating batch of 7 regional names, 4 institution-specific official-domain queries, one national query and one public-Instagram-index query. Three runs rotate through all 20 regions within roughly 24 hours; 18 runs rotate through the 72 MUR-listed public conservatories/institutions. The two rotations advance independently.
 
 ## Data safety
 
@@ -22,7 +22,7 @@ Results are written to `data/italy_discovery_leads.json`, separately from the ex
 ## Next stages
 
 1. Add more independent public discovery providers where access is permitted and operationally sustainable.
-2. Seed and reconcile regional institution directories against official MUR/AFAM and regional cultural registers.
+2. Seed and reconcile the 72 public music conservatories/institutions listed by MUR (official website links copied from the MUR register). Four official institution domains are queried per run; this is a discovery seed list, not proof that every institution has a current vocal opportunity.
 3. Add source-level monitoring for RSS, sitemaps, announcements, PDFs and public event calendars.
 4. Add a review dashboard with lead age, region coverage, provider errors, duplicates and unresolved leads.
 5. Add notification rules for newly verified, time-sensitive opportunities.
@@ -33,4 +33,9 @@ The success metric is not the number of URLs checked. Track newly discovered pub
 
 The first run attempted 22 queries (20 regional, one national and one Instagram-focused), saw 1,037 feed entries and produced 188 unique lead records, including 61 Instagram-hosted results. Four requests returned HTTP 429. A second run saw 1,128 feed entries and 55 new unique leads, including two 429 responses. These counts are search diagnostics, not verified opportunities.
 
-The first run exposed an attribution bug: results were initially labelled with the region of the search query, even when the event itself named a different place. All existing first-batch region values have been reset to `unverified`. The current parser assigns a region only when the event title or description contains a recognized regional/city clue; it stores the query region separately. Ambiguous or absent location evidence remains `unverified`. Search terms are restricted to explicit vocal signals to reduce unrelated performing-arts noise.
+The first run exposed an attribution bug: results were initially labelled with the region of the search query, even when the event itself named a different place. All existing first-batch region values have been reset to `unverified`. The current parser assigns a region only when the event title or description contains a recognized regional/city clue; it stores the query region separately. Ambiguous or absent location evidence remains `unverified`. Search terms are restricted to explicit vocal signals. The parser now rejects broad generic hearings without a voice/opera context and filters entertainment-TV audition clips such as X Factor from the new lead stream. Historical records remain in the queue for audit and are not silently deleted.
+
+
+## Official institution seed inventory
+
+`data/italian_conservatory_seeds.json` contains the 72 public music conservatories/institutions listed on the MUR public conservatories page, including their official website links and region. MUR states that these public institutions are present in all 20 regions and that the list was updated on 20 October 2026. Each discovery run checks four institution domains in rotation for voice-related admissions, auditions, masterclasses and singing-course notices. A full pass takes 18 successful runs; at three scheduled runs per day this is approximately six days. The source remains a seed inventory: private teachers, independent academies, opera houses and festivals require separate discovery layers.
