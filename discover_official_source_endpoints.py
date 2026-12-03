@@ -338,6 +338,20 @@ def run_monitor() -> dict:
     checked_at = checked_dt.isoformat(timespec="seconds")
     due_sources = select_due_sources(sources, source_state, checked_dt, limit=len(sources))
     selected = due_sources[:BATCH_SIZE]
+    if not selected:
+        return {
+            "started_at": checked_at,
+            "sources_available": len(sources),
+            "due_sources_available": 0,
+            "sources_checked": 0,
+            "domains_checked": [],
+            "sitemaps_found": 0,
+            "rss_feeds_found": 0,
+            "candidate_pages_seen": 0,
+            "errors": [],
+            "blocked_or_unavailable": 0,
+            "skipped_reason": "no_sources_due",
+        }
     incoming = []
     for index, source in enumerate(selected):
         try:
