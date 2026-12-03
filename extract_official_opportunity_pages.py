@@ -18,7 +18,7 @@ import urllib.robotparser
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from discover_italian_vocal_web import extract_event_dates, event_date_status
+from discover_italian_vocal_web import ITALIAN_MONTHS, extract_event_dates, event_date_status
 
 ROOT = Path(__file__).resolve().parent
 ENDPOINTS = ROOT / "data" / "italy_official_source_endpoints.json"
@@ -51,6 +51,32 @@ FACULTY_ADMIN_RE = re.compile(
 INSTRUMENTAL_ONLY_RE = re.compile(
     r"violino|violin|violoncello|cello|pianoforte|flauto|clarinetto|oboe|fagotto|"
     r"tromba|trombone|arpa|chitarra|percussioni",
+    re.I,
+)
+
+ORCHESTRA_RE = re.compile(r"orchestra|orchestrale|strumentisti|musicisti|professori d[’']orchestra", re.I)
+SINGER_SPECIFIC_RE = re.compile(
+    r"cantant|soprano|mezzosoprano|contralto|tenore|baritono|basso|voci liriche|"
+    r"opera singer|singer|vocalist|voce lirica",
+    re.I,
+)
+MONTH_PATTERN = "|".join(ITALIAN_MONTHS)
+DATE_MENTION_RE = re.compile(
+    rf"(?<!\\d)(?:20\\d{{2}}-\\d{{1,2}}-\\d{{1,2}}|"
+    rf"\\d{{1,2}}[./-]\\d{{1,2}}[./-]20\\d{{2}}|"
+    rf"\\d{{1,2}}(?:\\s*(?:e|al|,|/|–|-)\\s*\\d{{1,2}})?\\s+(?:di\\s+)?"
+    rf"(?:{MONTH_PATTERN})\\s+20\\d{{2}})(?!\\d)",
+    re.I,
+)
+DEADLINE_CONTEXT_RE = re.compile(
+    r"scadenza|entro(?: e non oltre)?|termine ultimo|domande.{0,80}(?:entro|scadenz)|"
+    r"iscrizioni.{0,80}(?:entro|scadenz)|presentare.{0,60}domand|invio.{0,60}domand|"
+    r"deadline|applications? close|apply by",
+    re.I,
+)
+EVENT_CONTEXT_RE = re.compile(
+    r"audizion|si terr|si svolger|avr[aà] luogo|dal.{0,30}al|master.?class|"
+    r"corso|stage|lezion|svolgimento|date dell",
     re.I,
 )
 
@@ -182,13 +208,39 @@ def extract_html_page(html: str, base_url: str = "") -> dict:
     }
 
 
+def classify_date_mentions(text: str) -> list[dict]:
+    mentions: list[dict] = []
+    seen: set[tuple[str, str]] = set()
+    for match in DATE_MENTION_RE.finditer(text or ""):
+        dates = extract_event_dates(match.group(0))
+        before = text[max(0, match.start() - 140):match.start()]
+        after = text[match.end():min(len(text), match.end() + 100)]
+        context = before + " " + after
+        if DEADLINE_CONTEXT_RE.search(before) or DEADLINE_CONTEXT_RE.search(after):
+            role = "application_deadline"
+        elif EVENT_CONTEXT_RE.search(context):
+            role = "event_date"
+        else:
+            role = "unknown"
+        evidence = clean_text(text[max(0, match.start() - 90):min(len(text), match.end() + 90)])[:220]
+        for date in dates:
+            key = (date, role)
+            if key in seen:
+                continue
+            seen.add(key)
+            mentions.append({"date": date, "role": role, "evidence": evidence})
+    return mentions
+
+
 def classify_page(title: str, description: str, text: str, url: str) -> dict:
     primary_text = text if len(clean_text(text)) >= 80 else description
     combined = " ".join((title, primary_text[:MAX_TEXT]))
     has_voice = bool(VOICE_RE.search(combined))
+    has_singer_specific = bool(SINGER_SPECIFIC_RE.search(combined))
     has_opportunity = bool(OPPORTUNITY_RE.search(combined))
     is_faculty_admin = bool(FACULTY_ADMIN_RE.search(combined))
-    instrumental_only = bool(INSTRUMENTAL_ONLY_RE.search(combined)) and not has_voice
+    orchestra_only = bool(ORCHESTRA_RE.search(combined)) and not has_singer_specific
+    instrumental_only = (bool(INSTRUMENTAL_ONLY_RE.search(combined)) and not has_voice) or orchestra_only
     if is_faculty_admin:
         classification = "excluded_faculty_admin"
     elif instrumental_only:
@@ -200,11 +252,18 @@ def classify_page(title: str, description: str, text: str, url: str) -> dict:
     else:
         classification = "not_vocal"
     dates = extract_event_dates(combined)
+    date_mentions = classify_date_mentions(combined)
+    deadlines = sorted({row["date"] for row in date_mentions if row["role"] == "application_deadline"})
+    event_dates = sorted({row["date"] for row in date_mentions if row["role"] == "event_date"})
     return {
         "classification": classification,
         "has_voice_signal": has_voice,
+        "has_singer_specific_signal": has_singer_specific,
         "has_opportunity_signal": has_opportunity,
         "event_date_candidates": dates,
+        "application_deadline_candidates": deadlines,
+        "classified_event_date_candidates": event_dates,
+        "date_mentions": date_mentions,
         "event_date_status": event_date_status(dates),
     }
 
