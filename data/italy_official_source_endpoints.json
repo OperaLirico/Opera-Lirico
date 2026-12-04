@@ -463,6 +463,44 @@
       "next_check_at": "2026-12-05T23:45:09+01:00"
     },
     {
+      "domain": "albamusicfestival.com",
+      "official_website": "https://www.albamusicfestival.com/",
+      "source_names": [
+        "Incontri Musicali Internazionali"
+      ],
+      "regions": [
+        "Piemonte"
+      ],
+      "checked_at": "2026-12-04T09:19:05+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.albamusicfestival.com/sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.albamusicfestival.com/sitemap_index.xml",
+          "http_status": 200
+        }
+      ],
+      "sitemap_status": "unavailable",
+      "rss_feeds": [
+        "https://www.albamusicfestival.com/it/?format=feed&type=atom",
+        "https://www.albamusicfestival.com/it/?format=feed&type=rss"
+      ],
+      "candidate_pages": [],
+      "candidate_page_lastmod": {},
+      "candidate_page_evidence": {},
+      "scan_status": "ok",
+      "errors": [
+        "sitemap_parse:ParseError:not well-formed (invalid token): line 4, column 14",
+        "sitemap_parse:ParseError:not well-formed (invalid token): line 4, column 14"
+      ],
+      "candidate_page_count": 0,
+      "check_interval_hours": 24,
+      "next_check_at": "2026-12-05T09:19:05+01:00"
+    },
+    {
       "domain": "amadeusarte.com",
       "official_website": "https://amadeusarte.com/",
       "source_names": [
@@ -744,6 +782,51 @@
       "candidate_page_count": 8,
       "check_interval_hours": 48,
       "next_check_at": "2026-12-05T23:41:28+01:00"
+    },
+    {
+      "domain": "associazionemusicaviva.it",
+      "official_website": "https://www.associazionemusicaviva.it/",
+      "source_names": [
+        "Musicaviva"
+      ],
+      "regions": [
+        "Piemonte"
+      ],
+      "checked_at": "2026-12-04T09:19:05+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.associazionemusicaviva.it/sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.associazionemusicaviva.it/booking-services-sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.associazionemusicaviva.it/pages-sitemap.xml",
+          "http_status": 200
+        }
+      ],
+      "sitemap_status": "found",
+      "rss_feeds": [],
+      "candidate_pages": [
+        "https://www.associazionemusicaviva.it/novicantorestorino",
+        "https://www.associazionemusicaviva.it/iscrizionimusicaviva"
+      ],
+      "candidate_page_lastmod": {
+        "https://www.associazionemusicaviva.it/novicantorestorino": "2026-12-01",
+        "https://www.associazionemusicaviva.it/iscrizionimusicaviva": "2026-12-01"
+      },
+      "candidate_page_evidence": {
+        "https://www.associazionemusicaviva.it/novicantorestorino": "official_sitemap",
+        "https://www.associazionemusicaviva.it/iscrizionimusicaviva": "official_sitemap"
+      },
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 2,
+      "check_interval_hours": 48,
+      "next_check_at": "2026-12-06T09:19:05+01:00"
     },
     {
       "domain": "associazionepromusica.it",
@@ -3628,7 +3711,7 @@
       "regions": [
         "Emilia-Romagna"
       ],
-      "checked_at": "2026-12-03T22:56:21+01:00",
+      "checked_at": "2026-12-04T09:19:05+01:00",
       "robots_status": "robots_loaded",
       "sitemaps_checked": [
         {
@@ -3642,14 +3725,41 @@
       ],
       "sitemap_status": "unavailable",
       "rss_feeds": [
-        "https://www.conservatorio.pr.it/comments/feed/",
         "https://www.conservatorio.pr.it/feed/",
         "https://www.conservatorio.pr.it/home-2/feed/"
       ],
-      "candidate_pages": [],
+      "candidate_pages": [
+        "https://www.conservatorio.pr.it/bando-afam018-pianoforte-ammissibilita-delle-domande-definizione-criteri-di-valutazione-e-calendario-delle-prove/",
+        "https://www.conservatorio.pr.it/bando-afam018-pianoforte-revisione-elenco-candidati-ammessi/",
+        "https://www.conservatorio.pr.it/bando-afam019-esiti-seconda-prova-e-ammessi-alla-valutazione-dei-titoli-di-cui-allart-8-del-bando/",
+        "https://www.conservatorio.pr.it/graduatoria-definitiva-bando-afam019-strumenti-a-percussione-prot-10587-del-18092026/",
+        "https://www.conservatorio.pr.it/graduatoria-provvisoria-bando-afam019-strumenti-a-percussione-prot-10587-del-18092026/",
+        "https://www.conservatorio.pr.it/orari-prova-semifinale-premio-mario-zanfi/",
+        "https://www.conservatorio.pr.it/orari-prove-eliminatorie-premio-mario-zanfi/"
+      ],
+      "candidate_page_lastmod": {
+        "https://www.conservatorio.pr.it/bando-afam018-pianoforte-ammissibilita-delle-domande-definizione-criteri-di-valutazione-e-calendario-delle-prove/": "Sat, 28 Nov 2026 08:51:54 +0000",
+        "https://www.conservatorio.pr.it/bando-afam018-pianoforte-revisione-elenco-candidati-ammessi/": "Tue, 01 Dec 2026 11:44:09 +0000",
+        "https://www.conservatorio.pr.it/bando-afam019-esiti-seconda-prova-e-ammessi-alla-valutazione-dei-titoli-di-cui-allart-8-del-bando/": "Thu, 26 Nov 2026 14:57:30 +0000",
+        "https://www.conservatorio.pr.it/graduatoria-definitiva-bando-afam019-strumenti-a-percussione-prot-10587-del-18092026/": "Wed, 02 Dec 2026 09:57:19 +0000",
+        "https://www.conservatorio.pr.it/graduatoria-provvisoria-bando-afam019-strumenti-a-percussione-prot-10587-del-18092026/": "Thu, 26 Nov 2026 14:58:58 +0000",
+        "https://www.conservatorio.pr.it/orari-prova-semifinale-premio-mario-zanfi/": "Thu, 03 Dec 2026 16:12:11 +0000",
+        "https://www.conservatorio.pr.it/orari-prove-eliminatorie-premio-mario-zanfi/": "Tue, 01 Dec 2026 18:23:55 +0000"
+      },
+      "candidate_page_evidence": {
+        "https://www.conservatorio.pr.it/bando-afam018-pianoforte-ammissibilita-delle-domande-definizione-criteri-di-valutazione-e-calendario-delle-prove/": "official_rss",
+        "https://www.conservatorio.pr.it/bando-afam018-pianoforte-revisione-elenco-candidati-ammessi/": "official_rss",
+        "https://www.conservatorio.pr.it/bando-afam019-esiti-seconda-prova-e-ammessi-alla-valutazione-dei-titoli-di-cui-allart-8-del-bando/": "official_rss",
+        "https://www.conservatorio.pr.it/graduatoria-definitiva-bando-afam019-strumenti-a-percussione-prot-10587-del-18092026/": "official_rss",
+        "https://www.conservatorio.pr.it/graduatoria-provvisoria-bando-afam019-strumenti-a-percussione-prot-10587-del-18092026/": "official_rss",
+        "https://www.conservatorio.pr.it/orari-prova-semifinale-premio-mario-zanfi/": "official_rss",
+        "https://www.conservatorio.pr.it/orari-prove-eliminatorie-premio-mario-zanfi/": "official_rss"
+      },
       "scan_status": "ok",
       "errors": [],
-      "candidate_page_count": 0
+      "candidate_page_count": 7,
+      "check_interval_hours": 24,
+      "next_check_at": "2026-12-05T09:19:05+01:00"
     },
     {
       "domain": "conservatorio.sassari.it",
@@ -3660,7 +3770,7 @@
       "regions": [
         "Sardegna"
       ],
-      "checked_at": "2026-12-03T22:56:21+01:00",
+      "checked_at": "2026-12-04T09:19:05+01:00",
       "robots_status": "robots_missing_assume_allowed",
       "sitemaps_checked": [
         {
@@ -3675,9 +3785,13 @@
       "sitemap_status": "unavailable",
       "rss_feeds": [],
       "candidate_pages": [],
+      "candidate_page_lastmod": {},
+      "candidate_page_evidence": {},
       "scan_status": "ok",
       "errors": [],
-      "candidate_page_count": 0
+      "candidate_page_count": 0,
+      "check_interval_hours": 168,
+      "next_check_at": "2026-12-11T09:19:05+01:00"
     },
     {
       "domain": "conservatorio.tn.it",
@@ -3688,7 +3802,7 @@
       "regions": [
         "Trentino-Alto Adige"
       ],
-      "checked_at": "2026-12-03T22:56:21+01:00",
+      "checked_at": "2026-12-04T09:19:05+01:00",
       "robots_status": "robots_loaded",
       "sitemaps_checked": [
         {
@@ -3707,90 +3821,256 @@
       "sitemap_status": "found",
       "rss_feeds": [],
       "candidate_pages": [
-        "https://conservatorio.tn.it/calendario-esami-di-ammissione-liceo-musicale-a-a-2019-20/",
-        "https://conservatorio.tn.it/esito-audizione-saggi-e-concerti-a-a-18-19/",
-        "https://conservatorio.tn.it/esito-ammissioni-al-conservatorio-degli-studenti-richiedenti-liscrizione-al-liceo-f-a-bonporti-a-a-19-20/",
-        "https://conservatorio.tn.it/selezione-musica-da-camera-per-concerti-esterni-e-saggi-a-a-18-19/",
-        "https://conservatorio.tn.it/premi-ricevuti-ieri-al-concorso-nazionale-di-esecuzione-musicale-riviera-etrusca-piombino/",
-        "https://conservatorio.tn.it/young-classic-quartet-ycq-concorso-internazionale-di-esecuzione-musicale-clara-wieck-schumann/",
-        "https://conservatorio.tn.it/fratelli-fiamma-e-jacopo-di-gennaro-stagione-orchestrale-accademia-nazionale-di-santa-cecilia/",
-        "https://conservatorio.tn.it/inizio-corso-approfondimento-di-tecniche-strumentali-i-ii-iii-annualita-triennio-di-clarinetto/",
-        "https://conservatorio.tn.it/young-classic-quartet-ycq-concorso-internazionale-di-esecuzione-musicale-citta-di-penne/",
-        "https://conservatorio.tn.it/young-classic-quartet-ycq-17-concorso-internazionale-per-giovani-musicisti-luigi-zanuccoli/",
-        "https://conservatorio.tn.it/wp-content/uploads/2019/06/Concorso-Belluno.jpeg",
-        "https://conservatorio.tn.it/progetto-mahler-esito-audizioni-solista/",
-        "https://conservatorio.tn.it/elisa-cecchini-concorso-internazionale-per-violino-di-villafranca/",
-        "https://conservatorio.tn.it/elisa-cecchini-concorso-internazionale-per-violino-di-villafranca-2/",
-        "https://conservatorio.tn.it/fiamma-di-gennaro-1-premio-al-grand-prize-virtuoso-2019/",
-        "https://conservatorio.tn.it/fiamma-di-gennaro-4th-manhattan-international-music-competition-di-new-york/",
-        "https://conservatorio.tn.it/fratelli-fiamma-e-jacopo-di-gennaro-17-concorso-internazionale-di-esecuzione-musicale-citta-di-padova/",
-        "https://conservatorio.tn.it/giulio-maria-mennitti-concorso-musicale-crescendo-citta-di-firenze/",
-        "https://conservatorio.tn.it/wp-content/uploads/2018/11/bando-200.jpeg",
-        "https://conservatorio.tn.it/fiamma-di-gennaro-paris-music-competition-1-2019/",
-        "https://conservatorio.tn.it/jacopo-di-gennaro-v-concorso-internazionale-per-giovani-oboisti/",
-        "https://conservatorio.tn.it/fiamma-di-gennaro-menzione-donore-al-3td-sone-international-young-soloists-competition-di-cambridge/",
-        "https://conservatorio.tn.it/i-fratelli-fiamma-e-jacopo-di-gennaro-ammessi-allalta-formazione-della-regia-accademia-filarmonica-di-bologna/",
-        "https://conservatorio.tn.it/elisa-cecchini-primo-premio-al-grand-prix-brussels-of-2019/",
-        "https://conservatorio.tn.it/elisa-sala-concorso-steinway-per-giovani-talenti/",
-        "https://conservatorio.tn.it/fratelli-fiamma-e-jacopo-di-gennaro-31th-european-music-competition-citta-di-moncalieri/",
-        "https://conservatorio.tn.it/elisa-saraceno-iii-premio-delle-sezione-solisti-chitarra-al-13-concorso-nazionale-per-giovani-musicisti-citta-di-bardolino-jan-langosz/",
-        "https://conservatorio.tn.it/antonio-guida-i-premio-concorso-citta-di-calavino/",
-        "https://conservatorio.tn.it/percorso-formativo-24-crediti-a-a-19-20/",
-        "https://conservatorio.tn.it/bando-assunzione-docente-di-percussione-scuola-musicale-c-eccher/",
-        "https://conservatorio.tn.it/periodo-prenotazione-esami-percorso-24-crediti/",
-        "https://conservatorio.tn.it/corso-di-improvvisazione-e-ornamentazione-prof-luca-moser/",
-        "https://conservatorio.tn.it/corso-di-analisi-dei-repertori-per-il-biennio-accademico-prof-luca-moser/",
-        "https://conservatorio.tn.it/ricalendarizzazione-ultimi-esami-percorso-24-cfa-al-fine-di-assicurare-una-chiusura-del-percorso-24-cfa-in-tempo-per-la-presentazione-della-domanda-di-partecipazione-al-concorso-ordinario-per-docenti/",
-        "https://conservatorio.tn.it/elisa-cecchini-i-premio-concorso-napolinova/",
-        "https://conservatorio.tn.it/riapertura-esami-ammissione-a-a-2020-20201/",
-        "https://conservatorio.tn.it/esito-esami-di-ammissione-a-a-2020-21/",
-        "https://conservatorio.tn.it/percorso-24-crediti/",
-        "https://conservatorio.tn.it/federico-agnello-vincitore-del-premio-ezio-bosso/",
-        "https://conservatorio.tn.it/corso-recupero-debito-storia-della-musica/",
-        "https://conservatorio.tn.it/bando-di-selezione-collaborazioni-studenti-200-ore/",
-        "https://conservatorio.tn.it/prenotazione-gruppi-musica-dinsieme-vocale-e-repertorio-corale-prof-ssa-vettorazzi-trienni/",
-        "https://conservatorio.tn.it/sospensione-lezioni-musica-dinsieme-vocale-e-repertorio-corale/",
-        "https://conservatorio.tn.it/inizio-lezioni-fondamenti-di-tecnica-vocale-biennio-prof-la-rosa/",
-        "https://conservatorio.tn.it/bando-200-ore-a-a-2020-2021/",
-        "https://conservatorio.tn.it/attivazione-corso-didattica-dellascolto-prof-ruffin-corso-a-libera-scelta/",
-        "https://conservatorio.tn.it/corso-fondamenti-generali-della-comunicazione-biennio-prof-ruffin/",
-        "https://conservatorio.tn.it/il-duo-cecchini-mascher-vince-il-secondo-premio-al-concorso-valesesia-2020/",
-        "https://conservatorio.tn.it/elena-di-marino-premiata-al-concorso-internazionale-di-treviso/",
-        "https://conservatorio.tn.it/metodologia-generale-dellinsegnamento-vocale-prof-ssa-lara-corbacchini/",
-        "https://conservatorio.tn.it/ancora-un-premio-per-la-classe-di-arpa/",
-        "https://conservatorio.tn.it/link-di-collegamento-corso-di-fondamenti-di-storia-e-tecnologia-dello-strumento-violino-e-metodologia-dellinsegnamento-strumentale-violino-prof-tesini/",
-        "https://conservatorio.tn.it/wp-content/uploads/2021/05/concorso-polacco.jpg",
-        "https://conservatorio.tn.it/concorso-citta-di-palmanova/",
-        "https://conservatorio.tn.it/secondo-premio-al-duo-lever-brocchieri/",
-        "https://conservatorio.tn.it/musica-dinsieme-vocale-e-repertorio-corale-i-e-ii-prof-ssa-cecilia-vettorazzi-triennio/",
-        "https://conservatorio.tn.it/nuovo-premio-per-la-classe-di-arpa/",
-        "https://conservatorio.tn.it/composizione-da-premio/",
-        "https://conservatorio.tn.it/wp-content/uploads/2019/12/masterclass.jpg",
-        "https://conservatorio.tn.it/primo-premio-pianistico/",
-        "https://conservatorio.tn.it/un-altro-premio-alla-scuola-di-violino/",
-        "https://conservatorio.tn.it/premio-the-cosmos/",
-        "https://conservatorio.tn.it/musica-dinsieme-vocale-e-repertorio-corale-i-ii-iii-prof-ssa-vettorazzi/",
-        "https://conservatorio.tn.it/nuovo-premio-ai-fratelli-salvetti/",
-        "https://conservatorio.tn.it/wp-content/uploads/2021/06/San-Vigilio-In...Canto-2021-proroga-locandina.jpg",
-        "https://conservatorio.tn.it/nuovo-premio-violinistico/",
-        "https://conservatorio.tn.it/premio-citta-di-sarzana/",
-        "https://conservatorio.tn.it/premio-harmonika/",
-        "https://conservatorio.tn.it/convocazione-corsi-di-musica-da-camera-e-musica-dinsieme-fiati-per-studenti-di-percorso-propedeutico-e-preaccademico-livello-b-e-c/",
-        "https://conservatorio.tn.it/convocazione-corsi-di-musica-da-camera-e-musica-dinsieme-fiati-per-studenti-di-percorso-propedeutico-e-preaccademico-livello-b-e-c-2/",
-        "https://conservatorio.tn.it/convocazioni-per-audizione-bando-orchestre-conservatorio-2021-2022/",
-        "https://conservatorio.tn.it/bando-direttore-ragioneria-accademia-belle-arti-verona/",
-        "https://conservatorio.tn.it/studenti-percorso-24-crediti/",
-        "https://conservatorio.tn.it/corso-di-metodologia-danalisi/",
+        "https://conservatorio.tn.it/ammissioni-2-2/",
+        "https://conservatorio.tn.it/audizione-per-la-selezione-di-un-solista-per-un-concerto-con-lorchestra-sinfonica-del-conservatorio-f-a-bonporti/",
+        "https://conservatorio.tn.it/esami-di-ammissione-a-a-2026-2027/",
+        "https://conservatorio.tn.it/programmi-ammissione-corsi-propedeutici/",
+        "https://conservatorio.tn.it/area-studenti-2/borsa-studio-extra-ue/",
+        "https://conservatorio.tn.it/bando-di-audizione-rigoletto/",
+        "https://conservatorio.tn.it/programmi-ammissioni/",
+        "https://conservatorio.tn.it/masterclass-iscrizione/",
+        "https://conservatorio.tn.it/masterclass-tcc/",
+        "https://conservatorio.tn.it/domanda-di-ammissione-alla-prova-finale/",
+        "https://conservatorio.tn.it/bando-audizione-gianni-schicchi-rinuccio/",
+        "https://conservatorio.tn.it/elenco-candidati-esami-di-ammissione-a-a-2024-25/",
+        "https://conservatorio.tn.it/bando-audizione-esterni-gianni-schicchi-di-giacomo-puccini/",
+        "https://conservatorio.tn.it/bando-borsa-di-studio-studenti-extra-ue/",
+        "https://conservatorio.tn.it/calendario-ammissioni-aa20232024/",
+        "https://conservatorio.tn.it/bando-di-audizione-per-esterni-don-giovanni/",
+        "https://conservatorio.tn.it/programma-esami-di-ammissione-triennio/",
+        "https://conservatorio.tn.it/masterclass-5/",
+        "https://conservatorio.tn.it/selezione-pubblica-per-titoli-finalizzata-alla-stipulazione-di-contratti-di-prestazione-dopera-occasionale-con-strumentisti-esterni-a-supporto-delle-attivita-di-produzione-del-conservatorio/",
         "https://conservatorio.tn.it/bando-di-selezione-studenti-collaborazioni-a-tempo-parziale/",
-        "https://conservatorio.tn.it/iscrizione-prova-finale-sessione-invernale-2020-21/",
+        "https://conservatorio.tn.it/convocazioni-per-audizione-bando-orchestre-conservatorio-2021-2022/",
+        "https://conservatorio.tn.it/date-esame-di-ammissione-2021-22/",
+        "https://conservatorio.tn.it/programma-esami-di-ammissione-biennio/",
+        "https://conservatorio.tn.it/corso-base-programmi-ammissione/",
+        "https://conservatorio.tn.it/bando-di-selezione-collaborazioni-studenti-200-ore/",
+        "https://conservatorio.tn.it/esito-esami-di-ammissione-a-a-2020-21/",
+        "https://conservatorio.tn.it/riapertura-esami-ammissione-a-a-2020-20201/",
+        "https://conservatorio.tn.it/ammissioni-2020/",
+        "https://conservatorio.tn.it/progetto-mahler-esito-audizioni-solista/",
+        "https://conservatorio.tn.it/selezione-musica-da-camera-per-concerti-esterni-e-saggi-a-a-18-19/",
+        "https://conservatorio.tn.it/esito-ammissioni-al-conservatorio-degli-studenti-richiedenti-liscrizione-al-liceo-f-a-bonporti-a-a-19-20/",
+        "https://conservatorio.tn.it/esito-audizione-saggi-e-concerti-a-a-18-19/",
+        "https://conservatorio.tn.it/calendario-esami-di-ammissione-liceo-musicale-a-a-2019-20/",
+        "https://conservatorio.tn.it/ammissione-bonporti/",
+        "https://conservatorio.tn.it/canto-2/",
+        "https://conservatorio.tn.it/alta-formazione/",
+        "https://conservatorio.tn.it/il-premio-spoleto-gioielli-2026-aurora-bertoldi/",
+        "https://conservatorio.tn.it/artistic-research-on-musical-heritage/",
+        "https://conservatorio.tn.it/en/artistic-research-on-musical-heritage/",
+        "https://conservatorio.tn.it/concertocompetition2026/",
+        "https://conservatorio.tn.it/ben-essere-formazione-ed-eccellenza-musicale/",
+        "https://conservatorio.tn.it/premio-nazionale-delle-arti/",
+        "https://conservatorio.tn.it/premio-delle-arti/",
+        "https://conservatorio.tn.it/cordate-vocali-ii-edizione/",
+        "https://conservatorio.tn.it/cordate-vocali-verbale/",
+        "https://conservatorio.tn.it/concerto-competition-2024-2025/",
+        "https://conservatorio.tn.it/riapertura-bando-erasmus-a-a-2024-25-per-docenti-e-assistenti-amministrativi/",
+        "https://conservatorio.tn.it/news/premio-cordate-vocali/",
+        "https://conservatorio.tn.it/incontro-informativo-bando-erasmus-2023-24/",
+        "https://conservatorio.tn.it/concerto-competition/",
+        "https://conservatorio.tn.it/graduatoria-bando-collaborazione-studenti-200-ore-a-a-2023-24/",
+        "https://conservatorio.tn.it/iscrizioni-anni-successivi-primo/",
+        "https://conservatorio.tn.it/proroga-bando-erasmus-a-a-2023-24-staff-mobility-for-teaching-training/",
+        "https://conservatorio.tn.it/concorso-cordate-vocali/",
+        "https://conservatorio.tn.it/cordate-vocali/",
+        "https://conservatorio.tn.it/percorso-24-crediti/",
+        "https://conservatorio.tn.it/corso-didattica-dellascolto/",
+        "https://conservatorio.tn.it/concorso-verona/",
+        "https://conservatorio.tn.it/fondamenti-di-storia-della-vocalita/",
+        "https://conservatorio.tn.it/esercitazioni-corali-corso-base-prof-ssa-cecilia-vettorazi/",
+        "https://conservatorio.tn.it/corso-di-esercitazioni-corali/",
+        "https://conservatorio.tn.it/corso-di-recupero-analisi-dei-repertori-biennio/",
+        "https://conservatorio.tn.it/corso-di-recupero-analisi-dei-repertori-triennio/",
+        "https://conservatorio.tn.it/pratica-della-lettura-vocale-e-pianistica-triennio-di-didattica-della-musica/",
+        "https://conservatorio.tn.it/corso-di-recupero-di-mmb-test-materi-musicali-di-basi/",
         "https://conservatorio.tn.it/inizio-lezioni-direzione-gruppi-vocali-strumentali-triennio-e-biennio/",
         "https://conservatorio.tn.it/lezioni-ii-semestre-prof-ssa-vettorazzi-musica-dinsieme-vocale-e-repertorio-corale/",
-        "https://conservatorio.tn.it/corso-di-recupero-di-mmb-test-materi-musicali-di-basi/",
-        "https://conservatorio.tn.it/pratica-della-lettura-vocale-e-pianistica-triennio-di-didattica-della-musica/"
+        "https://conservatorio.tn.it/iscrizione-prova-finale-sessione-invernale-2020-21/",
+        "https://conservatorio.tn.it/corso-di-metodologia-danalisi/",
+        "https://conservatorio.tn.it/studenti-percorso-24-crediti/",
+        "https://conservatorio.tn.it/bando-direttore-ragioneria-accademia-belle-arti-verona/",
+        "https://conservatorio.tn.it/convocazione-corsi-di-musica-da-camera-e-musica-dinsieme-fiati-per-studenti-di-percorso-propedeutico-e-preaccademico-livello-b-e-c-2/",
+        "https://conservatorio.tn.it/convocazione-corsi-di-musica-da-camera-e-musica-dinsieme-fiati-per-studenti-di-percorso-propedeutico-e-preaccademico-livello-b-e-c/",
+        "https://conservatorio.tn.it/premio-harmonika/",
+        "https://conservatorio.tn.it/premio-citta-di-sarzana/",
+        "https://conservatorio.tn.it/nuovo-premio-violinistico/",
+        "https://conservatorio.tn.it/nuovo-premio-ai-fratelli-salvetti/",
+        "https://conservatorio.tn.it/musica-dinsieme-vocale-e-repertorio-corale-i-ii-iii-prof-ssa-vettorazzi/",
+        "https://conservatorio.tn.it/premio-the-cosmos/",
+        "https://conservatorio.tn.it/un-altro-premio-alla-scuola-di-violino/"
       ],
+      "candidate_page_lastmod": {
+        "https://conservatorio.tn.it/ammissioni-2-2/": "2026-12-03T15:15:51+00:00",
+        "https://conservatorio.tn.it/audizione-per-la-selezione-di-un-solista-per-un-concerto-con-lorchestra-sinfonica-del-conservatorio-f-a-bonporti/": "2026-11-11T10:45:13+00:00",
+        "https://conservatorio.tn.it/esami-di-ammissione-a-a-2026-2027/": "2026-09-03T10:17:17+00:00",
+        "https://conservatorio.tn.it/programmi-ammissione-corsi-propedeutici/": "2026-08-12T12:09:12+00:00",
+        "https://conservatorio.tn.it/area-studenti-2/borsa-studio-extra-ue/": "2026-07-10T06:43:55+00:00",
+        "https://conservatorio.tn.it/bando-di-audizione-rigoletto/": "2025-06-05T23:10:50+00:00",
+        "https://conservatorio.tn.it/programmi-ammissioni/": "2025-01-30T14:22:16+00:00",
+        "https://conservatorio.tn.it/masterclass-iscrizione/": "2025-01-23T11:01:33+00:00",
+        "https://conservatorio.tn.it/masterclass-tcc/": "2025-01-16T12:16:37+00:00",
+        "https://conservatorio.tn.it/domanda-di-ammissione-alla-prova-finale/": "2024-07-16T11:03:43+00:00",
+        "https://conservatorio.tn.it/bando-audizione-gianni-schicchi-rinuccio/": "2024-06-17T11:43:42+00:00",
+        "https://conservatorio.tn.it/elenco-candidati-esami-di-ammissione-a-a-2024-25/": "2024-06-06T07:01:07+00:00",
+        "https://conservatorio.tn.it/bando-audizione-esterni-gianni-schicchi-di-giacomo-puccini/": "2024-04-10T10:58:30+00:00",
+        "https://conservatorio.tn.it/bando-borsa-di-studio-studenti-extra-ue/": "2024-01-18T08:17:16+00:00",
+        "https://conservatorio.tn.it/calendario-ammissioni-aa20232024/": "2023-05-24T10:43:08+00:00",
+        "https://conservatorio.tn.it/bando-di-audizione-per-esterni-don-giovanni/": "2023-03-21T10:02:14+00:00",
+        "https://conservatorio.tn.it/programma-esami-di-ammissione-triennio/": "2023-02-21T14:12:08+00:00",
+        "https://conservatorio.tn.it/masterclass-5/": "2023-01-18T09:33:45+00:00",
+        "https://conservatorio.tn.it/selezione-pubblica-per-titoli-finalizzata-alla-stipulazione-di-contratti-di-prestazione-dopera-occasionale-con-strumentisti-esterni-a-supporto-delle-attivita-di-produzione-del-conservatorio/": "2022-10-20T08:07:48+00:00",
+        "https://conservatorio.tn.it/bando-di-selezione-studenti-collaborazioni-a-tempo-parziale/": "2022-01-19T13:34:49+00:00",
+        "https://conservatorio.tn.it/convocazioni-per-audizione-bando-orchestre-conservatorio-2021-2022/": "2021-11-30T11:53:22+00:00",
+        "https://conservatorio.tn.it/date-esame-di-ammissione-2021-22/": "2021-08-30T08:55:19+00:00",
+        "https://conservatorio.tn.it/programma-esami-di-ammissione-biennio/": "2021-04-02T09:20:57+00:00",
+        "https://conservatorio.tn.it/corso-base-programmi-ammissione/": "2021-03-30T09:39:46+00:00",
+        "https://conservatorio.tn.it/bando-di-selezione-collaborazioni-studenti-200-ore/": "2020-11-30T13:14:17+00:00",
+        "https://conservatorio.tn.it/esito-esami-di-ammissione-a-a-2020-21/": "2020-09-25T07:01:23+00:00",
+        "https://conservatorio.tn.it/riapertura-esami-ammissione-a-a-2020-20201/": "2020-09-05T07:34:17+00:00",
+        "https://conservatorio.tn.it/ammissioni-2020/": "2020-09-01T06:57:29+00:00",
+        "https://conservatorio.tn.it/progetto-mahler-esito-audizioni-solista/": "2019-06-18T08:01:14+00:00",
+        "https://conservatorio.tn.it/selezione-musica-da-camera-per-concerti-esterni-e-saggi-a-a-18-19/": "2019-04-09T11:58:21+00:00",
+        "https://conservatorio.tn.it/esito-ammissioni-al-conservatorio-degli-studenti-richiedenti-liscrizione-al-liceo-f-a-bonporti-a-a-19-20/": "2019-03-12T12:10:28+00:00",
+        "https://conservatorio.tn.it/esito-audizione-saggi-e-concerti-a-a-18-19/": "2019-03-11T12:54:27+00:00",
+        "https://conservatorio.tn.it/calendario-esami-di-ammissione-liceo-musicale-a-a-2019-20/": "2019-02-15T11:22:00+00:00",
+        "https://conservatorio.tn.it/ammissione-bonporti/": "2018-11-19T10:30:40+00:00",
+        "https://conservatorio.tn.it/canto-2/": "2018-11-19T10:38:09+00:00",
+        "https://conservatorio.tn.it/alta-formazione/": "2026-12-03T15:05:34+00:00",
+        "https://conservatorio.tn.it/il-premio-spoleto-gioielli-2026-aurora-bertoldi/": "2026-10-01T08:18:09+00:00",
+        "https://conservatorio.tn.it/artistic-research-on-musical-heritage/": "2026-09-01T20:03:09+00:00",
+        "https://conservatorio.tn.it/en/artistic-research-on-musical-heritage/": "2026-09-01T20:02:54+00:00",
+        "https://conservatorio.tn.it/concertocompetition2026/": "2026-04-01T12:54:48+00:00",
+        "https://conservatorio.tn.it/ben-essere-formazione-ed-eccellenza-musicale/": "2026-01-14T16:06:10+00:00",
+        "https://conservatorio.tn.it/premio-nazionale-delle-arti/": "2025-10-31T15:16:02+00:00",
+        "https://conservatorio.tn.it/premio-delle-arti/": "2025-10-29T09:55:48+00:00",
+        "https://conservatorio.tn.it/cordate-vocali-ii-edizione/": "2025-03-27T18:03:05+00:00",
+        "https://conservatorio.tn.it/cordate-vocali-verbale/": "2025-03-27T18:12:33+00:00",
+        "https://conservatorio.tn.it/concerto-competition-2024-2025/": "2025-01-07T10:10:24+00:00",
+        "https://conservatorio.tn.it/riapertura-bando-erasmus-a-a-2024-25-per-docenti-e-assistenti-amministrativi/": "2024-09-30T11:07:38+00:00",
+        "https://conservatorio.tn.it/news/premio-cordate-vocali/": "2024-06-18T13:03:08+00:00",
+        "https://conservatorio.tn.it/incontro-informativo-bando-erasmus-2023-24/": "2024-01-12T12:36:07+00:00",
+        "https://conservatorio.tn.it/concerto-competition/": "2024-01-09T11:14:05+00:00",
+        "https://conservatorio.tn.it/graduatoria-bando-collaborazione-studenti-200-ore-a-a-2023-24/": "2023-12-14T12:58:09+00:00",
+        "https://conservatorio.tn.it/iscrizioni-anni-successivi-primo/": "2023-07-17T08:36:07+00:00",
+        "https://conservatorio.tn.it/proroga-bando-erasmus-a-a-2023-24-staff-mobility-for-teaching-training/": "2023-05-19T12:11:31+00:00",
+        "https://conservatorio.tn.it/concorso-cordate-vocali/": "2023-04-28T17:47:15+00:00",
+        "https://conservatorio.tn.it/cordate-vocali/": "2023-04-28T17:48:09+00:00",
+        "https://conservatorio.tn.it/percorso-24-crediti/": "2023-02-21T14:36:53+00:00",
+        "https://conservatorio.tn.it/corso-didattica-dellascolto/": "2023-02-07T09:31:42+00:00",
+        "https://conservatorio.tn.it/concorso-verona/": "2022-05-25T08:05:45+00:00",
+        "https://conservatorio.tn.it/fondamenti-di-storia-della-vocalita/": "2022-04-28T12:01:21+00:00",
+        "https://conservatorio.tn.it/esercitazioni-corali-corso-base-prof-ssa-cecilia-vettorazi/": "2022-03-04T08:28:40+00:00",
+        "https://conservatorio.tn.it/corso-di-esercitazioni-corali/": "2022-02-23T13:35:19+00:00",
+        "https://conservatorio.tn.it/corso-di-recupero-analisi-dei-repertori-biennio/": "2022-02-23T13:33:24+00:00",
+        "https://conservatorio.tn.it/corso-di-recupero-analisi-dei-repertori-triennio/": "2022-02-16T17:51:30+00:00",
+        "https://conservatorio.tn.it/pratica-della-lettura-vocale-e-pianistica-triennio-di-didattica-della-musica/": "2022-02-11T07:42:30+00:00",
+        "https://conservatorio.tn.it/corso-di-recupero-di-mmb-test-materi-musicali-di-basi/": "2022-02-10T13:50:29+00:00",
+        "https://conservatorio.tn.it/inizio-lezioni-direzione-gruppi-vocali-strumentali-triennio-e-biennio/": "2022-01-31T08:18:35+00:00",
+        "https://conservatorio.tn.it/lezioni-ii-semestre-prof-ssa-vettorazzi-musica-dinsieme-vocale-e-repertorio-corale/": "2022-01-31T08:41:40+00:00",
+        "https://conservatorio.tn.it/iscrizione-prova-finale-sessione-invernale-2020-21/": "2022-01-22T11:52:22+00:00",
+        "https://conservatorio.tn.it/corso-di-metodologia-danalisi/": "2022-01-13T11:23:40+00:00",
+        "https://conservatorio.tn.it/studenti-percorso-24-crediti/": "2022-01-07T18:05:09+00:00",
+        "https://conservatorio.tn.it/bando-direttore-ragioneria-accademia-belle-arti-verona/": "2021-11-30T18:04:21+00:00",
+        "https://conservatorio.tn.it/convocazione-corsi-di-musica-da-camera-e-musica-dinsieme-fiati-per-studenti-di-percorso-propedeutico-e-preaccademico-livello-b-e-c-2/": "2021-11-08T10:13:25+00:00",
+        "https://conservatorio.tn.it/convocazione-corsi-di-musica-da-camera-e-musica-dinsieme-fiati-per-studenti-di-percorso-propedeutico-e-preaccademico-livello-b-e-c/": "2021-11-05T17:29:04+00:00",
+        "https://conservatorio.tn.it/premio-harmonika/": "2021-07-28T09:53:03+00:00",
+        "https://conservatorio.tn.it/premio-citta-di-sarzana/": "2021-07-14T16:49:17+00:00",
+        "https://conservatorio.tn.it/nuovo-premio-violinistico/": "2021-07-10T14:48:07+00:00",
+        "https://conservatorio.tn.it/nuovo-premio-ai-fratelli-salvetti/": "2021-06-23T16:17:59+00:00",
+        "https://conservatorio.tn.it/musica-dinsieme-vocale-e-repertorio-corale-i-ii-iii-prof-ssa-vettorazzi/": "2021-06-21T12:21:32+00:00",
+        "https://conservatorio.tn.it/premio-the-cosmos/": "2021-06-14T11:48:46+00:00",
+        "https://conservatorio.tn.it/un-altro-premio-alla-scuola-di-violino/": "2021-06-07T06:42:12+00:00"
+      },
+      "candidate_page_evidence": {
+        "https://conservatorio.tn.it/ammissioni-2-2/": "official_sitemap",
+        "https://conservatorio.tn.it/audizione-per-la-selezione-di-un-solista-per-un-concerto-con-lorchestra-sinfonica-del-conservatorio-f-a-bonporti/": "official_sitemap",
+        "https://conservatorio.tn.it/esami-di-ammissione-a-a-2026-2027/": "official_sitemap",
+        "https://conservatorio.tn.it/programmi-ammissione-corsi-propedeutici/": "official_sitemap",
+        "https://conservatorio.tn.it/area-studenti-2/borsa-studio-extra-ue/": "official_sitemap",
+        "https://conservatorio.tn.it/bando-di-audizione-rigoletto/": "official_sitemap",
+        "https://conservatorio.tn.it/programmi-ammissioni/": "official_sitemap",
+        "https://conservatorio.tn.it/masterclass-iscrizione/": "official_sitemap",
+        "https://conservatorio.tn.it/masterclass-tcc/": "official_sitemap",
+        "https://conservatorio.tn.it/domanda-di-ammissione-alla-prova-finale/": "official_sitemap",
+        "https://conservatorio.tn.it/bando-audizione-gianni-schicchi-rinuccio/": "official_sitemap",
+        "https://conservatorio.tn.it/elenco-candidati-esami-di-ammissione-a-a-2024-25/": "official_sitemap",
+        "https://conservatorio.tn.it/bando-audizione-esterni-gianni-schicchi-di-giacomo-puccini/": "official_sitemap",
+        "https://conservatorio.tn.it/bando-borsa-di-studio-studenti-extra-ue/": "official_sitemap",
+        "https://conservatorio.tn.it/calendario-ammissioni-aa20232024/": "official_sitemap",
+        "https://conservatorio.tn.it/bando-di-audizione-per-esterni-don-giovanni/": "official_sitemap",
+        "https://conservatorio.tn.it/programma-esami-di-ammissione-triennio/": "official_sitemap",
+        "https://conservatorio.tn.it/masterclass-5/": "official_sitemap",
+        "https://conservatorio.tn.it/selezione-pubblica-per-titoli-finalizzata-alla-stipulazione-di-contratti-di-prestazione-dopera-occasionale-con-strumentisti-esterni-a-supporto-delle-attivita-di-produzione-del-conservatorio/": "official_sitemap",
+        "https://conservatorio.tn.it/bando-di-selezione-studenti-collaborazioni-a-tempo-parziale/": "official_sitemap",
+        "https://conservatorio.tn.it/convocazioni-per-audizione-bando-orchestre-conservatorio-2021-2022/": "official_sitemap",
+        "https://conservatorio.tn.it/date-esame-di-ammissione-2021-22/": "official_sitemap",
+        "https://conservatorio.tn.it/programma-esami-di-ammissione-biennio/": "official_sitemap",
+        "https://conservatorio.tn.it/corso-base-programmi-ammissione/": "official_sitemap",
+        "https://conservatorio.tn.it/bando-di-selezione-collaborazioni-studenti-200-ore/": "official_sitemap",
+        "https://conservatorio.tn.it/esito-esami-di-ammissione-a-a-2020-21/": "official_sitemap",
+        "https://conservatorio.tn.it/riapertura-esami-ammissione-a-a-2020-20201/": "official_sitemap",
+        "https://conservatorio.tn.it/ammissioni-2020/": "official_sitemap",
+        "https://conservatorio.tn.it/progetto-mahler-esito-audizioni-solista/": "official_sitemap",
+        "https://conservatorio.tn.it/selezione-musica-da-camera-per-concerti-esterni-e-saggi-a-a-18-19/": "official_sitemap",
+        "https://conservatorio.tn.it/esito-ammissioni-al-conservatorio-degli-studenti-richiedenti-liscrizione-al-liceo-f-a-bonporti-a-a-19-20/": "official_sitemap",
+        "https://conservatorio.tn.it/esito-audizione-saggi-e-concerti-a-a-18-19/": "official_sitemap",
+        "https://conservatorio.tn.it/calendario-esami-di-ammissione-liceo-musicale-a-a-2019-20/": "official_sitemap",
+        "https://conservatorio.tn.it/ammissione-bonporti/": "official_sitemap",
+        "https://conservatorio.tn.it/canto-2/": "official_sitemap",
+        "https://conservatorio.tn.it/alta-formazione/": "official_sitemap",
+        "https://conservatorio.tn.it/il-premio-spoleto-gioielli-2026-aurora-bertoldi/": "official_sitemap",
+        "https://conservatorio.tn.it/artistic-research-on-musical-heritage/": "official_sitemap",
+        "https://conservatorio.tn.it/en/artistic-research-on-musical-heritage/": "official_sitemap",
+        "https://conservatorio.tn.it/concertocompetition2026/": "official_sitemap",
+        "https://conservatorio.tn.it/ben-essere-formazione-ed-eccellenza-musicale/": "official_sitemap",
+        "https://conservatorio.tn.it/premio-nazionale-delle-arti/": "official_sitemap",
+        "https://conservatorio.tn.it/premio-delle-arti/": "official_sitemap",
+        "https://conservatorio.tn.it/cordate-vocali-ii-edizione/": "official_sitemap",
+        "https://conservatorio.tn.it/cordate-vocali-verbale/": "official_sitemap",
+        "https://conservatorio.tn.it/concerto-competition-2024-2025/": "official_sitemap",
+        "https://conservatorio.tn.it/riapertura-bando-erasmus-a-a-2024-25-per-docenti-e-assistenti-amministrativi/": "official_sitemap",
+        "https://conservatorio.tn.it/news/premio-cordate-vocali/": "official_sitemap",
+        "https://conservatorio.tn.it/incontro-informativo-bando-erasmus-2023-24/": "official_sitemap",
+        "https://conservatorio.tn.it/concerto-competition/": "official_sitemap",
+        "https://conservatorio.tn.it/graduatoria-bando-collaborazione-studenti-200-ore-a-a-2023-24/": "official_sitemap",
+        "https://conservatorio.tn.it/iscrizioni-anni-successivi-primo/": "official_sitemap",
+        "https://conservatorio.tn.it/proroga-bando-erasmus-a-a-2023-24-staff-mobility-for-teaching-training/": "official_sitemap",
+        "https://conservatorio.tn.it/concorso-cordate-vocali/": "official_sitemap",
+        "https://conservatorio.tn.it/cordate-vocali/": "official_sitemap",
+        "https://conservatorio.tn.it/percorso-24-crediti/": "official_sitemap",
+        "https://conservatorio.tn.it/corso-didattica-dellascolto/": "official_sitemap",
+        "https://conservatorio.tn.it/concorso-verona/": "official_sitemap",
+        "https://conservatorio.tn.it/fondamenti-di-storia-della-vocalita/": "official_sitemap",
+        "https://conservatorio.tn.it/esercitazioni-corali-corso-base-prof-ssa-cecilia-vettorazi/": "official_sitemap",
+        "https://conservatorio.tn.it/corso-di-esercitazioni-corali/": "official_sitemap",
+        "https://conservatorio.tn.it/corso-di-recupero-analisi-dei-repertori-biennio/": "official_sitemap",
+        "https://conservatorio.tn.it/corso-di-recupero-analisi-dei-repertori-triennio/": "official_sitemap",
+        "https://conservatorio.tn.it/pratica-della-lettura-vocale-e-pianistica-triennio-di-didattica-della-musica/": "official_sitemap",
+        "https://conservatorio.tn.it/corso-di-recupero-di-mmb-test-materi-musicali-di-basi/": "official_sitemap",
+        "https://conservatorio.tn.it/inizio-lezioni-direzione-gruppi-vocali-strumentali-triennio-e-biennio/": "official_sitemap",
+        "https://conservatorio.tn.it/lezioni-ii-semestre-prof-ssa-vettorazzi-musica-dinsieme-vocale-e-repertorio-corale/": "official_sitemap",
+        "https://conservatorio.tn.it/iscrizione-prova-finale-sessione-invernale-2020-21/": "official_sitemap",
+        "https://conservatorio.tn.it/corso-di-metodologia-danalisi/": "official_sitemap",
+        "https://conservatorio.tn.it/studenti-percorso-24-crediti/": "official_sitemap",
+        "https://conservatorio.tn.it/bando-direttore-ragioneria-accademia-belle-arti-verona/": "official_sitemap",
+        "https://conservatorio.tn.it/convocazione-corsi-di-musica-da-camera-e-musica-dinsieme-fiati-per-studenti-di-percorso-propedeutico-e-preaccademico-livello-b-e-c-2/": "official_sitemap",
+        "https://conservatorio.tn.it/convocazione-corsi-di-musica-da-camera-e-musica-dinsieme-fiati-per-studenti-di-percorso-propedeutico-e-preaccademico-livello-b-e-c/": "official_sitemap",
+        "https://conservatorio.tn.it/premio-harmonika/": "official_sitemap",
+        "https://conservatorio.tn.it/premio-citta-di-sarzana/": "official_sitemap",
+        "https://conservatorio.tn.it/nuovo-premio-violinistico/": "official_sitemap",
+        "https://conservatorio.tn.it/nuovo-premio-ai-fratelli-salvetti/": "official_sitemap",
+        "https://conservatorio.tn.it/musica-dinsieme-vocale-e-repertorio-corale-i-ii-iii-prof-ssa-vettorazzi/": "official_sitemap",
+        "https://conservatorio.tn.it/premio-the-cosmos/": "official_sitemap",
+        "https://conservatorio.tn.it/un-altro-premio-alla-scuola-di-violino/": "official_sitemap"
+      },
       "scan_status": "ok",
       "errors": [],
-      "candidate_page_count": 80
+      "candidate_page_count": 80,
+      "check_interval_hours": 48,
+      "next_check_at": "2026-12-06T09:19:05+01:00"
     },
     {
       "domain": "conservatorio.udine.it",
@@ -3801,14 +4081,16 @@
       "regions": [
         "Friuli-Venezia Giulia"
       ],
-      "checked_at": "2026-12-03T23:00:06+01:00",
+      "checked_at": "2026-12-04T09:19:05+01:00",
       "scan_status": "error",
       "errors": [
         "TimeoutError: The read operation timed out"
       ],
       "candidate_pages": [],
       "rss_feeds": [],
-      "sitemaps_checked": []
+      "sitemaps_checked": [],
+      "check_interval_hours": 24,
+      "next_check_at": "2026-12-05T09:19:05+01:00"
     },
     {
       "domain": "conservatorioadria.it",
@@ -4854,6 +5136,1625 @@
     }
   ],
   "items": [
+    {
+      "url": "https://conservatorio.tn.it/calendario-esami-di-ammissione-liceo-musicale-a-a-2019-20/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2019-02-15T11:22:00+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/esito-audizione-saggi-e-concerti-a-a-18-19/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2019-03-11T12:54:27+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/esito-ammissioni-al-conservatorio-degli-studenti-richiedenti-liscrizione-al-liceo-f-a-bonporti-a-a-19-20/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2019-03-12T12:10:28+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/selezione-musica-da-camera-per-concerti-esterni-e-saggi-a-a-18-19/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2019-04-09T11:58:21+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/progetto-mahler-esito-audizioni-solista/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2019-06-18T08:01:14+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/riapertura-esami-ammissione-a-a-2020-20201/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2020-09-05T07:34:17+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/esito-esami-di-ammissione-a-a-2020-21/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2020-09-25T07:01:23+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/percorso-24-crediti/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2023-02-21T14:36:53+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/bando-di-selezione-collaborazioni-studenti-200-ore/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2020-11-30T13:14:17+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/un-altro-premio-alla-scuola-di-violino/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2021-06-07T06:42:12+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/premio-the-cosmos/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2021-06-14T11:48:46+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/musica-dinsieme-vocale-e-repertorio-corale-i-ii-iii-prof-ssa-vettorazzi/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2021-06-21T12:21:32+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/nuovo-premio-ai-fratelli-salvetti/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2021-06-23T16:17:59+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/nuovo-premio-violinistico/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2021-07-10T14:48:07+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/premio-citta-di-sarzana/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2021-07-14T16:49:17+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/premio-harmonika/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2021-07-28T09:53:03+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/convocazione-corsi-di-musica-da-camera-e-musica-dinsieme-fiati-per-studenti-di-percorso-propedeutico-e-preaccademico-livello-b-e-c/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2021-11-05T17:29:04+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/convocazione-corsi-di-musica-da-camera-e-musica-dinsieme-fiati-per-studenti-di-percorso-propedeutico-e-preaccademico-livello-b-e-c-2/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2021-11-08T10:13:25+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/convocazioni-per-audizione-bando-orchestre-conservatorio-2021-2022/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2021-11-30T11:53:22+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/bando-direttore-ragioneria-accademia-belle-arti-verona/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2021-11-30T18:04:21+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/studenti-percorso-24-crediti/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2022-01-07T18:05:09+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/corso-di-metodologia-danalisi/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2022-01-13T11:23:40+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/bando-di-selezione-studenti-collaborazioni-a-tempo-parziale/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2022-01-19T13:34:49+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/iscrizione-prova-finale-sessione-invernale-2020-21/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2022-01-22T11:52:22+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/inizio-lezioni-direzione-gruppi-vocali-strumentali-triennio-e-biennio/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2022-01-31T08:18:35+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/lezioni-ii-semestre-prof-ssa-vettorazzi-musica-dinsieme-vocale-e-repertorio-corale/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2022-01-31T08:41:40+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/corso-di-recupero-di-mmb-test-materi-musicali-di-basi/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2022-02-10T13:50:29+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/pratica-della-lettura-vocale-e-pianistica-triennio-di-didattica-della-musica/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-03T22:56:21+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2022-02-11T07:42:30+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.associazionemusicaviva.it/novicantorestorino",
+      "source_domain": "associazionemusicaviva.it",
+      "source_names": [
+        "Musicaviva"
+      ],
+      "regions": [
+        "Piemonte"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2026-12-01",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.associazionemusicaviva.it/iscrizionimusicaviva",
+      "source_domain": "associazionemusicaviva.it",
+      "source_names": [
+        "Musicaviva"
+      ],
+      "regions": [
+        "Piemonte"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2026-12-01",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorio.pr.it/bando-afam018-pianoforte-ammissibilita-delle-domande-definizione-criteri-di-valutazione-e-calendario-delle-prove/",
+      "source_domain": "conservatorio.pr.it",
+      "source_names": [
+        "Conservatorio statale di musica di Parma “Arrigo Boito”"
+      ],
+      "regions": [
+        "Emilia-Romagna"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "Sat, 28 Nov 2026 08:51:54 +0000",
+      "evidence_type": "official_rss",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorio.pr.it/bando-afam018-pianoforte-revisione-elenco-candidati-ammessi/",
+      "source_domain": "conservatorio.pr.it",
+      "source_names": [
+        "Conservatorio statale di musica di Parma “Arrigo Boito”"
+      ],
+      "regions": [
+        "Emilia-Romagna"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "Tue, 01 Dec 2026 11:44:09 +0000",
+      "evidence_type": "official_rss",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorio.pr.it/bando-afam019-esiti-seconda-prova-e-ammessi-alla-valutazione-dei-titoli-di-cui-allart-8-del-bando/",
+      "source_domain": "conservatorio.pr.it",
+      "source_names": [
+        "Conservatorio statale di musica di Parma “Arrigo Boito”"
+      ],
+      "regions": [
+        "Emilia-Romagna"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "Thu, 26 Nov 2026 14:57:30 +0000",
+      "evidence_type": "official_rss",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorio.pr.it/graduatoria-definitiva-bando-afam019-strumenti-a-percussione-prot-10587-del-18092026/",
+      "source_domain": "conservatorio.pr.it",
+      "source_names": [
+        "Conservatorio statale di musica di Parma “Arrigo Boito”"
+      ],
+      "regions": [
+        "Emilia-Romagna"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "Wed, 02 Dec 2026 09:57:19 +0000",
+      "evidence_type": "official_rss",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorio.pr.it/graduatoria-provvisoria-bando-afam019-strumenti-a-percussione-prot-10587-del-18092026/",
+      "source_domain": "conservatorio.pr.it",
+      "source_names": [
+        "Conservatorio statale di musica di Parma “Arrigo Boito”"
+      ],
+      "regions": [
+        "Emilia-Romagna"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "Thu, 26 Nov 2026 14:58:58 +0000",
+      "evidence_type": "official_rss",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorio.pr.it/orari-prova-semifinale-premio-mario-zanfi/",
+      "source_domain": "conservatorio.pr.it",
+      "source_names": [
+        "Conservatorio statale di musica di Parma “Arrigo Boito”"
+      ],
+      "regions": [
+        "Emilia-Romagna"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "Thu, 03 Dec 2026 16:12:11 +0000",
+      "evidence_type": "official_rss",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorio.pr.it/orari-prove-eliminatorie-premio-mario-zanfi/",
+      "source_domain": "conservatorio.pr.it",
+      "source_names": [
+        "Conservatorio statale di musica di Parma “Arrigo Boito”"
+      ],
+      "regions": [
+        "Emilia-Romagna"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "Tue, 01 Dec 2026 18:23:55 +0000",
+      "evidence_type": "official_rss",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/ammissioni-2-2/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2026-12-03T15:15:51+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/audizione-per-la-selezione-di-un-solista-per-un-concerto-con-lorchestra-sinfonica-del-conservatorio-f-a-bonporti/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2026-11-11T10:45:13+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/esami-di-ammissione-a-a-2026-2027/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2026-09-03T10:17:17+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/programmi-ammissione-corsi-propedeutici/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2026-08-12T12:09:12+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/area-studenti-2/borsa-studio-extra-ue/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2026-07-10T06:43:55+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/bando-di-audizione-rigoletto/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2025-06-05T23:10:50+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/programmi-ammissioni/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2025-01-30T14:22:16+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/masterclass-iscrizione/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2025-01-23T11:01:33+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/masterclass-tcc/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2025-01-16T12:16:37+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/domanda-di-ammissione-alla-prova-finale/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2024-07-16T11:03:43+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/bando-audizione-gianni-schicchi-rinuccio/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2024-06-17T11:43:42+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/elenco-candidati-esami-di-ammissione-a-a-2024-25/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2024-06-06T07:01:07+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/bando-audizione-esterni-gianni-schicchi-di-giacomo-puccini/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2024-04-10T10:58:30+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/bando-borsa-di-studio-studenti-extra-ue/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2024-01-18T08:17:16+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/calendario-ammissioni-aa20232024/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2023-05-24T10:43:08+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/bando-di-audizione-per-esterni-don-giovanni/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2023-03-21T10:02:14+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/programma-esami-di-ammissione-triennio/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2023-02-21T14:12:08+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/masterclass-5/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2023-01-18T09:33:45+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/selezione-pubblica-per-titoli-finalizzata-alla-stipulazione-di-contratti-di-prestazione-dopera-occasionale-con-strumentisti-esterni-a-supporto-delle-attivita-di-produzione-del-conservatorio/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2022-10-20T08:07:48+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/date-esame-di-ammissione-2021-22/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2021-08-30T08:55:19+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/programma-esami-di-ammissione-biennio/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2021-04-02T09:20:57+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/corso-base-programmi-ammissione/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2021-03-30T09:39:46+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/ammissioni-2020/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2020-09-01T06:57:29+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/ammissione-bonporti/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2018-11-19T10:30:40+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/canto-2/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2018-11-19T10:38:09+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/alta-formazione/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2026-12-03T15:05:34+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/il-premio-spoleto-gioielli-2026-aurora-bertoldi/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2026-10-01T08:18:09+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/artistic-research-on-musical-heritage/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2026-09-01T20:03:09+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/en/artistic-research-on-musical-heritage/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2026-09-01T20:02:54+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/concertocompetition2026/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2026-04-01T12:54:48+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/ben-essere-formazione-ed-eccellenza-musicale/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2026-01-14T16:06:10+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/premio-nazionale-delle-arti/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2025-10-31T15:16:02+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/premio-delle-arti/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2025-10-29T09:55:48+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/cordate-vocali-ii-edizione/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2025-03-27T18:03:05+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/cordate-vocali-verbale/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2025-03-27T18:12:33+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/concerto-competition-2024-2025/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2025-01-07T10:10:24+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/riapertura-bando-erasmus-a-a-2024-25-per-docenti-e-assistenti-amministrativi/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2024-09-30T11:07:38+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/news/premio-cordate-vocali/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2024-06-18T13:03:08+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/incontro-informativo-bando-erasmus-2023-24/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2024-01-12T12:36:07+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/concerto-competition/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2024-01-09T11:14:05+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/graduatoria-bando-collaborazione-studenti-200-ore-a-a-2023-24/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2023-12-14T12:58:09+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/iscrizioni-anni-successivi-primo/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2023-07-17T08:36:07+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/proroga-bando-erasmus-a-a-2023-24-staff-mobility-for-teaching-training/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2023-05-19T12:11:31+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/concorso-cordate-vocali/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2023-04-28T17:47:15+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/cordate-vocali/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2023-04-28T17:48:09+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/corso-didattica-dellascolto/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2023-02-07T09:31:42+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/concorso-verona/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2022-05-25T08:05:45+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/fondamenti-di-storia-della-vocalita/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2022-04-28T12:01:21+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/esercitazioni-corali-corso-base-prof-ssa-cecilia-vettorazi/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2022-03-04T08:28:40+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/corso-di-esercitazioni-corali/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2022-02-23T13:35:19+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/corso-di-recupero-analisi-dei-repertori-biennio/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2022-02-23T13:33:24+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/corso-di-recupero-analisi-dei-repertori-triennio/",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-04T09:19:05+01:00",
+      "last_seen_at": "2026-12-04T09:19:05+01:00",
+      "sitemap_lastmod": "2022-02-16T17:51:30+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://cons.cz.it/wp-content/uploads/2024/04/Circolare_AMMISSIONI_26_27.pdf",
+      "source_domain": "conscz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-04T00:09:28+01:00",
+      "last_seen_at": "2026-12-04T00:09:28+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://cons.cz.it/wp-content/uploads/2024/04/DD_255_Ammissioni_26_27_2-Sessione.pdf",
+      "source_domain": "conscz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-04T00:09:28+01:00",
+      "last_seen_at": "2026-12-04T00:09:28+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://cons.cz.it/wp-content/uploads/2024/04/DD_265-INTEGRAZIONE-Esami-Ammissioni.pdf",
+      "source_domain": "conscz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-04T00:09:28+01:00",
+      "last_seen_at": "2026-12-04T00:09:28+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://cons.cz.it/wp-content/uploads/2024/03/bando_MASTER-proroga.pdf",
+      "source_domain": "conscz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-04T00:09:28+01:00",
+      "last_seen_at": "2026-12-04T00:09:28+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://cons.cz.it/wp-content/uploads/2026/04/131310-DD-131-DEL-21.04.2026.pdf",
+      "source_domain": "conscz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-04T00:09:28+01:00",
+      "last_seen_at": "2026-12-04T00:09:28+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://cons.cz.it/wp-content/uploads/2026/04/131309-GRADUATORIA-AUDIZIONE-ORCHESTRA-GIOVANILE.pdf",
+      "source_domain": "conscz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-04T00:09:28+01:00",
+      "last_seen_at": "2026-12-04T00:09:28+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://cons.cz.it/wp-content/uploads/2026/10/D.D.-387-integrazione-e-proroga-termini-bando-Tutor-2026.27.pdf",
+      "source_domain": "conscz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-04T00:09:28+01:00",
+      "last_seen_at": "2026-12-04T00:09:28+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://cons.cz.it/wp-content/uploads/2024/08/Allegato-A-domanda-di-partecipazione-1.pdf",
+      "source_domain": "conscz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-04T00:09:28+01:00",
+      "last_seen_at": "2026-12-04T00:09:28+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://cons.cz.it/wp-content/uploads/2024/08/ALLEGATO-al-Decreto-Interministeriale-256-del-28.pdf",
+      "source_domain": "conscz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-04T00:09:28+01:00",
+      "last_seen_at": "2026-12-04T00:09:28+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://cons.cz.it/wp-content/uploads/2024/08/Allegato-C-Dichiarazione-sostitutiva-dellatto-di-notorieta-intestata-1.pdf",
+      "source_domain": "conscz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-04T00:09:28+01:00",
+      "last_seen_at": "2026-12-04T00:09:28+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://cons.cz.it/wp-content/uploads/2026/10/Bando-Reclutamento-Tutor-coordinatore-Percorsi-Abilitanti-2026.2027.pdf",
+      "source_domain": "conscz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-04T00:09:28+01:00",
+      "last_seen_at": "2026-12-04T00:09:28+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://cons.cz.it/wp-content/uploads/2024/11/Diario-Prove_Pianisti.pdf",
+      "source_domain": "conscz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-04T00:09:28+01:00",
+      "last_seen_at": "2026-12-04T00:09:28+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://cons.cz.it/wp-content/uploads/2024/11/BANDO_reclutamento_pianisti_accompagnatori_prot.pdf",
+      "source_domain": "conscz.it",
+      "source_names": [
+        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-04T00:09:28+01:00",
+      "last_seen_at": "2026-12-04T00:09:28+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
     {
       "url": "https://cons.cz.it/bando-discipline-insegnamenti/",
       "source_domain": "conscz.it",
@@ -30875,66 +32776,6 @@
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://conservatorio.tn.it/calendario-esami-di-ammissione-liceo-musicale-a-a-2019-20/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/esito-audizione-saggi-e-concerti-a-a-18-19/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/esito-ammissioni-al-conservatorio-degli-studenti-richiedenti-liscrizione-al-liceo-f-a-bonporti-a-a-19-20/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/selezione-musica-da-camera-per-concerti-esterni-e-saggi-a-a-18-19/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
       "url": "https://conservatorio.tn.it/premi-ricevuti-ieri-al-concorso-nazionale-di-esecuzione-musicale-riviera-etrusca-piombino/",
       "source_domain": "conservatorio.tn.it",
       "source_names": [
@@ -31026,21 +32867,6 @@
     },
     {
       "url": "https://conservatorio.tn.it/wp-content/uploads/2019/06/Concorso-Belluno.jpeg",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/progetto-mahler-esito-audizioni-solista/",
       "source_domain": "conservatorio.tn.it",
       "source_names": [
         "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
@@ -31400,51 +33226,6 @@
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://conservatorio.tn.it/riapertura-esami-ammissione-a-a-2020-20201/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/esito-esami-di-ammissione-a-a-2020-21/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/percorso-24-crediti/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
       "url": "https://conservatorio.tn.it/federico-agnello-vincitore-del-premio-ezio-bosso/",
       "source_domain": "conservatorio.tn.it",
       "source_names": [
@@ -31461,21 +33242,6 @@
     },
     {
       "url": "https://conservatorio.tn.it/corso-recupero-debito-storia-della-musica/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/bando-di-selezione-collaborazioni-studenti-200-ore/",
       "source_domain": "conservatorio.tn.it",
       "source_names": [
         "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
@@ -31775,292 +33541,7 @@
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://conservatorio.tn.it/un-altro-premio-alla-scuola-di-violino/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/premio-the-cosmos/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/musica-dinsieme-vocale-e-repertorio-corale-i-ii-iii-prof-ssa-vettorazzi/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/nuovo-premio-ai-fratelli-salvetti/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
       "url": "https://conservatorio.tn.it/wp-content/uploads/2021/06/San-Vigilio-In...Canto-2021-proroga-locandina.jpg",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/nuovo-premio-violinistico/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/premio-citta-di-sarzana/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/premio-harmonika/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/convocazione-corsi-di-musica-da-camera-e-musica-dinsieme-fiati-per-studenti-di-percorso-propedeutico-e-preaccademico-livello-b-e-c/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/convocazione-corsi-di-musica-da-camera-e-musica-dinsieme-fiati-per-studenti-di-percorso-propedeutico-e-preaccademico-livello-b-e-c-2/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/convocazioni-per-audizione-bando-orchestre-conservatorio-2021-2022/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/bando-direttore-ragioneria-accademia-belle-arti-verona/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/studenti-percorso-24-crediti/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/corso-di-metodologia-danalisi/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/bando-di-selezione-studenti-collaborazioni-a-tempo-parziale/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/iscrizione-prova-finale-sessione-invernale-2020-21/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/inizio-lezioni-direzione-gruppi-vocali-strumentali-triennio-e-biennio/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/lezioni-ii-semestre-prof-ssa-vettorazzi-musica-dinsieme-vocale-e-repertorio-corale/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/corso-di-recupero-di-mmb-test-materi-musicali-di-basi/",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-03T22:56:21+01:00",
-      "last_seen_at": "2026-12-03T22:56:21+01:00",
-      "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/pratica-della-lettura-vocale-e-pianistica-triennio-di-didattica-della-musica/",
       "source_domain": "conservatorio.tn.it",
       "source_names": [
         "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
@@ -36258,204 +37739,32 @@
       "evidence_type": "official_sitemap",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://cons.cz.it/wp-content/uploads/2024/04/Circolare_AMMISSIONI_26_27.pdf",
-      "source_domain": "conscz.it",
-      "source_names": [
-        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
-      ],
-      "regions": [
-        "Calabria"
-      ],
-      "first_discovered_at": "2026-12-04T00:09:28+01:00",
-      "last_seen_at": "2026-12-04T00:09:28+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://cons.cz.it/wp-content/uploads/2024/04/DD_255_Ammissioni_26_27_2-Sessione.pdf",
-      "source_domain": "conscz.it",
-      "source_names": [
-        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
-      ],
-      "regions": [
-        "Calabria"
-      ],
-      "first_discovered_at": "2026-12-04T00:09:28+01:00",
-      "last_seen_at": "2026-12-04T00:09:28+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://cons.cz.it/wp-content/uploads/2024/04/DD_265-INTEGRAZIONE-Esami-Ammissioni.pdf",
-      "source_domain": "conscz.it",
-      "source_names": [
-        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
-      ],
-      "regions": [
-        "Calabria"
-      ],
-      "first_discovered_at": "2026-12-04T00:09:28+01:00",
-      "last_seen_at": "2026-12-04T00:09:28+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://cons.cz.it/wp-content/uploads/2024/03/bando_MASTER-proroga.pdf",
-      "source_domain": "conscz.it",
-      "source_names": [
-        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
-      ],
-      "regions": [
-        "Calabria"
-      ],
-      "first_discovered_at": "2026-12-04T00:09:28+01:00",
-      "last_seen_at": "2026-12-04T00:09:28+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://cons.cz.it/wp-content/uploads/2026/04/131310-DD-131-DEL-21.04.2026.pdf",
-      "source_domain": "conscz.it",
-      "source_names": [
-        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
-      ],
-      "regions": [
-        "Calabria"
-      ],
-      "first_discovered_at": "2026-12-04T00:09:28+01:00",
-      "last_seen_at": "2026-12-04T00:09:28+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://cons.cz.it/wp-content/uploads/2026/04/131309-GRADUATORIA-AUDIZIONE-ORCHESTRA-GIOVANILE.pdf",
-      "source_domain": "conscz.it",
-      "source_names": [
-        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
-      ],
-      "regions": [
-        "Calabria"
-      ],
-      "first_discovered_at": "2026-12-04T00:09:28+01:00",
-      "last_seen_at": "2026-12-04T00:09:28+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://cons.cz.it/wp-content/uploads/2026/10/D.D.-387-integrazione-e-proroga-termini-bando-Tutor-2026.27.pdf",
-      "source_domain": "conscz.it",
-      "source_names": [
-        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
-      ],
-      "regions": [
-        "Calabria"
-      ],
-      "first_discovered_at": "2026-12-04T00:09:28+01:00",
-      "last_seen_at": "2026-12-04T00:09:28+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://cons.cz.it/wp-content/uploads/2024/08/Allegato-A-domanda-di-partecipazione-1.pdf",
-      "source_domain": "conscz.it",
-      "source_names": [
-        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
-      ],
-      "regions": [
-        "Calabria"
-      ],
-      "first_discovered_at": "2026-12-04T00:09:28+01:00",
-      "last_seen_at": "2026-12-04T00:09:28+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://cons.cz.it/wp-content/uploads/2024/08/ALLEGATO-al-Decreto-Interministeriale-256-del-28.pdf",
-      "source_domain": "conscz.it",
-      "source_names": [
-        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
-      ],
-      "regions": [
-        "Calabria"
-      ],
-      "first_discovered_at": "2026-12-04T00:09:28+01:00",
-      "last_seen_at": "2026-12-04T00:09:28+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://cons.cz.it/wp-content/uploads/2024/08/Allegato-C-Dichiarazione-sostitutiva-dellatto-di-notorieta-intestata-1.pdf",
-      "source_domain": "conscz.it",
-      "source_names": [
-        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
-      ],
-      "regions": [
-        "Calabria"
-      ],
-      "first_discovered_at": "2026-12-04T00:09:28+01:00",
-      "last_seen_at": "2026-12-04T00:09:28+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://cons.cz.it/wp-content/uploads/2026/10/Bando-Reclutamento-Tutor-coordinatore-Percorsi-Abilitanti-2026.2027.pdf",
-      "source_domain": "conscz.it",
-      "source_names": [
-        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
-      ],
-      "regions": [
-        "Calabria"
-      ],
-      "first_discovered_at": "2026-12-04T00:09:28+01:00",
-      "last_seen_at": "2026-12-04T00:09:28+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://cons.cz.it/wp-content/uploads/2024/11/Diario-Prove_Pianisti.pdf",
-      "source_domain": "conscz.it",
-      "source_names": [
-        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
-      ],
-      "regions": [
-        "Calabria"
-      ],
-      "first_discovered_at": "2026-12-04T00:09:28+01:00",
-      "last_seen_at": "2026-12-04T00:09:28+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://cons.cz.it/wp-content/uploads/2024/11/BANDO_reclutamento_pianisti_accompagnatori_prot.pdf",
-      "source_domain": "conscz.it",
-      "source_names": [
-        "Conservatorio statale di musica di Nocera Terinese “Pyotr Ilyich Tchaikovsky”"
-      ],
-      "regions": [
-        "Calabria"
-      ],
-      "first_discovered_at": "2026-12-04T00:09:28+01:00",
-      "last_seen_at": "2026-12-04T00:09:28+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
     }
   ],
   "runs": [
+    {
+      "started_at": "2026-12-04T09:19:05+01:00",
+      "sources_available": 134,
+      "due_sources_available": 98,
+      "sources_checked": 6,
+      "domains_checked": [
+        "albamusicfestival.com",
+        "associazionemusicaviva.it",
+        "conservatorio.pr.it",
+        "conservatorio.sassari.it",
+        "conservatorio.tn.it",
+        "conservatorio.udine.it"
+      ],
+      "sitemaps_found": 2,
+      "rss_feeds_found": 4,
+      "candidate_pages_seen": 89,
+      "errors": [
+        "sitemap_parse:ParseError:not well-formed (invalid token): line 4, column 14",
+        "sitemap_parse:ParseError:not well-formed (invalid token): line 4, column 14",
+        "TimeoutError: The read operation timed out"
+      ],
+      "blocked_or_unavailable": 1
+    },
     {
       "started_at": "2026-12-04T00:08:28+01:00",
       "sources_available": 131,
@@ -36738,7 +38047,7 @@
       "blocked_or_unavailable": 0
     }
   ],
-  "updated_at": "2026-12-04T00:09:57+01:00",
-  "source_count": 131,
-  "next_source_index": 72
+  "updated_at": "2026-12-04T09:19:47+01:00",
+  "source_count": 134,
+  "next_source_index": 78
 }
