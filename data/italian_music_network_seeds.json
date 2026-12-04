@@ -7,7 +7,7 @@
     "https://www.confederazioneperlalirica.it/associati/"
   ],
   "notes": "AIAM member entries are refreshed from its public directory. The directory's membership total changes over time; do not hardcode a historic count. The existing curated Confederazione Italiana per la Lirica and AGIS ATIT entries are retained. Multiple directory memberships are preserved. Membership is only a source-discovery lead, not proof of singer-specific opportunities.",
-  "organization_count": 285,
+  "organization_count": 286,
   "organizations": [
     {
       "name": "Amici della Musica Fedele Fenaroli",
@@ -7202,7 +7202,60 @@
       "source_directory_urls": [
         "https://www.aiam-musica.it/soci-elenco"
       ],
-      "directory_profile_url": "https://www.aiam-musica.it/socio/hermes-bt"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/hermes-bt",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "https://www.accademiafilarmonica-internazionale-mediterraneo.com",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [
+              "hermes"
+            ],
+            "final_url": "https://www.accademiafilarmonica-internazionale-mediterraneo.com"
+          }
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://www.facebook.com/filarmonicadelmediterraneoaccademiainternazionale",
+        "https://www.instagram.com/accademia.int.mediterraneo",
+        "https://www.youtube.com/@ACCADEMIAINT.FILARMONICADELMED",
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/",
+        "https://www.facebook.com/QodeInteractive/"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-04T22:29:05+01:00"
     },
     {
       "name": "Labs Molfetta",
@@ -7217,7 +7270,55 @@
       "source_directory_urls": [
         "https://www.aiam-musica.it/soci-elenco"
       ],
-      "directory_profile_url": "https://www.aiam-musica.it/socio/labs-molfetta-br"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/labs-molfetta-br",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "https://www.labsmolfetta.com",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "fetch_error:HTTPError"
+          }
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/",
+        "https://www.facebook.com/QodeInteractive/",
+        "https://twitter.com/QodeInteractive",
+        "https://www.linkedin.com/company/qode-themes/"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-04T22:29:05+01:00"
     },
     {
       "name": "Orchestra Filarmonica Pugliese",
@@ -7232,7 +7333,67 @@
       "source_directory_urls": [
         "https://www.aiam-musica.it/soci-elenco"
       ],
-      "directory_profile_url": "https://www.aiam-musica.it/socio/orchestra-filarmonica-pugliese-ba"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/orchestra-filarmonica-pugliese-ba",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "https://www.filarmonicapugliese.com",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": true,
+            "reason": "organization_identity_match",
+            "matched_name_tokens": [
+              "filarmonica",
+              "orchestra",
+              "pugliese"
+            ],
+            "final_url": "https://www.filarmonicapugliese.com"
+          }
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://www.facebook.com/filarmonicapugliese",
+        "https://www.youtube.com/channel/UCApDaXda5w6_ij2ycY089Uw",
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/",
+        "https://www.facebook.com/QodeInteractive/",
+        "https://twitter.com/QodeInteractive"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-04T22:29:05+01:00",
+      "official_website": "https://www.filarmonicapugliese.com/",
+      "official_website_evidence_url": "https://www.aiam-musica.it/socio/orchestra-filarmonica-pugliese-ba",
+      "official_website_verified_at": "2026-12-04T22:29:05+01:00",
+      "official_website_verification_method": "AIAM member profile link plus organization identity match",
+      "official_website_status": "verified_from_AIAM_profile"
     },
     {
       "name": "Orchestra sinfonica di Lecce e del Salento OLES",
@@ -7247,7 +7408,68 @@
       "source_directory_urls": [
         "https://www.aiam-musica.it/soci-elenco"
       ],
-      "directory_profile_url": "https://www.aiam-musica.it/socio/oles-le"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/oles-le",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "https://www.orchestrasinfonicaoles.com",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": true,
+            "reason": "organization_identity_match",
+            "matched_name_tokens": [
+              "lecce",
+              "oles",
+              "orchestra",
+              "salento",
+              "sinfonica"
+            ],
+            "final_url": "https://www.orchestrasinfonicaoles.com"
+          }
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/",
+        "https://www.facebook.com/QodeInteractive/",
+        "https://twitter.com/QodeInteractive",
+        "https://www.linkedin.com/company/qode-themes/"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-04T22:29:05+01:00",
+      "official_website": "https://www.orchestrasinfonicaoles.com/",
+      "official_website_evidence_url": "https://www.aiam-musica.it/socio/oles-le",
+      "official_website_verified_at": "2026-12-04T22:29:05+01:00",
+      "official_website_verification_method": "AIAM member profile link plus organization identity match",
+      "official_website_status": "verified_from_AIAM_profile"
     },
     {
       "name": "OrchestrAcademy",
@@ -7262,7 +7484,60 @@
       "source_directory_urls": [
         "https://www.aiam-musica.it/soci-elenco"
       ],
-      "directory_profile_url": "https://www.aiam-musica.it/socio/orchestracademy-ba"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/orchestracademy-ba",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "http://www.orchestracademy.it",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [
+              "orchestracademy"
+            ],
+            "final_url": "https://ayso.it/"
+          }
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://www.instagram.com/ayso.orchestra",
+        "https://www.youtube.com/channel/UCHy6rHTPafeAmh4Yaw_fsDA",
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/",
+        "https://www.facebook.com/QodeInteractive/",
+        "https://twitter.com/QodeInteractive"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-04T22:29:05+01:00"
     },
     {
       "name": "Soundiff",
@@ -7277,7 +7552,56 @@
       "source_directory_urls": [
         "https://www.aiam-musica.it/soci-elenco"
       ],
-      "directory_profile_url": "https://www.aiam-musica.it/socio/soundiff-bt"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/soundiff-bt",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "http://www.soundiff.it",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "fetch_error:HTTPError"
+          }
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://www.facebook.com/SoundiffDiffrazioniSonoreOfficial",
+        "https://x.com/Soundiff_DifSon",
+        "https://www.instagram.com/soundiff_diffrazioni_sonore",
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/",
+        "https://www.facebook.com/QodeInteractive/"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-04T22:29:05+01:00"
     },
     {
       "name": "Accademia Musicale Bernardo De Muro",
@@ -7292,7 +7616,58 @@
       "source_directory_urls": [
         "https://www.aiam-musica.it/soci-elenco"
       ],
-      "directory_profile_url": "https://www.aiam-musica.it/socio/accademia-musicale-bernardo-de-muro-sassari"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/accademia-musicale-bernardo-de-muro-sassari",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [
+              "accademia"
+            ],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "https://www.accademiabernardodemuro.it",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "fetch_error:URLError"
+          }
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://www.facebook.com/accademiabernardodemuro",
+        "https://www.instagram.com/accademiabernardodemuro",
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/",
+        "https://www.facebook.com/QodeInteractive/",
+        "https://twitter.com/QodeInteractive"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-04T22:29:05+01:00"
     },
     {
       "name": "Arte in Musica",
@@ -7307,7 +7682,62 @@
       "source_directory_urls": [
         "https://www.aiam-musica.it/soci-elenco"
       ],
-      "directory_profile_url": "https://www.aiam-musica.it/socio/arte-in-musica-ss"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/arte-in-musica-ss",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [
+              "arte"
+            ],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "http://www.arteinmusica.com",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [
+              "arte"
+            ],
+            "final_url": "http://arteinmusica.altervista.org/index.htm"
+          }
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://www.facebook.com/Associazione-Culturale-Arte-in-Musica-794116460601951",
+        "https://www.instagram.com/arteinmusica_alghero",
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/",
+        "https://www.facebook.com/QodeInteractive/",
+        "https://twitter.com/QodeInteractive"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-04T22:29:05+01:00"
     },
     {
       "name": "Associazione Amici della Musica di Cagliari",
@@ -7322,7 +7752,66 @@
       "source_directory_urls": [
         "https://www.aiam-musica.it/soci-elenco"
       ],
-      "directory_profile_url": "https://www.aiam-musica.it/socio/amici-musica-cagliari"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/amici-musica-cagliari",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "http://www.amicidellamusicadicagliari.it/",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": true,
+            "reason": "organization_identity_match",
+            "matched_name_tokens": [
+              "amici",
+              "cagliari"
+            ],
+            "final_url": "http://www.amicidellamusicadicagliari.it/new/"
+          }
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://www.facebook.com/amicidellamusicadicagliari",
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/",
+        "https://www.facebook.com/QodeInteractive/",
+        "https://twitter.com/QodeInteractive",
+        "https://www.linkedin.com/company/qode-themes/"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-04T22:29:05+01:00",
+      "official_website": "http://www.amicidellamusicadicagliari.it/",
+      "official_website_evidence_url": "https://www.aiam-musica.it/socio/amici-musica-cagliari",
+      "official_website_verified_at": "2026-12-04T22:29:05+01:00",
+      "official_website_verification_method": "AIAM member profile link plus organization identity match",
+      "official_website_status": "verified_from_AIAM_profile"
     },
     {
       "name": "Associazione Anton Stadler",
@@ -7337,7 +7826,56 @@
       "source_directory_urls": [
         "https://www.aiam-musica.it/soci-elenco"
       ],
-      "directory_profile_url": "https://www.aiam-musica.it/socio/ass-anton-stadler-ci"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/ass-anton-stadler-ci",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "https://associazioneantonstadler.it",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "fetch_error:TimeoutError"
+          }
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://www.facebook.com/associazioneantonstadler",
+        "https://x.com/AssAntonStadler",
+        "https://www.instagram.com/antonstadleriglesias",
+        "https://www.youtube.com/channel/UCbpWOznj2IQpwBcwYGtLyrA",
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-04T22:29:05+01:00"
     },
     {
       "name": "Blue Notes Orchestra",
@@ -8385,6 +8923,21 @@
       "directory_profile_url": "https://www.aiam-musica.it/socio/visioninmusica-tr"
     },
     {
+      "name": "Visioninmusica ETS",
+      "region": "Umbria",
+      "city": "Terni",
+      "directory": "AIAM",
+      "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
+      "discovery_status": "seeded_not_yet_queried",
+      "directory_profile_url": "https://www.aiam-musica.it/socio/visioninmusica-tr",
+      "directories": [
+        "AIAM"
+      ],
+      "source_directory_urls": [
+        "https://www.aiam-musica.it/soci-elenco"
+      ]
+    },
+    {
       "name": "Amici della Musica di Gressoney",
       "region": "Valle d'Aosta",
       "city": "Aosta",
@@ -8754,9 +9307,17 @@
       ]
     }
   ],
-  "website_discovery_next_index": 80,
-  "website_discovery_updated_at": "2026-12-04T09:18:02+01:00",
+  "website_discovery_next_index": 90,
+  "website_discovery_updated_at": "2026-12-04T22:29:05+01:00",
   "website_discovery_runs": [
+    {
+      "checked_at": "2026-12-04T22:29:05+01:00",
+      "profiles_available": 173,
+      "profiles_checked": 10,
+      "websites_verified": 3,
+      "robots_status": "loaded",
+      "errors": []
+    },
     {
       "checked_at": "2026-12-04T09:18:02+01:00",
       "profiles_available": 182,
@@ -8823,8 +9384,8 @@
     }
   ],
   "aiam_directory_refresh": {
-    "last_attempt_at": "2026-12-04T09:17:56+01:00",
-    "last_success_at": "2026-12-04T09:17:56+01:00",
+    "last_attempt_at": "2026-12-04T22:28:59+01:00",
+    "last_success_at": "2026-12-04T22:28:59+01:00",
     "status": "success",
     "parsed_members": 252,
     "error": null
