@@ -1,6 +1,6 @@
 import unittest
 
-from extract_official_opportunity_pages import classify_page, extract_html_page, extraction_start_index, merge_page_reviews, select_page_batch
+from extract_official_opportunity_pages import BATCH_SIZE, classify_page, extract_html_page, extraction_start_index, merge_page_reviews, run_extraction, select_page_batch
 
 
 class OfficialPageExtractionTests(unittest.TestCase):
@@ -172,6 +172,15 @@ class OfficialPageExtractionTests(unittest.TestCase):
         self.assertIn("audizioni-canto", batch[1]["url"])
         self.assertEqual(len(batch), 4)
         self.assertEqual(len({row["url"] for row in batch}), 4)
+
+    def test_default_batch_size_increases_backlog_throughput(self):
+        self.assertEqual(BATCH_SIZE, 36)
+        items = [{"url": f"https://example.it/page/{index}"} for index in range(50)]
+        self.assertEqual(len(select_page_batch(items, 0, BATCH_SIZE)), 36)
+
+    def test_invalid_batch_size_is_rejected_before_io(self):
+        with self.assertRaises(ValueError):
+            run_extraction(0)
 
     def test_fetch_error_does_not_invalidate_prior_approval(self):
         existing = [{

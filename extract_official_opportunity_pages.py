@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent
 ENDPOINTS = ROOT / "data" / "italy_official_source_endpoints.json"
 OUTPUT = ROOT / "data" / "italy_official_page_reviews.json"
 USER_AGENT = "OperaLab-OfficialPageReview/1.0"
-BATCH_SIZE = 12
+BATCH_SIZE = 36
 EXTRACTOR_VERSION = 4
 TIMEOUT = 10
 DELAY = 0.3
@@ -442,7 +442,9 @@ def merge_page_reviews(existing: list[dict], incoming: list[dict]) -> list[dict]
     return sorted(by_url.values(), key=lambda row: row.get("last_seen_at", ""), reverse=True)[:15000]
 
 
-def run_extraction() -> dict:
+def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
+    if batch_size < 1:
+        raise ValueError("batch_size must be at least 1")
     endpoint_doc = json.loads(ENDPOINTS.read_text(encoding="utf-8"))
     data = {"schema_version": 1, "pages": [], "runs": []}
     if OUTPUT.exists():
@@ -452,6 +454,7 @@ def run_extraction() -> dict:
     selected = select_page_batch(
         candidates,
         start,
+        batch_size=batch_size,
         reviewed_urls={
             row.get("url", "")
             for row in data.get("pages", [])
@@ -592,9 +595,12 @@ def run_extraction() -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--batch-size", type=int, default=BATCH_SIZE, help=f"maximum official pages to process per run (default: {BATCH_SIZE})")
     args = parser.parse_args()
+    if args.batch_size < 1:
+        parser.error("--batch-size must be at least 1")
     original = OUTPUT.read_bytes() if args.dry_run and OUTPUT.exists() else None
-    run = run_extraction()
+    run = run_extraction(batch_size=args.batch_size)
     if args.dry_run:
         if original is None:
             OUTPUT.unlink(missing_ok=True)
