@@ -1,16 +1,16 @@
 # Daily opportunity data quality
 
-- Generated: 2026-12-04T15:58:48+01:00 (Europe/Rome)
-- Records in file: 7
-- Published records in file: 5
+- Generated: 2026-12-05T16:44:59+01:00 (Europe/Rome)
+- Records in file: 9
+- Published records in file: 7
 - Currently open and publication-eligible: 3
 - Deadline within 7 days: 3
 - Deadline within 30 days: 3
 - Expired but still present as published: 2
 - Missing application URL: 0
-- Missing official PDF: 0
+- Missing official PDF: 1
 - Missing both application URL and PDF: 0
-- Missing deadline: 0
+- Missing deadline: 2
 - Missing source URL: 0
 - Missing/invalid verification timestamp: 0
 - Invalid HTTPS URLs: 0
