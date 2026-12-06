@@ -356,12 +356,25 @@ def extraction_start_index(data: dict) -> int:
     return int(data.get("next_page_index", 0) or 0)
 
 
+def is_currently_reviewed(row: dict) -> bool:
+    """Only skip pages successfully fetched or explicitly disallowed by robots."""
+    return (
+        int(row.get("extractor_version", 0) or 0) >= EXTRACTOR_VERSION
+        and row.get("fetch_status") in {"ok", "blocked_by_robots"}
+    )
+
+
 PDF_CANDIDATE_RE = re.compile(r"\.pdf(?:$|[?#])", re.I)
 HIGH_VALUE_PAGE_RE = re.compile(
     r"audizion|audition|casting|master.?class|canto|cantant|opera.?studio|"
     r"selezion|open.?call|borsa|ammission|concorso",
     re.I,
 )
+
+
+def rotating_batch_advance(selected: list[dict]) -> int:
+    """Advance the cursor only by pages taken from the rotating general queue."""
+    return sum(1 for row in selected if not row.get("_selected_as_priority", False))
 
 
 def select_page_batch(
@@ -386,22 +399,25 @@ def select_page_batch(
     ]
     pdfs.sort(key=recency, reverse=True)
     for row in pdfs[:max(1, batch_size // 2)]:
-        selected.append(row)
+        selected.append({**row, "_selected_as_priority": True})
         selected_urls.add(row.get("url", ""))
 
     high_value = [
         row for row in items
         if row.get("url") not in reviewed_urls
         and row.get("url") not in selected_urls
-        and not PDF_CANDIDATE_RE.search(row.get("url", ""))
         and (
             row.get("evidence_type") == "official_related_announcement_link"
             or HIGH_VALUE_PAGE_RE.search(row.get("url", ""))
         )
+        and not (
+            row.get("evidence_type") == "official_page_pdf_link"
+            or PDF_CANDIDATE_RE.search(row.get("url", ""))
+        )
     ]
     high_value.sort(key=recency, reverse=True)
     for row in high_value[:max(1, batch_size // 4)]:
-        selected.append(row)
+        selected.append({**row, "_selected_as_priority": True})
         selected_urls.add(row.get("url", ""))
 
     start = start_index % len(items)
@@ -410,7 +426,7 @@ def select_page_batch(
         url = row.get("url", "")
         if url in selected_urls:
             continue
-        selected.append(row)
+        selected.append({**row, "_selected_as_priority": False})
         selected_urls.add(url)
         if len(selected) >= batch_size:
             break
@@ -458,7 +474,7 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
         reviewed_urls={
             row.get("url", "")
             for row in data.get("pages", [])
-            if int(row.get("extractor_version", 0) or 0) >= EXTRACTOR_VERSION
+            if is_currently_reviewed(row)
         },
     )
     sources = {row["domain"]: row for row in endpoint_doc.get("sources", [])}
@@ -478,7 +494,9 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
                 "url": candidate["url"], "source_domain": domain,
                 "regions": candidate.get("regions", []), "source_names": candidate.get("source_names", []),
                 "extracted_at": extracted_at, "last_seen_at": extracted_at,
-                "fetch_status": "blocked_or_robots_unavailable", "robots_status": robot_status,
+                "fetch_status": "robots_unavailable" if robot is None else "blocked_by_robots",
+                "robots_status": robot_status,
+                "extractor_version": EXTRACTOR_VERSION,
                 "classification": "not_reviewed", "review_status": "pending_source_verification",
                 "publication_status": "not_publishable",
             })
@@ -492,6 +510,7 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
                 "regions": candidate.get("regions", []), "source_names": candidate.get("source_names", []),
                 "extracted_at": extracted_at, "last_seen_at": extracted_at,
                 "fetch_status": "fetch_error", "fetch_error": error,
+                "extractor_version": EXTRACTOR_VERSION,
                 "classification": "not_reviewed", "review_status": "pending_source_verification",
                 "publication_status": "not_publishable",
             })
@@ -508,6 +527,7 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
                 "extracted_at": extracted_at, "last_seen_at": extracted_at,
                 "last_modified": last_modified,
                 "fetch_status": "ok", "content_type": content_type,
+                "extractor_version": EXTRACTOR_VERSION,
                 "extraction_status": extraction_status,
                 "title": extracted["title"] or extracted["heading"],
                 "meta_description": extracted["meta_description"],
@@ -583,7 +603,7 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
         "extractor_version": EXTRACTOR_VERSION,
         "updated_at": now_iso(),
         "candidate_pages_available": len(candidates),
-        "next_page_index": (start + len(selected)) % max(1, len(candidates)),
+        "next_page_index": (start + rotating_batch_advance(selected)) % max(1, len(candidates)),
         "pages": merged,
     })
     data["runs"] = ([run] + data.get("runs", []))[:90]

@@ -1,6 +1,6 @@
 import unittest
 
-from extract_official_opportunity_pages import BATCH_SIZE, classify_page, extract_html_page, extraction_start_index, merge_page_reviews, run_extraction, select_page_batch
+from extract_official_opportunity_pages import BATCH_SIZE, classify_page, extract_html_page, extraction_start_index, is_currently_reviewed, merge_page_reviews, rotating_batch_advance, run_extraction, select_page_batch
 
 
 class OfficialPageExtractionTests(unittest.TestCase):
@@ -150,6 +150,31 @@ class OfficialPageExtractionTests(unittest.TestCase):
         )
         self.assertEqual(result["classification"], "not_vocal")
 
+    def test_rotation_cursor_advances_only_for_general_queue_pages(self):
+        selected = [
+            {"url": "https://example.it/files/bando.pdf", "_selected_as_priority": True},
+            {"url": "https://example.it/audizioni-canto-2027", "_selected_as_priority": True},
+            {"url": "https://example.it/news/general", "_selected_as_priority": False},
+        ]
+        self.assertEqual(rotating_batch_advance(selected), 1)
+
+    def test_only_successfully_processed_pages_are_skipped(self):
+        self.assertTrue(is_currently_reviewed({
+            "extractor_version": 4, "fetch_status": "ok",
+        }))
+        self.assertTrue(is_currently_reviewed({
+            "extractor_version": 4, "fetch_status": "blocked_by_robots",
+        }))
+        self.assertFalse(is_currently_reviewed({
+            "extractor_version": 4, "fetch_status": "fetch_error",
+        }))
+        self.assertFalse(is_currently_reviewed({
+            "extractor_version": 4, "fetch_status": "robots_unavailable",
+        }))
+        self.assertFalse(is_currently_reviewed({
+            "extractor_version": 3, "fetch_status": "ok",
+        }))
+
     def test_rotating_page_batch_is_bounded_and_wraps(self):
         items = [{"url": str(i)} for i in range(5)]
         batch = select_page_batch(items, 4, 3)
@@ -181,6 +206,23 @@ class OfficialPageExtractionTests(unittest.TestCase):
     def test_invalid_batch_size_is_rejected_before_io(self):
         with self.assertRaises(ValueError):
             run_extraction(0)
+
+    def test_reviewed_page_persists_extractor_version_for_future_deduplication(self):
+        incoming = [{
+            "url": "https://example.it/audizione",
+            "extracted_at": "2026-12-06T10:00:00+01:00",
+            "last_seen_at": "2026-12-06T10:00:00+01:00",
+            "extractor_version": 4,
+            "review_status": "pending_source_verification",
+            "publication_status": "not_publishable",
+        }]
+        merged = merge_page_reviews([], incoming)
+        reviewed_urls = {
+            row.get("url", "")
+            for row in merged
+            if int(row.get("extractor_version", 0) or 0) >= 4
+        }
+        self.assertIn("https://example.it/audizione", reviewed_urls)
 
     def test_fetch_error_does_not_invalidate_prior_approval(self):
         existing = [{

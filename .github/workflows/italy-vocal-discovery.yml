@@ -59,8 +59,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: Refresh the AIAM member directory
+        if: github.event_name != 'pull_request'
         run: python refresh_italian_music_network_seeds.py
       - name: Discover official websites from AIAM member profiles
+        if: github.event_name != 'pull_request'
         run: python discover_aiam_member_websites.py
       - name: Run discovery, directory and coverage tests
         run: |
@@ -72,15 +74,20 @@ jobs:
           python -m unittest discover -s tests -p 'test_official_opportunity_pages.py' -v
       # Seven regions, four MUR-listed conservatory sites and ten music-network organizations per run; batches rotate independently.
       - name: Monitor official websites, sitemaps and RSS endpoints
+        if: github.event_name != 'pull_request'
         run: python discover_official_source_endpoints.py
       - name: Install open-source PDF text extraction
+        if: github.event_name != 'pull_request'
         run: python -m pip install pypdf
       - name: Extract and classify official HTML/PDF pages
+        if: github.event_name != 'pull_request'
         # Process 36 pages per run (three scheduled runs daily) to drain the 2,114-page backlog faster.
         run: python extract_official_opportunity_pages.py --batch-size 36
       - name: Search public web indexes across Italy
+        if: github.event_name != 'pull_request'
         run: python discover_italian_vocal_web.py
       - name: Build regional coverage snapshot
+        if: github.event_name != 'pull_request'
         run: python build_italy_discovery_coverage.py
       - name: Save discovery leads and coverage snapshot without touching publication data
         if: github.event_name != 'pull_request'
