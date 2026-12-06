@@ -371,22 +371,10 @@ HIGH_VALUE_PAGE_RE = re.compile(
     re.I,
 )
 
-def is_priority_candidate(row: dict) -> bool:
-    url = row.get("url", "")
-    is_pdf = row.get("evidence_type") == "official_page_pdf_link" or bool(PDF_CANDIDATE_RE.search(url))
-    return is_pdf or (
-        not is_pdf
-        and (
-            row.get("evidence_type") == "official_related_announcement_link"
-            or bool(HIGH_VALUE_PAGE_RE.search(url))
-        )
-    )
-
 
 def rotating_batch_advance(selected: list[dict]) -> int:
     """Advance the cursor only by pages taken from the rotating general queue."""
-    return sum(1 for row in selected if not is_priority_candidate(row))
-
+    return sum(1 for row in selected if not row.get("_selected_as_priority", False))
 
 
 def select_page_batch(
@@ -411,14 +399,17 @@ def select_page_batch(
     ]
     pdfs.sort(key=recency, reverse=True)
     for row in pdfs[:max(1, batch_size // 2)]:
-        selected.append(row)
+        selected.append({**row, "_selected_as_priority": True})
         selected_urls.add(row.get("url", ""))
 
     high_value = [
         row for row in items
         if row.get("url") not in reviewed_urls
         and row.get("url") not in selected_urls
-        and is_priority_candidate(row)
+        and (
+            row.get("evidence_type") == "official_related_announcement_link"
+            or HIGH_VALUE_PAGE_RE.search(row.get("url", ""))
+        )
         and not (
             row.get("evidence_type") == "official_page_pdf_link"
             or PDF_CANDIDATE_RE.search(row.get("url", ""))
@@ -426,7 +417,7 @@ def select_page_batch(
     ]
     high_value.sort(key=recency, reverse=True)
     for row in high_value[:max(1, batch_size // 4)]:
-        selected.append(row)
+        selected.append({**row, "_selected_as_priority": True})
         selected_urls.add(row.get("url", ""))
 
     start = start_index % len(items)
@@ -435,7 +426,7 @@ def select_page_batch(
         url = row.get("url", "")
         if url in selected_urls:
             continue
-        selected.append(row)
+        selected.append({**row, "_selected_as_priority": False})
         selected_urls.add(url)
         if len(selected) >= batch_size:
             break
