@@ -479,6 +479,7 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
                 "regions": candidate.get("regions", []), "source_names": candidate.get("source_names", []),
                 "extracted_at": extracted_at, "last_seen_at": extracted_at,
                 "fetch_status": "blocked_or_robots_unavailable", "robots_status": robot_status,
+                "extractor_version": EXTRACTOR_VERSION,
                 "classification": "not_reviewed", "review_status": "pending_source_verification",
                 "publication_status": "not_publishable",
             })
@@ -492,6 +493,7 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
                 "regions": candidate.get("regions", []), "source_names": candidate.get("source_names", []),
                 "extracted_at": extracted_at, "last_seen_at": extracted_at,
                 "fetch_status": "fetch_error", "fetch_error": error,
+                "extractor_version": EXTRACTOR_VERSION,
                 "classification": "not_reviewed", "review_status": "pending_source_verification",
                 "publication_status": "not_publishable",
             })
@@ -508,6 +510,7 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
                 "extracted_at": extracted_at, "last_seen_at": extracted_at,
                 "last_modified": last_modified,
                 "fetch_status": "ok", "content_type": content_type,
+                "extractor_version": EXTRACTOR_VERSION,
                 "extraction_status": extraction_status,
                 "title": extracted["title"] or extracted["heading"],
                 "meta_description": extracted["meta_description"],
