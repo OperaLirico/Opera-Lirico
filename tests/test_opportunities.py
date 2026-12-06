@@ -2,7 +2,7 @@ import json
 import unittest
 
 # Official application and PDF entry points were rechecked against publisher pages on 2026-11-10.
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -85,8 +85,12 @@ class OpportunityDataTests(unittest.TestCase):
             if item.get("last_verified_at"):
                 self.assertLessEqual(checked, parse_aware(item["last_verified_at"]))
             deadline = item.get("application_deadline_at")
+            deadline_date = item.get("application_deadline_date")
             if deadline:
                 self.assertGreater(parse_aware(deadline), checked)
+            if deadline_date:
+                self.assertGreater(date.fromisoformat(deadline_date), checked.date())
+                self.assertIsNone(deadline)
             opened = item.get("application_open_at")
             if opened and deadline:
                 self.assertLessEqual(parse_aware(opened), parse_aware(deadline))
@@ -117,6 +121,9 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertIn("record.review_status!=='verified'", APP)
         self.assertIn("record.publisher_status!=='official'", APP)
         self.assertIn("Date.parse(deadline)<Date.now()", APP)
+        self.assertIn("record.application_deadline_date", APP)
+        self.assertIn("deadlineIsDateOnly:dateOnly", APP)
+        self.assertIn("o.deadlineIsDateOnly?o.deadline>=today", APP)
 
     def test_chinese_titles_and_full_section_search_are_wired(self):
         self.assertIn("record.title_zh||record.title", APP)
