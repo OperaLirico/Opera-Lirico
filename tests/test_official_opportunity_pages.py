@@ -182,6 +182,23 @@ class OfficialPageExtractionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             run_extraction(0)
 
+    def test_reviewed_page_persists_extractor_version_for_future_deduplication(self):
+        incoming = [{
+            "url": "https://example.it/audizione",
+            "extracted_at": "2026-12-06T10:00:00+01:00",
+            "last_seen_at": "2026-12-06T10:00:00+01:00",
+            "extractor_version": 4,
+            "review_status": "pending_source_verification",
+            "publication_status": "not_publishable",
+        }]
+        merged = merge_page_reviews([], incoming)
+        reviewed_urls = {
+            row.get("url", "")
+            for row in merged
+            if int(row.get("extractor_version", 0) or 0) >= 4
+        }
+        self.assertIn("https://example.it/audizione", reviewed_urls)
+
     def test_fetch_error_does_not_invalidate_prior_approval(self):
         existing = [{
             "url": "https://example.it/audizione", "content_sha256": "same",
