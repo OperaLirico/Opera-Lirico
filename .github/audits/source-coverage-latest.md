@@ -2,7 +2,7 @@
 
 - Cycle: 2026-W49
 - Started: 2026-11-30T10:52:29+01:00
-- Last updated: 2026-12-02T13:19:12+01:00
+- Last updated: 2026-12-06T12:03:28+01:00
 - Status: **completed**
 - Coverage: **48/48** checked; 0 remaining
 - Failed/restricted/extraction errors: 1 (restricted: 1)
