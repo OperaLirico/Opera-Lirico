@@ -68,9 +68,9 @@ def assess_traffic_freshness(
 
     # A quiet 48-hour window is not proof of broken instrumentation when
     # the same seven-day query still contains meaningful, recent traffic.
-    # Fail only when the query itself is empty (handled by main()) or the
-    # latest observed data is stale AND the seven-day volume is too small
-    # to establish that the site is still being measured reliably.
+    # Missing data for the entire query is handled as a hard failure in main().
+    # A quiet recent window is a warning regardless of whether weekly traffic
+    # is moderate or low; it is not evidence that instrumentation is broken.
     if pageviews_7d > 0 and pageviews_last_48h == 0:
         message = (
             f"最近 48 小时没有浏览记录；最近一次统计为 "
@@ -84,17 +84,6 @@ def assess_traffic_freshness(
             notes.append(message + "；流量样本不足，列为观察项而非工作流失败")
         else:
             notes.append(message + "；样本量过低，需结合后续周期判断")
-
-    if latest_date and latest_date < today - timedelta(days=2):
-        message = (
-            f"最新统计停留在 {latest_date.isoformat()}，已超过 72 小时没有新数据"
-        )
-        if pageviews_7d >= 30:
-            notes.append(message + f"，但最近 7 天仍有 {pageviews_7d} 次浏览，暂不判定埋点中断")
-        elif pageviews_7d >= 10:
-            notes.append(message + "；当前流量不足以单独证明埋点中断，按观察项处理")
-        elif pageviews_7d > 0:
-            notes.append(message + "；低流量站点需继续观察，不能仅凭该信号判定埋点中断")
 
     return problems, notes
 
