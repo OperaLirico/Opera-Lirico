@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
@@ -18,6 +18,7 @@ DATE_FIELDS = (
     "performance_start_at", "performance_end_at",
     "checked_at", "last_verified_at",
 )
+DATE_ONLY_FIELDS = ("application_deadline_date",)
 
 
 def parse_dt(value):
@@ -30,6 +31,40 @@ def parse_dt(value):
     if parsed.tzinfo is None or parsed.utcoffset() is None:
         return None
     return parsed
+
+
+def parse_date(value):
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        parsed = date.fromisoformat(value.strip())
+    except (TypeError, ValueError):
+        return None
+    return parsed if parsed.isoformat() == value.strip() else None
+
+
+def deadline_is_open(item, now):
+    exact = parse_dt(item.get("application_deadline_at"))
+    if exact:
+        return exact > now
+    day = parse_date(item.get("application_deadline_date"))
+    return day is not None and day >= now.date()
+
+
+def deadline_is_within(item, now, days):
+    exact = parse_dt(item.get("application_deadline_at"))
+    if exact:
+        return now < exact <= now + timedelta(days=days)
+    day = parse_date(item.get("application_deadline_date"))
+    return day is not None and now.date() <= day <= (now + timedelta(days=days)).date()
+
+
+def deadline_is_expired(item, now):
+    exact = parse_dt(item.get("application_deadline_at"))
+    if exact:
+        return exact <= now
+    day = parse_date(item.get("application_deadline_date"))
+    return day is not None and day < now.date()
 
 
 URL_FIELDS = ("source_url", "announcement_url", "application_url", "official_pdf_url")
@@ -78,17 +113,15 @@ def main() -> None:
         item for item in published
         if item.get("review_status") == "verified"
         and item.get("publisher_status") == "official"
-        and parse_dt(item.get("application_deadline_at"))
-        and parse_dt(item.get("application_deadline_at")) > now
+        and deadline_is_open(item, now)
     ]
-    within_7 = [item for item in eligible if parse_dt(item["application_deadline_at"]) <= now + timedelta(days=7)]
-    within_30 = [item for item in eligible if parse_dt(item["application_deadline_at"]) <= now + timedelta(days=30)]
-    expired = [
+    within_7 = [item for item in eligible if deadline_is_within(item, now, 7)]
+    within_30 = [item for item in eligible if deadline_is_within(item, now, 30)]
+    expired = [item for item in published if deadline_is_expired(item, now)]
+    missing_deadline = [
         item for item in published
-        if parse_dt(item.get("application_deadline_at"))
-        and parse_dt(item["application_deadline_at"]) <= now
+        if not item.get("application_deadline_at") and not item.get("application_deadline_date")
     ]
-    missing_deadline = [item for item in published if not item.get("application_deadline_at")]
     missing_source = [item for item in published if not item.get("source_url")]
     missing_verification = missing_verification_timestamp(published)
     bad_urls = invalid_urls(published)
@@ -108,6 +141,10 @@ def main() -> None:
             parsed = parse_dt(value)
             if parsed is None or parsed.astimezone(ROME).utcoffset() != parsed.utcoffset():
                 invalid_dates.append({"id": item.get("id"), "field": field, "value": value})
+        for field in DATE_ONLY_FIELDS:
+            value = item.get(field)
+            if value and parse_date(value) is None:
+                invalid_dates.append({"id": item.get("id"), "field": field, "value": value})
     ids = [item.get("id") for item in items]
     duplicate_ids = sorted({value for value in ids if ids.count(value) > 1})
     stale = []
@@ -120,7 +157,7 @@ def main() -> None:
         return [{
             "id": item.get("id"),
             "title": item.get("title"),
-            "deadline": item.get("application_deadline_at"),
+            "deadline": item.get("application_deadline_at") or item.get("application_deadline_date"),
             "source_url_missing": not bool(item.get("source_url")),
             "application_url_missing": not bool(item.get("application_url")),
             "official_pdf_missing": not bool(item.get("official_pdf_url")),
