@@ -1,6 +1,6 @@
 import unittest
 
-from extract_official_opportunity_pages import BATCH_SIZE, classify_page, extract_html_page, extraction_start_index, is_currently_reviewed, merge_page_reviews, run_extraction, select_page_batch
+from extract_official_opportunity_pages import BATCH_SIZE, classify_page, extract_html_page, extraction_start_index, is_currently_reviewed, merge_page_reviews, rotating_batch_advance, run_extraction, select_page_batch
 
 
 class OfficialPageExtractionTests(unittest.TestCase):
@@ -149,6 +149,14 @@ class OfficialPageExtractionTests(unittest.TestCase):
             "https://example.it/erasmus",
         )
         self.assertEqual(result["classification"], "not_vocal")
+
+    def test_rotation_cursor_advances_only_for_general_queue_pages(self):
+        selected = [
+            {"url": "https://example.it/files/bando.pdf", "evidence_type": "official_page_pdf_link"},
+            {"url": "https://example.it/audizioni-canto-2027"},
+            {"url": "https://example.it/news/general"},
+        ]
+        self.assertEqual(rotating_batch_advance(selected), 1)
 
     def test_only_successfully_processed_pages_are_skipped(self):
         self.assertTrue(is_currently_reviewed({
