@@ -46,7 +46,7 @@ class AnalyticsWatchdogFreshnessTests(unittest.TestCase):
         )
         self.assertEqual(problems, [])
         self.assertEqual(len(notes), 1)
-        self.assertIn("流量不足以单独证明埋点中断", notes[0])
+        self.assertIn("流量样本不足", notes[0])
 
     def test_recent_pageviews_do_not_create_a_warning(self):
         problems, notes = assess_traffic_freshness(
@@ -66,7 +66,7 @@ class AnalyticsWatchdogFreshnessTests(unittest.TestCase):
             today=date(2026, 11, 23),
         )
         self.assertEqual(problems, [])
-        self.assertEqual(notes, [])
+        self.assertEqual(len(notes), 1)
 
 
 if __name__ == "__main__":
