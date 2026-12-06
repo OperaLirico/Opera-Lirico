@@ -1,21 +1,21 @@
 # Daily opportunity data quality
 
-- Generated: 2026-12-05T16:44:59+01:00 (Europe/Rome)
+- Generated: 2026-12-06T12:02:35+01:00 (Europe/Rome)
 - Records in file: 9
-- Published records in file: 7
-- Currently open and publication-eligible: 3
-- Deadline within 7 days: 3
-- Deadline within 30 days: 3
-- Expired but still present as published: 2
+- Published records in file: 5
+- Currently open and publication-eligible: 5
+- Deadline within 7 days: 5
+- Deadline within 30 days: 5
+- Expired but still present as published: 0
 - Missing application URL: 0
 - Missing official PDF: 1
 - Missing both application URL and PDF: 0
-- Missing deadline: 2
+- Missing deadline: 0
 - Missing source URL: 0
 - Missing/invalid verification timestamp: 0
 - Invalid HTTPS URLs: 0
 - Pending/non-official: 0
-- Verification older than 7 days: 4
+- Verification older than 7 days: 3
 - Invalid/non-Europe-Rome offsets: 0
 - Duplicate IDs: 0
 
@@ -26,17 +26,20 @@ This is a read-only quality report. It does not change, archive, or publish oppo
 - Accademia di alto perfezionamento per cantanti lirici e pianisti accompagnatori 2027 — 2026-12-10T23:59:00+01:00
 - Concorso per Artisti del Coro – Bassi — 2026-12-07T23:59:00+01:00
 - Concorso per Artisti del Coro – Baritoni — 2026-12-07T23:59:00+01:00
+- Georg Solti Accademia — Bel Canto Course for Singers 2027 — 2026-12-13
+- Accademia del Belcanto “Rodolfo Celletti” — Bando di ammissione 2027 — 2026-12-12
 
 ## Deadlines within 30 days
 
 - Accademia di alto perfezionamento per cantanti lirici e pianisti accompagnatori 2027 — 2026-12-10T23:59:00+01:00
 - Concorso per Artisti del Coro – Bassi — 2026-12-07T23:59:00+01:00
 - Concorso per Artisti del Coro – Baritoni — 2026-12-07T23:59:00+01:00
+- Georg Solti Accademia — Bel Canto Course for Singers 2027 — 2026-12-13
+- Accademia del Belcanto “Rodolfo Celletti” — Bando di ammissione 2027 — 2026-12-12
 
 ## Expired records still in file
 
-- Concorso Internazionale di Canto lirico Francesco Morlacchi 2026 — 2026-11-30T23:59:00+01:00
-- Selezione pubblica per 2 Contralti – Teatro Massimo 2026 — 2026-12-04T12:00:00+01:00
+No issues.
 
 ## Records missing both application URL and PDF
 
@@ -59,4 +62,3 @@ No issues.
 - Accademia di alto perfezionamento per cantanti lirici e pianisti accompagnatori 2027 — 2026-12-10T23:59:00+01:00
 - Concorso per Artisti del Coro – Bassi — 2026-12-07T23:59:00+01:00
 - Concorso per Artisti del Coro – Baritoni — 2026-12-07T23:59:00+01:00
-- Selezione pubblica per 2 Contralti – Teatro Massimo 2026 — 2026-12-04T12:00:00+01:00

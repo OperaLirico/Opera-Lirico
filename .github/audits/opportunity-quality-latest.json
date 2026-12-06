@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-05T16:44:59+01:00",
+  "generated_at": "2026-12-06T12:02:35+01:00",
   "source_file": "data/opportunities.json",
   "total_records": 9,
-  "published_records_in_file": 7,
-  "currently_open_public_records": 3,
+  "published_records_in_file": 5,
+  "currently_open_public_records": 5,
   "deadlines_within_7_days": [
     {
       "id": "carlofelice-academy-2027",
@@ -31,6 +31,24 @@
       "application_url_missing": false,
       "official_pdf_missing": false,
       "verification_timestamp": "2026-11-23T16:20:00+01:00"
+    },
+    {
+      "id": "georg-solti-bel-canto-course-2027",
+      "title": "Georg Solti Accademia — Bel Canto Course for Singers 2027",
+      "deadline": "2026-12-13",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2026-12-05T13:15:00+01:00"
+    },
+    {
+      "id": "accademia-belcanto-rodolfo-celletti-2027",
+      "title": "Accademia del Belcanto “Rodolfo Celletti” — Bando di ammissione 2027",
+      "deadline": "2026-12-12",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": false,
+      "verification_timestamp": "2026-12-05T13:15:00+01:00"
     }
   ],
   "deadlines_within_30_days": [
@@ -60,46 +78,11 @@
       "application_url_missing": false,
       "official_pdf_missing": false,
       "verification_timestamp": "2026-11-23T16:20:00+01:00"
-    }
-  ],
-  "expired_but_still_published_in_file": [
-    {
-      "id": "morlacchi-2026-international-vocal-competition",
-      "title": "Concorso Internazionale di Canto lirico Francesco Morlacchi 2026",
-      "deadline": "2026-11-30T23:59:00+01:00",
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": false,
-      "verification_timestamp": "2026-11-30T13:49:47+01:00"
     },
     {
-      "id": "teatro-massimo-2-contralti-2026",
-      "title": "Selezione pubblica per 2 Contralti – Teatro Massimo 2026",
-      "deadline": "2026-12-04T12:00:00+01:00",
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": false,
-      "verification_timestamp": "2026-11-23T16:20:00+01:00"
-    }
-  ],
-  "published_missing_application_url": [],
-  "published_missing_official_pdf_url": [
-    {
       "id": "georg-solti-bel-canto-course-2027",
       "title": "Georg Solti Accademia — Bel Canto Course for Singers 2027",
-      "deadline": null,
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": true,
-      "verification_timestamp": "2026-12-05T13:15:00+01:00"
-    }
-  ],
-  "published_missing_both_application_and_pdf": [],
-  "published_missing_deadline": [
-    {
-      "id": "georg-solti-bel-canto-course-2027",
-      "title": "Georg Solti Accademia — Bel Canto Course for Singers 2027",
-      "deadline": null,
+      "deadline": "2026-12-13",
       "source_url_missing": false,
       "application_url_missing": false,
       "official_pdf_missing": true,
@@ -108,13 +91,28 @@
     {
       "id": "accademia-belcanto-rodolfo-celletti-2027",
       "title": "Accademia del Belcanto “Rodolfo Celletti” — Bando di ammissione 2027",
-      "deadline": null,
+      "deadline": "2026-12-12",
       "source_url_missing": false,
       "application_url_missing": false,
       "official_pdf_missing": false,
       "verification_timestamp": "2026-12-05T13:15:00+01:00"
     }
   ],
+  "expired_but_still_published_in_file": [],
+  "published_missing_application_url": [],
+  "published_missing_official_pdf_url": [
+    {
+      "id": "georg-solti-bel-canto-course-2027",
+      "title": "Georg Solti Accademia — Bel Canto Course for Singers 2027",
+      "deadline": "2026-12-13",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2026-12-05T13:15:00+01:00"
+    }
+  ],
+  "published_missing_both_application_and_pdf": [],
+  "published_missing_deadline": [],
   "published_missing_source_url": [],
   "published_missing_verification_timestamp": [],
   "published_invalid_urls": [],
@@ -142,15 +140,6 @@
       "id": "carlofelice-choir-baritones-2026",
       "title": "Concorso per Artisti del Coro – Baritoni",
       "deadline": "2026-12-07T23:59:00+01:00",
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": false,
-      "verification_timestamp": "2026-11-23T16:20:00+01:00"
-    },
-    {
-      "id": "teatro-massimo-2-contralti-2026",
-      "title": "Selezione pubblica per 2 Contralti – Teatro Massimo 2026",
-      "deadline": "2026-12-04T12:00:00+01:00",
       "source_url_missing": false,
       "application_url_missing": false,
       "official_pdf_missing": false,
