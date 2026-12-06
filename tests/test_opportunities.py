@@ -134,7 +134,7 @@ class OpportunityDataTests(unittest.TestCase):
     def test_teatro_massimo_contralto_exam_date_conflict_is_not_silently_published(self):
         record = next(item for item in DATA["items"]
                       if item["id"] == "teatro-massimo-2-contralti-2026")
-        self.assertEqual(record["publication_status"], "published")
+        self.assertEqual(record["publication_status"], "archived")
         self.assertEqual(record["review_status"], "verified")
         self.assertNotIn("audition_start_at", record)
         self.assertIn("12月19日", record["notes"])
