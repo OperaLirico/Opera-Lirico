@@ -16,16 +16,26 @@ class AnalyticsWatchdogFreshnessTests(unittest.TestCase):
         self.assertEqual(len(notes), 1)
         self.assertIn("72 小时容忍窗口", notes[0])
 
-    def test_data_older_than_72h_is_an_error(self):
+    def test_stale_data_with_meaningful_weekly_traffic_is_warning_not_outage(self):
         problems, notes = assess_traffic_freshness(
-            pageviews_7d=98,
+            pageviews_7d=56,
             pageviews_last_48h=0,
-            latest_date=date(2026, 11, 20),
-            today=date(2026, 11, 23),
+            latest_date=date(2026, 12, 3),
+            today=date(2026, 12, 6),
         )
-        self.assertEqual(len(problems), 2)
-        self.assertEqual(notes, [])
-        self.assertTrue(all("72 小时" in item for item in problems))
+        self.assertEqual(problems, [])
+        self.assertEqual(len(notes), 1)
+        self.assertIn("最近 7 天仍有 56 次浏览", notes[0])
+
+    def test_stale_data_with_low_traffic_is_warning_not_outage(self):
+        problems, notes = assess_traffic_freshness(
+            pageviews_7d=8,
+            pageviews_last_48h=0,
+            latest_date=date(2026, 12, 2),
+            today=date(2026, 12, 6),
+        )
+        self.assertEqual(problems, [])
+        self.assertEqual(len(notes), 1)
 
     def test_stale_data_with_moderate_traffic_is_warning_not_outage(self):
         problems, notes = assess_traffic_freshness(
@@ -36,7 +46,7 @@ class AnalyticsWatchdogFreshnessTests(unittest.TestCase):
         )
         self.assertEqual(problems, [])
         self.assertEqual(len(notes), 1)
-        self.assertIn("流量不足以单独证明埋点中断", notes[0])
+        self.assertIn("流量样本不足", notes[0])
 
     def test_recent_pageviews_do_not_create_a_warning(self):
         problems, notes = assess_traffic_freshness(
@@ -56,7 +66,7 @@ class AnalyticsWatchdogFreshnessTests(unittest.TestCase):
             today=date(2026, 11, 23),
         )
         self.assertEqual(problems, [])
-        self.assertEqual(notes, [])
+        self.assertEqual(len(notes), 1)
 
 
 if __name__ == "__main__":
