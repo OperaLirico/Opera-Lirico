@@ -9900,7 +9900,60 @@
       "source_directory_urls": [
         "https://www.aiam-musica.it/soci-elenco"
       ],
-      "directory_profile_url": "https://www.aiam-musica.it/socio/transart-bz"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/transart-bz",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "https://transart.it/",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [
+              "transart"
+            ],
+            "final_url": "https://transart.it/it"
+          }
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://www.facebook.com/festivaltransart",
+        "https://www.instagram.com/festivaltransart",
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/",
+        "https://www.facebook.com/QodeInteractive/",
+        "https://twitter.com/QodeInteractive"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-06T03:19:52+01:00"
     },
     {
       "name": "Amici della Musica di Foligno",
@@ -9915,7 +9968,66 @@
       "source_directory_urls": [
         "https://www.aiam-musica.it/soci-elenco"
       ],
-      "directory_profile_url": "https://www.aiam-musica.it/socio/amici-musica-foligno"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/amici-musica-foligno",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "https://www.amicimusicafoligno.it",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": true,
+            "reason": "organization_identity_match",
+            "matched_name_tokens": [
+              "amici",
+              "foligno"
+            ],
+            "final_url": "https://amicimusicafoligno.it/home/"
+          }
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://www.facebook.com/AmiciMusicaFoligno",
+        "https://www.youtube.com/channel/UCwo-VPvXTdogmvWJkKQobOA",
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/",
+        "https://www.facebook.com/QodeInteractive/",
+        "https://twitter.com/QodeInteractive"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-06T03:19:52+01:00",
+      "official_website": "https://amicimusicafoligno.it/",
+      "official_website_evidence_url": "https://www.aiam-musica.it/socio/amici-musica-foligno",
+      "official_website_verified_at": "2026-12-06T03:19:52+01:00",
+      "official_website_verification_method": "AIAM member profile link plus organization identity match",
+      "official_website_status": "verified_from_AIAM_profile"
     },
     {
       "name": "Amici della Musica di Perugia",
@@ -9930,7 +10042,66 @@
       "source_directory_urls": [
         "https://www.aiam-musica.it/soci-elenco"
       ],
-      "directory_profile_url": "https://www.aiam-musica.it/socio/amici-musica-perugia"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/amici-musica-perugia",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "https://www.perugiamusicaclassica.com",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": true,
+            "reason": "organization_identity_match",
+            "matched_name_tokens": [
+              "amici",
+              "perugia"
+            ],
+            "final_url": "https://perugiamusicaclassica.com/"
+          }
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://www.facebook.com/PgMusicaClassica",
+        "https://www.instagram.com/perugiamusicaclassica",
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/",
+        "https://www.facebook.com/QodeInteractive/",
+        "https://twitter.com/QodeInteractive"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-06T03:19:52+01:00",
+      "official_website": "https://perugiamusicaclassica.com/",
+      "official_website_evidence_url": "https://www.aiam-musica.it/socio/amici-musica-perugia",
+      "official_website_verified_at": "2026-12-06T03:19:52+01:00",
+      "official_website_verification_method": "AIAM member profile link plus organization identity match",
+      "official_website_status": "verified_from_AIAM_profile"
     },
     {
       "name": "Fabrica Harmonica",
@@ -9945,7 +10116,71 @@
       "source_directory_urls": [
         "https://www.aiam-musica.it/soci-elenco"
       ],
-      "directory_profile_url": "https://www.aiam-musica.it/socio/fabrica-harmonica-tr"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/fabrica-harmonica-tr",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "https://www.fabricaharmonica.it",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": true,
+            "reason": "organization_identity_match",
+            "matched_name_tokens": [
+              "fabrica",
+              "harmonica"
+            ],
+            "final_url": "https://www.fabricaharmonica.it"
+          }
+        },
+        {
+          "url": "https://festivalfedericocesi.it",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://www.facebook.com/people/Fabrica-Harmonica-Associazione-Culturale-Musicale/100064748766171",
+        "https://twitter.com/fabricaharmonic",
+        "https://www.instagram.com/fabricaharmonica",
+        "https://www.youtube.com/channel/UCVDoKk-r3J2SMuegRb8xJfw",
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-06T03:19:52+01:00",
+      "official_website": "https://www.fabricaharmonica.it/",
+      "official_website_evidence_url": "https://www.aiam-musica.it/socio/fabrica-harmonica-tr",
+      "official_website_verified_at": "2026-12-06T03:19:52+01:00",
+      "official_website_verification_method": "AIAM member profile link plus organization identity match",
+      "official_website_status": "verified_from_AIAM_profile"
     },
     {
       "name": "Festival delle Nazioni",
@@ -9960,7 +10195,60 @@
         "https://www.aiam-musica.it/soci-elenco"
       ],
       "source_directory_url": "https://www.aiam-musica.it/soci-elenco",
-      "directory_profile_url": "https://www.aiam-musica.it/socio/festival-delle-nazioni-pg"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/festival-delle-nazioni-pg",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "https://www.festivalnazioni.com",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [
+              "nazioni"
+            ],
+            "final_url": "https://www.festivalnazioni.com"
+          }
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://www.facebook.com/festivaldellenazioni",
+        "https://x.com/festivalnazioni",
+        "https://www.instagram.com/festivalnazioni",
+        "https://www.youtube.com/@festivalnazioni4124",
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-06T03:19:52+01:00"
     },
     {
       "name": "Filarmonica Umbra",
@@ -9975,7 +10263,66 @@
       "source_directory_urls": [
         "https://www.aiam-musica.it/soci-elenco"
       ],
-      "directory_profile_url": "https://www.aiam-musica.it/socio/filarmonica-umbra-tr"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/filarmonica-umbra-tr",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "https://www.filarmonica-umbra.com/",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": true,
+            "reason": "organization_identity_match",
+            "matched_name_tokens": [
+              "filarmonica",
+              "umbra"
+            ],
+            "final_url": "https://www.filarmonica-umbra.com/"
+          }
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://www.facebook.com/filarmonica.umbra",
+        "https://www.instagram.com/filarmonicaumbra",
+        "https://www.youtube.com/channel/UCR9LF5RKZBQJPqLDMwphZsg",
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/",
+        "https://www.facebook.com/QodeInteractive/"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-06T03:19:52+01:00",
+      "official_website": "https://www.filarmonica-umbra.com/",
+      "official_website_evidence_url": "https://www.aiam-musica.it/socio/filarmonica-umbra-tr",
+      "official_website_verified_at": "2026-12-06T03:19:52+01:00",
+      "official_website_verification_method": "AIAM member profile link plus organization identity match",
+      "official_website_status": "verified_from_AIAM_profile"
     },
     {
       "name": "Fondazione di Partecipazione Umbria Jazz",
@@ -9990,7 +10337,67 @@
       "source_directory_urls": [
         "https://www.aiam-musica.it/soci-elenco"
       ],
-      "directory_profile_url": "https://www.aiam-musica.it/socio/umbria-jazz-pg"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/umbria-jazz-pg",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "http://www.umbriajazz.com",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": true,
+            "reason": "organization_identity_match",
+            "matched_name_tokens": [
+              "jazz",
+              "partecipazione",
+              "umbria"
+            ],
+            "final_url": "https://www.umbriajazz.it/"
+          }
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://www.facebook.com/UmbriaJazz.official",
+        "https://x.com/UmbriaJazz_OFC ",
+        "https://www.instagram.com/umbriajazzofficial",
+        "https://www.youtube.com/channel/UCS9wg1R79DIdmUiz-UbHcnA",
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-06T03:19:52+01:00",
+      "official_website": "https://www.umbriajazz.it/",
+      "official_website_evidence_url": "https://www.aiam-musica.it/socio/umbria-jazz-pg",
+      "official_website_verified_at": "2026-12-06T03:19:52+01:00",
+      "official_website_verification_method": "AIAM member profile link plus organization identity match",
+      "official_website_status": "verified_from_AIAM_profile"
     },
     {
       "name": "I Mastri Musici",
@@ -10005,7 +10412,65 @@
       "source_directory_urls": [
         "https://www.aiam-musica.it/soci-elenco"
       ],
-      "directory_profile_url": "https://www.aiam-musica.it/socio/i-mastri-musici-pg"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/i-mastri-musici-pg",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "https://www.festivalinternazionalegreenmusic.com",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [
+              "mastri"
+            ],
+            "final_url": "https://www.festivalinternazionalegreenmusic.com"
+          }
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://mastrini.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://www.facebook.com/internationalgreenmusic",
+        "https://www.instagram.com/festival_green_music",
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/",
+        "https://www.facebook.com/QodeInteractive/",
+        "https://twitter.com/QodeInteractive"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-06T03:19:52+01:00"
     },
     {
       "name": "Italian Accordion Culture",
@@ -10020,7 +10485,73 @@
       "source_directory_urls": [
         "https://www.aiam-musica.it/soci-elenco"
       ],
-      "directory_profile_url": "https://www.aiam-musica.it/socio/italian-accordion-culture-pg"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/italian-accordion-culture-pg",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [
+              "italian"
+            ],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "https://www.iac-spoleto.it",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": true,
+            "reason": "organization_identity_match",
+            "matched_name_tokens": [
+              "accordion",
+              "culture",
+              "italian"
+            ],
+            "final_url": "https://iac-spoleto.it/"
+          }
+        },
+        {
+          "url": "https://www.strumentiemusicafestival.com",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/",
+        "https://www.facebook.com/QodeInteractive/",
+        "https://twitter.com/QodeInteractive",
+        "https://www.linkedin.com/company/qode-themes/"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-06T03:19:52+01:00",
+      "official_website": "https://iac-spoleto.it/",
+      "official_website_evidence_url": "https://www.aiam-musica.it/socio/italian-accordion-culture-pg",
+      "official_website_verified_at": "2026-12-06T03:19:52+01:00",
+      "official_website_verification_method": "AIAM member profile link plus organization identity match",
+      "official_website_status": "verified_from_AIAM_profile"
     },
     {
       "name": "Sagra Musicale Umbra",
@@ -10035,7 +10566,61 @@
       "source_directory_urls": [
         "https://www.aiam-musica.it/soci-elenco"
       ],
-      "directory_profile_url": "https://www.aiam-musica.it/socio/sagra-musicale-umbra-pg"
+      "directory_profile_url": "https://www.aiam-musica.it/socio/sagra-musicale-umbra-pg",
+      "website_candidates": [
+        {
+          "url": "https://www.agisweb.it/",
+          "anchor_text": "Socio AGIS",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "organization_identity_not_found",
+            "matched_name_tokens": [],
+            "final_url": "https://www.agisweb.it/"
+          }
+        },
+        {
+          "url": "https://www.perugiamusicaclassica.com/premio-siciliani/",
+          "anchor_text": "Concorso Internazionale di Composizione Sacra «Francesco Siciliani»",
+          "discovery_basis": "member_profile_external_link",
+          "verification": {
+            "verified": false,
+            "reason": "fetch_error:HTTPError"
+          }
+        },
+        {
+          "url": "https://www.perugiamusicaclassica.com",
+          "anchor_text": "",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://www.google.com/maps/place/36+E+20th+St+6th+Floor,+New+York,+NY+10003,+%D0%A1%D1%98%D0%B5%D0%B4%D0%B8%D1%9A%D0%B5%D0%BD%D0%B5+%D0%94%D1%80%D0%B6%D0%B0%D0%B2%D0%B5/@40.7385487,-73.9908748,17z/data=!3m1!4b1!4m5!3m4!1s0x89c259a180527029:0x2b407b6a2e6f935a!8m2!3d40.7385487!4d-73.9886861",
+          "anchor_text": "36 East 20th Street, 6th Floor",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://cookiedatabase.org/tcf/purposes/",
+          "anchor_text": "Per saperne di più su questi scopi",
+          "discovery_basis": "member_profile_external_link"
+        },
+        {
+          "url": "https://qodeinteractive.com/",
+          "anchor_text": "机构联系邮箱域名",
+          "discovery_basis": "contact_email_domain"
+        }
+      ],
+      "social_profiles": [
+        "https://www.facebook.com/PgMusicaClassica",
+        "https://www.instagram.com/perugiamusicaclassica",
+        "https://g.page/aiam-musica?we",
+        "https://www.facebook.com/AIAM-Associazione-Italiana-Attivit%C3%A0-Musicali-102648518454623/",
+        "https://www.instagram.com/aiammusica",
+        "https://it.linkedin.com/pub/aiam-roma/77/119/4b4/",
+        "https://www.facebook.com/QodeInteractive/",
+        "https://twitter.com/QodeInteractive"
+      ],
+      "website_discovery_status": "scanned",
+      "website_discovered_at": "2026-12-06T03:19:52+01:00"
     },
     {
       "name": "UmbriaEnsemble",
@@ -10452,9 +11037,17 @@
       ]
     }
   ],
-  "website_discovery_next_index": 110,
-  "website_discovery_updated_at": "2026-12-05T15:20:05+01:00",
+  "website_discovery_next_index": 120,
+  "website_discovery_updated_at": "2026-12-06T03:19:52+01:00",
   "website_discovery_runs": [
+    {
+      "checked_at": "2026-12-06T03:19:52+01:00",
+      "profiles_available": 143,
+      "profiles_checked": 10,
+      "websites_verified": 6,
+      "robots_status": "loaded",
+      "errors": []
+    },
     {
       "checked_at": "2026-12-05T15:20:05+01:00",
       "profiles_available": 153,
@@ -10545,8 +11138,8 @@
     }
   ],
   "aiam_directory_refresh": {
-    "last_attempt_at": "2026-12-05T15:19:59+01:00",
-    "last_success_at": "2026-12-05T15:19:59+01:00",
+    "last_attempt_at": "2026-12-06T03:19:45+01:00",
+    "last_success_at": "2026-12-06T03:19:45+01:00",
     "status": "success",
     "parsed_members": 252,
     "error": null
