@@ -24,8 +24,8 @@ class AnalyticsWatchdogFreshnessTests(unittest.TestCase):
             today=date(2026, 12, 6),
         )
         self.assertEqual(problems, [])
-        self.assertEqual(len(notes), 2)
-        self.assertTrue(any("最近 7 天仍有 56 次浏览" in item for item in notes))
+        self.assertEqual(len(notes), 1)
+        self.assertIn("最近 7 天仍有 56 次浏览", notes[0])
 
     def test_stale_data_with_low_traffic_is_warning_not_outage(self):
         problems, notes = assess_traffic_freshness(
@@ -35,7 +35,7 @@ class AnalyticsWatchdogFreshnessTests(unittest.TestCase):
             today=date(2026, 12, 6),
         )
         self.assertEqual(problems, [])
-        self.assertEqual(len(notes), 2)
+        self.assertEqual(len(notes), 1)
 
     def test_stale_data_with_moderate_traffic_is_warning_not_outage(self):
         problems, notes = assess_traffic_freshness(
