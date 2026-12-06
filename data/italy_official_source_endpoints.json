@@ -1674,6 +1674,54 @@
       "next_check_at": "2026-12-05T23:49:49+01:00"
     },
     {
+      "domain": "belcircolo.org",
+      "official_website": "https://belcircolo.org/",
+      "source_names": [
+        "Circolo Culturale Bellunese"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "checked_at": "2026-12-06T11:56:11+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://belcircolo.org/sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://belcircolo.org/post-sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://belcircolo.org/page-sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://belcircolo.org/sitemap_index.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://belcircolo.org/post-sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://belcircolo.org/page-sitemap.xml",
+          "http_status": 200
+        }
+      ],
+      "sitemap_status": "found",
+      "rss_feeds": [],
+      "candidate_pages": [],
+      "candidate_page_lastmod": {},
+      "candidate_page_evidence": {},
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 0,
+      "check_interval_hours": 72,
+      "next_check_at": "2026-12-09T11:56:11+01:00"
+    },
+    {
       "domain": "benedettomarcello.it",
       "official_website": "https://www.benedettomarcello.it/",
       "source_names": [
@@ -2027,6 +2075,51 @@
       "candidate_page_count": 2,
       "check_interval_hours": 48,
       "next_check_at": "2026-12-07T15:21:10+01:00"
+    },
+    {
+      "domain": "centrodarte.it",
+      "official_website": "https://www.centrodarte.it/",
+      "source_names": [
+        "Centro d’Arte dell’Università di Padova"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "checked_at": "2026-12-06T11:56:11+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.centrodarte.it/sitemap_index.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.centrodarte.it/post-sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.centrodarte.it/page-sitemap.xml",
+          "http_status": 200
+        }
+      ],
+      "sitemap_status": "found",
+      "rss_feeds": [],
+      "candidate_pages": [
+        "https://www.centrodarte.it/informazioni/direzione-artistica/",
+        "https://www.centrodarte.it/news/paul-bley-e-la-trasformazione-del-jazz/"
+      ],
+      "candidate_page_lastmod": {
+        "https://www.centrodarte.it/informazioni/direzione-artistica/": "2025-02-11T10:10:28+00:00",
+        "https://www.centrodarte.it/news/paul-bley-e-la-trasformazione-del-jazz/": "2024-02-12T18:36:27+00:00"
+      },
+      "candidate_page_evidence": {
+        "https://www.centrodarte.it/informazioni/direzione-artistica/": "official_sitemap",
+        "https://www.centrodarte.it/news/paul-bley-e-la-trasformazione-del-jazz/": "official_sitemap"
+      },
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 2,
+      "check_interval_hours": 48,
+      "next_check_at": "2026-12-08T11:56:11+01:00"
     },
     {
       "domain": "comitatoamur.it",
@@ -7003,9 +7096,1241 @@
       "candidate_page_count": 80,
       "check_interval_hours": 48,
       "next_check_at": "2026-12-08T03:21:04+01:00"
+    },
+    {
+      "domain": "conservatorioperosi.it",
+      "official_website": "https://www.conservatorioperosi.it/",
+      "source_names": [
+        "Conservatorio statale di musica di Campobasso “Lorenzo Perosi”"
+      ],
+      "regions": [
+        "Molise"
+      ],
+      "checked_at": "2026-12-06T11:56:11+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.conservatorioperosi.it/sitemap.xml",
+          "http_status": 404
+        },
+        {
+          "url": "https://www.conservatorioperosi.it/sitemap_index.xml",
+          "http_status": 404
+        }
+      ],
+      "sitemap_status": "unavailable",
+      "rss_feeds": [],
+      "candidate_pages": [],
+      "candidate_page_lastmod": {},
+      "candidate_page_evidence": {},
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 0,
+      "check_interval_hours": 168,
+      "next_check_at": "2026-12-13T11:56:11+01:00"
+    },
+    {
+      "domain": "conservatorioperugia.it",
+      "official_website": "https://www.conservatorioperugia.it/",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "checked_at": "2026-12-06T11:56:11+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.conservatorioperugia.it/wp-sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.conservatorioperugia.it/wp-sitemap-posts-post-1.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.conservatorioperugia.it/wp-sitemap-posts-page-1.xml",
+          "http_status": 200
+        }
+      ],
+      "sitemap_status": "found",
+      "rss_feeds": [],
+      "candidate_pages": [
+        "https://www.conservatorioperugia.it/masterclass-seminari/",
+        "https://www.conservatorioperugia.it/risultati-esami-di-ammissione-a-a-2026-2027/",
+        "https://www.conservatorioperugia.it/domanda-di-partecipazione-alla-selezione-del-coro-di-voci-bianche-e-giovanili/",
+        "https://www.conservatorioperugia.it/domande-di-ammissione-per-stranieri-a-a-2026-2027/",
+        "https://www.conservatorioperugia.it/domande-di-ammissione-a-a-2026-2027/",
+        "https://www.conservatorioperugia.it/domande-di-ammissione-per-nuovi-corsi-a-a-2025-2026/",
+        "https://www.conservatorioperugia.it/verifica-delle-competenze-di-base-corsi-triennali-nuove-ammissioni/",
+        "https://www.conservatorioperugia.it/domande-di-ammissione-per-master-ii-livello/",
+        "https://www.conservatorioperugia.it/seminari-masterclass/",
+        "https://www.conservatorioperugia.it/servizio-del-tgr3-umbria-sullo-spettacolo-del-dipartimento-di-canto-a-spello/",
+        "https://www.conservatorioperugia.it/domande-di-iscrizione-a-a-2026-2027/",
+        "https://www.conservatorioperugia.it/graduatoria-definitiva-bando-mobilita-erasmus-per-docenza-sta-e-per-formazione-stt-a-a-2025-2026/",
+        "https://www.conservatorioperugia.it/graduatoria-definitiva-bando-mobilita-erasmus-per-studenti-sms-e-smp-a-a-2025-2026/",
+        "https://www.conservatorioperugia.it/bando-erasmus-mobilita-a-a-2025-2026-studenti-docenti-e-staff/",
+        "https://www.conservatorioperugia.it/bando-erasmus-mobilita-a-a-2024-2025-studenti-docenti-e-staff/",
+        "https://www.conservatorioperugia.it/formazione-orchestra-erasmus-e-aperta-la-call-europea-rivolta-ai-conservatori-e-istituti-musicali-per-la-formazione-del-nuovo-organico/",
+        "https://www.conservatorioperugia.it/the-of-erasmus-dallagenzia-formazione-gratuita-per-studenti-erasmus-in-collaborazione-con-garagerasmus/",
+        "https://www.conservatorioperugia.it/doppia-iscrizione-a-corsi-afam-ed-afam-universita/",
+        "https://www.conservatorioperugia.it/vincitori-concorso-san-lorenzo/"
+      ],
+      "candidate_page_lastmod": {
+        "https://www.conservatorioperugia.it/masterclass-seminari/": "2026-10-21T22:21:30+02:00",
+        "https://www.conservatorioperugia.it/risultati-esami-di-ammissione-a-a-2026-2027/": "2026-10-13T11:24:17+02:00",
+        "https://www.conservatorioperugia.it/domanda-di-partecipazione-alla-selezione-del-coro-di-voci-bianche-e-giovanili/": "2026-09-10T19:32:47+02:00",
+        "https://www.conservatorioperugia.it/domande-di-ammissione-per-stranieri-a-a-2026-2027/": "2026-07-27T11:18:22+02:00",
+        "https://www.conservatorioperugia.it/domande-di-ammissione-a-a-2026-2027/": "2026-07-07T15:33:14+02:00",
+        "https://www.conservatorioperugia.it/domande-di-ammissione-per-nuovi-corsi-a-a-2025-2026/": "2025-11-27T17:30:12+01:00",
+        "https://www.conservatorioperugia.it/verifica-delle-competenze-di-base-corsi-triennali-nuove-ammissioni/": "2024-09-26T12:03:19+02:00",
+        "https://www.conservatorioperugia.it/domande-di-ammissione-per-master-ii-livello/": "2024-01-09T10:32:59+01:00",
+        "https://www.conservatorioperugia.it/seminari-masterclass/": "2023-06-11T01:22:38+02:00",
+        "https://www.conservatorioperugia.it/servizio-del-tgr3-umbria-sullo-spettacolo-del-dipartimento-di-canto-a-spello/": "2022-11-27T16:44:56+01:00",
+        "https://www.conservatorioperugia.it/domande-di-iscrizione-a-a-2026-2027/": "2026-05-28T23:02:42+02:00",
+        "https://www.conservatorioperugia.it/graduatoria-definitiva-bando-mobilita-erasmus-per-docenza-sta-e-per-formazione-stt-a-a-2025-2026/": "2025-02-14T18:17:59+01:00",
+        "https://www.conservatorioperugia.it/graduatoria-definitiva-bando-mobilita-erasmus-per-studenti-sms-e-smp-a-a-2025-2026/": "2025-02-14T18:16:40+01:00",
+        "https://www.conservatorioperugia.it/bando-erasmus-mobilita-a-a-2025-2026-studenti-docenti-e-staff/": "2025-01-10T15:27:48+01:00",
+        "https://www.conservatorioperugia.it/bando-erasmus-mobilita-a-a-2024-2025-studenti-docenti-e-staff/": "2024-11-11T18:07:09+01:00",
+        "https://www.conservatorioperugia.it/formazione-orchestra-erasmus-e-aperta-la-call-europea-rivolta-ai-conservatori-e-istituti-musicali-per-la-formazione-del-nuovo-organico/": "2023-10-16T23:08:28+02:00",
+        "https://www.conservatorioperugia.it/the-of-erasmus-dallagenzia-formazione-gratuita-per-studenti-erasmus-in-collaborazione-con-garagerasmus/": "2023-03-15T08:57:57+01:00",
+        "https://www.conservatorioperugia.it/doppia-iscrizione-a-corsi-afam-ed-afam-universita/": "2022-11-27T16:36:40+01:00",
+        "https://www.conservatorioperugia.it/vincitori-concorso-san-lorenzo/": "2018-05-08T11:03:48+02:00"
+      },
+      "candidate_page_evidence": {
+        "https://www.conservatorioperugia.it/masterclass-seminari/": "official_sitemap",
+        "https://www.conservatorioperugia.it/risultati-esami-di-ammissione-a-a-2026-2027/": "official_sitemap",
+        "https://www.conservatorioperugia.it/domanda-di-partecipazione-alla-selezione-del-coro-di-voci-bianche-e-giovanili/": "official_sitemap",
+        "https://www.conservatorioperugia.it/domande-di-ammissione-per-stranieri-a-a-2026-2027/": "official_sitemap",
+        "https://www.conservatorioperugia.it/domande-di-ammissione-a-a-2026-2027/": "official_sitemap",
+        "https://www.conservatorioperugia.it/domande-di-ammissione-per-nuovi-corsi-a-a-2025-2026/": "official_sitemap",
+        "https://www.conservatorioperugia.it/verifica-delle-competenze-di-base-corsi-triennali-nuove-ammissioni/": "official_sitemap",
+        "https://www.conservatorioperugia.it/domande-di-ammissione-per-master-ii-livello/": "official_sitemap",
+        "https://www.conservatorioperugia.it/seminari-masterclass/": "official_sitemap",
+        "https://www.conservatorioperugia.it/servizio-del-tgr3-umbria-sullo-spettacolo-del-dipartimento-di-canto-a-spello/": "official_sitemap",
+        "https://www.conservatorioperugia.it/domande-di-iscrizione-a-a-2026-2027/": "official_sitemap",
+        "https://www.conservatorioperugia.it/graduatoria-definitiva-bando-mobilita-erasmus-per-docenza-sta-e-per-formazione-stt-a-a-2025-2026/": "official_sitemap",
+        "https://www.conservatorioperugia.it/graduatoria-definitiva-bando-mobilita-erasmus-per-studenti-sms-e-smp-a-a-2025-2026/": "official_sitemap",
+        "https://www.conservatorioperugia.it/bando-erasmus-mobilita-a-a-2025-2026-studenti-docenti-e-staff/": "official_sitemap",
+        "https://www.conservatorioperugia.it/bando-erasmus-mobilita-a-a-2024-2025-studenti-docenti-e-staff/": "official_sitemap",
+        "https://www.conservatorioperugia.it/formazione-orchestra-erasmus-e-aperta-la-call-europea-rivolta-ai-conservatori-e-istituti-musicali-per-la-formazione-del-nuovo-organico/": "official_sitemap",
+        "https://www.conservatorioperugia.it/the-of-erasmus-dallagenzia-formazione-gratuita-per-studenti-erasmus-in-collaborazione-con-garagerasmus/": "official_sitemap",
+        "https://www.conservatorioperugia.it/doppia-iscrizione-a-corsi-afam-ed-afam-universita/": "official_sitemap",
+        "https://www.conservatorioperugia.it/vincitori-concorso-san-lorenzo/": "official_sitemap"
+      },
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 19,
+      "check_interval_hours": 48,
+      "next_check_at": "2026-12-08T11:56:11+01:00"
+    },
+    {
+      "domain": "conservatoriopescara.it",
+      "official_website": "https://www.conservatoriopescara.it/",
+      "source_names": [
+        "Conservatorio statale di musica di Pescara “Luisa d’Annunzio”"
+      ],
+      "regions": [
+        "Abruzzo"
+      ],
+      "checked_at": "2026-12-06T11:56:11+01:00",
+      "scan_status": "error",
+      "errors": [
+        "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.conservatoriopescara.it'. (_ssl.c:1011)>"
+      ],
+      "candidate_pages": [],
+      "rss_feeds": [],
+      "sitemaps_checked": [],
+      "check_interval_hours": 24,
+      "next_check_at": "2026-12-07T11:56:11+01:00"
+    },
+    {
+      "domain": "conservatoriopollini.it",
+      "official_website": "https://www.conservatoriopollini.it/",
+      "source_names": [
+        "Conservatorio statale di musica di Padova “Cesare Pollini”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "checked_at": "2026-12-06T11:56:11+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.conservatoriopollini.it/sitemap.xml",
+          "http_status": 500
+        }
+      ],
+      "sitemap_status": "unavailable",
+      "rss_feeds": [],
+      "candidate_pages": [],
+      "candidate_page_lastmod": {},
+      "candidate_page_evidence": {},
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 0,
+      "check_interval_hours": 168,
+      "next_check_at": "2026-12-13T11:56:11+01:00"
     }
   ],
   "items": [
+    {
+      "url": "https://www.centrodarte.it/informazioni/direzione-artistica/",
+      "source_domain": "centrodarte.it",
+      "source_names": [
+        "Centro d’Arte dell’Università di Padova"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2025-02-11T10:10:28+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.centrodarte.it/news/paul-bley-e-la-trasformazione-del-jazz/",
+      "source_domain": "centrodarte.it",
+      "source_names": [
+        "Centro d’Arte dell’Università di Padova"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2024-02-12T18:36:27+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioperugia.it/masterclass-seminari/",
+      "source_domain": "conservatorioperugia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2026-10-21T22:21:30+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioperugia.it/risultati-esami-di-ammissione-a-a-2026-2027/",
+      "source_domain": "conservatorioperugia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2026-10-13T11:24:17+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioperugia.it/domanda-di-partecipazione-alla-selezione-del-coro-di-voci-bianche-e-giovanili/",
+      "source_domain": "conservatorioperugia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2026-09-10T19:32:47+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioperugia.it/domande-di-ammissione-per-stranieri-a-a-2026-2027/",
+      "source_domain": "conservatorioperugia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2026-07-27T11:18:22+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioperugia.it/domande-di-ammissione-a-a-2026-2027/",
+      "source_domain": "conservatorioperugia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2026-07-07T15:33:14+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioperugia.it/domande-di-ammissione-per-nuovi-corsi-a-a-2025-2026/",
+      "source_domain": "conservatorioperugia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2025-11-27T17:30:12+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioperugia.it/verifica-delle-competenze-di-base-corsi-triennali-nuove-ammissioni/",
+      "source_domain": "conservatorioperugia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2024-09-26T12:03:19+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioperugia.it/domande-di-ammissione-per-master-ii-livello/",
+      "source_domain": "conservatorioperugia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2024-01-09T10:32:59+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioperugia.it/seminari-masterclass/",
+      "source_domain": "conservatorioperugia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2023-06-11T01:22:38+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioperugia.it/servizio-del-tgr3-umbria-sullo-spettacolo-del-dipartimento-di-canto-a-spello/",
+      "source_domain": "conservatorioperugia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2022-11-27T16:44:56+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioperugia.it/domande-di-iscrizione-a-a-2026-2027/",
+      "source_domain": "conservatorioperugia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2026-05-28T23:02:42+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioperugia.it/graduatoria-definitiva-bando-mobilita-erasmus-per-docenza-sta-e-per-formazione-stt-a-a-2025-2026/",
+      "source_domain": "conservatorioperugia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2025-02-14T18:17:59+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioperugia.it/graduatoria-definitiva-bando-mobilita-erasmus-per-studenti-sms-e-smp-a-a-2025-2026/",
+      "source_domain": "conservatorioperugia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2025-02-14T18:16:40+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioperugia.it/bando-erasmus-mobilita-a-a-2025-2026-studenti-docenti-e-staff/",
+      "source_domain": "conservatorioperugia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2025-01-10T15:27:48+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioperugia.it/bando-erasmus-mobilita-a-a-2024-2025-studenti-docenti-e-staff/",
+      "source_domain": "conservatorioperugia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2024-11-11T18:07:09+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioperugia.it/formazione-orchestra-erasmus-e-aperta-la-call-europea-rivolta-ai-conservatori-e-istituti-musicali-per-la-formazione-del-nuovo-organico/",
+      "source_domain": "conservatorioperugia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2023-10-16T23:08:28+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioperugia.it/the-of-erasmus-dallagenzia-formazione-gratuita-per-studenti-erasmus-in-collaborazione-con-garagerasmus/",
+      "source_domain": "conservatorioperugia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2023-03-15T08:57:57+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioperugia.it/doppia-iscrizione-a-corsi-afam-ed-afam-universita/",
+      "source_domain": "conservatorioperugia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2022-11-27T16:36:40+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioperugia.it/vincitori-concorso-san-lorenzo/",
+      "source_domain": "conservatorioperugia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Perugia “Francesco Morlacchi”"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T11:56:11+01:00",
+      "last_seen_at": "2026-12-06T11:56:11+01:00",
+      "sitemap_lastmod": "2018-05-08T11:03:48+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://amicimusicafoligno.it/documenti/statuto.pdf",
+      "source_domain": "amicimusicafoligno.it",
+      "source_names": [
+        "Amici della Musica di Foligno"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.amicimusicafoligno.it/documenti/rassegna-stampa.pdf",
+      "source_domain": "amicimusicafoligno.it",
+      "source_names": [
+        "Amici della Musica di Foligno"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/11/Graduatoria-definitiva-AFAM048-signed.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/11/DECRETO-GRADUATORIA-PROVVISORIA-AFAM048-signed.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/11/DECRETO-GRADUATORIA-DEFINITIVA-AFAM031-signed.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/11/AFAM031-Decreto-Graduatoria-provvisoria_signed.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/10/6376_signed.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/09/6161_signed.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/08/5187.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/07/VERBALE-N.9-E-GRADUATORIA-PROVVISORIA-BANDO-T.D.-DIREZIONE-DORCHESTRA.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/07/GRADUATORIA-DEFINITIVA-T.D.-BATTERIA-E-PERCUSSIONI-JAZZ_signed.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/05/Graduatoria-definitiva-Viggiano-chitarra-signed-2.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/05/DECRETO-GRADUATORIA-DEFINITIVA-BANDO-COMPOSIZIONE-MUSICALE-ELETTROACUSTICA-E-MULTIMEDIALE-signed-2.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/05/DECRETO-GRADUATORIA-PROVVISORIA-BANDO-COMPOSIZIONE-MUSICALE-ELETTROACUSTICA-E-MULTIMEDIALE-signed.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/04/1prova_comp.musicale_elettroacustica.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/04/DECRETO-GRADUATORIA-DEFINITIVA-BANDO-T.D.-CHITARRA.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/03/Verbale-e-graduatoria-Provvisoria-FLAUTO.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/03/VERBALE-N.3-E-GRADUATORIA-PROVVISORIA-BANDO-T.D.-CHITARRA-3-5.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/03/Errata-corrige-e-nuovo-decreto-graduatoria-definitiva-Chitarra-jazz.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/03/Errata-corrige-per-errore-materiale-DECRETO-E-GRADUATORIA-DEFINITIVA-CHITARRA-JAZZ_signed.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/03/DECRETO-GRADUATORIA-DEFINTIVA-BANDO-T.D.-ACCOMPAGNAMENTO-PIANISTICO_signed.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/03/DECRETO-GRADUATORIA-DEFINITIVA-BANDO-T.D.-CHITARRA-JAZZ_signed.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2025/10/avviso-Preiscrizioni-30-cfu-ex-Art13.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2025/06/AA.24-25-Bando-N.1139-del-6-06-2025-Incarichi-insegnamenti-PF60cfu-cfa.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2025/06/allegato-Bando1139-del-6-06-2025-Incarichi-insegnamenti-PF60cfu-cfa.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2025/04/Nota-prot_2967_Reiscrizione-2025-2026.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2025/04/liberatoria_audio_video.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2025/04/Graduatoria-Provvisoria-Esperti-Esterni-Strumentisti-Aggiunti.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/7368_001-1.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/7160.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/7092-1.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/6945.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/7067.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/PIANOFORTE-GRADUATORIA-DEFINITIVA.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/5710.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/Graduatoria-provvisoria-Pianoforte.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/5614.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/GRADUATORIA-DEFINITIVA-CHITARRA.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/3909_001.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/Graduatoria-provvisoria-pratica-e-lettura-pianistica-COTP03-1.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/GRADUATORIA-PROVVISORIA-CHITARRA.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/6125-2.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/2791.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/2648-1.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/2355.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/2169.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/2166.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2025/05/3007.pdf",
+      "source_domain": "conservatoriomatera.it",
+      "source_names": [
+        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-06T03:21:49+01:00",
+      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
     {
       "url": "https://www.conservatoriolecce.it/bando-adisu-benefici-e-servizi-anno-accademico-2025-26-importi-aggiornati/",
       "source_domain": "conservatoriolecce.it",
@@ -45767,37 +47092,7 @@
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://amicimusicafoligno.it/documenti/statuto.pdf",
-      "source_domain": "amicimusicafoligno.it",
-      "source_names": [
-        "Amici della Musica di Foligno"
-      ],
-      "regions": [
-        "Umbria"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.amicimusicafoligno.it/documenti/rassegna-stampa.pdf",
-      "source_domain": "amicimusicafoligno.it",
-      "source_names": [
-        "Amici della Musica di Foligno"
-      ],
-      "regions": [
-        "Umbria"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/11/Graduatoria-definitiva-AFAM048-signed.pdf",
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2023/06/Calendario-concorsi-di-ammissione-2023-2024-1.pdf",
       "source_domain": "conservatoriomatera.it",
       "source_names": [
         "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
@@ -45805,14 +47100,14 @@
       "regions": [
         "Basilicata"
       ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "first_discovered_at": "2026-12-06T11:56:46+01:00",
+      "last_seen_at": "2026-12-06T11:56:46+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/11/DECRETO-GRADUATORIA-PROVVISORIA-AFAM048-signed.pdf",
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2022/09/Scheda-iscrizione-master-1.pdf",
       "source_domain": "conservatoriomatera.it",
       "source_names": [
         "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
@@ -45820,14 +47115,14 @@
       "regions": [
         "Basilicata"
       ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "first_discovered_at": "2026-12-06T11:56:46+01:00",
+      "last_seen_at": "2026-12-06T11:56:46+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/11/DECRETO-GRADUATORIA-DEFINITIVA-AFAM031-signed.pdf",
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2023/10/scheda-iscrizione-deidda.pdf",
       "source_domain": "conservatoriomatera.it",
       "source_names": [
         "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
@@ -45835,14 +47130,14 @@
       "regions": [
         "Basilicata"
       ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "first_discovered_at": "2026-12-06T11:56:46+01:00",
+      "last_seen_at": "2026-12-06T11:56:46+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/11/AFAM031-Decreto-Graduatoria-provvisoria_signed.pdf",
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2023/09/modulo_iscrizione.pdf",
       "source_domain": "conservatoriomatera.it",
       "source_names": [
         "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
@@ -45850,14 +47145,14 @@
       "regions": [
         "Basilicata"
       ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "first_discovered_at": "2026-12-06T11:56:46+01:00",
+      "last_seen_at": "2026-12-06T11:56:46+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/10/6376_signed.pdf",
+      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2023/12/iscrizione_master_samale.pdf",
       "source_domain": "conservatoriomatera.it",
       "source_names": [
         "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
@@ -45865,14 +47160,14 @@
       "regions": [
         "Basilicata"
       ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
+      "first_discovered_at": "2026-12-06T11:56:46+01:00",
+      "last_seen_at": "2026-12-06T11:56:46+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/09/6161_signed.pdf",
+      "url": "https://www.conservatoriomatera.it/masterclass-di-basso-elettrico/#social-share",
       "source_domain": "conservatoriomatera.it",
       "source_names": [
         "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
@@ -45880,14 +47175,15 @@
       "regions": [
         "Basilicata"
       ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
+      "first_discovered_at": "2026-12-06T11:56:46+01:00",
+      "last_seen_at": "2026-12-06T11:56:46+01:00",
+      "anchor_text": "Condividi Condividi",
+      "evidence_type": "official_related_announcement_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/08/5187.pdf",
+      "url": "https://www.conservatoriomatera.it/masterclass-di-contrabbasso-con-david-desimpelaere/#social-share",
       "source_domain": "conservatoriomatera.it",
       "source_names": [
         "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
@@ -45895,599 +47191,36 @@
       "regions": [
         "Basilicata"
       ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/07/VERBALE-N.9-E-GRADUATORIA-PROVVISORIA-BANDO-T.D.-DIREZIONE-DORCHESTRA.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/07/GRADUATORIA-DEFINITIVA-T.D.-BATTERIA-E-PERCUSSIONI-JAZZ_signed.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/05/Graduatoria-definitiva-Viggiano-chitarra-signed-2.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/05/DECRETO-GRADUATORIA-DEFINITIVA-BANDO-COMPOSIZIONE-MUSICALE-ELETTROACUSTICA-E-MULTIMEDIALE-signed-2.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/05/DECRETO-GRADUATORIA-PROVVISORIA-BANDO-COMPOSIZIONE-MUSICALE-ELETTROACUSTICA-E-MULTIMEDIALE-signed.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/04/1prova_comp.musicale_elettroacustica.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/04/DECRETO-GRADUATORIA-DEFINITIVA-BANDO-T.D.-CHITARRA.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/03/Verbale-e-graduatoria-Provvisoria-FLAUTO.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/03/VERBALE-N.3-E-GRADUATORIA-PROVVISORIA-BANDO-T.D.-CHITARRA-3-5.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/03/Errata-corrige-e-nuovo-decreto-graduatoria-definitiva-Chitarra-jazz.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/03/Errata-corrige-per-errore-materiale-DECRETO-E-GRADUATORIA-DEFINITIVA-CHITARRA-JAZZ_signed.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/03/DECRETO-GRADUATORIA-DEFINTIVA-BANDO-T.D.-ACCOMPAGNAMENTO-PIANISTICO_signed.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/03/DECRETO-GRADUATORIA-DEFINITIVA-BANDO-T.D.-CHITARRA-JAZZ_signed.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2025/10/avviso-Preiscrizioni-30-cfu-ex-Art13.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2025/06/AA.24-25-Bando-N.1139-del-6-06-2025-Incarichi-insegnamenti-PF60cfu-cfa.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2025/06/allegato-Bando1139-del-6-06-2025-Incarichi-insegnamenti-PF60cfu-cfa.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2025/04/Nota-prot_2967_Reiscrizione-2025-2026.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2025/04/liberatoria_audio_video.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2025/04/Graduatoria-Provvisoria-Esperti-Esterni-Strumentisti-Aggiunti.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/7368_001-1.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/7160.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/7092-1.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/6945.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/7067.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/PIANOFORTE-GRADUATORIA-DEFINITIVA.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/5710.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/Graduatoria-provvisoria-Pianoforte.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/5614.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/GRADUATORIA-DEFINITIVA-CHITARRA.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/3909_001.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/Graduatoria-provvisoria-pratica-e-lettura-pianistica-COTP03-1.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/GRADUATORIA-PROVVISORIA-CHITARRA.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/6125-2.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/2791.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/2648-1.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/2355.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/2169.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2024/02/2166.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomatera.it/wp-content/uploads/2025/05/3007.pdf",
-      "source_domain": "conservatoriomatera.it",
-      "source_names": [
-        "Conservatorio statale di musica di Matera “Egidio Romualdo Duni”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-06T03:21:49+01:00",
-      "last_seen_at": "2026-12-06T03:21:49+01:00",
-      "evidence_type": "official_page_pdf_link",
+      "first_discovered_at": "2026-12-06T11:56:46+01:00",
+      "last_seen_at": "2026-12-06T11:56:46+01:00",
+      "anchor_text": "Condividi Condividi",
+      "evidence_type": "official_related_announcement_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     }
   ],
   "runs": [
+    {
+      "started_at": "2026-12-06T11:56:11+01:00",
+      "sources_available": 164,
+      "due_sources_available": 136,
+      "sources_checked": 6,
+      "domains_checked": [
+        "belcircolo.org",
+        "centrodarte.it",
+        "conservatorioperosi.it",
+        "conservatorioperugia.it",
+        "conservatoriopescara.it",
+        "conservatoriopollini.it"
+      ],
+      "sitemaps_found": 3,
+      "rss_feeds_found": 0,
+      "candidate_pages_seen": 21,
+      "errors": [
+        "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.conservatoriopescara.it'. (_ssl.c:1011)>"
+      ],
+      "blocked_or_unavailable": 1
+    },
     {
       "started_at": "2026-12-06T03:21:04+01:00",
       "sources_available": 156,
@@ -46876,7 +47609,7 @@
       "blocked_or_unavailable": 0
     }
   ],
-  "updated_at": "2026-12-06T03:23:04+01:00",
-  "source_count": 156,
-  "next_source_index": 102
+  "updated_at": "2026-12-06T11:58:10+01:00",
+  "source_count": 164,
+  "next_source_index": 108
 }
