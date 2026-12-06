@@ -152,9 +152,9 @@ class OfficialPageExtractionTests(unittest.TestCase):
 
     def test_rotation_cursor_advances_only_for_general_queue_pages(self):
         selected = [
-            {"url": "https://example.it/files/bando.pdf", "evidence_type": "official_page_pdf_link"},
-            {"url": "https://example.it/audizioni-canto-2027"},
-            {"url": "https://example.it/news/general"},
+            {"url": "https://example.it/files/bando.pdf", "_selected_as_priority": True},
+            {"url": "https://example.it/audizioni-canto-2027", "_selected_as_priority": True},
+            {"url": "https://example.it/news/general", "_selected_as_priority": False},
         ]
         self.assertEqual(rotating_batch_advance(selected), 1)
 
