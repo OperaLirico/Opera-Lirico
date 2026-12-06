@@ -371,6 +371,23 @@ HIGH_VALUE_PAGE_RE = re.compile(
     re.I,
 )
 
+def is_priority_candidate(row: dict) -> bool:
+    url = row.get("url", "")
+    is_pdf = row.get("evidence_type") == "official_page_pdf_link" or bool(PDF_CANDIDATE_RE.search(url))
+    return is_pdf or (
+        not is_pdf
+        and (
+            row.get("evidence_type") == "official_related_announcement_link"
+            or bool(HIGH_VALUE_PAGE_RE.search(url))
+        )
+    )
+
+
+def rotating_batch_advance(selected: list[dict]) -> int:
+    """Advance the cursor only by pages taken from the rotating general queue."""
+    return sum(1 for row in selected if not is_priority_candidate(row))
+
+
 
 def select_page_batch(
     items: list[dict],
@@ -401,10 +418,10 @@ def select_page_batch(
         row for row in items
         if row.get("url") not in reviewed_urls
         and row.get("url") not in selected_urls
-        and not PDF_CANDIDATE_RE.search(row.get("url", ""))
-        and (
-            row.get("evidence_type") == "official_related_announcement_link"
-            or HIGH_VALUE_PAGE_RE.search(row.get("url", ""))
+        and is_priority_candidate(row)
+        and not (
+            row.get("evidence_type") == "official_page_pdf_link"
+            or PDF_CANDIDATE_RE.search(row.get("url", ""))
         )
     ]
     high_value.sort(key=recency, reverse=True)
@@ -595,7 +612,7 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
         "extractor_version": EXTRACTOR_VERSION,
         "updated_at": now_iso(),
         "candidate_pages_available": len(candidates),
-        "next_page_index": (start + len(selected)) % max(1, len(candidates)),
+        "next_page_index": (start + rotating_batch_advance(selected)) % max(1, len(candidates)),
         "pages": merged,
     })
     data["runs"] = ([run] + data.get("runs", []))[:90]
