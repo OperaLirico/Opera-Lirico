@@ -43,6 +43,17 @@ class OpportunityQualityObservabilityTests(unittest.TestCase):
             "official_pdf_url": None,
         }]), [])
 
+    def test_date_only_deadline_remains_open_through_rome_calendar_day(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+
+        now = datetime(2026, 12, 6, 16, 30, tzinfo=ZoneInfo("Europe/Rome"))
+        self.assertTrue(audit.deadline_is_open({"application_deadline_date": "2026-12-06"}, now))
+        self.assertFalse(audit.deadline_is_open({"application_deadline_date": "2026-12-05"}, now))
+        self.assertTrue(audit.deadline_is_within({"application_deadline_date": "2026-12-13"}, now, 7))
+        self.assertFalse(audit.deadline_is_expired({"application_deadline_date": "2026-12-06"}, now))
+        self.assertTrue(audit.deadline_is_expired({"application_deadline_date": "2026-12-05"}, now))
+
     def test_non_string_datetime_is_rejected_safely(self):
         self.assertIsNone(audit.parse_dt(12345))
         self.assertIsNone(audit.parse_dt("not-a-date"))

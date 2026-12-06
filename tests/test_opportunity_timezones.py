@@ -1,6 +1,6 @@
 import json
 import unittest
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -16,6 +16,15 @@ DATE_FIELDS = (
 
 
 class OpportunityRomeTimezoneTests(unittest.TestCase):
+    def test_date_only_deadlines_are_calendar_dates_not_fabricated_datetimes(self):
+        for item in DATA.get("items", []):
+            value = item.get("application_deadline_date")
+            if not value:
+                continue
+            with self.subTest(opportunity=item.get("id")):
+                self.assertEqual(date.fromisoformat(value).isoformat(), value)
+                self.assertFalse(item.get("application_deadline_at"))
+
     def test_all_recorded_datetimes_use_the_europe_rome_offset(self):
         for item in DATA.get("items", []):
             for field in DATE_FIELDS:
