@@ -356,6 +356,14 @@ def extraction_start_index(data: dict) -> int:
     return int(data.get("next_page_index", 0) or 0)
 
 
+def is_currently_reviewed(row: dict) -> bool:
+    """Only skip pages successfully fetched or explicitly disallowed by robots."""
+    return (
+        int(row.get("extractor_version", 0) or 0) >= EXTRACTOR_VERSION
+        and row.get("fetch_status") in {"ok", "blocked_by_robots"}
+    )
+
+
 PDF_CANDIDATE_RE = re.compile(r"\.pdf(?:$|[?#])", re.I)
 HIGH_VALUE_PAGE_RE = re.compile(
     r"audizion|audition|casting|master.?class|canto|cantant|opera.?studio|"
@@ -458,7 +466,7 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
         reviewed_urls={
             row.get("url", "")
             for row in data.get("pages", [])
-            if int(row.get("extractor_version", 0) or 0) >= EXTRACTOR_VERSION
+            if is_currently_reviewed(row)
         },
     )
     sources = {row["domain"]: row for row in endpoint_doc.get("sources", [])}
@@ -478,7 +486,8 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
                 "url": candidate["url"], "source_domain": domain,
                 "regions": candidate.get("regions", []), "source_names": candidate.get("source_names", []),
                 "extracted_at": extracted_at, "last_seen_at": extracted_at,
-                "fetch_status": "blocked_or_robots_unavailable", "robots_status": robot_status,
+                "fetch_status": "robots_unavailable" if robot is None else "blocked_by_robots",
+                "robots_status": robot_status,
                 "extractor_version": EXTRACTOR_VERSION,
                 "classification": "not_reviewed", "review_status": "pending_source_verification",
                 "publication_status": "not_publishable",
