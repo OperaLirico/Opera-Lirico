@@ -162,6 +162,11 @@
         "unknown"
       ],
       "description": "Rights review state; unknown images must not be copied or republished."
+    },
+    "application_deadline_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Calendar date only when the organiser publishes a deadline date but no exact time."
     }
   },
   "allOf": [
