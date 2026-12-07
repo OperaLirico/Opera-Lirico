@@ -120,6 +120,8 @@ def save_confirmation(account_id, namespace_id, token, key, review):
         token, method="PUT", payload=review,
     )
 
+RECEIPTS_PATH = ROOT / ".github" / "audits" / "confirmed-masterclass-publication-receipts.json"
+
 def main():
     account_id = os.environ.get("CF_ACCOUNT_ID", "")
     token = os.environ.get("CF_WORKERS_DEPLOY_TOKEN", "")
@@ -127,36 +129,65 @@ def main():
     if not all((account_id, token, namespace_id)):
         print("Missing Cloudflare account, token or KV namespace ID.", file=sys.stderr)
         return 2
+
+    if "--mark-published" in sys.argv:
+        if not RECEIPTS_PATH.exists():
+            print("No publication receipts to finalize.")
+            return 0
+        receipts = load_json(RECEIPTS_PATH).get("items", [])
+        for receipt in receipts:
+            review = dict(receipt.get("review") or {})
+            review.update({
+                "status": "published",
+                "published_at": now_iso(),
+                "published_record_id": str(receipt.get("record_id") or ""),
+            })
+            save_confirmation(account_id, namespace_id, token, str(receipt["key"]), review)
+        RECEIPTS_PATH.unlink(missing_ok=True)
+        print(f"Marked {len(receipts)} confirmed masterclass review(s) as published.")
+        return 0
+
     candidates = load_json(CANDIDATES_PATH).get("items", [])
     by_id = {str(item.get("candidate_id")): item for item in candidates}
     published = load_json(PUBLISHED_PATH)
     items = published.get("items", [])
-    existing_urls = {canonical_url(item.get("source_url", "")) for item in items if item.get("source_url")}
+    existing_by_url = {
+        canonical_url(item.get("source_url", "")): item
+        for item in items if item.get("source_url")
+    }
     confirmations = list_confirmations(account_id, namespace_id, token)
-    added = completed = skipped = 0
+    receipts, added, skipped = [], 0, 0
+
     for key, review in confirmations:
         candidate = by_id.get(str(review.get("candidate_id") or ""))
         if not candidate or not is_official_candidate(candidate):
             skipped += 1
             continue
         url = canonical_url(candidate.get("source_url", ""))
-        if url not in existing_urls:
+        existing = existing_by_url.get(url)
+        if existing:
+            record_id = str(existing.get("id") or "")
+        else:
             record = build_public_record(candidate, review)
             if not record:
                 skipped += 1
                 continue
             items.append(record)
-            existing_urls.add(url)
+            existing_by_url[url] = record
+            record_id = record["id"]
             added += 1
-        review = {**review, "status": "published", "published_at": now_iso(),
-                  "published_record_id": f"confirmed-masterclass-{str(candidate['candidate_id']).lower()}"}
-        save_confirmation(account_id, namespace_id, token, key, review)
-        completed += 1
+        receipts.append({"key": key, "review": review, "record_id": record_id})
+
     if added:
         published["items"] = items
         published["updated_at"] = now_iso()
         PUBLISHED_PATH.write_text(json.dumps(published, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"confirmed={len(confirmations)} published_new={added} completed={completed} skipped={skipped}")
+    RECEIPTS_PATH.parent.mkdir(parents=True, exist_ok=True)
+    RECEIPTS_PATH.write_text(
+        json.dumps({"items": receipts}, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(f"confirmed={len(confirmations)} published_new={added} ready_to_finalize={len(receipts)} skipped={skipped}")
     return 0
 
 if __name__ == "__main__":
