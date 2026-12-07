@@ -138,6 +138,18 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertIn("o.officialPdfUrl", APP)
         self.assertIn("下载官方简章 PDF", APP)
 
+    def test_carlo_felice_2027_academy_is_one_consolidated_record(self):
+        records = [item for item in DATA["items"]
+                   if item.get("application_url") == "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-accademia-alto-perfezionamento-per-cantanti-lirici-e-pianisti-accompagnatori-2027/"
+                   and item.get("opportunity_type") == "young_artist"]
+        self.assertEqual(len(records), 1)
+        record = records[0]
+        self.assertEqual(record["id"], "carlofelice-academy-2027")
+        self.assertEqual(record["audition_start_at"], "2027-01-10T00:00:00+01:00")
+        self.assertEqual(record["audition_end_at"], "2027-01-11T23:59:00+01:00")
+        self.assertIn("至少录取10名歌唱家", record["eligibility_summary"])
+        self.assertIn("全日制", record["eligibility_summary"])
+
     def test_spoleto_81st_competition_uses_official_age_fee_deadline_and_dates(self):
         record = next(item for item in DATA["items"]
                       if item["id"] == "spoleto-81st-international-singing-competition-2027")
