@@ -1,0 +1,84 @@
+name: Publish confirmed masterclasses
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish-confirmed-masterclasses
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out latest main
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - name: Locate private review storage
+        id: kv
+        env:
+          CF_ACCOUNT_ID: \${{ secrets.CF_ACCOUNT_ID }}
+          CF_WORKERS_DEPLOY_TOKEN: \${{ secrets.CF_WORKERS_DEPLOY_TOKEN }}
+        run: |
+          set -euo pipefail
+          API="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/storage/kv/namespaces"
+          curl -fsS -H "Authorization: Bearer $CF_WORKERS_DEPLOY_TOKEN" "$API" > /tmp/kv-namespaces.json
+          jq -e '.success == true' /tmp/kv-namespaces.json >/dev/null
+          KV_ID="$(jq -r '.result[] | select(.title == "opera-lirico-content-drafts") | .id' /tmp/kv-namespaces.json | head -n1)"
+          if [ -z "$KV_ID" ]; then
+            echo "::error::Private review storage namespace not found."
+            exit 1
+          fi
+          echo "namespace_id=$KV_ID" >> "$GITHUB_OUTPUT"
+      - name: Publish confirmed records
+        env:
+          CF_ACCOUNT_ID: \${{ secrets.CF_ACCOUNT_ID }}
+          CF_WORKERS_DEPLOY_TOKEN: \${{ secrets.CF_WORKERS_DEPLOY_TOKEN }}
+          KV_NAMESPACE_ID: \${{ steps.kv.outputs.namespace_id }}
+        run: python publish_confirmed_masterclasses.py
+      - name: Run publication tests
+        run: |
+          python -m unittest tests.test_masterclass_review_evidence -v
+          python -m unittest tests.test_masterclass_review_state -v
+          python -m unittest tests.test_confirmed_masterclass_publication -v
+      - name: Commit public masterclass updates
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/masterclasses.json
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No newly confirmed masterclasses to publish."
+          else
+            git commit -m "Publish masterclasses confirmed in operations dashboard"
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Configure GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      - name: Upload website
+        if: steps.commit.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: .
+      - name: Deploy website
+        if: steps.commit.outputs.changed == 'true'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
