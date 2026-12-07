@@ -15,6 +15,31 @@ class MasterclassUnderlineTests(unittest.TestCase):
         self.assertIn('const eventEnd=x.end_at||x.start_at', PAGE)
         self.assertIn('eventNotPast', PAGE)
 
+    def test_date_only_application_deadlines_are_displayed_and_filtered_by_rome_date(self):
+        self.assertIn('x.application_deadline_date?fmt(x.application_deadline_date)', PAGE)
+        self.assertIn('x.application_deadline_date>=romeToday', PAGE)
+        self.assertIn('function romeTodayDate', (ROOT / "app.js").read_text(encoding="utf-8"))
+        self.assertIn('item.application_deadline_date>=romeTodayDate()', (ROOT / "app.js").read_text(encoding="utf-8"))
+        import json
+        schema = json.loads((ROOT / "data" / "masterclass.schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(schema["properties"]["application_deadline_date"]["format"], "date")
+
+    def test_new_official_italian_masterclasses_are_in_public_data(self):
+        import json
+        data = json.loads((ROOT / "data" / "masterclasses.json").read_text(encoding="utf-8"))
+        by_id = {item["id"]: item for item in data["items"]}
+        for item_id, deadline in (
+            ("accademia-opera-italiana-winter-masterclass-2027", "2026-12-21"),
+            ("accademia-lirica-osimo-masterclasses-2026-27", "2027-01-07"),
+        ):
+            with self.subTest(item=item_id):
+                item = by_id[item_id]
+                self.assertEqual(item["publisher_status"], "official")
+                self.assertEqual(item["review_status"], "verified")
+                self.assertEqual(item["publication_status"], "published")
+                self.assertEqual(item["application_deadline_date"], deadline)
+                self.assertTrue(item["evidence"])
+
     def test_all_masterclass_page_text_and_link_states_disable_underlines(self):
         self.assertIn('.master-page,.master-page *', PAGE)
         self.assertIn('-webkit-text-decoration:none!important', PAGE)
