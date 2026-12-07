@@ -179,13 +179,14 @@ body.master-page .master-link:not(.master-link-primary):hover{background:#642d3d
 const esc=s=>String(s??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=s=>{try{const u=new URL(String(s||""));return ["https:","http:"].includes(u.protocol)?u.href:"";}catch{return "";}};
 const fmt=s=>{if(!s)return "";const d=new Date(s);return Number.isNaN(d.getTime())?"":new Intl.DateTimeFormat("zh-CN",{timeZone:"Europe/Rome",year:"numeric",month:"long",day:"numeric"}).format(d)};
+const romeTodayDate=()=>{const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const values=Object.fromEntries(parts.filter(part=>part.type!=="literal").map(part=>[part.type,part.value]));return values.year+"-"+values.month+"-"+values.day};
 const teacherLabel=s=>String(s||"").split(";").map(v=>v.trim()).filter(Boolean).map(v=>v.replace(/^accompagnamento pianistico\s*:\s*/i,"钢琴合作：").replace(/^pianista e concertatore\s*:\s*/i,"钢琴合作与音乐指导：")).join("；");
 const formatLocation=s=>String(s||"").replace(/\b\d{5}\b\s*/g,"").replace(/\b(Via|Viale|Piazza|Piazzale|Corso|Largo|Strada|Vicolo|Rue|Street|Avenue)\s+([^,]+?)\s+\d+[A-Za-z]?(?=,|$)/gi,"$1 $2").replace(/\s*,\s*,/g,",").replace(/\s{2,}/g," ").replace(/^,\s*|,\s*$/g,"").trim();
 function renderCard(x){
  const dateLabel=x.date_label_zh||(fmt(x.start_at)+(x.end_at?" — "+fmt(x.end_at):""))||"具体日期待公布";
  const source=safeUrl(x.source_url),apply=safeUrl(x.application_url);
  const initials=String(x.source_name||"OL").split(/\s+/).filter(Boolean).slice(0,2).map(v=>v[0]).join("").toUpperCase();
- const deadline=x.application_deadline_at?fmt(x.application_deadline_at):"";
+ const deadline=x.application_deadline_at?fmt(x.application_deadline_at):(x.application_deadline_date?fmt(x.application_deadline_date):"");
  const teacher=teacherLabel(x.teacher);
  const facts=[
   teacher?["导师",teacher]:null,
@@ -206,8 +207,8 @@ async function init(){
  const root=document.getElementById("masterCards");
  try{
   const r=await fetch("data/masterclasses.json",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);
-  const data=await r.json(),today=Date.now();
-  const items=(data.items||[]).filter(x=>{const eventEnd=x.end_at||x.start_at;const eventNotPast=!eventEnd||Date.parse(eventEnd)>=today;const applicationStillOpen=!x.application_deadline_at||Date.parse(x.application_deadline_at)>=today;return x.publisher_status==="official"&&x.review_status==="verified"&&x.publication_status==="published"&&eventNotPast&&applicationStillOpen;}).sort((a,b)=>{const da=Date.parse(a.start_at),db=Date.parse(b.start_at);if(!Number.isFinite(da))return Number.isFinite(db)?1:0;if(!Number.isFinite(db))return -1;return da-db;});
+  const data=await r.json(),today=Date.now(),romeToday=romeTodayDate();
+  const items=(data.items||[]).filter(x=>{const eventEnd=x.end_at||x.start_at;const eventNotPast=!eventEnd||Date.parse(eventEnd)>=today;const applicationStillOpen=x.application_deadline_at?Date.parse(x.application_deadline_at)>=today:(!x.application_deadline_date||x.application_deadline_date>=romeToday);return x.publisher_status==="official"&&x.review_status==="verified"&&x.publication_status==="published"&&eventNotPast&&applicationStillOpen;}).sort((a,b)=>{const da=Date.parse(a.start_at),db=Date.parse(b.start_at);if(!Number.isFinite(da))return Number.isFinite(db)?1:0;if(!Number.isFinite(db))return -1;return da-db;});
   document.getElementById("masterCountHero").textContent=items.length+" 个已核验课程";
   if(!items.length){document.getElementById("masterCount").textContent="暂无有效课程";root.innerHTML='<div class="master-empty">目前没有仍在有效期内的已核验课程。你可以查看主办方官网，或稍后再来查看更新。</div>';return;}
   root.innerHTML=items.map(renderCard).join("");

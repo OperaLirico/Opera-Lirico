@@ -138,6 +138,20 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertIn("o.officialPdfUrl", APP)
         self.assertIn("下载官方简章 PDF", APP)
 
+    def test_spoleto_81st_competition_uses_official_age_fee_deadline_and_dates(self):
+        record = next(item for item in DATA["items"]
+                      if item["id"] == "spoleto-81st-international-singing-competition-2027")
+        self.assertEqual(record["publication_status"], "published")
+        self.assertEqual(record["publisher_status"], "official")
+        self.assertEqual(record["age_min"], 18)
+        self.assertEqual(record["age_max"], 31)
+        self.assertEqual(record["fee_eur"], 100)
+        self.assertEqual(record["application_deadline_at"], "2027-02-01T23:59:00+01:00")
+        self.assertEqual(record["audition_start_at"], "2027-02-16T00:00:00+01:00")
+        self.assertEqual(record["audition_end_at"], "2027-02-20T23:59:00+01:00")
+        self.assertIn("100份有效申请", record["eligibility_summary"])
+        self.assertIn("非竞赛试唱", record["notes"])
+
     def test_teatro_massimo_contralto_exam_date_conflict_is_not_silently_published(self):
         record = next(item for item in DATA["items"]
                       if item["id"] == "teatro-massimo-2-contralti-2026")
