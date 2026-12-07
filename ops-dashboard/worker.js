@@ -274,8 +274,9 @@ async function loadMasterclassQueue(){
    const notes=document.createElement("textarea");notes.className="masterclassNotes";notes.placeholder="可选备注（例如：确认了哪一版公告；如有冲突可写在这里）";notes.value=item.review?.notes||item.review_notes||"";notes.setAttribute("aria-label","审核备注");card.append(notes);
    const status=document.createElement("div");status.className="masterclassState";status.textContent=item.review?.reviewed_at?"上次处理："+new Date(item.review.reviewed_at).toLocaleString("zh-CN"):"确认后将自动发布到网站";card.append(status);
    const actions=document.createElement("div");actions.className="masterclassActions";
-   const verified=document.createElement("button");verified.className="primary";verified.textContent="确认并发布";verified.disabled=item.publisher_status!=="official"||!/^https:\/\//i.test(String(item.source_url||""))||(String(item.evidence_excerpt||"").trim().length<40);
-   verified.title=item.publisher_status!=="official"?"第三方目录只能作为线索，需先找到主办方官方页面。":(verified.disabled?"原始页面或抓取证据不完整，暂不能发布。":"确认后自动写入公开大师班列表。");
+   const alreadyConfirmed=item.review?.status==="confirmed_for_publication";
+   const verified=document.createElement("button");verified.className="primary";verified.textContent=alreadyConfirmed?"已确认，等待发布":"确认并发布";verified.disabled=alreadyConfirmed||item.publisher_status!=="official"||!/^https:\/\//i.test(String(item.source_url||""))||(String(item.evidence_excerpt||"").trim().length<40);
+   verified.title=alreadyConfirmed?"系统将在自动发布任务运行时更新网站。":(item.publisher_status!=="official"?"第三方目录只能作为线索，需先找到主办方官方页面。":(verified.disabled?"原始页面或抓取证据不完整，暂不能发布。":"确认后自动写入公开大师班列表。"));
    verified.addEventListener("click",()=>saveMasterclassReview(item.candidate_id,"confirmed_for_publication",notes.value,item.source_url,item.evidence_excerpt,verified));
    const more=document.createElement("button");more.textContent="需要补充信息";more.addEventListener("click",()=>saveMasterclassReview(item.candidate_id,"needs_more_info",notes.value,item.source_url,item.evidence_excerpt,more));
    const reject=document.createElement("button");reject.textContent="排除";reject.addEventListener("click",()=>saveMasterclassReview(item.candidate_id,"rejected",notes.value,item.source_url,item.evidence_excerpt,reject));
