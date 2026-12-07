@@ -170,12 +170,12 @@ class SourceFetchPolicyRegistryTests(unittest.TestCase):
 
         from audit_source_coverage import source_inventory
         inventory = source_inventory()
-        audited = next(item for item in inventory if item["source_id"] == "source-10")
+        audited = next(item for item in inventory if item["source_id"] == "candidate-2")
+        self.assertEqual(audited["kind"], "pending_candidate")
         self.assertEqual(audited["url"], candidate["url"])
         self.assertEqual(audited["review_status"], "auto_approved_official")
         self.assertEqual(audited["publisher_status"], "official")
         self.assertEqual(audited["audit_confidence"], "high")
-        self.assertFalse(any(item["source_id"] == "candidate-2" for item in inventory))
 
 if __name__ == "__main__":
     unittest.main()
