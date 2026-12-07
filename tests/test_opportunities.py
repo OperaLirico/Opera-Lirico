@@ -140,7 +140,7 @@ class OpportunityDataTests(unittest.TestCase):
 
     def test_carlo_felice_2027_academy_is_one_consolidated_record(self):
         records = [item for item in DATA["items"]
-                   if item.get("application_url") == "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-accademia-alto-perfezionamento-per-cantanti-lirici-e-pianisti-accompagnatori-2027/"]
+                   if item.get("application_url") == "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-accademia-alto-perfezionamento-per-cantanti-lirici-e-pianisti-accompagnatori-2027/"
                    and item.get("opportunity_type") == "young_artist"]
         self.assertEqual(len(records), 1)
         record = records[0]
