@@ -80,7 +80,7 @@ input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10
 <div id="contentQueue" class="socialQueue"><div class="empty">正在读取内容草稿…</div></div>
 </div></section>
 <section class="section"><h2>大师班候选审核</h2><div class="panel">
-<p class="hint">每日自动发现的课程线索。核实时必须填写主办方官方 HTTPS 页面/文件链接，并粘贴至少 40 个字符的原文证据；第三方目录不能作为核验依据。核实通过只代表审核完成，不会自动发布到网站。</p>
+<p class="hint">打开原始页面确认信息无误后，只需点击“确认并发布”。系统自动保存页面证据并写入公开列表；第三方目录仍需先找到主办方官方页面。</p>
 <div id="masterclassQueue" class="masterclassQueue"><div class="empty">正在读取大师班候选…</div></div>
 </div></section>
 <p class="notice">安全说明：访问统计、订阅汇总和社交媒体草稿均受后台登录保护；邮件仅在管理员启用发送开关并完成正文预览、二次确认后才可人工提交，定时任务只创建草稿。</p>
@@ -255,14 +255,14 @@ async function loadMasterclassQueue(){
   if(r.status===401){showLogin();return;}
   if(!r.ok)throw new Error("大师班候选读取失败");
   const d=await r.json();root.replaceChildren();
-  const items=d.items||[];
+  const items=(d.items||[]).filter(item=>!["published","rejected"].includes(item.review?.status));
   if(!items.length){const p=document.createElement("div");p.className="empty";p.textContent="目前没有待审核候选。";root.append(p);return;}
   items.forEach(item=>{
    const card=document.createElement("article");card.className="masterclassCard";
    const heading=document.createElement("h3");heading.textContent=item.title_hint||"未命名课程";card.append(heading);
    const meta=document.createElement("div");meta.className="masterclassMeta";
    const state=item.review?.status||"pending_manual_review";
-   const stateLabel={pending_manual_review:"待人工审核",verified_pending_publication:"已核实 · 待整理发布",needs_more_info:"需要补充信息",rejected:"已排除"}[state]||state;
+   const stateLabel={pending_manual_review:"待确认",confirmed_for_publication:"已确认 · 等待自动发布",published:"已发布",verified_pending_publication:"旧版已核实",needs_more_info:"需要补充信息",rejected:"已排除"}[state]||state;
    meta.textContent=(item.source_name||"未知来源")+" · "+(item.publisher_status==="official"?"主办方来源":"第三方发现来源")+" · "+stateLabel;
    card.append(meta);
    const dates=document.createElement("div");dates.className="masterclassMeta";dates.textContent="发现日期线索："+(item.date_signals||[]).join("、");card.append(dates);
@@ -271,19 +271,15 @@ async function loadMasterclassQueue(){
    const source=document.createElement("a");source.href=item.source_url||"#";source.target="_blank";source.rel="noopener noreferrer";source.textContent="打开候选原始来源 ↗";card.append(source);
    const discovered=document.createElement("div");discovered.className="masterclassMeta";discovered.textContent="发现入口："+(item.discovered_from||"—");card.append(discovered);
    const excerpt=document.createElement("div");excerpt.className="masterclassExcerpt";excerpt.textContent=item.evidence_excerpt||"抓取结果未提供摘录。";card.append(excerpt);
-   const evidenceUrl=document.createElement("textarea");evidenceUrl.className="masterclassNotes";evidenceUrl.style.minHeight="48px";evidenceUrl.placeholder="官方证据 URL（必须是主办方官网或其官方文件 HTTPS 链接）";evidenceUrl.value=item.review?.official_evidence_url||"";evidenceUrl.setAttribute("aria-label","官方证据链接");card.append(evidenceUrl);
-   const evidenceExcerpt=document.createElement("textarea");evidenceExcerpt.className="masterclassNotes";evidenceExcerpt.placeholder="粘贴官方页面/文件中直接支持课程日期、教师、费用或报名信息的原文摘录（至少 40 个字符）";evidenceExcerpt.value=item.review?.official_evidence_excerpt||"";evidenceExcerpt.setAttribute("aria-label","官方证据原文摘录");card.append(evidenceExcerpt);
-   const notes=document.createElement("textarea");notes.className="masterclassNotes";notes.placeholder="审核备注：日期、报名截止、费用、报名条件、未解决的冲突…";notes.value=item.review?.notes||item.review_notes||"";notes.setAttribute("aria-label","大师班审核备注");card.append(notes);
-   const status=document.createElement("div");status.className="masterclassState";status.textContent=item.review?.reviewed_at?"上次审核："+new Date(item.review.reviewed_at).toLocaleString("zh-CN"):"尚未审核";card.append(status);
+   const notes=document.createElement("textarea");notes.className="masterclassNotes";notes.placeholder="可选备注（例如：确认了哪一版公告；如有冲突可写在这里）";notes.value=item.review?.notes||item.review_notes||"";notes.setAttribute("aria-label","审核备注");card.append(notes);
+   const status=document.createElement("div");status.className="masterclassState";status.textContent=item.review?.reviewed_at?"上次处理："+new Date(item.review.reviewed_at).toLocaleString("zh-CN"):"确认后将自动发布到网站";card.append(status);
    const actions=document.createElement("div");actions.className="masterclassActions";
-   const evidenceReady=()=>/^https:\/\//i.test(evidenceUrl.value.trim())&&evidenceExcerpt.value.trim().length>=40;
-   const verified=document.createElement("button");verified.className="primary";verified.textContent="核实通过（待发布）";verified.disabled=item.publisher_status!=="official"||!evidenceReady();
-   verified.title=item.publisher_status!=="official"?"第三方目录只能作为线索，需先找到主办方官方页面。":(!evidenceReady()?"填写官方 HTTPS 证据链接和至少 40 个字符的原文摘录后才能核实。":"核实通过不会自动发布。");
-   const refreshEvidenceGate=()=>{verified.disabled=item.publisher_status!=="official"||!evidenceReady();};
-   evidenceUrl.addEventListener("input",refreshEvidenceGate);evidenceExcerpt.addEventListener("input",refreshEvidenceGate);
-   verified.addEventListener("click",()=>saveMasterclassReview(item.candidate_id,"verified_pending_publication",notes.value,evidenceUrl.value,evidenceExcerpt.value,verified));
-   const more=document.createElement("button");more.textContent="需要补充信息";more.addEventListener("click",()=>saveMasterclassReview(item.candidate_id,"needs_more_info",notes.value,evidenceUrl.value,evidenceExcerpt.value,more));
-   const reject=document.createElement("button");reject.textContent="排除";reject.addEventListener("click",()=>saveMasterclassReview(item.candidate_id,"rejected",notes.value,evidenceUrl.value,evidenceExcerpt.value,reject));
+   const alreadyConfirmed=item.review?.status==="confirmed_for_publication";
+   const verified=document.createElement("button");verified.className="primary";verified.textContent=alreadyConfirmed?"已确认，等待发布":"确认并发布";verified.disabled=alreadyConfirmed||item.publisher_status!=="official"||!/^https:\/\//i.test(String(item.source_url||""))||(String(item.evidence_excerpt||"").trim().length<40);
+   verified.title=alreadyConfirmed?"系统将在自动发布任务运行时更新网站。":(item.publisher_status!=="official"?"第三方目录只能作为线索，需先找到主办方官方页面。":(verified.disabled?"原始页面或抓取证据不完整，暂不能发布。":"确认后自动写入公开大师班列表。"));
+   verified.addEventListener("click",()=>saveMasterclassReview(item.candidate_id,"confirmed_for_publication",notes.value,item.source_url,item.evidence_excerpt,verified));
+   const more=document.createElement("button");more.textContent="需要补充信息";more.addEventListener("click",()=>saveMasterclassReview(item.candidate_id,"needs_more_info",notes.value,item.source_url,item.evidence_excerpt,more));
+   const reject=document.createElement("button");reject.textContent="排除";reject.addEventListener("click",()=>saveMasterclassReview(item.candidate_id,"rejected",notes.value,item.source_url,item.evidence_excerpt,reject));
    actions.append(verified,more,reject);card.append(actions);root.append(card);
   });
  }catch(err){root.textContent=err.message;}
@@ -755,7 +751,7 @@ export default {
       if (raw.length > 8000) return json({ error: "payload_too_large" }, 413);
       let input = {};
       try { input = JSON.parse(raw); } catch { return json({ error: "invalid_json" }, 400); }
-      const allowed = ["verified_pending_publication", "needs_more_info", "rejected"];
+      const allowed = ["confirmed_for_publication", "needs_more_info", "rejected"];
       if (!allowed.includes(input.status)) return json({ error: "invalid_status" }, 400);
       let candidate;
       try {
@@ -765,13 +761,13 @@ export default {
         return json({ error: "candidate_source_unavailable" }, 502);
       }
       if (!candidate) return json({ error: "candidate_not_found" }, 404);
-      if (input.status === "verified_pending_publication" && candidate.publisher_status !== "official") {
+      if (input.status === "confirmed_for_publication" && candidate.publisher_status !== "official") {
         return json({ error: "official_source_required" }, 400);
       }
       const officialEvidenceUrl = String(input.official_evidence_url || "").trim();
       const officialEvidenceExcerpt = String(input.official_evidence_excerpt || "").trim();
-      if (input.status === "verified_pending_publication") {
-        if (!/^https:\/\//i.test(officialEvidenceUrl)) {
+      if (input.status === "confirmed_for_publication") {
+        if (!/^https:\/\//i.test(officialEvidenceUrl) || officialEvidenceUrl !== String(candidate.source_url || "")) {
           return json({ error: "official_evidence_url_required" }, 400);
         }
         if (officialEvidenceExcerpt.length < 40) {
