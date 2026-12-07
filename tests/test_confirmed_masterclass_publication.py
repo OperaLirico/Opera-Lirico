@@ -1,4 +1,7 @@
 import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
 from publish_confirmed_masterclasses import build_public_record, is_official_candidate
 
 class ConfirmedMasterclassPublicationTests(unittest.TestCase):
@@ -40,7 +43,7 @@ class ConfirmedMasterclassPublicationTests(unittest.TestCase):
         self.assertIsNone(build_public_record(self.candidate(), review))
     def test_workflow_uses_real_github_expressions_and_finalizes_after_deploy(self):
         workflow = (ROOT / ".github" / "workflows" / "publish-confirmed-masterclasses.yml").read_text(encoding="utf-8")
-        self.assertNotIn(r"\\${{", workflow)
+        self.assertNotIn(r"\${{", workflow)
         self.assertIn("${{ secrets.CF_ACCOUNT_ID }}", workflow)
         self.assertIn("Mark KV confirmations as published after Pages deployment succeeds", workflow)
         self.assertLess(workflow.index("uses: actions/deploy-pages@"), workflow.index("Mark KV confirmations as published"))
