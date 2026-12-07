@@ -1,0 +1,41 @@
+import unittest
+from datetime import date
+import auto_publish_official_events as p
+
+class AutoPublishTests(unittest.TestCase):
+    def mc(self,**kw):
+        x={"candidate_id":"a1b2c3d4e5f6","title_hint":"Italian Opera Winter Masterclass",
+          "source_name":"Accademia dell'Opera Italiana","source_type":"organizer","publisher_status":"official",
+          "source_url":"https://academy.example/masterclass","checked_at":"2026-12-07T10:00:00+01:00",
+          "date_signals":["4–9 JANUARY 2027","21 December 2026"],
+          "date_context":["4–9 JANUARY 2027 · NARDÒ, PUGLIA","Apply by 21 December 2026"],
+          "evidence_excerpt":"Italian Opera Winter Masterclass for opera singers and vocalists, 4–9 January 2027."}
+        return {**x,**kw}
+    def page(self,**kw):
+        x={"url":"https://conservatorio.example/audizioni-cantanti","final_url":"https://conservatorio.example/audizioni-cantanti",
+          "source_domain":"conservatorio.example","source_names":["Conservatorio Example"],"regions":["Lazio"],
+          "fetch_status":"ok","classification":"potential_vocal_opportunity",
+          "title":"Bando di audizione per cantanti lirici esterni",
+          "content_excerpt":"Bando di AUDIZIONE per cantanti esterni. Selezione per soprani, tenori e baritoni. Domande entro il 17 dicembre 2026. Audizione organizzata dal Conservatorio.",
+          "application_deadline_candidates":["2026-12-17"],"classified_event_date_candidates":[],"extracted_at":"2026-12-07T10:00:00+01:00"}
+        return {**x,**kw}
+    def test_auto_publishes_official_future_masterclass(self):
+        r=p.masterclass(self.mc(),date(2026,12,7),"now")
+        self.assertEqual((r["publisher_status"],r["review_status"],r["publication_status"]),("official","verified","published"))
+    def test_masterclass_requires_organizer_official_voice_and_future_date(self):
+        self.assertIsNone(p.masterclass(self.mc(publisher_status="third_party"),date(2026,12,7),"now"))
+        self.assertIsNone(p.masterclass(self.mc(source_type="discovery_directory"),date(2026,12,7),"now"))
+        self.assertIsNone(p.masterclass(self.mc(evidence_excerpt="Piano students and pianists only."),date(2026,12,7),"now"))
+        self.assertIsNone(p.masterclass(self.mc(date_signals=["1 January 2026"],date_context=["1 January 2026"]),date(2026,12,7),"now"))
+    def test_auto_publishes_official_vocal_audition_with_future_deadline(self):
+        r=p.opportunity(self.page(),{"conservatorio.example"},date(2026,12,7),"now")
+        self.assertEqual(r["opportunity_type"],"opera_role")
+        self.assertEqual(r["application_deadline_date"],"2026-12-17")
+        self.assertEqual(r["publication_status"],"published")
+    def test_opportunity_requires_official_source_vocal_signal_and_future_date(self):
+        self.assertIsNone(p.opportunity(self.page(),{"other.example"},date(2026,12,7),"now"))
+        self.assertIsNone(p.opportunity(self.page(application_deadline_candidates=["2026-11-17"]),{"conservatorio.example"},date(2026,12,7),"now"))
+        self.assertIsNone(p.opportunity(self.page(fetch_status="blocked_by_robots"),{"conservatorio.example"},date(2026,12,7),"now"))
+        self.assertIsNone(p.opportunity(self.page(classification="vocal_reference"),{"conservatorio.example"},date(2026,12,7),"now"))
+
+if __name__=="__main__": unittest.main()
