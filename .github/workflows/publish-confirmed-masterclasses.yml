@@ -1,6 +1,12 @@
 name: Publish confirmed masterclasses
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "publish_confirmed_masterclasses.py"
+      - ".github/workflows/publish-confirmed-masterclasses.yml"
+      - "tests/test_confirmed_masterclass_publication.py"
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
