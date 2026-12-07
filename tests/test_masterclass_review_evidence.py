@@ -7,7 +7,8 @@ class MasterclassReviewEvidenceContractTests(unittest.TestCase):
         self.worker = (root / "ops-dashboard" / "worker.js").read_text(encoding="utf-8")
 
     def test_one_click_confirmation_uses_captured_official_page_evidence(self):
-        self.assertIn('verified.textContent="确认并发布"', self.worker)
+        self.assertIn('"确认并发布"', self.worker)
+        self.assertIn('alreadyConfirmed?"已确认，等待发布"', self.worker)
         self.assertIn('"confirmed_for_publication"', self.worker)
         self.assertIn('item.source_url,item.evidence_excerpt', self.worker)
         self.assertNotIn('粘贴官方页面/文件中直接支持', self.worker)
