@@ -33,8 +33,8 @@ jobs:
       - name: Locate private review storage
         id: kv
         env:
-          CF_ACCOUNT_ID: \${{ secrets.CF_ACCOUNT_ID }}
-          CF_WORKERS_DEPLOY_TOKEN: \${{ secrets.CF_WORKERS_DEPLOY_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_WORKERS_DEPLOY_TOKEN: ${{ secrets.CF_WORKERS_DEPLOY_TOKEN }}
         run: |
           set -euo pipefail
           API="https://api.cloudflare.com/client/v4/accounts/$CF_ACCOUNT_ID/storage/kv/namespaces"
@@ -48,9 +48,9 @@ jobs:
           echo "namespace_id=$KV_ID" >> "$GITHUB_OUTPUT"
       - name: Publish confirmed records
         env:
-          CF_ACCOUNT_ID: \${{ secrets.CF_ACCOUNT_ID }}
-          CF_WORKERS_DEPLOY_TOKEN: \${{ secrets.CF_WORKERS_DEPLOY_TOKEN }}
-          KV_NAMESPACE_ID: \${{ steps.kv.outputs.namespace_id }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_WORKERS_DEPLOY_TOKEN: ${{ secrets.CF_WORKERS_DEPLOY_TOKEN }}
+          KV_NAMESPACE_ID: ${{ steps.kv.outputs.namespace_id }}
         run: python publish_confirmed_masterclasses.py
       - name: Run publication tests
         run: |
