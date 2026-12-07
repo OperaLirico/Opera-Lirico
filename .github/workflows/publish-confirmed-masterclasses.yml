@@ -74,13 +74,6 @@ jobs:
             git push origin HEAD:main
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-      - name: Mark KV confirmations as published after the public data commit succeeds
-        if: success()
-        env:
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          CF_WORKERS_DEPLOY_TOKEN: ${{ secrets.CF_WORKERS_DEPLOY_TOKEN }}
-          KV_NAMESPACE_ID: ${{ steps.kv.outputs.namespace_id }}
-        run: python publish_confirmed_masterclasses.py --mark-published
       - name: Configure GitHub Pages
         if: steps.commit.outputs.changed == 'true'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
@@ -93,3 +86,11 @@ jobs:
         if: steps.commit.outputs.changed == 'true'
         id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+
+      - name: Mark KV confirmations as published after Pages deployment succeeds
+        if: success()
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_WORKERS_DEPLOY_TOKEN: ${{ secrets.CF_WORKERS_DEPLOY_TOKEN }}
+          KV_NAMESPACE_ID: ${{ steps.kv.outputs.namespace_id }}
+        run: python publish_confirmed_masterclasses.py --mark-published
