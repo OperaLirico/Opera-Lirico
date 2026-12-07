@@ -1,4 +1,5 @@
 name: Auto-publish official vocal events
+# Automatic publication replaces the former per-item manual confirmation queue.
 
 on:
   push:
