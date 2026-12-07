@@ -2,16 +2,16 @@
 
 - Cycle: 2026-W50
 - Started: 2026-12-07T10:50:57+01:00
-- Last updated: 2026-12-07T10:51:56+01:00
+- Last updated: 2026-12-07T10:52:58+01:00
 - Status: **in_progress**
-- Coverage: **24/48** checked; 24 remaining
-- Failed/restricted/extraction errors: 0 (restricted: 0)
-- Changed normalized text hashes: 12
-- Sources with anomalies: 12
-- Registered sources: 20; candidate queue entries: 4
-- Source review classifications: auto_approved_official=8, auto_approved_third_party=3, duplicate_candidate=1, irrelevant_candidate=7, needs_review=2, pending_manual_review=3
-- Official + relevant: 8
-- Third-party + relevant: 2
+- Coverage: **36/48** checked; 12 remaining
+- Failed/restricted/extraction errors: 1 (restricted: 0)
+- Changed normalized text hashes: 16
+- Sources with anomalies: 17
+- Registered sources: 32; candidate queue entries: 4
+- Source review classifications: auto_approved_official=18, auto_approved_third_party=5, duplicate_candidate=1, irrelevant_candidate=7, needs_review=2, pending_manual_review=3
+- Official + relevant: 18
+- Third-party + relevant: 4
 - Needs review / irrelevant / unclassified: 9
 - Duplicate candidates (registered): 1
 - Inventory SHA-256: b790f41c8eb6aead51e38bd529617ee6565734d402a34b44783cafa1753cf684 (inventory identity only)
@@ -91,6 +91,37 @@ Keyword/vocal signals are discovery clues only. Source identity and relevance ar
 - URL: https://www.liricocagliari.it/trasparenza/
 - Status: ok / HTTP 200
 - Last success: 2026-12-07T10:51:27+01:00
+- Anomalies: normalized_page_text_changed
+
+### Accademia d'Arte Lirica di Osimo (source-18)
+- URL: https://www.accademialiricaosimo.com/
+- Status: error / HTTP None
+- Last success: 2026-11-30T10:53:41+01:00
+- Anomalies: previously_accessible_now_failed
+- Error: Timeout: Failed to perform, curl: (28) Operation timed out after 25001 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+
+### Teatro Carlo Felice (source-2)
+- URL: https://carlofelice.it/audizioni-e-concorsi/
+- Status: ok / HTTP 200
+- Last success: 2026-12-07T10:51:58+01:00
+- Anomalies: normalized_page_text_changed
+
+### Renata Tebaldi 国际声乐比赛 (source-26)
+- URL: https://www.fondazionerenatatebaldi.org/
+- Status: ok / HTTP 200
+- Last success: 2026-12-07T10:51:58+01:00
+- Anomalies: normalized_page_text_changed
+
+### Sportello Spettacolo（演艺行业信息平台） (source-27)
+- URL: https://www.sportellospettacolo.it/bandi-call/
+- Status: ok / HTTP 200
+- Last success: 2026-12-07T10:51:58+01:00
+- Anomalies: normalized_page_text_changed
+
+### Opera Mundus（歌剧比赛信息平台） (source-28)
+- URL: https://www.operamundus.com/en/concorsi/
+- Status: ok / HTTP 200
+- Last success: 2026-12-07T10:51:58+01:00
 - Anomalies: normalized_page_text_changed
 
 ## Coverage limitations
