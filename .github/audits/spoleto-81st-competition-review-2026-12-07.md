@@ -39,4 +39,4 @@ The English call also mentions free auditions scheduled for 1 February 2027 with
 
 ## Publication decision
 
-The official call has since been independently checked against the public opportunity publication contract and published as `spoleto-81st-international-singing-competition-2027` in `data/opportunities.json`. The source-candidate record is marked verified and linked to that canonical opportunity. `production_activation=false` remains intentional: this audit does not automatically activate a crawler/source registration or bypass the independent source-registry controls.
+The official call has since been independently checked against the public opportunity publication contract and published as `spoleto-81st-international-singing-competition-2027` in `data/opportunities.json`. The source-candidate record remains pending manual source-registry review and is linked to that canonical opportunity. `production_activation=false` remains intentional: this audit does not automatically activate a crawler/source registration or bypass the independent source-registry controls.
