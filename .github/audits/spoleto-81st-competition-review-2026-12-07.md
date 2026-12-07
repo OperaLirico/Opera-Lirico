@@ -3,7 +3,7 @@
 - Reviewed: 2026-12-07 13:06 Europe/Rome
 - Institution: Teatro Lirico Sperimentale di Spoleto “A. Belli”
 - Category: vocal competition / young opera singers
-- Review state: **official evidence confirmed; opportunity publication gate still pending**
+- Review state: **official evidence confirmed; published opportunity linked**
 - Source candidate: `candidate_id=2`
 - Production activation: **false**
 
@@ -39,4 +39,4 @@ The English call also mentions free auditions scheduled for 1 February 2027 with
 
 ## Publication decision
 
-Do not write this directly into `data/opportunities.json` or publish it from the source audit. The source identity, relevance and current official call are supported, but the project's independent opportunity-review/publication gate remains separate. Preserve this as a verified review candidate until that gate is completed.
+The official call has since been independently checked against the public opportunity publication contract and published as `spoleto-81st-international-singing-competition-2027` in `data/opportunities.json`. The source-candidate record is marked verified and linked to that canonical opportunity. `production_activation=false` remains intentional: this audit does not automatically activate a crawler/source registration or bypass the independent source-registry controls.
