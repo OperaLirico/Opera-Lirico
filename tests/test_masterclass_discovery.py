@@ -49,7 +49,7 @@ class MasterclassDiscoveryTests(unittest.TestCase):
             "2026-11-12T10:00:00+01:00",
         )
         self.assertIsNotNone(candidate)
-        self.assertEqual(candidate["review_status"], "pending_manual_review")
+        self.assertEqual(candidate["review_status"], "pending_automatic_publication")
         self.assertEqual(candidate["publication_status"], "not_published")
         self.assertIn("2027", candidate["date_signals"])
 
