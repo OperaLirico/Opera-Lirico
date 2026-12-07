@@ -17,6 +17,9 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     timeout-minutes: 10
     steps:
       - name: Check out latest main
@@ -81,4 +84,5 @@ jobs:
           path: .
       - name: Deploy website
         if: steps.commit.outputs.changed == 'true'
+        id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
