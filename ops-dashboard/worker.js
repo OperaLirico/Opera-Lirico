@@ -477,16 +477,6 @@ async function getButtondown(env) {
       .sort((a, b) => b.count - a.count),
   };
 }
-function attachMasterclassReview(item, storedReview) {
-  const fileReview = {
-    status: item.review_status || "pending_manual_review",
-    notes: item.review_notes || "",
-    official_evidence_url: item.official_evidence_url || "",
-    official_evidence_excerpt: item.official_evidence_excerpt || "",
-    reviewed_at: item.reviewed_at || null
-  };
-  return { ...item, review: storedReview || fileReview };
-}
 async function getDashboardData(env) {
   const [cf, bd] = await Promise.allSettled([getCloudflare(env), getButtondown(env)]);
   return {
