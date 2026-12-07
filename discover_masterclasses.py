@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Discover masterclass leads from a curated source list.
+"""Discover masterclass candidates from curated official and discovery sources.
 
-This workflow is deliberately discovery-only: it never publishes a course.
-Every lead is queued for human review and must be checked against the original
-organizer before it can enter data/masterclasses.json.
+The discovery job refreshes evidence; auto_publish_official_events.py applies
+the publication gates for official organiser announcements. Third-party leads
+remain private discovery signals until an organiser-owned page is found.
 """
 from __future__ import annotations
 
@@ -197,7 +197,7 @@ def make_candidate(source: dict, url: str, title: str, text: str, checked_at: st
         "discovered_from": source["url"],
         "checked_at": checked_at,
         "discovery_status": "candidate_found",
-        "review_status": "pending_manual_review",
+        "review_status": "pending_automatic_publication",
         "publication_status": "not_published",
         "date_signals": date_signals[:12],
         "date_context": [
@@ -206,8 +206,7 @@ def make_candidate(source: dict, url: str, title: str, text: str, checked_at: st
         ],
         "evidence_excerpt": excerpt,
         "verification_note": (
-            "Discovery signal only. Confirm the organizer, edition, dates, deadline, "
-            "eligibility, fees and application link on the original organizer page."
+            "Official page discovery signal. Automatic publication checks organiser provenance, vocal relevance, future dates and retained page evidence; unknown details remain unspecified."
         ),
     }
 
@@ -284,11 +283,11 @@ def deduplicate_candidates(items: list[dict]) -> list[dict]:
 
 
 def preserve_review_state(fresh: dict, previous: dict, checked_at: str) -> dict:
-    """Keep manual review decisions and their timestamps across discovery refreshes."""
+    """Keep first-seen metadata and compatible legacy decisions across refreshes."""
     return {
         **fresh,
         "first_seen_at": previous.get("first_seen_at", checked_at),
-        "review_status": previous.get("review_status", "pending_manual_review"),
+        "review_status": ("pending_automatic_publication" if previous.get("review_status") == "pending_manual_review" else previous.get("review_status", "pending_automatic_publication")),
         "review_notes": previous.get("review_notes", ""),
         "reviewed_at": previous.get("reviewed_at", ""),
     }
