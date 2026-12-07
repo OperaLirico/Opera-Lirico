@@ -2,17 +2,17 @@
 
 - Cycle: 2026-W50
 - Started: 2026-12-07T10:50:57+01:00
-- Last updated: 2026-12-07T10:52:58+01:00
-- Status: **in_progress**
-- Coverage: **36/48** checked; 12 remaining
+- Last updated: 2026-12-07T10:53:28+01:00
+- Status: **completed**
+- Coverage: **48/48** checked; 0 remaining
 - Failed/restricted/extraction errors: 1 (restricted: 0)
-- Changed normalized text hashes: 16
-- Sources with anomalies: 17
-- Registered sources: 32; candidate queue entries: 4
-- Source review classifications: auto_approved_official=18, auto_approved_third_party=5, duplicate_candidate=1, irrelevant_candidate=7, needs_review=2, pending_manual_review=3
-- Official + relevant: 18
-- Third-party + relevant: 4
-- Needs review / irrelevant / unclassified: 9
+- Changed normalized text hashes: 21
+- Sources with anomalies: 22
+- Registered sources: 44; candidate queue entries: 4
+- Source review classifications: auto_approved_official=25, auto_approved_third_party=6, duplicate_candidate=1, irrelevant_candidate=9, needs_review=4, pending_manual_review=3
+- Official + relevant: 25
+- Third-party + relevant: 5
+- Needs review / irrelevant / unclassified: 13
 - Duplicate candidates (registered): 1
 - Inventory SHA-256: b790f41c8eb6aead51e38bd529617ee6565734d402a34b44783cafa1753cf684 (inventory identity only)
 
@@ -122,6 +122,36 @@ Keyword/vocal signals are discovery clues only. Source identity and relevance ar
 - URL: https://www.operamundus.com/en/concorsi/
 - Status: ok / HTTP 200
 - Last success: 2026-12-07T10:51:58+01:00
+- Anomalies: normalized_page_text_changed
+
+### Liricamente（声乐行业信息平台） (source-29)
+- URL: https://www.liricamente.it/audizioni-canto-lirico-cori-cantanti-lirici.asp
+- Status: ok / HTTP 200
+- Last success: 2026-12-07T10:53:00+01:00
+- Anomalies: normalized_page_text_changed
+
+### Teatro Massimo (source-3)
+- URL: https://www.teatromassimo.it/audizioni/
+- Status: ok / HTTP 200
+- Last success: 2026-12-07T10:53:00+01:00
+- Anomalies: normalized_page_text_changed
+
+### Teatro Regio Torino (source-4)
+- URL: https://www.teatroregio.torino.it/selezione-personale
+- Status: ok / HTTP 200
+- Last success: 2026-12-07T10:53:00+01:00
+- Anomalies: normalized_page_text_changed
+
+### Teatro Verdi Trieste (source-6)
+- URL: https://www.teatroverdi-trieste.com/amministrazione-tras/bandi-di-concorso-2026/
+- Status: ok / HTTP 200
+- Last success: 2026-12-07T10:53:00+01:00
+- Anomalies: normalized_page_text_changed
+
+### Teatro Comunale di Bologna (source-7)
+- URL: https://www.tcbo.it/amministrazione-trasparente/
+- Status: ok / HTTP 200
+- Last success: 2026-12-07T10:53:00+01:00
 - Anomalies: normalized_page_text_changed
 
 ## Coverage limitations
