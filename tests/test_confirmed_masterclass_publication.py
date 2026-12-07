@@ -38,6 +38,13 @@ class ConfirmedMasterclassPublicationTests(unittest.TestCase):
         review = self.review()
         review["official_evidence_url"] = "https://unrelated.example/event"
         self.assertIsNone(build_public_record(self.candidate(), review))
+    def test_workflow_uses_real_github_expressions_and_finalizes_after_deploy(self):
+        workflow = (ROOT / ".github" / "workflows" / "publish-confirmed-masterclasses.yml").read_text(encoding="utf-8")
+        self.assertNotIn(r"\\${{", workflow)
+        self.assertIn("${{ secrets.CF_ACCOUNT_ID }}", workflow)
+        self.assertIn("Mark KV confirmations as published after Pages deployment succeeds", workflow)
+        self.assertLess(workflow.index("uses: actions/deploy-pages@"), workflow.index("Mark KV confirmations as published"))
+
     def test_missing_evidence_cannot_be_published(self):
         review = self.review()
         review["official_evidence_excerpt"] = "short"
