@@ -1,24 +1,32 @@
-# 大师班审核与发布流程
+# Official event auto-publication
 
-## 一次确认，自动发布
+## Policy
 
-1. 后台自动发现主办方页面并提取标题、页面摘录和日期上下文。
-2. 管理员打开原始页面，确认这是实际存在、与声乐相关的课程。
-3. 对标记为官方主办方来源的候选，只需点击一次“确认并发布”。
-4. 后台把确认记录写入私有 Cloudflare KV；每 15 分钟运行的发布任务读取确认记录，自动生成公开数据、运行校验、提交 data/masterclasses.json 并部署网站。
-5. 发布成功后，后台候选状态更新为“已发布”，不再重复进入待确认队列。
+There is no per-item human review queue. Once the discovery system has enough evidence that an event is announced on the organiser's own official page, it is published automatically.
 
-## 自动发布的边界
+## Automatic publication requirements
 
-- 仅允许 publisher_status=official 的候选进入一键发布。
-- 发布记录保留主办方原始 URL、抓取摘录、确认时间和审核状态。
-- 未从页面可靠提取的教师、日期、费用、年龄、申请条件等字段不猜测；前台明确提示以主办方原文为准。
-- 第三方目录只能作为发现线索，必须先定位主办方官方页面。
-- 证据不足、来源不匹配或候选记录不完整时，发布任务跳过该记录并保留在后台，不会静默丢弃。
-- 需要补充信息和排除仍可使用，但不再要求每条正常记录填写两段证据文本。
+### Masterclasses
+- Source is curated as an official organiser (not a third-party directory).
+- Original HTTPS page contains a masterclass/course signal and explicit vocal/singer signal.
+- Page evidence contains a future date signal and contextual text.
+- The listing retains the original URL, excerpt, checked timestamp and organiser name.
 
-## 数据状态
+### Auditions, competitions and other vocal opportunities
+- Page was fetched successfully from an official domain in the monitored official-source registry.
+- Extractor classifies it as a potential vocal opportunity and finds explicit singer/voice and opportunity signals.
+- At least one classified event date or application deadline is current/future.
+- Page evidence, source URL and checked timestamp are retained.
 
-公开记录必须同时满足 publisher_status=official、review_status=verified、publication_status=published，并包含至少一条 URL、原文摘录和时间戳构成的官方证据。
+## Public listing behaviour
 
-自动发布工作流每 15 分钟检查一次确认队列；也支持在 GitHub Actions 中手动运行。
+- Records are published automatically with official/verified/published status.
+- Only information present in the official page is stated as fact. Unknown fees, eligibility, repertoire, teacher names, exact times and application links remain unspecified and are directed to the original announcement.
+- Third-party discovery directories and social posts remain discovery leads until an organiser-owned official source is located.
+- Duplicate pages are merged by canonical URL and title; existing manually curated details are preserved.
+- Expired application deadlines and event dates are handled by the existing archive/status logic; historical records are not silently deleted.
+- A failed fetch, blocked page, ambiguous vocal reference, missing date or non-official domain is not auto-published.
+
+## Automation
+
+The `.github/workflows/auto-publish-official-events.yml` workflow runs every 15 minutes and also reacts to updates to the official discovery datasets. It validates, updates the public JSON catalogues, commits changes and deploys GitHub Pages when the public data changes.
