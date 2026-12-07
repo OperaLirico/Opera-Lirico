@@ -82,7 +82,7 @@
       ],
       "discovered_from": "https://www.tls-belli.it/bandi_e_avvisi/",
       "discovered_at": "2026-11-11T11:31:58+01:00",
-      "review_status": "pending_manual_review",
+      "review_status": "verified",
       "screening_status": "auto_reviewed",
       "publisher_status": "official",
       "relevance_status": "relevant",
@@ -98,7 +98,7 @@
       "auto_review_checked_at": "2026-12-07T13:06:00+01:00",
       "access_policy_status": "accessible_at_2026-12-07",
       "auto_review_reason": "Rechecked 2026-12-07: the current official competition page is accessible and directly links the current 81st-edition call and application form. The official English regulations confirm the deadline, eligibility, fee, and event dates. Publisher identity, vocal relevance, and current availability are directly supported by the institution's own page and PDF.",
-      "review_notes": "Source-level official identity and relevance are now supported by the current official page and 2027 English regulations. This remains a source candidate, not an automatically published opportunity. Keep production_activation=false and do not add an opportunity record until the separate opportunity review/publication gate is completed. The old 2026-11-23 access restriction referred to the previous site state; the current competition page is now publicly accessible.",
+      "review_notes": "Official source identity, relevance, deadline, eligibility, fee and competition dates were manually verified against the current official page and 2027 regulations. The canonical public opportunity is published as spoleto-81st-international-singing-competition-2027. Keep production_activation=false: source-registry activation is a separate operational decision and is not required for this published opportunity record.",
       "production_activation": false,
       "audit_method": "evidence_based",
       "auto_review_evidence": [
@@ -128,7 +128,8 @@
         }
       ],
       "access_policy_note": "Historical note: the previous site state was password-protected and its old child paths returned 404 on 2026-11-23. This was superseded by the current publicly accessible official competition page and 2027 regulations verified on 2026-12-07.",
-      "previous_url": "https://www.tls-belli.it/"
+      "previous_url": "https://www.tls-belli.it/",
+      "published_opportunity_id": "spoleto-81st-international-singing-competition-2027"
     },
     {
       "number": 3,
