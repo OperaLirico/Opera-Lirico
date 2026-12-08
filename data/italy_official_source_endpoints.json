@@ -678,6 +678,88 @@
       "next_check_at": "2026-12-07T14:11:21+01:00"
     },
     {
+      "domain": "amicidellamusicasansevero.it",
+      "official_website": "https://www.amicidellamusicasansevero.it/",
+      "source_names": [
+        "Amici della Musica di San Severo"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "checked_at": "2026-12-08T08:07:53+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.amicidellamusicasansevero.it/sitemap.xml",
+          "http_status": 404
+        },
+        {
+          "url": "https://www.amicidellamusicasansevero.it/sitemap_index.xml",
+          "http_status": 404
+        }
+      ],
+      "sitemap_status": "unavailable",
+      "rss_feeds": [
+        "https://www.amicidellamusicasansevero.it/prossimo-evento/feed/"
+      ],
+      "candidate_pages": [],
+      "candidate_page_lastmod": {},
+      "candidate_page_evidence": {},
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 0,
+      "check_interval_hours": 72,
+      "next_check_at": "2026-12-11T08:07:53+01:00"
+    },
+    {
+      "domain": "amicidellamusicataranto.it",
+      "official_website": "https://amicidellamusicataranto.it/",
+      "source_names": [
+        "Amici della Musica Arcangelo Speranza"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "checked_at": "2026-12-08T08:07:53+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://amicidellamusicataranto.it/wp-sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://amicidellamusicataranto.it/wp-sitemap-posts-post-1.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://amicidellamusicataranto.it/wp-sitemap-posts-page-1.xml",
+          "http_status": 200
+        }
+      ],
+      "sitemap_status": "found",
+      "rss_feeds": [],
+      "candidate_pages": [
+        "https://amicidellamusicataranto.it/international-piano-competition/",
+        "https://amicidellamusicataranto.it/international-piano-competition-2024/",
+        "https://amicidellamusicataranto.it/thank-you-international-piano-competition/"
+      ],
+      "candidate_page_lastmod": {
+        "https://amicidellamusicataranto.it/international-piano-competition/": "2026-05-24T20:21:11+00:00",
+        "https://amicidellamusicataranto.it/international-piano-competition-2024/": "2024-12-06T10:01:25+00:00",
+        "https://amicidellamusicataranto.it/thank-you-international-piano-competition/": "2023-03-16T12:57:17+00:00"
+      },
+      "candidate_page_evidence": {
+        "https://amicidellamusicataranto.it/international-piano-competition/": "official_sitemap",
+        "https://amicidellamusicataranto.it/international-piano-competition-2024/": "official_sitemap",
+        "https://amicidellamusicataranto.it/thank-you-international-piano-competition/": "official_sitemap"
+      },
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 3,
+      "check_interval_hours": 48,
+      "next_check_at": "2026-12-10T08:07:53+01:00"
+    },
+    {
       "domain": "amicimusica.an.it",
       "official_website": "https://www.amicimusica.an.it/",
       "source_names": [
@@ -745,6 +827,38 @@
       "candidate_page_count": 6,
       "check_interval_hours": 48,
       "next_check_at": "2026-12-06T00:08:28+01:00"
+    },
+    {
+      "domain": "amicimusicacocito.it",
+      "official_website": "https://www.amicimusicacocito.it/",
+      "source_names": [
+        "Amici della Musica Vittorio Cocito"
+      ],
+      "regions": [
+        "Piemonte"
+      ],
+      "checked_at": "2026-12-08T08:07:53+01:00",
+      "robots_status": "robots_missing_assume_allowed",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.amicimusicacocito.it/sitemap.xml",
+          "http_status": 404
+        },
+        {
+          "url": "https://www.amicimusicacocito.it/sitemap_index.xml",
+          "http_status": 404
+        }
+      ],
+      "sitemap_status": "unavailable",
+      "rss_feeds": [],
+      "candidate_pages": [],
+      "candidate_page_lastmod": {},
+      "candidate_page_evidence": {},
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 0,
+      "check_interval_hours": 168,
+      "next_check_at": "2026-12-15T08:07:53+01:00"
     },
     {
       "domain": "amicimusicafirenze.it",
@@ -962,6 +1076,54 @@
       "candidate_page_count": 26,
       "check_interval_hours": 48,
       "next_check_at": "2026-12-05T23:45:09+01:00"
+    },
+    {
+      "domain": "associazioneauditorium.it",
+      "official_website": "https://www.associazioneauditorium.it/",
+      "source_names": [
+        "Associazione Auditorium"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "checked_at": "2026-12-08T08:07:53+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.associazioneauditorium.it/wp-sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.associazioneauditorium.it/wp-sitemap-posts-post-1.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.associazioneauditorium.it/wp-sitemap-posts-page-1.xml",
+          "http_status": 200
+        }
+      ],
+      "sitemap_status": "found",
+      "rss_feeds": [],
+      "candidate_pages": [
+        "https://www.associazioneauditorium.it/2024/05/29/pierluigi-camicia-masterclass-pianoforte/",
+        "https://www.associazioneauditorium.it/2023/01/15/in-canto-molfetta-ott-nov-2022/",
+        "https://www.associazioneauditorium.it/2023/02/15/1-festival-e-concorso-delle-fisarmoniche/"
+      ],
+      "candidate_page_lastmod": {
+        "https://www.associazioneauditorium.it/2024/05/29/pierluigi-camicia-masterclass-pianoforte/": "2024-05-29T19:28:50+00:00",
+        "https://www.associazioneauditorium.it/2023/01/15/in-canto-molfetta-ott-nov-2022/": "2023-01-15T22:24:30+00:00",
+        "https://www.associazioneauditorium.it/2023/02/15/1-festival-e-concorso-delle-fisarmoniche/": "2023-10-05T17:31:17+00:00"
+      },
+      "candidate_page_evidence": {
+        "https://www.associazioneauditorium.it/2024/05/29/pierluigi-camicia-masterclass-pianoforte/": "official_sitemap",
+        "https://www.associazioneauditorium.it/2023/01/15/in-canto-molfetta-ott-nov-2022/": "official_sitemap",
+        "https://www.associazioneauditorium.it/2023/02/15/1-festival-e-concorso-delle-fisarmoniche/": "official_sitemap"
+      },
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 3,
+      "check_interval_hours": 48,
+      "next_check_at": "2026-12-10T08:07:53+01:00"
     },
     {
       "domain": "associazionefenaroli.it",
@@ -1580,6 +1742,38 @@
       "candidate_page_count": 35,
       "check_interval_hours": 48,
       "next_check_at": "2026-12-05T23:41:28+01:00"
+    },
+    {
+      "domain": "barlettapianofestival.it",
+      "official_website": "https://www.barlettapianofestival.it/",
+      "source_names": [
+        "Amici della Musica “Mauro Giuliani”"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "checked_at": "2026-12-08T08:07:53+01:00",
+      "robots_status": "robots_missing_assume_allowed",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.barlettapianofestival.it/sitemap.xml",
+          "http_status": 404
+        },
+        {
+          "url": "https://www.barlettapianofestival.it/sitemap_index.xml",
+          "http_status": 404
+        }
+      ],
+      "sitemap_status": "unavailable",
+      "rss_feeds": [],
+      "candidate_pages": [],
+      "candidate_page_lastmod": {},
+      "candidate_page_evidence": {},
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 0,
+      "check_interval_hours": 168,
+      "next_check_at": "2026-12-15T08:07:53+01:00"
     },
     {
       "domain": "barocco-europeo.org",
@@ -2410,6 +2604,51 @@
       "candidate_page_count": 34,
       "check_interval_hours": 48,
       "next_check_at": "2026-12-09T03:33:18+01:00"
+    },
+    {
+      "domain": "colafemminapianocompetition.it",
+      "official_website": "https://www.colafemminapianocompetition.it/",
+      "source_names": [
+        "Associazione Giovanni Colafemmina"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "checked_at": "2026-12-08T08:07:53+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.colafemminapianocompetition.it/wp-sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.colafemminapianocompetition.it/wp-sitemap-posts-post-1.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.colafemminapianocompetition.it/wp-sitemap-posts-page-1.xml",
+          "http_status": 200
+        }
+      ],
+      "sitemap_status": "found",
+      "rss_feeds": [],
+      "candidate_pages": [
+        "https://www.colafemminapianocompetition.it/concorso-2026/",
+        "https://www.colafemminapianocompetition.it/iscrizioni/"
+      ],
+      "candidate_page_lastmod": {
+        "https://www.colafemminapianocompetition.it/concorso-2026/": "2026-11-15T22:59:15+01:00",
+        "https://www.colafemminapianocompetition.it/iscrizioni/": "2026-11-15T09:32:41+01:00"
+      },
+      "candidate_page_evidence": {
+        "https://www.colafemminapianocompetition.it/concorso-2026/": "official_sitemap",
+        "https://www.colafemminapianocompetition.it/iscrizioni/": "official_sitemap"
+      },
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 2,
+      "check_interval_hours": 48,
+      "next_check_at": "2026-12-10T08:07:53+01:00"
     },
     {
       "domain": "collegiumphilarmonicum.it",
@@ -10108,6 +10347,374 @@
     }
   ],
   "items": [
+    {
+      "url": "https://amicidellamusicataranto.it/international-piano-competition/",
+      "source_domain": "amicidellamusicataranto.it",
+      "source_names": [
+        "Amici della Musica Arcangelo Speranza"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-08T08:07:53+01:00",
+      "last_seen_at": "2026-12-08T08:07:53+01:00",
+      "sitemap_lastmod": "2026-05-24T20:21:11+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://amicidellamusicataranto.it/international-piano-competition-2024/",
+      "source_domain": "amicidellamusicataranto.it",
+      "source_names": [
+        "Amici della Musica Arcangelo Speranza"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-08T08:07:53+01:00",
+      "last_seen_at": "2026-12-08T08:07:53+01:00",
+      "sitemap_lastmod": "2024-12-06T10:01:25+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://amicidellamusicataranto.it/thank-you-international-piano-competition/",
+      "source_domain": "amicidellamusicataranto.it",
+      "source_names": [
+        "Amici della Musica Arcangelo Speranza"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-08T08:07:53+01:00",
+      "last_seen_at": "2026-12-08T08:07:53+01:00",
+      "sitemap_lastmod": "2023-03-16T12:57:17+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.associazioneauditorium.it/2024/05/29/pierluigi-camicia-masterclass-pianoforte/",
+      "source_domain": "associazioneauditorium.it",
+      "source_names": [
+        "Associazione Auditorium"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-08T08:07:53+01:00",
+      "last_seen_at": "2026-12-08T08:07:53+01:00",
+      "sitemap_lastmod": "2024-05-29T19:28:50+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.associazioneauditorium.it/2023/01/15/in-canto-molfetta-ott-nov-2022/",
+      "source_domain": "associazioneauditorium.it",
+      "source_names": [
+        "Associazione Auditorium"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-08T08:07:53+01:00",
+      "last_seen_at": "2026-12-08T08:07:53+01:00",
+      "sitemap_lastmod": "2023-01-15T22:24:30+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.associazioneauditorium.it/2023/02/15/1-festival-e-concorso-delle-fisarmoniche/",
+      "source_domain": "associazioneauditorium.it",
+      "source_names": [
+        "Associazione Auditorium"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-08T08:07:53+01:00",
+      "last_seen_at": "2026-12-08T08:07:53+01:00",
+      "sitemap_lastmod": "2023-10-05T17:31:17+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.colafemminapianocompetition.it/concorso-2026/",
+      "source_domain": "colafemminapianocompetition.it",
+      "source_names": [
+        "Associazione Giovanni Colafemmina"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-08T08:07:53+01:00",
+      "last_seen_at": "2026-12-08T08:07:53+01:00",
+      "sitemap_lastmod": "2026-11-15T22:59:15+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.colafemminapianocompetition.it/iscrizioni/",
+      "source_domain": "colafemminapianocompetition.it",
+      "source_names": [
+        "Associazione Giovanni Colafemmina"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-08T08:07:53+01:00",
+      "last_seen_at": "2026-12-08T08:07:53+01:00",
+      "sitemap_lastmod": "2026-11-15T09:32:41+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consme.it/images/Segreteria/CALENDARIO%20ACCADEMICO%2020262027.2.pdf",
+      "source_domain": "consme.it",
+      "source_names": [
+        "Conservatorio statale di musica di Messina “Arcangelo Corelli”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-07T17:58:53+01:00",
+      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consme.it/images/bandi_e_graduatorie/2026_2027/Decreto_adozione_Graduatoria_Provvisoria_concorso_funzionario-signed.pdf",
+      "source_domain": "consme.it",
+      "source_names": [
+        "Conservatorio statale di musica di Messina “Arcangelo Corelli”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-07T17:58:53+01:00",
+      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consme.it/images/Amministrazione_trasparente/bandi_e_contratti/Decreto_adozione_Graduatoria_definitiva_concorso_funzionario_progressione_verticale_signed.pdf",
+      "source_domain": "consme.it",
+      "source_names": [
+        "Conservatorio statale di musica di Messina “Arcangelo Corelli”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-07T17:58:53+01:00",
+      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consme.it/images/albo_pretorio/albo_2016/Bando_aggiornamento_graduatorie_permanenti_Assistenti_e_Coadiutori_2016.pdf",
+      "source_domain": "consme.it",
+      "source_names": [
+        "Conservatorio statale di musica di Messina “Arcangelo Corelli”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-07T17:58:53+01:00",
+      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consme.it/images/albo_pretorio/albo_2016/AVVISO__18_luglio_2016.pdf",
+      "source_domain": "consme.it",
+      "source_names": [
+        "Conservatorio statale di musica di Messina “Arcangelo Corelli”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-07T17:58:53+01:00",
+      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consme.it/images/Amministrazione_trasparente/bandi_e_contratti/Decreto_adozione_graduatoria_definitiva_concorso_reclutamento_funzionario_a_tempo_indeterminato.pdf",
+      "source_domain": "consme.it",
+      "source_names": [
+        "Conservatorio statale di musica di Messina “Arcangelo Corelli”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-07T17:58:53+01:00",
+      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://beethovenacam.jimdofree.com/app/download/5329270709/__www.arealocale.com_default.asp_print%3Dtrue%26print%3Dtrue%26pri.pdf?t=1442318400",
+      "source_domain": "beethovenacam.jimdofree.com",
+      "source_names": [
+        "Società Beethoven ACAM"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-07T17:58:53+01:00",
+      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://beethovenacam.jimdofree.com/app/download/5329306909/5503-il-concorso-scaramuzza-giunto-alla-xiv-edizione.pdf?t=1442318400",
+      "source_domain": "beethovenacam.jimdofree.com",
+      "source_names": [
+        "Società Beethoven ACAM"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-07T17:58:53+01:00",
+      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://beethovenacam.jimdofree.com/app/download/5329308509/__www.secom.it_ecom_notizie_scheda_articolo_12597_.pdf?t=1442318400",
+      "source_domain": "beethovenacam.jimdofree.com",
+      "source_names": [
+        "Società Beethoven ACAM"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-07T17:58:53+01:00",
+      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://beethovenacam.jimdofree.com/app/download/5329307609/__www.lostradone.it_archivio-news_41-societa_910-successo-.pdf?t=1442318400",
+      "source_domain": "beethovenacam.jimdofree.com",
+      "source_names": [
+        "Società Beethoven ACAM"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-07T17:58:53+01:00",
+      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriorovigo.it/wp-content/uploads/2026/10/DD-650-prot.-12045-Bando-Dottorato-2026_2027-MPI_signed.pdf",
+      "source_domain": "conservatoriorovigo.it",
+      "source_names": [
+        "Conservatorio statale di musica di Rovigo “Francesco Venezze”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-07T17:58:53+01:00",
+      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriorovigo.it/wp-content/uploads/2026/10/Decreto-694-prot.-13214AC9-nomina-commissione-_signed.pdf",
+      "source_domain": "conservatoriorovigo.it",
+      "source_names": [
+        "Conservatorio statale di musica di Rovigo “Francesco Venezze”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-07T17:58:53+01:00",
+      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriorovigo.it/wp-content/uploads/2026/10/Dottorato-di-ricerca-MPI-XLII-ciclo-a.a.-2026-2027-Verbale-n.-1-insediamento-e-criteri-di-valutazione.pdf",
+      "source_domain": "conservatoriorovigo.it",
+      "source_names": [
+        "Conservatorio statale di musica di Rovigo “Francesco Venezze”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-07T17:58:53+01:00",
+      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriorovigo.it/wp-content/uploads/2026/11/D.D.-705-Prot.-13361_AC9-Elenco-ammessi-alla-prova-pratica-MPI_signed.pdf",
+      "source_domain": "conservatoriorovigo.it",
+      "source_names": [
+        "Conservatorio statale di musica di Rovigo “Francesco Venezze”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-07T17:58:53+01:00",
+      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriorovigo.it/wp-content/uploads/2026/11/D.D.-712-Prot.-13715_D-Approvazione-atti-della-selezione-e-graduatoria-provvisoria_signed.pdf",
+      "source_domain": "conservatoriorovigo.it",
+      "source_names": [
+        "Conservatorio statale di musica di Rovigo “Francesco Venezze”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-07T17:58:53+01:00",
+      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriorovigo.it/wp-content/uploads/2026/12/D.D.-721-Prot.-13954_D-Dottorato-di-Ricerca-MPI-XLII-ciclo-Graduatoria-definitiva_signed.pdf",
+      "source_domain": "conservatoriorovigo.it",
+      "source_names": [
+        "Conservatorio statale di musica di Rovigo “Francesco Venezze”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-07T17:58:53+01:00",
+      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
     {
       "url": "https://collegiumpromusica.com/ensemble-vocale-cantus-januae-luca-dellacasa/",
       "source_domain": "collegiumpromusica.com",
@@ -62729,247 +63336,356 @@
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.consme.it/images/Segreteria/CALENDARIO%20ACCADEMICO%2020262027.2.pdf",
-      "source_domain": "consme.it",
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/09/bando-gdi-a-tempo-determinato-CANTO-POP.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
       "source_names": [
-        "Conservatorio statale di musica di Messina “Arcangelo Corelli”"
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
       ],
       "regions": [
-        "Sicilia"
+        "Puglia"
       ],
-      "first_discovered_at": "2026-12-07T17:58:53+01:00",
-      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.consme.it/images/bandi_e_graduatorie/2026_2027/Decreto_adozione_Graduatoria_Provvisoria_concorso_funzionario-signed.pdf",
-      "source_domain": "consme.it",
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/09/ALLEGATO-A-BANDI-gdi.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
       "source_names": [
-        "Conservatorio statale di musica di Messina “Arcangelo Corelli”"
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
       ],
       "regions": [
-        "Sicilia"
+        "Puglia"
       ],
-      "first_discovered_at": "2026-12-07T17:58:53+01:00",
-      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.consme.it/images/Amministrazione_trasparente/bandi_e_contratti/Decreto_adozione_Graduatoria_definitiva_concorso_funzionario_progressione_verticale_signed.pdf",
-      "source_domain": "consme.it",
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/05/ALLEGATO-B-BANDI.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
       "source_names": [
-        "Conservatorio statale di musica di Messina “Arcangelo Corelli”"
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
       ],
       "regions": [
-        "Sicilia"
+        "Puglia"
       ],
-      "first_discovered_at": "2026-12-07T17:58:53+01:00",
-      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.consme.it/images/albo_pretorio/albo_2016/Bando_aggiornamento_graduatorie_permanenti_Assistenti_e_Coadiutori_2016.pdf",
-      "source_domain": "consme.it",
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/09/nomina-commissione-gdi-canto-pop.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
       "source_names": [
-        "Conservatorio statale di musica di Messina “Arcangelo Corelli”"
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
       ],
       "regions": [
-        "Sicilia"
+        "Puglia"
       ],
-      "first_discovered_at": "2026-12-07T17:58:53+01:00",
-      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.consme.it/images/albo_pretorio/albo_2016/AVVISO__18_luglio_2016.pdf",
-      "source_domain": "consme.it",
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/10/decreto-criteri-valutazione-bando-canto-pop.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
       "source_names": [
-        "Conservatorio statale di musica di Messina “Arcangelo Corelli”"
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
       ],
       "regions": [
-        "Sicilia"
+        "Puglia"
       ],
-      "first_discovered_at": "2026-12-07T17:58:53+01:00",
-      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.consme.it/images/Amministrazione_trasparente/bandi_e_contratti/Decreto_adozione_graduatoria_definitiva_concorso_reclutamento_funzionario_a_tempo_indeterminato.pdf",
-      "source_domain": "consme.it",
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/11/graduatoria-provvisoria-canto-pop.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
       "source_names": [
-        "Conservatorio statale di musica di Messina “Arcangelo Corelli”"
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
       ],
       "regions": [
-        "Sicilia"
+        "Puglia"
       ],
-      "first_discovered_at": "2026-12-07T17:58:53+01:00",
-      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://beethovenacam.jimdofree.com/app/download/5329270709/__www.arealocale.com_default.asp_print%3Dtrue%26print%3Dtrue%26pri.pdf?t=1442318400",
-      "source_domain": "beethovenacam.jimdofree.com",
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/11/grad-definitiva-canto-pop.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
       "source_names": [
-        "Società Beethoven ACAM"
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
       ],
       "regions": [
-        "Calabria"
+        "Puglia"
       ],
-      "first_discovered_at": "2026-12-07T17:58:53+01:00",
-      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://beethovenacam.jimdofree.com/app/download/5329306909/5503-il-concorso-scaramuzza-giunto-alla-xiv-edizione.pdf?t=1442318400",
-      "source_domain": "beethovenacam.jimdofree.com",
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/07/Bando-Ammissioni-straordinarie-26-27.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
       "source_names": [
-        "Società Beethoven ACAM"
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
       ],
       "regions": [
-        "Calabria"
+        "Puglia"
       ],
-      "first_discovered_at": "2026-12-07T17:58:53+01:00",
-      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://beethovenacam.jimdofree.com/app/download/5329308509/__www.secom.it_ecom_notizie_scheda_articolo_12597_.pdf?t=1442318400",
-      "source_domain": "beethovenacam.jimdofree.com",
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/08/Calendario-Ammissioni-straordinarie26-27-Corso-Base-1.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
       "source_names": [
-        "Società Beethoven ACAM"
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
       ],
       "regions": [
-        "Calabria"
+        "Puglia"
       ],
-      "first_discovered_at": "2026-12-07T17:58:53+01:00",
-      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://beethovenacam.jimdofree.com/app/download/5329307609/__www.lostradone.it_archivio-news_41-societa_910-successo-.pdf?t=1442318400",
-      "source_domain": "beethovenacam.jimdofree.com",
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/09/Calendario-Ammissioni-straordinarie26-27-Propedeutico.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
       "source_names": [
-        "Società Beethoven ACAM"
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
       ],
       "regions": [
-        "Calabria"
+        "Puglia"
       ],
-      "first_discovered_at": "2026-12-07T17:58:53+01:00",
-      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://conservatoriorovigo.it/wp-content/uploads/2026/10/DD-650-prot.-12045-Bando-Dottorato-2026_2027-MPI_signed.pdf",
-      "source_domain": "conservatoriorovigo.it",
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/08/Calendario-Ammissioni-straordinarie26-27-Triennio.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
       "source_names": [
-        "Conservatorio statale di musica di Rovigo “Francesco Venezze”"
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
       ],
       "regions": [
-        "Veneto"
+        "Puglia"
       ],
-      "first_discovered_at": "2026-12-07T17:58:53+01:00",
-      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://conservatoriorovigo.it/wp-content/uploads/2026/10/Decreto-694-prot.-13214AC9-nomina-commissione-_signed.pdf",
-      "source_domain": "conservatoriorovigo.it",
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/08/Calendario-Ammissioni-straordinarie26-27-Biennio.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
       "source_names": [
-        "Conservatorio statale di musica di Rovigo “Francesco Venezze”"
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
       ],
       "regions": [
-        "Veneto"
+        "Puglia"
       ],
-      "first_discovered_at": "2026-12-07T17:58:53+01:00",
-      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://conservatoriorovigo.it/wp-content/uploads/2026/10/Dottorato-di-ricerca-MPI-XLII-ciclo-a.a.-2026-2027-Verbale-n.-1-insediamento-e-criteri-di-valutazione.pdf",
-      "source_domain": "conservatoriorovigo.it",
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/09/Calendari-ammissioni-STRAORDINARIE-prove-teoriche-Armonia-classica-esterni-26-27-1.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
       "source_names": [
-        "Conservatorio statale di musica di Rovigo “Francesco Venezze”"
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
       ],
       "regions": [
-        "Veneto"
+        "Puglia"
       ],
-      "first_discovered_at": "2026-12-07T17:58:53+01:00",
-      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://conservatoriorovigo.it/wp-content/uploads/2026/11/D.D.-705-Prot.-13361_AC9-Elenco-ammessi-alla-prova-pratica-MPI_signed.pdf",
-      "source_domain": "conservatoriorovigo.it",
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/09/Calendario-ammissioni-STRAORDINARIE-proveTRPM-16-09-2026_26-27-2.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
       "source_names": [
-        "Conservatorio statale di musica di Rovigo “Francesco Venezze”"
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
       ],
       "regions": [
-        "Veneto"
+        "Puglia"
       ],
-      "first_discovered_at": "2026-12-07T17:58:53+01:00",
-      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://conservatoriorovigo.it/wp-content/uploads/2026/11/D.D.-712-Prot.-13715_D-Approvazione-atti-della-selezione-e-graduatoria-provvisoria_signed.pdf",
-      "source_domain": "conservatoriorovigo.it",
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/09/Calendario-ammissioni-STRAORDINARIE-proveTRPM-28-09-2026_26-27.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
       "source_names": [
-        "Conservatorio statale di musica di Rovigo “Francesco Venezze”"
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
       ],
       "regions": [
-        "Veneto"
+        "Puglia"
       ],
-      "first_discovered_at": "2026-12-07T17:58:53+01:00",
-      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://conservatoriorovigo.it/wp-content/uploads/2026/12/D.D.-721-Prot.-13954_D-Dottorato-di-Ricerca-MPI-XLII-ciclo-Graduatoria-definitiva_signed.pdf",
-      "source_domain": "conservatoriorovigo.it",
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/09/Calendario-ammissioni-STRAORDINARIE-prova-Armonia-pop-rock-jazz-17-09-26.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
       "source_names": [
-        "Conservatorio statale di musica di Rovigo “Francesco Venezze”"
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
       ],
       "regions": [
-        "Veneto"
+        "Puglia"
       ],
-      "first_discovered_at": "2026-12-07T17:58:53+01:00",
-      "last_seen_at": "2026-12-07T17:58:53+01:00",
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/09/Calendario-ammissioni-STRAORDINARIE-prove-teoriche-POP-ROCK-JAZZ_7-10-26.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
+      "source_names": [
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/09/Calendario-ammissioni-STRAORDINARIE-prove-teoriche-TRPM-candidati-exstra-UE-26-27.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
+      "source_names": [
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/09/Calendario-ammissioni-STRAORDINARIE-prova-ita-ing-candidati-Extra-UE-26-27-2.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
+      "source_names": [
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/08/Bando-Scienze-e-culture-del-patrimonio-musicale-XLII-ciclo.DEF-signed.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
+      "source_names": [
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/08/Call-Sciences-and-cultures-of-musical-heritage-EN-XLII-cycle.DEF-signed.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
+      "source_names": [
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.consfi.it/wp-content/uploads/2025/03/Charter-for-higer-education.pdf",
+      "source_domain": "consfi.it",
+      "source_names": [
+        "Conservatorio statale di musica di Firenze “Luigi Cherubini”"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-08T08:08:24+01:00",
+      "last_seen_at": "2026-12-08T08:08:24+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     }
   ],
   "runs": [
+    {
+      "started_at": "2026-12-08T08:07:53+01:00",
+      "sources_available": 192,
+      "due_sources_available": 160,
+      "sources_checked": 6,
+      "domains_checked": [
+        "amicidellamusicasansevero.it",
+        "amicidellamusicataranto.it",
+        "amicimusicacocito.it",
+        "associazioneauditorium.it",
+        "barlettapianofestival.it",
+        "colafemminapianocompetition.it"
+      ],
+      "sitemaps_found": 3,
+      "rss_feeds_found": 1,
+      "candidate_pages_seen": 8,
+      "errors": [],
+      "blocked_or_unavailable": 0
+    },
     {
       "started_at": "2026-12-07T17:58:16+01:00",
       "sources_available": 184,
@@ -63438,7 +64154,7 @@
       "blocked_or_unavailable": 0
     }
   ],
-  "updated_at": "2026-12-07T17:59:55+01:00",
-  "source_count": 184,
-  "next_source_index": 126
+  "updated_at": "2026-12-08T08:09:32+01:00",
+  "source_count": 192,
+  "next_source_index": 132
 }
