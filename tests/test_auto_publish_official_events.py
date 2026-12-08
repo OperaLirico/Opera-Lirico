@@ -29,7 +29,7 @@ class AutoPublishTests(unittest.TestCase):
         self.assertIsNone(p.masterclass(self.mc(date_signals=["1 January 2026"],date_context=["1 January 2026"]),date(2026,12,7),"now"))
     def test_auto_publishes_official_vocal_audition_with_future_deadline(self):
         r=p.opportunity(self.page(),{"conservatorio.example"},date(2026,12,7),"now")
-        self.assertEqual(r["opportunity_type"],"opera_role")
+        self.assertEqual(r["opportunity_type"],"conservatory_admission")
         self.assertEqual(r["application_deadline_date"],"2026-12-17")
         self.assertEqual(r["publication_status"],"published")
     def test_opportunity_requires_official_source_vocal_signal_and_future_date(self):
