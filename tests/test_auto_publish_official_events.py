@@ -59,4 +59,18 @@ class AutoPublishTests(unittest.TestCase):
             "choir",
         )
 
+    def test_instrument_course_is_rejected_when_page_text_contains_unrelated_vocal_notice(self):
+        page = self.page(
+            title="Contrabbasso Jazz - propedeutico - Conservatorio di Musica",
+            content_excerpt=(
+                "Contrabbasso Jazz - propedeutico. Programma di ammissione. "
+                "Bando di AUDIZIONE per cantanti esterni. Domande entro il 17 dicembre 2026."
+            ),
+            application_deadline_candidates=["2026-12-17"],
+            classified_event_date_candidates=["2026-12-02"],
+        )
+        self.assertIsNone(
+            p.opportunity(page, {"conservatorio.example"}, date(2026, 12, 7), "now")
+        )
+
 if __name__=="__main__": unittest.main()
