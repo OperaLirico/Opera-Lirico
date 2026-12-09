@@ -395,3 +395,11 @@ footer a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(
 .opportunity-evidence li p{margin:0 0 5px;color:var(--ink)!important;font-size:12px!important;line-height:1.65}
 .opportunity-evidence li a{color:var(--brand-2);text-decoration:none;font-weight:600}
 .opportunity-evidence li small{display:block;margin-top:3px;color:var(--ink-soft);font-size:10px}
+
+
+/* Transparent eligibility assessment in natural-language opportunity search */
+.opportunity-fit{padding:9px 12px;border-radius:8px;font-size:13px;margin:12px 0}
+.opportunity-fit strong{margin-right:5px}
+.opportunity-fit-match{background:#edf4ef;color:#24563c}
+.opportunity-fit-unknown{background:#f5f1e7;color:#765a2d}
+.opportunity-fit-mismatch{background:#f7ece9;color:#8b3c32}
