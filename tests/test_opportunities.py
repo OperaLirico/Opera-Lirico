@@ -137,6 +137,12 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertIn("officialPdfUrl:record.official_pdf_url", APP)
         self.assertIn("o.officialPdfUrl", APP)
         self.assertIn("下载官方简章 PDF", APP)
+        self.assertIn("const evidence=(record.evidence||[])", APP)
+        self.assertIn("/^https:\\/\\//i.test(item.url)", APP)
+        self.assertIn("publicExcerpt(item.excerpt).slice(0,320)", APP)
+        self.assertIn("查看官方依据", APP)
+        self.assertIn("查看原文证据", APP)
+        self.assertIn(".opportunity-evidence", (ROOT / "styles.css").read_text(encoding="utf-8"))
 
     def test_carlo_felice_2027_academy_is_one_consolidated_record(self):
         records = [item for item in DATA["items"]
