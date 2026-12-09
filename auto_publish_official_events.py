@@ -122,6 +122,10 @@ def opportunity(p,domains,today,stamp):
       "evidence":[{"url":url,"excerpt":excerpt,"checked_at":stamp}],
       "title_zh":title or name,
       "notes":"官方机构页面明确发布了声乐相关机会，系统自动收录。申请截止日期："+("、".join(deadlines) if deadlines else "官方页面未明确")+"；活动日期："+("、".join(events) if events else "官方页面未明确")+"。年龄、费用、申请材料及具体安排以官方公告为准。"}
+    if urlsplit(url).path.lower().endswith(".pdf"):
+        item["official_pdf_url"] = url
+    else:
+        item["application_url"] = url
     if deadlines: item["application_deadline_date"]=deadlines[0]
     return item
 
