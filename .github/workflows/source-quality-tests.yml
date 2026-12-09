@@ -98,6 +98,8 @@ jobs:
         run: |
           node --check app.js
           node --check ops-dashboard/worker.js
+      - name: Test natural-language opportunity search
+        run: node --test tests/test_opportunity_intent.js
       - name: Validate JSON data contract
         run: |
           python -m json.tool data/opportunity.schema.json > /dev/null
