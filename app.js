@@ -486,7 +486,7 @@ function parseOpportunityIntent(raw=''){
     intent.free=true;
     terms=terms.replace(/免费|免报名费|free|gratis|no fee/gi,' ');
   }
-  terms=terms.replace(/适合|寻找|查找|有没有|我想要|我想找|机会|项目|岁|anni|years old/g,' ');
+  terms=terms.replace(/意大利/g,'italia').replace(/适合|寻找|查找|有没有|我想要|我想找|机会|项目|岁|anni|years old/g,' ');
   intent.terms=normalizeSearch(terms);
   return intent;
 }
@@ -523,7 +523,7 @@ function renderCalls(){
     const typeMatch=(opportunityTypeFilter==='all'||o.type===opportunityTypeFilter)&&(!intent.type||o.type===intent.type);
     const voices=o.voiceTypes||[];
     const voiceMatch=(opportunityVoiceFilter==='all'||voices.includes(opportunityVoiceFilter))
-      &&(!intent.voice||voices.includes(intent.voice)||voices.includes('all_voices')||voices.includes('unspecified'));
+      &&(!intent.voice||voices.includes(intent.voice)||voices.includes('all_voices')||voices.includes('unspecified')||voices.length===0);
     const ageMatch=ageMatchesOpportunity(intent.age,o);
     const feeMatch=!intent.free||o.feeEur==null||o.feeEur===0;
     const haystack=normalizeSearch([o.title,o.originalTitle,o.place,o.source,o.category,o.summary].filter(Boolean).join(' '));
