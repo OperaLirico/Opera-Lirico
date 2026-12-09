@@ -185,6 +185,8 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertIn("intent.type", APP)
         self.assertIn("intent.age", APP)
         self.assertIn("intent.free", APP)
+        self.assertIn("terms.replace(/意大利/g,'italia')", APP)
+        self.assertIn("voices.length===0", APP)
         self.assertIn("o.summary", APP)
         self.assertIn("年龄要求未注明，请核对官方章程", APP)
         self.assertIn("报名费用未注明，请核对官方公告", APP)
