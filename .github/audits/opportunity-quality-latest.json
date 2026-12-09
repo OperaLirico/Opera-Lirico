@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-06T16:46:59+01:00",
+  "generated_at": "2026-12-09T22:13:07+01:00",
   "source_file": "data/opportunities.json",
-  "total_records": 9,
-  "published_records_in_file": 5,
+  "total_records": 14,
+  "published_records_in_file": 7,
   "currently_open_public_records": 5,
   "deadlines_within_7_days": [
     {
@@ -12,25 +12,7 @@
       "source_url_missing": false,
       "application_url_missing": false,
       "official_pdf_missing": false,
-      "verification_timestamp": "2026-11-23T16:20:00+01:00"
-    },
-    {
-      "id": "carlofelice-choir-basses-2026",
-      "title": "Concorso per Artisti del Coro – Bassi",
-      "deadline": "2026-12-07T23:59:00+01:00",
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": false,
-      "verification_timestamp": "2026-11-23T16:20:00+01:00"
-    },
-    {
-      "id": "carlofelice-choir-baritones-2026",
-      "title": "Concorso per Artisti del Coro – Baritoni",
-      "deadline": "2026-12-07T23:59:00+01:00",
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": false,
-      "verification_timestamp": "2026-11-23T16:20:00+01:00"
+      "verification_timestamp": "2026-12-07T13:06:00+01:00"
     },
     {
       "id": "georg-solti-bel-canto-course-2027",
@@ -59,25 +41,7 @@
       "source_url_missing": false,
       "application_url_missing": false,
       "official_pdf_missing": false,
-      "verification_timestamp": "2026-11-23T16:20:00+01:00"
-    },
-    {
-      "id": "carlofelice-choir-basses-2026",
-      "title": "Concorso per Artisti del Coro – Bassi",
-      "deadline": "2026-12-07T23:59:00+01:00",
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": false,
-      "verification_timestamp": "2026-11-23T16:20:00+01:00"
-    },
-    {
-      "id": "carlofelice-choir-baritones-2026",
-      "title": "Concorso per Artisti del Coro – Baritoni",
-      "deadline": "2026-12-07T23:59:00+01:00",
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": false,
-      "verification_timestamp": "2026-11-23T16:20:00+01:00"
+      "verification_timestamp": "2026-12-07T13:06:00+01:00"
     },
     {
       "id": "georg-solti-bel-canto-course-2027",
@@ -96,9 +60,37 @@
       "application_url_missing": false,
       "official_pdf_missing": false,
       "verification_timestamp": "2026-12-05T13:15:00+01:00"
+    },
+    {
+      "id": "auto-official-opportunity-93e49d194de38ce2",
+      "title": "Bando di AUDIZIONE finalizzato al conferimento di contratti di collaborazione per cantanti ESTERNI a supporto della didattica nella classe di Maestro collaboratore per Anno Accademico 2026/2027 - Conservatorio di Musica di Monopoli",
+      "deadline": "2026-12-17",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": false,
+      "verification_timestamp": "2026-12-09T18:54:32+01:00"
     }
   ],
-  "expired_but_still_published_in_file": [],
+  "expired_but_still_published_in_file": [
+    {
+      "id": "carlofelice-choir-basses-2026",
+      "title": "Concorso per Artisti del Coro – Bassi",
+      "deadline": "2026-12-07T23:59:00+01:00",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": false,
+      "verification_timestamp": "2026-11-23T16:20:00+01:00"
+    },
+    {
+      "id": "carlofelice-choir-baritones-2026",
+      "title": "Concorso per Artisti del Coro – Baritoni",
+      "deadline": "2026-12-07T23:59:00+01:00",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": false,
+      "verification_timestamp": "2026-11-23T16:20:00+01:00"
+    }
+  ],
   "published_missing_application_url": [],
   "published_missing_official_pdf_url": [
     {
@@ -116,17 +108,36 @@
   "published_missing_source_url": [],
   "published_missing_verification_timestamp": [],
   "published_invalid_urls": [],
-  "pending_or_non_official_records": [],
-  "stale_verification_over_7_days": [
+  "pending_or_non_official_records": [
     {
-      "id": "carlofelice-academy-2027",
-      "title": "Accademia di alto perfezionamento per cantanti lirici e pianisti accompagnatori 2027",
-      "deadline": "2026-12-10T23:59:00+01:00",
+      "id": "auto-official-opportunity-7eace5cff3fbca64",
+      "title": "BANDO_MAESTRO-COLLABORATORE_ESTERNI_2026-27.pdf",
+      "deadline": "2026-12-17",
       "source_url_missing": false,
-      "application_url_missing": false,
+      "application_url_missing": true,
       "official_pdf_missing": false,
-      "verification_timestamp": "2026-11-23T16:20:00+01:00"
+      "verification_timestamp": "2026-12-09T18:54:32+01:00"
     },
+    {
+      "id": "auto-official-opportunity-a38c05f4bfbf6dca",
+      "title": "Contrabbasso Jazz - propedeutico - Conservatorio di Musica di Monopoli",
+      "deadline": "2026-12-17",
+      "source_url_missing": false,
+      "application_url_missing": true,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2026-12-09T11:49:30+01:00"
+    },
+    {
+      "id": "auto-official-opportunity-d0f90974e115934b",
+      "title": "Contrabbasso - propedeutico - Conservatorio di Musica di Monopoli",
+      "deadline": "2026-12-17",
+      "source_url_missing": false,
+      "application_url_missing": true,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2026-12-09T11:49:30+01:00"
+    }
+  ],
+  "stale_verification_over_7_days": [
     {
       "id": "carlofelice-choir-basses-2026",
       "title": "Concorso per Artisti del Coro – Bassi",
