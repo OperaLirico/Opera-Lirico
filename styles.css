@@ -383,3 +383,6 @@ footer a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(
   .cons-orig-wrap summary{color:#554b40}
   .cons-orig .orig-key{color:#76501f}
 }
+
+.opportunity-intent{margin:9px 3px 0;font-size:12px;line-height:1.6;color:var(--ink-soft)}
+.opportunity-uncertainty{margin:8px 0 0;padding:8px 10px;border-left:2px solid var(--gold-soft);background:rgba(185,138,74,.08);border-radius:0 8px 8px 0;font-size:12px!important;line-height:1.55;color:var(--ink-soft)!important}
