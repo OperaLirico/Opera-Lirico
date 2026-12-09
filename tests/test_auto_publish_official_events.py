@@ -38,4 +38,25 @@ class AutoPublishTests(unittest.TestCase):
         self.assertIsNone(p.opportunity(self.page(fetch_status="blocked_by_robots"),{"conservatorio.example"},date(2026,12,7),"now"))
         self.assertIsNone(p.opportunity(self.page(classification="vocal_reference"),{"conservatorio.example"},date(2026,12,7),"now"))
 
+    def test_conservatory_organised_audition_is_classified_as_opera_role(self):
+        blob = (
+            "Conservatorio di Musica Example — Bando di audizione per cantanti lirici esterni. "
+            "Selezione per soprani, tenori e baritoni."
+        )
+        self.assertEqual(p.classify_type(blob), "opera_role")
+
+    def test_explicit_admission_notice_is_classified_as_conservatory_admission(self):
+        blob = "Conservatorio Example: Bando di ammissione ai corsi accademici 2027."
+        self.assertEqual(p.classify_type(blob), "conservatory_admission")
+
+    def test_competition_and_choir_types_keep_their_specific_classification(self):
+        self.assertEqual(
+            p.classify_type("Conservatorio: concorso internazionale per cantanti lirici"),
+            "vocal_competition",
+        )
+        self.assertEqual(
+            p.classify_type("Conservatorio: audizione per il coro e selezione corale"),
+            "choir",
+        )
+
 if __name__=="__main__": unittest.main()
