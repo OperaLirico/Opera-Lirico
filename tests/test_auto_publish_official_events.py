@@ -32,6 +32,7 @@ class AutoPublishTests(unittest.TestCase):
         self.assertEqual(r["opportunity_type"],"opera_role")
         self.assertEqual(r["application_deadline_date"],"2026-12-17")
         self.assertEqual(r["publication_status"],"published")
+        self.assertEqual(r["application_url"], "https://conservatorio.example/audizioni-cantanti")
     def test_opportunity_requires_official_source_vocal_signal_and_future_date(self):
         self.assertIsNone(p.opportunity(self.page(),{"other.example"},date(2026,12,7),"now"))
         self.assertIsNone(p.opportunity(self.page(application_deadline_candidates=["2026-11-17"]),{"conservatorio.example"},date(2026,12,7),"now"))
@@ -58,5 +59,28 @@ class AutoPublishTests(unittest.TestCase):
             p.classify_type("Conservatorio: audizione per il coro e selezione corale"),
             "choir",
         )
+
+    def test_instrument_course_is_rejected_when_page_text_contains_unrelated_vocal_notice(self):
+        page = self.page(
+            title="Contrabbasso Jazz - propedeutico - Conservatorio di Musica",
+            content_excerpt=(
+                "Contrabbasso Jazz - propedeutico. Programma di ammissione. "
+                "Bando di AUDIZIONE per cantanti esterni. Domande entro il 17 dicembre 2026."
+            ),
+            application_deadline_candidates=["2026-12-17"],
+            classified_event_date_candidates=["2026-12-02"],
+        )
+        self.assertIsNone(
+            p.opportunity(page, {"conservatorio.example"}, date(2026, 12, 7), "now")
+        )
+
+    def test_published_pdf_opportunity_exposes_official_pdf_link(self):
+        page = self.page(
+            url="https://conservatorio.example/bando-cantanti.pdf",
+            final_url="https://conservatorio.example/bando-cantanti.pdf",
+            title="Bando per cantanti esterni",
+        )
+        result = p.opportunity(page, {"conservatorio.example"}, date(2026, 12, 7), "now")
+        self.assertEqual(result["official_pdf_url"], "https://conservatorio.example/bando-cantanti.pdf")
 
 if __name__=="__main__": unittest.main()

@@ -16,6 +16,7 @@ ENDPOINTS=ROOT/"data/italy_official_source_endpoints.json"
 OPPORTUNITIES=ROOT/"data/opportunities.json"
 ROME=ZoneInfo("Europe/Rome")
 VOICE=re.compile(r"\b(soprano|sopranos|mezzo[- ]soprano|contralto|countertenor|tenor|tenori|baritone|baritono|baritoni|bass|basso|bassi|cantante|cantanti|singer|singers|vocalist|vocalists|voice|vocal|singing|opera singer|canto lirico|canto)\b",re.I)
+INSTRUMENTAL_TITLE=re.compile(r"\b(contrabbasso|double bass|pianoforte|piano|violino|violin|viola|violoncello|cello|flauto|flute|oboe|clarinetto|clarinet|sassofono|saxophone|tromba|trumpet|trombone|chitarra|guitar|arpa|harp|percussioni|percussion|organo|organ)\b",re.I)
 MASTERCLASS=re.compile(r"\b(master.?class|masterclass|corso di perfezionamento|lezioni intensive)\b",re.I)
 OPPORTUNITY=re.compile(r"\b(audizion\w*|selezion\w*|concorso|competizion\w*|bando|call for|young artist|academy|ruolo|ruoli|cantanti esterni)\b",re.I)
 VOICE_MAP=[(re.compile(p,re.I),v) for p,v in [(r"\bsoprano","soprano"),(r"\bmezzo[- ]soprano","mezzo_soprano"),(r"\bcontralto","contralto"),(r"\bcountertenor","countertenor"),(r"\btenor|tenore|tenori","tenor"),(r"\bbaritone|baritono|baritoni","baritone"),(r"\bbass|basso|bassi","bass")]]
@@ -102,6 +103,10 @@ def opportunity(p,domains,today,stamp):
     if p.get("fetch_status")!="ok" or p.get("classification")!="potential_vocal_opportunity": return None
     if not https(url) or domain not in domains or len(excerpt)<120: return None
     if not OPPORTUNITY.search(blob) or not VOICE.search(blob): return None
+    # Some conservatory pages append related announcements or site-wide news to
+    # their extracted text. Do not let a vocal notice in that unrelated text turn
+    # an instrument-specific course/admission page into a singer opportunity.
+    if INSTRUMENTAL_TITLE.search(title) and not VOICE.search(title): return None
     deadlines=future(p.get("application_deadline_candidates",[]),today)
     events=future(p.get("classified_event_date_candidates",[]),today)
     if not deadlines and not events: return None
@@ -117,6 +122,10 @@ def opportunity(p,domains,today,stamp):
       "evidence":[{"url":url,"excerpt":excerpt,"checked_at":stamp}],
       "title_zh":title or name,
       "notes":"官方机构页面明确发布了声乐相关机会，系统自动收录。申请截止日期："+("、".join(deadlines) if deadlines else "官方页面未明确")+"；活动日期："+("、".join(events) if events else "官方页面未明确")+"。年龄、费用、申请材料及具体安排以官方公告为准。"}
+    if urlsplit(url).path.lower().endswith(".pdf"):
+        item["official_pdf_url"] = url
+    else:
+        item["application_url"] = url
     if deadlines: item["application_deadline_date"]=deadlines[0]
     return item
 
