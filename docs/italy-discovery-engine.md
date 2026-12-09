@@ -138,3 +138,18 @@ Coverage reporting now counts distinct official website domains from both the MU
 The Italy-wide workflow's regression suite covers the parser, regional report, AIAM directory refresh, AIAM website identity checks, official sitemap parsing and official page/PDF extraction. Backend-only discovery code, tests and review queues are excluded from unnecessary public Pages deployments.
 
 These changes improve discovery quality and reduce wasted review of media assets, but they do not prove complete coverage. AIAM member pages may not expose an official website, some sites may block automated access, and scanned PDFs still require OCR or manual review.
+
+
+## Operational snapshot and throughput adjustment (2026-12-09)
+
+Latest coverage snapshot (data/italy_discovery_coverage.json, generated 2026-12-09 01:08 Europe/Rome):
+- 20/20 Italian regions have MUR and music-network seed coverage.
+- 72 MUR institution seeds; 286 music-network seeds; 196 official website seeds, of which 102 have been discovered and checked.
+- 3,695 official candidate pages are indexed; 361 pages are counted as reviewed in the national coverage report. 87 pages are classified as potential vocal-opportunity candidates, not as confirmed events.
+- 55 reviewed pages contain application-deadline candidates; 93 contain classified event-date candidates; 182 still have unknown date roles.
+- 129 official PDF pages have been extracted; 9 require OCR. There are 6 page-fetch errors and 13 source errors.
+- The separate public-index queue contains 734 unique leads: 286 with resolved event regions and 448 with unverified regions. All 734 remain pending source verification and not publishable.
+
+The extraction workflow previously processed 36 official pages per run, three times daily. A recent run completed 36 pages (including 18 PDF pages) in under two minutes with zero fetch errors. The configured batch is therefore increased to 72 per run, retaining the existing 25-minute job timeout and prioritization of singer-specific pages and official PDFs. At three successful runs per day this doubles the nominal processing capacity from 108 to 216 pages/day; this is a throughput estimate, not a guarantee of full coverage because new candidates continue to arrive and some pages require retries or OCR.
+
+The key quality measures remain verified publishers, confirmed current calls, correctly assigned dates/regions, and duplicate/false-positive rates—not the raw number of indexed pages.
