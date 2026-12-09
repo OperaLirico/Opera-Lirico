@@ -79,7 +79,7 @@ def classify_type(blob):
         re.I,
     )
     role_specific = re.search(
-        r"\b(ruol[io]|roles?|casting|cantanti\s+esterni|external\s+singers?)\b",
+        r"\b(ruol[io]|roles?|casting|cantanti(?:\s+\w+){0,2}\s+esterni|external\s+singers?)\b",
         text,
         re.I,
     )
