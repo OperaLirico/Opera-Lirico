@@ -174,6 +174,24 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertIn("12月20日", record["notes"])
         self.assertTrue(record["official_pdf_url"].endswith("BandoSelezione_2Contralti_TM_2026.pdf"))
 
+    def test_natural_language_search_parses_voice_type_age_and_fee_without_ai_calls(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+        self.assertIn('placeholder="例如：30岁 男高音 免费 比赛"', html)
+        self.assertIn('id="opportunityIntent"', html)
+        self.assertIn("function parseOpportunityIntent(raw='')", APP)
+        self.assertIn("function ageMatchesOpportunity(age,opportunity)", APP)
+        self.assertIn("intent.voice", APP)
+        self.assertIn("intent.type", APP)
+        self.assertIn("intent.age", APP)
+        self.assertIn("intent.free", APP)
+        self.assertIn("o.summary", APP)
+        self.assertIn("年龄要求未注明，请核对官方章程", APP)
+        self.assertIn("报名费用未注明，请核对官方公告", APP)
+        self.assertIn(".opportunity-intent", styles)
+        self.assertIn(".opportunity-uncertainty", styles)
+        self.assertNotIn("fetch(", APP[APP.index("function parseOpportunityIntent"):APP.index("function renderCalls")])
+
     def test_opportunity_discovery_filters_and_verification_freshness_are_wired(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         styles = (ROOT / "styles.css").read_text(encoding="utf-8")
