@@ -199,9 +199,9 @@ class OfficialPageExtractionTests(unittest.TestCase):
         self.assertEqual(len({row["url"] for row in batch}), 4)
 
     def test_default_batch_size_increases_backlog_throughput(self):
-        self.assertEqual(BATCH_SIZE, 36)
-        items = [{"url": f"https://example.it/page/{index}"} for index in range(50)]
-        self.assertEqual(len(select_page_batch(items, 0, BATCH_SIZE)), 36)
+        self.assertEqual(BATCH_SIZE, 72)
+        items = [{"url": f"https://example.it/page/{index}"} for index in range(90)]
+        self.assertEqual(len(select_page_batch(items, 0, BATCH_SIZE)), 72)
 
     def test_invalid_batch_size_is_rejected_before_io(self):
         with self.assertRaises(ValueError):
