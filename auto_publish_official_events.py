@@ -60,13 +60,42 @@ def masterclass(c,today,stamp):
       "date_label_zh":"；".join(context[:3])[:600],"focus_zh":"声乐大师班 / 课程信息","fee_label_zh":"以主办方官方公告为准"}
 
 def classify_type(blob):
-    if re.search(r"\b(concorso|competition|competizione)\b",blob,re.I): return "vocal_competition"
-    if re.search(r"\b(choir|coro|corale)\b",blob,re.I): return "choir"
-    if re.search(r"\b(young artist|academy|accademia)\b",blob,re.I): return "young_artist"
-    if re.search(r"\b(conservatorio|ammissioni|admission)\b",blob,re.I): return "conservatory_admission"
-    if re.search(r"\b(audizion|audition|ruolo|role)\b",blob,re.I): return "opera_role"
-    return "other_vocal"
+    """Classify the event itself, not the institution named in the announcement.
 
+    Conservatorio is often the organiser of an opera audition; its presence alone
+    must never turn a casting call into an admissions notice.
+    """
+    text = clean(blob, 5000)
+    if re.search(r"\b(concorso|competition|competizione)\b", text, re.I):
+        return "vocal_competition"
+    if re.search(r"\b(choir|coro|corale)\b", text, re.I):
+        return "choir"
+
+    admission = re.search(
+        r"\b(ammission\w*|admission\w*|iscrizion\w*|enrolment|enrollment|"
+        r"entrance\s+exam|entry\s+exam|esame\s+di\s+ammissione|"
+        r"prove?\s+di\s+ammissione)\b",
+        text,
+        re.I,
+    )
+    role_specific = re.search(
+        r"\b(ruol[io]|roles?|casting|cantanti(?:\s+\w+){0,2}\s+esterni|external\s+singers?)\b",
+        text,
+        re.I,
+    )
+    audition = re.search(r"\b(audizion\w*|audition\w*|selezion\w*)\b", text, re.I)
+
+    # Explicit casting/role language wins over the organiser's name. If the
+    # announcement explicitly describes an admission process, keep that type.
+    if role_specific:
+        return "opera_role"
+    if admission:
+        return "conservatory_admission"
+    if audition:
+        return "opera_role"
+    if re.search(r"\b(young artist|academy|accademia)\b", text, re.I):
+        return "young_artist"
+    return "other_vocal"
 def opportunity(p,domains,today,stamp):
     url=clean(p.get("final_url") or p.get("url"),2000); domain=host(url)
     title=clean(p.get("title"),300); excerpt=clean(p.get("content_excerpt"),2000); blob=title+" "+excerpt

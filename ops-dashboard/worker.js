@@ -158,7 +158,7 @@ function renderDiscoveryCoverage(data){
   ["已监控官网域名",summary.official_sites_checked,"来源已进入官网监控队列"],
   ["官方候选页面",summary.official_candidate_pages,"来自官网 Sitemap / RSS"],
   ["已审核页面",summary.official_pages_reviewed,"程序已成功读取"],
-  ["潜在声乐机会",summary.official_vocal_opportunity_candidates,"仍需人工核验"],
+  ["潜在声乐机会",summary.official_vocal_opportunity_candidates,"等待官方信息验证与自动发布规则匹配"],
   ["待提取 PDF 链接",summary.official_pdf_link_candidates,"从官方公告页发现"],
   ["关联声乐公告",summary.official_related_announcement_candidates,"从官方页面正文链接中发现"],
   ["AIAM 资料页已检查",summary.aiam_member_profiles_scanned,"共 "+fmt(summary.aiam_member_profiles_available)+" 个资料页；待检查 "+fmt(summary.aiam_member_profiles_pending)],
