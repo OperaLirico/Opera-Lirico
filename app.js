@@ -712,12 +712,26 @@ function filterInstitutionRecords(records,query,dateOnly,levelFilter='all',audie
     }
     return true;
   }).sort((a,b)=>{
-    const oa=a.manual_status==='open'?1:0,ob=b.manual_status==='open'?1:0;
-    if(ob!==oa)return ob-oa;
-    const z=x=>isoFromText((x.deadline_lines||[]).join(' '))||zhIsoFromText(((x.zh||{}).d||[]).join(' '))||'9999';
-    const da=z(a),db=z(b);
-    if(da!==db)return da<db?-1:1;
-    return String(a.city||'').localeCompare(String(b.city||''),'zh');
+    const dates=record=>{
+      const zh=record.zh||{};
+      const exam=isoFromText(visibleCurrentLines(record.exam_dates).join(' '))||
+        zhIsoFromText(visibleCurrentLines(zh.x).join(' '));
+      const deadline=isoFromText(visibleCurrentLines(record.deadline_lines).join(' '))||
+        zhIsoFromText(visibleCurrentLines(zh.d).join(' '));
+      return {exam,deadline};
+    };
+    const rank=record=>{
+      const d=dates(record);
+      if(d.exam&&d.exam>=romeTodayDate())return {group:0,date:d.exam};
+      if(d.deadline&&d.deadline>=romeTodayDate())return {group:1,date:d.deadline};
+      if(d.exam||d.deadline)return {group:2,date:d.exam||d.deadline};
+      return {group:3,date:'9999-12-31'};
+    };
+    const ra=rank(a),rb=rank(b);
+    if(ra.group!==rb.group)return ra.group-rb.group;
+    if(ra.date!==rb.date)return ra.date.localeCompare(rb.date);
+    return String(a.school||'').localeCompare(String(b.school||''),'zh')||
+      String(a.city||'').localeCompare(String(b.city||''),'zh');
   });
 }
 function renderConservatori(){
@@ -725,7 +739,7 @@ function renderConservatori(){
   if(!wrap)return;
   const schools=conservatoriData.filter(c=>(c.number||0)<300);
   const readable=schools.filter(c=>c.status==='ok');
-  $('#conservatoriCount').textContent=`${readable.length}/${schools.length} 所院校有可用资料`;
+
   const filtered=filterInstitutionRecords(schools,consQuery,consDateOnly,consLevelFilter,consAudienceFilter);
   const groups=filtered.length?[{title:'公立音乐学院',hint:'Conservatorio',items:filtered}]:[];
   wrap.innerHTML=groups.map(g=>`<section class="cons-group"><div class="cons-group-head"><h3>${g.title}</h3><span>${g.hint} · ${g.items.length} 所</span></div><div class="cons-list">${g.items.map(consCard).join('')}</div></section>`).join('');
@@ -819,8 +833,17 @@ async function loadConservatori(){
         item.zh=merged;
       }
     }
-    const stamp=data.checked_at||(conservatoriData[0]||{}).checked_at;
-    $('#updatedAt').textContent=stamp?`最近检查：${new Intl.DateTimeFormat('zh-CN',{timeZone:'Europe/Rome',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(stamp))}`:'数据已载入';
+    const updateEl=$('#updatedAt');
+    const contentUpdatedAt=data.content_updated_at||data.last_content_change||'';
+    if(updateEl){
+      if(contentUpdatedAt&&Number.isFinite(Date.parse(contentUpdatedAt))){
+        updateEl.textContent=`最近更新：${new Intl.DateTimeFormat('zh-CN',{timeZone:'Europe/Rome',year:'numeric',month:'numeric',day:'numeric'}).format(new Date(contentUpdatedAt))}`;
+        updateEl.hidden=false;
+      }else{
+        updateEl.textContent='';
+        updateEl.hidden=true;
+      }
+    }
   }catch(error){conservatoriData=[];opportunities=[];$('#updatedAt').textContent='暂时无法载入数据，请重新载入。';}
   renderConservatori();
   renderAcademies();
