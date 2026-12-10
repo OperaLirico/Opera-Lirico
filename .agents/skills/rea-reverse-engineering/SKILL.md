@@ -1,10 +1,10 @@
 ---
 name: rea-reverse-engineering
 metadata:
-  upstream_release: "rea-agents-7.0.0"
+  upstream_release: "rea-agents-7.1.0"
   upstream_skill_version: "63"
-  upstream_main_commit: "8c9722e420335b9e99bcc93eb54d115a4e979086"
-  last_reviewed: "2026-12-07"
+  upstream_main_commit: "ce59d9c555d2212cdefc4670b3477c30b4f5ba7b"
+  last_reviewed: "2026-12-10"
 description: Use REA (Reverse Engineer Anything) to investigate behavior that cannot be established from OperaLab source alone, inspect authorized web/app artifacts, capture browser workflows, preserve evidence and limitations, and turn verified findings into scoped OperaLab implementations. Do not use for ordinary source-code analysis when repository code already answers the question.
 ---
 
@@ -23,8 +23,8 @@ This project skill is an OperaLab-specific operating guide. It does not replace 
 
 ## Upstream compatibility baseline
 
-- Last reviewed against official upstream `rea-agents-7.0.0`, released 2026-11-30; upstream `main` latest commit checked on 2026-12-07: `8c9722e420335b9e99bcc93eb54d115a4e979086`.
-- Upstream Skill metadata version at review: `63`; published npm/package release: `7.0.0`. The upstream `main` branch is ahead of the published release; a 7.1.0 release-please PR was visible on 2026-12-07 but was not yet a published release when checked. Do not describe main-only changes as available in npm 7.0.0.
+- Last reviewed against official upstream `rea-agents-7.1.0`, released 2026-12-09; upstream `main` latest commit checked on 2026-12-10: `ce59d9c555d2212cdefc4670b3477c30b4f5ba7b`.
+- Upstream Skill metadata version at review: `63`; published npm/package release: `7.1.0`. Keep the distinction between upstream Skill metadata, npm/CLI package, MCP registration, and the active client session.
 - Supported Node.js range in upstream package metadata: `^22.23.4 || ^24.22.1 || >=26.12.1`. The local MCP setup guide matches this range. The 7.0.0 release adds broader offline artifact/firmware coverage, retained Evidence usability improvements, additional MCP/provider setup and recovery controls, and optional native-analysis capabilities. These are not needed for OperaLab’s current website, browser, repertoire, or anatomy work, so no optional engine or new dependency is added.
 - Upstream release notes added/expanded desktop-task capture and AgentEnv build-computer workflows, offline inspection of additional shipped artifacts (including standalone bundles, firmware, NTFS acquisitions, API contracts, and V8 code-cache containers), and retained Evidence with pagination, explicit coverage, and recoverable resource limits.
 - Main-only commits observed after the 7.0.0 release include CLI option/report-page reuse and artifact-coverage refactors. These are tracked as unreleased upstream development, not assumed to be package features; no material OperaLab workflow change was identified in the checked commits.
