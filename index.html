@@ -200,12 +200,11 @@
         </label>
         <button id="consDateOnly" class="ghost-toggle" type="button" aria-pressed="false">只显示有明确日期的院校</button>
         <button id="consExpandAll" class="ghost-toggle" type="button" aria-pressed="false">展开全部院校</button>
+        <button id="refreshButton" class="ghost-toggle" type="button">更新数据</button>
       </div>
       <div id="consGroups" class="cons-groups" aria-live="polite"></div>
       <div id="conservatoriEmpty"></div>
-      <details class="europe-discovery">
-        <summary class="europe-discovery-summary">更多欧洲院校目录</summary>
-        <div class="europe-discovery-body">
+      <section class="europe-discovery">
           <div class="europe-discovery-head">
             <div><h3 id="europe-directory-title">欧洲其他音乐院校</h3><p>此目录用于拓展院校检索；具体声乐课程与招生安排请以各校官网为准。</p></div>
           </div>
@@ -214,8 +213,7 @@
             <label class="europe-country-label"><span>国家</span><select id="europeCountryFilter" aria-label="按国家筛选"><option value="all">全部国家</option></select></label>
           </div>
           <div id="europeInstitutions" class="europe-country-groups" aria-live="polite"><div class="empty">正在载入欧洲院校目录…</div></div>
-        </div>
-      </details>
+      </section>
     </section>
     <section class="shell wrap section panel" id="opera-academies" hidden>
       <button class="panel-back" type="button" data-back="tiles">← 返回入口</button>
