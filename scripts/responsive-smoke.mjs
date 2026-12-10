@@ -163,8 +163,8 @@ await interactionCheck(
       () => document.querySelectorAll("#europeInstitutions .europe-country-group").length > 0,
       { timeout: 12000 }
     );
-    const total = await page.locator("#europeCount").textContent();
-    if (!total || !total.includes("105")) return false;
+    const total = await page.locator("#europeInstitutions .europe-institution-card").count();
+    if (total !== 105) return false;
     await page.locator("#europeCountryFilter").selectOption("Germany");
     await page.waitForFunction(
       () => document.querySelectorAll("#europeInstitutions .europe-country-group").length === 1,
