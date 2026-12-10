@@ -82,10 +82,7 @@
       <a class="home-button home-button--primary" href="#tiles">浏览全部板块 <span aria-hidden="true">↓</span></a>
       <button class="home-text-link" type="button" data-open="open-calls">查看近期招募</button>
     </div>
-    <div class="home-proof">
-      <span class="home-proof-line"><b><span id="factCalls">—</span> 项开放报名</b><span id="updatedAt">正在载入最新数据…</span></span>
-      <button id="refreshButton" class="home-refresh" type="button">更新数据</button>
-    </div>
+
   </div>
 </section>
     <section class="shell wrap home-section home-sections" id="tiles" aria-labelledby="opportunity-title">
@@ -97,7 +94,7 @@
     <button class="tile" type="button" data-open="open-calls">
       <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v7a8 8 0 0 1-16 0z"/><path d="M8 10h.01M16 10h.01M9 15q3 2 6 0"/></svg></span>
       <span class="tile-main"><span class="tile-title">招募与比赛</span><span class="tile-desc">歌剧角色试唱、合唱团招募与专业声乐比赛。</span></span>
-      <span class="tile-stat"><b id="statCalls">—</b><small>项开放报名</small></span><span class="tile-arrow" aria-hidden="true">↗</span>
+      <span class="tile-arrow" aria-hidden="true">↗</span>
     </button>
     <button class="tile" type="button" data-open="conservatori">
       <span class="tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-5 9 5M5 10v9m4-9v9m6-9v9m4-9v9M3 20h18"/></svg></span>
@@ -186,8 +183,8 @@
     <section class="shell wrap section panel" id="conservatori" hidden>
       <button class="panel-back" type="button" data-back="tiles">← 返回入口</button>
       <div class="section-head">
-        <div><div class="eyebrow">Conservatorio · Ammissioni</div><h2>意大利公立音乐学院招生</h2><p>查看意大利公立音乐学院已收录的声乐课程、入学考试要求、报名时间和官方招生简章。欧洲其他国家的院校先列入候选目录，待逐校确认声乐课程与招生信息后再纳入正式招生数据。各校安排每年都可能变化，请以学校当年公告为准。</p></div>
-        <span id="conservatoriCount" class="count-pill">—</span>
+        <div><div class="eyebrow">Conservatorio · Ammissioni</div><h2>意大利公立音乐学院招生</h2><p>查看意大利公立音乐学院的声乐课程、入学考试要求、报名时间和官方招生简章。各校安排每年都可能变化，请以学校当年公告为准。</p></div>
+        <span id="updatedAt" class="updated-at" hidden></span>
       </div>
       <div class="cons-toolbar">
         <label class="searchbox"><span aria-hidden="true">⌕</span><input id="consSearchInput" type="search" placeholder="搜索城市或院校名称，例如：米兰、博洛尼亚" autocomplete="off" aria-label="搜索院校"></label>
@@ -206,24 +203,25 @@
       </div>
       <div id="consGroups" class="cons-groups" aria-live="polite"></div>
       <div id="conservatoriEmpty"></div>
-      <section class="europe-discovery" aria-labelledby="europe-directory-title">
-        <div class="europe-discovery-head">
-          <div><span class="eyebrow">EUROPEAN INSTITUTION INDEX</span><h3 id="europe-directory-title">欧洲音乐院校候选目录</h3><p>从欧洲音乐院校协会（AEC）成员目录发现院校，作为后续核实声乐课程与招生信息的起点。</p></div>
-          <div class="europe-summary"><strong id="europeCount">正在载入目录…</strong><span id="europeWebCount">官网入口统计载入中</span></div>
+      <details class="europe-discovery">
+        <summary class="europe-discovery-summary">更多欧洲院校目录</summary>
+        <div class="europe-discovery-body">
+          <div class="europe-discovery-head">
+            <div><h3 id="europe-directory-title">欧洲其他音乐院校</h3><p>此目录用于拓展院校检索；具体声乐课程与招生安排请以各校官网为准。</p></div>
+          </div>
+          <div class="europe-toolbar">
+            <label class="searchbox"><span aria-hidden="true">⌕</span><input id="europeSearchInput" type="search" placeholder="搜索国家、城市或院校名称" autocomplete="off" aria-label="搜索欧洲音乐院校"></label>
+            <label class="europe-country-label"><span>国家</span><select id="europeCountryFilter" aria-label="按国家筛选"><option value="all">全部国家</option></select></label>
+          </div>
+          <div id="europeInstitutions" class="europe-country-groups" aria-live="polite"><div class="empty">正在载入欧洲院校目录…</div></div>
         </div>
-        <div class="europe-toolbar">
-          <label class="searchbox"><span aria-hidden="true">⌕</span><input id="europeSearchInput" type="search" placeholder="搜索国家、城市或院校名称" autocomplete="off" aria-label="搜索欧洲音乐院校"></label>
-          <label class="europe-country-label"><span>国家</span><select id="europeCountryFilter" aria-label="按国家筛选"><option value="all">全部国家</option></select></label>
-        </div>
-        <div id="europeInstitutions" class="europe-country-groups" aria-live="polite"><div class="empty">正在载入欧洲院校目录…</div></div>
-        <p class="europe-disclaimer">重要说明：AEC 会员身份仅用于发现高等音乐教育机构，不代表该校一定开设古典声乐专业或当前开放招生。当前目录中的声乐课程与招生状态尚未逐校核实；请以院校官网为准。官网入口和 AEC 档案分别标注，避免把候选机构误认为已确认机会。</p>
-      </section>
+      </details>
     </section>
     <section class="shell wrap section panel" id="opera-academies" hidden>
       <button class="panel-back" type="button" data-back="tiles">← 返回入口</button>
       <div class="section-head">
         <div><div class="eyebrow">Opera Accademie</div><h2>歌剧院培训项目（Accademia）</h2><p>歌剧院和专业机构面向青年歌唱家的进修项目，可能包括声乐指导、角色排演和舞台实践。这类项目不一定属于学历课程；本板块优先展示仍开放报名且经过官方核验的项目，培训时长、费用和选拔方式以主办方公告为准。</p></div>
-        <span id="academyCount" class="count-pill">—</span>
+
       </div>
       <div class="cons-toolbar">
         <label class="searchbox"><span aria-hidden="true">⌕</span><input id="academySearchInput" type="search" placeholder="搜索城市、剧院或 Accademia 名称" autocomplete="off" aria-label="搜索剧院学院与专业培养项目"></label>
