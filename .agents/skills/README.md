@@ -42,3 +42,13 @@ References and reusable templates are stored beside the Skill. Use this Skill be
 `.agents/skills/frontend-design/` contains the unmodified Anthropic `frontend-design` Skill and its Apache-2.0 license, pinned to a reviewed upstream commit. It is an optional visual-design aid; the OperaLab-specific Skill takes precedence for product architecture, data trust, and project constraints.
 
 See `docs/product/skill-research-register-2026-12-10.md` for the reviewed sources and adoption decisions.
+
+## OperaLab product design
+
+Project-specific product, information architecture, visual-system, implementation and QA rules live in `.agents/skills/operalab-product-design/SKILL.md`. Use this Skill before changing any user-facing OperaLab page.
+
+## Upstream frontend design
+
+`.agents/skills/frontend-design/` contains the unmodified Anthropic `frontend-design` Skill and its Apache-2.0 license, pinned to a reviewed upstream commit. The OperaLab-specific Skill takes precedence for product architecture, data trust and project constraints.
+
+See `docs/product/skill-research-register-2026-12-10.md` for reviewed sources and adoption decisions.
