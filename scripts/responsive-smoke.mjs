@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import fs from "node:fs";
 
 const base = (process.argv[2] || "http://127.0.0.1:4173").replace(/\/$/, "");
 const pages = [
@@ -99,6 +100,77 @@ for (const path of pages) {
     }
   }
 }
+
+async function captureOpportunitySamples() {
+  fs.mkdirSync("artifacts", { recursive: true });
+  for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }]) {
+    const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
+    page.setDefaultTimeout(12000);
+    page.on("pageerror", (error) => pageErrors.push(`index.html opportunity sample: ${error.message}`));
+    try {
+      await page.goto(`${base}/index.html`, { waitUntil: "domcontentloaded", timeout: 45000 });
+      const suffix = viewport.width < 500 ? "mobile" : "desktop";
+      await page.locator('.tile[data-open="open-calls"]').click();
+      await page.waitForFunction(() => {
+        const panel = document.querySelector("#open-calls");
+        const list = document.querySelector("#opportunities");
+        return panel && !panel.hidden && list && (list.querySelector(".opportunity-card, .empty") || list.textContent.trim());
+      }, null, { timeout: 20000 });
+      let text = await page.locator("#open-calls").innerText();
+      if (text.includes("核验时间：")) failures.push("opportunity discovery: exact verification times should not be shown");
+      await page.evaluate(() => {
+        document.documentElement.style.scrollBehavior = "auto";
+        const panel = document.querySelector("#open-calls");
+        window.scrollTo(0, panel.offsetTop - 96);
+      });
+      await page.waitForFunction(() => document.querySelector("#open-calls").getBoundingClientRect().top >= 0 && document.querySelector("#open-calls").getBoundingClientRect().top < 120, null, { timeout: 5000 });
+      await page.screenshot({ path: `artifacts/audition-${suffix}.png`, animations: "disabled" });
+
+      await page.goto(`${base}/index.html`, { waitUntil: "domcontentloaded", timeout: 45000 });
+      await page.locator('.tile[data-open="conservatori"]').click();
+      await page.waitForFunction(() => document.querySelectorAll("#consGroups .cons-card").length > 0, null, { timeout: 20000 });
+      text = await page.locator("#conservatori").innerText();
+      if (!text.includes("数据读取时间不是公告更新时间")) failures.push("admissions: missing distinction between publisher content dates and background reads");
+      const school = page.locator("#consGroups .cons-card").first();
+      await school.locator("summary").first().click();
+      if (!(await school.innerText()).includes("招生与报名入口（院校官网）")) failures.push("admissions: first-party admissions entry link missing from expanded school record");
+      await page.evaluate(() => {
+        document.documentElement.style.scrollBehavior = "auto";
+        const panel = document.querySelector("#conservatori");
+        window.scrollTo(0, panel.offsetTop - 96);
+      });
+      await page.waitForFunction(() => document.querySelector("#conservatori").getBoundingClientRect().top >= 0 && document.querySelector("#conservatori").getBoundingClientRect().top < 120, null, { timeout: 5000 });
+      await page.screenshot({ path: `artifacts/admissions-${suffix}.png`, animations: "disabled" });
+    } catch (error) {
+      failures.push(`admissions/audition screenshot [${viewport.width}]: ${error.message}`);
+    } finally {
+      await page.close();
+    }
+  }
+}
+
+await captureOpportunitySamples();
+
+async function auditionNaturalLanguageSearchCheck() {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  page.setDefaultTimeout(12000);
+  page.on("pageerror", (error) => pageErrors.push(`index.html audition search: ${error.message}`));
+  try {
+    await page.goto(`${base}/index.html`, { waitUntil: "domcontentloaded", timeout: 45000 });
+    await page.locator('.tile[data-open="open-calls"]').click();
+    await page.locator("#opportunitySearch").fill("30岁 男高音 免费 比赛");
+    const intent = await page.locator("#opportunityIntent").innerText();
+    for (const term of ["男高音", "声乐比赛", "30岁", "免费"]) {
+      if (!intent.includes(term)) failures.push(`audition search did not recognize ${term}`);
+    }
+  } catch (error) {
+    failures.push(`audition natural-language search failed: ${error.message}`);
+  } finally {
+    await page.close();
+  }
+}
+
+await auditionNaturalLanguageSearchCheck();
 
 async function interactionCheck(path, selector, label, verify) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });

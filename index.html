@@ -52,6 +52,7 @@
   <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
   <title>OperaLab.｜欧洲声乐机会、音乐学院招生与曲目资料</title>
   <link rel="stylesheet" href="assets/site-system.css?v=20261123-europe">
+  <link rel="stylesheet" href="assets/opportunity-discovery.css?v=20261211-1">
   <link rel="stylesheet" href="assets/design-award-refinement.css?v=20261130-1">
   <link rel="stylesheet" href="assets/repertoire-search-refinement.css?v=20261130-1">
 </head>
@@ -183,8 +184,8 @@
     <section class="shell wrap section panel" id="conservatori" hidden>
       <button class="panel-back" type="button" data-back="tiles">← 返回入口</button>
       <div class="section-head">
-        <div><div class="eyebrow">Conservatorio · Ammissioni</div><h2>意大利公立音乐学院招生</h2><p>浏览意大利公立音乐学院及其官方招生页。只有官方资料明确说明的报名状态、考试日期和要求才会展示；未标注日期不代表仍在招生，请以学校当年公告为准。</p></div>
-        <span id="updatedAt" class="updated-at" hidden></span>
+        <div><div class="eyebrow">Conservatorio · Ammissioni</div><h2>意大利公立音乐学院招生</h2><p>优先查看近期考试日期、申请截止日期和申请条件。每所院校附官方招生入口；未注明的日期和要求会明确留空，不代表仍在招生。</p></div>
+        <span id="updatedAt" class="updated-at" role="note"></span>
       </div>
       <div class="cons-toolbar">
         <label class="searchbox"><span aria-hidden="true">⌕</span><input id="consSearchInput" type="search" placeholder="搜索城市或院校名称，例如：米兰、博洛尼亚" autocomplete="off" aria-label="搜索院校"></label>
@@ -198,7 +199,7 @@
             <option value="all">全部申请人</option><option value="international">仅明确标注国际学生</option>
           </select>
         </label>
-        <button id="consDateOnly" class="ghost-toggle" type="button" aria-pressed="false">只显示有明确日期的院校</button>
+        <button id="consDateOnly" class="ghost-toggle" type="button" aria-pressed="false">只看有考试或截止日期</button>
         <button id="consExpandAll" class="ghost-toggle" type="button" aria-pressed="false">展开全部院校</button>
         <button id="refreshButton" class="ghost-toggle" type="button">更新数据</button>
       </div>
