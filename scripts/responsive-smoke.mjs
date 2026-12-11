@@ -132,6 +132,29 @@ async function captureOpportunityBaseline() {
 
 await captureOpportunityBaseline();
 
+async function opportunityNaturalLanguageSearchCheck() {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  page.setDefaultTimeout(12000);
+  page.on("pageerror", (error) => pageErrors.push(`index.html opportunity search: ${error.message}`));
+  try {
+    await page.goto(`${base}/index.html`, { waitUntil: "domcontentloaded", timeout: 45000 });
+    await page.locator('.tile[data-open="open-calls"]').click();
+    await page.locator("#opportunitySearch").fill("30岁 男高音 免费 比赛");
+    const intentText = await page.locator("#opportunityIntent").innerText();
+    for (const expected of ["男高音", "声乐比赛", "30岁", "免费"]) {
+      if (!intentText.includes(expected)) failures.push(`opportunity natural-language search did not recognize: ${expected}`);
+    }
+    const panelText = await page.locator("#open-calls").innerText();
+    if (panelText.includes("最近核验：")) failures.push("opportunity discovery: internal verification timestamps should not be shown to visitors");
+  } catch (error) {
+    failures.push(`opportunity natural-language search check failed: ${error.message}`);
+  } finally {
+    await page.close();
+  }
+}
+
+await opportunityNaturalLanguageSearchCheck();
+
 async function interactionCheck(path, selector, label, verify) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   page.setDefaultTimeout(7000);
