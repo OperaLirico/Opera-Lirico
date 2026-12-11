@@ -16,8 +16,6 @@ from pathlib import Path
 from urllib.parse import urljoin, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 
-from scrapling.fetchers import Fetcher
-
 import robots_policy
 
 ROOT = Path(__file__).resolve().parent
@@ -40,7 +38,7 @@ VOICE_RE = re.compile(
 )
 NOISE_RE = re.compile(r"privacy|cookie|facebook|instagram|linkedin|youtube|newsletter", re.I)
 GENERIC_NAV_RE = re.compile(r"^(?:skip to (?:main )?content|salta al contenuto|vai al contenuto|home|menu|conservatorio|istituzione)$", re.I)
-GENERIC_LISTING_RE = re.compile(r"^(?:master.?class(?:es)?(?:\s*[-|–:]\s*.+)?|corsi e master.?class(?:es)?\b.*|courses?\s*[|–-]\s*voice)$", re.I)
+GENERIC_LISTING_RE = re.compile(r"^(?:master.?class(?:es)?(?:\s*[-|–—:]\s*.+)?|(?:explore\s+)?(?:the\s+)?(?:[a-z]+\s+)?master.?class(?:es)?|corsi e master.?class(?:es)?\b.*|courses?\s*[|–-]\s*voice)$", re.I)
 NUMERIC_DATE_RE = re.compile(r"\b(\d{1,2})[./-](\d{1,2})[./-](20\d{2})\b")
 WORD_DATE_RE = re.compile(r"\b(\d{1,2})\s+([a-zà-ÿ]+)\s+(20\d{2})\b", re.I)
 MONTH_FIRST_DATE_RE = re.compile(r"\b([a-zà-ÿ]+)\s+(\d{1,2}),?\s+(20\d{2})\b", re.I)
@@ -130,6 +128,10 @@ def slug(value: str) -> str:
 
 def fetch_allowed(url: str):
     """Respect robots.txt and validate every redirect hop before fetching."""
+    # Keep parser/discovery helpers importable in lightweight test and audit
+    # environments. The existing scraper dependency is only needed for fetches.
+    from scrapling.fetchers import Fetcher
+
     return robots_policy.fetch_page_with_robots(
         url, Fetcher.get, timeout=TIMEOUT, retries=0, delay=1.2
     )
@@ -161,7 +163,7 @@ def extract_page(response, url: str) -> tuple[str, str, list[tuple[str, str]]]:
 
 
 def make_candidate(source: dict, url: str, title: str, text: str, checked_at: str,
-                   discovery_label: str = "") -> dict | None:
+                   discovery_label: str = "", today: date | None = None) -> dict | None:
     configured_title = clean(source.get("title_hint", ""))
     blob = " ".join((title, discovery_label, configured_title, text))
     if is_generic_candidate_title(title, source.get("name", "")) and not discovery_label and not configured_title:
@@ -173,7 +175,7 @@ def make_candidate(source: dict, url: str, title: str, text: str, checked_at: st
     if not VOICE_RE.search(text):
         return None
     date_signals = DATE_RE.findall(blob)
-    if not date_signals or not has_future_date(blob):
+    if not date_signals or not has_future_date(blob, today=today):
         return None
     # Capture a short, human-readable excerpt around the first useful signal.
     match = MASTERCLASS_RE.search(text)

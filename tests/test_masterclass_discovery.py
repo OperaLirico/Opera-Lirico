@@ -47,6 +47,7 @@ class MasterclassDiscoveryTests(unittest.TestCase):
             "Summer Vocal Masterclass 2027",
             "Opera singers, soprano, tenor. 12 July 2027. Applications open.",
             "2026-11-12T10:00:00+01:00",
+            today=date(2026, 11, 12),
         )
         self.assertIsNotNone(candidate)
         self.assertEqual(candidate["review_status"], "pending_automatic_publication")
@@ -71,6 +72,7 @@ class MasterclassDiscoveryTests(unittest.TestCase):
             "Master Class – Accademia Lirica Osimo",
             text,
             "2026-11-13T22:00:00+01:00",
+            today=date(2026, 11, 13),
         )
         self.assertIsNotNone(candidate)
         self.assertEqual(candidate["title_hint"], source["title_hint"])
@@ -139,6 +141,7 @@ class MasterclassDiscoveryTests(unittest.TestCase):
             "Opera singers, soprano and tenor. 12 July 2027. Applications open.",
             "2026-11-12T10:00:00+01:00",
             "Salta al contenuto",
+            today=date(2026, 11, 12),
         )
         self.assertIsNotNone(candidate)
         self.assertEqual(candidate["title_hint"], "Masterclass di Canto con Anna Rossi")
@@ -155,6 +158,7 @@ class MasterclassDiscoveryTests(unittest.TestCase):
             "MASTERCLASS - Test Academy",
             "Masterclasses for opera singers and voice students. 12 July 2027.",
             "2026-11-12T10:00:00+01:00",
+            today=date(2026, 11, 12),
         )
         self.assertIsNone(candidate)
 
@@ -225,9 +229,11 @@ class MasterclassDiscoveryTests(unittest.TestCase):
         ids = [item.get("id") for item in items]
         self.assertEqual(len(ids), len(set(ids)), "Published masterclass IDs must be unique")
         for item in items:
+            self.assertIn(item.get("publication_status"), {"published", "archived"})
+            if item.get("publication_status") != "published":
+                continue
             self.assertEqual(item.get("publisher_status"), "official")
             self.assertEqual(item.get("review_status"), "verified")
-            self.assertEqual(item.get("publication_status"), "published")
             self.assertTrue(item.get("source_url", "").startswith(("https://", "http://")))
             self.assertTrue(item.get("title_zh", "").strip(), f"Missing Chinese display title for {item.get('id')}")
             self.assertTrue(item.get("description_zh", "").strip(), f"Missing Chinese editorial description for {item.get('id')}")
@@ -241,6 +247,10 @@ class MasterclassDiscoveryTests(unittest.TestCase):
                     datetime.fromisoformat(item["end_at"]),
                     datetime.fromisoformat(item["start_at"]),
                 )
+        page = (root / "masterclasses.html").read_text(encoding="utf-8")
+        self.assertIn("const hasTimeAnchor=Boolean(eventEnd||x.application_deadline_at||x.application_deadline_date)", page)
+        deploy = (root / ".github" / "workflows" / "pages-deploy.yml").read_text(encoding="utf-8")
+        self.assertIn('item.get("publication_status") not in {"published", "archived"}', deploy)
 
     def test_masterclass_page_prevents_link_underlines_in_all_interaction_states(self):
         root = Path(__file__).resolve().parents[1]

@@ -800,7 +800,7 @@ async function loadMasterclassCount(){
     const response=await fetch(new URL('data/masterclasses.json',sourceRoot),{cache:'no-store'});
     if(!response.ok)throw new Error('HTTP '+response.status);
     const data=await response.json();
-    const isCurrentOrUndated=value=>!value||(Number.isFinite(Date.parse(value))&&Date.parse(value)>=Date.now());masterclassCount=(data.items||[]).filter(item=>{if(item.publication_status!=='published'||item.review_status!=='verified'||item.publisher_status!=='official')return false;const eventEnd=item.end_at||item.start_at;const applicationOpen=item.application_deadline_at?isCurrentOrUndated(item.application_deadline_at):(!item.application_deadline_date||item.application_deadline_date>=romeTodayDate());return isCurrentOrUndated(eventEnd)&&applicationOpen;}).length;
+    const isCurrentOrUndated=value=>!value||(Number.isFinite(Date.parse(value))&&Date.parse(value)>=Date.now());masterclassCount=(data.items||[]).filter(item=>{if(item.publication_status!=='published'||item.review_status!=='verified'||item.publisher_status!=='official')return false;const eventEnd=item.end_at||item.start_at;const hasTimeAnchor=Boolean(eventEnd||item.application_deadline_at||item.application_deadline_date);const applicationOpen=item.application_deadline_at?isCurrentOrUndated(item.application_deadline_at):(!item.application_deadline_date||item.application_deadline_date>=romeTodayDate());return hasTimeAnchor&&isCurrentOrUndated(eventEnd)&&applicationOpen;}).length;
   }catch(error){masterclassCount=null;}
   renderTiles();
 }

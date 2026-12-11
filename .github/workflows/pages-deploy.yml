@@ -74,12 +74,19 @@ jobs:
           ids = [item.get("id") for item in items]
           if len(ids) != len(set(ids)):
               raise SystemExit("Duplicate masterclass IDs detected")
+          published_count = archived_count = 0
           for index, item in enumerate(items, 1):
               missing = [key for key in schema.get("required", []) if not item.get(key)]
               if missing:
                   raise SystemExit(f"Masterclass #{index} missing required fields: {missing}")
-              if item.get("publisher_status") != "official" or item.get("review_status") != "verified" or item.get("publication_status") != "published":
-                  raise SystemExit(f"Masterclass #{index} is not eligible for public display")
+              if item.get("publication_status") not in {"published", "archived"}:
+                  raise SystemExit(f"Masterclass #{index} has an invalid publication status")
+              if item.get("publisher_status") != "official" or item.get("review_status") != "verified":
+                  raise SystemExit(f"Masterclass #{index} lacks verified official provenance")
+              if item["publication_status"] == "published":
+                  published_count += 1
+              else:
+                  archived_count += 1
               if not str(item.get("source_url", "")).startswith("https://"):
                   raise SystemExit(f"Masterclass #{index} has an invalid source URL")
               evidence = item.get("evidence") or []
@@ -92,7 +99,7 @@ jobs:
               if item.get("start_at") and item.get("end_at"):
                   if datetime.fromisoformat(item["end_at"]) < datetime.fromisoformat(item["start_at"]):
                       raise SystemExit(f"Masterclass #{index} ends before it starts")
-          print(f"Validated {len(items)} published masterclass records.")
+          print(f"Validated {published_count} published and {archived_count} archived masterclass records.")
           PY
       - name: Configure GitHub Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
