@@ -170,6 +170,11 @@ function daysUntil(iso){
   const diff=Math.round((Date.UTC(dy,dm-1,dd)-Date.UTC(ty,tm-1,td))/86400000);
   return Number.isFinite(diff)?diff:null;
 }
+function currentRomeYear(){return Number(new Intl.DateTimeFormat('en',{timeZone:'Europe/Rome',year:'numeric'}).format(new Date()));}
+function currentOrFutureAcademicDate(value){
+  const match=String(value||'').match(/^(20\d{2})-\d{2}-\d{2}$/);
+  return match&&Number(match[1])>=currentRomeYear()?value:'';
+}
 function countdown(iso){
   const left=daysUntil(iso);
   if(left===null)return '';
@@ -178,6 +183,7 @@ function countdown(iso){
   return ` · 剩 ${left} 天`;
 }
 function formatDate(iso){return new Intl.DateTimeFormat('zh-CN',{timeZone:'Europe/Rome',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(iso));}
+function formatVerificationDate(iso){return new Intl.DateTimeFormat('zh-CN',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(iso));}
 function romeTodayDate(){
   const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
   const values=Object.fromEntries(parts.filter(part=>part.type!=='literal').map(part=>[part.type,part.value]));
@@ -500,14 +506,15 @@ function renderCalls(){
   const managedSchoolSources=new Set(opportunities.filter(o=>['young_artist','conservatory_admission'].includes(o.opportunity_type)).map(o=>o.source_url));
   const derived=conservatoriData.filter(c=>c.manual_status==='open'&&!managedSchoolSources.has(c.manual_source||c.url)).map(c=>{
     const iso=isoFromText((c.deadline_lines||[]).join(' '));
-    if(!iso)return null;
+    if(!iso||iso<romeTodayDate())return null;
     return {
       title:`${c.city} · ${c.school}`,
       category:'学院报名中',
       type:'conservatory_admission',
       voiceTypes:[],
       place:c.city,
-      deadline:`${iso}T23:59:00+01:00`,
+      deadline:iso,
+      deadlineIsDateOnly:true,
       summary:(c.zh&&((c.zh.d||[])[0]||(c.zh.x||[])[0]))||(c.deadline_lines||[])[0]||'',
       url:c.manual_source||c.url,
       source:'学院官网'
@@ -552,7 +559,7 @@ function renderCalls(){
     if(intent.free&&o.feeEur==null)uncertaintyNotes.push('报名费用未注明，请核对官方公告');
     if(intent.voice&&((o.voiceTypes||[]).length===0||(o.voiceTypes||[]).includes('unspecified')))uncertaintyNotes.push('声部要求未明确，请核对官方公告');
     const uncertaintyNote=uncertaintyNotes.length?'<p class="opportunity-uncertainty">'+uncertaintyNotes.map(esc).join(' · ')+'</p>':'';
-    const evidencePanel=o.evidence?.length?`<details class="opportunity-evidence"><summary>查看官方依据（${o.evidence.length}）</summary><ol>${o.evidence.map(item=>`<li><p>${esc(item.excerpt)}</p><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">查看原文证据 ↗</a>${item.pdfPage?` <span>PDF 第${item.pdfPage}页</span>`:''}${item.checkedAt?`<small>核验时间：${esc(formatDate(item.checkedAt))}</small>`:''}</li>`).join('')}</ol></details>`:'';
+    const evidencePanel=o.evidence?.length?`<details class="opportunity-evidence"><summary>查看官方依据（${o.evidence.length}）</summary><ol>${o.evidence.map(item=>`<li><p>${esc(item.excerpt)}</p><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">查看原文证据 ↗</a>${item.pdfPage?` <span>PDF 第${item.pdfPage}页</span>`:''}${item.checkedAt?`<small>核验日期：${esc(formatVerificationDate(item.checkedAt))}</small>`:''}</li>`).join('')}</ol></details>`:'';
     const deadlineLabel=o.deadline?(o.deadlineIsDateOnly?'报名截止：'+formatDateOnly(o.deadline):'报名截止：'+formatDate(o.deadline))+countdown(String(o.deadline).slice(0,10)):'报名截止日期暂未公布 · 请查看主办方公告';
     return `<article class="opportunity-card">${o.imageUrl?'<figure class="opportunity-media"><img class="opportunity-poster" src="'+esc(o.imageUrl)+'" alt="'+esc(o.imageAlt)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">'+(o.imageSourceUrl?'<figcaption><a href="'+esc(o.imageSourceUrl)+'" target="_blank" rel="noopener noreferrer">图片来源 ↗</a></figcaption>':'')+'</figure>':''}<div class="card-top"><span class="badge">${esc(o.category)}</span><span class="deadline">${esc(deadlineLabel)}</span></div><h3>${esc(o.title)}</h3>${o.originalTitle?`<p class="opportunity-original">${esc(o.originalTitle)}</p>`:'' }<p>${esc(humanText(o.summary))}</p>${contentUpdateNote}${uncertaintyNote}${evidencePanel}<div class="card-meta"><span>⌖ ${esc(o.place)}</span><span>${esc(o.source)}</span></div>${verificationNote}<a class="card-link" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">查看主办方公告 <span>↗</span></a>${o.applicationUrl?`<a class="card-link" href="${esc(o.applicationUrl)}" target="_blank" rel="noopener noreferrer">在线申请 <span>↗</span></a>`:'' }${o.officialPdfUrl?`<a class="card-link" href="${esc(o.officialPdfUrl)}" target="_blank" rel="noopener noreferrer">下载官方简章 PDF <span>↗</span></a>`:''}</article>`;
   }).join(''):'<div class="empty">'+(current.length?'没有符合这些筛选条件的项目，请调整声部、类型或关键词。':'现在没有确认在招的项目。可以先看考试那栏，挑几个能提前准备的。')+'</div>';
@@ -569,14 +576,13 @@ function fileLabel(url){
   }catch(error){return 'PDF';}
 }
 function staleMark(text){
-  const years=(String(text||'').match(/\b20\d{2}\b/g)||[]).map(Number);
-  if(!years.length)return '';
-  return Math.max(...years)<2026?'<span class="cons-stale">往年公告，仅供参考</span>':'';
+  return isExpiredAcademicSnippet(text)?'<span class="cons-stale">往年公告，仅供参考</span>':'';
 }
 function isExpiredAcademicSnippet(text){
   const value=String(text||'');
   const years=(value.match(/\b20\d{2}\b/g)||[]).map(Number);
   if(!years.length)return false;
+  const currentYear=currentRomeYear();
   // Keep a current status note that explicitly says no new intake has been found.
   if(/目前|尚未|未找到|未公布|暂无|没有新一季|新一轮招生信息尚未/i.test(value))return false;
   const ranges=[...value.matchAll(/\b(20\d{2})\s*[-/–]\s*(?:(20)?(\d{2}))\b/g)];
@@ -584,12 +590,12 @@ function isExpiredAcademicSnippet(text){
     // Keep a multi-year programme if its stated range extends into 2027 or later.
     const hasCurrentOrFutureRange=ranges.some(match=>{
       const endYear=match[2]?Number(match[2]+match[3]):Number(match[1].slice(0,2)+match[3]);
-      return endYear>=2027;
+      return endYear>=currentYear+1;
     });
     return !hasCurrentOrFutureRange;
   }
-  if(years.some(year=>year<2026)&&/ammission|admission|bando|selezione|iscrizion|audizion|报名|截止|试唱|考试|招募/i.test(value))return true;
-  return Math.max(...years)<2026;
+  if(years.some(year=>year<currentYear)&&/ammission|admission|bando|selezione|iscrizion|audizion|报名|截止|试唱|考试|招募/i.test(value))return true;
+  return Math.max(...years)<currentYear;
 }
 function visibleCurrentLines(lines){
   return (lines||[]).filter(line=>!isExpiredAcademicSnippet(line));
@@ -637,8 +643,8 @@ function consLine(c){
   const zhDeadlines=visibleCurrentLines(zh.d);
   const zhExamDates=visibleCurrentLines(zh.x);
   const zhRequirements=visibleCurrentLines(zh.r);
-  const dl=zh.deadline_iso||isoFromText(deadlineLines.join(' '))||zhIsoFromText(zhDeadlines.join(' '));
-  const ex=zh.exam_iso||isoFromText(examDates.join(' '))||zhIsoFromText(zhExamDates.join(' '));
+  const dl=currentOrFutureAcademicDate(zh.deadline_iso)||isoFromText(deadlineLines.join(' '))||zhIsoFromText(zhDeadlines.join(' '));
+  const ex=currentOrFutureAcademicDate(zh.exam_iso)||isoFromText(examDates.join(' '))||zhIsoFromText(zhExamDates.join(' '));
   const bits=[];
   if(dl)bits.push(`报名截止：${zhDate(dl)}${daysUntil(dl)<0?'（已截止）':countdown(dl).replace(/^ · /,'（') + '）'}`);
   if(ex)bits.push(`考试日期：${zhDate(ex)}`);
@@ -692,7 +698,7 @@ function consCard(c){
      <p class="cons-docs"><span class="docs-key">对应官方文件</span>
        ${locals.map((u,i)=>`<a class="doc-link doc-link--local" href="${esc(u)}" target="_blank" rel="noopener">站内文件 ${locals.length>1?i+1:''} ↓</a>`).join('')}
        ${docs.map(d=>`<a class="doc-link" href="${esc(d)}" target="_blank" rel="noopener">${esc(fileLabel(d))} ↗</a>`).join('')}
-       <a class="doc-link" href="${esc(c.url)}" target="_blank" rel="noopener">院校官网 ↗</a>
+       <a class="doc-link" href="${esc(c.url)}" target="_blank" rel="noopener">招生与报名入口（院校官网）↗</a>
      </p>
    </div>
  </details>`;
@@ -722,7 +728,7 @@ function filterInstitutionRecords(records,query,dateOnly,levelFilter='all',audie
       const zh=record.zh||{};
       const exam=isoFromText(visibleCurrentLines(record.exam_dates).join(' '))||
         zhIsoFromText(visibleCurrentLines(zh.x).join(' '));
-      const deadline=isoFromText(visibleCurrentLines(record.deadline_lines).join(' '))||
+      const deadline=record.deadline||isoFromText(visibleCurrentLines(record.deadline_lines).join(' '))||
         zhIsoFromText(visibleCurrentLines(zh.d).join(' '));
       return {exam,deadline};
     };
@@ -840,14 +846,12 @@ async function loadConservatori(){
       }
     }
     const updateEl=$('#updatedAt');
-    const contentUpdatedAt=data.content_updated_at||data.last_content_change||'';
+    const contentUpdatedAt=data.content_updated_at||'';
     if(updateEl){
       if(contentUpdatedAt&&Number.isFinite(Date.parse(contentUpdatedAt))){
-        updateEl.textContent=`最近更新：${new Intl.DateTimeFormat('zh-CN',{timeZone:'Europe/Rome',year:'numeric',month:'numeric',day:'numeric'}).format(new Date(contentUpdatedAt))}`;
-        updateEl.hidden=false;
+        updateEl.textContent=`院校内容更新：${new Intl.DateTimeFormat('zh-CN',{timeZone:'Europe/Rome',year:'numeric',month:'numeric',day:'numeric'}).format(new Date(contentUpdatedAt))}`;
       }else{
-        updateEl.textContent='';
-        updateEl.hidden=true;
+        updateEl.textContent='院校官网未统一注明内容更新时间；数据读取时间不是公告更新时间。';
       }
     }
   }catch(error){conservatoriData=[];opportunities=[];$('#updatedAt').textContent='暂时无法载入数据，请重新载入。';}

@@ -218,6 +218,17 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertIn(".opportunity-filters", styles)
         self.assertIn(".opportunity-verified", styles)
 
+    def test_publisher_update_time_is_never_replaced_by_a_background_check(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn("数据读取时间不是公告更新时间", APP)
+        self.assertIn("data.content_updated_at||''", APP)
+        self.assertNotIn("data.last_content_change", APP)
+        self.assertNotIn("generated_at", APP[APP.index("async function loadConservatori"):APP.index("/* ---------- European institution discovery index")])
+        self.assertIn("deadlineIsDateOnly:true", APP)
+        self.assertNotIn("${iso}T23:59:00+01:00", APP)
+        self.assertIn("核验日期：", APP)
+        self.assertNotIn("核验时间：", APP)
+
     def test_published_records_have_an_application_or_official_pdf_link(self):
         for item in DATA.get("items", []):
             if item.get("publication_status") == "published":
