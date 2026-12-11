@@ -151,6 +151,37 @@ async function captureOpportunitySamples() {
 
 await captureOpportunitySamples();
 
+async function captureAnatomySamples() {
+  fs.mkdirSync("artifacts", { recursive: true });
+  for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }]) {
+    const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
+    page.setDefaultTimeout(12000);
+    page.on("pageerror", (error) => pageErrors.push(`voice-anatomy.html screenshot: ${error.message}`));
+    try {
+      await page.goto(`${base}/voice-anatomy.html`, { waitUntil: "domcontentloaded", timeout: 45000 });
+      await page.locator("[data-organ-group='larynx']").click();
+      await page.waitForFunction(() => document.querySelector("#organTitle")?.textContent === "喉头与声带");
+      const suffix = viewport.width < 500 ? "mobile" : "desktop";
+      await page.evaluate(() => {
+        document.documentElement.style.scrollBehavior = "auto";
+        const section = document.querySelector("#head-airway");
+        window.scrollTo(0, section.offsetTop - 78);
+      });
+      await page.waitForFunction(() => {
+        const top = document.querySelector("#head-airway").getBoundingClientRect().top;
+        return top >= 0 && top < 100;
+      }, null, { timeout: 5000 });
+      await page.screenshot({ path: `artifacts/anatomy-${suffix}.png`, animations: "disabled", fullPage: true });
+    } catch (error) {
+      failures.push(`anatomy screenshot [${viewport.width}]: ${error.message}`);
+    } finally {
+      await page.close();
+    }
+  }
+}
+
+await captureAnatomySamples();
+
 async function auditionNaturalLanguageSearchCheck() {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   page.setDefaultTimeout(12000);

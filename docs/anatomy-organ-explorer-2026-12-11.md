@@ -16,11 +16,11 @@
 - 切换系统时自动选择该系统的首个器官，确保说明与可见选项同步。
 
 ## 实施
-- 文件：`voice-anatomy.html`、`scripts/responsive-smoke.mjs`、`tests/test_anatomy_explorer.py`。
+- 文件：`voice-anatomy.html`、`scripts/responsive-smoke.mjs`、`.github/workflows/taste-browser-gate.yml`、`tests/test_anatomy_explorer.py`。
 - 保留现有医学说明、三维模型出处及其许可说明；无数据结构变化、无依赖变化。
 
 ## 验证
-- 浏览器响应式检查由仓库 GitHub Actions 执行；PR 通过前检查桌面与移动端结果及截图。
+- 浏览器响应式检查由仓库 GitHub Actions 执行；增加发声器官区桌面与移动端全页截图，PR 通过前检查最终结果及截图。
 - 本地测试结果在 PR 验证记录中更新。
 
 ## 发布与回滚

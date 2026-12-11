@@ -51,6 +51,8 @@ class AnatomyExplorerTests(unittest.TestCase):
     def test_smoke_checks_system_switch_and_live_selection(self):
         smoke = (ROOT / "scripts" / "responsive-smoke.mjs").read_text(encoding="utf-8")
         self.assertRegex(smoke, re.compile(r"data-organ-group='breath'.*?title === \"气管\"", re.S))
+        self.assertIn("artifacts/anatomy-${suffix}.png", smoke)
+        self.assertIn("await captureAnatomySamples()", smoke)
 
 
 if __name__ == "__main__":
