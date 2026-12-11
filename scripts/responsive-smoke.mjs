@@ -119,7 +119,7 @@ async function captureOpportunityBaseline() {
       }, null, { timeout: 20000 });
       await page.waitForTimeout(500);
       const panelText = await page.locator("#open-calls").innerText();
-      if (panelText.includes("最近核验：")) failures.push("opportunity discovery: internal verification timestamps should not be shown to visitors");
+      if (panelText.includes("核验时间：")) failures.push("opportunity discovery: exact verification times should not be shown to visitors");
       const suffix = viewport.width < 500 ? "mobile" : "desktop";
       await page.locator("#open-calls").screenshot({ path: `artifacts/opportunity-discovery-${suffix}.png`, animations: "disabled" });
     } catch (error) {
@@ -145,7 +145,7 @@ async function opportunityNaturalLanguageSearchCheck() {
       if (!intentText.includes(expected)) failures.push(`opportunity natural-language search did not recognize: ${expected}`);
     }
     const panelText = await page.locator("#open-calls").innerText();
-    if (panelText.includes("最近核验：")) failures.push("opportunity discovery: internal verification timestamps should not be shown to visitors");
+    if (panelText.includes("核验时间：")) failures.push("opportunity discovery: exact verification times should not be shown to visitors");
   } catch (error) {
     failures.push(`opportunity natural-language search check failed: ${error.message}`);
   } finally {
