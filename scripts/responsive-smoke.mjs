@@ -118,6 +118,8 @@ async function captureOpportunityBaseline() {
         return panel && !panel.hidden && list && (list.querySelector(".opportunity-card, .empty") || list.textContent.trim());
       }, null, { timeout: 20000 });
       await page.waitForTimeout(500);
+      const panelText = await page.locator("#open-calls").innerText();
+      if (panelText.includes("最近核验：")) failures.push("opportunity discovery: internal verification timestamps should not be shown to visitors");
       const suffix = viewport.width < 500 ? "mobile" : "desktop";
       await page.locator("#open-calls").screenshot({ path: `artifacts/opportunity-discovery-${suffix}.png`, animations: "disabled" });
     } catch (error) {
