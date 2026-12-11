@@ -43,13 +43,6 @@ References and reusable templates are stored beside the Skill. Use this Skill be
 
 See `docs/product/skill-research-register-2026-12-10.md` for the reviewed sources and adoption decisions.
 
-## AI tool intake
-
-`.agents/skills/ai-tool-intake/SKILL.md` guides source, license, permissions,
-data-flow, and isolated-trial reviews before adopting external AI tools, agent
-skills, plugins, or MCP servers. The latest candidate decisions are recorded in
-`docs/product/ai-tooling-review-2026-12-11.md`.
-
 ## OperaLab product design
 
 Project-specific product, information architecture, visual-system, implementation and QA rules live in `.agents/skills/operalab-product-design/SKILL.md`. Use this Skill before changing any user-facing OperaLab page.
@@ -60,3 +53,9 @@ Project-specific product, information architecture, visual-system, implementatio
 
 See `docs/product/skill-research-register-2026-12-10.md` for reviewed sources and adoption decisions.
 
+## AI tool intake
+
+`.agents/skills/ai-tool-intake/SKILL.md` guides source, license, permissions,
+data-flow, and isolated-trial reviews before adopting external AI tools, agent
+skills, plugins, or MCP servers. The latest candidate decisions are recorded in
+`docs/product/ai-tooling-review-2026-12-11.md`.
