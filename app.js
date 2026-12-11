@@ -541,7 +541,7 @@ function renderCalls(){
   if(box)box.innerHTML=filtered.length?filtered.map(o=>{
     const verifiedAt=o.verifiedAt?Date.parse(o.verifiedAt):NaN;
     const isStale=Number.isFinite(verifiedAt)&&now-verifiedAt>7*24*60*60*1000;
-    const verificationNote=Number.isFinite(verifiedAt)?'<p class="opportunity-verified">最近核验：'+esc(formatDate(o.verifiedAt))+(isStale?' · 建议再次核对官方公告':'')+'</p>':'';
+    const verificationNote=isStale?'<p class="opportunity-verified">信息较久未更新，报名前请再次核对主办方最新公告。</p>':'';
     const uncertaintyNotes=[];
     if(intent.age&&o.ageMin==null&&o.ageMax==null)uncertaintyNotes.push('年龄要求未注明，请核对官方章程');
     if(intent.free&&o.feeEur==null)uncertaintyNotes.push('报名费用未注明，请核对官方公告');
