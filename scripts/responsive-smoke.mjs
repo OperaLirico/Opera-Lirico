@@ -216,7 +216,8 @@ await interactionCheck(
     const title = await page.locator("#organTitle").textContent();
     const visible = await active.isVisible();
     const pressed = await active.getAttribute("aria-pressed");
-    return visible && pressed === "true" && title === "气管";
+    const reference = await page.locator("#anatomyModelFrame").getAttribute("src");
+    return visible && pressed === "true" && title === "气管" && reference.includes("a7ac43a140644662a9b896b8a8a10f57");
   }
 );
 await interactionCheck(
