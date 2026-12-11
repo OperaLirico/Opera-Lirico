@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import fs from "node:fs";
 
 const base = (process.argv[2] || "http://127.0.0.1:4173").replace(/\/$/, "");
 const pages = [
@@ -99,6 +100,60 @@ for (const path of pages) {
     }
   }
 }
+
+
+async function captureOpportunityBaseline() {
+  fs.mkdirSync("artifacts", { recursive: true });
+  for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }]) {
+    const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
+    page.setDefaultTimeout(12000);
+    page.on("pageerror", (error) => pageErrors.push(`index.html opportunity screenshot: ${error.message}`));
+    try {
+      const response = await page.goto(`${base}/index.html`, { waitUntil: "domcontentloaded", timeout: 45000 });
+      if (!response || !response.ok()) throw new Error(`homepage returned HTTP ${response?.status() ?? "no response"}`);
+      await page.locator('.tile[data-open="open-calls"]').click();
+      await page.waitForFunction(() => {
+        const panel = document.querySelector("#open-calls");
+        const list = document.querySelector("#opportunities");
+        return panel && !panel.hidden && list && (list.querySelector(".opportunity-card, .empty") || list.textContent.trim());
+      }, null, { timeout: 20000 });
+      await page.waitForTimeout(500);
+      const panelText = await page.locator("#open-calls").evaluate((element) => element.textContent || "");
+      if (panelText.includes("核验时间：")) failures.push("opportunity discovery: exact verification times should not be shown to visitors");
+      const suffix = viewport.width < 500 ? "mobile" : "desktop";
+      await page.locator("#open-calls").screenshot({ path: `artifacts/opportunity-discovery-${suffix}.png`, animations: "disabled" });
+    } catch (error) {
+      failures.push(`opportunity discovery screenshot [${viewport.width}]: ${error.message}`);
+    } finally {
+      await page.close();
+    }
+  }
+}
+
+await captureOpportunityBaseline();
+
+async function opportunityNaturalLanguageSearchCheck() {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  page.setDefaultTimeout(12000);
+  page.on("pageerror", (error) => pageErrors.push(`index.html opportunity search: ${error.message}`));
+  try {
+    await page.goto(`${base}/index.html`, { waitUntil: "domcontentloaded", timeout: 45000 });
+    await page.locator('.tile[data-open="open-calls"]').click();
+    await page.locator("#opportunitySearch").fill("30岁 男高音 免费 比赛");
+    const intentText = await page.locator("#opportunityIntent").innerText();
+    for (const expected of ["男高音", "声乐比赛", "30岁", "免费"]) {
+      if (!intentText.includes(expected)) failures.push(`opportunity natural-language search did not recognize: ${expected}`);
+    }
+    const panelText = await page.locator("#open-calls").evaluate((element) => element.textContent || "");
+    if (panelText.includes("核验时间：")) failures.push("opportunity discovery: exact verification times should not be shown to visitors");
+  } catch (error) {
+    failures.push(`opportunity natural-language search check failed: ${error.message}`);
+  } finally {
+    await page.close();
+  }
+}
+
+await opportunityNaturalLanguageSearchCheck();
 
 async function interactionCheck(path, selector, label, verify) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
