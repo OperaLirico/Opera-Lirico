@@ -6,7 +6,7 @@ from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
-from discover_masterclasses import canonical_url, has_future_date
+from discover_masterclasses import canonical_url, has_future_date, is_already_published, is_generic_candidate_title
 
 ROOT=Path(__file__).resolve().parent
 MC_CANDIDATES=ROOT/"data/masterclass_candidates.json"
@@ -14,7 +14,6 @@ MASTERCLASSES=ROOT/"data/masterclasses.json"
 PAGE_REVIEWS=ROOT/"data/italy_official_page_reviews.json"
 ENDPOINTS=ROOT/"data/italy_official_source_endpoints.json"
 OPPORTUNITIES=ROOT/"data/opportunities.json"
-ROME=ZoneInfo("Europe/Rome")
 VOICE=re.compile(r"\b(soprano|sopranos|mezzo[- ]soprano|contralto|countertenor|tenor|tenori|baritone|baritono|baritoni|bass|basso|bassi|cantante|cantanti|singer|singers|vocalist|vocalists|voice|vocal|singing|opera singer|canto lirico|canto)\b",re.I)
 INSTRUMENTAL_TITLE=re.compile(r"\b(contrabbasso|double bass|pianoforte|piano|violino|violin|viola|violoncello|cello|flauto|flute|oboe|clarinetto|clarinet|sassofono|saxophone|tromba|trumpet|trombone|chitarra|guitar|arpa|harp|percussioni|percussion|organo|organ)\b",re.I)
 MASTERCLASS=re.compile(r"\b(master.?class|masterclass|corso di perfezionamento|lezioni intensive)\b",re.I)
@@ -22,7 +21,7 @@ OPPORTUNITY=re.compile(r"\b(audizion\w*|selezion\w*|concorso|competizion\w*|band
 VOICE_MAP=[(re.compile(p,re.I),v) for p,v in [(r"\bsoprano","soprano"),(r"\bmezzo[- ]soprano","mezzo_soprano"),(r"\bcontralto","contralto"),(r"\bcountertenor","countertenor"),(r"\btenor|tenore|tenori","tenor"),(r"\bbaritone|baritono|baritoni","baritone"),(r"\bbass|basso|bassi","bass")]]
 
 def now():
-    return datetime.now(ROME).isoformat(timespec="seconds")
+    return datetime.now(ZoneInfo("Europe/Rome")).isoformat(timespec="seconds")
 def clean(v,n=2000):
     return re.sub(r"\s+"," ",str(v or "")).strip()[:n]
 def host(url):
@@ -48,6 +47,7 @@ def masterclass(c,today,stamp):
     signals=[clean(x,100) for x in c.get("date_signals",[]) if clean(x)]
     blob=" ".join([title,excerpt,*context])
     if c.get("publisher_status")!="official" or c.get("source_type")!="organizer": return None
+    if is_generic_candidate_title(title, clean(c.get("source_name"),180)): return None
     if not https(url) or len(title)<8 or len(excerpt)<80 or not context: return None
     if not MASTERCLASS.search(blob) or not VOICE.search(blob): return None
     if not has_future_date(" ".join([title,*signals,*context]),today=today): return None
@@ -146,10 +146,22 @@ def merge(path,incoming,keyfn):
         path.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return added,updated
 
+def publishable_masterclasses(candidates,published_items,today,stamp):
+    """Keep generic listings and already-curated copies out of the public feed."""
+    results=[]
+    for candidate in candidates:
+        if is_already_published(candidate,published_items):
+            continue
+        record=masterclass(candidate,today,stamp)
+        if record:
+            results.append(record)
+    return results
+
 def run(today=None):
-    today=today or datetime.now(ROME).date(); stamp=now()
+    today=today or datetime.now(ZoneInfo("Europe/Rome")).date(); stamp=now()
     mcd=json.loads(MC_CANDIDATES.read_text(encoding="utf-8"))
-    mcs=[r for c in mcd.get("items",[]) if (r:=masterclass(c,today,stamp))]
+    existing=json.loads(MASTERCLASSES.read_text(encoding="utf-8")).get("items",[])
+    mcs=publishable_masterclasses(mcd.get("items",[]),existing,today,stamp)
     reviews=json.loads(PAGE_REVIEWS.read_text(encoding="utf-8"))
     endpoints=json.loads(ENDPOINTS.read_text(encoding="utf-8"))
     domains={clean(x.get("domain")).lower().removeprefix("www.") for x in endpoints.get("sources",[]) if x.get("domain")}

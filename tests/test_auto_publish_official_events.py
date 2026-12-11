@@ -27,6 +27,16 @@ class AutoPublishTests(unittest.TestCase):
         self.assertIsNone(p.masterclass(self.mc(source_type="discovery_directory"),date(2026,12,7),"now"))
         self.assertIsNone(p.masterclass(self.mc(evidence_excerpt="Piano students and pianists only."),date(2026,12,7),"now"))
         self.assertIsNone(p.masterclass(self.mc(date_signals=["1 January 2026"],date_context=["1 January 2026"]),date(2026,12,7),"now"))
+    def test_masterclass_rejects_generic_homepage_copy(self):
+        self.assertIsNone(p.masterclass(self.mc(title_hint="Explore the January masterclass"),date(2026,12,7),"now"))
+        self.assertIsNone(p.masterclass(self.mc(title_hint="Masterclasses — Test Academy"),date(2026,12,7),"now"))
+    def test_masterclass_auto_publish_skips_a_curated_copy_of_the_same_official_event(self):
+        candidate=self.mc()
+        published=[{"source_url":candidate["source_url"],"title":"Italian Opera Winter Masterclass",
+          "teacher":"Massimo Modoni","publisher_status":"official","review_status":"verified",
+          "publication_status":"published"}]
+        self.assertEqual(p.publishable_masterclasses([candidate],published,date(2026,12,7),"now"),[])
+        self.assertEqual(len(p.publishable_masterclasses([candidate],[],date(2026,12,7),"now")),1)
     def test_auto_publishes_official_vocal_audition_with_future_deadline(self):
         r=p.opportunity(self.page(),{"conservatorio.example"},date(2026,12,7),"now")
         self.assertEqual(r["opportunity_type"],"opera_role")
