@@ -209,10 +209,15 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertIn("opportunityTypeFilter", APP)
         self.assertIn("opportunityVoiceFilter", APP)
         self.assertIn("opportunitySearch", APP)
-        self.assertIn("最近核验：", APP)
-        self.assertIn("建议再次核对官方公告", APP)
+        self.assertIn("verifiedAt", APP)
+        self.assertIn("isStale", APP)
+        self.assertIn("信息较久未更新，报名前请再次核对主办方最新公告。", APP)
+        self.assertNotIn("最近核验：", APP)
         self.assertIn(".opportunity-filters", styles)
         self.assertIn(".opportunity-verified", styles)
+        pilot_styles = (ROOT / "assets" / "opportunity-discovery.css").read_text(encoding="utf-8")
+        self.assertIn("#open-calls .opportunity-filters", pilot_styles)
+        self.assertIn("#open-calls .opportunity-card", pilot_styles)
 
     def test_published_records_have_an_application_or_official_pdf_link(self):
         for item in DATA.get("items", []):
