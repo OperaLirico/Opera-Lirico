@@ -30,3 +30,25 @@ The project skill is based on the official REA project at https://github.com/mor
 The reusable, cross-project research method is maintained at `.agents/skills/rea-research-lab/SKILL.md`. It defines the Research → Evidence → Architecture → Development → Quality → Stewardship workflow and supports authorized research across web, app, JavaScript/Electron, native, Android, runtime, network, firmware, and package targets.
 
 Operating guide and templates: `docs/rea-research-lab/`. The daily upstream watch checks official GitHub release, npm package, and Skill metadata drift; it does not update the user's local MCP runtime.
+
+## OperaLab product design
+
+The project-specific product, information architecture, visual-system, implementation, and QA rules are maintained in `.agents/skills/operalab-product-design/SKILL.md`.
+
+References and reusable templates are stored beside the Skill. Use this Skill before changing any user-facing OperaLab page.
+
+## Upstream frontend design
+
+`.agents/skills/frontend-design/` contains the unmodified Anthropic `frontend-design` Skill and its Apache-2.0 license, pinned to a reviewed upstream commit. It is an optional visual-design aid; the OperaLab-specific Skill takes precedence for product architecture, data trust, and project constraints.
+
+See `docs/product/skill-research-register-2026-12-10.md` for the reviewed sources and adoption decisions.
+
+## OperaLab product design
+
+Project-specific product, information architecture, visual-system, implementation and QA rules live in `.agents/skills/operalab-product-design/SKILL.md`. Use this Skill before changing any user-facing OperaLab page.
+
+## Upstream frontend design
+
+`.agents/skills/frontend-design/` contains the unmodified Anthropic `frontend-design` Skill and its Apache-2.0 license, pinned to a reviewed upstream commit. The OperaLab-specific Skill takes precedence for product architecture, data trust and project constraints.
+
+See `docs/product/skill-research-register-2026-12-10.md` for reviewed sources and adoption decisions.
