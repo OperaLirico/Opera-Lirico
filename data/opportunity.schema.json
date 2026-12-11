@@ -150,6 +150,11 @@
       "type": "string",
       "format": "date-time"
     },
+    "content_updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Publisher-stated content update time. Leave absent when the publisher does not provide it; never copy checked_at or last_verified_at here."
+    },
     "evidence": {
       "type": "array",
       "minItems": 1,
