@@ -1,0 +1,242 @@
+/* OperaLab opportunity discovery pilot — scoped to the open-calls panel only. */
+#open-calls{
+  --opp-border:#e7ddd4;
+  --opp-surface:#fffdf9;
+  --opp-soft:#f5eee9;
+  --opp-wine:#642d3d;
+  --opp-wine-deep:#512330;
+  --opp-muted:#6c605d;
+  scroll-margin-top:96px;
+}
+#open-calls .section-head{
+  align-items:flex-start;
+  padding:4px 0 22px;
+  border-bottom:1px solid var(--opp-border);
+}
+#open-calls .section-head .eyebrow{
+  margin-bottom:9px;
+  color:var(--opp-wine);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.16em;
+}
+#open-calls .section-head h2{
+  color:#302629;
+  font-family:Georgia,"Songti SC",serif;
+  font-size:clamp(25px,3vw,34px);
+  font-weight:600;
+  letter-spacing:-.035em;
+  line-height:1.2;
+}
+#open-calls .section-head p{
+  max-width:68ch;
+  margin-top:11px;
+  color:var(--opp-muted);
+  font-size:14px;
+  line-height:1.8;
+}
+#open-calls .count-pill{
+  margin:2px 0 0 auto;
+  padding:8px 13px;
+  border:1px solid #dfc9ce;
+  border-radius:999px;
+  background:#f7edef;
+  color:var(--opp-wine-deep);
+  font-size:12px;
+  font-weight:650;
+  letter-spacing:0;
+}
+#open-calls .opportunity-filters{
+  display:grid;
+  grid-template-columns:minmax(0,1.8fr) minmax(160px,.9fr) minmax(160px,.9fr);
+  grid-template-areas:"search type voice";
+  align-items:end;
+  gap:14px;
+  margin-top:22px;
+  padding:18px;
+  border:1px solid var(--opp-border);
+  border-radius:18px;
+  background:var(--opp-surface);
+  box-shadow:0 6px 22px rgba(52,35,32,.035);
+}
+#open-calls .opportunity-filter-search{grid-area:search}
+#open-calls .opportunity-filters .music-voice-filter:first-child{grid-area:type}
+#open-calls .opportunity-filters .music-voice-filter:nth-child(2){grid-area:voice}
+#open-calls .opportunity-filter-search,
+#open-calls .opportunity-filters .music-voice-filter{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:8px;
+  min-width:0;
+  color:#51464a;
+  font-size:12px;
+  font-weight:650;
+}
+#open-calls .opportunity-filter-search input,
+#open-calls .opportunity-filters select{
+  width:100%;
+  min-width:0;
+  min-height:46px;
+  padding:11px 14px;
+  border:1px solid #ddd2ca;
+  border-radius:11px;
+  background:#fff;
+  color:#302629;
+  font:inherit;
+  font-size:14px;
+  font-weight:450;
+  box-shadow:none;
+}
+#open-calls .opportunity-filter-search input::placeholder{color:#8a7d79}
+#open-calls .opportunity-filter-search input:focus-visible,
+#open-calls .opportunity-filters select:focus-visible{
+  outline:2px solid var(--opp-wine);
+  outline-offset:2px;
+  border-color:var(--opp-wine);
+}
+#open-calls .opportunity-intent{
+  margin:11px 3px 0;
+  padding-left:11px;
+  border-left:2px solid #b78a91;
+  color:#75676a;
+  font-size:12px;
+  line-height:1.7;
+}
+#open-calls .opportunity-list{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin-top:22px;
+}
+#open-calls .opportunity-card{
+  min-width:0;
+  gap:12px;
+  padding:21px;
+  border:1px solid var(--opp-border);
+  border-radius:16px;
+  background:var(--opp-surface);
+  box-shadow:0 5px 20px rgba(52,35,32,.045);
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+#open-calls .opportunity-card:hover{
+  border-color:#cdb4b8;
+  box-shadow:0 10px 28px rgba(52,35,32,.075);
+  transform:translateY(-2px);
+}
+#open-calls .card-top{align-items:flex-start;gap:8px}
+#open-calls .badge{
+  padding:5px 10px;
+  border:1px solid #ead9dc;
+  border-radius:999px;
+  background:#f8eff1;
+  color:var(--opp-wine);
+  font-size:11px;
+  font-weight:650;
+  letter-spacing:0;
+}
+#open-calls .deadline{
+  padding:4px 0;
+  color:#7a4a50;
+  font-size:12px;
+  font-weight:650;
+  line-height:1.5;
+  text-align:right;
+}
+#open-calls .opportunity-card h3{
+  color:#302629;
+  font-family:Georgia,"Songti SC",serif;
+  font-size:19px;
+  font-weight:650;
+  line-height:1.45;
+  letter-spacing:-.015em;
+}
+#open-calls .opportunity-original{
+  margin-top:-7px;
+  color:#76696a!important;
+  font-size:12px!important;
+}
+#open-calls .opportunity-card > p:not(.opportunity-original):not(.opportunity-uncertainty){
+  color:#5f5554;
+  font-size:13px;
+  line-height:1.75;
+}
+#open-calls .card-meta{
+  gap:8px 14px;
+  padding-top:2px;
+  color:#76696a;
+  font-size:11px;
+  letter-spacing:0;
+}
+#open-calls .card-link{
+  min-height:38px;
+  margin-top:2px;
+  padding-top:11px;
+  border-top:1px solid #eee6e0;
+  color:var(--opp-wine);
+  font-size:13px;
+  font-weight:650;
+}
+#open-calls .card-link:hover{color:var(--opp-wine-deep)}
+#open-calls .opportunity-verified{
+  margin:0;
+  padding:9px 11px;
+  border-left:2px solid #b78a91;
+  border-radius:0 8px 8px 0;
+  background:#f8f1f0;
+  color:#705b5d!important;
+  font-size:11px!important;
+  line-height:1.6;
+}
+#open-calls .opportunity-uncertainty{
+  border-left-color:#b78a91;
+  background:#f8f1f0;
+  color:#705b5d!important;
+  line-height:1.65;
+}
+#open-calls .opportunity-evidence{
+  border-top-color:#eee6e0;
+}
+#open-calls .opportunity-evidence summary,
+#open-calls .opportunity-evidence li a{color:var(--opp-wine)}
+#open-calls .opportunity-media{
+  border-color:var(--opp-border);
+  border-radius:11px;
+  background:#f5f0e9;
+}
+#open-calls .empty{
+  grid-column:1/-1;
+  padding:34px 22px;
+  border:1px dashed #d9c9c4;
+  border-radius:15px;
+  background:#fffdf9;
+  color:#6c605d;
+  line-height:1.8;
+}
+@media(max-width:900px){
+  #open-calls .opportunity-list{grid-template-columns:1fr}
+  #open-calls .opportunity-card{padding:19px}
+}
+@media(max-width:640px){
+  #open-calls .section-head{gap:12px}
+  #open-calls .section-head p{font-size:13px;line-height:1.75}
+  #open-calls .count-pill{margin-left:0}
+  #open-calls .opportunity-filters{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"search" "type" "voice";
+    gap:12px;
+    margin-top:18px;
+    padding:14px;
+    border-radius:15px;
+  }
+  #open-calls .opportunity-filter-search input,
+  #open-calls .opportunity-filters select{min-height:48px}
+  #open-calls .opportunity-list{gap:12px;margin-top:18px}
+  #open-calls .opportunity-card{padding:16px;border-radius:14px}
+  #open-calls .card-top{align-items:flex-start}
+  #open-calls .deadline{max-width:60%;font-size:11px}
+  #open-calls .opportunity-card h3{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  #open-calls .opportunity-card{transition:none}
+  #open-calls .opportunity-card:hover{transform:none}
+}
