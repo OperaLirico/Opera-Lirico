@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import fs from "node:fs";
 
 const base = (process.argv[2] || "http://127.0.0.1:4173").replace(/\/$/, "");
 const pages = [
@@ -99,6 +100,35 @@ for (const path of pages) {
     }
   }
 }
+
+
+async function captureOpportunityBaseline() {
+  fs.mkdirSync("artifacts", { recursive: true });
+  for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }]) {
+    const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
+    page.setDefaultTimeout(12000);
+    page.on("pageerror", (error) => pageErrors.push(`index.html opportunity screenshot: ${error.message}`));
+    try {
+      const response = await page.goto(`${base}/index.html`, { waitUntil: "domcontentloaded", timeout: 45000 });
+      if (!response || !response.ok()) throw new Error(`homepage returned HTTP ${response?.status() ?? "no response"}`);
+      await page.locator('.tile[data-open="open-calls"]').click();
+      await page.waitForFunction(() => {
+        const panel = document.querySelector("#open-calls");
+        const list = document.querySelector("#opportunities");
+        return panel && !panel.hidden && list && (list.querySelector(".opportunity-card, .empty") || list.textContent.trim());
+      }, { timeout: 20000 });
+      await page.waitForTimeout(500);
+      const suffix = viewport.width < 500 ? "mobile" : "desktop";
+      await page.locator("#open-calls").screenshot({ path: `artifacts/opportunity-discovery-${suffix}.png`, animations: "disabled" });
+    } catch (error) {
+      failures.push(`opportunity discovery screenshot [${viewport.width}]: ${error.message}`);
+    } finally {
+      await page.close();
+    }
+  }
+}
+
+await captureOpportunityBaseline();
 
 async function interactionCheck(path, selector, label, verify) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
