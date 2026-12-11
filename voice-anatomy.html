@@ -17,6 +17,14 @@
 .model-credit{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:10px;color:#7a8981;margin-top:8px}
 .model-credit a{color:#47695b}
 .organ-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.organ-groups{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0}
+.organ-group-tab{min-height:42px;padding:8px 13px;border:1px solid #cbd7ce;border-radius:8px;background:#fff;color:#365448;font:inherit;font-size:12px;cursor:pointer}
+.organ-group-tab[aria-pressed=true]{background:#23483c;color:#fff;border-color:#23483c}
+.organ-chip-group{display:flex;flex-wrap:wrap;gap:7px;width:100%;padding:0 0 12px;border-bottom:1px solid #dfe6df}
+.organ-chip-group[hidden]{display:none}
+.organ-chip{min-height:42px}
+.model-select-head{margin-top:16px;padding-bottom:8px;border-top:1px solid #dfe6df;padding-top:14px}
+.model-select-head strong{font-size:12px}
 .organ-chip{border:1px solid #d2ded5;background:#fff;color:#365448;border-radius:99px;padding:8px 11px;font:inherit;font-size:11px;cursor:pointer}
 .organ-chip[aria-pressed=true]{background:#23483c;color:white;border-color:#23483c}
 .body-detail{background:#fff;border:1px solid #d9e3dc;border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;min-height:100%}
@@ -105,10 +113,34 @@
   <a class="lab-hero-link" href="#head-airway">开始探索器官结构 <span aria-hidden="true">↓</span></a>
 </section>
 <section class="body-figure-section wrap" id="head-airway" aria-labelledby="anatomy-explore-title">
-  <div class="anatomy-section-head"><span class="anatomy-section-number">01</span><div><h2 id="anatomy-explore-title">发声器官图谱</h2><p>选择真实三维模型，再点击器官查看结构与歌唱功能。</p></div></div>
-  <div class="body-system split"><section class="body-figure" aria-label="真实人体头颈部三维模型">
-    <div class="body-figure-head"><strong>头颈部真实解剖 · 可旋转三维观察</strong><span>ANATOMICAL REFERENCE</span></div>
-    <div class="model-tabs" role="group" aria-label="选择解剖参考模型">
+  <div class="anatomy-section-head"><div><h2 id="anatomy-explore-title">发声器官</h2><p>先选一个区域，再点选结构。右侧会说明它的位置、作用和观察重点。</p></div></div>
+  <div class="body-system split"><section class="body-figure" aria-label="发声器官索引与三维解剖参照">
+    <div class="body-figure-head"><strong>选择要了解的结构</strong><span>器官索引</span></div>
+    <div class="organ-groups" role="group" aria-label="按发声系统筛选器官">
+      <button class="organ-group-tab" type="button" data-organ-group="airway" aria-pressed="true">口腔与咽部</button>
+      <button class="organ-group-tab" type="button" data-organ-group="larynx" aria-pressed="false">喉与声带</button>
+      <button class="organ-group-tab" type="button" data-organ-group="breath" aria-pressed="false">呼吸系统</button>
+    </div>
+    <div class="organ-chips" id="organChoices" aria-label="选择一个器官查看说明">
+      <div class="organ-chip-group" data-organ-panel="airway" aria-label="口腔与咽部结构">
+        <button class="organ-chip" data-organ-select="nose" aria-pressed="true">鼻腔</button>
+        <button class="organ-chip" data-organ-select="palate" aria-pressed="false">硬腭 / 软腭</button>
+        <button class="organ-chip" data-organ-select="tongue" aria-pressed="false">舌体与舌肌</button>
+        <button class="organ-chip" data-organ-select="pharynx" aria-pressed="false">咽部</button>
+      </div>
+      <div class="organ-chip-group" data-organ-panel="larynx" aria-label="喉与声带结构" hidden>
+        <button class="organ-chip" data-organ-select="larynx" aria-pressed="false">喉头 / 声带</button>
+      </div>
+      <div class="organ-chip-group" data-organ-panel="breath" aria-label="呼吸系统结构" hidden>
+        <button class="organ-chip" data-organ-select="trachea" aria-pressed="false">气管</button>
+        <button class="organ-chip" data-organ-select="lungs" aria-pressed="false">肺部</button>
+        <button class="organ-chip" data-organ-select="diaphragm" aria-pressed="false">横膈膜</button>
+        <button class="organ-chip" data-organ-select="ribs" aria-pressed="false">胸廓 / 肋间肌</button>
+        <button class="organ-chip" data-organ-select="abdomen" aria-pressed="false">腹壁肌群</button>
+      </div>
+    </div>
+    <div class="body-figure-head model-select-head"><strong>三维解剖参照</strong><span>可旋转 · 可缩放</span></div>
+    <div class="model-tabs" role="group" aria-label="选择三维解剖参照模型">
       <button class="model-tab" type="button" data-model="head" aria-pressed="true">头部正中矢状标本</button>
       <button class="model-tab" type="button" data-model="pharynx" aria-pressed="false">咽部与口底肌肉</button>
       <button class="model-tab" type="button" data-model="respiratory" aria-pressed="false">肺 / 支气管系统</button><button class="model-tab" type="button" data-model="diaphragm" aria-pressed="false">横膈膜</button>
@@ -121,20 +153,8 @@
       <iframe id="anatomyModelFrame" tabindex="0" title="真实人体头颈部解剖三维模型，可旋转和缩放" loading="lazy" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen src="https://sketchfab.com/models/5c477a85bdf34ec6b66b20c02862360f/embed?autostart=0&amp;ui_controls=1&amp;ui_infos=1&amp;ui_inspector=0"></iframe>
     </div>
     
-    <div class="organ-chips" aria-label="选择器官查看结构与功能">
-      <button class="organ-chip" data-organ-select="nose" aria-pressed="false">鼻腔</button>
-      <button class="organ-chip" data-organ-select="palate" aria-pressed="false">硬腭 / 软腭</button>
-      <button class="organ-chip" data-organ-select="tongue" aria-pressed="false">舌体与舌肌</button>
-      <button class="organ-chip" data-organ-select="pharynx" aria-pressed="false">咽部</button>
-      <button class="organ-chip" data-organ-select="larynx" aria-pressed="true">喉头 / 声带</button>
-      <button class="organ-chip" data-organ-select="trachea" aria-pressed="false">气管</button>
-      <button class="organ-chip" data-organ-select="lungs" aria-pressed="false">肺部</button>
-      <button class="organ-chip" data-organ-select="diaphragm" aria-pressed="false">横膈膜</button>
-      <button class="organ-chip" data-organ-select="ribs" aria-pressed="false">胸廓 / 肋间肌</button>
-      <button class="organ-chip" data-organ-select="abdomen" aria-pressed="false">腹壁肌群</button>
-    </div>
   </section>
-  <section class="body-detail" aria-live="polite" aria-atomic="true">
+  <section class="body-detail" aria-live="polite">
     <div class="detail-kicker">ANATOMY &amp; PHYSIOLOGY · REFERENCE NOTES</div>
     <div><h2 id="organTitle">喉头与声带</h2><div class="organ-en" id="organEnglish">Larynx &amp; Vocal folds</div></div>
     <p id="organSummary">喉由软骨骨架、关节、韧带、内在肌与黏膜构成。真正声带位于声门区；上方的前庭襞（假声带）不是发声时主要振动的声带。</p>
@@ -211,12 +231,14 @@
   credit.append(label,a);
   document.querySelectorAll('[data-model]').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'));
  }));
- function select(id){const d=data[id];if(!d)return;title.textContent=d.title;en.textContent=d.en;summary.textContent=d.summary;role.textContent=d.role;observe.replaceChildren(...d.observe.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));link.href=d.link;link.innerHTML=d.linkText+' <span aria-hidden="true">↗</span>';document.querySelectorAll('[data-organ]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.organ===id?'true':'false'));document.querySelectorAll('[data-organ-select]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.organSelect===id?'true':'false'));}
+ const groupFor={nose:'airway',palate:'airway',tongue:'airway',pharynx:'airway',larynx:'larynx',trachea:'breath',lungs:'breath',diaphragm:'breath',ribs:'breath',abdomen:'breath'};
+ function select(id){const d=data[id];if(!d)return;title.textContent=d.title;en.textContent=d.en;summary.textContent=d.summary;role.textContent=d.role;observe.replaceChildren(...d.observe.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));link.href=d.link;link.innerHTML=d.linkText+' <span aria-hidden="true">↗</span>';document.querySelectorAll('[data-organ]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.organ===id?'true':'false'));document.querySelectorAll('[data-organ-select]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.organSelect===id?'true':'false'));const group=groupFor[id];document.querySelectorAll('[data-organ-group]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.organGroup===group?'true':'false'));document.querySelectorAll('[data-organ-panel]').forEach(el=>{el.hidden=el.dataset.organPanel!==group});}
  document.querySelectorAll('.hotspot').forEach(el=>{el.addEventListener('click',()=>select(el.dataset.organ));el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(el.dataset.organ)}})});
  document.querySelectorAll('[data-organ-select]').forEach(el=>el.addEventListener('click',()=>select(el.dataset.organSelect)));
+ document.querySelectorAll('[data-organ-group]').forEach(btn=>btn.addEventListener('click',()=>{const panel=document.querySelector('[data-organ-panel="'+btn.dataset.organGroup+'"]');const first=panel?.querySelector('[data-organ-select]');if(first)select(first.dataset.organSelect)}));
  const breathText={rest:'静息状态：横膈膜呈穹隆状，肺部保持基础充气状态。歌唱呼吸会在此基础上形成更有控制的吸气与呼气协调。',inhale:'吸气：横膈膜收缩并向下移动，胸腔容积增大；胸廓扩张，肺部随之扩张，空气进入肺部。',exhale:'呼气：横膈膜逐渐放松并回升，肺和胸廓弹性回缩；呼气肌群可根据需要参与调节。',phonate:'歌唱：气流受控地经过声门，声带在气流与组织力学相互作用下振动。呼吸肌群需要协调调节气流，而不是突然挤压肺部。'};
  document.querySelectorAll('[data-breath]').forEach(btn=>btn.addEventListener('click',()=>{const state=btn.dataset.breath;if(map){map.classList.remove('inhaling','exhaling','phonating');if(state==='inhale')map.classList.add('inhaling');if(state==='exhale')map.classList.add('exhaling');if(state==='phonate')map.classList.add('exhaling','phonating');}document.getElementById('breathReadout').textContent=breathText[state];document.querySelectorAll('[data-breath]').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'));if(state==='inhale'||state==='exhale'||state==='phonate')select(state==='phonate'?'larynx':'diaphragm')}));
- select('larynx');
+ select('nose');
 })();
 </script>
 <script>
@@ -265,3 +287,4 @@
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"42879f330b824eb4843baa5bd13ba002"}'></script>
 <footer class="closing wrap"><div class="footer-inner"><div class="footer-brand"><strong>OperaLab.</strong><p>通过解剖结构、发声机制与可靠来源，建立更清晰的歌唱科学知识路径。</p></div><nav aria-label="页脚导航"><a href="./">首页</a><a href="masterclasses.html">大师班</a><a href="voice-lab.html">结构索引</a><a href="larynx-mechanism.html">喉部机制</a><a href="privacy.html">隐私说明</a></nav><span class="footer-note">解剖与生理学习资料 · 不构成医疗建议</span></div></footer>
 </body></html>
+

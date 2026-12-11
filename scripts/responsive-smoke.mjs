@@ -208,9 +208,16 @@ await interactionCheck(
 );
 await interactionCheck(
   "voice-anatomy.html",
-  "[data-organ-select]",
-  "select an anatomy structure",
-  (page) => page.locator("[data-organ-select]").first().getAttribute("aria-pressed").then((value) => value === "true")
+  "[data-organ-group='breath']",
+  "switch anatomy system and select a breathing structure",
+  async (page) => {
+    await page.locator("[data-organ-group='breath']").click();
+    const active = page.locator("[data-organ-select='trachea']");
+    const title = await page.locator("#organTitle").textContent();
+    const visible = await active.isVisible();
+    const pressed = await active.getAttribute("aria-pressed");
+    return visible && pressed === "true" && title === "气管";
+  }
 );
 await interactionCheck(
   "larynx-mechanism.html",
@@ -257,3 +264,4 @@ if (failures.length) {
   process.exit(1);
 }
 console.log("Responsive layout, in-page links, and key interactions passed.");
+
