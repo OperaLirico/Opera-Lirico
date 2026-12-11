@@ -116,7 +116,7 @@ async function captureOpportunityBaseline() {
         const panel = document.querySelector("#open-calls");
         const list = document.querySelector("#opportunities");
         return panel && !panel.hidden && list && (list.querySelector(".opportunity-card, .empty") || list.textContent.trim());
-      }, { timeout: 20000 });
+      }, null, { timeout: 20000 });
       await page.waitForTimeout(500);
       const suffix = viewport.width < 500 ? "mobile" : "desktop";
       await page.locator("#open-calls").screenshot({ path: `artifacts/opportunity-discovery-${suffix}.png`, animations: "disabled" });
