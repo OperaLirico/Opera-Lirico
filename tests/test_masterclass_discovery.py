@@ -116,6 +116,10 @@ class MasterclassDiscoveryTests(unittest.TestCase):
         )
         self.assertIsNone(candidate)
 
+    def test_future_date_filter_accepts_year_only_programme_signal(self):
+        self.assertTrue(has_future_date("Vocal programme season 2027", today=date(2026, 12, 3)))
+        self.assertFalse(has_future_date("Archive season 2025", today=date(2026, 12, 3)))
+
     def test_future_date_filter_rejects_expired_and_accepts_upcoming_dates(self):
         reference_day = date(2026, 11, 15)
         self.assertFalse(has_future_date("10 Novembre 2026", today=reference_day))
