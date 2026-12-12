@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T00:40:50+01:00",
+  "generated_at": "2026-12-12T23:21:02+01:00",
   "source_file": "data/opportunities.json",
   "total_records": 14,
   "published_records_in_file": 7,
@@ -30,7 +30,7 @@
       "source_url_missing": false,
       "application_url_missing": false,
       "official_pdf_missing": false,
-      "verification_timestamp": "2026-12-11T16:49:14+01:00"
+      "verification_timestamp": "2026-12-12T08:59:59+01:00"
     }
   ],
   "deadlines_within_30_days": [
@@ -59,7 +59,7 @@
       "source_url_missing": false,
       "application_url_missing": false,
       "official_pdf_missing": false,
-      "verification_timestamp": "2026-12-11T16:49:14+01:00"
+      "verification_timestamp": "2026-12-12T08:59:59+01:00"
     }
   ],
   "expired_but_still_published_in_file": [
@@ -116,7 +116,7 @@
       "source_url_missing": false,
       "application_url_missing": true,
       "official_pdf_missing": false,
-      "verification_timestamp": "2026-12-11T16:49:14+01:00"
+      "verification_timestamp": "2026-12-12T08:59:59+01:00"
     },
     {
       "id": "auto-official-opportunity-a38c05f4bfbf6dca",
@@ -155,6 +155,24 @@
       "application_url_missing": false,
       "official_pdf_missing": false,
       "verification_timestamp": "2026-11-23T16:20:00+01:00"
+    },
+    {
+      "id": "georg-solti-bel-canto-course-2027",
+      "title": "Georg Solti Accademia — Bel Canto Course for Singers 2027",
+      "deadline": "2026-12-13",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2026-12-05T13:15:00+01:00"
+    },
+    {
+      "id": "accademia-belcanto-rodolfo-celletti-2027",
+      "title": "Accademia del Belcanto “Rodolfo Celletti” — Bando di ammissione 2027",
+      "deadline": "2026-12-12",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": false,
+      "verification_timestamp": "2026-12-05T13:15:00+01:00"
     }
   ],
   "invalid_or_non_rome_timezone_dates": [],

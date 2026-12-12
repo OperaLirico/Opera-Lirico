@@ -1,6 +1,6 @@
 # Daily opportunity data quality
 
-- Generated: 2026-12-12T00:40:50+01:00 (Europe/Rome)
+- Generated: 2026-12-12T23:21:02+01:00 (Europe/Rome)
 - Records in file: 14
 - Published records in file: 7
 - Currently open and publication-eligible: 4
@@ -15,7 +15,7 @@
 - Missing/invalid verification timestamp: 0
 - Invalid HTTPS URLs: 0
 - Pending/non-official: 3
-- Verification older than 7 days: 2
+- Verification older than 7 days: 4
 - Invalid/non-Europe-Rome offsets: 0
 - Duplicate IDs: 0
 
@@ -59,3 +59,5 @@ No issues.
 
 - Concorso per Artisti del Coro – Bassi — 2026-12-07T23:59:00+01:00
 - Concorso per Artisti del Coro – Baritoni — 2026-12-07T23:59:00+01:00
+- Georg Solti Accademia — Bel Canto Course for Singers 2027 — 2026-12-13
+- Accademia del Belcanto “Rodolfo Celletti” — Bando di ammissione 2027 — 2026-12-12
