@@ -52,3 +52,10 @@ Project-specific product, information architecture, visual-system, implementatio
 `.agents/skills/frontend-design/` contains the unmodified Anthropic `frontend-design` Skill and its Apache-2.0 license, pinned to a reviewed upstream commit. The OperaLab-specific Skill takes precedence for product architecture, data trust and project constraints.
 
 See `docs/product/skill-research-register-2026-12-10.md` for reviewed sources and adoption decisions.
+
+## AI tool intake
+
+`.agents/skills/ai-tool-intake/SKILL.md` guides source, license, permissions,
+data-flow, and isolated-trial reviews before adopting external AI tools, agent
+skills, plugins, or MCP servers. The latest candidate decisions are recorded in
+`docs/product/ai-tooling-review-2026-12-11.md`.
