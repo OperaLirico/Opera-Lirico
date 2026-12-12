@@ -207,6 +207,53 @@ await interactionCheck(
   (page) => page.evaluate(() => location.hash === "#masterList")
 );
 await interactionCheck(
+  "masterclasses.html",
+  "#masterSearch",
+  "search official masterclasses by teacher and inspect official evidence",
+  async (page) => {
+    await page.waitForFunction(() => document.querySelectorAll("#masterCards .master-card").length > 0);
+    const title = await page.locator("#masterCards .master-card h3").first().innerText();
+    if (!title) return false;
+    await page.locator("#masterSearch").fill(title);
+    await page.waitForFunction(() => document.querySelector("#masterResultStatus")?.textContent?.startsWith("显示 1 /"));
+    const found = await page.locator("#masterCards .master-card").count();
+    await page.locator("#masterCards .master-evidence summary").first().click();
+    const evidenceOpened = await page.locator("#masterCards .master-evidence[open]").count();
+    await page.locator("#masterClear").click();
+    const cleared = await page.locator("#masterSearch").inputValue();
+    const cityOption = page.locator("#masterCity option").nth(1);
+    const cityValue = await cityOption.getAttribute("value");
+    if (!cityValue) return false;
+    await page.locator("#masterCity").selectOption(cityValue);
+    const cityMatches = await page.locator("#masterCards .master-card .master-fact").evaluateAll((facts) => {
+      const selected = document.querySelector("#masterCity").value;
+      const locations = facts.filter((fact) => fact.querySelector("dt")?.textContent === "地点");
+      return locations.length > 0 && locations.every((fact) => fact.querySelector("dd")?.textContent.includes(selected));
+    });
+    await page.locator("#masterClear").click();
+    await page.locator("#masterDeadline").selectOption("known");
+    const deadlineMatches = await page.locator("#masterCards .master-card").evaluateAll((cards) => cards.length > 0 && cards.every((card) => [...card.querySelectorAll(".master-fact dt")].some((label) => label.textContent === "申请截止")));
+    await page.locator("#masterClear").click();
+    return found === 1 && evidenceOpened === 1 && cleared === "" && cityMatches && deadlineMatches;
+  }
+);
+await interactionCheck(
+  "masterclasses.html",
+  "#masterCards .master-card h3 a",
+  "open and return from a shareable official course detail page",
+  async (page) => {
+    await page.waitForFunction(() => document.querySelectorAll("#masterCards .master-card").length > 0);
+    await page.locator("#masterCards .master-card h3 a").first().click();
+    await page.waitForURL((url) => url.searchParams.has("id"));
+    const detailView = await page.locator("#master-list-title").innerText() === "课程详情" &&
+      await page.locator("#masterCards .master-card").count() === 1 &&
+      await page.locator("#masterFilters").isHidden();
+    await page.locator("#masterDetailBack").click();
+    await page.waitForURL((url) => !url.searchParams.has("id"));
+    return detailView && await page.locator("#masterCards .master-card").count() > 0;
+  }
+);
+await interactionCheck(
   "voice-anatomy.html",
   "[data-organ-select]",
   "select an anatomy structure",
@@ -250,7 +297,7 @@ await browser.close();
 
 for (const error of pageErrors) failures.push(`JavaScript runtime error: ${error}`);
 
-console.log(`Checked ${pages.length} pages at ${viewports.length} viewport widths and exercised 6 key interactions.`);
+console.log(`Checked ${pages.length} pages at ${viewports.length} viewport widths and exercised 8 key interactions.`);
 if (failures.length) {
   console.error(`Responsive smoke test failed with ${failures.length} issue(s):`);
   for (const failure of failures) console.error(`- ${failure}`);

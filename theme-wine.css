@@ -23,6 +23,7 @@ body.taste-home .topbar{background:rgba(248,242,233,.94)}
 body.taste-home .home-button--primary,body.taste-home .newsletter-link{background:#5b2230;color:#fff;border-color:#5b2230}
 body.taste-home .home-button--primary:hover,body.taste-home .newsletter-link:hover{background:#7a3040;border-color:#7a3040}
 body.taste-home :is(.home-text-link,.home-refresh,.ghost-toggle){background:#fffcf6;color:#5b2230}
+body.taste-home :is(.cons-toolbar .ghost-toggle,.europe-toolbar .ghost-toggle){border-color:#c8a9ad;color:#5b2230}
 body.taste-home .home-app-row{border-color:#e6dac9;background:#fffcf6}
 body.taste-home .home-app-row:hover{background:#fbf3e8}
 body.taste-home .tile{border-color:#e6dac9;background:#fffcf6}
