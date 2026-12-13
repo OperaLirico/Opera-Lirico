@@ -2,6 +2,125 @@
   "schema_version": 1,
   "sources": [
     {
+      "domain": "abno.com",
+      "official_website": "https://www.abno.com/",
+      "source_names": [
+        "Blue Notes Orchestra"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "checked_at": "2026-12-13T20:58:28+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.abno.com/wp-sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.abno.com/wp-sitemap-posts-post-1.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.abno.com/wp-sitemap-posts-page-1.xml",
+          "http_status": 200
+        }
+      ],
+      "sitemap_status": "found",
+      "rss_feeds": [],
+      "candidate_pages": [
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-i-vincitori/",
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-presentazione/",
+        "https://www.abno.com/i-vincitori-del-concorso-scrivere-in-jazz-2026/",
+        "https://www.abno.com/i-finalisti-del-concorso-scrivere-in-jazz-2026/",
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/sij-2026-competition-rules-eng/",
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/sij-2026-download-area/",
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/sij-2026-news/",
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/sij-2026-regolamento/",
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/",
+        "https://www.abno.com/concorso-sij/sij-2020-xvi-edizione/sij-2020-download-area/",
+        "https://www.abno.com/i-vincitori-del-concorso-scrivere-in-jazz-2024-xviii-edizione/",
+        "https://www.abno.com/scrivere-in-jazz-2024-xviii-edizione/sij-2024-competition-rules-eng/",
+        "https://www.abno.com/concorso-sij/sij-2020-xvi-edizione/sij-2020-regolamento/",
+        "https://www.abno.com/e-on-line-il-bando-per-scrivere-in-jazz-2020-2/",
+        "https://www.abno.com/concorso-sij/sij-2020-xvi-edizione/news-sij-2020-tag/",
+        "https://www.abno.com/concorso-sij/"
+      ],
+      "candidate_page_lastmod": {
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-i-vincitori/": "2026-09-12T12:32:59+02:00",
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-presentazione/": "2026-09-12T12:37:01+02:00",
+        "https://www.abno.com/i-vincitori-del-concorso-scrivere-in-jazz-2026/": "2026-09-12T11:59:09+02:00",
+        "https://www.abno.com/i-finalisti-del-concorso-scrivere-in-jazz-2026/": "2026-09-09T00:34:42+02:00",
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/sij-2026-competition-rules-eng/": "2026-09-02T01:36:03+02:00",
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/sij-2026-download-area/": "2026-09-02T01:36:38+02:00",
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/sij-2026-news/": "2026-09-02T01:37:13+02:00",
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/sij-2026-regolamento/": "2026-09-02T01:35:24+02:00",
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/": "2026-08-14T00:57:52+02:00",
+        "https://www.abno.com/concorso-sij/sij-2020-xvi-edizione/sij-2020-download-area/": "2026-03-26T23:47:34+01:00",
+        "https://www.abno.com/i-vincitori-del-concorso-scrivere-in-jazz-2024-xviii-edizione/": "2024-09-15T12:07:12+02:00",
+        "https://www.abno.com/scrivere-in-jazz-2024-xviii-edizione/sij-2024-competition-rules-eng/": "2024-03-10T23:18:13+01:00",
+        "https://www.abno.com/concorso-sij/sij-2020-xvi-edizione/sij-2020-regolamento/": "2022-01-27T18:48:43+01:00",
+        "https://www.abno.com/e-on-line-il-bando-per-scrivere-in-jazz-2020-2/": "2021-12-21T16:28:15+01:00",
+        "https://www.abno.com/concorso-sij/sij-2020-xvi-edizione/news-sij-2020-tag/": "2021-12-16T22:14:24+01:00",
+        "https://www.abno.com/concorso-sij/": "2021-12-11T20:26:54+01:00"
+      },
+      "candidate_page_evidence": {
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-i-vincitori/": "official_sitemap",
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-presentazione/": "official_sitemap",
+        "https://www.abno.com/i-vincitori-del-concorso-scrivere-in-jazz-2026/": "official_sitemap",
+        "https://www.abno.com/i-finalisti-del-concorso-scrivere-in-jazz-2026/": "official_sitemap",
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/sij-2026-competition-rules-eng/": "official_sitemap",
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/sij-2026-download-area/": "official_sitemap",
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/sij-2026-news/": "official_sitemap",
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/sij-2026-regolamento/": "official_sitemap",
+        "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/": "official_sitemap",
+        "https://www.abno.com/concorso-sij/sij-2020-xvi-edizione/sij-2020-download-area/": "official_sitemap",
+        "https://www.abno.com/i-vincitori-del-concorso-scrivere-in-jazz-2024-xviii-edizione/": "official_sitemap",
+        "https://www.abno.com/scrivere-in-jazz-2024-xviii-edizione/sij-2024-competition-rules-eng/": "official_sitemap",
+        "https://www.abno.com/concorso-sij/sij-2020-xvi-edizione/sij-2020-regolamento/": "official_sitemap",
+        "https://www.abno.com/e-on-line-il-bando-per-scrivere-in-jazz-2020-2/": "official_sitemap",
+        "https://www.abno.com/concorso-sij/sij-2020-xvi-edizione/news-sij-2020-tag/": "official_sitemap",
+        "https://www.abno.com/concorso-sij/": "official_sitemap"
+      },
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 16,
+      "check_interval_hours": 48,
+      "next_check_at": "2026-12-15T20:58:28+01:00"
+    },
+    {
+      "domain": "academiamontisregalis.it",
+      "official_website": "https://academiamontisregalis.it/",
+      "source_names": [
+        "Academia Montis Regalis"
+      ],
+      "regions": [
+        "Piemonte"
+      ],
+      "checked_at": "2026-12-13T20:58:28+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://academiamontisregalis.it/sitemap.xml",
+          "http_status": 404
+        },
+        {
+          "url": "https://academiamontisregalis.it/sitemap_index.xml",
+          "http_status": 404
+        }
+      ],
+      "sitemap_status": "unavailable",
+      "rss_feeds": [],
+      "candidate_pages": [],
+      "candidate_page_lastmod": {},
+      "candidate_page_evidence": {},
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 0,
+      "check_interval_hours": 168,
+      "next_check_at": "2026-12-20T20:58:28+01:00"
+    },
+    {
       "domain": "accademia-di-santa-sofia.webnode.it",
       "official_website": "https://accademia-di-santa-sofia.webnode.it/",
       "source_names": [
@@ -2683,6 +2802,81 @@
       "candidate_page_count": 4,
       "check_interval_hours": 48,
       "next_check_at": "2026-12-11T12:11:15+01:00"
+    },
+    {
+      "domain": "cameratamusicalesalentina.com",
+      "official_website": "https://www.cameratamusicalesalentina.com/",
+      "source_names": [
+        "Camerata Musicale Salentina"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "checked_at": "2026-12-13T20:58:28+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.cameratamusicalesalentina.com/sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.cameratamusicalesalentina.com/post-sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.cameratamusicalesalentina.com/page-sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.cameratamusicalesalentina.com/sitemap_index.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.cameratamusicalesalentina.com/post-sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.cameratamusicalesalentina.com/page-sitemap.xml",
+          "http_status": 200
+        }
+      ],
+      "sitemap_status": "found",
+      "rss_feeds": [],
+      "candidate_pages": [
+        "https://www.cameratamusicalesalentina.com/2024/05/13/fotogallery-duo-accordincanto-teatro-paisiello-lecce/",
+        "https://www.cameratamusicalesalentina.com/2026/06/22/fotogallery-giulio-tampalini-e-gino-zambelli-chitarra-e-bandoneon-sala-giardino-lecce/",
+        "https://www.cameratamusicalesalentina.com/2026/06/14/giulio-tampalini-e-gino-zambelli-chitarra-e-bandoneon-rassegna-stampa-14-giugno-2026/",
+        "https://www.cameratamusicalesalentina.com/2024/02/05/la-camerata-salentina-e-candidata-al-concorso-art-bonus-2024-sostienici/",
+        "https://www.cameratamusicalesalentina.com/2018/11/30/fotogallery-fabio-furia-e-walter-agus-bandoneon-e-pianoforte-castello-carlo-v/",
+        "https://www.cameratamusicalesalentina.com/2019/07/14/fotogallery-artistiche-armonie-palazzo-baronale-tiggiano/",
+        "https://www.cameratamusicalesalentina.com/2021/01/26/partita-la-campagna-abbonato-abbandonato/",
+        "https://www.cameratamusicalesalentina.com/2021/08/04/alessandro-malagnino-sax-artistiche-armonie-rassegna-stampa-3-agosto-2021/"
+      ],
+      "candidate_page_lastmod": {
+        "https://www.cameratamusicalesalentina.com/2024/05/13/fotogallery-duo-accordincanto-teatro-paisiello-lecce/": "2024-05-13T09:18:28+00:00",
+        "https://www.cameratamusicalesalentina.com/2026/06/22/fotogallery-giulio-tampalini-e-gino-zambelli-chitarra-e-bandoneon-sala-giardino-lecce/": "2026-06-22T09:40:52+00:00",
+        "https://www.cameratamusicalesalentina.com/2026/06/14/giulio-tampalini-e-gino-zambelli-chitarra-e-bandoneon-rassegna-stampa-14-giugno-2026/": "2026-06-14T09:22:34+00:00",
+        "https://www.cameratamusicalesalentina.com/2024/02/05/la-camerata-salentina-e-candidata-al-concorso-art-bonus-2024-sostienici/": "2024-02-05T18:22:11+00:00",
+        "https://www.cameratamusicalesalentina.com/2018/11/30/fotogallery-fabio-furia-e-walter-agus-bandoneon-e-pianoforte-castello-carlo-v/": "2022-09-28T11:07:49+00:00",
+        "https://www.cameratamusicalesalentina.com/2019/07/14/fotogallery-artistiche-armonie-palazzo-baronale-tiggiano/": "2022-09-28T10:44:51+00:00",
+        "https://www.cameratamusicalesalentina.com/2021/01/26/partita-la-campagna-abbonato-abbandonato/": "2022-09-15T08:37:14+00:00",
+        "https://www.cameratamusicalesalentina.com/2021/08/04/alessandro-malagnino-sax-artistiche-armonie-rassegna-stampa-3-agosto-2021/": "2022-09-12T10:32:51+00:00"
+      },
+      "candidate_page_evidence": {
+        "https://www.cameratamusicalesalentina.com/2024/05/13/fotogallery-duo-accordincanto-teatro-paisiello-lecce/": "official_sitemap",
+        "https://www.cameratamusicalesalentina.com/2026/06/22/fotogallery-giulio-tampalini-e-gino-zambelli-chitarra-e-bandoneon-sala-giardino-lecce/": "official_sitemap",
+        "https://www.cameratamusicalesalentina.com/2026/06/14/giulio-tampalini-e-gino-zambelli-chitarra-e-bandoneon-rassegna-stampa-14-giugno-2026/": "official_sitemap",
+        "https://www.cameratamusicalesalentina.com/2024/02/05/la-camerata-salentina-e-candidata-al-concorso-art-bonus-2024-sostienici/": "official_sitemap",
+        "https://www.cameratamusicalesalentina.com/2018/11/30/fotogallery-fabio-furia-e-walter-agus-bandoneon-e-pianoforte-castello-carlo-v/": "official_sitemap",
+        "https://www.cameratamusicalesalentina.com/2019/07/14/fotogallery-artistiche-armonie-palazzo-baronale-tiggiano/": "official_sitemap",
+        "https://www.cameratamusicalesalentina.com/2021/01/26/partita-la-campagna-abbonato-abbandonato/": "official_sitemap",
+        "https://www.cameratamusicalesalentina.com/2021/08/04/alessandro-malagnino-sax-artistiche-armonie-rassegna-stampa-3-agosto-2021/": "official_sitemap"
+      },
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 8,
+      "check_interval_hours": 48,
+      "next_check_at": "2026-12-15T20:58:28+01:00"
     },
     {
       "domain": "cameratamusicalesulmonese.it",
@@ -13272,9 +13466,1609 @@
       "candidate_page_count": 10,
       "check_interval_hours": 48,
       "next_check_at": "2026-12-15T06:13:48+01:00"
+    },
+    {
+      "domain": "fondazionebartolucci.it",
+      "official_website": "https://www.fondazionebartolucci.it/",
+      "source_names": [
+        "Fondazione Cardinale “Domenico Bartolucci”"
+      ],
+      "regions": [
+        "Lazio"
+      ],
+      "checked_at": "2026-12-13T20:58:28+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.fondazionebartolucci.it/sitemap_index.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.fondazionebartolucci.it/page-sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.fondazionebartolucci.it/mec-events-sitemap.xml",
+          "http_status": 200
+        }
+      ],
+      "sitemap_status": "found",
+      "rss_feeds": [],
+      "candidate_pages": [
+        "https://www.fondazionebartolucci.it/events/concerto-coro-di-bambini-vox-nativa-di-taiwan-e-il-coro-dei-pueri-cantores-della-cappella-musicale-pontificia-sistina/",
+        "https://www.fondazionebartolucci.it/events/concerto-coro-pueri-cantores/",
+        "https://www.fondazionebartolucci.it/i-grandi-eventi/325-pontificia-accademia-ecclesiastica/",
+        "https://www.fondazionebartolucci.it/events/concerto-di-natale-presso-la-chiesa-di-san-domenico-al-corso-a-chieti/"
+      ],
+      "candidate_page_lastmod": {
+        "https://www.fondazionebartolucci.it/events/concerto-coro-di-bambini-vox-nativa-di-taiwan-e-il-coro-dei-pueri-cantores-della-cappella-musicale-pontificia-sistina/": "2025-05-15T17:34:06+00:00",
+        "https://www.fondazionebartolucci.it/events/concerto-coro-pueri-cantores/": "2024-05-14T13:19:15+00:00",
+        "https://www.fondazionebartolucci.it/i-grandi-eventi/325-pontificia-accademia-ecclesiastica/": "2026-07-06T13:28:20+00:00",
+        "https://www.fondazionebartolucci.it/events/concerto-di-natale-presso-la-chiesa-di-san-domenico-al-corso-a-chieti/": "2024-01-08T08:30:31+00:00"
+      },
+      "candidate_page_evidence": {
+        "https://www.fondazionebartolucci.it/events/concerto-coro-di-bambini-vox-nativa-di-taiwan-e-il-coro-dei-pueri-cantores-della-cappella-musicale-pontificia-sistina/": "official_sitemap",
+        "https://www.fondazionebartolucci.it/events/concerto-coro-pueri-cantores/": "official_sitemap",
+        "https://www.fondazionebartolucci.it/i-grandi-eventi/325-pontificia-accademia-ecclesiastica/": "official_sitemap",
+        "https://www.fondazionebartolucci.it/events/concerto-di-natale-presso-la-chiesa-di-san-domenico-al-corso-a-chieti/": "official_sitemap"
+      },
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 4,
+      "check_interval_hours": 48,
+      "next_check_at": "2026-12-15T20:58:28+01:00"
+    },
+    {
+      "domain": "fondazioneguidodarezzo.com",
+      "official_website": "https://www.fondazioneguidodarezzo.com/",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "checked_at": "2026-12-13T20:58:28+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.fondazioneguidodarezzo.com/sitemap.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.fondazioneguidodarezzo.com/post-sitemap1.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.fondazioneguidodarezzo.com/post-sitemap2.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.fondazioneguidodarezzo.com/sitemap_index.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.fondazioneguidodarezzo.com/post-sitemap1.xml",
+          "http_status": 200
+        },
+        {
+          "url": "https://www.fondazioneguidodarezzo.com/post-sitemap2.xml",
+          "http_status": 200
+        }
+      ],
+      "sitemap_status": "found",
+      "rss_feeds": [],
+      "candidate_pages": [
+        "https://www.fondazioneguidodarezzo.com/avviso-pubblico-di-selezione-per-curriculum-e-colloquio-finalizzato-allindividuazione-del-direttore-della-fondazione-guido-darezzo/",
+        "https://www.fondazioneguidodarezzo.com/antonio-cesti-cantanti-drammaturgia-e-musica/",
+        "https://www.fondazioneguidodarezzo.com/musica-al-femminile-nellitalia-del-rinascimento-maddalena-casulana-compositrice-cantante-e-liutista/",
+        "https://www.fondazioneguidodarezzo.com/avviso-di-selezione-per-curriculum-e-colloquio-per-lassunzione-a-tempo-determinato-del-direttore-della-fondazione-guido-darezzo/",
+        "https://www.fondazioneguidodarezzo.com/successo-per-nuove-voci-per-guido-2026-protagonisti-i-giovani-cori-trionfano-i-piccoli-cantori-padre-medaille-di-pinerolo-e-voci-bianche-audite-nova-di-staranzano/",
+        "https://www.fondazioneguidodarezzo.com/avviso-selezione/",
+        "https://www.fondazioneguidodarezzo.com/estate-in-fortezza-2025-dal-festival-internazionale-di-canto-popolare-a-musica-scienza-talk-show-e-danza/",
+        "https://www.fondazioneguidodarezzo.com/il-coro-della-fondazione-guido-darezzo-e-gli-allievi-della-scuola-superiore-per-direttori-di-coro-protagonisti-del-concerto-finale-della-masterclass-sul-repertorio-corale-romantico-tedesco/",
+        "https://www.fondazioneguidodarezzo.com/le-star-internazionali-sumi-jo-e-francisco-araiza-docenti-delle-masterclass-de-le-stanze-dellopera-la-scuola-per-aspiranti-cantanti-lirici-e-musicisti-guidata-dal-baritono/",
+        "https://www.fondazioneguidodarezzo.com/la-star-della-lirica-katia-ricciarelli-inaugura-ledizione-2025-de-le-stanze-dellopera-la-scuola-per-aspiranti-cantanti-lirici-e-musicisti-guidata-dal-baritono-mari/",
+        "https://www.fondazioneguidodarezzo.com/grandi-voci-al-petrarca-il-soprano-nadine-sierra-e-il-pianista-bryan-wagorn-in-un-recital-di-canto-lirico-e-cameristico/",
+        "https://www.fondazioneguidodarezzo.com/selezione-di-coristi-per-la-formazione-del-coro-della-fondazione-guido-darezzo/",
+        "https://www.fondazioneguidodarezzo.com/43-concorso-polifonico-nazionale-guido-darezzo-domenica-29-novembre-basilica-di-san-domenico/",
+        "https://www.fondazioneguidodarezzo.com/43-concorso-polifonico-nazionale-guido-darezzo-28-29-novembre-2026/",
+        "https://www.fondazioneguidodarezzo.com/11-a-edizione-del-premio-internazionale-guido-darezzo-tutto-pronto-per-il-guido-day-leccellenza-nella-musica-tra-incontri-concerti-e-mostre/",
+        "https://www.fondazioneguidodarezzo.com/74-concorso-polifonico-internazionale-guido-darezzo-18-23-agosto-2026/",
+        "https://www.fondazioneguidodarezzo.com/bando-contributi-progetti-culturali-2026/",
+        "https://www.fondazioneguidodarezzo.com/tutto-pronto-per-il-concorso-nazionale-per-cori-nuove-voci-per-guido-alla-chiesa-di-san-michele/",
+        "https://www.fondazioneguidodarezzo.com/guido-e-pionta-alle-origini-della-notazione-ad-arezzo-una-conferenza-di-approfondimento-nel-contesto-della-mostra-in-corso-al-museo-della-fraternita-dei-laici/",
+        "https://www.fondazioneguidodarezzo.com/bando-bar-petrarca/",
+        "https://www.fondazioneguidodarezzo.com/al-42-concorso-polifonico-nazionale-guido-darezzo-leccellenza-della-coralita-italiana-nella-basilica-di-san-domenico/",
+        "https://www.fondazioneguidodarezzo.com/trionfo-a-360-gradi-per-il-gruppo-vocale-garda-trentino-al-42-concorso-polifonico-nazionale-guido-darezzo/",
+        "https://www.fondazioneguidodarezzo.com/bando-per-affidamento-in-concessione-del-servizio-bar-allinterno-del-teatro-petrarca-e-del-teatro-pietro-aretino/",
+        "https://www.fondazioneguidodarezzo.com/dal-42-concorso-polifonico-nazionale-guido-darezzo-al-convegno-internazionale-di-studi-mille-anni-di-notazione-musicale-guidoniana/",
+        "https://www.fondazioneguidodarezzo.com/73-concorso-polifonico-internazionale-guido-darezzo/",
+        "https://www.fondazioneguidodarezzo.com/online-il-bando-per-la-concessione-di-contributi-per-progetti-di-promozione-culturale-per-lanno-2025/",
+        "https://www.fondazioneguidodarezzo.com/41-concorso-polifonico-nazionale-guido-darezzo/",
+        "https://www.fondazioneguidodarezzo.com/72-concorso-polifonico-internazionale-guido-darezzo/",
+        "https://www.fondazioneguidodarezzo.com/bando-compartecipazione-2024/",
+        "https://www.fondazioneguidodarezzo.com/concorso-polifonico-internazionale-2/",
+        "https://www.fondazioneguidodarezzo.com/concorso-polifonico-internazionale/",
+        "https://www.fondazioneguidodarezzo.com/il-premio-nobel-giorgio-parisi/",
+        "https://www.fondazioneguidodarezzo.com/bando-compartecipazione-eventi-2023/",
+        "https://www.fondazioneguidodarezzo.com/bando-del-71-concorso-polifonico-internazionale-guido-darezzo/",
+        "https://www.fondazioneguidodarezzo.com/concorso-g-barulli-il-concerto-dei-vincitori/",
+        "https://www.fondazioneguidodarezzo.com/70-concorso-polifonico-internazionale-guido-darezzo/",
+        "https://www.fondazioneguidodarezzo.com/il-concorso-polifonico-nazionale-guido-darezzo/"
+      ],
+      "candidate_page_lastmod": {
+        "https://www.fondazioneguidodarezzo.com/avviso-pubblico-di-selezione-per-curriculum-e-colloquio-finalizzato-allindividuazione-del-direttore-della-fondazione-guido-darezzo/": "2026-12-11T18:09:31+00:00",
+        "https://www.fondazioneguidodarezzo.com/antonio-cesti-cantanti-drammaturgia-e-musica/": "2026-11-06T20:24:58+00:00",
+        "https://www.fondazioneguidodarezzo.com/musica-al-femminile-nellitalia-del-rinascimento-maddalena-casulana-compositrice-cantante-e-liutista/": "2026-09-16T07:00:52+00:00",
+        "https://www.fondazioneguidodarezzo.com/avviso-di-selezione-per-curriculum-e-colloquio-per-lassunzione-a-tempo-determinato-del-direttore-della-fondazione-guido-darezzo/": "2026-08-04T14:53:46+00:00",
+        "https://www.fondazioneguidodarezzo.com/successo-per-nuove-voci-per-guido-2026-protagonisti-i-giovani-cori-trionfano-i-piccoli-cantori-padre-medaille-di-pinerolo-e-voci-bianche-audite-nova-di-staranzano/": "2026-05-21T09:11:02+00:00",
+        "https://www.fondazioneguidodarezzo.com/avviso-selezione/": "2026-03-20T15:32:23+00:00",
+        "https://www.fondazioneguidodarezzo.com/estate-in-fortezza-2025-dal-festival-internazionale-di-canto-popolare-a-musica-scienza-talk-show-e-danza/": "2025-09-17T14:05:49+00:00",
+        "https://www.fondazioneguidodarezzo.com/il-coro-della-fondazione-guido-darezzo-e-gli-allievi-della-scuola-superiore-per-direttori-di-coro-protagonisti-del-concerto-finale-della-masterclass-sul-repertorio-corale-romantico-tedesco/": "2025-05-06T15:06:59+00:00",
+        "https://www.fondazioneguidodarezzo.com/le-star-internazionali-sumi-jo-e-francisco-araiza-docenti-delle-masterclass-de-le-stanze-dellopera-la-scuola-per-aspiranti-cantanti-lirici-e-musicisti-guidata-dal-baritono/": "2025-04-30T06:43:05+00:00",
+        "https://www.fondazioneguidodarezzo.com/la-star-della-lirica-katia-ricciarelli-inaugura-ledizione-2025-de-le-stanze-dellopera-la-scuola-per-aspiranti-cantanti-lirici-e-musicisti-guidata-dal-baritono-mari/": "2025-04-03T06:28:56+00:00",
+        "https://www.fondazioneguidodarezzo.com/grandi-voci-al-petrarca-il-soprano-nadine-sierra-e-il-pianista-bryan-wagorn-in-un-recital-di-canto-lirico-e-cameristico/": "2025-03-06T08:22:31+00:00",
+        "https://www.fondazioneguidodarezzo.com/selezione-di-coristi-per-la-formazione-del-coro-della-fondazione-guido-darezzo/": "2024-03-22T13:01:05+00:00",
+        "https://www.fondazioneguidodarezzo.com/43-concorso-polifonico-nazionale-guido-darezzo-domenica-29-novembre-basilica-di-san-domenico/": "2026-11-18T08:35:30+00:00",
+        "https://www.fondazioneguidodarezzo.com/43-concorso-polifonico-nazionale-guido-darezzo-28-29-novembre-2026/": "2026-09-08T12:07:14+00:00",
+        "https://www.fondazioneguidodarezzo.com/11-a-edizione-del-premio-internazionale-guido-darezzo-tutto-pronto-per-il-guido-day-leccellenza-nella-musica-tra-incontri-concerti-e-mostre/": "2026-08-10T07:52:41+00:00",
+        "https://www.fondazioneguidodarezzo.com/74-concorso-polifonico-internazionale-guido-darezzo-18-23-agosto-2026/": "2026-08-10T07:50:57+00:00",
+        "https://www.fondazioneguidodarezzo.com/bando-contributi-progetti-culturali-2026/": "2026-06-26T16:13:49+00:00",
+        "https://www.fondazioneguidodarezzo.com/tutto-pronto-per-il-concorso-nazionale-per-cori-nuove-voci-per-guido-alla-chiesa-di-san-michele/": "2026-04-29T13:00:11+00:00",
+        "https://www.fondazioneguidodarezzo.com/guido-e-pionta-alle-origini-della-notazione-ad-arezzo-una-conferenza-di-approfondimento-nel-contesto-della-mostra-in-corso-al-museo-della-fraternita-dei-laici/": "2026-03-19T11:10:35+00:00",
+        "https://www.fondazioneguidodarezzo.com/bando-bar-petrarca/": "2026-01-19T12:51:29+00:00",
+        "https://www.fondazioneguidodarezzo.com/al-42-concorso-polifonico-nazionale-guido-darezzo-leccellenza-della-coralita-italiana-nella-basilica-di-san-domenico/": "2025-12-02T08:55:22+00:00",
+        "https://www.fondazioneguidodarezzo.com/trionfo-a-360-gradi-per-il-gruppo-vocale-garda-trentino-al-42-concorso-polifonico-nazionale-guido-darezzo/": "2025-12-02T08:59:19+00:00",
+        "https://www.fondazioneguidodarezzo.com/bando-per-affidamento-in-concessione-del-servizio-bar-allinterno-del-teatro-petrarca-e-del-teatro-pietro-aretino/": "2025-11-25T16:51:44+00:00",
+        "https://www.fondazioneguidodarezzo.com/dal-42-concorso-polifonico-nazionale-guido-darezzo-al-convegno-internazionale-di-studi-mille-anni-di-notazione-musicale-guidoniana/": "2025-10-23T11:30:30+00:00",
+        "https://www.fondazioneguidodarezzo.com/73-concorso-polifonico-internazionale-guido-darezzo/": "2025-08-04T08:48:56+00:00",
+        "https://www.fondazioneguidodarezzo.com/online-il-bando-per-la-concessione-di-contributi-per-progetti-di-promozione-culturale-per-lanno-2025/": "2025-03-27T10:55:35+00:00",
+        "https://www.fondazioneguidodarezzo.com/41-concorso-polifonico-nazionale-guido-darezzo/": "2024-10-29T16:13:30+00:00",
+        "https://www.fondazioneguidodarezzo.com/72-concorso-polifonico-internazionale-guido-darezzo/": "2024-08-28T12:53:23+00:00",
+        "https://www.fondazioneguidodarezzo.com/bando-compartecipazione-2024/": "2024-03-19T09:15:34+00:00",
+        "https://www.fondazioneguidodarezzo.com/concorso-polifonico-internazionale-2/": "2023-08-01T11:01:29+00:00",
+        "https://www.fondazioneguidodarezzo.com/concorso-polifonico-internazionale/": "2023-05-18T10:18:51+00:00",
+        "https://www.fondazioneguidodarezzo.com/il-premio-nobel-giorgio-parisi/": "2023-05-02T14:25:09+00:00",
+        "https://www.fondazioneguidodarezzo.com/bando-compartecipazione-eventi-2023/": "2023-04-11T10:17:00+00:00",
+        "https://www.fondazioneguidodarezzo.com/bando-del-71-concorso-polifonico-internazionale-guido-darezzo/": "2023-04-11T08:49:33+00:00",
+        "https://www.fondazioneguidodarezzo.com/concorso-g-barulli-il-concerto-dei-vincitori/": "2022-12-06T15:25:59+00:00",
+        "https://www.fondazioneguidodarezzo.com/70-concorso-polifonico-internazionale-guido-darezzo/": "2022-11-29T10:26:13+00:00",
+        "https://www.fondazioneguidodarezzo.com/il-concorso-polifonico-nazionale-guido-darezzo/": "2021-10-27T15:50:42+00:00"
+      },
+      "candidate_page_evidence": {
+        "https://www.fondazioneguidodarezzo.com/avviso-pubblico-di-selezione-per-curriculum-e-colloquio-finalizzato-allindividuazione-del-direttore-della-fondazione-guido-darezzo/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/antonio-cesti-cantanti-drammaturgia-e-musica/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/musica-al-femminile-nellitalia-del-rinascimento-maddalena-casulana-compositrice-cantante-e-liutista/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/avviso-di-selezione-per-curriculum-e-colloquio-per-lassunzione-a-tempo-determinato-del-direttore-della-fondazione-guido-darezzo/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/successo-per-nuove-voci-per-guido-2026-protagonisti-i-giovani-cori-trionfano-i-piccoli-cantori-padre-medaille-di-pinerolo-e-voci-bianche-audite-nova-di-staranzano/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/avviso-selezione/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/estate-in-fortezza-2025-dal-festival-internazionale-di-canto-popolare-a-musica-scienza-talk-show-e-danza/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/il-coro-della-fondazione-guido-darezzo-e-gli-allievi-della-scuola-superiore-per-direttori-di-coro-protagonisti-del-concerto-finale-della-masterclass-sul-repertorio-corale-romantico-tedesco/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/le-star-internazionali-sumi-jo-e-francisco-araiza-docenti-delle-masterclass-de-le-stanze-dellopera-la-scuola-per-aspiranti-cantanti-lirici-e-musicisti-guidata-dal-baritono/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/la-star-della-lirica-katia-ricciarelli-inaugura-ledizione-2025-de-le-stanze-dellopera-la-scuola-per-aspiranti-cantanti-lirici-e-musicisti-guidata-dal-baritono-mari/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/grandi-voci-al-petrarca-il-soprano-nadine-sierra-e-il-pianista-bryan-wagorn-in-un-recital-di-canto-lirico-e-cameristico/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/selezione-di-coristi-per-la-formazione-del-coro-della-fondazione-guido-darezzo/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/43-concorso-polifonico-nazionale-guido-darezzo-domenica-29-novembre-basilica-di-san-domenico/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/43-concorso-polifonico-nazionale-guido-darezzo-28-29-novembre-2026/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/11-a-edizione-del-premio-internazionale-guido-darezzo-tutto-pronto-per-il-guido-day-leccellenza-nella-musica-tra-incontri-concerti-e-mostre/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/74-concorso-polifonico-internazionale-guido-darezzo-18-23-agosto-2026/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/bando-contributi-progetti-culturali-2026/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/tutto-pronto-per-il-concorso-nazionale-per-cori-nuove-voci-per-guido-alla-chiesa-di-san-michele/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/guido-e-pionta-alle-origini-della-notazione-ad-arezzo-una-conferenza-di-approfondimento-nel-contesto-della-mostra-in-corso-al-museo-della-fraternita-dei-laici/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/bando-bar-petrarca/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/al-42-concorso-polifonico-nazionale-guido-darezzo-leccellenza-della-coralita-italiana-nella-basilica-di-san-domenico/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/trionfo-a-360-gradi-per-il-gruppo-vocale-garda-trentino-al-42-concorso-polifonico-nazionale-guido-darezzo/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/bando-per-affidamento-in-concessione-del-servizio-bar-allinterno-del-teatro-petrarca-e-del-teatro-pietro-aretino/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/dal-42-concorso-polifonico-nazionale-guido-darezzo-al-convegno-internazionale-di-studi-mille-anni-di-notazione-musicale-guidoniana/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/73-concorso-polifonico-internazionale-guido-darezzo/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/online-il-bando-per-la-concessione-di-contributi-per-progetti-di-promozione-culturale-per-lanno-2025/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/41-concorso-polifonico-nazionale-guido-darezzo/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/72-concorso-polifonico-internazionale-guido-darezzo/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/bando-compartecipazione-2024/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/concorso-polifonico-internazionale-2/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/concorso-polifonico-internazionale/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/il-premio-nobel-giorgio-parisi/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/bando-compartecipazione-eventi-2023/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/bando-del-71-concorso-polifonico-internazionale-guido-darezzo/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/concorso-g-barulli-il-concerto-dei-vincitori/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/70-concorso-polifonico-internazionale-guido-darezzo/": "official_sitemap",
+        "https://www.fondazioneguidodarezzo.com/il-concorso-polifonico-nazionale-guido-darezzo/": "official_sitemap"
+      },
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 37,
+      "check_interval_hours": 48,
+      "next_check_at": "2026-12-15T20:58:28+01:00"
+    },
+    {
+      "domain": "fondazioneomizzoloperuzzi.it",
+      "official_website": "https://www.fondazioneomizzoloperuzzi.it/",
+      "source_names": [
+        "Fondazione Musicale Omizzolo Peruzzi"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "checked_at": "2026-12-13T20:58:28+01:00",
+      "robots_status": "robots_missing_assume_allowed",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.fondazioneomizzoloperuzzi.it/sitemap.xml",
+          "http_status": 404
+        },
+        {
+          "url": "https://www.fondazioneomizzoloperuzzi.it/sitemap_index.xml",
+          "http_status": 404
+        }
+      ],
+      "sitemap_status": "unavailable",
+      "rss_feeds": [],
+      "candidate_pages": [],
+      "candidate_page_lastmod": {},
+      "candidate_page_evidence": {},
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 0,
+      "check_interval_hours": 168,
+      "next_check_at": "2026-12-20T20:58:28+01:00"
     }
   ],
   "items": [
+    {
+      "url": "https://www.abno.com/concorso-sij/scrivere-in-jazz-i-vincitori/",
+      "source_domain": "abno.com",
+      "source_names": [
+        "Blue Notes Orchestra"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-09-12T12:32:59+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.abno.com/concorso-sij/scrivere-in-jazz-presentazione/",
+      "source_domain": "abno.com",
+      "source_names": [
+        "Blue Notes Orchestra"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-09-12T12:37:01+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.abno.com/i-vincitori-del-concorso-scrivere-in-jazz-2026/",
+      "source_domain": "abno.com",
+      "source_names": [
+        "Blue Notes Orchestra"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-09-12T11:59:09+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.abno.com/i-finalisti-del-concorso-scrivere-in-jazz-2026/",
+      "source_domain": "abno.com",
+      "source_names": [
+        "Blue Notes Orchestra"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-09-09T00:34:42+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/sij-2026-competition-rules-eng/",
+      "source_domain": "abno.com",
+      "source_names": [
+        "Blue Notes Orchestra"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-09-02T01:36:03+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/sij-2026-download-area/",
+      "source_domain": "abno.com",
+      "source_names": [
+        "Blue Notes Orchestra"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-09-02T01:36:38+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/sij-2026-news/",
+      "source_domain": "abno.com",
+      "source_names": [
+        "Blue Notes Orchestra"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-09-02T01:37:13+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/sij-2026-regolamento/",
+      "source_domain": "abno.com",
+      "source_names": [
+        "Blue Notes Orchestra"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-09-02T01:35:24+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.abno.com/concorso-sij/scrivere-in-jazz-2026-xix-edizione/",
+      "source_domain": "abno.com",
+      "source_names": [
+        "Blue Notes Orchestra"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-08-14T00:57:52+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.abno.com/concorso-sij/sij-2020-xvi-edizione/sij-2020-download-area/",
+      "source_domain": "abno.com",
+      "source_names": [
+        "Blue Notes Orchestra"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-03-26T23:47:34+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.abno.com/i-vincitori-del-concorso-scrivere-in-jazz-2024-xviii-edizione/",
+      "source_domain": "abno.com",
+      "source_names": [
+        "Blue Notes Orchestra"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2024-09-15T12:07:12+02:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.abno.com/scrivere-in-jazz-2024-xviii-edizione/sij-2024-competition-rules-eng/",
+      "source_domain": "abno.com",
+      "source_names": [
+        "Blue Notes Orchestra"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2024-03-10T23:18:13+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.abno.com/concorso-sij/sij-2020-xvi-edizione/sij-2020-regolamento/",
+      "source_domain": "abno.com",
+      "source_names": [
+        "Blue Notes Orchestra"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2022-01-27T18:48:43+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.abno.com/e-on-line-il-bando-per-scrivere-in-jazz-2020-2/",
+      "source_domain": "abno.com",
+      "source_names": [
+        "Blue Notes Orchestra"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2021-12-21T16:28:15+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.abno.com/concorso-sij/sij-2020-xvi-edizione/news-sij-2020-tag/",
+      "source_domain": "abno.com",
+      "source_names": [
+        "Blue Notes Orchestra"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2021-12-16T22:14:24+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.abno.com/concorso-sij/",
+      "source_domain": "abno.com",
+      "source_names": [
+        "Blue Notes Orchestra"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2021-12-11T20:26:54+01:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cameratamusicalesalentina.com/2024/05/13/fotogallery-duo-accordincanto-teatro-paisiello-lecce/",
+      "source_domain": "cameratamusicalesalentina.com",
+      "source_names": [
+        "Camerata Musicale Salentina"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2024-05-13T09:18:28+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cameratamusicalesalentina.com/2026/06/22/fotogallery-giulio-tampalini-e-gino-zambelli-chitarra-e-bandoneon-sala-giardino-lecce/",
+      "source_domain": "cameratamusicalesalentina.com",
+      "source_names": [
+        "Camerata Musicale Salentina"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-06-22T09:40:52+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cameratamusicalesalentina.com/2026/06/14/giulio-tampalini-e-gino-zambelli-chitarra-e-bandoneon-rassegna-stampa-14-giugno-2026/",
+      "source_domain": "cameratamusicalesalentina.com",
+      "source_names": [
+        "Camerata Musicale Salentina"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-06-14T09:22:34+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cameratamusicalesalentina.com/2024/02/05/la-camerata-salentina-e-candidata-al-concorso-art-bonus-2024-sostienici/",
+      "source_domain": "cameratamusicalesalentina.com",
+      "source_names": [
+        "Camerata Musicale Salentina"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2024-02-05T18:22:11+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cameratamusicalesalentina.com/2018/11/30/fotogallery-fabio-furia-e-walter-agus-bandoneon-e-pianoforte-castello-carlo-v/",
+      "source_domain": "cameratamusicalesalentina.com",
+      "source_names": [
+        "Camerata Musicale Salentina"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2022-09-28T11:07:49+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cameratamusicalesalentina.com/2019/07/14/fotogallery-artistiche-armonie-palazzo-baronale-tiggiano/",
+      "source_domain": "cameratamusicalesalentina.com",
+      "source_names": [
+        "Camerata Musicale Salentina"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2022-09-28T10:44:51+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cameratamusicalesalentina.com/2021/01/26/partita-la-campagna-abbonato-abbandonato/",
+      "source_domain": "cameratamusicalesalentina.com",
+      "source_names": [
+        "Camerata Musicale Salentina"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2022-09-15T08:37:14+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.cameratamusicalesalentina.com/2021/08/04/alessandro-malagnino-sax-artistiche-armonie-rassegna-stampa-3-agosto-2021/",
+      "source_domain": "cameratamusicalesalentina.com",
+      "source_names": [
+        "Camerata Musicale Salentina"
+      ],
+      "regions": [
+        "Puglia"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2022-09-12T10:32:51+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazionebartolucci.it/events/concerto-coro-di-bambini-vox-nativa-di-taiwan-e-il-coro-dei-pueri-cantores-della-cappella-musicale-pontificia-sistina/",
+      "source_domain": "fondazionebartolucci.it",
+      "source_names": [
+        "Fondazione Cardinale “Domenico Bartolucci”"
+      ],
+      "regions": [
+        "Lazio"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2025-05-15T17:34:06+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazionebartolucci.it/events/concerto-coro-pueri-cantores/",
+      "source_domain": "fondazionebartolucci.it",
+      "source_names": [
+        "Fondazione Cardinale “Domenico Bartolucci”"
+      ],
+      "regions": [
+        "Lazio"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2024-05-14T13:19:15+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazionebartolucci.it/i-grandi-eventi/325-pontificia-accademia-ecclesiastica/",
+      "source_domain": "fondazionebartolucci.it",
+      "source_names": [
+        "Fondazione Cardinale “Domenico Bartolucci”"
+      ],
+      "regions": [
+        "Lazio"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-07-06T13:28:20+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazionebartolucci.it/events/concerto-di-natale-presso-la-chiesa-di-san-domenico-al-corso-a-chieti/",
+      "source_domain": "fondazionebartolucci.it",
+      "source_names": [
+        "Fondazione Cardinale “Domenico Bartolucci”"
+      ],
+      "regions": [
+        "Lazio"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2024-01-08T08:30:31+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/avviso-pubblico-di-selezione-per-curriculum-e-colloquio-finalizzato-allindividuazione-del-direttore-della-fondazione-guido-darezzo/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-12-11T18:09:31+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/antonio-cesti-cantanti-drammaturgia-e-musica/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-11-06T20:24:58+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/musica-al-femminile-nellitalia-del-rinascimento-maddalena-casulana-compositrice-cantante-e-liutista/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-09-16T07:00:52+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/avviso-di-selezione-per-curriculum-e-colloquio-per-lassunzione-a-tempo-determinato-del-direttore-della-fondazione-guido-darezzo/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-08-04T14:53:46+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/successo-per-nuove-voci-per-guido-2026-protagonisti-i-giovani-cori-trionfano-i-piccoli-cantori-padre-medaille-di-pinerolo-e-voci-bianche-audite-nova-di-staranzano/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-05-21T09:11:02+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/avviso-selezione/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-03-20T15:32:23+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/estate-in-fortezza-2025-dal-festival-internazionale-di-canto-popolare-a-musica-scienza-talk-show-e-danza/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2025-09-17T14:05:49+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/il-coro-della-fondazione-guido-darezzo-e-gli-allievi-della-scuola-superiore-per-direttori-di-coro-protagonisti-del-concerto-finale-della-masterclass-sul-repertorio-corale-romantico-tedesco/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2025-05-06T15:06:59+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/le-star-internazionali-sumi-jo-e-francisco-araiza-docenti-delle-masterclass-de-le-stanze-dellopera-la-scuola-per-aspiranti-cantanti-lirici-e-musicisti-guidata-dal-baritono/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2025-04-30T06:43:05+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/la-star-della-lirica-katia-ricciarelli-inaugura-ledizione-2025-de-le-stanze-dellopera-la-scuola-per-aspiranti-cantanti-lirici-e-musicisti-guidata-dal-baritono-mari/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2025-04-03T06:28:56+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/grandi-voci-al-petrarca-il-soprano-nadine-sierra-e-il-pianista-bryan-wagorn-in-un-recital-di-canto-lirico-e-cameristico/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2025-03-06T08:22:31+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/selezione-di-coristi-per-la-formazione-del-coro-della-fondazione-guido-darezzo/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2024-03-22T13:01:05+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/43-concorso-polifonico-nazionale-guido-darezzo-domenica-29-novembre-basilica-di-san-domenico/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-11-18T08:35:30+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/43-concorso-polifonico-nazionale-guido-darezzo-28-29-novembre-2026/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-09-08T12:07:14+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/11-a-edizione-del-premio-internazionale-guido-darezzo-tutto-pronto-per-il-guido-day-leccellenza-nella-musica-tra-incontri-concerti-e-mostre/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-08-10T07:52:41+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/74-concorso-polifonico-internazionale-guido-darezzo-18-23-agosto-2026/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-08-10T07:50:57+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/bando-contributi-progetti-culturali-2026/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-06-26T16:13:49+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/tutto-pronto-per-il-concorso-nazionale-per-cori-nuove-voci-per-guido-alla-chiesa-di-san-michele/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-04-29T13:00:11+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/guido-e-pionta-alle-origini-della-notazione-ad-arezzo-una-conferenza-di-approfondimento-nel-contesto-della-mostra-in-corso-al-museo-della-fraternita-dei-laici/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-03-19T11:10:35+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/bando-bar-petrarca/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2026-01-19T12:51:29+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/al-42-concorso-polifonico-nazionale-guido-darezzo-leccellenza-della-coralita-italiana-nella-basilica-di-san-domenico/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2025-12-02T08:55:22+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/trionfo-a-360-gradi-per-il-gruppo-vocale-garda-trentino-al-42-concorso-polifonico-nazionale-guido-darezzo/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2025-12-02T08:59:19+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/bando-per-affidamento-in-concessione-del-servizio-bar-allinterno-del-teatro-petrarca-e-del-teatro-pietro-aretino/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2025-11-25T16:51:44+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/dal-42-concorso-polifonico-nazionale-guido-darezzo-al-convegno-internazionale-di-studi-mille-anni-di-notazione-musicale-guidoniana/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2025-10-23T11:30:30+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/73-concorso-polifonico-internazionale-guido-darezzo/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2025-08-04T08:48:56+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/online-il-bando-per-la-concessione-di-contributi-per-progetti-di-promozione-culturale-per-lanno-2025/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2025-03-27T10:55:35+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/41-concorso-polifonico-nazionale-guido-darezzo/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2024-10-29T16:13:30+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/72-concorso-polifonico-internazionale-guido-darezzo/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2024-08-28T12:53:23+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/bando-compartecipazione-2024/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2024-03-19T09:15:34+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/concorso-polifonico-internazionale-2/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2023-08-01T11:01:29+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/concorso-polifonico-internazionale/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2023-05-18T10:18:51+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/il-premio-nobel-giorgio-parisi/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2023-05-02T14:25:09+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/bando-compartecipazione-eventi-2023/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2023-04-11T10:17:00+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/bando-del-71-concorso-polifonico-internazionale-guido-darezzo/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2023-04-11T08:49:33+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/concorso-g-barulli-il-concerto-dei-vincitori/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2022-12-06T15:25:59+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/70-concorso-polifonico-internazionale-guido-darezzo/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2022-11-29T10:26:13+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fondazioneguidodarezzo.com/il-concorso-polifonico-nazionale-guido-darezzo/",
+      "source_domain": "fondazioneguidodarezzo.com",
+      "source_names": [
+        "Fondazione Guido d’Arezzo"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-13T20:58:28+01:00",
+      "last_seen_at": "2026-12-13T20:58:28+01:00",
+      "sitemap_lastmod": "2021-10-27T15:50:42+00:00",
+      "evidence_type": "official_sitemap",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/Calendario-esami-di-ammissione-propedeutico-a.a.-2021-2022-aggiornato-15.07.2021.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/comunicazione-su-esame-di-ammissione-triennio-e-biennio-a.a.-2021-2022-trombone.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/Calendario-esami-di-ammissione-triennio-a.a.-2021-2022-aggiornato-al-07.07.2021.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/Calendario-esami-di-ammissione-biennio-a.a.-2021-2022-aggiornato-al-28.06.2021.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/PRE-AUDIZIONI-DI-IDONEITA-Programma-Turandot-a.a.-2021-2022-COSENZA-22-LUGLIO-2021.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/graduatoria-tutor-pianista-accompagnatore-classe-canto-jazz-a.a.-2020-2021.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/circolare-esami-di-ammissione-corsi-accademici-a.a.-2021-2022-seconda-integrazione-per-specifica-requisiti-di-accesso.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/Bando-tutor-pianista-accompagnatore-classe-canto-jazz.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/Graduatoria-Manifestazione-dinteresse-masterclass-dipartimento-musica-antica-in-ambito-POR-ORGANO.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/Graduatoria-Manifestazione-dinteresse-masterclass-dipartimento-musica-antica-in-ambito-POR-CEMBALO-e-TRAVERSIERE.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/Canto.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/ARMONIA_E_CONTRAPPUNTO.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/INFORMATICA-MUSICALE-1.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/MATERIE_MUSICALI_DI_BASE.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/SECONDO_STRUMENTO_PIANOFORTE_Canto.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/STORIA-DELLA-MUSICA.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/Canto-jazz.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/ARMONIA_JAZZ.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/SECONDO_STRUMENTO_PIANOFORTE_JAZZ.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/STORIA_DELLA_MUSICA_JAZZ.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/canto-pop-rock.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-13T06:14:07+01:00",
+      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
     {
       "url": "https://accademiafilarmonicadimessina.it/accademia-darchi-arrigoni-costantino-catena",
       "source_domain": "accademiafilarmonicadimessina.it",
@@ -77667,82 +79461,82 @@
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/Calendario-esami-di-ammissione-propedeutico-a.a.-2021-2022-aggiornato-15.07.2021.pdf",
-      "source_domain": "conservatoriocosenza.it",
+      "url": "https://www.fondazioneguidodarezzo.com/wp-content/uploads/2026/12/per-sito-Scuola-Superiore-per-Direttori-di-Coro.pdf",
+      "source_domain": "fondazioneguidodarezzo.com",
       "source_names": [
-        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+        "Fondazione Guido d’Arezzo"
       ],
       "regions": [
-        "Calabria"
+        "Toscana"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/comunicazione-su-esame-di-ammissione-triennio-e-biennio-a.a.-2021-2022-trombone.pdf",
-      "source_domain": "conservatoriocosenza.it",
+      "url": "https://www.fondazioneguidodarezzo.com/wp-content/uploads/2026/12/per-sito-Scuola-Superiore-per-Direttori-di-Coro-1.pdf",
+      "source_domain": "fondazioneguidodarezzo.com",
       "source_names": [
-        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+        "Fondazione Guido d’Arezzo"
       ],
       "regions": [
-        "Calabria"
+        "Toscana"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/Calendario-esami-di-ammissione-triennio-a.a.-2021-2022-aggiornato-al-07.07.2021.pdf",
-      "source_domain": "conservatoriocosenza.it",
+      "url": "https://www.fondazioneguidodarezzo.com/wp-content/uploads/2026/11/Avviso_Direttore_signed.pdf",
+      "source_domain": "fondazioneguidodarezzo.com",
       "source_names": [
-        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+        "Fondazione Guido d’Arezzo"
       ],
       "regions": [
-        "Calabria"
+        "Toscana"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/Calendario-esami-di-ammissione-biennio-a.a.-2021-2022-aggiornato-al-28.06.2021.pdf",
-      "source_domain": "conservatoriocosenza.it",
+      "url": "https://www.fondazioneguidodarezzo.com/wp-content/uploads/2026/11/20261125_145911.pdf",
+      "source_domain": "fondazioneguidodarezzo.com",
       "source_names": [
-        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+        "Fondazione Guido d’Arezzo"
       ],
       "regions": [
-        "Calabria"
+        "Toscana"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/PRE-AUDIZIONI-DI-IDONEITA-Programma-Turandot-a.a.-2021-2022-COSENZA-22-LUGLIO-2021.pdf",
-      "source_domain": "conservatoriocosenza.it",
+      "url": "https://www.fondazioneguidodarezzo.com/wp-content/uploads/2026/12/Elenco-ammessi-e-calendario-prove.pdf",
+      "source_domain": "fondazioneguidodarezzo.com",
       "source_names": [
-        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+        "Fondazione Guido d’Arezzo"
       ],
       "regions": [
-        "Calabria"
+        "Toscana"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/graduatoria-tutor-pianista-accompagnatore-classe-canto-jazz-a.a.-2020-2021.pdf",
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/Canto-rinascimentale-e-barocco.pdf",
       "source_domain": "conservatoriocosenza.it",
       "source_names": [
         "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
@@ -77750,14 +79544,14 @@
       "regions": [
         "Calabria"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/circolare-esami-di-ammissione-corsi-accademici-a.a.-2021-2022-seconda-integrazione-per-specifica-requisiti-di-accesso.pdf",
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/Manifestazione-dinteresse-masterclass-dipartimento-musica-antica-in-ambito-POR.pdf",
       "source_domain": "conservatoriocosenza.it",
       "source_names": [
         "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
@@ -77765,14 +79559,14 @@
       "regions": [
         "Calabria"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/Bando-tutor-pianista-accompagnatore-classe-canto-jazz.pdf",
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/09/Graduatoria-ammissioni-corsi-I-livello.pdf",
       "source_domain": "conservatoriocosenza.it",
       "source_names": [
         "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
@@ -77780,14 +79574,14 @@
       "regions": [
         "Calabria"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/Graduatoria-Manifestazione-dinteresse-masterclass-dipartimento-musica-antica-in-ambito-POR-ORGANO.pdf",
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/09/Graduatoria-ammissioni-corsi-II-livello.pdf",
       "source_domain": "conservatoriocosenza.it",
       "source_names": [
         "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
@@ -77795,14 +79589,14 @@
       "regions": [
         "Calabria"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/Graduatoria-Manifestazione-dinteresse-masterclass-dipartimento-musica-antica-in-ambito-POR-CEMBALO-e-TRAVERSIERE.pdf",
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/09/Graduatoria-ammissioni-corsi-propedeutico.pdf",
       "source_domain": "conservatoriocosenza.it",
       "source_names": [
         "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
@@ -77810,14 +79604,14 @@
       "regions": [
         "Calabria"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/Canto.pdf",
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/10/Bando-tutor-pianista-accompagnatore-classe-canto-jazz.pdf",
       "source_domain": "conservatoriocosenza.it",
       "source_names": [
         "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
@@ -77825,14 +79619,14 @@
       "regions": [
         "Calabria"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/ARMONIA_E_CONTRAPPUNTO.pdf",
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/Bando-Selezione-Pubblica-Soli-Titoli-Inclusione-Aggiornamento-Graduatoria-di-Istituto-COLLABORATORE-AREA-III.pdf",
       "source_domain": "conservatoriocosenza.it",
       "source_names": [
         "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
@@ -77840,14 +79634,14 @@
       "regions": [
         "Calabria"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/INFORMATICA-MUSICALE-1.pdf",
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/08/Bando-Selezione-Pubblica-Soli-Titoli-Inclusione-Aggiornamento-Graduatoria-di-Istituto-ASSISTENTE-AREA-II.pdf",
       "source_domain": "conservatoriocosenza.it",
       "source_names": [
         "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
@@ -77855,14 +79649,14 @@
       "regions": [
         "Calabria"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/MATERIE_MUSICALI_DI_BASE.pdf",
+      "url": "https://conservatoriocosenza.it/wp-content/uploads/2021/11/Manifestazione-dinteresse-realizzazione-masterclass-pianoforte.pdf",
       "source_domain": "conservatoriocosenza.it",
       "source_names": [
         "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
@@ -77870,14 +79664,14 @@
       "regions": [
         "Calabria"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/SECONDO_STRUMENTO_PIANOFORTE_Canto.pdf",
+      "url": "https://conservatoriocosenza.it/wp-content/uploads/2021/11/Manifestazione-dinteresse-realizzazione-masterclass-ottavino.pdf",
       "source_domain": "conservatoriocosenza.it",
       "source_names": [
         "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
@@ -77885,14 +79679,14 @@
       "regions": [
         "Calabria"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/STORIA-DELLA-MUSICA.pdf",
+      "url": "https://conservatoriocosenza.it/wp-content/uploads/2021/11/15836-2021-Manifestazione-dinteresse-masterclass-chitarra.pdf",
       "source_domain": "conservatoriocosenza.it",
       "source_names": [
         "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
@@ -77900,14 +79694,14 @@
       "regions": [
         "Calabria"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/Canto-jazz.pdf",
+      "url": "https://conservatoriocosenza.it/wp-content/uploads/2021/11/15893-2021-Manifestazione-dinteresse-masterclass-sassofono.pdf",
       "source_domain": "conservatoriocosenza.it",
       "source_names": [
         "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
@@ -77915,14 +79709,14 @@
       "regions": [
         "Calabria"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/ARMONIA_JAZZ.pdf",
+      "url": "https://conservatoriocosenza.it/wp-content/uploads/2021/11/Graduatoria-distituto-definitiva-a.a.-2021-2022-CANTO.pdf",
       "source_domain": "conservatoriocosenza.it",
       "source_names": [
         "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
@@ -77930,14 +79724,14 @@
       "regions": [
         "Calabria"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/SECONDO_STRUMENTO_PIANOFORTE_JAZZ.pdf",
+      "url": "https://conservatoriocosenza.it/wp-content/uploads/2021/11/Manifestazione-dinteresse-realizzazione-masterclass-Clarinetto.pdf",
       "source_domain": "conservatoriocosenza.it",
       "source_names": [
         "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
@@ -77945,14 +79739,14 @@
       "regions": [
         "Calabria"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/STORIA_DELLA_MUSICA_JAZZ.pdf",
+      "url": "https://conservatoriocosenza.it/wp-content/uploads/2021/11/Manifestazione-dinteresse-Workshop-di-Gyrokinesis-del-dipartimento-di-Canto-e-Teatro-Musicale.pdf",
       "source_domain": "conservatoriocosenza.it",
       "source_names": [
         "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
@@ -77960,14 +79754,14 @@
       "regions": [
         "Calabria"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2021/07/canto-pop-rock.pdf",
+      "url": "https://conservatoriocosenza.it/wp-content/uploads/2021/11/Manifestazione-di-interesse-Convegno-Rendano.pdf",
       "source_domain": "conservatoriocosenza.it",
       "source_names": [
         "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
@@ -77975,14 +79769,33 @@
       "regions": [
         "Calabria"
       ],
-      "first_discovered_at": "2026-12-13T06:14:07+01:00",
-      "last_seen_at": "2026-12-13T06:14:07+01:00",
+      "first_discovered_at": "2026-12-13T20:59:18+01:00",
+      "last_seen_at": "2026-12-13T20:59:18+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     }
   ],
   "runs": [
+    {
+      "started_at": "2026-12-13T20:58:28+01:00",
+      "sources_available": 235,
+      "due_sources_available": 218,
+      "sources_checked": 6,
+      "domains_checked": [
+        "abno.com",
+        "academiamontisregalis.it",
+        "cameratamusicalesalentina.com",
+        "fondazionebartolucci.it",
+        "fondazioneguidodarezzo.com",
+        "fondazioneomizzoloperuzzi.it"
+      ],
+      "sitemaps_found": 4,
+      "rss_feeds_found": 0,
+      "candidate_pages_seen": 65,
+      "errors": [],
+      "blocked_or_unavailable": 0
+    },
     {
       "started_at": "2026-12-13T06:13:48+01:00",
       "sources_available": 227,
@@ -78608,7 +80421,7 @@
       "blocked_or_unavailable": 0
     }
   ],
-  "updated_at": "2026-12-13T06:15:51+01:00",
-  "source_count": 227,
-  "next_source_index": 174
+  "updated_at": "2026-12-13T21:01:15+01:00",
+  "source_count": 235,
+  "next_source_index": 180
 }
