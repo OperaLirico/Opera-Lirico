@@ -2,17 +2,17 @@
 
 - Cycle: 2026-W51
 - Started: 2026-12-14T18:35:14+01:00
-- Last updated: 2026-12-14T18:35:44+01:00
+- Last updated: 2026-12-14T18:36:20+01:00
 - Status: **in_progress**
-- Coverage: **12/49** checked; 37 remaining
+- Coverage: **24/49** checked; 25 remaining
 - Failed/restricted/extraction errors: 0 (restricted: 0)
 - Change comparison: first baseline; no previous complete weekly scan exists yet
 - Sources with anomalies: 0
-- Registered sources: 7; candidate queue entries: 5
-- Source review classifications: auto_approved_official=4, auto_approved_third_party=2, duplicate_candidate=1, irrelevant_candidate=2, pending_manual_review=3
-- Official + relevant: 3
-- Third-party + relevant: 1
-- Needs review / irrelevant / unclassified: 2
+- Registered sources: 19; candidate queue entries: 5
+- Source review classifications: auto_approved_official=8, auto_approved_third_party=3, duplicate_candidate=1, irrelevant_candidate=7, needs_review=2, pending_manual_review=3
+- Official + relevant: 7
+- Third-party + relevant: 2
+- Needs review / irrelevant / unclassified: 9
 - Duplicate candidates (registered): 1
 - Inventory SHA-256: eb5923824dd7ade9c7b980d93abe2fbb84adb24b9f1d98f96564f64a768068dd (inventory identity only)
 
