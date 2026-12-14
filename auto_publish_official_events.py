@@ -13,6 +13,7 @@ MC_CANDIDATES=ROOT/"data/masterclass_candidates.json"
 MASTERCLASSES=ROOT/"data/masterclasses.json"
 PAGE_REVIEWS=ROOT/"data/italy_official_page_reviews.json"
 ENDPOINTS=ROOT/"data/italy_official_source_endpoints.json"
+OPPORTUNITY_SEED_FILE=ROOT/"data/italy_official_opportunity_seeds.json"
 OPPORTUNITIES=ROOT/"data/opportunities.json"
 ROME=ZoneInfo("Europe/Rome")
 VOICE=re.compile(r"\b(soprano|sopranos|mezzo[- ]soprano|contralto|countertenor|tenor|tenori|baritone|baritono|baritoni|bass|basso|bassi|cantante|cantanti|singer|singers|vocalist|vocalists|voice|vocal|singing|opera singer|canto lirico|canto)\b",re.I)
