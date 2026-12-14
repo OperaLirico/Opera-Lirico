@@ -22,6 +22,7 @@ from discover_italian_vocal_web import ITALIAN_MONTHS, extract_event_dates, even
 
 ROOT = Path(__file__).resolve().parent
 ENDPOINTS = ROOT / "data" / "italy_official_source_endpoints.json"
+OPPORTUNITY_SEED_FILE = ROOT / "data" / "italy_official_opportunity_seeds.json"
 OUTPUT = ROOT / "data" / "italy_official_page_reviews.json"
 USER_AGENT = "OperaLab-OfficialPageReview/1.0"
 BATCH_SIZE = 72
@@ -462,10 +463,15 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
     if batch_size < 1:
         raise ValueError("batch_size must be at least 1")
     endpoint_doc = json.loads(ENDPOINTS.read_text(encoding="utf-8"))
+    opportunity_seeds = json.loads(OPPORTUNITY_SEED_FILE.read_text(encoding="utf-8")) if OPPORTUNITY_SEED_FILE.exists() else {}
     data = {"schema_version": 1, "pages": [], "runs": []}
     if OUTPUT.exists():
         data = json.loads(OUTPUT.read_text(encoding="utf-8"))
-    candidates = endpoint_doc.get("items", [])
+    candidates_by_url = {row.get("url"): row for row in endpoint_doc.get("items", []) if row.get("url")}
+    for seed in opportunity_seeds.get("pages", []):
+        if seed.get("url"):
+            candidates_by_url.setdefault(seed["url"], seed)
+    candidates = list(candidates_by_url.values())
     start = extraction_start_index(data)
     selected = select_page_batch(
         candidates,
@@ -478,6 +484,7 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
         },
     )
     sources = {row["domain"]: row for row in endpoint_doc.get("sources", [])}
+    sources.update({row["domain"]: row for row in opportunity_seeds.get("sources", []) if row.get("domain")})
     robots_cache: dict[str, tuple[urllib.robotparser.RobotFileParser | None, str]] = {}
     extracted_at = now_iso()
     incoming: list[dict] = []
