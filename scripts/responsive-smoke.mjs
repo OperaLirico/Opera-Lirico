@@ -130,7 +130,7 @@ async function captureOpportunitySamples() {
       await page.locator('.tile[data-open="conservatori"]').click();
       await page.waitForFunction(() => document.querySelectorAll("#consGroups .cons-card").length > 0, null, { timeout: 20000 });
       text = await page.locator("#conservatori").innerText();
-      if (!text.includes("数据读取时间不是公告更新时间")) failures.push("admissions: missing distinction between publisher content dates and background reads");
+      if (!text.includes("本站数据最近更新") || !text.includes("非院校公告发布日期")) failures.push("admissions: missing honest data-refresh timestamp and source-date distinction");
       const school = page.locator("#consGroups .cons-card").first();
       await school.locator("summary").first().click();
       if (!(await school.innerText()).includes("招生与报名入口（院校官网）")) failures.push("admissions: first-party admissions entry link missing from expanded school record");
@@ -151,26 +151,31 @@ async function captureOpportunitySamples() {
 
 await captureOpportunitySamples();
 
-async function auditionNaturalLanguageSearchCheck() {
+async function auditionAllOpenOpportunitiesCheck() {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   page.setDefaultTimeout(12000);
-  page.on("pageerror", (error) => pageErrors.push(`index.html audition search: ${error.message}`));
+  page.on("pageerror", (error) => pageErrors.push(`index.html open opportunities: ${error.message}`));
   try {
     await page.goto(`${base}/index.html`, { waitUntil: "domcontentloaded", timeout: 45000 });
     await page.locator('.tile[data-open="open-calls"]').click();
-    await page.locator("#opportunitySearch").fill("30岁 男高音 免费 比赛");
-    const intent = await page.locator("#opportunityIntent").innerText();
-    for (const term of ["男高音", "声乐比赛", "30岁", "免费"]) {
-      if (!intent.includes(term)) failures.push(`audition search did not recognize ${term}`);
-    }
+    await page.waitForFunction(() => {
+      const panel = document.querySelector("#open-calls");
+      const list = document.querySelector("#opportunities");
+      return panel && !panel.hidden && list && (list.querySelector(".opportunity-card, .empty") || list.textContent.trim());
+    });
+    const result = await page.locator("#open-calls").evaluate((panel) => ({
+      searchControls: panel.querySelector("#opportunitySearch, #opportunityTypeFilter, #opportunityVoiceFilter, #opportunityIntent") !== null,
+      cards: panel.querySelectorAll("#opportunities .opportunity-card").length
+    }));
+    if (result.searchControls) failures.push("open opportunities should not expose unfinished search controls");
   } catch (error) {
-    failures.push(`audition natural-language search failed: ${error.message}`);
+    failures.push(`audition all-open-opportunities view failed: ${error.message}`);
   } finally {
     await page.close();
   }
 }
 
-await auditionNaturalLanguageSearchCheck();
+await auditionAllOpenOpportunitiesCheck();
 
 async function interactionCheck(path, selector, label, verify) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });

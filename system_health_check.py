@@ -65,7 +65,7 @@ def check_local_data():
         missing = [key for key in required if not item.get(key)]
         if missing:
             raise ValueError(f"{label}: missing required fields: {', '.join(missing)}")
-        if item.get("publication_status") != "published" or item.get("review_status") != "verified" or item.get("publisher_status") != "official":
+        if item.get("publication_status") not in {"published", "archived"} or item.get("review_status") != "verified" or item.get("publisher_status") != "official":
             raise ValueError(f"{label}: public record failed the publication gate")
         if not str(item.get("source_url", "")).startswith("https://"):
             raise ValueError(f"{label}: source_url must use HTTPS")
@@ -148,7 +148,7 @@ def check_ops_dashboard(base_url):
         "/api/session",
         "/api/data",
         "/api/content/drafts",
-        "/api/masterclasses/candidates",
+        "/api/discovery/coverage",
         "/api/workflows",
         "/api/admin/backup",
     )
