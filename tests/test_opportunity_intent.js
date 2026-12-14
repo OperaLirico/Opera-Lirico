@@ -54,3 +54,17 @@ test('open calls default to the complete current opportunity list without search
   assert.match(render, /box\.innerHTML=current\.length\?current\.map/);
   assert.doesNotMatch(render, /current\.filter\(/);
 });
+
+const calendar=vm.runInNewContext(fs.readFileSync('deadline-calendar.js','utf8')+'\n deadlineCalendar',{TextEncoder});
+test('calendar exports Rome time as UTC and folds UTF-8 safely',()=>{
+  const result=calendar('试唱'.repeat(60),'2026-12-17T13:00:00+01:00','https://example.org/');
+  assert.match(result,/DTSTART:20261217T120000Z/);
+  assert.ok(result.split('\r\n').every(line=>Buffer.byteLength(line)<=75));
+  assert.ok(result.replace(/\r\n /g,'').includes('试唱'.repeat(60)));
+});
+test('date-only calls have no invented time and titles cannot insert properties',()=>{
+  const result=calendar('课\nATTENDEE:test','2027-01-22','https://example.org/');
+  assert.match(result,/DTSTART;VALUE=DATE:20270122/);
+  assert.ok(!result.includes('\nATTENDEE:'));
+  assert.ok(result.includes('TRIGGER:-P1D'));
+});

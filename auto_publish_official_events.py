@@ -189,7 +189,7 @@ def merge(path,incoming,keyfn,today=None,cancelled=()):
                 if old.get("application_deadline_date") and new.get("application_deadline_date") and not old.get("application_deadline_at") and new.get("checked_at","")>old.get("checked_at",""):
                     merged["application_deadline_date"]=new["application_deadline_date"]
             if old.get("id","").startswith("auto-"):
-                for k in ("application_deadline_date","start_at","end_at","audition_start_at","audition_end_at","notes"):
+                for k in ("application_deadline_date","start_at","end_at","audition_start_at","audition_end_at"):
                     if k in new and not (k=="application_deadline_date" and old.get("application_deadline_at")):
                         merged[k]=new[k]
             evidence_by_key = {
@@ -200,6 +200,8 @@ def merge(path,incoming,keyfn,today=None,cancelled=()):
             merged["evidence"] = list(evidence_by_key.values())
             if len(evidence_by_key)==len(old.get("evidence",[])):
                 merged["evidence"]=old["evidence"]
+            if old.get("application_deadline_at"):
+                merged.pop("application_deadline_date",None)
             if merged==old: continue
             merged["last_verified_at"]=new["last_verified_at"]
             if new.get("checked_at"): merged["checked_at"]=new["checked_at"]

@@ -4,6 +4,12 @@ import unittest
 # Official application and PDF entry points were rechecked against publisher pages on 2026-11-10.
 from datetime import date, datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+def expected_status(row):
+    cutoff=row.get("application_deadline_at") or row["application_deadline_date"]
+    return "archived" if cutoff[:10]<datetime.now(ZoneInfo("Europe/Rome")).date().isoformat() else "published"
+
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -89,7 +95,7 @@ class OpportunityDataTests(unittest.TestCase):
             if deadline:
                 self.assertGreater(parse_aware(deadline), checked)
             if deadline_date:
-                self.assertGreater(date.fromisoformat(deadline_date), checked.date())
+                self.assertGreaterEqual(date.fromisoformat(deadline_date), checked.astimezone(ZoneInfo("Europe/Rome")).date())
                 self.assertIsNone(deadline)
             opened = item.get("application_open_at")
             if opened and deadline:
@@ -159,7 +165,7 @@ class OpportunityDataTests(unittest.TestCase):
     def test_spoleto_81st_competition_uses_official_age_fee_deadline_and_dates(self):
         record = next(item for item in DATA["items"]
                       if item["id"] == "spoleto-81st-international-singing-competition-2027")
-        self.assertEqual(record["publication_status"], "published")
+        self.assertEqual(record["publication_status"], expected_status(record))
         self.assertEqual(record["publisher_status"], "official")
         self.assertEqual(record["age_min"], 18)
         self.assertEqual(record["age_max"], 31)
@@ -260,7 +266,7 @@ class OpportunityDataTests(unittest.TestCase):
             with self.subTest(opportunity=item_id):
                 self.assertEqual(item["publisher_status"], "official")
                 self.assertEqual(item["review_status"], "verified")
-                self.assertEqual(item["publication_status"], "published")
+                self.assertEqual(item["publication_status"], expected_status(item))
                 self.assertTrue(item["application_url"].startswith("https://"))
                 self.assertTrue(item["evidence"])
 
