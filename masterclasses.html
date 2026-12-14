@@ -266,7 +266,8 @@ async function init(){
     const query=search.value.trim().toLocaleLowerCase("zh-CN"),selectedCity=city.value,selectedDeadline=deadlineFilter.value;
     const filtered=items.filter(item=>{const text=[item.title,item.title_zh,item.teacher,item.location,item.focus_zh,item.instrument_or_voice,item.description_zh].filter(Boolean).join(" ").toLocaleLowerCase("zh-CN");const hasDeadline=Boolean(item.application_deadline_at||item.application_deadline_date);return(!query||text.includes(query))&&(selectedCity==="all"||cityOf(item.location)===selectedCity)&&(selectedDeadline==="all"||(selectedDeadline==="known"?hasDeadline:!hasDeadline));});
     const deadlineValue=item=>item.application_deadline_at||item.application_deadline_date||"9999-12-31";
-    filtered.sort((a,b)=>sort.value==="deadline"?(deadlineValue(a).localeCompare(deadlineValue(b))||String(a.start_at||"").localeCompare(String(b.start_at||""))):((a.start_at||"9999-12-31").localeCompare(b.start_at||"9999-12-31")));
+    const registrationRank={open:0,preview:1,closed:2};
+    filtered.sort((a,b)=>{const stateDiff=registrationRank[registrationState(a)]-registrationRank[registrationState(b)];if(stateDiff)return stateDiff;return sort.value==="deadline"?(deadlineValue(a).localeCompare(deadlineValue(b))||String(a.start_at||"").localeCompare(String(b.start_at||""))):((a.start_at||"9999-12-31").localeCompare(b.start_at||"9999-12-31"));});
     root.innerHTML=filtered.length?filtered.map(renderCard).join(""):'<div class="master-empty">没有找到符合条件的课程。试试更宽泛的关键词，或清除部分筛选。</div>';
     status.textContent=`显示 ${filtered.length} / ${items.length} 条符合官方来源条件的近期课程；报名状态分为开放报名、报名截止和预告中。`;
     document.getElementById("masterCount").textContent=`${filtered.length} 个项目`;
