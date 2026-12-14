@@ -526,8 +526,6 @@ function renderCalls(){
   });
   const today=romeTodayDate();
   const current=merged.filter(o=>!o.deadline||(o.deadlineIsDateOnly?o.deadline>=today:Date.parse(o.deadline)>=now));
-  const pill=$('#opportunityCount');
-  if(pill)pill.textContent=`${current.length} 项开放报名`;
   const box=$('#opportunities');
   if(box)box.innerHTML=current.length?current.map(o=>{
     const checkedAt=o.verificationCheckedAt?Date.parse(o.verificationCheckedAt):NaN;
