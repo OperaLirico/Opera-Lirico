@@ -31,14 +31,14 @@
 .master-page,.master-page *,.master-page a,.master-page a:any-link,.master-page a:any-link:visited,.master-page a:hover,.master-page a:focus,.master-page a:focus-visible,.master-page a:active,.master-page a:-webkit-any-link,.master-page a:-webkit-any-link:visited{ text-decoration:none!important;text-decoration-line:none!important;-webkit-text-decoration:none!important;text-decoration-thickness:0!important;border-bottom:0!important;box-shadow:none!important }
 .master-page a{ -webkit-tap-highlight-color:transparent }
 .master-back{display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;color:var(--brand-2);font-size:13px;font-weight:600}
-.master-head{min-height:calc(100svh - 72px);box-sizing:border-box;padding:clamp(32px,6vw,76px);border:1px solid var(--line);border-radius:20px;background:radial-gradient(ellipse at 90% 10%,rgba(185,138,74,.16),transparent 42%),linear-gradient(135deg,rgba(18,53,46,.06),rgba(255,253,248,.9));margin-bottom:32px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.master-head{min-height:calc(100svh - 72px);box-sizing:border-box;padding:clamp(32px,6vw,76px);border:1px solid var(--line);border-radius:20px;background:radial-gradient(ellipse at 90% 10%,rgba(185,138,74,.16),transparent 42%),linear-gradient(135deg,rgba(91,34,48,.06),rgba(255,253,248,.9));margin-bottom:32px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
 .master-head h1{font-size:clamp(34px,5vw,58px);line-height:1.12;max-width:14ch;margin-bottom:18px}
 .master-head p{max-width:68ch;color:var(--ink-soft);font-size:14px;line-height:1.85}
-.master-intro-note{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;border-radius:12px;background:rgba(18,53,46,.055);color:var(--ink-soft);font-size:12px;line-height:1.7}
+.master-intro-note{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;border-radius:12px;background:rgba(91,34,48,.055);color:var(--ink-soft);font-size:12px;line-height:1.7}
 .master-intro-note strong{color:var(--brand)}
 .master-hero-cta{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:20px;padding:10px 17px;border-radius:999px;background:var(--brand);color:#fff!important;font-size:13px;font-weight:650}
 .master-kind-wrap{display:inline-flex;align-items:center;gap:9px}
-.master-card-icon{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;background:#e9f0eb;color:var(--brand);flex:0 0 32px}
+.master-card-icon{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;background:#f3e8e7;color:var(--brand);flex:0 0 32px}
 .master-card-icon svg{width:19px;height:19px}
 .master-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:stretch}
 @media(min-width:1100px){.master-card:last-child:nth-child(3n+1){grid-column:1/-1}}
@@ -49,8 +49,8 @@
 .master-poster figcaption a{color:inherit}
 .master-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,var(--gold-soft),var(--brand-2))}
 .master-card-top{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
-.master-kind{font-size:10px;letter-spacing:.1em;color:#47554d;text-transform:uppercase}
-.master-date{font-size:12px;color:var(--brand);background:rgba(18,53,46,.07);border:1px solid rgba(18,53,46,.12);border-radius:999px;padding:5px 10px}
+.master-kind{font-size:10px;letter-spacing:.1em;color:#6a4d50;text-transform:uppercase}
+.master-date{font-size:12px;color:var(--brand);background:rgba(91,34,48,.07);border:1px solid rgba(91,34,48,.12);border-radius:999px;padding:5px 10px}
 .master-card h2{font-family:var(--serif);font-size:22px;line-height:1.35;color:var(--ink)}
 .master-original{margin-top:-7px;color:var(--ink-soft);font-size:11px;line-height:1.55}
 .master-focus{display:inline-flex;align-self:flex-start;max-width:100%;padding:5px 10px;border-radius:7px;background:#f3ead8;color:#74552d;font-size:11px;line-height:1.5}
@@ -167,13 +167,13 @@ body.master-page .master-link:not(.master-link-primary):hover{background:#642d3d
     <div class="eyebrow">EUROPEAN VOCAL PROGRAMMES</div>
     <h1 id="master-title">欧洲声乐大师班与专业进修</h1>
     <p class="master-description" data-moment="word-highlight">按日期查找欧洲声乐大师班、歌剧工作坊与短期进修课程。课程信息以主办方最新公告为准。</p>
-    <div class="master-hero-meta"><span id="masterCountHero">正在核对课程数量…</span><span>官方来源 · 人工核验</span></div>
+    <div class="master-hero-meta"><span id="masterCountHero">正在载入近期课程…</span></div>
     <a class="master-hero-cta" href="#masterList">查看近期课程 <span aria-hidden="true">↓</span></a>
   </div>
 </section>
-<section id="masterList" class="master-list-section wrap" aria-labelledby="master-list-title"><div class="master-list-inner"><div class="master-list-overview"><div class="master-list-head"><div><span class="eyebrow">UPCOMING · VERIFIED</span><h2 id="master-list-title">近期课程</h2><p>按开课时间排列。所有已核验课程连续展示，按开课时间排列；可直接向下浏览导师、地点、费用及官方报名入口。</p></div><span id="masterCount" class="master-count">正在载入…</span></div></div><div class="master-list-results"><div id="masterCards" class="master-list" aria-live="polite"><div class="master-empty">正在载入已核验的大师班信息…</div></div></div></div></section>
+<section id="masterList" class="master-list-section wrap" aria-labelledby="master-list-title"><div class="master-list-inner"><div class="master-list-overview"><div class="master-list-head"><div><span class="eyebrow">UPCOMING</span><h2 id="master-list-title">近期课程</h2><p>仅展示活动日期明确且仍在开放申请的课程，按开课时间排列；可查看导师、地点、费用及主办方报名入口。</p></div><span id="masterCount" class="master-count">正在载入…</span></div></div><div class="master-list-results"><div id="masterCards" class="master-list" aria-live="polite"><div class="master-empty">正在载入课程信息…</div></div></div></div></section>
 </main>
-<footer class="closing wrap"><div class="footer-inner"><div class="footer-copy"><strong>OperaLab.</strong><p>为中国声乐学习者整理欧洲大师班与专业进修信息。课程详情、费用和报名条件以主办方公告为准。</p><nav aria-label="页脚导航"><a href="./">首页</a><a href="voice-anatomy.html">发声解剖</a><a href="larynx-mechanism.html">喉部机制</a><a href="privacy.html">隐私说明</a></nav><small>官方来源优先 · 已核验项目持续更新</small></div></div></footer>
+<footer class="closing wrap"><div class="footer-inner"><div class="footer-copy"><strong>OperaLab.</strong><p>为中国声乐学习者整理欧洲大师班与专业进修信息。课程详情、费用和报名条件以主办方公告为准。</p><nav aria-label="页脚导航"><a href="./">首页</a><a href="voice-anatomy.html">发声解剖</a><a href="larynx-mechanism.html">喉部机制</a><a href="privacy.html">隐私说明</a></nav><small>课程信息以主办方最新公告为准</small></div></div></footer>
 <script>
 "use strict";
 const esc=s=>String(s??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -201,7 +201,7 @@ function renderCard(x){
  const poster=posterAllowed&&safeUrl(x.poster_image_url).startsWith("https:")?safeUrl(x.poster_image_url):"";
  const posterSource=safeUrl(x.image_source_url);
  const posterHtml=poster?'<figure class="master-poster"><img src="'+esc(poster)+'" alt="'+esc(x.image_alt_zh||((x.title_zh||x.title)+" 活动海报"))+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">'+(posterSource?'<figcaption><a href="'+esc(posterSource)+'" target="_blank" rel="noopener noreferrer">图片来源 ↗</a></figcaption>':'')+'</figure>':"";
- return '<article class="master-card">'+posterHtml+'<div class="master-card-top"><span class="master-kind-wrap"><span class="master-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></span><span class="master-kind">声乐大师班</span></span><span class="master-date">'+esc(dateLabel)+'</span></div><h3>'+esc(String(x.title_zh||x.title).replace(/\s*(?:声乐)?大师班\s*$/,''))+'</h3>'+(x.title_zh?'<p class="master-original">'+esc(x.title)+'</p>':'')+(x.focus_zh?'<span class="master-focus">'+esc(x.focus_zh)+'</span>':'')+'<p class="master-description">'+esc(x.description_zh||"课程详情请查看主办方公告。")+'</p><dl class="master-facts">'+factsHtml+'</dl><div class="master-source"><span class="master-source-mark">'+esc(initials)+'</span><span>主办机构：'+esc(x.source_name)+'</span><span class="master-verified">已核对官方资料</span></div><div class="master-checked">最近核验：'+esc(fmt(x.last_verified_at||x.checked_at)||"未记录")+' · '+esc(status)+'</div><div class="master-actions">'+(source?'<a class="master-link" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">官方课程介绍 ↗</a>':'')+(apply?'<a class="master-link master-link-primary" href="'+esc(apply)+'" target="_blank" rel="noopener noreferrer">报名表 / 申请详情 ↗</a>':'')+'</div></article>';
+ return '<article class="master-card">'+posterHtml+'<div class="master-card-top"><span class="master-kind-wrap"><span class="master-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></span><span class="master-kind">声乐大师班</span></span><span class="master-date">'+esc(dateLabel)+'</span></div><h3>'+esc(String(x.title_zh||x.title).replace(/\s*(?:声乐)?大师班\s*$/,''))+'</h3>'+(x.title_zh?'<p class="master-original">'+esc(x.title)+'</p>':'')+(x.focus_zh?'<span class="master-focus">'+esc(x.focus_zh)+'</span>':'')+'<p class="master-description">'+esc(x.description_zh||"课程详情请查看主办方公告。")+'</p><dl class="master-facts">'+factsHtml+'</dl><div class="master-source"><span class="master-source-mark">'+esc(initials)+'</span><span>主办机构：'+esc(x.source_name)+'</span></div><div class="master-checked">最近核验：'+esc(fmt(x.last_verified_at||x.checked_at)||"未记录")+' · '+esc(status)+'</div><div class="master-actions">'+(source?'<a class="master-link" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">官方课程介绍 ↗</a>':'')+(apply?'<a class="master-link master-link-primary" href="'+esc(apply)+'" target="_blank" rel="noopener noreferrer">报名表 / 申请详情 ↗</a>':'')+'</div></article>';
 }
 async function init(){
  const root=document.getElementById("masterCards");
@@ -209,8 +209,8 @@ async function init(){
   const r=await fetch("data/masterclasses.json",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);
   const data=await r.json(),today=Date.now(),romeToday=romeTodayDate();
   const items=(data.items||[]).filter(x=>{const eventEnd=x.end_at||x.start_at;const eventDateKnown=Boolean(eventEnd)&&Number.isFinite(Date.parse(eventEnd));const eventNotPast=eventDateKnown&&Date.parse(eventEnd)>=today;const applicationStillOpen=x.application_deadline_at?Date.parse(x.application_deadline_at)>=today:(!x.application_deadline_date||x.application_deadline_date>=romeToday);return x.publisher_status==="official"&&x.review_status==="verified"&&x.publication_status==="published"&&eventNotPast&&applicationStillOpen;}).sort((a,b)=>{const da=Date.parse(a.start_at),db=Date.parse(b.start_at);if(!Number.isFinite(da))return Number.isFinite(db)?1:0;if(!Number.isFinite(db))return -1;return da-db;});
-  document.getElementById("masterCountHero").textContent=items.length+" 个已核验课程";
-  if(!items.length){document.getElementById("masterCount").textContent="暂无有效课程";root.innerHTML='<div class="master-empty">目前没有仍在有效期内的已核验课程。你可以查看主办方官网，或稍后再来查看更新。</div>';return;}
+  document.getElementById("masterCountHero").textContent=items.length+" 个近期课程";
+  if(!items.length){document.getElementById("masterCount").textContent="暂无有效课程";root.innerHTML='<div class="master-empty">目前没有活动日期明确且仍在开放申请的课程。你可以查看主办方官网，或稍后再来查看更新。</div>';return;}
   root.innerHTML=items.map(renderCard).join("");
   document.getElementById("masterCount").textContent=items.length+" 个已核验课程";
 
