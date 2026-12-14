@@ -151,26 +151,35 @@ async function captureOpportunitySamples() {
 
 await captureOpportunitySamples();
 
-async function auditionNaturalLanguageSearchCheck() {
+async function auditionAllOpenOpportunitiesCheck() {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   page.setDefaultTimeout(12000);
-  page.on("pageerror", (error) => pageErrors.push(`index.html audition search: ${error.message}`));
+  page.on("pageerror", (error) => pageErrors.push(`index.html open opportunities: ${error.message}`));
   try {
     await page.goto(`${base}/index.html`, { waitUntil: "domcontentloaded", timeout: 45000 });
     await page.locator('.tile[data-open="open-calls"]').click();
-    await page.locator("#opportunitySearch").fill("30岁 男高音 免费 比赛");
-    const intent = await page.locator("#opportunityIntent").innerText();
-    for (const term of ["男高音", "声乐比赛", "30岁", "免费"]) {
-      if (!intent.includes(term)) failures.push(`audition search did not recognize ${term}`);
+    await page.waitForFunction(() => {
+      const panel = document.querySelector("#open-calls");
+      const list = document.querySelector("#opportunities");
+      return panel && !panel.hidden && list && (list.querySelector(".opportunity-card, .empty") || list.textContent.trim());
+    });
+    const result = await page.locator("#open-calls").evaluate((panel) => ({
+      searchControls: panel.querySelector("#opportunitySearch, #opportunityTypeFilter, #opportunityVoiceFilter, #opportunityIntent") !== null,
+      cards: panel.querySelectorAll("#opportunities .opportunity-card").length,
+      countText: panel.querySelector("#opportunityCount")?.textContent?.trim() || ""
+    }));
+    if (result.searchControls) failures.push("open opportunities should not expose unfinished search controls");
+    if (result.cards && result.countText !== `${result.cards} 项开放报名`) {
+      failures.push(`open opportunities count does not match visible cards: ${result.countText} vs ${result.cards}`);
     }
   } catch (error) {
-    failures.push(`audition natural-language search failed: ${error.message}`);
+    failures.push(`audition all-open-opportunities view failed: ${error.message}`);
   } finally {
     await page.close();
   }
 }
 
-await auditionNaturalLanguageSearchCheck();
+await auditionAllOpenOpportunitiesCheck();
 
 async function interactionCheck(path, selector, label, verify) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
