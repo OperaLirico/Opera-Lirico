@@ -127,6 +127,9 @@ class MasterclassDiscoveryTests(unittest.TestCase):
         self.assertFalse(has_future_date("October 1, 2026", today=reference_day))
         self.assertTrue(has_future_date("15 Novembre 2026", today=reference_day))
         self.assertTrue(has_future_date("16 Novembre 2026", today=reference_day))
+        self.assertTrue(has_future_date("Vocal programme season 2027", today=reference_day))
+        self.assertTrue(has_future_date("Academic year 2026–2027", today=reference_day))
+        self.assertFalse(has_future_date("Archive programme season 2025", today=reference_day))
 
     def test_canonical_url_removes_fragment(self):
         self.assertEqual(
