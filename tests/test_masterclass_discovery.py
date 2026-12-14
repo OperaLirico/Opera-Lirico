@@ -124,6 +124,9 @@ class MasterclassDiscoveryTests(unittest.TestCase):
         self.assertFalse(has_future_date("October 1, 2026", today=reference_day))
         self.assertTrue(has_future_date("15 Novembre 2026", today=reference_day))
         self.assertTrue(has_future_date("16 Novembre 2026", today=reference_day))
+        self.assertTrue(has_future_date("Vocal programme season 2027", today=reference_day))
+        self.assertTrue(has_future_date("Academic year 2026–2027", today=reference_day))
+        self.assertFalse(has_future_date("Archive programme season 2025", today=reference_day))
 
     def test_canonical_url_removes_fragment(self):
         self.assertEqual(
@@ -272,6 +275,14 @@ class MasterclassDiscoveryTests(unittest.TestCase):
 
     def test_slug_is_stable_and_safe(self):
         self.assertEqual(slug("Verdi Marathon 2027"), "verdi-marathon-2027")
+
+    def test_masterclass_registration_states_are_visible_and_closed_deadlines_do_not_hide_upcoming_events(self):
+        page = (Path(__file__).resolve().parents[1] / "masterclasses.html").read_text(encoding="utf-8")
+        self.assertIn("报名截止", page)
+        self.assertIn("预告中", page)
+        self.assertIn("开放报名", page)
+        self.assertIn("const eventNotPast", page)
+        self.assertNotIn("applicationStillOpen", page)
 
 
 if __name__ == "__main__":
