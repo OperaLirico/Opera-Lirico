@@ -137,7 +137,13 @@ def merge(path,incoming,keyfn):
         key=keyfn(new)
         if key in index:
             i=index[key]; old=items[i]; merged={**new,**old}
-            merged["last_verified_at"]=new["last_verified_at"]; merged["evidence"]=new["evidence"]
+            merged["last_verified_at"]=new["last_verified_at"]
+            evidence_by_key = {
+                (canonical_url(row.get("url", "")), clean(row.get("excerpt"), 2000)): row
+                for row in old.get("evidence", []) + new.get("evidence", [])
+                if row.get("url")
+            }
+            merged["evidence"] = list(evidence_by_key.values())
             if old.get("publication_status")=="archived": merged["publication_status"]="archived"
             items[i]=merged; updated+=1
         else: items.append(new); index[key]=len(items)-1; added+=1
