@@ -83,4 +83,13 @@ class AutoPublishTests(unittest.TestCase):
         result = p.opportunity(page, {"conservatorio.example"}, date(2026, 12, 7), "now")
         self.assertEqual(result["official_pdf_url"], "https://conservatorio.example/bando-cantanti.pdf")
 
+
+    def test_seeded_official_organizers_are_accepted_by_auto_publisher(self):
+        domains = p.official_domains()
+        for domain in ("agoralyricworld.com", "concorsogaetanozinetti.it",
+                       "amicidellaliricaborso.it", "amigdalainternationalcompetition.it",
+                       "tls-belli.it", "carlofelice.it"):
+            with self.subTest(domain=domain):
+                self.assertIn(domain, domains)
+
 if __name__=="__main__": unittest.main()
