@@ -828,6 +828,7 @@ async function loadConservatori(){
         if(note&&note.zh)item.zh=Object.assign({},note.zh);
         if(note&&note.notes&&note.notes.length)item.zh=Object.assign({},item.zh||{},{notes:note.notes});
         if(note&&note.institution_type)item.institution_type=note.institution_type;
+        if(note&&['open','closed','unknown'].includes(note.status))item.manual_status=note.status;
       }
     }
     if(zh&&zh.ok){
