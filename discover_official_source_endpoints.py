@@ -25,6 +25,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent
 CONSERVATORY_FILE = ROOT / "data" / "italian_conservatory_seeds.json"
 NETWORK_FILE = ROOT / "data" / "italian_music_network_seeds.json"
+OPPORTUNITY_SEED_FILE = ROOT / "data" / "italy_official_opportunity_seeds.json"
 OUTPUT = ROOT / "data" / "italy_official_source_endpoints.json"
 USER_AGENT = "OperaLab-OfficialSourceMonitor/1.0"
 BATCH_SIZE = 6
@@ -57,8 +58,10 @@ def site_root(url: str) -> str:
 def load_sources() -> list[dict]:
     conservatories = json.loads(CONSERVATORY_FILE.read_text(encoding="utf-8")).get("institutions", [])
     network = json.loads(NETWORK_FILE.read_text(encoding="utf-8")).get("organizations", [])
+    opportunity_seeds = json.loads(OPPORTUNITY_SEED_FILE.read_text(encoding="utf-8")) if OPPORTUNITY_SEED_FILE.exists() else {}
+    seed_sources = opportunity_seeds.get("sources", [])
     by_host: dict[str, dict] = {}
-    for row in conservatories + network:
+    for row in conservatories + network + seed_sources:
         url = row.get("official_website", "")
         host = host_of(url)
         if not host:
@@ -69,10 +72,14 @@ def load_sources() -> list[dict]:
             "source_names": [],
             "regions": [],
         })
-        if row.get("name") and row["name"] not in item["source_names"]:
-            item["source_names"].append(row["name"])
-        if row.get("region") and row["region"] not in item["regions"]:
-            item["regions"].append(row["region"])
+        names = row.get("source_names") or ([row.get("name")] if row.get("name") else [])
+        regions = row.get("regions") or ([row.get("region")] if row.get("region") else [])
+        for name in names:
+            if name and name not in item["source_names"]:
+                item["source_names"].append(name)
+        for region in regions:
+            if region and region not in item["regions"]:
+                item["regions"].append(region)
     return sorted(by_host.values(), key=lambda row: row["domain"])
 
 
@@ -517,6 +524,20 @@ def run_monitor() -> dict:
         result["next_check_at"] = (checked_dt + timedelta(hours=interval_hours)).isoformat(timespec="seconds")
         source_state[result["domain"]] = result
     items = merge_results(data.get("items", []), incoming)
+    opportunity_seeds = json.loads(OPPORTUNITY_SEED_FILE.read_text(encoding="utf-8")) if OPPORTUNITY_SEED_FILE.exists() else {}
+    items_by_url = {row.get("url"): row for row in items if row.get("url")}
+    for seed in opportunity_seeds.get("pages", []):
+        url = seed.get("url", "")
+        if not url:
+            continue
+        prior = items_by_url.get(url, {})
+        items_by_url[url] = {
+            **prior,
+            **seed,
+            "first_discovered_at": prior.get("first_discovered_at", seed.get("first_discovered_at", checked_at)),
+            "last_seen_at": max(prior.get("last_seen_at", ""), seed.get("last_seen_at", checked_at)),
+        }
+    items = sorted(items_by_url.values(), key=lambda row: row.get("last_seen_at", ""), reverse=True)[:10000]
     run = {
         "started_at": checked_at,
         "sources_available": len(sources),

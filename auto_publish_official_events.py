@@ -13,6 +13,7 @@ MC_CANDIDATES=ROOT/"data/masterclass_candidates.json"
 MASTERCLASSES=ROOT/"data/masterclasses.json"
 PAGE_REVIEWS=ROOT/"data/italy_official_page_reviews.json"
 ENDPOINTS=ROOT/"data/italy_official_source_endpoints.json"
+OPPORTUNITY_SEED_FILE=ROOT/"data/italy_official_opportunity_seeds.json"
 OPPORTUNITIES=ROOT/"data/opportunities.json"
 ROME=ZoneInfo("Europe/Rome")
 VOICE=re.compile(r"\b(soprano|sopranos|mezzo[- ]soprano|contralto|countertenor|tenor|tenori|baritone|baritono|baritoni|bass|basso|bassi|cantante|cantanti|singer|singers|vocalist|vocalists|voice|vocal|singing|opera singer|canto lirico|canto)\b",re.I)
@@ -137,7 +138,13 @@ def merge(path,incoming,keyfn):
         key=keyfn(new)
         if key in index:
             i=index[key]; old=items[i]; merged={**new,**old}
-            merged["last_verified_at"]=new["last_verified_at"]; merged["evidence"]=new["evidence"]
+            merged["last_verified_at"]=new["last_verified_at"]
+            evidence_by_key = {
+                (canonical_url(row.get("url", "")), clean(row.get("excerpt"), 2000)): row
+                for row in old.get("evidence", []) + new.get("evidence", [])
+                if row.get("url")
+            }
+            merged["evidence"] = list(evidence_by_key.values())
             if old.get("publication_status")=="archived": merged["publication_status"]="archived"
             items[i]=merged; updated+=1
         else: items.append(new); index[key]=len(items)-1; added+=1
@@ -146,13 +153,21 @@ def merge(path,incoming,keyfn):
         path.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return added,updated
 
+def official_domains():
+    endpoints=json.loads(ENDPOINTS.read_text(encoding="utf-8"))
+    domains={clean(x.get("domain")).lower().removeprefix("www.") for x in endpoints.get("sources",[]) if x.get("domain")}
+    if OPPORTUNITY_SEED_FILE.exists():
+        seed_doc=json.loads(OPPORTUNITY_SEED_FILE.read_text(encoding="utf-8"))
+        domains.update(clean(x.get("domain")).lower().removeprefix("www.") for x in seed_doc.get("sources",[]) if x.get("domain"))
+    return domains
+
+
 def run(today=None):
     today=today or datetime.now(ROME).date(); stamp=now()
     mcd=json.loads(MC_CANDIDATES.read_text(encoding="utf-8"))
     mcs=[r for c in mcd.get("items",[]) if (r:=masterclass(c,today,stamp))]
     reviews=json.loads(PAGE_REVIEWS.read_text(encoding="utf-8"))
-    endpoints=json.loads(ENDPOINTS.read_text(encoding="utf-8"))
-    domains={clean(x.get("domain")).lower().removeprefix("www.") for x in endpoints.get("sources",[]) if x.get("domain")}
+    domains=official_domains()
     opps=[r for p in reviews.get("pages",[]) if (r:=opportunity(p,domains,today,stamp))]
     ma,mu=merge(MASTERCLASSES,mcs,lambda x:(canonical_url(x.get("source_url","")),clean(x.get("title")).casefold()))
     oa,ou=merge(OPPORTUNITIES,opps,lambda x:(canonical_url(x.get("source_url","")),clean(x.get("title")).casefold()))

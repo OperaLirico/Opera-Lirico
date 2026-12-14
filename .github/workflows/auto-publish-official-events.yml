@@ -9,6 +9,7 @@ on:
       - "data/masterclass_candidates.json"
       - "data/italy_official_page_reviews.json"
       - "data/italy_official_source_endpoints.json"
+      - "data/italy_official_opportunity_seeds.json"
       - ".github/workflows/auto-publish-official-events.yml"
   schedule:
     - cron: "*/15 * * * *"
