@@ -52,7 +52,8 @@
     "source-9",
     "source-96",
     "source-97",
-    "source-98"
+    "source-98",
+    "source-99"
   ],
   "results": {
     "candidate-1": {
@@ -1208,10 +1209,35 @@
       "anomalies": [],
       "error": null,
       "last_success_at": "2026-12-14T18:37:42+01:00"
+    },
+    "source-99": {
+      "source_id": "source-99",
+      "name": "Audizioni per la produzione \"Pulcinella, ovvero una cosa che somiglia ",
+      "url": "https://www.teatrotrianon.org/audizioni-per-la-produzione-pulcinella-ovvero-una-cosa-che-somiglia-al-mondo/",
+      "kind": "registered",
+      "review_status": "irrelevant_candidate",
+      "publisher_status": "official",
+      "relevance_status": "irrelevant",
+      "audit_confidence": "high",
+      "audit_evidence_url": "https://www.teatrotrianon.org/audizioni-per-la-produzione-pulcinella-ovvero-una-cosa-che-somiglia-al-mondo/",
+      "audit_date": "2026-11-12",
+      "checked_at": "2026-12-14T18:38:18+01:00",
+      "status": "ok",
+      "http_status": 200,
+      "title": "Audizioni per la produzione \"Pulcinella, ovvero una cosa che somiglia al mondo\" - teatro Trianon Viviani",
+      "normalized_text_sha256": "1d62fada1f7521d6ad4d414287b7587c64eac9f1a73b97b837322fb08b66ba18",
+      "text_characters": 3306,
+      "relevant_line_count": 14,
+      "vocal_signal": false,
+      "content_changed": false,
+      "anomalies": [],
+      "error": null,
+      "last_success_at": "2026-12-14T18:38:18+01:00"
     }
   },
   "previous_cycle_results": {},
   "previous_cycle_complete": false,
-  "scan_status": "in_progress",
-  "updated_at": "2026-12-14T18:38:16+01:00"
+  "scan_status": "completed",
+  "updated_at": "2026-12-14T18:38:20+01:00",
+  "completed_at": "2026-12-14T18:38:20+01:00"
 }
