@@ -46,7 +46,7 @@ permissions:
 
 concurrency:
   group: italy-wide-vocal-discovery
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   discover:
@@ -81,7 +81,7 @@ jobs:
         if: github.event_name != 'pull_request'
         run: |
           python -m pip install pypdf
-          if ! (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-ita); then
+          if ! (sudo timeout -k 5s 45s apt-get -o Acquire::Retries=1 update -qq && sudo timeout -k 5s 60s apt-get -o Acquire::Retries=1 install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ita); then
             echo "::warning::OCR unavailable, scans remain pending"
           fi
       - name: Extract and classify official HTML/PDF pages
