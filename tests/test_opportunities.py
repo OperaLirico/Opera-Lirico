@@ -180,11 +180,10 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertIn("12月20日", record["notes"])
         self.assertTrue(record["official_pdf_url"].endswith("BandoSelezione_2Contralti_TM_2026.pdf"))
 
-    def test_natural_language_search_parses_voice_type_age_and_fee_without_ai_calls(self):
+    def test_natural_language_search_is_kept_off_the_student_ui_until_ready(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        styles = (ROOT / "styles.css").read_text(encoding="utf-8")
-        self.assertIn('placeholder="例如：30岁 男高音 免费 比赛"', html)
-        self.assertIn('id="opportunityIntent"', html)
+        self.assertNotIn('placeholder="例如：30岁 男高音 免费 比赛"', html)
+        self.assertNotIn('id="opportunityIntent"', html)
         self.assertIn("function parseOpportunityIntent(raw='')", APP)
         self.assertIn("function ageMatchesOpportunity(age,opportunity)", APP)
         self.assertIn("intent.voice", APP)
@@ -193,29 +192,26 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertIn("intent.free", APP)
         self.assertIn("terms.replace(/意大利/g,'italia')", APP)
         self.assertIn("voices.length===0", APP)
-        self.assertIn("o.summary", APP)
-        self.assertIn("年龄要求未注明，请核对官方章程", APP)
-        self.assertIn("报名费用未注明，请核对官方公告", APP)
-        self.assertIn(".opportunity-intent", styles)
-        self.assertIn(".opportunity-uncertainty", styles)
         self.assertNotIn("fetch(", APP[APP.index("function parseOpportunityIntent"):APP.index("function renderCalls")])
 
-    def test_opportunity_discovery_filters_and_verification_freshness_are_wired(self):
+    def test_open_calls_show_all_current_opportunities_and_keep_verification_freshness(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         styles = (ROOT / "styles.css").read_text(encoding="utf-8")
-        self.assertIn('id="opportunityTypeFilter"', html)
-        self.assertIn('id="opportunityVoiceFilter"', html)
-        self.assertIn('id="opportunitySearch"', html)
-        self.assertIn("opportunityTypeFilter", APP)
-        self.assertIn("opportunityVoiceFilter", APP)
-        self.assertIn("opportunitySearch", APP)
+        render = APP[APP.index("function renderCalls"):APP.index("/* ---------- conservatories ---------- */")]
+        self.assertNotIn('id="opportunityTypeFilter"', html)
+        self.assertNotIn('id="opportunityVoiceFilter"', html)
+        self.assertNotIn('id="opportunitySearch"', html)
+        self.assertNotIn("opportunityTypeFilter", APP)
+        self.assertNotIn("opportunityVoiceFilter", APP)
+        self.assertNotIn("opportunitySearch", APP)
+        self.assertIn("box.innerHTML=current.length?current.map", render)
+        self.assertNotIn("current.filter(", render)
         self.assertIn("contentUpdatedAt:record.content_updated_at||null", APP)
         self.assertIn("官方公告更新：", APP)
         self.assertNotIn("最近核验：", APP)
         self.assertNotIn("contentUpdatedAt:record.last_verified_at", APP)
         self.assertIn("本站已超过 7 天未核对该公告", APP)
         self.assertIn("报名截止日期暂未公布", APP)
-        self.assertIn(".opportunity-filters", styles)
         self.assertIn(".opportunity-verified", styles)
 
     def test_publisher_update_time_is_never_replaced_by_a_background_check(self):
