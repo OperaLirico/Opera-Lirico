@@ -105,6 +105,20 @@ class AutoPublishTests(unittest.TestCase):
         self.assertIsNotNone(result)
         self.assertEqual(set(result["voice_types"]), {"mezzo_soprano", "contralto"})
 
+
+    def test_faq_pages_are_not_published_as_separate_opportunities(self):
+        page = self.page(
+            url="https://concorsogaetanozinetti.it/domande-frequenti/",
+            final_url="https://concorsogaetanozinetti.it/domande-frequenti/",
+            source_domain="concorsogaetanozinetti.it",
+            title="Domande frequenti 2027: iscrizioni, età e premi | Zinetti",
+            content_excerpt="Frequently asked questions for the 2027 international opera singing competition. The same Zinetti competition is open to singers aged 18–40, with applications due 22 March 2027.",
+            application_deadline_candidates=["2027-03-22"],
+        )
+        self.assertIsNone(
+            p.opportunity(page, {"concorsogaetanozinetti.it"}, date(2026, 12, 14), "now")
+        )
+
     def test_seeded_official_organizers_are_accepted_by_auto_publisher(self):
         domains = p.official_domains()
         for domain in ("agoralyricworld.com", "concorsogaetanozinetti.it",
