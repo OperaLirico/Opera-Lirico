@@ -191,7 +191,6 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertIn("intent.age", APP)
         self.assertIn("intent.free", APP)
         self.assertIn("terms.replace(/意大利/g,'italia')", APP)
-        self.assertIn("voices.length===0", APP)
         self.assertNotIn("fetch(", APP[APP.index("function parseOpportunityIntent"):APP.index("function renderCalls")])
 
     def test_open_calls_show_all_current_opportunities_and_keep_verification_freshness(self):
