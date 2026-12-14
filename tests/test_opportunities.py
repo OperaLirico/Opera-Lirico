@@ -200,6 +200,7 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertNotIn('id="opportunityTypeFilter"', html)
         self.assertNotIn('id="opportunityVoiceFilter"', html)
         self.assertNotIn('id="opportunitySearch"', html)
+        self.assertNotIn('id="opportunityCount"', html)
         self.assertNotIn("opportunityTypeFilter", APP)
         self.assertNotIn("opportunityVoiceFilter", APP)
         self.assertNotIn("opportunitySearch", APP)
