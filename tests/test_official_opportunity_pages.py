@@ -139,7 +139,8 @@ class OfficialPageExtractionTests(unittest.TestCase):
     def test_extractor_version_resets_rotation_for_reprocessing(self):
         self.assertEqual(extraction_start_index({"extractor_version": 2, "next_page_index": 48}), 0)
         self.assertEqual(extraction_start_index({"extractor_version": 3, "next_page_index": 48}), 0)
-        self.assertEqual(extraction_start_index({"extractor_version": 4, "next_page_index": 48}), 48)
+        self.assertEqual(extraction_start_index({"extractor_version": 4, "next_page_index": 48}), 0)
+        self.assertEqual(extraction_start_index({"extractor_version": 5, "next_page_index": 48}), 48)
 
     def test_generic_meta_description_cannot_create_a_false_positive(self):
         result = classify_page(
@@ -160,16 +161,16 @@ class OfficialPageExtractionTests(unittest.TestCase):
 
     def test_only_successfully_processed_pages_are_skipped(self):
         self.assertTrue(is_currently_reviewed({
-            "extractor_version": 4, "fetch_status": "ok",
+            "extractor_version": 5, "fetch_status": "ok",
         }))
         self.assertTrue(is_currently_reviewed({
-            "extractor_version": 4, "fetch_status": "blocked_by_robots",
+            "extractor_version": 5, "fetch_status": "blocked_by_robots",
         }))
         self.assertFalse(is_currently_reviewed({
-            "extractor_version": 4, "fetch_status": "fetch_error",
+            "extractor_version": 5, "fetch_status": "fetch_error",
         }))
         self.assertFalse(is_currently_reviewed({
-            "extractor_version": 4, "fetch_status": "robots_unavailable",
+            "extractor_version": 5, "fetch_status": "robots_unavailable",
         }))
         self.assertFalse(is_currently_reviewed({
             "extractor_version": 3, "fetch_status": "ok",
@@ -212,7 +213,7 @@ class OfficialPageExtractionTests(unittest.TestCase):
             "url": "https://example.it/audizione",
             "extracted_at": "2026-12-06T10:00:00+01:00",
             "last_seen_at": "2026-12-06T10:00:00+01:00",
-            "extractor_version": 4,
+            "extractor_version": 5,
             "review_status": "pending_source_verification",
             "publication_status": "not_publishable",
         }]

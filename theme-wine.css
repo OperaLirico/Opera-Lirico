@@ -23,6 +23,7 @@ body.taste-home .topbar{background:rgba(248,242,233,.94)}
 body.taste-home .home-button--primary,body.taste-home .newsletter-link{background:#5b2230;color:#fff;border-color:#5b2230}
 body.taste-home .home-button--primary:hover,body.taste-home .newsletter-link:hover{background:#7a3040;border-color:#7a3040}
 body.taste-home :is(.home-text-link,.home-refresh,.ghost-toggle){background:#fffcf6;color:#5b2230}
+body.taste-home :is(.cons-toolbar .ghost-toggle,.europe-toolbar .ghost-toggle){border-color:#c8a9ad;color:#5b2230}
 body.taste-home .home-app-row{border-color:#e6dac9;background:#fffcf6}
 body.taste-home .home-app-row:hover{background:#fbf3e8}
 body.taste-home .tile{border-color:#e6dac9;background:#fffcf6}
@@ -66,3 +67,5 @@ body.taste-home :is(a,button,input,select,summary,textarea):focus-visible{outlin
   body.taste-home .skip-link{background:#1e1716;color:#f0c2b4}
   body.taste-home :is(a,button,input,select,summary,textarea):focus-visible{outline-color:#f0c2b4}
 }
+
+#nextCalls a{display:block;color:#70243d;font-weight:600;line-height:1.55;padding:7px 0;overflow-wrap:anywhere;text-decoration:none}#nextCalls a:hover{color:#431023}#callsUpdated{font-size:14px;color:#59464c}

@@ -26,7 +26,7 @@ OPPORTUNITY_SEED_FILE = ROOT / "data" / "italy_official_opportunity_seeds.json"
 OUTPUT = ROOT / "data" / "italy_official_page_reviews.json"
 USER_AGENT = "OperaLab-OfficialPageReview/1.0"
 BATCH_SIZE = 72
-EXTRACTOR_VERSION = 4
+EXTRACTOR_VERSION = 5
 TIMEOUT = 10
 DELAY = 0.3
 MAX_BYTES = 5_000_000
@@ -234,7 +234,9 @@ def classify_date_mentions(text: str) -> list[dict]:
         before_local = re.split(r"[.!?;\n]", before)[-1]
         after_local = re.split(r"[.!?;\n]", after)[0]
         context = before_local + " " + after_local
-        if DEADLINE_CONTEXT_RE.search(before_local) or DEADLINE_CONTEXT_RE.search(after_local):
+        if re.match(r"T\d{2}:\d{2}", text[match.end():]):
+            role = "unknown"
+        elif DEADLINE_CONTEXT_RE.search(before_local) or DEADLINE_CONTEXT_RE.search(after_local):
             role = "application_deadline"
         elif EVENT_CONTEXT_RE.search(context):
             role = "event_date"
@@ -321,6 +323,28 @@ def fetch_page(url: str) -> tuple[bytes, int, str, str, str]:
         return b"", 0, "", url, f"{type(exc).__name__}: {exc}"[:300]
 
 
+def scan_pdf(data: bytes) -> tuple[str, str]:
+    """Bound CPU and raster size. OCR is discovery evidence only."""
+    import shutil
+    import subprocess
+    import tempfile
+    if not all(shutil.which(x) for x in ("pdftoppm", "tesseract")):
+        return "", "pdf_no_text_requires_ocr"
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(["pdftoppm", "-l", "3", "-scale-to", "1800", "-", "page"],
+                           input=data, cwd=tmp, timeout=12, check=True, capture_output=True)
+            lines = []
+            for page in sorted(Path(tmp).glob("page-*.ppm")):
+                result = subprocess.run(["tesseract", str(page), "stdout", "-l", "ita+eng"],
+                                        timeout=10, check=True, capture_output=True)
+                lines.append(result.stdout.decode("utf-8", "replace"))
+            text = clean_text(" ".join(lines))
+            return text[:MAX_TEXT], "pdf_ocr_pending" if text else "pdf_ocr_empty"
+    except (OSError, subprocess.SubprocessError) as error:
+        return "", "pdf_ocr_error:" + type(error).__name__
+
+
 def extract_pdf(data: bytes) -> tuple[str, str]:
     try:
         from pypdf import PdfReader
@@ -330,7 +354,7 @@ def extract_pdf(data: bytes) -> tuple[str, str]:
         reader = PdfReader(BytesIO(data), strict=False)
         text = "\n".join((page.extract_text() or "") for page in reader.pages[:MAX_PDF_PAGES])
         cleaned = clean_text(text)
-        return cleaned[:MAX_TEXT], ("pdf_text" if cleaned else "pdf_no_text_requires_ocr")
+        return (cleaned[:MAX_TEXT], "pdf_text") if cleaned else scan_pdf(data)
     except Exception as exc:
         return "", f"pdf_parse_error:{type(exc).__name__}"
 
@@ -416,7 +440,7 @@ def select_page_batch(
             or PDF_CANDIDATE_RE.search(row.get("url", ""))
         )
     ]
-    high_value.sort(key=recency, reverse=True)
+    high_value.sort(key=lambda row: (row.get("_related_lead",False),recency(row)), reverse=True)
     for row in high_value[:max(1, batch_size // 4)]:
         selected.append({**row, "_selected_as_priority": True})
         selected_urls.add(row.get("url", ""))
@@ -471,7 +495,18 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
     for seed in opportunity_seeds.get("pages", []):
         if seed.get("url"):
             candidates_by_url.setdefault(seed["url"], seed)
+    previous = {row["url"]: row for row in data.get("pages", [])}
     candidates = list(candidates_by_url.values())
+    # News feeds point to aggregators. Use publisher matches to prioritize
+    # already trusted endpoints without treating a feed URL as evidence.
+    leads_path = ROOT / "data/italy_discovery_leads.json"
+    if leads_path.exists():
+        leads = json.loads(leads_path.read_text(encoding="utf-8"))["items"]
+        domains = {lead.get("publisher_domain") for lead in leads
+                   if lead.get("category") != "institutional_vocal_reference"
+                   and lead.get("freshness_status") == "recent"}
+        candidates = [{**row, "_related_lead": row.get("source_domain") in domains}
+                      for row in candidates]
     start = extraction_start_index(data)
     selected = select_page_batch(
         candidates,
@@ -510,7 +545,7 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
             continue
         body, status, content_type, final_url, last_modified = fetch_page(candidate["url"])
         if status != 200 or not body:
-            error = last_modified if status == 0 else f"HTTP {status}"
+            error = last_modified if status in (0, 200) and last_modified else ("empty_body" if status == 200 else f"HTTP {status}")
             errors.append({"url": candidate["url"], "error": error})
             incoming.append({
                 "url": candidate["url"], "source_domain": domain,
@@ -521,6 +556,8 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
                 "classification": "not_reviewed", "review_status": "pending_source_verification",
                 "publication_status": "not_publishable",
             })
+        elif (prior := previous.get(candidate["url"])) and prior.get("content_sha256") == sha256(body).hexdigest() and prior.get("extractor_version") == EXTRACTOR_VERSION and prior.get("final_url") == final_url and prior.get("extraction_status") in ("html", "pdf_text"):
+            incoming.append({**prior, "last_seen_at": extracted_at, "fetch_status": "ok"})
         else:
             extracted, extraction_status = page_text(body, content_type, final_url)
             classification = classify_page(extracted["title"] or extracted["heading"], extracted["meta_description"], extracted["text"], final_url)

@@ -1,0 +1,77 @@
+/* Masterclasses — align the page with OperaLab's homepage wine-red system.
+   Loaded after the shared system so the mobile contrast fixes win over legacy inline rules. */
+:root{
+  color-scheme:light;
+  --ink:#2b2424;
+  --ink-soft:#6c605d;
+  --paper:#f8f5ef;
+  --paper-2:#fffdf9;
+  --line:#e6ddd3;
+  --brand:#642d3d;
+  --brand-2:#7c3c4c;
+  --gold:#a77b4f;
+  --gold-soft:#c8a77f;
+  --action:#642d3d;
+}
+body.master-page{background:var(--paper)!important;color:var(--ink)!important}
+body.master-page::before{display:none!important}
+.master-page .master-head{
+  background:radial-gradient(ellipse at 90% 10%,rgba(167,123,79,.13),transparent 42%),linear-gradient(135deg,rgba(100,45,61,.055),rgba(255,253,249,.96))!important;
+  border-color:var(--line)!important;
+}
+.master-page .master-head :is(h1,p,.master-hero-meta){color:var(--ink)!important}
+.master-page .master-head .eyebrow,
+.master-page .master-list-head .eyebrow{color:var(--gold)!important}
+.master-page .master-hero-cta{
+  background:var(--brand)!important;border-color:var(--brand)!important;color:#fff!important;
+}
+.master-page .master-hero-cta:hover{background:var(--brand-2)!important}
+.master-page .master-card{
+  background:var(--paper-2)!important;border-color:var(--line)!important;
+  box-shadow:0 8px 28px rgba(52,35,32,.055)!important;
+}
+.master-page .master-card:before{background:linear-gradient(180deg,var(--gold-soft),var(--brand))!important}
+.master-page .master-card-icon{background:#f1e7e5!important;color:var(--brand)!important}
+.master-page .master-kind{color:var(--brand)!important;font-weight:700}
+.master-page .master-date{
+  color:var(--brand)!important;background:#f1e7e5!important;
+  border-color:#e8d7d1!important;font-weight:650;
+}
+.master-page .master-card h3{color:var(--ink)!important}
+.master-page .master-original,.master-page .master-description,
+.master-page .master-fact dd{color:var(--ink-soft)!important}
+.master-page .master-focus{
+  background:#f3e9e5!important;color:#642d3d!important;font-weight:600;
+}
+.master-page .master-fact dt{color:var(--brand)!important;font-weight:650}
+.master-page .master-fee{color:var(--brand)!important;font-weight:750}
+.master-page .master-source{border-top-color:var(--line)!important;color:var(--ink-soft)!important}
+.master-page .master-source-mark{
+  border-color:var(--line)!important;color:var(--brand)!important;background:var(--paper-2)!important;
+}
+.master-page .master-verified{color:var(--brand)!important;font-weight:700}
+.master-page .master-checked{color:var(--ink-soft)!important}
+.master-page .master-link{
+  color:var(--brand)!important;border-color:#d9c2c3!important;background:transparent!important;
+}
+.master-page .master-link:hover,.master-page .master-link:focus-visible,
+.master-page .master-link-primary{
+  color:#fff!important;background:var(--brand)!important;border-color:var(--brand)!important;
+}
+.master-page .master-empty{color:var(--ink-soft)!important;border-color:#d9c2c3!important}
+.master-page :is(a,button):focus-visible{outline:2px solid var(--brand)!important;outline-offset:3px}
+@media(max-width:620px){
+  .master-page .master-wrap{padding:20px 16px 48px}
+  .master-page .master-head{padding:24px 20px;min-height:0}
+  .master-page .master-head h1{font-size:clamp(30px,8vw,40px);line-height:1.22}
+  .master-page .master-head p{font-size:15px;line-height:1.8}
+  .master-page .master-card{padding:18px;gap:11px}
+  .master-page .master-card h3{font-size:20px;line-height:1.4}
+  .master-page .master-kind,.master-page .master-date{font-size:12px}
+  .master-page .master-original,.master-page .master-description{font-size:14px;line-height:1.75}
+  .master-page .master-focus{font-size:12px;line-height:1.6}
+  .master-page .master-fact{grid-template-columns:72px minmax(0,1fr);gap:8px;font-size:13px;line-height:1.7}
+  .master-page .master-source,.master-page .master-checked{font-size:12px;line-height:1.65}
+  .master-page .master-verified{font-size:11px}
+  .master-page .master-link{min-height:42px;font-size:13px}
+}

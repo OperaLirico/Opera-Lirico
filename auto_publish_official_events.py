@@ -6,7 +6,8 @@ from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
-from discover_masterclasses import canonical_url, has_future_date
+from discover_masterclasses import canonical_url
+from discover_italian_vocal_web import extract_event_dates
 
 ROOT=Path(__file__).resolve().parent
 MC_CANDIDATES=ROOT/"data/masterclass_candidates.json"
@@ -43,19 +44,41 @@ def future(values,today):
         if d>=today: out.append(d.isoformat())
     return sorted(set(out))
 
+CANCELLED = re.compile(r"\b(?:evento annullato|audizione annullata|concorso annullato|bando revocato|masterclass annullata|event cancelled|event canceled|audition cancelled)\b", re.I)
+
+def course_dates(context):
+    """Require a dated session, never a footer year or application date alone."""
+    for line in context:
+        if re.search(r"deadline|apply by|scadenza|entro", line, re.I):
+            continue
+        dates = extract_event_dates(line)
+        match = re.search(r"(\d{1,2})\s*[-–]\s*(\d{1,2})\s+([a-z]+)\s+(20\d{2})",line,re.I)
+        if match and not dates:
+            try:
+                dates=[datetime.strptime(f"{day} {match[3]} {match[4]}", "%d %B %Y").date().isoformat()
+                       for day in match.group(1,2)]
+            except ValueError:
+                continue
+        if len(dates)==2 and dates[0] < dates[1] and re.search(r"\d\s*(?:al|[-–])\s*\d",line):
+            return dates
+    return []
+
 def masterclass(c,today,stamp):
     url=canonical_url(c.get("source_url","")); title=clean(c.get("title_hint"),240)
     excerpt=clean(c.get("evidence_excerpt"),2000)
     context=[clean(x,500) for x in c.get("date_context",[]) if clean(x)]
-    signals=[clean(x,100) for x in c.get("date_signals",[]) if clean(x)]
     blob=" ".join([title,excerpt,*context])
     if c.get("publisher_status")!="official" or c.get("source_type")!="organizer": return None
     if not https(url) or len(title)<8 or len(excerpt)<80 or not context: return None
     if not MASTERCLASS.search(blob) or not VOICE.search(blob): return None
-    if not has_future_date(" ".join([title,*signals,*context]),today=today): return None
+    dates=course_dates(context)
+    if not dates or dates[-1]<today.isoformat() or CANCELLED.search(blob): return None
+    stamp=c.get("checked_at") or stamp
     name=clean(c.get("source_name"),180); cid=clean(c.get("candidate_id"),40)
     if not name or not cid: return None
-    return {"id":ident("auto-masterclass",cid,url),"title":title,"source_name":name,"source_url":url,
+    return {"id":ident("auto-masterclass",cid,url),
+      "start_at":datetime.fromisoformat(dates[0]).replace(tzinfo=ROME).isoformat(),
+      "end_at":datetime.fromisoformat(dates[1]).replace(hour=23,minute=59,second=59,tzinfo=ROME).isoformat(),"title":title,"source_name":name,"source_url":url,
       "publisher_status":"official","review_status":"verified","publication_status":"published",
       "checked_at":clean(c.get("checked_at")) or stamp,"last_verified_at":stamp,
       "evidence":[{"url":url,"excerpt":excerpt,"checked_at":stamp}],
@@ -69,13 +92,21 @@ def classify_type(blob):
     must never turn a casting call into an admissions notice.
     """
     text = clean(blob, 5000)
+    if re.search(r"\b(artisti del coro|choir audition)\b",text,re.I):
+        return "choir"
+    if re.search(r"\b(young artists? program(?:me)?|yap)\b",text,re.I):
+        return "young_artist"
+    if re.search(r"opera gala concerts|concert performance opportunities",text,re.I):
+        return "concert_performance"
+    if re.search(r"opera theatre recruitment|assunzione.{0,30}cantanti",text,re.I):
+        return "theatre_recruitment"
     if re.search(r"\b(concorso|competition|competizione)\b", text, re.I):
         return "vocal_competition"
     if re.search(r"\b(choir|coro|corale)\b", text, re.I):
         return "choir"
 
     admission = re.search(
-        r"\b(ammission\w*|admission\w*|iscrizion\w*|enrolment|enrollment|"
+        r"\b(ammission\w*|admission\w*|enrolment|enrollment|"
         r"entrance\s+exam|entry\s+exam|esame\s+di\s+ammissione|"
         r"prove?\s+di\s+ammissione)\b",
         text,
@@ -97,21 +128,28 @@ def classify_type(blob):
     if audition:
         return "opera_role"
     if re.search(r"\b(young artist|academy|accademia)\b", text, re.I):
-        return "young_artist"
+        return "academy"
     return "other_vocal"
 def opportunity(p,domains,today,stamp):
     url=clean(p.get("final_url") or p.get("url"),2000); domain=host(url)
     title=clean(p.get("title"),300); excerpt=clean(p.get("content_excerpt"),2000); blob=title+" "+excerpt
     if REFERENCE_ONLY_PAGE.search(url) or REFERENCE_ONLY_PAGE.search(title): return None
     if p.get("fetch_status")!="ok" or p.get("classification")!="potential_vocal_opportunity": return None
+    if p.get("extraction_status","").startswith("pdf_ocr"): return None
     if not https(url) or domain not in domains or len(excerpt)<120: return None
     if not OPPORTUNITY.search(blob) or not VOICE.search(blob): return None
     # Some conservatory pages append related announcements or site-wide news to
     # their extracted text. Do not let a vocal notice in that unrelated text turn
     # an instrument-specific course/admission page into a singer opportunity.
     if INSTRUMENTAL_TITLE.search(title) and not VOICE.search(title): return None
+    if CANCELLED.search(blob) or p.get("review_status")=="rejected": return None
+    if len(set(p.get("application_deadline_candidates",[])))>1: return None
+    stamp=p.get("extracted_at") or stamp
     deadlines=future(p.get("application_deadline_candidates",[]),today)
     events=future(p.get("classified_event_date_candidates",[]),today)
+    if p.get("application_deadline_candidates") and not deadlines: return None
+    if p.get("classified_event_date_candidates") and not events: return None
+    if len(events)>2 or (events and deadlines and deadlines[0]>events[-1]): return None
     if not deadlines and not events: return None
     names=p.get("source_names") or []; name=clean(names[0] if names else domain,180)
     voices=[v for pat,v in VOICE_MAP if pat.search(blob)] or ["unspecified"]
@@ -129,10 +167,13 @@ def opportunity(p,domains,today,stamp):
         item["official_pdf_url"] = url
     else:
         item["application_url"] = url
+    if events:
+        item["audition_start_at"]=datetime.fromisoformat(events[0]).replace(tzinfo=ROME).isoformat()
+        item["audition_end_at"]=datetime.fromisoformat(events[-1]).replace(hour=23,minute=59,second=59,tzinfo=ROME).isoformat()
     if deadlines: item["application_deadline_date"]=deadlines[0]
     return item
 
-def merge(path,incoming,keyfn):
+def merge(path,incoming,keyfn,today=None,cancelled=()):
     doc=json.loads(path.read_text(encoding="utf-8")); items=doc.get("items",[])
     index={keyfn(x):i for i,x in enumerate(items)}
     added=updated=0
@@ -140,16 +181,39 @@ def merge(path,incoming,keyfn):
         key=keyfn(new)
         if key in index:
             i=index[key]; old=items[i]; merged={**new,**old}
-            merged["last_verified_at"]=new["last_verified_at"]
+            if old.get("publication_status")=="archived": continue
+            if old.get("checked_at","") > new.get("checked_at",""): continue
+            if not old.get("id","").startswith("auto-") and old.get("review_status")=="verified":
+                # Preserve curated title, eligibility and time precision.
+                merged=dict(old)
+                if old.get("application_deadline_date") and new.get("application_deadline_date") and not old.get("application_deadline_at") and new.get("checked_at","")>old.get("checked_at",""):
+                    merged["application_deadline_date"]=new["application_deadline_date"]
+            if old.get("id","").startswith("auto-"):
+                for k in ("application_deadline_date","start_at","end_at","audition_start_at","audition_end_at","notes"):
+                    if k in new and not (k=="application_deadline_date" and old.get("application_deadline_at")):
+                        merged[k]=new[k]
             evidence_by_key = {
                 (canonical_url(row.get("url", "")), clean(row.get("excerpt"), 2000)): row
                 for row in old.get("evidence", []) + new.get("evidence", [])
                 if row.get("url")
             }
             merged["evidence"] = list(evidence_by_key.values())
-            if old.get("publication_status")=="archived": merged["publication_status"]="archived"
+            if len(evidence_by_key)==len(old.get("evidence",[])):
+                merged["evidence"]=old["evidence"]
+            if merged==old: continue
+            merged["last_verified_at"]=new["last_verified_at"]
+            if new.get("checked_at"): merged["checked_at"]=new["checked_at"]
             items[i]=merged; updated+=1
         else: items.append(new); index[key]=len(items)-1; added+=1
+    if today:
+        for row in items:
+            if row.get("publication_status")!="published": continue
+            end=row.get("end_at") or row.get("performance_end_at") or row.get("audition_end_at")
+            deadline=row.get("application_deadline_at") or row.get("application_deadline_date")
+            if "opportunity_type" not in row: deadline=None
+            if keyfn(row) in cancelled or any(v and v[:10]<today.isoformat() for v in (end,deadline)):
+                row["publication_status"]="archived"
+                updated+=1
     if added or updated:
         doc["items"]=items; doc["updated_at"]=now()
         path.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
@@ -171,8 +235,16 @@ def run(today=None):
     reviews=json.loads(PAGE_REVIEWS.read_text(encoding="utf-8"))
     domains=official_domains()
     opps=[r for p in reviews.get("pages",[]) if (r:=opportunity(p,domains,today,stamp))]
-    ma,mu=merge(MASTERCLASSES,mcs,lambda x:(canonical_url(x.get("source_url","")),clean(x.get("title")).casefold()))
-    oa,ou=merge(OPPORTUNITIES,opps,lambda x:(canonical_url(x.get("source_url","")),clean(x.get("title")).casefold()))
+    def key(x):
+        return canonical_url(x.get("source_url","")),clean(x.get("title")).casefold()
+    cancelled={(canonical_url(p.get("final_url") or p["url"]),clean(p.get("title")).casefold())
+               for p in reviews["pages"] if p.get("fetch_status")=="ok" and
+               host(p.get("final_url") or p["url"]) in domains and CANCELLED.search(p.get("content_excerpt","")[:300])}
+    courses=json.loads(MASTERCLASSES.read_text(encoding="utf-8"))["items"]
+    linked={canonical_url(e["url"]) for x in courses if not x["id"].startswith("auto-") for e in x["evidence"]}
+    mcs=[x for x in mcs if canonical_url(x["source_url"]) not in linked]
+    ma,mu=merge(MASTERCLASSES,mcs,key,today)
+    oa,ou=merge(OPPORTUNITIES,opps,key,today,cancelled)
     result={"eligible_masterclasses":len(mcs),"masterclasses_added":ma,"masterclasses_refreshed":mu,
       "eligible_opportunities":len(opps),"opportunities_added":oa,"opportunities_refreshed":ou,"checked_at":stamp}
     print(json.dumps(result,ensure_ascii=False,indent=2)); return result

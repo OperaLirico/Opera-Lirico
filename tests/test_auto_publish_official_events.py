@@ -150,4 +150,30 @@ class AutoPublishTests(unittest.TestCase):
             self.assertEqual({row["url"] for row in merged["evidence"]},
                              {"https://example.it/notice", "https://example.it/application"})
 
+    def test_skip_cancelled_ocr_and_past_calls(self):
+        for fields in ({"title":"Audizione annullata"}, {"extraction_status":"pdf_ocr_pending"},
+                       {"application_deadline_candidates":["2026-12-01"],"classified_event_date_candidates":["2027-01-01"]}):
+            self.assertIsNone(p.opportunity(self.page(**fields),{"conservatorio.example"},date(2026,12,14),"now"))
+
+    def test_course_dates_and_rome_offset(self):
+        self.assertEqual(p.course_dates(["dal 4 al 9 gennaio 2027"]),["2027-01-04","2027-01-09"])
+        self.assertFalse(p.course_dates(["2027","Scadenza 2-3 maggio 2027"]))
+        result=p.masterclass(self.mc(),date(2026,12,14),"now")
+        self.assertEqual(result["start_at"],"2027-01-04T00:00:00+01:00")
+
+    def test_deadline_refresh_is_idempotent_and_archives(self):
+        import json, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"calls.json"
+            row=p.opportunity(self.page(),{"conservatorio.example"},date(2026,12,14),"now")
+            path.write_text(json.dumps({"items":[row]}))
+            newer={**row,"application_deadline_date":"2026-12-19","checked_at":"2026-12-15T00:00:00+01:00"}
+            key=lambda r:r["source_url"]
+            self.assertEqual(p.merge(path,[newer],key,date(2026,12,18)),(0,1))
+            self.assertEqual(p.merge(path,[newer],key,date(2026,12,18)),(0,0))
+            self.assertEqual(json.loads(path.read_text(encoding="utf8"))["items"][0]["application_deadline_date"],"2026-12-19")
+            p.merge(path,[],key,date(2026,12,20))
+            self.assertEqual(json.loads(path.read_text(encoding="utf8"))["items"][0]["publication_status"],"archived")
+
 if __name__=="__main__": unittest.main()

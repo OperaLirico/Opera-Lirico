@@ -233,8 +233,8 @@ class MasterclassDiscoveryTests(unittest.TestCase):
                 self.assertTrue(event_end, f"Archived masterclass needs an event date: {item.get('id')}")
                 self.assertLess(
                     datetime.fromisoformat(event_end),
-                    datetime.fromisoformat("2026-12-14T00:00:00+01:00"),
-                    f"Only ended masterclasses may be archived by the pre-launch date cleanup: {item.get('id')}",
+                    datetime.now().astimezone(),
+                    f"Only ended masterclasses may be archived by the scheduled cleanup: {item.get('id')}",
                 )
             self.assertTrue(item.get("source_url", "").startswith(("https://", "http://")))
             self.assertTrue(item.get("title_zh", "").strip(), f"Missing Chinese display title for {item.get('id')}")

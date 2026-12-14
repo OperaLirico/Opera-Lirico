@@ -278,10 +278,23 @@ function summaryOf(item){
 }
 const voicePatterns={tenor:/男高音|tenor/i,soprano:/女高音|soprano/i,mezzo:/女中音|mezzo/i,baritone:/男中音|baritone/i,bass:/男低音|basso|bass/i,contralto:/女低音|contralto/i};
 function matchesVoiceFilter(item,filter){return filter==='all'||Boolean((voicePatterns[filter]||/$a/).test(String(item.voice||'')));}
+function musicIntent(raw,filter){
+  const voiceNames={男高音:"tenor",女高音:"soprano",女中音:"mezzo",男中音:"baritone",男低音:"bass",女低音:"contralto"};
+  const composers={普契尼:"Puccini",莫扎特:"Mozart",威尔第:"Verdi",舒伯特:"Schubert",罗西尼:"Rossini",多尼采蒂:"Donizetti",贝利尼:"Bellini"};
+  const voices=Object.keys(voiceNames).filter(v=>raw.includes(v));
+  const names=Object.keys(composers).filter(n=>raw.includes(n));
+  if(names.length!==1||voices.length>1||/假声|不要|除了|不含/.test(raw))return null;
+  const name=names[0],voice=voices[0];
+  const rest=raw.replace(name,"").replace(voice||"","").replace(/帮我|推荐|找找|我想听|我想唱|适合|演唱|作品|曲目|歌曲|唱段|咏叹调|一首|一些|[的找唱听有吗，。？\s]/g,"");
+  if(rest||voice&&filter!=="all"&&filter!==voiceNames[voice])return null;
+  return {query:composers[name],voice:voice?voiceNames[voice]:filter,label:[name,voice].filter(Boolean).join(" · ")};
+}
 function renderMusicSearch(rawQuery){
   const target=$('#musicSearchResults');
-  const query=rawQuery.trim();
-  const voiceFilter=$('#musicVoiceFilter')?.value||'all';
+  const selectedVoice=$('#musicVoiceFilter')?.value||'all';
+  const intent=musicIntent(rawQuery.trim(),selectedVoice);
+  const query=intent?.query||rawQuery.trim();
+  const voiceFilter=intent?.voice||selectedVoice;
   const visibleRepertoire=repertoire.filter(item=>matchesVoiceFilter(item,voiceFilter));
   if(query){ensureArchive();ensureCandidates();}
   if(!query){
@@ -300,7 +313,7 @@ function renderMusicSearch(rawQuery){
   }
   const terms=query.split(/[\/,，、;；|]+/).map(normalizeSearch).filter(Boolean);
   const evaluated=visibleRepertoire.map(item=>matchItem(item,terms)).filter(Boolean);
-  const candidateMatches=repertoireCandidates.filter(item=>{
+  const candidateMatches=intent?[]:repertoireCandidates.filter(item=>{
     const names=[item.title,item.work,item.composer,...(Array.isArray(item.aliases)?item.aliases:[])].map(normalizeSearch).filter(Boolean);
     return terms.every(term=>names.some(name=>name.includes(term)||term.includes(name)));
   }).slice(0,8);
@@ -316,7 +329,7 @@ function renderMusicSearch(rawQuery){
   }
   const shown=main.length?main.slice(0,12):extra.slice(0,12);
   const chips=[...new Set(shown.flatMap(entry=>[cleanName(entry.item.composer),cleanName(entry.item.work)]).filter(value=>value&&value.length<=38))].slice(0,4);
-  const bits=[];
+  const bits=intent?["识别到 "+intent.label]:[];
   if(!archiveLoaded)bits.push(archiveLoading?'正在载入完整曲库…':(archiveFailed?'完整曲库载入失败':'完整曲库尚未载入'));
   bits.push(main.length?`作品名称或别名匹配 ${main.length} 首`:(extra.length?`歌词中匹配 ${extra.length} 首`:'未匹配到作品名称或别名'));
   if(main.length>shown.length)bits.push(`先看前 ${shown.length} 首`);
@@ -438,7 +451,7 @@ function publishedOpportunity(record){
   const dateOnly=!record.application_deadline_at&&Boolean(record.application_deadline_date);
   const deadline=record.application_deadline_at||record.application_deadline_date||null;
   if(deadline&&(dateOnly?deadline<romeTodayDate():!Number.isFinite(Date.parse(deadline))||Date.parse(deadline)<Date.now()))return null;
-  const categories={opera_role:'歌剧角色招募',choir:'合唱团招募',vocal_competition:'国际声乐比赛',young_artist:'青年艺术家项目',conservatory_admission:'音乐学院招生',other_vocal:'声乐机会'};
+  const categories={opera_role:'歌剧角色招募',choir:'合唱团招募',vocal_competition:'国际声乐比赛',young_artist:'青年艺术家项目',conservatory_admission:'音乐学院招生',academy:'歌剧学院',theatre_recruitment:'剧院招聘',concert_performance:'音乐会与演出',other_vocal:'声乐机会'};
   const voices=(record.voice_types||[]).map(v=>({soprano:'女高音',mezzo_soprano:'女中音',contralto:'女低音',countertenor:'假声男高音',tenor:'男高音',baritone:'男中音',bass:'男低音',all_voices:'不限声部',unspecified:'声部未注明'}[v]||v));
   const ageLabel=record.age_min!=null||record.age_max!=null?`年龄要求：${record.age_min??'未注明'}–${record.age_max??'未注明'}岁`:'';
   const details=[record.eligibility_summary,voices.length?`声部：${voices.join('、')}`: '',ageLabel,record.fee_eur!=null?(record.fee_eur===0?'报名费：免费':`报名费：€${record.fee_eur}`):'',record.audition_start_at?`试唱/比赛：${formatDate(record.audition_start_at)}${record.audition_end_at&&record.audition_end_at.slice(0,10)!==record.audition_start_at.slice(0,10)?' 至 '+formatDate(record.audition_end_at):''}`: '',record.notes?`说明：${record.notes}`: ''].filter(Boolean);
@@ -469,7 +482,7 @@ function parseOpportunityIntent(raw=''){
   const typeAliases=[
     ['vocal_competition',['声乐比赛','歌唱比赛','比赛','competition','concorso']],
     ['opera_role',['歌剧角色','歌剧试唱','试唱','audition','audizione','casting']],
-    ['young_artist',['青年艺术家','青年艺术家项目','young artist','academy','accademia']],
+    ['academy',['歌剧学院','academy','accademia']],['young_artist',['青年艺术家项目','青年艺术家','young artist','yap']],['concert_performance',['音乐会','演出']],['theatre_recruitment',['剧院招聘']],
     ['conservatory_admission',['音乐学院招生','学院招生','入学考试','admission','ammissione']]
   ];
   for(const [type,aliases] of typeAliases){
@@ -758,7 +771,7 @@ function renderTiles(){
   const callsCount=$('#opportunities')?$('#opportunities').querySelectorAll('.opportunity-card').length:0;
   const schools=conservatoriData.filter(c=>(c.number||0)<300);
   const readable=schools.filter(c=>c.status==='ok').length;
-  const academyCount=conservatoriData.filter(c=>c.institution_type==='opera_academy').length+opportunities.filter(o=>o.opportunity_type==='young_artist'&&publishedOpportunity(o)).length;
+  const academyCount=conservatoriData.filter(c=>c.institution_type==='opera_academy').length+opportunities.filter(o=>['young_artist','academy'].includes(o.opportunity_type)&&publishedOpportunity(o)).length;
   const set=(id,text)=>{const el=document.getElementById(id);if(el)el.textContent=text;};
   set('statCalls',callsCount?String(callsCount):'0');
   set('statSchools',schools.length?String(readable):'—');
@@ -792,6 +805,19 @@ async function loadConservatori(){
     if(opportunityRes&&opportunityRes.ok){
       const opportunityData=await opportunityRes.json();
       opportunities=opportunityData.items||[];
+      const updated=$('#callsUpdated');
+      if(updated&&Number.isFinite(Date.parse(opportunityData.updated_at)))updated.textContent='招募与比赛最近更新 '+formatDate(opportunityData.updated_at);
+      const next=$('#nextCalls');
+      if(next){
+        const calls=opportunities.map(publishedOpportunity).filter(o=>o&&o.deadline)
+          .sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,3);
+        next.replaceChildren(...calls.map(o=>{
+          const link=document.createElement('a');
+          link.href=o.url;
+          link.textContent=formatDateOnly(o.deadline.slice(0,10))+' 截止 · '+o.title;
+          return link;
+        }));
+      }
     }
     if(manual&&manual.ok){
       const m=await manual.json();
@@ -822,7 +848,7 @@ async function loadConservatori(){
     const contentUpdatedAt=data.content_updated_at||'';
     if(updateEl){
       if(contentUpdatedAt&&Number.isFinite(Date.parse(contentUpdatedAt))){
-        updateEl.textContent=`院校内容更新：${new Intl.DateTimeFormat('zh-CN',{timeZone:'Europe/Rome',year:'numeric',month:'numeric',day:'numeric'}).format(new Date(contentUpdatedAt))}`;
+        updateEl.textContent=`院校最近更新：${new Intl.DateTimeFormat('zh-CN',{timeZone:'Europe/Rome',year:'numeric',month:'numeric',day:'numeric'}).format(new Date(contentUpdatedAt))}`;
       }else if(data.generated_at&&Number.isFinite(Date.parse(data.generated_at))){
         updateEl.textContent='本站数据最近更新：'+new Intl.DateTimeFormat('zh-CN',{timeZone:'Europe/Rome',year:'numeric',month:'numeric',day:'numeric'}).format(new Date(data.generated_at))+' · 非院校公告发布日期';
       }else{

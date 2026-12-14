@@ -79,7 +79,11 @@ jobs:
         run: python discover_official_source_endpoints.py
       - name: Install open-source PDF text extraction
         if: github.event_name != 'pull_request'
-        run: python -m pip install pypdf
+        run: |
+          python -m pip install pypdf
+          if ! (sudo apt-get update -qq && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-ita); then
+            echo "::warning::OCR unavailable, scans remain pending"
+          fi
       - name: Extract and classify official HTML/PDF pages
         if: github.event_name != 'pull_request'
         # Process 72 pages per run (three scheduled runs daily), doubling review throughput while staying within the 25-minute job limit.
