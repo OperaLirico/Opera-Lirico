@@ -245,5 +245,32 @@ class OpportunityDataTests(unittest.TestCase):
 
 
 
+class MasterclassDateStatusTests(unittest.TestCase):
+    def test_ended_masterclasses_are_archived(self):
+        masterclasses = json.loads((ROOT / "data" / "masterclasses.json").read_text(encoding="utf-8"))
+        today = date(2026, 12, 14)
+        for item in masterclasses["items"]:
+            end_at = item.get("end_at") or item.get("start_at")
+            if end_at and datetime.fromisoformat(end_at).date() < today:
+                with self.subTest(masterclass=item.get("id")):
+                    self.assertEqual(item["publication_status"], "archived")
+
+    def test_undated_masterclasses_are_not_counted_as_upcoming(self):
+        self.assertIn("const eventDateKnown=Boolean(eventEnd)&&Number.isFinite(Date.parse(eventEnd))", APP)
+        self.assertIn("return eventDateKnown&&isCurrentOrUndated(eventEnd)&&applicationOpen;", APP)
+
+    def test_past_deadlines_are_archived_in_opportunity_data(self):
+        today = date(2026, 12, 14)
+        for item in DATA["items"]:
+            deadline = item.get("application_deadline_at") or item.get("application_deadline_date")
+            if not deadline:
+                continue
+            parsed = datetime.fromisoformat(deadline.replace("Z", "+00:00")) if "T" in deadline else date.fromisoformat(deadline)
+            is_past = parsed.date() < today if isinstance(parsed, datetime) else parsed < today
+            if is_past:
+                with self.subTest(opportunity=item.get("id")):
+                    self.assertEqual(item["publication_status"], "archived")
+
+
 if __name__ == "__main__":
     unittest.main()
