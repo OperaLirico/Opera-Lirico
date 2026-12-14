@@ -79,7 +79,7 @@ def clean(value: str) -> str:
 def has_future_date(value: str, today: date | None = None) -> bool:
     # Optional reference date keeps tests deterministic; production uses Rome local date.
     today = today or datetime.now(ZoneInfo("Europe/Rome")).date()
-    # Seasonal pages may expose only a year (e.g. 2027). Remove explicit dates first,
+    # Seasonal pages may expose only a year (e.g. 2027). Check year-only hints separately after stripping full dates,
     # otherwise an expired date such as "10 Novembre 2026" is misread as a future year signal.
     year_only_text = value
     for pattern in (NUMERIC_DATE_RE, WORD_DATE_RE, MONTH_FIRST_DATE_RE):
