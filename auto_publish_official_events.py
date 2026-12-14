@@ -20,6 +20,7 @@ VOICE=re.compile(r"\b(soprano|soprani|sopranos|mezzo[- ]soprano|mezzosoprano|mez
 INSTRUMENTAL_TITLE=re.compile(r"\b(contrabbasso|double bass|pianoforte|piano|violino|violin|viola|violoncello|cello|flauto|flute|oboe|clarinetto|clarinet|sassofono|saxophone|tromba|trumpet|trombone|chitarra|guitar|arpa|harp|percussioni|percussion|organo|organ)\b",re.I)
 MASTERCLASS=re.compile(r"\b(master.?class|masterclass|corso di perfezionamento|lezioni intensive)\b",re.I)
 OPPORTUNITY=re.compile(r"\b(audizion\w*|selezion\w*|concorso|competizion\w*|competition|competitions|bando|call for|young artist|academy|ruolo|ruoli|cantanti esterni)\b",re.I)
+REFERENCE_ONLY_PAGE=re.compile(r"(?:/faq(?:/|$)|/domande-frequenti(?:/|$)|frequently[- ]asked[- ]questions|domande frequenti)",re.I)
 VOICE_MAP=[(re.compile(p,re.I),v) for p,v in [(r"\bsoprano|\bsoprani","soprano"),(r"\bmezzo[- ]soprano|\bmezzosoprano|\bmezzosoprani","mezzo_soprano"),(r"\bcontralto|\bcontralti","contralto"),(r"\bcountertenor","countertenor"),(r"\btenor|tenore|tenori","tenor"),(r"\bbaritone|baritono|baritoni","baritone"),(r"\bbass|basso|bassi","bass")]]
 
 def now():
@@ -101,6 +102,7 @@ def classify_type(blob):
 def opportunity(p,domains,today,stamp):
     url=clean(p.get("final_url") or p.get("url"),2000); domain=host(url)
     title=clean(p.get("title"),300); excerpt=clean(p.get("content_excerpt"),2000); blob=title+" "+excerpt
+    if REFERENCE_ONLY_PAGE.search(url) or REFERENCE_ONLY_PAGE.search(title): return None
     if p.get("fetch_status")!="ok" or p.get("classification")!="potential_vocal_opportunity": return None
     if not https(url) or domain not in domains or len(excerpt)<120: return None
     if not OPPORTUNITY.search(blob) or not VOICE.search(blob): return None
