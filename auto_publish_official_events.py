@@ -153,6 +153,9 @@ def run(today=None):
     reviews=json.loads(PAGE_REVIEWS.read_text(encoding="utf-8"))
     endpoints=json.loads(ENDPOINTS.read_text(encoding="utf-8"))
     domains={clean(x.get("domain")).lower().removeprefix("www.") for x in endpoints.get("sources",[]) if x.get("domain")}
+    if OPPORTUNITY_SEED_FILE.exists():
+        seed_doc=json.loads(OPPORTUNITY_SEED_FILE.read_text(encoding="utf-8"))
+        domains.update(clean(x.get("domain")).lower().removeprefix("www.") for x in seed_doc.get("sources",[]) if x.get("domain"))
     opps=[r for p in reviews.get("pages",[]) if (r:=opportunity(p,domains,today,stamp))]
     ma,mu=merge(MASTERCLASSES,mcs,lambda x:(canonical_url(x.get("source_url","")),clean(x.get("title")).casefold()))
     oa,ou=merge(OPPORTUNITIES,opps,lambda x:(canonical_url(x.get("source_url","")),clean(x.get("title")).casefold()))
