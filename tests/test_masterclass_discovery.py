@@ -161,6 +161,15 @@ class MasterclassDiscoveryTests(unittest.TestCase):
         )
         self.assertIsNone(candidate)
 
+        em_dash_candidate = make_candidate(
+            self.source,
+            "https://example.org/masterclasses",
+            "Masterclasses — Test Academy",
+            "Masterclasses for opera singers and voice students. 12 July 2027.",
+            "2026-11-12T10:00:00+01:00",
+        )
+        self.assertIsNone(em_dash_candidate)
+
     def test_skips_candidates_already_published_from_same_official_page(self):
         from discover_masterclasses import is_already_published
         candidate = {
