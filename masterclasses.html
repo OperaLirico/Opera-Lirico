@@ -212,7 +212,7 @@ async function init(){
   document.getElementById("masterCountHero").textContent=items.length+" 个近期课程";
   if(!items.length){document.getElementById("masterCount").textContent="暂无有效课程";root.innerHTML='<div class="master-empty">目前没有活动日期明确且仍在开放申请的课程。你可以查看主办方官网，或稍后再来查看更新。</div>';return;}
   root.innerHTML=items.map(renderCard).join("");
-  document.getElementById("masterCount").textContent=items.length+" 个已核验课程";
+  document.getElementById("masterCount").textContent=items.length+" 个近期课程";
 
  }catch(e){document.getElementById("masterCountHero").textContent="课程数据暂时不可用";document.getElementById("masterCount").textContent="载入失败";root.innerHTML='<div class="master-empty">暂时无法载入大师班资料。请稍后重试；这不会影响其他板块的使用。</div>';console.error("Masterclass page load failed:",e);}
 }
