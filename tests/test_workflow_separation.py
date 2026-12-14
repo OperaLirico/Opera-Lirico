@@ -36,6 +36,15 @@ class WorkflowSeparationTests(unittest.TestCase):
         self.assertNotIn("scrape_sources.py", workflow)
         self.assertNotIn("daily-source-refresh", workflow)
 
+
+    def test_health_check_only_probes_current_ops_routes_and_accepts_archived_records(self):
+        health = (ROOT / "system_health_check.py").read_text(encoding="utf-8")
+        worker = (ROOT / "ops-dashboard/worker.js").read_text(encoding="utf-8")
+        self.assertIn('"/api/discovery/coverage"', health)
+        self.assertNotIn('"/api/masterclasses/candidates"', health)
+        self.assertIn('if item.get("publication_status") not in {"published", "archived"}', health)
+        self.assertIn("/api/discovery/coverage", worker)
+
     def test_weekly_coverage_has_independent_concurrency(self):
         workflow = (ROOT / ".github/workflows/weekly-source-coverage.yml").read_text(encoding="utf-8")
         self.assertIn("group: weekly-source-coverage-${{ github.event_name }}", workflow)
