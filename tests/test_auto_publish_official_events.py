@@ -84,6 +84,27 @@ class AutoPublishTests(unittest.TestCase):
         self.assertEqual(result["official_pdf_url"], "https://conservatorio.example/bando-cantanti.pdf")
 
 
+
+    def test_english_competitions_and_italian_plural_voice_names_are_recognized(self):
+        competition = self.page(
+            title="XVI Amigdala International Music Competition — Opera Singing Online 2027",
+            content_excerpt="Online competition for Canto Lirico. Section 8 is dedicated to opera singers of all nationalities.",
+            application_deadline_candidates=["2027-03-18"],
+        )
+        result = p.opportunity(competition, {"conservatorio.example"}, date(2026, 12, 14), "now")
+        self.assertIsNotNone(result)
+        self.assertEqual(result["opportunity_type"], "vocal_competition")
+        self.assertEqual(result["application_deadline_date"], "2027-03-18")
+
+        choir = self.page(
+            title="Audizione per Artisti del Coro — Mezzosoprani e Contralti",
+            content_excerpt="Official choir audition for MEZZOSOPRANI and CONTRALTI. Applicants must be at least 18 years old.",
+            application_deadline_candidates=["2027-01-19"],
+        )
+        result = p.opportunity(choir, {"conservatorio.example"}, date(2026, 12, 14), "now")
+        self.assertIsNotNone(result)
+        self.assertEqual(set(result["voice_types"]), {"mezzo_soprano", "contralto"})
+
     def test_seeded_official_organizers_are_accepted_by_auto_publisher(self):
         domains = p.official_domains()
         for domain in ("agoralyricworld.com", "concorsogaetanozinetti.it",
