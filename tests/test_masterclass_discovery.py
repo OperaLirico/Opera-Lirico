@@ -250,6 +250,18 @@ class MasterclassDiscoveryTests(unittest.TestCase):
                     datetime.fromisoformat(item["start_at"]),
                 )
 
+    def test_masterclass_page_excludes_undated_events_from_upcoming_list(self):
+        root = Path(__file__).resolve().parents[1]
+        page = (root / "masterclasses.html").read_text(encoding="utf-8")
+        self.assertIn("const eventDateKnown=Boolean(eventEnd)&&Number.isFinite(Date.parse(eventEnd));", page)
+        self.assertIn("const eventNotPast=eventDateKnown&&Date.parse(eventEnd)>=today;", page)
+
+    def test_pages_deploy_validator_accepts_verified_archived_records(self):
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / ".github" / "workflows" / "pages-deploy.yml").read_text(encoding="utf-8")
+        self.assertIn('item.get("publication_status") not in {"published", "archived"}', workflow)
+        self.assertIn("Validated {published} published and {archived} archived masterclass records.", workflow)
+
     def test_masterclass_page_prevents_link_underlines_in_all_interaction_states(self):
         root = Path(__file__).resolve().parents[1]
         page = (root / "masterclasses.html").read_text(encoding="utf-8")

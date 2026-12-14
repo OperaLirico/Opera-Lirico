@@ -61,7 +61,7 @@ jobs:
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: main
-      - name: Validate published masterclass records
+      - name: Validate masterclass records
         run: |
           python - <<'PY'
           import json
@@ -78,7 +78,7 @@ jobs:
               missing = [key for key in schema.get("required", []) if not item.get(key)]
               if missing:
                   raise SystemExit(f"Masterclass #{index} missing required fields: {missing}")
-              if item.get("publisher_status") != "official" or item.get("review_status") != "verified" or item.get("publication_status") != "published":
+              if item.get("publisher_status") != "official" or item.get("review_status") != "verified" or item.get("publication_status") not in {"published", "archived"}:
                   raise SystemExit(f"Masterclass #{index} is not eligible for public display")
               if not str(item.get("source_url", "")).startswith("https://"):
                   raise SystemExit(f"Masterclass #{index} has an invalid source URL")
@@ -92,7 +92,9 @@ jobs:
               if item.get("start_at") and item.get("end_at"):
                   if datetime.fromisoformat(item["end_at"]) < datetime.fromisoformat(item["start_at"]):
                       raise SystemExit(f"Masterclass #{index} ends before it starts")
-          print(f"Validated {len(items)} published masterclass records.")
+          published = sum(item.get("publication_status") == "published" for item in items)
+          archived = sum(item.get("publication_status") == "archived" for item in items)
+          print(f"Validated {published} published and {archived} archived masterclass records.")
           PY
       - name: Configure GitHub Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
