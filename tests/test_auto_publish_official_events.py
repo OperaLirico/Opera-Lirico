@@ -92,4 +92,27 @@ class AutoPublishTests(unittest.TestCase):
             with self.subTest(domain=domain):
                 self.assertIn(domain, domains)
 
+
+    def test_merge_preserves_both_organizer_notice_and_application_form_evidence(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "opportunities.json"
+            path.write_text(json.dumps({"items": [{
+                "id": "existing", "title": "Official singing competition",
+                "source_url": "https://example.it/bando.pdf",
+                "evidence": [{"url": "https://example.it/notice", "excerpt": "Official deadline notice"}],
+            }]}), encoding="utf-8")
+            incoming = [{
+                "id": "auto", "title": "Official singing competition",
+                "source_url": "https://example.it/bando.pdf",
+                "last_verified_at": "2026-12-14T16:00:00+01:00",
+                "evidence": [{"url": "https://example.it/application", "excerpt": "Official application form"}],
+            }]
+            p.merge(path, incoming, lambda x: (p.canonical_url(x.get("source_url", "")), x.get("title", "").casefold()))
+            merged = json.loads(path.read_text(encoding="utf-8"))["items"][0]
+            self.assertEqual({row["url"] for row in merged["evidence"]},
+                             {"https://example.it/notice", "https://example.it/application"})
+
 if __name__=="__main__": unittest.main()
