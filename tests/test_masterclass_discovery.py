@@ -253,11 +253,12 @@ class MasterclassDiscoveryTests(unittest.TestCase):
                     datetime.fromisoformat(item["start_at"]),
                 )
 
-    def test_masterclass_page_excludes_undated_events_from_upcoming_list(self):
+    def test_masterclass_page_keeps_undated_announced_programmes_as_previews(self):
         root = Path(__file__).resolve().parents[1]
         page = (root / "masterclasses.html").read_text(encoding="utf-8")
-        self.assertIn("const eventDateKnown=Boolean(eventEnd)&&Number.isFinite(Date.parse(eventEnd));", page)
-        self.assertIn("const eventNotPast=eventDateKnown&&Date.parse(eventEnd)>=today;", page)
+        self.assertIn("const eventNotPast=!eventEnd||", page)
+        self.assertIn('item.registration_status==="preview"', page)
+        self.assertIn("报名安排尚未开放或公布", page)
 
     def test_pages_deploy_validator_accepts_verified_archived_records(self):
         root = Path(__file__).resolve().parents[1]
