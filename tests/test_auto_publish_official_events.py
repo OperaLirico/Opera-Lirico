@@ -94,6 +94,7 @@ class AutoPublishTests(unittest.TestCase):
         result = p.opportunity(competition, {"conservatorio.example"}, date(2026, 12, 14), "now")
         self.assertIsNotNone(result)
         self.assertEqual(result["opportunity_type"], "vocal_competition")
+        self.assertEqual(result["application_deadline_date"], "2027-03-18")
 
         choir = self.page(
             title="Audizione per Artisti del Coro — Mezzosoprani e Contralti",
