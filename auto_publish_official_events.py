@@ -6,7 +6,7 @@ from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
-from discover_masterclasses import canonical_url
+from discover_masterclasses import canonical_url, is_already_published, is_generic_candidate_title
 from discover_italian_vocal_web import extract_event_dates
 
 ROOT=Path(__file__).resolve().parent
@@ -69,6 +69,7 @@ def masterclass(c,today,stamp):
     context=[clean(x,500) for x in c.get("date_context",[]) if clean(x)]
     blob=" ".join([title,excerpt,*context])
     if c.get("publisher_status")!="official" or c.get("source_type")!="organizer": return None
+    if is_generic_candidate_title(title, clean(c.get("source_name"),180)): return None
     if not https(url) or len(title)<8 or len(excerpt)<80 or not context: return None
     if not MASTERCLASS.search(blob) or not VOICE.search(blob): return None
     dates=course_dates(context)
@@ -84,6 +85,18 @@ def masterclass(c,today,stamp):
       "evidence":[{"url":url,"excerpt":excerpt,"checked_at":stamp}],
       "title_zh":title,"description_zh":"主办方官方页面已公布该声乐大师班/课程信息，系统据此自动收录。日期与课程安排线索："+ "；".join(context[:4])+"。费用、资格、教师及报名方式等未明确字段，请以主办方公告为准。",
       "date_label_zh":"；".join(context[:3])[:600],"focus_zh":"声乐大师班 / 课程信息","fee_label_zh":"以主办方官方公告为准"}
+
+def publishable_masterclasses(candidates,published_items,today,stamp):
+    """Reject generic organizer pages and events already represented by curated records."""
+    results=[]
+    for candidate in candidates:
+        if is_already_published(candidate,published_items):
+            continue
+        record=masterclass(candidate,today,stamp)
+        if record:
+            results.append(record)
+    return results
+
 
 def classify_type(blob):
     """Classify the event itself, not the institution named in the announcement.
@@ -233,7 +246,8 @@ def official_domains():
 def run(today=None):
     today=today or datetime.now(ROME).date(); stamp=now()
     mcd=json.loads(MC_CANDIDATES.read_text(encoding="utf-8"))
-    mcs=[r for c in mcd.get("items",[]) if (r:=masterclass(c,today,stamp))]
+    existing_courses=json.loads(MASTERCLASSES.read_text(encoding="utf-8")).get("items",[])
+    mcs=publishable_masterclasses(mcd.get("items",[]),existing_courses,today,stamp)
     reviews=json.loads(PAGE_REVIEWS.read_text(encoding="utf-8"))
     domains=official_domains()
     opps=[r for p in reviews.get("pages",[]) if (r:=opportunity(p,domains,today,stamp))]
@@ -242,7 +256,7 @@ def run(today=None):
     cancelled={(canonical_url(p.get("final_url") or p["url"]),clean(p.get("title")).casefold())
                for p in reviews["pages"] if p.get("fetch_status")=="ok" and
                host(p.get("final_url") or p["url"]) in domains and CANCELLED.search(p.get("content_excerpt","")[:300])}
-    courses=json.loads(MASTERCLASSES.read_text(encoding="utf-8"))["items"]
+    courses=existing_courses
     linked={canonical_url(e["url"]) for x in courses if not x["id"].startswith("auto-") for e in x["evidence"]}
     mcs=[x for x in mcs if canonical_url(x["source_url"]) not in linked]
     ma,mu=merge(MASTERCLASSES,mcs,key,today)

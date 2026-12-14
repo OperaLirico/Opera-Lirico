@@ -176,4 +176,17 @@ class AutoPublishTests(unittest.TestCase):
             p.merge(path,[],key,date(2026,12,20))
             self.assertEqual(json.loads(path.read_text(encoding="utf8"))["items"][0]["publication_status"],"archived")
 
+
+    def test_masterclass_rejects_generic_homepage_copy(self):
+        self.assertIsNone(p.masterclass(self.mc(title_hint="Masterclass"),date(2026,12,7),"now"))
+        self.assertIsNone(p.masterclass(self.mc(title_hint="Masterclasses — Test Academy"),date(2026,12,7),"now"))
+
+    def test_masterclass_auto_publish_skips_a_curated_copy_of_the_same_official_event(self):
+        candidate=self.mc()
+        published=[{"source_url":candidate["source_url"],"title":"Italian Opera Winter Masterclass",
+          "teacher":"Massimo Modoni","publisher_status":"official","review_status":"verified",
+          "publication_status":"published"}]
+        self.assertEqual(p.publishable_masterclasses([candidate],published,date(2026,12,7),"now"),[])
+        self.assertEqual(len(p.publishable_masterclasses([candidate],[],date(2026,12,7),"now")),1)
+
 if __name__=="__main__": unittest.main()
