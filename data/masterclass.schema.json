@@ -167,6 +167,15 @@
       "type": "string",
       "format": "date",
       "description": "Calendar date only when the organiser publishes a deadline date but no exact time."
+    },
+    "registration_status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "preview",
+        "closed"
+      ],
+      "description": "Current organiser-published registration state. Dates still take precedence when a deadline has passed."
     }
   },
   "allOf": [

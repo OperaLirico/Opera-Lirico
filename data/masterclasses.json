@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14T21:06:37+01:00",
+  "updated_at": "2026-12-14T22:39:49+01:00",
   "items": [
     {
       "id": "consvv-thomas-heyer-2026-11",
@@ -145,7 +145,8 @@
       "date_label_zh": "2027年3月（具体日期待公布）",
       "title_zh": "Verdi Marathon 2027：声乐进修与歌剧 Gala",
       "focus_zh": "意大利歌剧曲目、声乐技术、意大利语咬字与舞台诠释",
-      "fee_label_zh": "费用尚未公布"
+      "fee_label_zh": "费用尚未公布",
+      "registration_status": "preview"
     },
     {
       "id": "cantoalato-alessandro-corbelli-milano-2027-03",
@@ -333,7 +334,8 @@
       ],
       "title_zh": "Giorgio Lormi 声乐大师班",
       "focus_zh": "声乐大师班",
-      "fee_label_zh": "费用尚未公布"
+      "fee_label_zh": "费用尚未公布",
+      "registration_status": "preview"
     },
     {
       "id": "veniceoperaarts-simone-piazzola-padova-2026-12",
@@ -446,7 +448,8 @@
       "date_label_zh": "2026–2027学年；具体课程日期预计于2026年12月10日公布",
       "title_zh": "Accademia Lirica Osimo：2026–2027声乐大师班计划",
       "focus_zh": "歌剧咏叹调、声乐技术与曲目指导；导师及课程日期待公布",
-      "fee_label_zh": "报名费€60；课程费€500（5天）/€1,000（10天）/€1,800（20天）"
+      "fee_label_zh": "报名费€60；课程费€500（5天）/€1,000（10天）/€1,800（20天）",
+      "registration_status": "open"
     },
     {
       "id": "auto-masterclass-0a777662aeefa887",
@@ -456,23 +459,31 @@
       "publisher_status": "official",
       "review_status": "verified",
       "publication_status": "published",
-      "checked_at": "2026-12-06T16:57:03+01:00",
-      "last_verified_at": "2026-12-09T18:54:32+01:00",
+      "checked_at": "2026-12-14T22:39:49+01:00",
+      "last_verified_at": "2026-12-14T22:39:49+01:00",
       "evidence": [
         {
           "url": "https://biimaperformance.com/voice-intensive-masterclass/",
-          "excerpt": "Voice Intensive Masterclass - Breno Italy International Music Academy Skip to content Instagram Facebook-f Youtube × Search Home About Programs Voice Intensive Masterclass Violin Intensive and Chamber Music Choral Retreat (Coming back in 2028) Faculty FAQ Contact Home About Programs Voice Intensive Masterclass Violin Intensive and Chamber Music Choral Retreat (Coming back in 2028) Faculty FAQ Contact Voice Intensive July 12–25, 2027 | Breno, Italy A two-week intensive for classical singers ready to strengthen their technique, deepen their artistry, and build greater confidence and independence in an inspiring, supportive environment. Auditions for 2027 now available! Scroll down for details.",
-          "checked_at": "2026-12-09T18:54:32+01:00"
+          "excerpt": "Official BIIMA 2027 Voice Intensive page: July 12–25, 2027 in Breno; auditions are available; video audition deadline is 1 March 2027; tuition CAD $4,950 including program tuition and room and board.",
+          "checked_at": "2026-12-14T22:39:49+01:00"
+        },
+        {
+          "url": "https://form.jotform.com/263247727282261",
+          "excerpt": "BIIMA 2027 Video Audition form states submissions are due by 1 March 2027 and includes the Voice Program option for July 12–25 in Breno, Italy.",
+          "checked_at": "2026-12-14T22:39:49+01:00"
         }
       ],
       "title_zh": "布雷诺国际音乐学院｜声乐强化大师班",
-      "description_zh": "面向古典声乐学生的两周强化课程，涵盖演唱技巧和艺术表现。报名安排请查阅学院公告。",
+      "description_zh": "2027年7月12日至25日在意大利 Breno 举办的两周古典声乐强化项目，包含每日训练、个别指导、大师班、身体觉察训练与演出机会。2027年试唱已开放：可预约现场试唱，或提交两首风格对比鲜明的声乐作品视频；视频试唱截止日期为2027年3月1日。学费 CAD $4,950，包含课程、住宿与餐食。",
       "date_label_zh": "2027年7月12日至25日",
       "focus_zh": "声乐大师班 / 课程信息",
-      "fee_label_zh": "以主办方官方公告为准",
+      "fee_label_zh": "学费：CAD $4,950（含课程、住宿与餐食）",
       "start_at": "2027-07-12T00:00:00+02:00",
       "end_at": "2027-07-25T23:59:59+02:00",
-      "location": "Breno, Lombardia, Italia"
+      "location": "Breno, Lombardia, Italia",
+      "registration_status": "open",
+      "application_deadline_date": "2027-03-01",
+      "application_url": "https://form.jotform.com/263247727282261"
     }
   ]
 }
