@@ -88,7 +88,7 @@ class AutoPublishTests(unittest.TestCase):
     def test_english_competitions_and_italian_plural_voice_names_are_recognized(self):
         competition = self.page(
             title="XVI Amigdala International Music Competition — Opera Singing Online 2027",
-            content_excerpt="Online competition for Canto Lirico. Section 8 is dedicated to opera singers of all nationalities.",
+            content_excerpt="Online international competition for Canto Lirico. Section 8 is dedicated to opera singers of all nationalities and accepts applications by video through the official organizer website.",
             application_deadline_candidates=["2027-03-18"],
         )
         result = p.opportunity(competition, {"conservatorio.example"}, date(2026, 12, 14), "now")
