@@ -37,6 +37,14 @@ class WorkflowSeparationTests(unittest.TestCase):
         self.assertNotIn("daily-source-refresh", workflow)
 
 
+
+    def test_auto_publisher_waits_until_its_pages_artifact_is_visible(self):
+        workflow = (ROOT / ".github/workflows/auto-publish-official-events.yml").read_text(encoding="utf-8")
+        self.assertIn("Upload website", workflow)
+        self.assertIn("Wait for Pages artifact metadata", workflow)
+        self.assertIn('select(.name == "github-pages" and .expired == false)', workflow)
+        self.assertLess(workflow.index("Wait for Pages artifact metadata"), workflow.index("Deploy website"))
+
     def test_health_check_only_probes_current_ops_routes_and_accepts_archived_records(self):
         health = (ROOT / "system_health_check.py").read_text(encoding="utf-8")
         worker = (ROOT / "ops-dashboard/worker.js").read_text(encoding="utf-8")
