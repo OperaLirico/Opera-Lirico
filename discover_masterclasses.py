@@ -84,7 +84,7 @@ def has_future_date(value: str, today: date | None = None) -> bool:
     year_only_text = value
     for pattern in (NUMERIC_DATE_RE, WORD_DATE_RE, MONTH_FIRST_DATE_RE):
         year_only_text = pattern.sub(" ", year_only_text)
-    if any(int(year) >= today.year for year in re.findall(r"\\b(20\\d{2})\\b", year_only_text)):
+    if any(int(year) >= today.year for year in re.findall(r"\b(20\d{2})\b", year_only_text)):
         return True
     for day, month, year in NUMERIC_DATE_RE.findall(value):
         try:
