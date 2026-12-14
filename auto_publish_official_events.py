@@ -146,6 +146,11 @@ def merge(path,incoming,keyfn):
         path.write_text(json.dumps(doc,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     return added,updated
 
+def official_domains():
+    domains=official_domains()
+    return domains
+
+
 def run(today=None):
     today=today or datetime.now(ROME).date(); stamp=now()
     mcd=json.loads(MC_CANDIDATES.read_text(encoding="utf-8"))
