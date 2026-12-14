@@ -281,9 +281,9 @@ class MasterclassDateStatusTests(unittest.TestCase):
                 with self.subTest(masterclass=item.get("id")):
                     self.assertEqual(item["publication_status"], "archived")
 
-    def test_undated_masterclasses_are_not_counted_as_upcoming(self):
-        self.assertIn("const eventDateKnown=Boolean(eventEnd)&&Number.isFinite(Date.parse(eventEnd))", APP)
-        self.assertIn("return eventDateKnown&&isCurrentOrUndated(eventEnd)&&applicationOpen;", APP)
+    def test_undated_preview_masterclasses_are_counted_as_upcoming(self):
+        self.assertIn("return !eventEnd||isCurrentOrUndated(eventEnd);", APP)
+        self.assertIn('item.registration_status==="preview"', (ROOT / "masterclasses.html").read_text(encoding="utf-8"))
 
     def test_past_deadlines_are_archived_in_opportunity_data(self):
         today = date(2026, 12, 14)
