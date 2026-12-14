@@ -16,11 +16,11 @@ ENDPOINTS=ROOT/"data/italy_official_source_endpoints.json"
 OPPORTUNITY_SEED_FILE=ROOT/"data/italy_official_opportunity_seeds.json"
 OPPORTUNITIES=ROOT/"data/opportunities.json"
 ROME=ZoneInfo("Europe/Rome")
-VOICE=re.compile(r"\b(soprano|sopranos|mezzo[- ]soprano|contralto|countertenor|tenor|tenori|baritone|baritono|baritoni|bass|basso|bassi|cantante|cantanti|singer|singers|vocalist|vocalists|voice|vocal|singing|opera singer|canto lirico|canto)\b",re.I)
+VOICE=re.compile(r"\b(soprano|soprani|sopranos|mezzo[- ]soprano|mezzosoprano|mezzosoprani|contralto|contralti|countertenor|tenor|tenori|baritone|baritono|baritoni|bass|basso|bassi|cantante|cantanti|singer|singers|vocalist|vocalists|voice|vocal|singing|opera singer|canto lirico|canto)\b",re.I)
 INSTRUMENTAL_TITLE=re.compile(r"\b(contrabbasso|double bass|pianoforte|piano|violino|violin|viola|violoncello|cello|flauto|flute|oboe|clarinetto|clarinet|sassofono|saxophone|tromba|trumpet|trombone|chitarra|guitar|arpa|harp|percussioni|percussion|organo|organ)\b",re.I)
 MASTERCLASS=re.compile(r"\b(master.?class|masterclass|corso di perfezionamento|lezioni intensive)\b",re.I)
-OPPORTUNITY=re.compile(r"\b(audizion\w*|selezion\w*|concorso|competizion\w*|bando|call for|young artist|academy|ruolo|ruoli|cantanti esterni)\b",re.I)
-VOICE_MAP=[(re.compile(p,re.I),v) for p,v in [(r"\bsoprano","soprano"),(r"\bmezzo[- ]soprano","mezzo_soprano"),(r"\bcontralto","contralto"),(r"\bcountertenor","countertenor"),(r"\btenor|tenore|tenori","tenor"),(r"\bbaritone|baritono|baritoni","baritone"),(r"\bbass|basso|bassi","bass")]]
+OPPORTUNITY=re.compile(r"\b(audizion\w*|selezion\w*|concorso|competizion\w*|competition|competitions|bando|call for|young artist|academy|ruolo|ruoli|cantanti esterni)\b",re.I)
+VOICE_MAP=[(re.compile(p,re.I),v) for p,v in [(r"\bsoprano|\bsoprani","soprano"),(r"\bmezzo[- ]soprano|\bmezzosoprano|\bmezzosoprani","mezzo_soprano"),(r"\bcontralto|\bcontralti","contralto"),(r"\bcountertenor","countertenor"),(r"\btenor|tenore|tenori","tenor"),(r"\bbaritone|baritono|baritoni","baritone"),(r"\bbass|basso|bassi","bass")]]
 
 def now():
     return datetime.now(ROME).isoformat(timespec="seconds")
