@@ -259,6 +259,8 @@ class MasterclassDiscoveryTests(unittest.TestCase):
         self.assertIn("const eventNotPast=!eventEnd||", page)
         self.assertIn('item.registration_status==="preview"', page)
         self.assertIn("报名安排尚未开放或公布", page)
+        self.assertIn("registrationRank={open:0,preview:1,closed:2}", page)
+        self.assertIn("stateDiff=registrationRank[registrationState(a)]-registrationRank[registrationState(b)]", page)
 
     def test_pages_deploy_validator_accepts_verified_archived_records(self):
         root = Path(__file__).resolve().parents[1]
