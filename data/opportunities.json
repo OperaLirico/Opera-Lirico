@@ -783,7 +783,6 @@
       "application_url": "https://www.agoralyricworld.com/iscrizione-1",
       "application_deadline_date": "2027-01-31",
       "official_pdf_url": "https://www.agoralyricworld.com/_files/ugd/51fee6_24bd807e89544d648e8ffec08d7e841b.pdf",
-      "application_deadline_at": "2027-01-31T23:59:00+01:00",
       "audition_start_at": "2027-03-01T14:00:00+01:00",
       "audition_end_at": "2027-03-06T23:59:00+01:00",
       "age_max": 39,
@@ -972,7 +971,6 @@
       "notes": "这是独立于第81届比赛的自由试唱，不是比赛。官方页面公布试唱日期为2027年2月21日，报名截止2027年2月1日23:59，最多接受30名申请者；意大利文化机构官方公告说明该自由试唱免费。报名方式和资格以剧院页面及附件章程为准。",
       "application_url": "https://tls-belli.it/libere-audizioni/",
       "application_deadline_date": "2027-02-01",
-      "application_deadline_at": "2027-02-01T23:59:00+01:00",
       "audition_start_at": "2027-02-21T00:00:00+01:00",
       "audition_end_at": "2027-02-21T23:59:00+01:00",
       "fee_eur": 0,
@@ -997,7 +995,6 @@
       "announcement_url": "https://www.carlofelice.it/audizioni-e-concorsi/",
       "application_url": "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-mezzosoprani/",
       "official_pdf_url": "https://www.carlofelice.it/wp-content/uploads/2026/12/BANDO-AUDIZIONI-TCF-CORO-MS-TN-27.01.pdf",
-      "application_deadline_at": "2027-01-19T23:59:00+01:00",
       "age_min": 18,
       "eligibility_summary": "面向年满18岁的女中音歌手，申请需提交身份证件或护照、签名简历及其他章程要求的材料；非意大利申请者须符合居留、工作资格及意大利语要求。",
       "notes": "官方页面于2026年12月14日更新，报名截止2027年1月19日23:59。试唱曲目及其他要求见官方章程PDF；此项目为剧院合唱团选拔，不是独唱比赛。",
@@ -1012,7 +1009,8 @@
           "excerpt": "剧院官方申请表确认申请声部为MEZZOSOPRANI，要求申请人年满18岁并提交身份及签名简历等材料。",
           "checked_at": "2026-12-14T16:00:00+01:00"
         }
-      ]
+      ],
+      "application_deadline_date": "2027-01-19"
     },
     {
       "id": "carlofelice-choir-tenors-2027",
@@ -1052,7 +1050,6 @@
       "application_url": "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-tenori-6/",
       "application_deadline_date": "2027-01-28",
       "official_pdf_url": "https://www.carlofelice.it/wp-content/uploads/2026/12/BANDO-AUDIZIONI-TCF-CORO-MS-TN-27.01.pdf",
-      "application_deadline_at": "2027-01-28T23:59:00+01:00",
       "age_min": 18,
       "eligibility_summary": "面向年满18岁的男高音歌手，申请需提交身份证件或护照、签名简历及其他章程要求的材料；非意大利申请者须符合居留、工作资格及意大利语要求。"
     },
@@ -1076,7 +1073,6 @@
       "announcement_url": "https://www.carlofelice.it/audizioni-e-concorsi/",
       "application_url": "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-contralti-soprani-2/",
       "official_pdf_url": "https://www.carlofelice.it/wp-content/uploads/2026/12/Bando-Soprani-e-Contralti.pdf",
-      "application_deadline_at": "2027-01-14T23:59:00+01:00",
       "age_min": 18,
       "eligibility_summary": "面向年满18岁的女低音及女高音歌手，申请需提交身份文件、签名简历及章程要求材料；非意大利申请者须符合意大利居留和工作资格要求，并具备足够意大利语能力。",
       "notes": "剧院官方页面公布报名截止2027年1月14日23:59。具体曲目和试唱要求见官方章程PDF；此项目为合唱团选拔，不是独唱比赛。",
@@ -1091,7 +1087,8 @@
           "excerpt": "剧院官方申请表确认选拔声部为contralti和soprani，要求申请人年满18岁并提交身份及签名简历等材料。",
           "checked_at": "2026-12-14T16:00:00+01:00"
         }
-      ]
+      ],
+      "application_deadline_date": "2027-01-14"
     }
   ]
 }
