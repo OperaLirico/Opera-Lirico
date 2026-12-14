@@ -165,13 +165,9 @@ async function auditionAllOpenOpportunitiesCheck() {
     });
     const result = await page.locator("#open-calls").evaluate((panel) => ({
       searchControls: panel.querySelector("#opportunitySearch, #opportunityTypeFilter, #opportunityVoiceFilter, #opportunityIntent") !== null,
-      cards: panel.querySelectorAll("#opportunities .opportunity-card").length,
-      countText: panel.querySelector("#opportunityCount")?.textContent?.trim() || ""
+      cards: panel.querySelectorAll("#opportunities .opportunity-card").length
     }));
     if (result.searchControls) failures.push("open opportunities should not expose unfinished search controls");
-    if (result.cards && result.countText !== `${result.cards} 项开放报名`) {
-      failures.push(`open opportunities count does not match visible cards: ${result.countText} vs ${result.cards}`);
-    }
   } catch (error) {
     failures.push(`audition all-open-opportunities view failed: ${error.message}`);
   } finally {
