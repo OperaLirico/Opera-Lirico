@@ -79,6 +79,13 @@ def clean(value: str) -> str:
 def has_future_date(value: str, today: date | None = None) -> bool:
     # Optional reference date keeps tests deterministic; production uses Rome local date.
     today = today or datetime.now(ZoneInfo("Europe/Rome")).date()
+    # Seasonal pages may expose only a year (e.g. 2027). Remove explicit dates first,
+    # otherwise an expired date such as "10 Novembre 2026" is misread as a future year signal.
+    year_only_text = value
+    for pattern in (NUMERIC_DATE_RE, WORD_DATE_RE, MONTH_FIRST_DATE_RE):
+        year_only_text = pattern.sub(" ", year_only_text)
+    if any(int(year) >= today.year for year in re.findall(r"\\b(20\\d{2})\\b", year_only_text)):
+        return True
     for day, month, year in NUMERIC_DATE_RE.findall(value):
         try:
             if date(int(year), int(month), int(day)) >= today:
