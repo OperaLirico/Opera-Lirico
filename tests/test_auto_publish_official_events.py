@@ -98,7 +98,7 @@ class AutoPublishTests(unittest.TestCase):
 
         choir = self.page(
             title="Audizione per Artisti del Coro — Mezzosoprani e Contralti",
-            content_excerpt="Official choir audition for MEZZOSOPRANI and CONTRALTI. Applicants must be at least 18 years old.",
+            content_excerpt="Official choir audition for MEZZOSOPRANI and CONTRALTI at the opera theatre. Applicants must be at least 18 years old and submit identity documents, a signed CV and the required eligibility declarations through the organizer's application form.",
             application_deadline_candidates=["2027-01-19"],
         )
         result = p.opportunity(choir, {"conservatorio.example"}, date(2026, 12, 14), "now")
