@@ -242,6 +242,29 @@ class OpportunityDataTests(unittest.TestCase):
 
 
 
+    def test_newly_verified_italian_competitions_and_auditions_are_published(self):
+        by_id = {item["id"]: item for item in DATA["items"]}
+        expected = {
+            "agora-lyric-world-competition-2027",
+            "gaetano-zinetti-opera-singing-competition-2027",
+            "umberto-borso-international-opera-singing-prize-2027",
+            "amigdala-xvi-opera-singing-online-2027",
+            "spoleto-libere-audizioni-2027",
+            "carlofelice-choir-mezzosoprani-2027",
+            "carlofelice-choir-tenors-2027",
+            "carlofelice-choir-soprani-contralti-2027",
+        }
+        self.assertTrue(expected.issubset(by_id))
+        for item_id in expected:
+            item = by_id[item_id]
+            with self.subTest(opportunity=item_id):
+                self.assertEqual(item["publisher_status"], "official")
+                self.assertEqual(item["review_status"], "verified")
+                self.assertEqual(item["publication_status"], "published")
+                self.assertTrue(item["application_url"].startswith("https://"))
+                self.assertTrue(item["evidence"])
+
+
 class MasterclassDateStatusTests(unittest.TestCase):
     def test_ended_masterclasses_are_archived(self):
         masterclasses = json.loads((ROOT / "data" / "masterclasses.json").read_text(encoding="utf-8"))
