@@ -51,6 +51,6 @@ test('open calls default to the complete current opportunity list without search
   assert.equal(html.includes('id="opportunitySearch"'), false);
   assert.equal(html.includes('id="opportunityTypeFilter"'), false);
   assert.equal(html.includes('id="opportunityVoiceFilter"'), false);
-  assert.match(render, /box\\.innerHTML=current\\.length\\?current\\.map/);
-  assert.doesNotMatch(render, /current\\.filter\\(/);
+  assert.match(render, /box\.innerHTML=current\.length\?current\.map/);
+  assert.doesNotMatch(render, /current\.filter\(/);
 });
