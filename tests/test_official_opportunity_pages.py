@@ -255,5 +255,17 @@ class OfficialPageExtractionTests(unittest.TestCase):
         self.assertEqual(len(merged[0]["content_excerpt"]), 700)
 
 
+
+    def test_official_opportunity_seed_file_has_unique_pages_and_known_domains(self):
+        import json
+        from pathlib import Path
+        seed = json.loads((Path(__file__).resolve().parents[1] / "data" / "italy_official_opportunity_seeds.json").read_text(encoding="utf-8"))
+        domains = {row["domain"] for row in seed["sources"]}
+        urls = [row["url"] for row in seed["pages"]]
+        self.assertGreaterEqual(len(seed["sources"]), 6)
+        self.assertGreaterEqual(len(urls), 8)
+        self.assertEqual(len(urls), len(set(urls)))
+        self.assertTrue(all(row["source_domain"] in domains for row in seed["pages"]))
+
 if __name__ == "__main__":
     unittest.main()
