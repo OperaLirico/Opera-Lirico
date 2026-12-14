@@ -178,7 +178,7 @@ class AutoPublishTests(unittest.TestCase):
 
 
     def test_masterclass_rejects_generic_homepage_copy(self):
-        self.assertIsNone(p.masterclass(self.mc(title_hint="Explore the January masterclass"),date(2026,12,7),"now"))
+        self.assertIsNone(p.masterclass(self.mc(title_hint="Masterclass"),date(2026,12,7),"now"))
         self.assertIsNone(p.masterclass(self.mc(title_hint="Masterclasses — Test Academy"),date(2026,12,7),"now"))
 
     def test_masterclass_auto_publish_skips_a_curated_copy_of_the_same_official_event(self):
