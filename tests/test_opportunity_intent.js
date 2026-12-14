@@ -44,3 +44,13 @@ test('age matching checks the complete requested age range', () => {
 test('unknown age limits are retained for transparent manual checking', () => {
   assert.equal(api.ageMatchesOpportunity({ min: 30, max: 30 }, { ageMin: null, ageMax: null }), true);
 });
+
+test('open calls default to the complete current opportunity list without search controls', () => {
+  const html = fs.readFileSync('index.html', 'utf8');
+  const render = section('function renderCalls()', '/* ---------- conservatories ---------- */');
+  assert.equal(html.includes('id="opportunitySearch"'), false);
+  assert.equal(html.includes('id="opportunityTypeFilter"'), false);
+  assert.equal(html.includes('id="opportunityVoiceFilter"'), false);
+  assert.match(render, /box\\.innerHTML=current\\.length\\?current\\.map/);
+  assert.doesNotMatch(render, /current\\.filter\\(/);
+});
