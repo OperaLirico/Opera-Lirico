@@ -130,7 +130,7 @@ async function captureOpportunitySamples() {
       await page.locator('.tile[data-open="conservatori"]').click();
       await page.waitForFunction(() => document.querySelectorAll("#consGroups .cons-card").length > 0, null, { timeout: 20000 });
       text = await page.locator("#conservatori").innerText();
-      if (!text.includes("数据读取时间不是公告更新时间")) failures.push("admissions: missing distinction between publisher content dates and background reads");
+      if (!text.includes("本站数据最近更新") || !text.includes("非院校公告发布日期")) failures.push("admissions: missing honest data-refresh timestamp and source-date distinction");
       const school = page.locator("#consGroups .cons-card").first();
       await school.locator("summary").first().click();
       if (!(await school.innerText()).includes("招生与报名入口（院校官网）")) failures.push("admissions: first-party admissions entry link missing from expanded school record");
