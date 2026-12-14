@@ -248,6 +248,9 @@ class OpportunityDataTests(unittest.TestCase):
 
 
 
+    def test_manual_conservatory_status_overrides_generated_status(self):
+        self.assertIn("if(note&&['open','closed','unknown'].includes(note.status))item.manual_status=note.status;", APP)
+
     def test_newly_verified_italian_competitions_and_auditions_are_published(self):
         by_id = {item["id"]: item for item in DATA["items"]}
         expected = {
