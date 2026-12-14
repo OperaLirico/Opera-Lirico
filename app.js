@@ -825,6 +825,8 @@ async function loadConservatori(){
     if(updateEl){
       if(contentUpdatedAt&&Number.isFinite(Date.parse(contentUpdatedAt))){
         updateEl.textContent=`院校内容更新：${new Intl.DateTimeFormat('zh-CN',{timeZone:'Europe/Rome',year:'numeric',month:'numeric',day:'numeric'}).format(new Date(contentUpdatedAt))}`;
+      }else if(data.generated_at&&Number.isFinite(Date.parse(data.generated_at))){
+        updateEl.textContent='本站数据最近更新：'+new Intl.DateTimeFormat('zh-CN',{timeZone:'Europe/Rome',year:'numeric',month:'numeric',day:'numeric'}).format(new Date(data.generated_at))+' · 非院校公告发布日期';
       }else{
         updateEl.textContent='院校官网未统一注明内容更新时间；数据读取时间不是公告更新时间。';
       }
