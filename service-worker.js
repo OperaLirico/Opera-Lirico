@@ -1,5 +1,5 @@
-const CACHE='vocal-italia-v41';
-const SHELL=['./','./index.html','./styles.css','./hero-calls.css','./theme-wine.css','./taste-fix.css','./app.js','./hero-calls.js','./site-config.js','./analytics.js','./structured-data.js','./manifest.webmanifest','./icon.svg'];
+const CACHE='vocal-italia-v42';
+const SHELL=['./','./index.html','./styles.css','./hero-calls.css','./theme-wine.css','./taste-fix.css','./app.js','./deadline-calendar.js','./hero-calls.js','./site-config.js','./analytics.js','./structured-data.js','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>event.waitUntil(
   caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())
 ));

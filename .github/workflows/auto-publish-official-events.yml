@@ -30,7 +30,7 @@ jobs:
     timeout-minutes: 12
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.retry_deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -94,6 +94,8 @@ jobs:
               -o /tmp/pages-artifacts.json
             count="$(jq '[.artifacts[] | select(.name == "github-pages" and .expired == false)] | length' /tmp/pages-artifacts.json)"
             if [ "$count" -eq 1 ]; then
+              # deploy-pages queries the results service, which may lag REST.
+              sleep 10
               echo "Pages artifact metadata is visible."
               exit 0
             fi
@@ -105,4 +107,12 @@ jobs:
       - name: Deploy website
         if: steps.commit.outputs.changed == 'true'
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+      - name: Allow the Pages artifact service to catch up
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+      - name: Retry deployment once using the same uploaded artifact
+        id: retry_deployment
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
