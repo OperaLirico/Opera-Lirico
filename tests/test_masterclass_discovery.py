@@ -265,7 +265,7 @@ class MasterclassDiscoveryTests(unittest.TestCase):
         page = (root / "masterclasses.html").read_text(encoding="utf-8")
         self.assertIn("const eventNotPast=!eventEnd||", page)
         self.assertIn('item.registration_status==="preview"', page)
-        self.assertIn("报名安排尚未开放或公布", page)
+        self.assertIn('["报名时间","尚未公布"]', page)
         self.assertIn("registrationRank={open:0,preview:1,closed:2}", page)
         self.assertIn("stateDiff=registrationRank[registrationState(a)]-registrationRank[registrationState(b)]", page)
 
@@ -289,7 +289,7 @@ class MasterclassDiscoveryTests(unittest.TestCase):
     def test_masterclass_registration_states_are_visible_and_closed_deadlines_do_not_hide_upcoming_events(self):
         page = (Path(__file__).resolve().parents[1] / "masterclasses.html").read_text(encoding="utf-8")
         self.assertIn("报名截止", page)
-        self.assertIn("预告中", page)
+        self.assertIn('value="preview">课程预告', page)
         self.assertIn("开放报名", page)
         self.assertIn("const eventNotPast", page)
         self.assertNotIn("applicationStillOpen", page)

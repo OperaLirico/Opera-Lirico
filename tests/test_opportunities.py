@@ -166,8 +166,8 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertIn("const evidence=(record.evidence||[])", APP)
         self.assertIn("/^https:\\/\\//i.test(item.url)", APP)
         self.assertIn("publicExcerpt(item.excerpt).slice(0,320)", APP)
-        self.assertIn("查看官方依据", APP)
-        self.assertIn("查看原文证据", APP)
+        self.assertIn("公告原文", APP)
+        self.assertIn("读原文 ↗", APP)
         self.assertIn(".opportunity-evidence", (ROOT / "styles.css").read_text(encoding="utf-8"))
 
     def test_carlo_felice_2027_academy_is_one_consolidated_record(self):
@@ -240,18 +240,21 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertIn("${verificationDateNote(o.verificationCheckedAt)}", card)
         self.assertIn("verificationCheckedAt:record.last_verified_at||record.checked_at", APP)
         self.assertNotIn("contentUpdatedAt:record.last_verified_at", APP)
-        self.assertIn("本站已超过 7 天未核对该公告", APP)
+        self.assertNotIn("本站已超过 7 天未核对该公告", APP)
+        disclosure = card.split('<details class="opportunity-evidence">', 1)[1].split('</details>', 1)[0]
+        self.assertIn("${verificationDateNote(o.verificationCheckedAt)}", disclosure)
+        self.assertIn("${sources", disclosure)
         self.assertIn("报名截止日期暂未公布", APP)
         self.assertIn(".opportunity-verified", styles)
 
     def test_verification_date_is_item_scoped_and_omits_invalid_values(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         helper = APP[APP.index("function verificationDateNote"):APP.index("function renderCalls")]
-        self.assertIn("最近核验：", helper)
+        self.assertIn("查阅于 ", helper)
         self.assertIn("value&&Number.isFinite(Date.parse(value))", helper)
         self.assertIn(":'';", helper)
-        self.assertNotIn("最近核验：", html)
-        self.assertNotIn("最近核验：", APP.replace(helper, "", 1))
+        self.assertNotIn("查阅于 ", html)
+        self.assertEqual(APP.count("查阅于 "), 2)
 
     def test_publisher_update_time_is_never_replaced_by_a_background_check(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -262,7 +265,7 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertIn("非院校公告发布日期", APP)
         self.assertIn("deadlineIsDateOnly:true", APP)
         self.assertNotIn("${iso}T23:59:00+01:00", APP)
-        self.assertIn("核验日期：", APP)
+        self.assertIn("查阅于 ${esc(formatVerificationDate(item.checkedAt))}", APP)
         self.assertNotIn("核验时间：", APP)
 
     def test_published_records_have_an_application_or_official_pdf_link(self):

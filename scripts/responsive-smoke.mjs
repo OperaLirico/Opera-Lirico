@@ -104,6 +104,40 @@ for (const path of pages) {
         failures.push(`${path} [${viewport.width}]: broken in-page link ${href}`);
       }
       if (!result.title.trim()) failures.push(`${path} [${viewport.width}]: empty document title`);
+      if (path === "index.html") {
+        await page.waitForFunction(() => !!document.querySelector("#nextList .agenda-row, #clearBoard"));
+        if (/待复核|核对 \d{4}/.test(await page.locator("#nextList").innerText())) {
+          failures.push("Review queue labels leaked into the public agenda");
+        }
+        // Exercise the current catalog without hard-coding a particular season.
+        const target = await page.evaluate(() => {
+          const {catalog,day,upcoming}=window.Opera;
+          const available=[...catalog.values()].filter(r=>r.type==="master" && r.state==="open" && r.session && upcoming(r.deadline));
+          const course=available.find(r=>r.repertoire) || available[0];
+          if (!course) return null;
+          const date=day(course.deadline);
+          const month=d=>Number(d.slice(0,4))*12+Number(d.slice(5,7));
+          return {date,months:month(date)-month(day()),session:course.session,path:course.path};
+        });
+        if (target && target.months<=12) {
+          for (let n=0;n<target.months;n++) await page.locator("#nextMonth").click();
+          const day=page.locator('[data-day="'+target.date+'"]');
+          await day.click();
+          const link=page.locator('#dayDetails a[href="'+target.path+'"]');
+          if (!(await link.innerText()).includes(target.session) || !(await page.locator("#nextList").innerText()).includes(target.session)) {
+            failures.push("Selected deadline does not identify its course session");
+          }
+          if (await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)) {
+            failures.push("Selected calendar day overflows at "+viewport.width);
+          }
+          if ([1440,390,320].includes(viewport.width)) {
+            await page.locator("#calendar").evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));
+            await page.screenshot({path:"artifacts/calendar-"+viewport.width+".png",animations:"disabled"});
+          }
+          await day.click();
+          if (await page.locator("#dayDetails").isVisible()) failures.push("Calendar selection did not clear");
+        }
+      }
     } catch (error) {
       failures.push(`${path} [${viewport.width}]: ${error.message}`);
     } finally {

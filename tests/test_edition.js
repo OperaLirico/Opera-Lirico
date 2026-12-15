@@ -95,3 +95,32 @@ test('Audition labels are localized in the UI and names in the source stay intac
   assert.equal(original.title_zh,'声乐试唱');
   assert.equal(api.auditionText('视唱练耳'),'视唱练耳');
 });
+
+test('identically titled courses retain their own dates, works, and application links',()=>{
+  const {api}=edition();
+  const rows=[
+    ['spring','2027-03-15','2027-03-29','2027-04-02','《纳布科》','2027年3月29日—4月2日'],
+    ['summer','2027-05-31','2027-06-14','2027-06-18','《假面舞会》','2027年6月14日—18日']
+  ];
+  for(const [id,deadline,start,end,work,period] of rows){
+    const key=api.course({id,title:'Leo Nucci',application_deadline_date:deadline,focus_zh:work,
+      start_at:start+'T00:00:00+02:00',end_at:end+'T23:59:00+02:00'},'open');
+    const course=api.catalog.get(key);
+    assert.equal(course.session,'课程日期 '+period);
+    assert.equal(course.deadline,deadline);
+    assert.equal(course.repertoire,work);
+    assert.ok(course.search.includes(work));
+    assert.ok(course.path.includes('id='+id+'#'));
+    assert.ok(api.saveButton(key).includes(period));
+  }
+});
+
+test('sessions use Rome dates and never infer course dates from a deadline or an expected announcement',()=>{
+  const {api}=edition();
+  assert.equal(api.courseDates({start_at:'2027-12-30T23:00:00Z',end_at:'2028-01-02T18:00:00Z'}),'2027年12月31日—2028年1月2日');
+  assert.equal(api.courseDates({application_deadline_date:'2027-03-01'}),'');
+  assert.equal(api.courseDates({date_label_zh:'2027年3月（具体日期待公布）'}),'2027年3月');
+  assert.equal(api.courseDates({date_label_zh:'2026–2027学年；具体课程日期预计于2026年12月10日公布'}),'2026–2027学年');
+  const id=api.add({id:'trial',eventLabel:'试镜日期',event:'2027-02-01T23:30:00Z',eventEnd:'2027-02-02T10:00:00Z'});
+  assert.equal(api.catalog.get(id).session,'试镜日期 2027年2月2日');
+});

@@ -69,6 +69,17 @@ test('date-only calls have no invented time and titles cannot insert properties'
   assert.ok(result.includes('TRIGGER:-P1D'));
 });
 
+test('calendar titles and alarms identify the session without moving the application deadline',()=>{
+  const args=['大师班','2027-05-31','https://example.org/',new Date('2027-01-01T00:00:00Z')];
+  const session='课程日期 2027年6月14日—18日';
+  const out=calendar(...args,session).replace(/\r\n /g,'');
+  assert.ok(out.includes('SUMMARY:报名截止 · 大师班 · '+session));
+  assert.ok(out.includes('DESCRIPTION:大师班 · '+session+' · 明天报名截止'));
+  assert.ok(out.includes('DTSTART;VALUE=DATE:20270531'));
+  assert.equal(out.match(/UID:.+/)[0],calendar(...args).match(/UID:.+/)[0]);
+  assert.doesNotMatch(calendar(...args,session+'\r\nATTENDEE:test'),/\nATTENDEE:/);
+});
+
 test('audition search supports both 试镜 and the legacy term',()=>{
   for (const term of ['试镜','歌剧试镜','试唱','audizioni']) {
     const result=api.parseOpportunityIntent('女高音 '+term);

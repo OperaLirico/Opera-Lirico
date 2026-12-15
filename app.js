@@ -332,13 +332,13 @@ function renderMusicSearch(rawQuery){
   }
   const shown=main.length?main.slice(0,12):extra.slice(0,12);
   const chips=[...new Set(shown.flatMap(entry=>[cleanName(entry.item.composer),cleanName(entry.item.work)]).filter(value=>value&&value.length<=38))].slice(0,4);
-  const bits=intent?["识别到 "+intent.label]:[];
+  const bits=intent?[esc(intent.label)]:[];
   if(!archiveLoaded)bits.push(archiveLoading?'正在载入完整曲库…':(archiveFailed?'完整曲库载入失败':'完整曲库尚未载入'));
   bits.push(main.length?`作品名称或别名匹配 ${main.length} 首`:(extra.length?`歌词中匹配 ${extra.length} 首`:'未匹配到作品名称或别名'));
   if(main.length>shown.length)bits.push(`先看前 ${shown.length} 首`);
   if(main.length&&extra.length)bits.push(`另有 ${extra.length} 首在歌词中匹配`);
-  if(candidateMatches.length)bits.push(`${candidateMatches.length} 条自动发现候选待核实`);
-  if(candidatesLoading)bits.push('正在载入自动发现候选');
+  if(candidateMatches.length)bits.push(`${candidateMatches.length} 条相关线索`);
+  if(candidatesLoading)bits.push('正在查找相关作品…');
   const head=`<p class="result-meta">${bits.join(' · ')}${chips.length&&shown.length?' · 接着搜：':''}${shown.length?chips.map(value=>`<button type="button" class="search-chip" data-suggest="${esc(value)}">${esc(value)}</button>`).join(' '):''}</p>`;
   const cards=shown.map(entry=>{
     const item=entry.item;
@@ -360,7 +360,7 @@ function renderMusicSearch(rawQuery){
  </article>`;
   }).join('');
   const extraBlock=(main.length&&extra.length)?`<details class="music-extra"><summary>歌词中也有匹配：${extra.length} 首（展开查看对应句子）</summary><div class="music-extra-body">${extra.slice(0,12).map(entry=>{const item=entry.item;const line=entry.text?entry.text.line:'';return `<div class="music-extra-row"><strong>${esc(item.title)}</strong><span class="music-byline">${esc(bylineOf(item))}</span><p class="music-match-line">${esc(line)}</p><button type="button" class="search-chip" data-suggest="${esc(item.title)}" >查看完整文本</button></div>`;}).join('')}${extra.length>12?`<p class="music-match-line">另有 ${extra.length-12} 首未显示。可增加关键词缩小范围。</p>`:''}</div></details>`:'';
-  const candidateBlock=candidateMatches.length?'<section class="music-extra"><h3>自动发现 · 待核实候选（'+candidateMatches.length+'条）</h3><p class="music-match-line">以下是系统抓取到的作品或剧本线索，尚未确认为独立咏叹调/艺术歌曲，不计入正式曲目数量。</p>'+candidateMatches.map(item=>'<article class="music-extra-row"><strong>'+esc(item.title||item.work||'未命名候选')+'</strong><span class="music-byline">'+esc([cleanName(item.composer),cleanName(item.work)].filter(Boolean).join(' · '))+'</span><p class="music-match-line">'+esc(item.kind||'声乐曲目候选')+' · '+esc(item.review_status||'pending')+'</p>'+(item.candidate_reason?'<p class="music-match-line">'+esc(item.candidate_reason)+'</p>':'')+(item.textSource?'<a class="reading-link" href="'+esc(item.textSource)+'" target="_blank" rel="noopener noreferrer">查看原始来源</a>':'')+'</article>').join('')+'</section>':'';
+  const candidateBlock=candidateMatches.length?'<section class="music-extra"><h3>相关作品线索（'+candidateMatches.length+'条）</h3><p class="music-match-line">这些名称也可能是整部作品或剧本的标题，暂未列入曲库。</p>'+candidateMatches.map(item=>'<article class="music-extra-row"><strong>'+esc(item.title||item.work||'未命名候选')+'</strong><span class="music-byline">'+esc([cleanName(item.composer),cleanName(item.work)].filter(Boolean).join(' · '))+'</span><p class="music-match-line">'+esc(item.kind||'声乐曲目候选')+' · '+esc(item.review_status||'pending')+'</p>'+(item.candidate_reason?'<p class="music-match-line">'+esc(item.candidate_reason)+'</p>':'')+(item.textSource?'<a class="reading-link" href="'+esc(item.textSource)+'" target="_blank" rel="noopener noreferrer">查看原始来源</a>':'')+'</article>').join('')+'</section>':'';
   target.innerHTML=head+cards+extraBlock+candidateBlock;
 }
 async function loadRepertoire(){
@@ -579,7 +579,7 @@ function ageMatchesOpportunity(age,opportunity){
     &&(opportunity.ageMax==null||age.max<=opportunity.ageMax);
 }
 function verificationDateNote(value){
-  return value&&Number.isFinite(Date.parse(value))?'<p class="opportunity-updated">最近核验：'+esc(formatVerificationDate(value))+'</p>':'';
+  return value&&Number.isFinite(Date.parse(value))?'<p class="opportunity-updated">查阅于 '+esc(formatVerificationDate(value))+'</p>':'';
 }
 function renderCalls(){
   const now=Date.now();
@@ -619,18 +619,17 @@ function renderCalls(){
   }
   const box=$('#opportunities');
   if(box)box.innerHTML=current.length?current.map(o=>{
-    const checkedAt=o.verificationCheckedAt?Date.parse(o.verificationCheckedAt):NaN;
-    const isStale=Number.isFinite(checkedAt)&&now-checkedAt>7*24*60*60*1000;
-    const verificationNote=isStale?'<p class="opportunity-verified">本站已超过 7 天未核对该公告，报名前请查看主办方最新信息。</p>':'';
     const contentUpdateNote=o.contentUpdatedAt&&Number.isFinite(Date.parse(o.contentUpdatedAt))?'<p class="opportunity-updated">官方公告更新：'+esc(formatDate(o.contentUpdatedAt))+'</p>':'';
-    const evidencePanel=o.evidence?.length?`<details class="opportunity-evidence"><summary>查看官方依据（${o.evidence.length}）</summary><ol>${o.evidence.map(item=>`<li><p>${esc(item.excerpt)}</p><a href="${esc(item.url)}${item.pdfPage?'#page='+item.pdfPage:''}" target="_blank" rel="noopener noreferrer">查看原文证据</a>${item.pdfPage?` <span>PDF 第${item.pdfPage}页</span>`:''}${item.checkedAt?`<small>核验日期：${esc(formatVerificationDate(item.checkedAt))}</small>`:''}</li>`).join('')}</ol></details>`:'';
-    const deadlineLabel=o.deadlineConflict?'截止日期有出入 · 请向主办方确认':o.deadline?(o.title.includes('早申')?'早申截止：':'报名截止：')+Opera.label(o.deadline)+countdown(Opera.day(o.deadline)):'报名截止日期暂未公布 · 请查看主办方公告';
+    const sources=o.evidence?.length?`<ol>${o.evidence.map(item=>`<li><p>${esc(item.excerpt)}</p><a href="${esc(item.url)}${item.pdfPage?'#page='+item.pdfPage:''}" target="_blank" rel="noopener noreferrer">读原文 ↗</a>${item.pdfPage?` <span>PDF 第${item.pdfPage}页</span>`:''}${item.checkedAt&&item.checkedAt!==o.verificationCheckedAt?`<small>查阅于 ${esc(formatVerificationDate(item.checkedAt))}</small>`:''}</li>`).join('')}</ol>`:'';
+    const session=Opera.catalog.get(o.id)?.session;
+    const deadlineLabel=o.deadlineConflict?'两份简章的截止日期不一致，请先联系主办方':o.deadline?(o.title.includes('早申')?'早申截止：':'报名截止：')+Opera.label(o.deadline)+countdown(Opera.day(o.deadline)):'报名截止日期暂未公布';
     const facts = [
       ['声部',o.voices?.length?o.voices.join('、'):'请查阅公告'],
-      ['年龄',o.ageLabel||(o.ageMin!=null&&o.ageMax!=null?o.ageMin+'–'+o.ageMax+' 岁':o.ageMin!=null?o.ageMin+' 岁起':o.ageMax!=null?'至 '+o.ageMax+' 岁':'请核对简章')],
-      ['报名费',o.feeLabel||(o.feeEur==null?'未核实':o.feeEur===0?'免费':'€'+o.feeEur)],
+      ['年龄',o.ageLabel||(o.ageMin!=null&&o.ageMax!=null?o.ageMin+'–'+o.ageMax+' 岁':o.ageMin!=null?o.ageMin+' 岁起':o.ageMax!=null?'至 '+o.ageMax+' 岁':'见报名简章')],
+      ['报名费',o.feeLabel||(o.feeEur==null?'见报名简章':o.feeEur===0?'免费':'€'+o.feeEur)],
       ...(o.event?[[o.eventLabel,zhDate(Opera.day(o.event))+(o.eventEnd&&Opera.day(o.eventEnd)!==Opera.day(o.event)?' 至 '+zhDate(Opera.day(o.eventEnd)):'')]]:[])
     ];
+    const brief=[o.feeLabel||(o.feeEur==null?'':o.feeEur===0?'免报名费':'报名费 €'+o.feeEur),o.ageLabel,o.voices?.length&&o.voices[0]!=='声部未注明'?o.voices.join('、'):''].filter(Boolean).join(' · ');
     const link=(url,caption)=>Opera.safeLink(url)?`<a class="card-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(caption)}</a>`:'';
     return `<article class="opportunity-card" id="record-${esc(o.school?'listing:'+o.school:o.id)}">
       <div class="card-top"><span class="badge">${esc(o.category)}</span>${Opera.saveButton(o.id)}</div>
@@ -638,8 +637,8 @@ function renderCalls(){
       <p class="deadline">${esc(deadlineLabel)}</p>
       <p class="card-meta">${esc(o.place)} · ${esc(o.source)}</p>
       ${o.warning?'<p class="notice-critical">'+esc(o.warning)+'</p>':''}
-      <p class="call-brief">${esc([o.feeLabel||(o.feeEur==null?'费用待核实':o.feeEur===0?'免报名费':'报名费 €'+o.feeEur),o.ageLabel,o.voices?.length&&o.voices[0]!=='声部未注明'?o.voices.join('、'):''].filter(Boolean).join(' · '))}</p>
-      ${contentUpdateNote}${verificationDateNote(o.verificationCheckedAt)}${verificationNote}
+      ${brief?'<p class="call-brief">'+esc(brief)+'</p>':''}
+      ${session?'<p class="card-meta">'+esc(session)+'</p>':''}
       <p class="opportunity-uncertainty" hidden></p>
       <details class="requirements"><summary>申请条件与材料</summary>
       ${o.originalTitle?`<p class="opportunity-original">${esc(o.originalTitle)}</p>`:''}
@@ -648,8 +647,13 @@ function renderCalls(){
       ${o.notes&&o.eligibility?'<p>'+esc(o.notes)+'</p>':''}
       <dl>${facts.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+esc(v)+'</dd></div>').join('')}</dl>
       ${Array.isArray(o.documents)?'<div class="action-row">'+o.documents.map(d=>link(d.url,d.label_zh)).join('')+'</div>':''}
-      </details>${evidencePanel}<div class="action-row">${link(o.url,'查看主办方公告')}${o.applicationUrl!==o.url?link(o.applicationUrl,'申请入口'):''}${link(o.officialPdfUrl,'下载官方简章 PDF')}${window.calendarLink?.(o.title,o.deadline,o.url,"card-link")||""}</div></article>`;
-  }).join(''):'<div class="empty">'+(callsFailed?'项目暂时无法读取，请重新加载。':'暂无已确认仍在报名的项目。')+'</div>';
+      </details>
+      <details class="opportunity-evidence"><summary>${sources?'公告原文':'公告出处'}</summary>
+        ${contentUpdateNote}${verificationDateNote(o.verificationCheckedAt)}
+        ${sources||link(o.url,o.source)}
+      </details>
+      <div class="action-row">${link(o.url,'查看主办方公告')}${o.applicationUrl!==o.url?link(o.applicationUrl,'申请入口'):''}${link(o.officialPdfUrl,'下载官方简章 PDF')}${window.calendarLink?.(o.title,o.deadline,o.url,"card-link",session)||""}</div></article>`;
+  }).join(''):'<div class="empty">'+(callsFailed?'项目暂时无法读取，请重新加载。':'目前没有开放报名的项目。')+'</div>';
   wireCallFilters(current);
   renderTiles();
 }
@@ -685,11 +689,11 @@ function wireCallFilters(records){
       cards[i].hidden=!match;
       const warning=cards[i].querySelector('.opportunity-uncertainty');
       warning.hidden=!missing.length;
-      warning.textContent=missing.length?'需另行核对'+missing.join('、')+'要求。':'';
+      warning.textContent=missing.length?'请查看简章中的'+missing.join('、')+'要求。':'';
       if(match)count++;
     });
     const tags=[voice?voices[voice]:'',intent.free?'免费':'',intent.age?intent.age.min+(intent.age.max!==intent.age.min?'–'+intent.age.max:'')+' 岁':''].filter(Boolean);
-    $('#callResult').textContent=!count&&intent.free?'未找到明确免报名费的项目。费用未核实的项目已排除。':count?['共 '+count+' 项',...tags].join(' · '):'没有符合条件的项目，请更换关键词或清除筛选。';
+    $('#callResult').textContent=!count&&intent.free?'没有找到注明免报名费的项目。':count?['共 '+count+' 项',...tags].join(' · '):'没找到合适的项目，试试清除筛选。';
   }
   form.addEventListener('input',filter);
   form.addEventListener('change',filter);
@@ -755,7 +759,7 @@ function stateLabel(state){
     '有窗口':'已公布报名日期','只有要求':'仅有申请条件','只有大纲':'仅有考试大纲',
     '非招生页':'非招生信息','读不到':'暂无法读取','可读':'页面可正常读取',
     '报名中':'开放报名','已截止':'报名已截止','未公布':'尚未公布',
-    '上期已截止':'上一期已截止','有日期':'已公布考试日期','待核实':'待核实',
+    '上期已截止':'上一期已截止','有日期':'已公布考试日期','待核实':'日期见官网','日期待核实':'日期见官网',
     '只有课程':'仅有课程介绍','有安排':'已公布考试安排','只有规则':'仅有注册规则',
     '有公告':'已发布招生公告','旧公告':'仅有往年公告'
   };
@@ -796,7 +800,7 @@ function consLine(c){
   if(zhDeadlines.length)return humanText(zhDeadlines[0]).slice(0,60);
   if(zhExamDates.length)return humanText(zhExamDates[0]).slice(0,60);
   if(zhRequirements.length)return humanText(zhRequirements[0]).slice(0,60);
-  return c.status==='ok'?'暂未找到本学年的具体日期，请查看院校官网公告。':'本次未能读取官网内容，可前往院校官网查看。';
+  return c.status==='ok'?'本学年的日期请看学校官网。':'官网暂时打不开，请稍后再试。';
 }
 function consCard(c){
   const zh=c.zh||{};
@@ -821,7 +825,7 @@ function consCard(c){
     zhExamDates.length?`<p><span class="zh-key">考试安排</span>${zhExamDates.map(v=>esc(humanText(v))).join('<br>')}</p>`:'',
     zhRequirements.length?`<p><span class="zh-key">申请条件</span>${zhRequirements.map(v=>esc(humanText(v))).join('<br>')}</p>`:'',
     zhNotes.length?`<p><span class="zh-key">补充说明</span>${zhNotes.map(v=>esc(humanText(v))).join('<br>')}</p>`:'',
-    hasHiddenHistory?`<p><span class="zh-key">历史信息</span>检测到往年招生摘录，已从当前信息区隐藏；请以院校官网最新公告为准。</p>`:''
+    hasHiddenHistory?`<p><span class="zh-key">历史信息</span>往年简章不在这里列出。</p>`:''
   ].filter(Boolean).join('');
   const origBlocks=[
     deadlines.length?`<span class="orig-key">官方页面摘录 · 报名期限</span>${deadlines.map(v=>esc(publicExcerpt(v))).join('<br>')}`:'',
@@ -841,10 +845,8 @@ function consCard(c){
      ${Opera.saveButton('school:'+c.number)}
      ${state==='报名中'&&Opera.safeLink(manualNotes[c.number]?.application_url)?'<a class="doc-link" target="_blank" rel="noopener noreferrer" href="'+esc(manualNotes[c.number].application_url)+'">官方报名表 ↗</a>':''}
      ${zhBlocks?`<div class="cons-zh">${zhBlocks}</div>`:''}
-     ${verificationDateNote(manualNotes[c.number]?.checked_at||c.last_verified_at)}
-     ${state==='报名中'?'<p><a href="#open-calls/'+encodeURIComponent('school:'+c.number)+'" class="doc-link">查看简章依据与日历</a></p>':''}
-     ${c.manual_checked_at&&Date.now()-Date.parse(c.manual_checked_at)>604800000?'<p class="opportunity-verified">上次核对已超过 7 天，请查阅本季公告。</p>':''}
-     ${origBlocks?`<details class="cons-orig-wrap"><summary>查看官方原文与页面摘录</summary><div class="cons-orig">${origBlocks}${staleMark(said)}</div></details>`:''}
+     ${state==='报名中'?'<p><a href="#open-calls/'+encodeURIComponent('school:'+c.number)+'" class="doc-link">报名详情与日历</a></p>':''}
+     ${origBlocks||manualNotes[c.number]?.checked_at||c.last_verified_at?`<details class="cons-orig-wrap"><summary>招生公告原文</summary><div class="cons-orig">${verificationDateNote(manualNotes[c.number]?.checked_at||c.last_verified_at)}${origBlocks}${staleMark(said)}</div></details>`:''}
      ${locals.length||docs.length?'<p class="cons-docs"><span class="docs-key">对应官方文件</span>':'<p class="cons-docs">'}
        ${locals.map((u,i)=>`<a class="doc-link doc-link--local" href="${esc(u)}" target="_blank" rel="noopener">站内文件 ${locals.length>1?i+1:''}</a>`).join('')}
        ${docs.map(d=>`<a class="doc-link" href="${esc(d)}" target="_blank" rel="noopener">${esc(fileLabel(d))}</a>`).join('')}
@@ -919,13 +921,13 @@ function renderAcademies(){
   const activeAcademies=opportunities.map(publishedOpportunity).filter(item=>item&&['young_artist','academy'].includes(item.type)&&(!academyDateOnly||item.deadline))
     .filter(item=>!academyQuery||normalizeSearch([item.title,item.place,item.summary].join(' ')).includes(normalizeSearch(academyQuery)));
   const institutionHtml=groups.map(g=>'<section class="cons-group"><div class="cons-group-head"><h3>'+esc(g.title)+'</h3><span>'+esc(g.hint)+' · '+g.items.length+' 个项目</span></div><div class="cons-list">'+g.items.map(consCard).join('')+'</div></section>').join('');
-  const academyHtml=activeAcademies.map(item=>'<article class="opportunity-card academy-opportunity-card"><div class="card-top"><span class="badge">歌剧研修</span><span class="deadline">'+(item.title.includes('早申')?'早申截止：':'报名截止：')+esc(item.deadline?Opera.label(item.deadline)+countdown(Opera.day(item.deadline)):'暂未公布')+'</span></div><h3>'+esc(item.title)+'</h3>'+Opera.saveButton(item.id)+(item.originalTitle?'<p class="opportunity-original">'+esc(item.originalTitle)+'</p>':'')+'<p>'+esc(humanText(item.eligibility))+'</p><p>'+esc(item.feeLabel||'费用待核实')+'</p><a class="card-link" href="#open-calls/'+encodeURIComponent(item.id)+'">查看完整要求与依据</a>'+verificationDateNote(item.verificationCheckedAt)+'<div class="card-meta"><span>'+esc(item.place)+'</span><span>'+esc(item.source)+'</span></div><a class="card-link" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">查看主办方公告</a>'+(item.applicationUrl!==item.url&&Opera.safeLink(item.applicationUrl)?'<a class="card-link" href="'+esc(item.applicationUrl)+'" target="_blank" rel="noopener noreferrer">查看申请材料</a>':'')+(Opera.safeLink(item.officialPdfUrl)?'<a class="card-link" href="'+esc(item.officialPdfUrl)+'" target="_blank" rel="noopener noreferrer">下载官方简章 PDF</a>':'')+'</article>').join('');
+  const academyHtml=activeAcademies.map(item=>'<article class="opportunity-card academy-opportunity-card"><div class="card-top"><span class="badge">歌剧研修</span><span class="deadline">'+(item.title.includes('早申')?'早申截止：':'报名截止：')+esc(item.deadline?Opera.label(item.deadline)+countdown(Opera.day(item.deadline)):'暂未公布')+'</span></div><h3>'+esc(item.title)+'</h3>'+Opera.saveButton(item.id)+(item.originalTitle?'<p class="opportunity-original">'+esc(item.originalTitle)+'</p>':'')+'<p>'+esc(humanText(item.eligibility))+'</p>'+(item.feeLabel?'<p>'+esc(item.feeLabel)+'</p>':'')+'<a class="card-link" href="#open-calls/'+encodeURIComponent(item.id)+'">报名条件与简章</a><div class="card-meta"><span>'+esc(item.place)+'</span><span>'+esc(item.source)+'</span></div><a class="card-link" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">查看主办方公告</a>'+(item.applicationUrl!==item.url&&Opera.safeLink(item.applicationUrl)?'<a class="card-link" href="'+esc(item.applicationUrl)+'" target="_blank" rel="noopener noreferrer">查看申请材料</a>':'')+(Opera.safeLink(item.officialPdfUrl)?'<a class="card-link" href="'+esc(item.officialPdfUrl)+'" target="_blank" rel="noopener noreferrer">下载官方简章 PDF</a>':'')+'</article>').join('');
   wrap.innerHTML=(academyHtml?'<section class="cons-group"><div class="cons-group-head"><h3>近期研修项目</h3><span>'+activeAcademies.length+' 个</span></div><div class="opportunity-list">'+academyHtml+'</div></section>':'')+institutionHtml;
   const total=programs.filter(c=>c.institution_type==='opera_academy').length+activeAcademies.length;
   const count=$('#academyCount');
-  if(count)count.textContent=total+' 个已核验项目';
+  if(count)count.textContent=total+' 个项目';
   const emptyBox=$('#academyEmpty');
-  if(emptyBox)emptyBox.innerHTML=(filtered.length||activeAcademies.length)?'':'<div class="empty">目前还没有可展示的已核验项目。我们会持续跟踪歌剧院与专业机构的官方公告；已发布的培养机会也会同步出现在“招募与比赛”中。</div>';
+  if(emptyBox)emptyBox.innerHTML=(filtered.length||activeAcademies.length)?'':'<div class="empty">目前没有符合条件的培训项目。</div>';
   renderTiles();
 }
 

@@ -29,7 +29,7 @@
 .master-fact{display:grid;grid-template-columns:5em 1fr;gap:6px;font-size:.965rem}
 .master-fact dt{color:var(--ink-soft)}
 .master-fact dd{margin:0}
-.master-evidence summary{font-weight:600;color:var(--brand);padding:9px 0}
+.master-evidence summary,.course-overview summary{font-weight:600;color:var(--brand);padding:9px 0}
 .master-evidence p{margin:8px 0}
 .master-poster{margin:0}
 .master-poster img{max-height:300px;object-fit:contain}

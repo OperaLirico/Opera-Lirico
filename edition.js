@@ -54,7 +54,7 @@ window.Opera = (() => {
       const id = b.dataset.bookmark;
       const active = saved.has(id);
       b.setAttribute('aria-pressed',String(active));
-      b.setAttribute('aria-label',(active?'移出清单，':'加入清单，') + (catalog.get(id)?.title || '项目'));
+      b.setAttribute('aria-label',(active?'移出清单，':'加入清单，') + entryName(catalog.get(id)));
       b.title = active ? '移出清单' : '加入申请清单';
       if (b.lastElementChild?.tagName === 'SPAN') b.lastElementChild.textContent = active?'已收藏':'加入清单';
     });
@@ -134,20 +134,53 @@ window.Opera = (() => {
     const time = raw.includes('T') ? ' ' + new Intl.DateTimeFormat('zh-CN',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(raw)) : '';
     return y+' 年 '+Number(m)+' 月 '+Number(d)+' 日'+time;
   }
+  // Keep the advertised term separate from the application deadline. Don't
+  // turn a publication estimate or a registration date into a class date.
+  function dateRange(start,end) {
+    const first=day(start||''), last=day(end||'');
+    if(!validDate(first))return '';
+    const [y,m,d]=first.split('-').map(Number);
+    let text=y+'年'+m+'月'+d+'日';
+    if(!validDate(last)||first>=last)return text;
+    const [ey,em,ed]=last.split('-').map(Number);
+    return text+'—'+(ey!==y?ey+'年':'')+(ey!==y||em!==m?em+'月':'')+ed+'日';
+  }
+  function courseDates(x) {
+    const dates=dateRange(x.start_at,x.end_at);
+    if(dates)return dates;
+    return String(x.date_label_zh||'').split(/[；;（(]/)[0].trim();
+  }
+  function sessionOf(r) {
+    if(r.type==='master'){
+      if(!r.courseDates||/学年$/.test(r.courseDates))return r.courseDates||'';
+      return '课程日期 '+r.courseDates;
+    }
+    const dates=dateRange(r.event,r.eventEnd);
+    if(dates)return (r.eventLabel||'活动日期')+' '+dates;
+    const schoolYear=r.originalTitle?.match(/\banno accademico\s+(\d{4}[/–-]\d{2,4})/i);
+    if(schoolYear)return schoolYear[1]+' 学年';
+    const term=r.school&&r.eligibility?.match(/\d{4}\s*[–—-]\s*\d{4}\s*(?:学年|[一二三四五六]年制课程)/);
+    return term?term[0]:'';
+  }
+  function entryName(r) {
+    return r?[r.title,r.session].filter(Boolean).join(' · '):'项目';
+  }
   function add(record) {
     const group=record.kind==='歌剧院培训'?'培训':categories[record.type]||record.kind;
-    const search=canon([record.title,record.originalTitle,record.teacher,record.place,translated(record.place),record.summary,record.source,record.voices?.join(" "),record.kind,group,['opera_role','choir'].includes(record.type)?'试镜 audition audizione casting':''].join(' '));
-    catalog.set(record.id,{...record,group,search,url:safeLink(record.url)});
+    const session=sessionOf(record);
+    const search=canon([record.title,record.originalTitle,record.teacher,record.place,translated(record.place),record.summary,record.source,record.voices?.join(" "),record.kind,group,session,record.repertoire,['opera_role','choir'].includes(record.type)?'试镜 audition audizione casting':''].join(' '));
+    catalog.set(record.id,{...record,group,session,search,url:safeLink(record.url)});
     return record.id;
   }
   function saveButton(id, compact=false) {
-    const title = catalog.get(id)?.title;
-    if (!title) return '';
+    if (!catalog.get(id)?.title) return '';
+    const title = entryName(catalog.get(id));
     const active = saved.has(id);
     return '<button type="button" class="bookmark'+(compact?' compact':'')+'" data-bookmark="'+esc(id)+'" aria-label="'+esc((active?'移出清单，':'加入清单，')+title)+'" aria-pressed="'+active+'" title="'+(active?'移出清单':'加入申请清单')+'">'+marker+(compact?'':'<span>'+(active?'已收藏':'加入清单')+'</span>')+'</button>';
   }
   function course(x, state) {
     return add({id:'course:'+x.id, title:auditionText(x.title_zh||x.title), kind:'大师班',type:'master',originalTitle:x.title,teacher:x.teacher,verificationCheckedAt:x.last_verified_at||x.checked_at,feeLabel:x.fee_label_zh,summary:x.description_zh,source:x.source_name,url:x.source_url,
+      courseDates:courseDates(x),repertoire:x.focus_zh?.includes('《')?x.focus_zh:'',
       path:'masterclasses.html?id='+encodeURIComponent(x.id)+'#masterList', place:x.location,
       deadline:x.application_deadline_at||x.application_deadline_date||'',state});
   }
@@ -156,6 +189,23 @@ window.Opera = (() => {
   let month = day().slice(0,7), selected = '', more = false, group = '';
   function resetBoard(){
     selected='';group='';more=false;$('#query').value='';diary();
+  }
+  function dayHeading(date) {
+    const weekday='日一二三四五六'[new Date(date).getUTCDay()];
+    return dateRange(date)+' 周'+weekday;
+  }
+  function renderDay(entries) {
+    const details=$('#dayDetails');
+    details.hidden=!selected;
+    if(!selected){details.replaceChildren();return;}
+    details.innerHTML='<div class="day-heading"><h3>'+dayHeading(selected)+'</h3><span>报名截止</span></div>'+
+      entries.map(e=>{
+        const time=e.deadline.includes('T')?label(e.deadline).slice(-5)+' 截止':'';
+        const context=[time,e.session].filter(Boolean).join(' · ');
+        return '<a href="'+esc(e.path)+'"><strong>'+esc(e.title)+'</strong>'+
+          (context?'<span>'+esc(context)+'</span>':'')+
+          (e.repertoire?'<small>'+esc(e.repertoire)+'</small>':'')+'</a>';
+      }).join('');
   }
   function diary() {
     if (!$('#diary')) return;
@@ -166,10 +216,9 @@ window.Opera = (() => {
       issue.dateTime=day();
       issue.textContent=new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Rome'}).format(new Date());
       const timed=all.filter(ready).length,preview=all.filter(r=>r.state==='preview').length;
-      const unknown=all.length-timed-preview;
-      $('#issueSummary').textContent=all.length?[
-        timed+' 项有报名期限',preview?preview+' 门课程预告':'',unknown?unknown+' 项日期待核实':''
-      ].filter(Boolean).join('，'):'目前暂无可列出的报名安排。';
+      $('#issueSummary').textContent=[
+        timed?timed+' 项正在报名':'',preview?preview+' 门大师班预告':''
+      ].filter(Boolean).join('，')||'近期试镜、比赛和大师班';
       const flags=all.filter(r=>r.warning||r.deadlineConflict);
       $('#errata').hidden=!flags.length;
       $('#correctionList').innerHTML=flags.map(r=>'<a href="'+esc(r.path)+'">'+esc(r.title)+' ↗</a><p>'+esc(r.warning||r.notes||'截止日期有出入，请向主办方确认。')+'</p>').join('');
@@ -185,29 +234,32 @@ window.Opera = (() => {
     const matches=all.filter(e=>(!group||group===e.group)&&query.split(/\s+/).every(t=>e.search.includes(t)));
     const entries = matches.filter(ready);
     const summary=$('#filterSummary');
+    if(selected&&!entries.some(e=>day(e.deadline)===selected))selected='';
+    if(issue)issue.hidden=!!selected;
     summary.hidden=!query&&!group&&!selected;
     const shown = selected ? entries.filter(e => day(e.deadline) === selected) : matches;
-    summary.textContent=[query?'“'+$('#query').value.trim()+'”':'',group,shown.length+' 项'].filter(Boolean).join(' · ');
+    summary.textContent=[selected?dayHeading(selected):'',query?'“'+$('#query').value.trim()+'”':'',group,shown.length+' 项'].filter(Boolean).join(' · ');
+    renderDay(shown);
     const toggle = $('#showMore');
     toggle.hidden = !selected && matches.length <= 5 && !query && !group;
-    toggle.textContent = selected ? '返回近期' : query||group?'清除筛选':more ? '收起' : '查看全部';
-    $('#nextTitle').textContent = selected ? Number(selected.slice(5,7))+' 月 '+Number(selected.slice(-2))+' 日' : query?'搜索结果':group||more?'近期机会':'近期截止';
-    $('#nextList').innerHTML = shown.length ? shown.slice(0,more||query||group ? undefined : 5).map(e => {
+    toggle.textContent = selected ? '返回列表' : query||group?'清除筛选':more ? '收起' : '查看全部';
+    $('#nextTitle').textContent = selected ? '当日截止' : query?'搜索结果':group||more?'近期报名':'近期截止';
+    $('#nextList').innerHTML = shown.length ? shown.slice(0,selected||more||query||group ? undefined : 5).map(e => {
       const [year,m,d] = day(e.deadline).split('-');
-      const place = (e.place||'').replace(/,?\s*(Italia|Italy)$/i,'').trim();
+      const place = (e.place||'').replace(/\s*[,·]?\s*(Italia|Italy)$/i,'').trim().replace(/^Online$/i,'线上');
       const when = ready(e) ? '<time datetime="'+esc(e.deadline)+'" aria-label="截止于'+esc(label(e.deadline))+'"><b>'+d+'</b><span>'+Number(m)+' 月</span><small>'+year+'</small></time>' :
-        '<span class="agenda-state">'+(e.deadlineConflict?'待确认':rank(e)===3?'已截止':rank(e)===2?'预告中':'待公布')+'</span>';
+        '<span class="agenda-state">'+(e.deadlineConflict?'注意':e.state==='preview'?'预告':'未定')+'</span>';
       const city=Object.entries(cities).sort(([a],[b])=>place.indexOf(a)-place.indexOf(b)).find(([name])=>!['Italia','Italy'].includes(name)&&place.includes(name));
       const where=city?city[1]+' '+city[0]:place;
       const clock=ready(e)&&e.deadline.includes('T')?label(e.deadline).slice(-5)+' 截止':'';
-      const fee=(e.type==='master'&&e.feeLabel?.startsWith('正式学员')?e.feeLabel.split('（')[0]:e.feeLabel)||(e.feeEur==null?'':e.feeEur===0?'免报名费':'€'+e.feeEur);
-      const stale=e.verificationCheckedAt&&Date.now()-Date.parse(e.verificationCheckedAt)>604800000;
-      const checked=e.verificationCheckedAt?'核对 '+day(e.verificationCheckedAt).replaceAll('-','.'):'';
+      const courseFee=(e.feeLabel||'').replace(/^(正式学员|报名费|学费)[：\s]*/,'$1 ').split(/[（；]/)[0];
+      const fee=e.type==='master'?(/尚未公布|待公布/.test(courseFee)?'':courseFee):(e.feeLabel||(e.feeEur==null?'':e.feeEur===0?'免报名费':'€'+e.feeEur));
       const metadata=[where,clock,fee].filter(Boolean).map(t=>'<span>'+esc(t)+'</span>').join('');
 
       return '<div class="agenda-row"><a href="'+esc(e.path)+'">'+when+
-        '<div class="agenda-copy"><div class="byline"><span>'+esc(e.group)+'</span><span class="'+(stale?'review-late':'')+'">'+esc(checked)+(stale?' · 待复核':'')+'</span></div>'+
-        '<h3>'+esc(e.title)+'</h3><div class="row-facts">'+metadata+(e.warning?'<strong>简章有出入</strong>':'')+'</div></div></a>'+saveButton(e.id,true)+'</div>';
+        '<div class="agenda-copy"><div class="byline"><span>'+esc(e.group)+'</span>'+(e.session?'<span>'+esc(e.session)+'</span>':'')+'</div>'+
+        '<h3>'+esc(e.title)+'</h3>'+(e.repertoire?'<p class="row-works">'+esc(e.repertoire)+'</p>':'')+
+        '<div class="row-facts">'+metadata+(e.deadlineConflict?'<strong>简章中的截止日期不一致</strong>':e.warning?'<strong>请看简章说明</strong>':'')+'</div></div></a>'+saveButton(e.id,true)+'</div>';
     }).join(''):'<p class="quiet">没有找到符合条件的项目。<button class="plain" id="clearBoard" type="button">清除筛选</button></p>';
     $('#clearBoard')?.addEventListener('click',resetBoard);
     const [year,num] = month.split('-').map(Number);
@@ -217,15 +269,20 @@ window.Opera = (() => {
     let html = [...'一二三四五六日'].map(w=>'<span class="weekday">'+w+'</span>').join('') + '<span></span>'.repeat(start);
     for(let i=1;i<=days;i++) {
       const date = month+'-'+String(i).padStart(2,'0');
-      const count = entries.filter(e=>day(e.deadline)===date).length;
+      const daily = entries.filter(e=>day(e.deadline)===date);
+      const count = daily.length;
       const attr = date===day()?' aria-current="date"':'';
-      html += count ? '<button type="button" data-day="'+date+'" aria-pressed="'+(date===selected)+'" aria-label="'+label(date)+'，'+count+' 个项目截止"'+attr+'>'+i+'</button>' : '<span'+attr+'>'+i+'</span>';
+      html += count ? '<button type="button" data-day="'+date+'" aria-controls="dayDetails" aria-pressed="'+(date===selected)+'" aria-label="'+dayHeading(date)+'，'+count+' 个项目截止" title="'+esc(daily.map(entryName).join('\n'))+'"'+attr+'>'+i+'</button>' : '<span'+attr+'>'+i+'</span>';
     }
     $('#dates').innerHTML = html;
     const status=$('#monthStatus');
     status.hidden=entries.some(e=>day(e.deadline).startsWith(month));
     const next=entries.find(e=>day(e.deadline).slice(0,7)>month);
-    status.innerHTML=status.hidden?'':'本月没有匹配的截止日。'+(next?'<button type="button" class="plain" data-next-month="'+day(next.deadline).slice(0,7)+'">跳至下一期</button>':'');
+    status.textContent=status.hidden?'':query||group?'本月没有符合条件的截止日。':'这个月没有报名截止日。';
+    if(!status.hidden&&next){
+      const [y,m]=day(next.deadline).split('-');
+      status.insertAdjacentHTML('beforeend','<button type="button" class="plain" data-next-month="'+y+'-'+m+'">查看 '+y+'年'+Number(m)+'月</button>');
+    }
     $('#thisMonth').disabled=month===day().slice(0,7)&&!selected;
   }
   function changeMonth(delta) {
@@ -252,7 +309,8 @@ window.Opera = (() => {
   $('#thisMonth')?.addEventListener('click',()=>changeMonth(0));
   $('#showMore')?.addEventListener('click',()=>{
     if(!selected&&(group||$('#query').value)){resetBoard();return;}
-    more=selected?false:!more;selected='';diary();
+    if(!selected)more=!more;
+    selected='';diary();
   });
   $('#query')?.addEventListener('input',()=>{selected='';more=false;diary();});
   $('#agendaTabs')?.addEventListener('click',e=>{
@@ -262,16 +320,16 @@ window.Opera = (() => {
   $('#dates')?.addEventListener('click',e=>{
     const value = e.target.dataset.day;
     if(!value) return;
-    selected = selected===value?'':value; more = !!selected; diary();
-    if(innerWidth<850){$('#nextTitle').focus({preventScroll:true});$('#diary').scrollIntoView({block:'start'});}
-    else $('#dates [data-day="'+value+'"]')?.focus({preventScroll:true});
+    selected = selected===value?'':value; diary();
+    $('#dates [data-day="'+value+'"]')?.focus({preventScroll:true});
+    if(innerWidth<850)$('#calendar').scrollIntoView({block:'start',behavior:'instant'});
   });
   function statusOf(record) {
-    if(!record) return '未在当前列表中找到，请重新核对公告';
+    if(!record) return '当前列表里没有这个项目，请查看主办方公告';
     if(record.state==='closed'||(record.deadline&&!upcoming(record.deadline))) return '报名已截止';
     if(record.deadlineConflict)return '截止日期有出入，请向主办方确认';
-    if(record.state==='preview') return '预告中';
-    return record.deadline ? '截止于 '+label(record.deadline) : '报名安排请查阅公告';
+    if(record.state==='preview') return '课程预告';
+    return record.deadline ? '报名截止 '+label(record.deadline) : '报名时间见简章';
   }
   function renderPlans() {
     const root = $('#planList');
@@ -283,7 +341,8 @@ window.Opera = (() => {
       const r = catalog.get(id);
       const title = r?.title || item.title;
       return '<article class="application" data-entry="'+esc(id)+'"><div><p class="quiet">'+esc(statusOf(r))+'</p><h3>'+(r?'<a href="'+esc(r.path)+'">'+esc(title)+'</a>':esc(title))+'</h3>'+
-      '<div class="app-actions">'+(r?.url?'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">官方公告</a>':'')+(ready(r)?window.calendarLink(title,r.deadline,r.url,''): '')+
+      (r?.session?'<p class="plan-session">'+esc(r.session)+'</p>':'')+
+      '<div class="app-actions">'+(r?.url?'<a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">主办方公告</a>':'')+(ready(r)?window.calendarLink(title,r.deadline,r.url,'',r.session): '')+
       '<button class="plain" type="button" data-remove>移除</button></div></div>'+
       '<div><label class="progress-label">进度<select data-stage aria-label="'+esc(title)+'的申请进度">'+stages.map(s=>'<option'+(item.stage===s?' selected':'')+'>'+s+'</option>').join('')+'</select></label>'+
       '<fieldset><legend>准备事项 · <span>'+tasks.filter((_,i)=>item.checks.includes(i)).length+'</span> / '+tasks.length+'</legend>'+
@@ -307,7 +366,7 @@ window.Opera = (() => {
   $('#exportPlan')?.addEventListener('click',()=>{
     const report = [...saved].map(([id,item])=>{
       const r = catalog.get(id);
-      return [r?.title||item.title,item.stage+' · '+statusOf(r),r?.url||'',...tasks.map((t,i)=>(item.checks.includes(i)?'[x] ':'[ ] ')+t)].join('\n');
+      return [r?entryName(r):item.title,item.stage+' · '+statusOf(r),r?.url||'',...tasks.map((t,i)=>(item.checks.includes(i)?'[x] ':'[ ] ')+t)].join('\n');
     }).join('\n\n');
     const link=document.createElement('a');
     link.download='OperaLab-'+day()+'.txt';
@@ -330,7 +389,7 @@ window.Opera = (() => {
       if((item.checks.length||item.stage!==stages[0])&&!confirm('移除这个项目会清除已保存的申请进度。确定移除吗？')) return;
       saved.delete(id);persist('已移出申请清单');
     } else if(catalog.has(id)) {
-      saved.set(id,{title:catalog.get(id).title,stage:stages[0],checks:[]});persist('已加入申请清单');
+      saved.set(id,{title:entryName(catalog.get(id)),stage:stages[0],checks:[]});persist('已加入申请清单');
     }
     renderPlans();
   });
@@ -340,5 +399,5 @@ window.Opera = (() => {
   window.addEventListener('storage',e=>{if(!memory&&(e.key===key||!e.key)){saved=read();sync();renderPlans();}});
   window.addEventListener('pageshow',()=>{if(!memory)saved=read();sync();renderPlans();});
   sync();
-  return {trusted,validDate,auditionText,add,course,saveButton,day,upcoming,label,diary,renderPlans,safeLink,get,catalog,importBookmarks,translated};
+  return {trusted,validDate,auditionText,add,course,courseDates,saveButton,day,upcoming,label,diary,renderPlans,safeLink,get,catalog,importBookmarks,translated};
 })();
