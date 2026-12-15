@@ -7,6 +7,7 @@ that a region or the Italian opportunity ecosystem is completely covered.
 from __future__ import annotations
 
 import argparse
+import discovery_queue
 import json
 from collections import Counter
 from datetime import datetime
@@ -47,6 +48,43 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
     successful_domains = {x.get("source_domain") for x in successful}
     read_urls = {x.get("url") for x in successful if x.get("url")}
     candidate_urls = {x.get("url") for x in endpoint_items if x.get("url")}
+    year = datetime.now(ZoneInfo("Europe/Rome")).year
+    _, _, queue_counts = discovery_queue.partition([x for x in endpoint_items if x.get("url")], page_reviews, year)
+    with_details = {x.get("source_domain") for x in successful
+                    if x.get("url") in candidate_urls and not x.get("monitor_only")}
+    watch_path = page_reviews_path.with_name("italy_catalog_watch.json") if page_reviews_path else None
+    watch = read_json(watch_path) if watch_path and watch_path.exists() else {}
+    watch_checks = watch.get("checks",{})
+    watch_rows = []
+    for row in watch.get("records",[]):
+        watch_rows.append({**row, "evidence":[
+            {"url":u, "error":watch_checks[u].get("error"),
+             "scan":watch_checks[u].get("scan",False), "dates":watch_checks[u].get("signals",{}).get("deadlines",[]),
+             "fees":watch_checks[u].get("signals",{}).get("fees",[])}
+            for u in row.get("urls",[]) if u in watch_checks]})
+    last_run = (page_reviews_doc.get("runs") or [{}])[0]
+    published_dates = {}
+    if page_reviews_path:
+        for name in ("opportunities.json","masterclasses.json"):
+            catalog=page_reviews_path.with_name(name)
+            if not catalog.exists():
+                continue
+            for record in read_json(catalog).get("items",[]):
+                date = record.get("application_deadline_at") or record.get("application_deadline_date")
+                if date and record.get("publication_status")=="published" and record.get("review_status")=="verified":
+                    for url in (record.get("source_url"),record.get("official_pdf_url")):
+                        if url:
+                            published_dates.setdefault(url,set()).add(date[:10])
+    def scan_check(row):
+        expected = published_dates.get(row.get("url"))
+        found = set(row.get("application_deadline_candidates",[]))
+        if not expected or not found:
+            return "待核对"
+        return "与收录日期相符" if found==expected else "与收录日期有出入"
+    scan_rows = [x for x in successful if x.get("extraction_status","").startswith("pdf_ocr")
+                 or x.get("extraction_status")=="pdf_no_text_requires_ocr"]
+    scan_to_review = [x for x in scan_rows if x.get("classification")=="potential_vocal_opportunity"
+                      or discovery_queue.VOCAL.search(x.get("url",""))]
     leads = leads_doc.get("items", leads_doc.get("leads", [])) if isinstance(leads_doc, dict) else leads_doc
     if not isinstance(leads, list):
         raise ValueError("discovery leads must be a JSON list in the items field")
@@ -119,6 +157,13 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
             "of Italian organizations; located leads are not verified opportunities; "
             "unverified location does not mean the lead is irrelevant."
         ),
+        "watch": {"generated_at":watch.get("generated_at"),"records":watch_rows},
+        "queue": {"pending":queue_counts, "last_batch":{k:last_run.get(k,0) for k in (
+            "pages_checked","pages_read","new_reads","directory_reads","access_limited","fetch_errors")},
+            "errors":last_run.get("errors",[])[:15],
+            "scans":[{"url":x.get("url",""), "domain":x.get("source_domain",""),
+                      "ocr":x.get("extraction_status")=="pdf_ocr_pending","comparison":scan_check(x),
+                      "dates":x.get("application_deadline_candidates",[])} for x in scan_to_review[:25]]},
         "national_summary": {
             "regions_tracked": len(REGIONS),
             "regions_with_mur_seed": sum(row["mur_institution_seeds"] > 0 for row in region_rows),
@@ -150,6 +195,9 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
             "official_rss_feeds_found": sum(len(row.get("rss_feeds", [])) for row in endpoint_sources),
             "official_candidate_pages": len(endpoint_items),
             "monitored_domains_read": len(monitored & successful_domains),
+            "monitored_domains_with_details": len(monitored & with_details),
+            "directory_only_domains": sorted((monitored & successful_domains) - with_details),
+            "ocr_pending_review": len(scan_to_review),
             "monitored_domains_without_reads": sorted(monitored - successful_domains),
             "candidate_urls_read": len(candidate_urls & read_urls),
             "candidate_urls_pending": len(candidate_urls - read_urls),

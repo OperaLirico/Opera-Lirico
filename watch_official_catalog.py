@@ -1,0 +1,197 @@
+"""Re-read first-party evidence for live listings without rewriting curated facts."""
+from __future__ import annotations
+
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
+import calendar
+import hashlib
+import json
+from pathlib import Path
+import re
+from urllib.parse import urlsplit
+from zoneinfo import ZoneInfo
+
+from discover_italian_vocal_web import ITALIAN_MONTHS
+from extract_official_opportunity_pages import age_hours, fetch_domain, page_text, classify_date_mentions, clean_text
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / "data"
+OUTPUT = DATA / "italy_catalog_watch.json"
+ROME = ZoneInfo("Europe/Rome")
+CANCEL = re.compile(r"\b(?:audizione annullata|audizioni annullate|concorso annullato|bando revocato|masterclass annullata|evento annullato|(?:event|competition|audition|masterclass) (?:has been |is )?cancell?ed)\b", re.I)
+EXTEND = re.compile(r"prorog[ah]|scadenza (?:posticipata|modificata)|deadline (?:has been |is )?extended|new application deadline|riapertura (?:delle )?(?:iscrizioni|ammissioni)", re.I)
+FEE = re.compile(r"(?:quota (?:di |d[’'])?(?:iscrizione|partecipazione)|tassa (?:di |d[’'])?iscrizione|registration fee|application fee|entry fee|iscrizione)\b.{0,55}?(?:€|eur(?:o)?\.?)\s*(\d{1,4}(?:[.,]\d{2})?)(?!\d)", re.I)
+ERROR = "未读到有效原文"
+SCAN = "扫描件需核对"
+MISMATCH = "截止日期与原文不一致"
+CHANGED = "报名费用有变化"
+CANCELLED = "原文出现取消或撤销通知"
+EXTENDED = "原文出现延期或重开通知"
+CONFLICT = "官方材料日期冲突"
+HARD = {MISMATCH, CHANGED, CANCELLED, EXTENDED, CONFLICT, "报名费用与原文有出入"}
+
+
+def host(url):
+    return (urlsplit(url).hostname or "").lower().removeprefix("www.")
+
+
+def target_urls(record):
+    # Only use the organization's official published evidence. Do not follow application forms.
+    urls = [record.get(k) for k in ("source_url", "announcement_url", "official_pdf_url")]
+    if record.get("deadline_conflict"):
+        urls.extend(x["url"] for x in record["evidence"] if host(x["url"])==host(record["source_url"]))
+    return list(dict.fromkeys(u for u in urls if u and u.startswith("https://") and host(u)))
+
+
+def normalize_dates(text):
+    # This normalization is for review signals only. It never writes application dates.
+    months = dict(zip(calendar.month_name[1:], ITALIAN_MONTHS))
+    names = "|".join(months)
+    text = re.sub(rf"\b({names})\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+(20\d{{2}})\b",
+                  lambda m: f"{m[2]} {months[m[1].title()]} {m[3]}", text, flags=re.I)
+    text = re.sub(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({names}),?\s+(20\d{{2}})\b",
+                  lambda m: f"{m[1]} {months[m[2].title()]} {m[3]}", text, flags=re.I)
+    text = re.sub(r"\btermine (?:per le )?iscrizioni\b","scadenza",text,flags=re.I)
+    return re.sub(r"\b(?:video (?:audition|submission)|applications? (?:must be )?(?:received|submitted)) by\b",
+                  "apply by", text, flags=re.I)
+
+
+def signals(text):
+    text = normalize_dates(clean_text(text))
+    dates = sorted({m["date"] for m in classify_date_mentions(text) if m["role"] == "application_deadline"})
+    fee_tokens = FEE.findall(text)
+    fee_tokens += re.findall(r"(?:ricevuta di bonifico bancario di|receipt of a) (?:Euro?|€)\s*(\d{1,4}(?:[.,]\d{2})?)",text,re.I)
+    fees = sorted({float(f.replace(",", ".")) for f in fee_tokens})
+    return {"deadlines": dates[-10:], "fees": fees[:10], "cancelled": bool(CANCEL.search(text)),
+            "extension": bool(EXTEND.search(text))}
+
+
+def inspect_response(url, fetched, previous, now):
+    robot, status, response = fetched
+    stamp = now.isoformat(timespec="seconds")
+    result = {**previous, "last_seen_at": stamp, "url": url}
+    if not response:
+        return dict(result, error="robots:" + status if robot is None else "robots:blocked")
+    body, code, content_type, final_url, error = response
+    if code != 200 or not body:
+        return dict(result, error="HTTP " + str(code) if code not in (0, 200) else "unavailable")
+    if host(final_url) != host(url) or (urlsplit(url).path.strip("/") and not urlsplit(final_url).path.strip("/")):
+        return dict(result, error="redirect")
+    digest = hashlib.sha256(body).hexdigest()
+    if digest == previous.get("digest") and previous.get("signals") and not previous.get("scan"):
+        result.pop("error", None)
+        return dict(result, last_success=stamp)
+    try:
+        page, kind = page_text(body, content_type, final_url)
+        text = clean_text(page.get("title","") + " " + page["text"])
+        if len(text) < 70 or re.search("just a moment|access denied|verify you are human", text[:180], re.I):
+            return dict(result, error="empty or unreadable")
+        facts = signals(text)
+    except Exception as exc:
+        return dict(result, error=type(exc).__name__)
+    scan = kind.startswith("pdf_ocr")
+    before = previous.get("signals", {})
+    if before and facts != before:
+        result["previous_signals"] = before
+        result["changed_at"] = stamp
+    result.pop("error", None)
+    return dict(result, last_success=stamp, signals=facts, scan=scan, digest=digest)
+
+
+def evaluate(record, checks):
+    issues = set()
+    when = (record.get("application_deadline_at") or record.get("application_deadline_date") or "")[:10]
+    if record.get("deadline_conflict"):
+        issues.add(CONFLICT)
+    observed = [set(x["signals"]["deadlines"]) for x in checks if x.get("signals",{}).get("deadlines") and not x.get("scan")]
+    if len(observed)>1 and all(len(x)==1 for x in observed) and not set.intersection(*observed):
+        issues.add(CONFLICT)
+    for check in checks:
+        if check.get("error"):
+            issues.add(ERROR)
+        facts = check.get("signals", {})
+        if check.get("scan"):
+            issues.add(SCAN)
+            if facts.get("deadlines") and when and when not in facts["deadlines"]:
+                issues.add("扫描件日期与收录日期不一致")
+            elif when and when in facts.get("deadlines",[]):
+                issues.add("扫描件日期与收录日期相符")
+            if facts.get("cancelled") or facts.get("extension"):
+                issues.add("扫描件疑似改期或取消")
+
+            continue
+        if facts.get("cancelled"):
+            issues.add(CANCELLED)
+        dates = facts.get("deadlines", [])
+        if facts.get("extension") and (not when or when not in dates):
+            issues.add(EXTENDED)
+        if when and len(dates) == 1 and when not in dates and not record.get("deadline_conflict"):
+            issues.add(MISMATCH)
+        fees = facts.get("fees", [])
+        old = check.get("previous_signals", {})
+        if fees and old.get("fees") and fees != old["fees"] and check.get("changed_at","") > (record.get("last_verified_at") or ""):
+            issues.add(CHANGED)
+        if len(fees)==1 and record.get("fee_eur") is not None and fees[0] != record["fee_eur"]:
+            issues.add("报名费用与原文有出入")
+    return sorted(issues)
+
+
+def run(data=DATA, now=None, limit=48):
+    now = now or datetime.now(ROME)
+    path = data / OUTPUT.name
+    prev = json.loads(path.read_text(encoding="utf-8")).get("checks",{}) if path.exists() else {}
+    import extract_official_opportunity_pages as extractor
+    import time
+    extractor.OCR_END = time.monotonic() + 100
+    records = []
+    due = {}
+    for catalog in ("opportunities","masterclasses"):
+        for record in json.loads((data / (catalog + ".json")).read_text(encoding="utf-8"))["items"]:
+            if (record.get("publication_status"), record.get("review_status"), record.get("publisher_status")) != ("published","verified","official"):
+                continue
+            cutoff = record.get("application_deadline_at") or record.get("application_deadline_date")
+            days = (datetime.fromisoformat(cutoff).date() - now.date()).days if cutoff else 999
+            if days < 0:
+                continue
+            urls = target_urls(record)
+            records.append((record, days, urls))
+            for url in urls:
+                prior = prev.get(url,{})
+                interval = 6 if days <= 7 else 20 if days <= 30 else 48
+                if prior.get("error") in {"robots:blocked","robots:http_403","HTTP 403","HTTP 404"}:
+                    interval = 72
+                age = age_hours(prior, now)
+                if age >= interval:
+                    due[url] = min(due.get(url, (1000,0)), (days, -age))
+    groups = {}
+    for url in sorted(due, key=due.get)[:limit]:
+        groups.setdefault(host(url), []).append({"url":url})
+    checks = {url:prev[url] for _,_,urls in records for url in urls if url in prev}
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for fetched in pool.map(fetch_domain, groups.values()):
+            for url, response in fetched.items():
+                checks[url] = inspect_response(url, response, checks.get(url,{}), now)
+    summary = []
+    for record, days, urls in records:
+        evidence = [checks[u] for u in urls if u in checks]
+        issues = evaluate(record, evidence)
+        if len(evidence)<len(urls) or not evidence:
+            issues.append("等待复查")
+        ok = [e for e in evidence if not e.get("error") and not e.get("scan")]
+        if ok and ERROR in issues:
+            issues[issues.index(ERROR)] = "部分来源暂时无法访问"
+        summary.append({"id":record["id"], "name":record.get("title_zh") or record["title"], "urgent":days<=7,
+                        "urls":urls, "issues":issues, "hold":bool(HARD.intersection(issues)),
+                        "readable":len(ok), "last_success":max((e["last_success"] for e in ok), default=None)})
+    report = {"generated_at": now.isoformat(timespec="seconds"),"requests":sum(map(len,groups.values())),
+              "records":sorted(summary,key=lambda x:(not x["hold"],not x["urgent"],not x["issues"],x["id"])),
+              "checks":checks}
+    if report["requests"] and not any(e.get("last_success") for e in checks.values()):
+        raise RuntimeError("Could not establish an initial evidence baseline")
+    path.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    return report
+
+
+if __name__=="__main__":
+    report=run()
+    print("Rechecked",report["requests"],"sources for",len(report["records"]),"published listings.")

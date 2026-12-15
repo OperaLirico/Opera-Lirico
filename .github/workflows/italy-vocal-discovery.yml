@@ -8,6 +8,9 @@ on:
       - "discover_official_source_endpoints.py"
       - "tests/test_official_source_endpoints.py"
       - "extract_official_opportunity_pages.py"
+      - "discovery_queue.py"
+      - "watch_official_catalog.py"
+      - "tests/test_discovery_maintenance.py"
       - "tests/test_official_opportunity_pages.py"
       - "refresh_italian_music_network_seeds.py"
       - "discover_aiam_member_websites.py"
@@ -27,6 +30,9 @@ on:
       - "discover_official_source_endpoints.py"
       - "tests/test_official_source_endpoints.py"
       - "extract_official_opportunity_pages.py"
+      - "discovery_queue.py"
+      - "watch_official_catalog.py"
+      - "tests/test_discovery_maintenance.py"
       - "tests/test_official_opportunity_pages.py"
       - "refresh_italian_music_network_seeds.py"
       - "discover_aiam_member_websites.py"
@@ -51,7 +57,7 @@ concurrency:
 jobs:
   discover:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 32
     steps:
       - name: Check out repository
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -73,7 +79,8 @@ jobs:
           python -m unittest discover -s tests -p 'test_aiam_member_website_discovery.py' -v
           python -m unittest discover -s tests -p 'test_official_source_endpoints.py' -v
           python -m unittest discover -s tests -p 'test_official_opportunity_pages.py' -v
-      # Seven regions, four MUR-listed conservatory sites and ten music-network organizations per run; batches rotate independently.
+          python -m unittest discover -s tests -p 'test_discovery_maintenance.py' -v
+      # Rotate through due institutions before the page queue.
       - name: Monitor official websites, sitemaps and RSS endpoints
         if: github.event_name != 'pull_request'
         run: python discover_official_source_endpoints.py
@@ -84,10 +91,13 @@ jobs:
           if ! (sudo timeout -k 5s 45s apt-get -o Acquire::Retries=1 update -qq && sudo timeout -k 5s 60s apt-get -o Acquire::Retries=1 install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-ita); then
             echo "::warning::OCR unavailable, scans remain pending"
           fi
+      - name: Recheck published deadlines, fees and cancellations
+        if: github.event_name != 'pull_request'
+        run: python watch_official_catalog.py
       - name: Extract and classify official HTML/PDF pages
         if: github.event_name != 'pull_request'
         # Supplement the rotating queue with one page per additional publisher.
-        run: python extract_official_opportunity_pages.py --batch-size 72 --coverage-limit 60
+        run: python extract_official_opportunity_pages.py --batch-size 180 --coverage-limit 48
       - name: Report page reads and blocked sources
         if: github.event_name != 'pull_request'
         run: |
@@ -111,7 +121,7 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/italy_discovery_leads.json data/italy_discovery_coverage.json data/italian_music_network_seeds.json data/italy_official_source_endpoints.json data/italy_official_page_reviews.json
+          git add data/italy_catalog_watch.json data/italy_discovery_leads.json data/italy_discovery_coverage.json data/italian_music_network_seeds.json data/italy_official_source_endpoints.json data/italy_official_page_reviews.json
           if git diff --cached --quiet; then
             echo "No discovery lead changes."
             exit 0

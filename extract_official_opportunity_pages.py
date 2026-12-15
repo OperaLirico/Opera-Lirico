@@ -12,6 +12,7 @@ from io import BytesIO
 import json
 import re
 import time
+import discovery_queue as queue
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -341,22 +342,36 @@ def fetch_page(url: str) -> tuple[bytes, int, str, str, str]:
         return b"", 0, "", url, f"{type(exc).__name__}: {exc}"[:300]
 
 
+OCR_END = float("inf")
+
+
 def scan_pdf(data: bytes) -> tuple[str, str]:
     """Bound CPU and raster size. OCR is discovery evidence only."""
     import shutil
     import subprocess
     import tempfile
+    if time.monotonic() > OCR_END:
+        return "", "pdf_no_text_requires_ocr"
     if not all(shutil.which(x) for x in ("pdftoppm", "tesseract")):
         return "", "pdf_no_text_requires_ocr"
     try:
         with tempfile.TemporaryDirectory() as tmp:
-            subprocess.run(["pdftoppm", "-l", "3", "-scale-to", "1800", "-", "page"],
+            subprocess.run(["pdftoppm", "-l", "5", "-gray", "-scale-to", "1950", "-", "page"],
                            input=data, cwd=tmp, timeout=12, check=True, capture_output=True)
             lines = []
-            for page in sorted(Path(tmp).glob("page-*.ppm")):
+            for page in sorted(Path(tmp).glob("page-*.pgm")):
+                if time.monotonic() > OCR_END:
+                    if not lines:
+                        return "", "pdf_no_text_requires_ocr"
+                    break
                 result = subprocess.run(["tesseract", str(page), "stdout", "-l", "ita+eng"],
                                         timeout=10, check=True, capture_output=True)
-                lines.append(result.stdout.decode("utf-8", "replace"))
+                line = clean_text(result.stdout.decode("utf-8", "replace"))
+                if len(line) < 60:
+                    retry = subprocess.run(["tesseract", str(page), "stdout", "-l", "ita+eng", "--psm", "6"],
+                                           timeout=10, check=True, capture_output=True)
+                    line = max(line, clean_text(retry.stdout.decode("utf-8", "replace")), key=len)
+                lines.append(line)
             text = clean_text(" ".join(lines))
             return text[:MAX_TEXT], "pdf_ocr_pending" if text else "pdf_ocr_empty"
     except (OSError, subprocess.SubprocessError) as error:
@@ -372,8 +387,13 @@ def extract_pdf(data: bytes) -> tuple[str, str]:
         reader = PdfReader(BytesIO(data), strict=False)
         text = "\n".join((page.extract_text() or "") for page in reader.pages[:MAX_PDF_PAGES])
         cleaned = clean_text(text)
-        return (cleaned[:MAX_TEXT], "pdf_text") if cleaned else scan_pdf(data)
+        if len(re.sub(r"[^a-zA-Z]", "", cleaned)) < 60:
+            # Scans frequently have only a running footer in the embedded text layer.
+            return scan_pdf(data)
+        return cleaned[:MAX_TEXT], "pdf_text"
     except Exception as exc:
+        if data.startswith(b"%PDF-"):
+            return scan_pdf(data)
         return "", f"pdf_parse_error:{type(exc).__name__}"
 
 
@@ -529,12 +549,15 @@ def merge_page_reviews(existing: list[dict], incoming: list[dict]) -> list[dict]
         prior = by_url.get(row["url"], {})
         item = {**prior, **row}
         if row.get("fetch_status") == "ok":
+            item.pop("consecutive_failures", None)
             item.pop("fetch_error", None)
             item.pop("robots_status", None)
         elif prior.get("content_sha256"):
             # Preserve the last successful extraction timestamp on failed checks.
             item["extracted_at"] = prior.get("extracted_at", row["extracted_at"])
             item["extractor_version"] = prior.get("extractor_version", 0)
+        if row.get("fetch_status") in {"fetch_error", "robots_unavailable"}:
+            item["consecutive_failures"] = prior.get("consecutive_failures",0)+1
         item["first_seen_at"] = prior.get("first_seen_at", row["extracted_at"])
         if row.get("content_sha256") and prior.get("content_sha256") and prior.get("content_sha256") != row.get("content_sha256"):
             if prior.get("review_status") in {"verified", "approved", "published", "needs_re_review", "rejected"}:
@@ -568,7 +591,9 @@ def cooling(row, now):
         return age_hours(row, now) < 168
     if status in {"robots_unavailable", "fetch_error"}:
         permanent = row.get("fetch_error") in {"HTTP 401", "HTTP 403", "HTTP 404", "HTTP 410"}
-        return age_hours(row, now) < (72 if permanent else 8)
+        consecutive = max(row.get("consecutive_failures",1)-1,0)
+        hours = min(24*14, (72 if permanent else 8) * (2 ** min(4,consecutive)))
+        return age_hours(row, now) < hours
     return False
 
 
@@ -596,7 +621,8 @@ def coverage_batch(candidates, sources, previous, limit, now):
             stale = bool(re.search(r"graduatori|verbale|esit[oi]-|ammessi-|vincitori|risultati", signal, re.I))
             # A homepage should not displace its own newly discovered notices every day.
             overdue = bool(x.get("monitor_only") and (not old or age >= 72))
-            return (domain in successes, stale, not overdue, bool(old),
+            direct = x.get("evidence_type") == "manual_official_opportunity_seed" and not old
+            return (domain in successes, stale, not direct, not overdue, bool(old),
                     not bool(HIGH_VALUE_PAGE_RE.search(signal)), not bool(VOICE_RE.search(signal)),
                     -age, x["url"])
         options = [(priority(x), x) for x in rows]
@@ -618,9 +644,11 @@ def navigation_links(html, base):
         label = clean_text(a["text"] + " " + a["title"])
         if url.rstrip("/") == base.rstrip("/") or PDF_CANDIDATE_RE.search(url):
             continue
-        if re.search(r"audizion|audition|casting|ammission|bandi|concor[sz]|master.?class|opera.?studio|iscrizion|open.call|selezion|lavora.con.noi", label+" "+parts.path, re.I):
+        if re.search(r"audizion|audition|casting|ammission|bandi|bando|concor[sz]|master.?class|opera.?studio|iscrizion|open.call|selezion|lavora.con.noi|candidatur|young.artist|canto.lirico|avvisi.studenti", label+" "+parts.path, re.I):
             links[url] = {"url": url, "anchor_text": label[:240]}
-    return list(links.values())[:15]
+    return sorted(links.values(), key=lambda x: (
+        not bool(queue.VOCAL.search(x["url"]+" "+x["anchor_text"])),
+        bool(queue.ARCHIVE.search(x["url"]+" "+x["anchor_text"]))))[:15]
 
 
 def fetch_domain(rows):
@@ -680,12 +708,13 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
         sources.setdefault(source["domain"], source)
     extracted_at = now_iso()
     now = datetime.fromisoformat(extracted_at)
-    extra = coverage_batch(candidates, sources, previous, coverage_limit, now) if coverage_limit else []
+    active, deferred, counts = queue.partition(candidates, previous.values(), now.year)
+    extra = coverage_batch(active, sources, previous, coverage_limit, now) if coverage_limit else []
     extra_domains = {x["source_domain"] for x in extra}
     start = extraction_start_index(data)
     # Keep the cursor anchored to the full list even as cooldowns expire.
-    start %= max(1, len(candidates))
-    ring = candidates[start:] + candidates[:start]
+    start %= max(1, len(active))
+    ring = active[start:] + active[:start]
     eligible = [x for x in ring if not cooling(previous.get(x["url"], {}), now)
                 and not (previous.get(x["url"], {}).get("fetch_status") == "ok"
                          and age_hours(previous[x["url"]], now) < 8)]
@@ -695,11 +724,35 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     if len(independent) < batch_size:
         extra_urls = {x["url"] for x in extra}
         independent = [x for x in eligible if x["url"] not in extra_urls]
-    selected = select_page_batch(independent, 0, batch_size=batch_size,
+    # Sample lower-priority results to catch mixed or mislabelled notices.
+    audit = [x for x in deferred if x["url"] not in previous and x["source_domain"] not in extra_domains][:batch_size//40]
+    # Reserve limited slots for previously unreadable scans, even when the PDF backlog is large.
+    scans = [x for x in independent if previous.get(x["url"],{}).get("extraction_status","").startswith(
+        ("pdf_no_text", "pdf_parse_error", "pdf_ocr_empty", "pdf_ocr_error"))
+        and age_hours(previous[x["url"]], now) >= 48]
+    scans.sort(key=lambda x: (not bool(queue.VOCAL.search(x["url"])), previous[x["url"]].get("last_seen_at","")))
+    scans = scans[:min(5, batch_size//20)]
+    pending = [x for x in independent if x["_first_read"]]
+    pending.sort(key=lambda x: (not bool(queue.VOCAL.search(x["url"]+" "+x.get("anchor_text",""))),
+                                not bool(queue.PRIORITY.search(x["url"]+" "+x.get("anchor_text",""))),
+                                -int((x.get("sitemap_lastmod") or "0")[:4]) if (x.get("sitemap_lastmod") or "0")[:4].isdigit() else 0))
+    reserved, per_site = list(scans), {}
+    for x in pending:
+        if len(reserved) >= batch_size//2:
+            break
+        domain=x["source_domain"]
+        if per_site.get(domain,0) < 3:
+            reserved.append(x)
+            per_site[domain]=per_site.get(domain,0)+1
+    preferred={x["url"] for x in reserved}
+    selected = select_page_batch([x for x in independent if x["url"] not in preferred], 0,
+        batch_size=batch_size-len(audit)-len(reserved),
         reviewed_urls={x["url"] for x in previous.values() if is_currently_reviewed(x)})
     rotating_urls = {x["url"] for x in selected if not x.get("_selected_as_priority")}
     advance = max((i+1 for i, x in enumerate(ring) if x["url"] in rotating_urls), default=0)
     selected = [{**x, "monitor_only": True} if x["url"] == sources.get(x["source_domain"], {}).get("official_website") else x for x in selected]
+    selected.extend(reserved)
+    selected.extend(audit)
     selected.extend(extra)
     groups = {}
     for x in selected:
@@ -708,6 +761,8 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
         fetched = {url: result for group in pool.map(fetch_domain, groups.values()) for url, result in group.items()}
     incoming: list[dict] = []
     errors: list[dict] = []
+    global OCR_END
+    OCR_END = time.monotonic() + 180
     for candidate in selected:
         domain = candidate.get("source_domain", "")
         robot, robot_status, response = fetched.pop(candidate["url"])
@@ -742,9 +797,15 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
             try:
                 extracted, extraction_status = page_text(body, content_type, final_url)
                 classification = classify_page(extracted["title"] or extracted["heading"], extracted["meta_description"], extracted["text"], final_url)
-                if candidate.get("monitor_only") and extraction_status == "html":
-                    extracted["related_announcement_links"] = navigation_links(body.decode("utf8", "replace"), final_url)
+                directory = candidate.get("monitor_only") or re.fullmatch(
+                    r"(?:bandi|ammissioni|avvisi|audizioni|concorsi|master-?classes?|selezioni|lavora-con-noi|news)",
+                    urllib.parse.urlsplit(final_url).path.rstrip("/").split("/")[-1], re.I)
+                if directory and extraction_status == "html":
+                    more = navigation_links(body.decode("utf8", "replace"), final_url)
+                    links = {x["url"]:x for x in extracted["related_announcement_links"] + more}
+                    extracted["related_announcement_links"] = list(links.values())[:20]
                     extracted["pdf_links"] = [url for url in extracted["pdf_links"] if OPPORTUNITY_RE.search(url) or VOICE_RE.search(url)]
+                    candidate = {**candidate, "monitor_only": True}
             except Exception as exc:
                 error = "parse: " + type(exc).__name__
                 errors.append({"url": candidate["url"], "error": error})
@@ -794,6 +855,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
         if final_host != domain and not final_host.endswith("." + domain):
             continue
         for pdf_url in page.get("pdf_links", []):
+            pdf_url = urllib.parse.urldefrag(pdf_url)[0]
             if pdf_url in known_urls:
                 continue
             known_urls.add(pdf_url)
@@ -833,6 +895,9 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     run = {
         "started_at": extracted_at,
         "candidate_pages_available": len(candidates),
+        "backlog_before": counts,
+        "new_reads": sum(x["fetch_status"]=="ok" and previous.get(x["url"],{}).get("fetch_status")!="ok"
+                         and x["url"] in candidates_by_url for x in incoming),
         "pages_checked": len(selected),
         "pages_read": sum(x["fetch_status"] == "ok" for x in incoming),
         "access_limited": sum(x["fetch_status"] in {"blocked_by_robots", "robots_unavailable"} for x in incoming),
@@ -852,7 +917,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
         "extractor_version": EXTRACTOR_VERSION,
         "updated_at": now_iso(),
         "candidate_pages_available": len(candidates),
-        "next_page_index": (start + advance) % max(1, len(candidates)),
+        "next_page_index": (start + advance) % max(1, len(active)),
         "pages": merged,
     })
     data["runs"] = ([run] + data.get("runs", []))[:90]

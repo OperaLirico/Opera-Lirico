@@ -60,6 +60,7 @@ input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10
 <div id="status" class="status">正在读取数据…</div>
 <section class="section" style="margin-top:0"><h2>自动化运行状态</h2><div class="panel"><p class="hint">最近 20 次 GitHub Actions 运行 · 失败会自动记录并提醒</p><div id="workflowRuns" class="workflowList"><div class="empty">正在读取运行记录…</div></div></div></section>
 <section class="section"><h2>意大利声乐信息源覆盖</h2><div class="panel">
+ <div id="discoveryAction" role="status" aria-live="polite" style="overflow-wrap:anywhere;margin-bottom:20px">正在核对在招项目…</div>
  <div id="discoverySummary" class="grid"><div class="empty">正在读取覆盖率报告…</div></div>
  <div id="discoveryQuality" class="hint" role="status" aria-live="polite" style="margin:12px 0">等待覆盖率报告…</div>
  <div class="coverageTableWrap"><table id="discoveryRegions" class="coverageTable"></table></div>
@@ -149,17 +150,89 @@ function renderWorkflowRuns(items){
   row.append(left,right);root.append(row);
  });
 }
+function renderDiscoveryAction(data){
+ const panel=$("discoveryAction");
+ panel.replaceChildren();
+ const summary=data.national_summary||{};
+ const watch=data.watch||{};
+ const missing=summary.monitored_domains_without_reads||[];
+ const batch=data.queue?.last_batch||{};
+ const rows=watch.records||[];
+ const urgent=rows.filter(x=>x.urgent);
+ const conflicts=rows.filter(x=>x.hold);
+ const errors=rows.filter(x=>!x.hold&&x.issues?.length);
+ function add(parent,tag,text){
+  const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;
+ }
+ function section(label,open=false){
+  const block=add(panel,"details","");block.open=open;
+  block.style.cssText="margin:12px 0;padding:12px 0;border-top:1px solid #8884";
+  const title=add(block,"summary",label);title.style.cursor="pointer";
+  return block;
+ }
+ function link(parent,url,text){
+  try{
+   const u=new URL(url);
+   if(u.protocol!=="https:"&&u.protocol!=="http:")return;
+   const a=add(parent,"a",text+" ↗");a.href=u.href;a.target="_blank";a.rel="noopener noreferrer";a.style.marginRight="12px";
+  }catch{}
+ }
+ function record(parent,x){
+  const line=add(parent,"p","");line.style.lineHeight="1.8";
+  add(line,"strong",(x.urgent?"7 天内截止 · ":"")+x.name);
+  add(line,"div",x.issues.join(" · ")||"本次未发现明显变化");
+  if(x.last_success)add(line,"div","上次成功读取 "+new Date(x.last_success).toLocaleString("zh-CN")).className="hint";
+  for(const entry of x.evidence||[]){
+   const source=add(line,"div","");source.className="hint";
+   link(source,entry.url,entry.url.toLowerCase().includes(".pdf")?"简章":"官网");
+   const text=[];
+   if(entry.error)text.push("暂未读到原文");
+   if(entry.scan)text.push("扫描件，需对照原文");
+   if(entry.dates?.length)text.push("识别日期 "+entry.dates.join("、"));
+   if(entry.fees?.length)text.push("识别费用 €"+entry.fees.join(" / €"));
+   add(source,"span",text.join(" · "));
+  }
+ }
+ if(!watch.generated_at){add(panel,"p","等待首次项目复查，暂不能判断是否有变化。");return;}
+ if(Date.now()-Date.parse(watch.generated_at)>48*3600000)add(panel,"strong","复查报告已超过两天，请查看上方自动化运行状态。");
+ add(panel,"h3","需要核对 "+conflicts.length+" 项 · 访问或识别异常 "+errors.length+" 项");
+ add(panel,"p","上次运行 "+new Date(watch.generated_at).toLocaleString("zh-CN")+"，监测 "+rows.length+" 项。最近一次采集读到 "+(batch.pages_read||0)+" / "+(batch.pages_checked||0)+" 页，其中新读到候选页 "+(batch.new_reads||0)+" 个。");
+ if(conflicts.length){
+  const block=section("优先处理 · 核对变动后再更新公告",true);
+  add(block,"div","识别到可能的日期、费用或取消信息，已暂停相关原文的自动改写。请逐项打开原文确认。").className="hint";
+  conflicts.forEach(x=>record(block,x));
+ }
+ if(urgent.length){const block=section("7 天内截止 · "+urgent.length+" 项");urgent.forEach(x=>record(block,x));}
+ if(errors.length){const block=section("等待重试或人工核对 · "+errors.length+" 项",errors.some(x=>x.urgent));errors.forEach(x=>record(block,x));}
+ const scans=data.queue?.scans||[];
+ if(scans.length){
+  const block=section("声乐相关扫描件 · 待核对 "+summary.ocr_pending_review+" 份");
+  add(block,"div","最多列出最近 25 份。识别结果不会直接发布。").className="hint";
+  for(const x of scans){const line=add(block,"p","");link(line,x.url,x.domain);add(line,"span",x.ocr?"已识别 · "+x.comparison+" "+(x.dates||[]).join("、"):"未提取到正文");}
+ }
+ const block=section("未读到的官网 "+missing.length+" 个 · 查看访问问题");
+ for(const domain of missing)add(block,"div",domain);
+ for(const e of data.queue?.errors||[]){const line=add(block,"p","");link(line,e.url,"查看失败页面");add(line,"span",e.error);}
+ const queue=data.queue?.pending||{};
+ add(panel,"p","暂缓处理 · 往年资料 "+(queue.historic||0)+"、器乐 "+(queue.instrumental||0)+"、名单及行政文件 "+(queue.results_or_admin||0)+"、重复链接 "+(queue.duplicate||0)+"。保留原始记录，定期抽查。").className="hint";
+}
+
 function renderDiscoveryCoverage(data){
+ renderDiscoveryAction(data);
  const summary=data.national_summary||{};
  const root=$("discoverySummary");root.replaceChildren();
  const metrics=[
-  ["MUR 音乐学院种子",summary.mur_institution_seeds,"覆盖20个大区"],
+  ["已读取官网",summary.monitored_domains_read,"含首页，可读取不代表已收齐公告"],
+  ["已读到候选页的官网",summary.monitored_domains_with_details,"排除仅监控的目录入口"],
+  ["待优先读取",data.queue?.pending?.active,"已排除重复和低优先级链接"],
+  ["已读取候选页",summary.candidate_urls_read,"累计读取成功，不等于已经核实"],
+  ["音乐学院",summary.mur_institution_seeds,"教育部名录覆盖 20 个大区"],
   ["音乐机构网络",summary.music_network_seeds,"AIAM / 歌剧及音乐组织"],
   ["已监控官网域名",summary.official_sites_checked,"来源已进入官网监控队列"],
-  ["官方候选页面",summary.official_candidate_pages,"来自官网 Sitemap / RSS"],
-  ["已审核页面",summary.official_pages_reviewed,"程序已成功读取"],
+  ["官方候选页面",summary.official_candidate_pages,"含官网栏目、站点地图和订阅源"],
+  ["已读取页面",summary.official_pages_reviewed,"程序已成功读取"],
   ["潜在声乐机会",summary.official_vocal_opportunity_candidates,"等待官方信息验证与自动发布规则匹配"],
-  ["待提取 PDF 链接",summary.official_pdf_link_candidates,"从官方公告页发现"],
+  ["发现的 PDF 链接",summary.official_pdf_link_candidates,"从官方公告页发现"],
   ["关联声乐公告",summary.official_related_announcement_candidates,"从官方页面正文链接中发现"],
   ["AIAM 资料页已检查",summary.aiam_member_profiles_scanned,"共 "+fmt(summary.aiam_member_profiles_available)+" 个资料页；待检查 "+fmt(summary.aiam_member_profiles_pending)],
   ["识别到报名截止日",summary.official_pages_with_application_deadline,"已区分报名截止与活动日期"],
@@ -175,9 +248,9 @@ function renderDiscoveryCoverage(data){
  });
  const table=$("discoveryRegions");table.replaceChildren();
  const columns=[
-  ["大区","region"],["学院","mur_institution_seeds"],["机构种子","music_network_seeds"],
+  ["大区","region"],["学院","mur_institution_seeds"],["机构名单","music_network_seeds"],
   ["监控官网","official_sites_monitored"],["候选页面","official_candidate_pages"],
-  ["已审核","official_pages_reviewed"],["PDF待提取","official_pdf_link_candidates"],
+  ["已读取","official_pages_reviewed"],["PDF 链接","official_pdf_link_candidates"],
   ["关联公告","official_related_announcement_candidates"],["潜在机会","official_vocal_opportunity_candidates"],["含报名截止日","official_pages_with_application_deadline"],
   ["含活动日期","official_pages_with_classified_event_dates"],["已定位线索","located_discovery_leads"]
  ];
@@ -197,7 +270,7 @@ function renderDiscoveryCoverage(data){
  table.append(tbody);
  const refreshStatus=summary.aiam_directory_refresh_status==="success"?"正常":summary.aiam_directory_refresh_status==="stale_cache_retained"?"本次刷新失败，继续使用缓存目录":"未知";
  const lastRefresh=summary.aiam_directory_last_success_at?new Date(summary.aiam_directory_last_success_at).toLocaleString("zh-CN"):"未知";
- $("discoveryQuality").textContent="报告更新于 "+(data.generated_at?new Date(data.generated_at).toLocaleString("zh-CN"):"未知时间")+"。AIAM目录刷新："+refreshStatus+"（最近成功："+lastRefresh+"）。统计的是已知机构种子和已发现页面，不代表意大利全部信息源；潜在机会不是已核实、可报名的机会。";
+ $("discoveryQuality").textContent="报告更新于 "+(data.generated_at?new Date(data.generated_at).toLocaleString("zh-CN"):"未知时间")+"。AIAM目录刷新："+refreshStatus+"（最近成功："+lastRefresh+"）。统计的是已知机构名单和已发现页面，不代表意大利全部信息源；潜在机会不是已核实、可报名的机会。";
 }
 async function loadDiscoveryCoverage(){
  const root=$("discoverySummary");
@@ -207,6 +280,7 @@ async function loadDiscoveryCoverage(){
   if(!r.ok)throw new Error("覆盖率报告暂时不可用");
   renderDiscoveryCoverage(await r.json());
  }catch(err){
+  $("discoveryAction").textContent="复查结果暂时不可用，请刷新重试。";
   root.textContent="覆盖率报告暂时不可用："+String(err.message||"读取失败");
   $("discoveryRegions").replaceChildren();
  }

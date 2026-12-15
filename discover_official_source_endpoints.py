@@ -28,7 +28,7 @@ NETWORK_FILE = ROOT / "data" / "italian_music_network_seeds.json"
 OPPORTUNITY_SEED_FILE = ROOT / "data" / "italy_official_opportunity_seeds.json"
 OUTPUT = ROOT / "data" / "italy_official_source_endpoints.json"
 USER_AGENT = "OperaLab-OfficialSourceMonitor/1.0"
-BATCH_SIZE = 6
+BATCH_SIZE = 18
 REQUEST_DELAY = 0.3
 TIMEOUT = 8
 MAX_SITEMAPS_PER_SOURCE = 2
@@ -490,6 +490,9 @@ def run_monitor() -> dict:
     source_state = {row.get("domain"): row for row in data.get("sources", []) if row.get("domain")}
     checked_dt = datetime.now(ZoneInfo("Europe/Rome"))
     checked_at = checked_dt.isoformat(timespec="seconds")
+    # Pescara moved to conservatoriope.it. Keep the old URL history, but stop polling the retired host.
+    if any(x["domain"] == "conservatoriope.it" for x in sources):
+        source_state.pop("conservatoriopescara.it", None)
     due_sources = select_due_sources(sources, source_state, checked_dt, limit=len(sources))
     selected = due_sources[:BATCH_SIZE]
     if not selected:
@@ -506,18 +509,19 @@ def run_monitor() -> dict:
             "blocked_or_unavailable": 0,
             "skipped_reason": "no_sources_due",
         }
-    incoming = []
-    for index, source in enumerate(selected):
+    from concurrent.futures import ThreadPoolExecutor
+    def read_one(source):
         try:
-            incoming.append(scan_source(source, checked_at))
+            return scan_source(source, checked_at)
         except Exception as exc:
-            incoming.append({
+            return {
                 **source, "checked_at": checked_at, "scan_status": "error",
                 "errors": [f"{type(exc).__name__}: {exc}"[:300]],
                 "candidate_pages": [], "rss_feeds": [], "sitemaps_checked": [],
-            })
-        if index < len(selected) - 1:
-            time.sleep(REQUEST_DELAY)
+            }
+    # at most one scan per domain, bounded parallelism across unrelated publishers
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        incoming = list(pool.map(read_one, selected))
     for result in incoming:
         interval_hours = source_check_interval_hours(result)
         result["check_interval_hours"] = interval_hours

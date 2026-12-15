@@ -331,12 +331,19 @@ def run(today=None):
     reviews=json.loads(PAGE_REVIEWS.read_text(encoding="utf-8"))
     domains=official_domains()
     existing_opportunities=json.loads(OPPORTUNITIES.read_text(encoding="utf-8")).get("items",[])
+    watch = PAGE_REVIEWS.with_name("italy_catalog_watch.json")
+    alerts = json.loads(watch.read_text(encoding="utf-8")).get("records",[]) if watch.exists() else []
+    held_urls = {canonical_url(url) for row in alerts if row.get("hold") for url in row.get("urls",[])}
+    # Ambiguous evidence is a review task, not authorization to rewrite or cancel a listing.
+    mcs = [row for row in mcs if canonical_url(row["source_url"]) not in held_urls]
     extracted=[r for p in reviews.get("pages",[]) if (r:=opportunity(p,domains,today,stamp))]
-    opps=exclude_curated_opportunities(extracted,existing_opportunities)
+    opps=exclude_curated_opportunities(
+        [x for x in extracted if canonical_url(x["source_url"]) not in held_urls], existing_opportunities)
     def key(x):
         return canonical_url(x.get("source_url","")),clean(x.get("title")).casefold()
     cancelled={(canonical_url(p.get("final_url") or p["url"]),clean(p.get("title")).casefold())
                for p in reviews["pages"] if p.get("fetch_status")=="ok" and
+               canonical_url(p.get("final_url") or p["url"]) not in held_urls and
                not p.get("monitor_only") and not p.get("extraction_status","").startswith("pdf_ocr") and
                p.get("review_status") not in {"rejected","needs_re_review"} and
                host(p.get("final_url") or p["url"]) in domains and CANCELLED.search(p.get("content_excerpt","")[:300])}
