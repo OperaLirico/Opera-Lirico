@@ -154,10 +154,19 @@ class AutoPublishTests(unittest.TestCase):
         different_type = candidate("different-type", pdf, "chorus_recruitment")
         shared_list = candidate("shared", index)
         shared_home = candidate("home", home)
-        candidates = [duplicate_pdf, duplicate_event, different_pdf,
-                      different_type, shared_list, shared_home]
+        tenor_form = "https://example.it/bandi-e-concorsi/concorso-pubblico-internazionale-complesso-corale-n-3-tenori/"
+        bass_form = tenor_form.replace("3-tenori", "5-bassi")
+        choir["official_pdf_url"] = pdf
+        bass_notice = {**candidate("bass-notice", bass_form, "chorus_recruitment"),
+                       "official_pdf_url": pdf, "application_url": bass_form}
+        bass_pdf_with_form = {**candidate("bass-pdf-with-form", pdf, "chorus_recruitment"),
+                              "application_url": bass_form}
+        candidates = [duplicate_pdf, duplicate_event, different_pdf, different_type,
+                      shared_list, shared_home, bass_notice, bass_pdf_with_form]
         self.assertEqual(p.exclude_curated_opportunities(candidates, [curated, choir]),
-                         [different_pdf, different_type, shared_list, shared_home])
+                         [different_pdf, shared_list, shared_home, bass_notice, bass_pdf_with_form])
+        self.assertEqual(p.exclude_curated_opportunities([different_type], [curated]),
+                         [different_type])
         self.assertEqual(curated["application_deadline_date"], "2027-01-09")
 
     def test_merge_preserves_both_organizer_notice_and_application_form_evidence(self):
