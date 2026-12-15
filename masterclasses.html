@@ -218,7 +218,7 @@ function renderCard(x){
  const deadlinePassed=Boolean(deadlineRaw)&&(/T/.test(deadlineRaw)?Number.isFinite(Date.parse(deadlineRaw))&&Date.parse(deadlineRaw)<Date.now():/^\d{4}-\d{2}-\d{2}$/.test(String(deadlineRaw).slice(0,10))&&String(deadlineRaw).slice(0,10)<romeTodayDate());
  const statusKey=deadlinePassed?"closed":(x.registration_status==="closed"?"closed":x.registration_status==="preview"?"preview":deadlineRaw?"open":"preview");
  const statusLabel=statusKey==="closed"?"报名截止":statusKey==="preview"?"预告中":"开放报名";
- const statusText=statusKey==="closed"?"报名截止："+(deadline||"以主办方公告为准"):statusKey==="preview"?"预告中 · 报名安排尚未开放或公布":"开放报名 · 截止日期："+(deadline||"尚未公布");
+ const statusText=statusKey==="closed"?"报名截止："+(deadline||"以主办方公告为准"):statusKey==="preview"?"预告中 · 报名截止日期暂未公布":"开放报名 · 截止日期："+(deadline||"尚未公布");
  const teacher=teacherLabel(x.teacher);
  const facts=[
   teacher?["导师",teacher]:null,
