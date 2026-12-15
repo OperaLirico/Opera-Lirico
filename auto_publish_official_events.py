@@ -4,7 +4,7 @@ from __future__ import annotations
 import hashlib, json, re
 from datetime import date, datetime
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 from discover_masterclasses import canonical_url, is_already_published, is_generic_candidate_title
 from discover_italian_vocal_web import extract_event_dates
@@ -186,6 +186,64 @@ def opportunity(p,domains,today,stamp):
     if deadlines: item["application_deadline_date"]=deadlines[0]
     return item
 
+# Match event-specific notice URLs, never a publisher homepage or listing route.
+NOTICE_TOKEN = re.compile(r"(?:audizion\w*|selezion\w*|concors\w*|competition\w*|band[oi]|recruitment|premio|bando)", re.I)
+NOTICE_INDEX_TOKENS = set("i il le gli avvisi bandi bando concorsi concorso audizioni audizione selezioni selezione competition competitions auditions recruitment open current closed opportunita opportunities lavori lavoro vacancies jobs di e ed per and or all archive archivio index html htm vocal opera".split())
+
+
+def notice_identity(url):
+    parts = urlsplit(canonical_url(url))
+    pairs = [(key, value) for key, value in parse_qsl(parts.query, keep_blank_values=True)
+             if not key.lower().startswith("utm_")]
+    return urlunsplit(parts._replace(query=urlencode(pairs)))
+
+
+def opportunity_notice_keys(item, fields=("source_url", "official_pdf_url", "announcement_url")):
+    keys = set()
+    for field in fields:
+        url = clean(item.get(field))
+        if not https(url):
+            continue
+        path = urlsplit(url).path.lower().rstrip("/")
+        leaf = path.rsplit("/", 1)[-1]
+        tokens = set(re.findall(r"[a-z0-9]+", leaf))
+        if path.endswith(".pdf") or (
+            len(tokens) >= 2
+            and tokens - NOTICE_INDEX_TOKENS
+            and any(NOTICE_TOKEN.fullmatch(token) for token in tokens)
+        ):
+            keys.add(notice_identity(url))
+    return keys
+
+
+def exclude_curated_opportunities(candidates, published_items):
+    """Do not publish a second listing or overwrite curated deadlines from extraction."""
+    curated = {
+        (item.get("opportunity_type"), key)
+        for item in published_items
+        if not item.get("id", "").startswith("auto-")
+        and item.get("publisher_status") == "official"
+        and item.get("review_status") == "verified"
+        and item.get("publication_status") in {"published", "archived"}
+        for key in opportunity_notice_keys(item)
+    }
+    def is_duplicate(item):
+        # The candidate primary URL is its identity. A linked regulation can
+        # be shared by distinct notices, roles or voice-specific forms.
+        keys = opportunity_notice_keys(item, ("source_url",))
+        primary = clean(item.get("source_url"))
+        if keys and urlsplit(primary).path.lower().endswith(".pdf"):
+            for field in ("announcement_url", "application_url"):
+                link = clean(item.get(field))
+                if (https(link) and notice_identity(link) not in keys
+                        and not urlsplit(link).path.lower().endswith(".pdf")
+                        and (field == "application_url" or opportunity_notice_keys(item, (field,)))):
+                    return False
+        return any((item.get("opportunity_type"), key) in curated for key in keys)
+
+    return [item for item in candidates if not is_duplicate(item)]
+
+
 def merge(path,incoming,keyfn,today=None,cancelled=()):
     doc=json.loads(path.read_text(encoding="utf-8")); items=doc.get("items",[])
     index={keyfn(x):i for i,x in enumerate(items)}
@@ -250,7 +308,9 @@ def run(today=None):
     mcs=publishable_masterclasses(mcd.get("items",[]),existing_courses,today,stamp)
     reviews=json.loads(PAGE_REVIEWS.read_text(encoding="utf-8"))
     domains=official_domains()
-    opps=[r for p in reviews.get("pages",[]) if (r:=opportunity(p,domains,today,stamp))]
+    existing_opportunities=json.loads(OPPORTUNITIES.read_text(encoding="utf-8")).get("items",[])
+    extracted=[r for p in reviews.get("pages",[]) if (r:=opportunity(p,domains,today,stamp))]
+    opps=exclude_curated_opportunities(extracted,existing_opportunities)
     def key(x):
         return canonical_url(x.get("source_url","")),clean(x.get("title")).casefold()
     cancelled={(canonical_url(p.get("final_url") or p["url"]),clean(p.get("title")).casefold())
