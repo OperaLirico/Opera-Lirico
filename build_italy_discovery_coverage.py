@@ -56,10 +56,19 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
     watch = read_json(watch_path) if watch_path and watch_path.exists() else {}
     watch_checks = watch.get("checks",{})
     watch_rows = []
+    confirmed_scans = {}
+    pending_scans = set()
     for row in watch.get("records",[]):
+        verified = row.get("verified_scans", {})
+        for url in row.get("urls", []):
+            if url in verified:
+                confirmed_scans[url] = verified[url]["digest"]
+            elif watch_checks.get(url, {}).get("scan"):
+                pending_scans.add(url)
         watch_rows.append({**row, "evidence":[
             {"url":u, "error":watch_checks[u].get("error"),
-             "scan":watch_checks[u].get("scan",False), "dates":watch_checks[u].get("signals",{}).get("deadlines",[]),
+             "scan":watch_checks[u].get("scan",False), "verified_page":verified.get(u,{}).get("page"),
+             "dates":[verified[u]["date"]] if u in verified else watch_checks[u].get("signals",{}).get("deadlines",[]),
              "fees":watch_checks[u].get("signals",{}).get("fees",[])}
             for u in row.get("urls",[]) if u in watch_checks]})
     last_run = (page_reviews_doc.get("runs") or [{}])[0]
@@ -85,6 +94,8 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
                  or x.get("extraction_status")=="pdf_no_text_requires_ocr"]
     scan_to_review = [x for x in scan_rows if x.get("classification")=="potential_vocal_opportunity"
                       or discovery_queue.VOCAL.search(x.get("url",""))]
+    scan_to_review = [x for x in scan_to_review if x["url"] in pending_scans
+                      or not x.get("content_sha256") or x["content_sha256"] != confirmed_scans.get(x["url"])]
     leads = leads_doc.get("items", leads_doc.get("leads", [])) if isinstance(leads_doc, dict) else leads_doc
     if not isinstance(leads, list):
         raise ValueError("discovery leads must be a JSON list in the items field")

@@ -93,3 +93,19 @@ class MaintenanceTests(unittest.TestCase):
         rows=merge_page_reviews(rows,[error])
         self.assertTrue(cooling(rows[0],now+timedelta(hours=73)))
         self.assertNotIn("consecutive_failures",merge_page_reviews(rows,[dict(error,fetch_status="ok")])[0])
+    def test_scanned_table_verification_is_bound_to_file_voice_and_deadline(self):
+        pdf = "https://school.example/choir.pdf"
+        entry = dict(url=pdf, content_sha256="hash", verified_deadline_at="2027-01-28T23:59:00+01:00",
+                     page=2, voice_types=["tenor"])
+        item = dict(self.item, official_pdf_url=pdf, voice_types=["tenor"], evidence=[entry],
+                    application_deadline_at=entry["verified_deadline_at"])
+        check = dict(url=pdf, scan=True, digest="hash", signals={"deadlines":["2027-01-19"]})
+        self.assertEqual(watch.evaluate(item,[check]), [])
+        self.assertEqual(watch.verified_deadline(item,check)["date"], "2027-01-28")
+        for changed in [dict(item, voice_types=["soprano"]), dict(item, application_deadline_at="2027-01-19")]:
+            self.assertIn(watch.REPLACED, watch.evaluate(changed,[check]))
+        self.assertIn(watch.REPLACED,watch.evaluate(item,[dict(check,digest="new")]))
+        self.assertIn(watch.REPLACED,watch.HARD)
+        self.assertIn(watch.ERROR,watch.evaluate(item,[dict(check,error="HTTP 404")]))
+        self.assertIn(watch.SCAN,watch.evaluate(item,[dict(check,url=pdf+"?v=2")]))
+        self.assertIn(watch.CANCELLED,watch.evaluate(item,[check,{"signals":{"cancelled":True}}]))

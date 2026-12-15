@@ -187,8 +187,9 @@ function renderDiscoveryAction(data){
    link(source,entry.url,entry.url.toLowerCase().includes(".pdf")?"简章":"官网");
    const text=[];
    if(entry.error)text.push("暂未读到原文");
-   if(entry.scan)text.push("扫描件，需对照原文");
-   if(entry.dates?.length)text.push("识别日期 "+entry.dates.join("、"));
+   if(entry.verified_page)text.push("已核对简章第 "+entry.verified_page+" 页");
+   else if(entry.scan)text.push("扫描件，需对照原文");
+   if(entry.dates?.length)text.push((entry.verified_page?"报名截止 ":"识别日期 ")+entry.dates.join("、"));
    if(entry.fees?.length)text.push("识别费用 €"+entry.fees.join(" / €"));
    add(source,"span",text.join(" · "));
   }

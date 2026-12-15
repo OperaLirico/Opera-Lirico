@@ -28,7 +28,8 @@ CHANGED = "报名费用有变化"
 CANCELLED = "原文出现取消或撤销通知"
 EXTENDED = "原文出现延期或重开通知"
 CONFLICT = "官方材料日期冲突"
-HARD = {MISMATCH, CHANGED, CANCELLED, EXTENDED, CONFLICT, "报名费用与原文有出入"}
+REPLACED = "已核对的简章有变动，需重新确认"
+HARD = {REPLACED, MISMATCH, CHANGED, CANCELLED, EXTENDED, CONFLICT, "报名费用与原文有出入"}
 
 
 def host(url):
@@ -98,6 +99,22 @@ def inspect_response(url, fetched, previous, now):
     return dict(result, last_success=stamp, signals=facts, scan=scan, digest=digest)
 
 
+def verified_deadline(record, check):
+    # A shared PDF may have different closing dates for each voice. A review is
+    # specific to the bytes, source, voice and exact deadline, never the URL alone.
+    if check.get("error") or not check.get("digest"):
+        return None
+    for item in reversed(record.get("evidence", [])):
+        if (item.get("url") == check.get("url") == record.get("official_pdf_url")
+                and item.get("content_sha256") and item.get("verified_deadline_at")):
+            if (item["content_sha256"] != check["digest"]
+                    or item["verified_deadline_at"] != record.get("application_deadline_at")
+                    or item.get("voice_types") != record.get("voice_types")):
+                return False
+            return {"date":item["verified_deadline_at"][:10], "page":item["page"], "digest":check["digest"]}
+    return None
+
+
 def evaluate(record, checks):
     issues = set()
     when = (record.get("application_deadline_at") or record.get("application_deadline_date") or "")[:10]
@@ -110,7 +127,12 @@ def evaluate(record, checks):
         if check.get("error"):
             issues.add(ERROR)
         facts = check.get("signals", {})
+        reviewed = verified_deadline(record, check)
+        if reviewed is False:
+            issues.add(REPLACED)
         if check.get("scan"):
+            if reviewed:
+                continue
             issues.add(SCAN)
             if facts.get("deadlines") and when and when not in facts["deadlines"]:
                 issues.add("扫描件日期与收录日期不一致")
@@ -180,7 +202,8 @@ def run(data=DATA, now=None, limit=48):
         ok = [e for e in evidence if not e.get("error") and not e.get("scan")]
         if ok and ERROR in issues:
             issues[issues.index(ERROR)] = "部分来源暂时无法访问"
-        summary.append({"id":record["id"], "name":record.get("title_zh") or record["title"], "urgent":days<=7,
+        confirmed = {e["url"]:v for e in evidence if (v := verified_deadline(record, e))}
+        summary.append({"verified_scans":confirmed, "id":record["id"], "name":record.get("title_zh") or record["title"], "urgent":days<=7,
                         "urls":urls, "issues":issues, "hold":bool(HARD.intersection(issues)),
                         "readable":len(ok), "last_success":max((e["last_success"] for e in ok), default=None)})
     report = {"generated_at": now.isoformat(timespec="seconds"),"requests":sum(map(len,groups.values())),
