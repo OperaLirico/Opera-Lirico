@@ -191,9 +191,9 @@ NOTICE_TOKEN = re.compile(r"(?:audizion\w*|selezion\w*|concors\w*|competition\w*
 NOTICE_INDEX_TOKENS = set("i il le gli avvisi bandi bando concorsi concorso audizioni audizione selezioni selezione competition competitions auditions recruitment open current closed opportunita opportunities lavori lavoro vacancies jobs di e ed per and or all archive archivio index html htm vocal opera".split())
 
 
-def opportunity_notice_keys(item):
+def opportunity_notice_keys(item, fields=("source_url", "official_pdf_url", "announcement_url")):
     keys = set()
-    for field in ("source_url", "official_pdf_url", "announcement_url"):
+    for field in fields:
         url = clean(item.get(field))
         if not https(url):
             continue
@@ -220,11 +220,21 @@ def exclude_curated_opportunities(candidates, published_items):
         and item.get("publication_status") in {"published", "archived"}
         for key in opportunity_notice_keys(item)
     }
-    return [
-        item for item in candidates
-        if not any((item.get("opportunity_type"), key) in curated
-                   for key in opportunity_notice_keys(item))
-    ]
+    def is_duplicate(item):
+        # The candidate primary URL is its identity. A linked regulation can
+        # be shared by distinct notices, roles or voice-specific forms.
+        keys = opportunity_notice_keys(item, ("source_url",))
+        primary = clean(item.get("source_url"))
+        if keys and urlsplit(primary).path.lower().endswith(".pdf"):
+            for field in ("announcement_url", "application_url"):
+                link = clean(item.get(field))
+                if (https(link) and canonical_url(link) not in keys
+                        and not urlsplit(link).path.lower().endswith(".pdf")
+                        and (field == "application_url" or opportunity_notice_keys(item, (field,)))):
+                    return False
+        return any((item.get("opportunity_type"), key) in curated for key in keys)
+
+    return [item for item in candidates if not is_duplicate(item)]
 
 
 def merge(path,incoming,keyfn,today=None,cancelled=()):
