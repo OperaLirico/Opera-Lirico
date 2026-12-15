@@ -131,7 +131,7 @@ html body #agendaNote{font-size:.875rem;margin:18px 0 0}
 .day-details a:hover strong{color:var(--brand)}
 .day-details a span,.day-details a small{grid-column:1/-1;color:var(--ink-soft);font-size:.92rem}
 .day-details a span{color:var(--brand)}
-.day-details+.quiet[hidden]+.legend{margin-top:12px}
+#otherDays>h3{margin:28px 0 0;padding-bottom:10px;border-bottom:1px solid var(--ink);font:700 1.24rem/1.5 var(--serif)}
 .corrections{margin-top:32px;padding:22px 0 14px;border-top:1px solid var(--ink)}
 .corrections h3{font-size:1.32rem;color:#82233a;margin:0 0 14px}
 .corrections a{font-size:1rem;font-weight:600;text-decoration:none}

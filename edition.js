@@ -186,6 +186,8 @@ window.Opera = (() => {
   }
   const order = (a,b) => (day(a?.deadline)||'9999').localeCompare(day(b?.deadline)||'9999') || String(a?.deadline||'').localeCompare(String(b?.deadline||''));
   const ready = record => record && record.state !== 'closed' && record.state !== 'preview' && upcoming(record.deadline);
+  const stacked=window.matchMedia?.('(max-width: 849px)');
+  stacked?.addEventListener('change',()=>{if(selected)diary();});
   let month = day().slice(0,7), selected = '', more = false, group = '';
   function resetBoard(){
     selected='';group='';more=false;$('#query').value='';diary();
@@ -196,8 +198,8 @@ window.Opera = (() => {
   }
   function renderDay(entries) {
     const details=$('#dayDetails');
-    details.hidden=!selected;
-    if(!selected){details.replaceChildren();return;}
+    details.hidden=!selected||!stacked?.matches;
+    if(details.hidden){details.replaceChildren();return;}
     details.innerHTML='<div class="day-heading"><h3>'+dayHeading(selected)+'</h3><span>报名截止</span></div>'+
       entries.map(e=>{
         const time=e.deadline.includes('T')?label(e.deadline).slice(-5)+' 截止':'';
@@ -235,16 +237,20 @@ window.Opera = (() => {
     const entries = matches.filter(ready);
     const summary=$('#filterSummary');
     if(selected&&!entries.some(e=>day(e.deadline)===selected))selected='';
-    if(issue)issue.hidden=!!selected;
-    summary.hidden=!query&&!group&&!selected;
-    const shown = selected ? entries.filter(e => day(e.deadline) === selected) : matches;
-    summary.textContent=[selected?dayHeading(selected):'',query?'“'+$('#query').value.trim()+'”':'',group,shown.length+' 项'].filter(Boolean).join(' · ');
-    renderDay(shown);
+    // The full list sits above the calendar on phones. Leave it in place
+    // and show the selected day by the grid, so changing days doesn't move it.
+    const dailyEntries=selected?entries.filter(e=>day(e.deadline)===selected):[];
+    const filterDay=selected&&!stacked?.matches;
+    if(issue)issue.hidden=!!filterDay;
+    summary.hidden=!query&&!group&&!filterDay;
+    const shown=filterDay?dailyEntries:matches;
+    summary.textContent=[filterDay?dayHeading(selected):'',query?'“'+$('#query').value.trim()+'”':'',group,shown.length+' 项'].filter(Boolean).join(' · ');
+    renderDay(dailyEntries);
     const toggle = $('#showMore');
-    toggle.hidden = !selected && matches.length <= 5 && !query && !group;
-    toggle.textContent = selected ? '返回列表' : query||group?'清除筛选':more ? '收起' : '查看全部';
-    $('#nextTitle').textContent = selected ? '当日截止' : query?'搜索结果':group||more?'近期报名':'近期截止';
-    $('#nextList').innerHTML = shown.length ? shown.slice(0,selected||more||query||group ? undefined : 5).map(e => {
+    toggle.hidden = !filterDay && matches.length <= 5 && !query && !group;
+    toggle.textContent = filterDay ? '返回列表' : query||group?'清除筛选':more ? '收起' : '查看全部';
+    $('#nextTitle').textContent = filterDay ? '当日截止' : query?'搜索结果':group||more?'近期报名':'近期截止';
+    const row=e=>{
       const [year,m,d] = day(e.deadline).split('-');
       const place = (e.place||'').replace(/\s*[,·]?\s*(Italia|Italy)$/i,'').trim().replace(/^Online$/i,'线上');
       const when = ready(e) ? '<time datetime="'+esc(e.deadline)+'" aria-label="截止于'+esc(label(e.deadline))+'"><b>'+d+'</b><span>'+Number(m)+' 月</span><small>'+year+'</small></time>' :
@@ -260,9 +266,14 @@ window.Opera = (() => {
         '<div class="agenda-copy"><div class="byline"><span>'+esc(e.group)+'</span>'+(e.session?'<span>'+esc(e.session)+'</span>':'')+'</div>'+
         '<h3>'+esc(e.title)+'</h3>'+(e.repertoire?'<p class="row-works">'+esc(e.repertoire)+'</p>':'')+
         '<div class="row-facts">'+metadata+(e.deadlineConflict?'<strong>简章中的截止日期不一致</strong>':e.warning?'<strong>请看简章说明</strong>':'')+'</div></div></a>'+saveButton(e.id,true)+'</div>';
-    }).join(''):'<p class="quiet">没有找到符合条件的项目。<button class="plain" id="clearBoard" type="button">清除筛选</button></p>';
+    };
+    $('#nextList').innerHTML = shown.length ? shown.slice(0,filterDay||more||query||group ? undefined : 5).map(row).join(''):
+      '<p class="quiet">没有找到符合条件的项目。<button class="plain" id="clearBoard" type="button">清除筛选</button></p>';
     $('#clearBoard')?.addEventListener('click',resetBoard);
     const [year,num] = month.split('-').map(Number);
+    const other=filterDay?entries.filter(e=>day(e.deadline).startsWith(month)&&day(e.deadline)!==selected):[];
+    $('#otherDays').hidden=!other.length;
+    $('#otherDays').innerHTML=other.length?'<h3>'+num+' 月其他截止日</h3>'+other.map(row).join(''):'';
     const days = new Date(Date.UTC(year,num,0)).getUTCDate();
     const start = (new Date(Date.UTC(year,num-1,1)).getUTCDay()+6)%7;
     $('#calendarMonth').textContent = year+' 年 '+num+' 月';
@@ -272,7 +283,7 @@ window.Opera = (() => {
       const daily = entries.filter(e=>day(e.deadline)===date);
       const count = daily.length;
       const attr = date===day()?' aria-current="date"':'';
-      html += count ? '<button type="button" data-day="'+date+'" aria-controls="dayDetails" aria-pressed="'+(date===selected)+'" aria-label="'+dayHeading(date)+'，'+count+' 个项目截止" title="'+esc(daily.map(entryName).join('\n'))+'"'+attr+'>'+i+'</button>' : '<span'+attr+'>'+i+'</span>';
+      html += count ? '<button type="button" data-day="'+date+'" aria-controls="'+(stacked?.matches?'dayDetails':'nextList')+'" aria-pressed="'+(date===selected)+'" aria-label="'+dayHeading(date)+'，'+count+' 个项目截止" title="'+esc(daily.map(entryName).join('\n'))+'"'+attr+'>'+i+'</button>' : '<span'+attr+'>'+i+'</span>';
     }
     $('#dates').innerHTML = html;
     const status=$('#monthStatus');
@@ -288,7 +299,7 @@ window.Opera = (() => {
   function changeMonth(delta) {
     const [year,m] = month.split('-').map(Number);
     month = delta ? new Date(Date.UTC(year,m-1+delta,1)).toISOString().slice(0,7) : day().slice(0,7);
-    selected = ''; more = false; diary();
+    selected = ''; diary();
   }
   $('#monthStatus')?.addEventListener('click',e=>{
     if(!e.target.dataset.nextMonth)return;
@@ -308,8 +319,10 @@ window.Opera = (() => {
   $('#nextMonth')?.addEventListener('click',()=>changeMonth(1));
   $('#thisMonth')?.addEventListener('click',()=>changeMonth(0));
   $('#showMore')?.addEventListener('click',()=>{
-    if(!selected&&(group||$('#query').value)){resetBoard();return;}
-    if(!selected)more=!more;
+    if(!selected||stacked?.matches){
+      if(group||$('#query').value){resetBoard();return;}
+      more=!more;
+    }
     selected='';diary();
   });
   $('#query')?.addEventListener('input',()=>{selected='';more=false;diary();});
@@ -322,7 +335,8 @@ window.Opera = (() => {
     if(!value) return;
     selected = selected===value?'':value; diary();
     $('#dates [data-day="'+value+'"]')?.focus({preventScroll:true});
-    if(innerWidth<850)$('#calendar').scrollIntoView({block:'start',behavior:'instant'});
+    if(stacked?.matches)$('#calendar').scrollIntoView({block:'start',behavior:'instant'});
+    else if(selected)$('#diary').scrollIntoView({block:'start',behavior:'instant'});
   });
   function statusOf(record) {
     if(!record) return '当前列表里没有这个项目，请查看主办方公告';

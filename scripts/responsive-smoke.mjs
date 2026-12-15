@@ -123,15 +123,19 @@ for (const path of pages) {
           for (let n=0;n<target.months;n++) await page.locator("#nextMonth").click();
           const day=page.locator('[data-day="'+target.date+'"]');
           await day.click();
-          const link=page.locator('#dayDetails a[href="'+target.path+'"]');
-          if (!(await link.innerText()).includes(target.session) || !(await page.locator("#nextList").innerText()).includes(target.session)) {
+          const root=viewport.width<850?"#dayDetails":"#nextList";
+          const link=page.locator(root+' a[href="'+target.path+'"]');
+          if (!(await link.isVisible()) || !(await link.innerText()).includes(target.session)) {
             failures.push("Selected deadline does not identify its course session");
+          }
+          if (viewport.width>=850 && await page.locator("#dayDetails").isVisible()) {
+            failures.push("The calendar repeats the desktop agenda");
           }
           if (await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)) {
             failures.push("Selected calendar day overflows at "+viewport.width);
           }
           if ([1440,390,320].includes(viewport.width)) {
-            await page.locator("#calendar").evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));
+            await link.scrollIntoViewIfNeeded();
             await page.screenshot({path:"artifacts/calendar-"+viewport.width+".png",animations:"disabled"});
           }
           await day.click();
