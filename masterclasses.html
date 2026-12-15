@@ -26,150 +26,22 @@
 <link rel="stylesheet" href="styles.css?v=ux17">
 <title>欧洲声乐大师班与专业进修｜OperaLab.</title>
 <style>
-.master-wrap{max-width:1280px;margin:0 auto;padding:24px 24px 76px;box-sizing:border-box}
-/* This page uses pill/button links, not underlined inline links. Apply to the whole page to cover iOS Safari link states and detected anchors. */
-.master-page,.master-page *,.master-page a,.master-page a:any-link,.master-page a:any-link:visited,.master-page a:hover,.master-page a:focus,.master-page a:focus-visible,.master-page a:active,.master-page a:-webkit-any-link,.master-page a:-webkit-any-link:visited{ text-decoration:none!important;text-decoration-line:none!important;-webkit-text-decoration:none!important;text-decoration-thickness:0!important;border-bottom:0!important;box-shadow:none!important }
-.master-page a{ -webkit-tap-highlight-color:transparent }
-.master-back{display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;color:var(--brand-2);font-size:13px;font-weight:600}
-.master-head{min-height:calc(100svh - 72px);box-sizing:border-box;padding:clamp(32px,6vw,76px);border:1px solid var(--line);border-radius:20px;background:radial-gradient(ellipse at 90% 10%,rgba(185,138,74,.16),transparent 42%),linear-gradient(135deg,rgba(91,34,48,.06),rgba(255,253,248,.9));margin-bottom:32px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.master-head h1{font-size:clamp(34px,5vw,58px);line-height:1.12;max-width:14ch;margin-bottom:18px}
-.master-head p{max-width:68ch;color:var(--ink-soft);font-size:14px;line-height:1.85}
-.master-intro-note{display:flex;gap:10px;align-items:flex-start;margin-top:18px;padding:12px 14px;border-radius:12px;background:rgba(91,34,48,.055);color:var(--ink-soft);font-size:12px;line-height:1.7}
-.master-intro-note strong{color:var(--brand)}
-.master-hero-cta{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:20px;padding:10px 17px;border-radius:999px;background:var(--brand);color:#fff!important;font-size:13px;font-weight:650}
-.master-kind-wrap{display:inline-flex;align-items:center;gap:9px}
-.master-card-icon{width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:9px;background:#f1e8e8;color:#642d3d;flex:0 0 32px}
-.master-card-icon svg{width:19px;height:19px}
-.master-filters{display:grid;grid-template-columns:minmax(220px,2fr) repeat(3,minmax(150px,1fr)) auto;gap:12px;align-items:end;margin:20px 0 10px;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--paper-2)}
-.master-filters label{display:flex;flex-direction:column;gap:5px;color:var(--ink-soft);font-size:12px}
-.master-filters input,.master-filters select{width:100%;min-width:0;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fffdf8;color:var(--ink);font:inherit}
-.master-filters input:focus-visible,.master-filters select:focus-visible,.master-clear:focus-visible{outline:2px solid #642d3d;outline-offset:2px}
-.master-clear{min-height:44px;padding:8px 13px;border:1px solid #8b6870;border-radius:8px;background:#fffdf8;color:#642d3d;font:inherit;cursor:pointer}
-.master-result-status{min-height:1.6em;margin:8px 2px 14px;color:var(--ink-soft);font-size:13px}
-.master-evidence{margin-top:4px;padding-top:10px;border-top:1px solid var(--line);color:var(--ink-soft);font-size:12px}
-.master-evidence summary{width:fit-content;color:#642d3d;cursor:pointer;font-weight:600}
-.master-evidence p{margin:8px 0;line-height:1.65}
-.master-evidence a{color:#642d3d;text-decoration:underline!important;text-underline-offset:2px}
-.master-detail-link{color:#642d3d;text-decoration:underline!important;text-underline-offset:3px}
-.master-detail-back{display:inline-flex;align-items:center;min-height:44px;margin:6px 0 12px;color:#642d3d;font-size:13px;font-weight:600;text-decoration:underline!important;text-underline-offset:3px}
-.master-filters[hidden],.master-result-status[hidden],#masterDetailBack[hidden]{display:none}
-.master-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:stretch}
-@media(min-width:1100px){.master-card:last-child:nth-child(3n+1){grid-column:1/-1}}
-.master-card{position:relative;overflow:hidden;background:var(--paper-2);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px;min-width:0}
-.master-poster{margin:-18px -18px 5px;min-height:0;background:#eee8dc;border-bottom:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-.master-poster img{display:block;width:100%;max-height:310px;object-fit:contain;object-position:center}
-.master-poster figcaption{width:100%;padding:5px 12px;text-align:right;font-size:10px;color:var(--ink-soft)}
-.master-poster figcaption a{color:inherit}
-.master-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,var(--gold-soft),var(--brand-2))}
-.master-card-top{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
-.master-kind{font-size:10px;letter-spacing:.1em;color:#6a4d50;text-transform:uppercase}
-.master-date{font-size:12px;color:var(--brand);background:rgba(91,34,48,.07);border:1px solid rgba(91,34,48,.12);border-radius:999px;padding:5px 10px}
-.master-status{display:inline-flex;align-items:center;min-height:26px;padding:4px 10px;border-radius:999px;border:1px solid;font-size:11px;font-weight:650;letter-spacing:.01em}
-.master-status--open{color:#5b2230;background:#f7ecee;border-color:#cbaeb4}
-.master-status--closed{color:#65545a;background:#eee8e8;border-color:#cfc4c6}
-.master-status--preview{color:#76551f;background:#f6efdf;border-color:#ddc99e}
-.master-card h2{font-family:var(--serif);font-size:22px;line-height:1.35;color:var(--ink)}
-.master-original{margin-top:-7px;color:var(--ink-soft);font-size:11px;line-height:1.55}
-.master-focus{display:inline-flex;align-self:flex-start;max-width:100%;padding:5px 10px;border-radius:7px;background:#f3ead8;color:#74552d;font-size:11px;line-height:1.5}
-.master-description{color:#46544c;font-size:12px;line-height:1.65;margin:0;display:block;overflow:visible}
-.master-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;margin:0}
-.master-fact{display:grid;grid-template-columns:62px minmax(0,1fr);gap:7px;font-size:11px;line-height:1.55}
-.master-fact dt{color:var(--ink-soft)}
-.master-fact dd{margin:0;color:var(--ink);overflow-wrap:anywhere}
-.master-fee{font-weight:600;color:var(--brand)!important}
-.master-source{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:13px;border-top:1px solid var(--line);font-size:11px;color:var(--ink-soft)}
-.master-source-mark{width:25px;height:25px;flex:0 0 25px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:50%;font-family:var(--serif);font-size:10px;color:var(--gold);background:#fffdf8}
-/* Verification remains an internal publication rule, not a front-end badge. */
-.master-checked{font-size:10px;color:var(--ink-soft)}
-.master-actions{display:flex;gap:9px;flex-wrap:wrap;padding-top:2px}
-.master-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 14px;border:1px solid var(--line)!important;border-radius:999px;background:transparent;color:var(--brand-2)!important;font-size:12px;font-weight:600;transition:background .18s ease,border-color .18s ease,color .18s ease}
-.master-link:hover,.master-link:focus-visible{background:var(--brand)!important;border-color:var(--brand)!important;color:#fff!important;outline:2px solid var(--gold-soft);outline-offset:2px}
-.master-link-primary{background:var(--brand)!important;border-color:var(--brand)!important;color:#fff!important}
-.master-link-primary:hover,.master-link-primary:focus-visible{background:var(--brand-2)!important}
-.master-empty{grid-column:1/-1;padding:30px;border:1px dashed var(--line);border-radius:14px;color:var(--ink-soft);text-align:center;line-height:1.8}
-@media(max-width:850px){.master-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.master-filters{grid-template-columns:1fr;padding:14px}.master-clear{width:100%}}
-@media(max-width:620px){.master-wrap{padding:26px 16px 54px}.master-head{padding:23px 20px}.master-card{padding:20px}.master-card h2{font-size:20px}.master-verified{margin-left:0}.master-source{flex-wrap:wrap}.master-fact{grid-template-columns:70px minmax(0,1fr)}}
-
-/* OperaLab masterclass page: match the homepage's wine palette with strong mobile contrast. */
-body.master-page{
-  --ink:#2b2020;
-  --ink-soft:#59494a;
-  --paper:#f6f1e6;
-  --paper-2:#fffdf8;
-  --line:#d9d0ba;
-  --brand:#642d3d;
-  --brand-2:#7b3b4b;
-  --gold:#8a5f2f;
-  --gold-soft:#b98a4a;
-  color:var(--ink);
-  background:var(--paper);
-}
-body.master-page::before{
-  background:radial-gradient(1200px 600px at 12% -10%,rgba(185,138,74,.12),transparent 60%),radial-gradient(900px 500px at 92% 0,rgba(100,45,61,.075),transparent 65%);
-}
-body.master-page .master-head{
-  background:radial-gradient(ellipse at 90% 10%,rgba(185,138,74,.16),transparent 42%),linear-gradient(135deg,rgba(100,45,61,.075),rgba(255,253,248,.96));
-}
-body.master-page .master-head h1,
-body.master-page .master-card h2,
-body.master-page .master-list-head h2{color:#642d3d}
-body.master-page .eyebrow,
-body.master-page .master-intro-note strong,
-body.master-page .master-kind,
-body.master-page .master-date,
-body.master-page .master-card-icon,
-body.master-page .master-fee,
-body.master-page .master-link,
-body.master-page .master-back,
-body.master-page .master-count,
-body.master-page .master-verified{color:#642d3d!important}
-body.master-page .master-intro-note{background:rgba(100,45,61,.07);color:#59494a}
-body.master-page .master-date{background:rgba(100,45,61,.075);border-color:rgba(100,45,61,.2)}
-body.master-page .master-card-icon{background:#f0e5e1}
-body.master-page .master-description,
-body.master-page .master-head p,
-body.master-page .master-fact dt,
-body.master-page .master-fact dd,
-body.master-page .master-original,
-body.master-page .master-checked,
-body.master-page .master-empty,
-body.master-page .master-list-head p,
-body.master-page .master-source{color:#59494a}
-body.master-page .master-focus{background:#f3ead8;color:#74552d}
-body.master-page .master-card:before{background:linear-gradient(180deg,#b98a4a,#642d3d)}
-body.master-page .master-link-primary,
-body.master-page .master-hero-cta{background:#642d3d!important;border-color:#642d3d!important;color:#fff!important}
-body.master-page .master-link-primary:hover,
-body.master-page .master-hero-cta:hover{background:#7b3b4b!important;border-color:#7b3b4b!important}
-body.master-page .master-link:not(.master-link-primary){border-color:#d9d0ba!important;background:#fffdf8;color:#642d3d!important}
-body.master-page .master-link:not(.master-link-primary):hover{background:#642d3d!important;color:#fff!important}
-@media(max-width:620px){
-  body.master-page .master-kind,
-  body.master-page .master-date,
-  body.master-page .master-description,
-  body.master-page .master-fact dt,
-  body.master-page .master-fact dd,
-  body.master-page .master-original,
-  body.master-page .master-checked,
-  body.master-page .master-verified,
-  body.master-page .master-source{font-size:12px}
-  body.master-page .master-card h2{color:#642d3d}
-}
+.master-page,.master-page *{text-decoration:none!important}
+.master-page a,.master-page a:any-link:visited,.master-page a:-webkit-any-link{ text-decoration:none!important;text-decoration-line:none!important;-webkit-text-decoration:none!important;border-bottom:0!important }
 </style>
-<link rel="stylesheet" href="taste-interior.css?v=1">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-  <link rel="stylesheet" href="assets/taste-polish.css?v=1">
-  <link rel="stylesheet" href="assets/site-system.css?v=20261123">
-<link rel="stylesheet" href="masterclasses-wine.css?v=20261214">
+<link rel="stylesheet" href="masterclasses-wine.css?v=edition2">
+
+
+
+<link rel="stylesheet" href="assets/site-system.css?v=edition2">
+<script src="edition.js?v=2" defer></script>
 </head>
 <body class="master-page">
 <header class="topbar nav">
   <a class="skip-link" href="#main-content">跳转至主要内容</a>
-  <div class="wrap topbar-inner">
-    <a class="brand" href="./" aria-label="OperaLab. 首页"><span class="brand-mark" aria-hidden="true">♫</span><span class="brand-text">OperaLab.</span></a>
-    <nav class="nav-links" aria-label="主要板块">
+  <div class="mast">
+    <a class="wordmark" href="./" aria-label="OperaLab. 首页"><img width="34" height="36" src="assets/loggia.svg" alt="">OperaLab<span>.</span></a>
+    <nav id="primaryNav" aria-label="主要板块">
       <a href="./">首页</a>
       <a href="./#open-calls">招募与比赛</a>
       <a href="./#conservatori">音乐学院</a>
@@ -178,23 +50,28 @@ body.master-page .master-link:not(.master-link-primary):hover{background:#642d3d
       <a href="./#music-library">曲目资料</a>
       <a href="voice-anatomy.html">发声解剖</a>
     </nav>
-    
+    <a href="./#planner" class="plan-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" width="21" height="21" aria-hidden="true"><path d="M5.5 4a1.5 1.5 0 0 1 1.5-1.5h10A1.5 1.5 0 0 1 18.5 4v17L12 16.8 5.5 21Z"/></svg>申请清单<span data-saved-count hidden></span></a>
+    <button class="menu-switch" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="展开导航"><span></span><span></span></button>
   </div>
 </header>
+<div id="feedNote" role="status" hidden></div>
+<div id="saveNotice" role="status" hidden></div>
+
 <main class="master-wrap" id="main-content">
 <section class="master-head master-hero-compact" data-enter aria-labelledby="master-title">
   <div class="master-head-inner">
-    <div class="eyebrow">EUROPEAN VOCAL PROGRAMMES</div>
-    <h1 id="master-title">欧洲声乐大师班与专业进修</h1>
-    <p class="master-description" data-moment="word-highlight">按日期查找欧洲声乐大师班、歌剧工作坊与短期进修课程。课程信息以主办方最新公告为准。</p>
-    <div class="master-hero-meta"><span id="masterCountHero">正在载入近期课程…</span></div>
-    <a class="master-hero-cta" href="#masterList">查看近期课程 <span aria-hidden="true">↓</span></a>
+    <div class="eyebrow">Corsi di perfezionamento</div>
+    <h1 id="master-title">声乐大师班与进修</h1>
+    <p class="master-description" data-moment="word-highlight">查找导师和课程，比较费用、上课日期与报名条件。</p>
+    <span id="masterCountHero" role="status" hidden></span>
+    <a class="master-hero-cta" href="#masterList">查看近期课程</a>
   </div>
 </section>
-<section id="masterList" class="master-list-section wrap" aria-labelledby="master-list-title"><div class="master-list-inner"><div class="master-list-overview"><div class="master-list-head"><div><span id="masterEyebrow" class="eyebrow">UPCOMING · OFFICIAL SOURCES</span><h2 id="master-list-title">近期课程</h2><p id="masterListDescription">按课程日期或报名截止时间排序。可搜索导师、城市与课程方向；费用、资格或报名安排未公布时会明确标出。</p></div><span id="masterCount" class="master-count">正在载入…</span></div></div><a id="masterDetailBack" class="master-detail-back" href="masterclasses.html#masterList" hidden>← 返回课程列表</a><form id="masterFilters" class="master-filters" role="search" aria-label="搜索和筛选大师班">
+<section id="masterList" class="master-list-section wrap" aria-labelledby="master-list-title"><div class="master-list-inner"><div class="master-list-overview"><div class="master-list-head"><div><span id="masterEyebrow" hidden>Corsi</span><h2 id="master-list-title">近期课程</h2><p id="masterListDescription">日期采用意大利当地时间。预告课程的报名安排尚未开放或公布。</p></div><span id="masterCount" class="master-count">正在载入…</span></div></div><a id="masterDetailBack" class="master-detail-back" href="masterclasses.html#masterList" hidden>返回课程列表</a><form id="masterFilters" class="master-filters" role="search" aria-label="搜索和筛选大师班">
   <label class="master-search">关键词<input id="masterSearch" type="search" placeholder="导师、城市或课程方向" autocomplete="off"></label>
   <label>城市<select id="masterCity"><option value="all">全部城市</option></select></label>
   <label>报名截止<select id="masterDeadline"><option value="all">全部安排</option><option value="known">已公布截止日期</option><option value="unknown">截止日期未公布</option></select></label>
+  <label>报名状态<select id="courseState"><option value="">全部状态</option><option value="open">开放报名</option><option value="preview">预告中</option><option value="closed">已截止</option></select></label>
   <label>排序<select id="masterSort"><option value="deadline">按报名截止</option><option value="event">按开课日期</option></select></label>
   <button id="masterClear" type="button" class="master-clear">清除筛选</button>
 </form><p id="masterResultStatus" class="master-result-status" aria-live="polite"></p><div class="master-list-results"><div id="masterCards" class="master-list" aria-live="polite"><div class="master-empty">正在载入官方课程信息…</div></div></div></div></section>
@@ -204,62 +81,78 @@ body.master-page .master-link:not(.master-link-primary):hover{background:#642d3d
 <script>
 "use strict";
 const esc=s=>String(s??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const safeUrl=s=>{try{const u=new URL(String(s||""));return ["https:","http:"].includes(u.protocol)?u.href:"";}catch{return "";}};
+const safeUrl=s=>Opera.safeLink(s);
 const fmt=s=>{if(!s)return "";const d=new Date(s);return Number.isNaN(d.getTime())?"":new Intl.DateTimeFormat("zh-CN",{timeZone:"Europe/Rome",year:"numeric",month:"long",day:"numeric"}).format(d)};
 const romeTodayDate=()=>{const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const values=Object.fromEntries(parts.filter(part=>part.type!=="literal").map(part=>[part.type,part.value]));return values.year+"-"+values.month+"-"+values.day};
 const teacherLabel=s=>String(s||"").split(";").map(v=>v.trim()).filter(Boolean).map(v=>v.replace(/^accompagnamento pianistico\s*:\s*/i,"钢琴合作：").replace(/^pianista e concertatore\s*:\s*/i,"钢琴合作与音乐指导：")).join("；");
 const formatLocation=s=>String(s||"").replace(/\b\d{5}\b\s*/g,"").replace(/\b(Via|Viale|Piazza|Piazzale|Corso|Largo|Strada|Vicolo|Rue|Street|Avenue)\s+([^,]+?)\s+\d+[A-Za-z]?(?=,|$)/gi,"$1 $2").replace(/\s*,\s*,/g,",").replace(/\s{2,}/g," ").replace(/^,\s*|,\s*$/g,"").trim();
+function registrationState(item){
+ const x=item,raw=x.application_deadline_at||x.application_deadline_date,romeToday=romeTodayDate();
+ if(item.registration_status==="closed")return "closed";
+ if(x.application_deadline_at && !Opera.upcoming(x.application_deadline_at))return "closed";
+ if(!x.application_deadline_at && raw && String(raw).slice(0,10)<romeToday)return "closed";
+ if(item.registration_status==="preview"||Date.parse(item.application_open_at)>Date.now()||(!x.application_deadline_at&&!x.application_deadline_date))return "preview";
+ return "open";
+}
 function renderCard(x){
  const dateLabel=x.date_label_zh||(fmt(x.start_at)+(x.end_at?" — "+fmt(x.end_at):""))||"具体日期待公布";
  const source=safeUrl(x.source_url),apply=safeUrl(x.application_url);
- const initials=String(x.source_name||"OL").split(/\s+/).filter(Boolean).slice(0,2).map(v=>v[0]).join("").toUpperCase();
  const deadlineRaw=x.application_deadline_at||x.application_deadline_date||"";
- const deadline=deadlineRaw?fmt(deadlineRaw):"";
- const deadlinePassed=Boolean(deadlineRaw)&&(/T/.test(deadlineRaw)?Number.isFinite(Date.parse(deadlineRaw))&&Date.parse(deadlineRaw)<Date.now():/^\d{4}-\d{2}-\d{2}$/.test(String(deadlineRaw).slice(0,10))&&String(deadlineRaw).slice(0,10)<romeTodayDate());
- const statusKey=deadlinePassed?"closed":(x.registration_status==="closed"?"closed":x.registration_status==="preview"?"preview":deadlineRaw?"open":"preview");
- const statusLabel=statusKey==="closed"?"报名截止":statusKey==="preview"?"预告中":"开放报名";
- const statusText=statusKey==="closed"?"报名截止："+(deadline||"以主办方公告为准"):statusKey==="preview"?"预告中 · 报名安排尚未开放或公布":"开放报名 · 截止日期："+(deadline||"尚未公布");
+ const deadline=x.application_deadline_at?Opera.label(x.application_deadline_at):deadlineRaw?fmt(deadlineRaw):"";
+ const deadlinePassed=deadlineRaw&&String(deadlineRaw).slice(0,10)<romeTodayDate();
+ const statusKey=registrationState(x);
+ const statusLabel=statusKey==="closed"?"已截止":statusKey==="preview"?"预告中":"开放报名";
+
  const teacher=teacherLabel(x.teacher);
  const facts=[
   teacher?["导师",teacher]:null,
   x.location?["地点",formatLocation(x.location)]:null,
   x.fee_label_zh?["费用",x.fee_label_zh]:(x.fee_eur!=null?["费用",x.fee_eur===0?"免费":"€"+x.fee_eur]:["费用","尚未公布"]),
   x.language?["授课语言",x.language]:null,
-  deadline?["报名截止",deadline]:["报名安排",statusKey==="preview"?"尚未公布":"请查看主办方公告"]
+  deadline?["报名截止",deadline]:["报名安排",statusKey==="preview"?"预告中 · 报名安排尚未开放或公布":"报名截止日期暂未公布"]
  ].filter(Boolean);
- const status=statusText;
+
  const factsHtml=facts.map(([label,value])=>'<div class="master-fact"><dt>'+esc(label)+'</dt><dd class="'+(label==="费用"?"master-fee":"")+'">'+esc(value)+'</dd></div>').join("");
  const posterAllowed=["official_provided","permission_granted","public_domain"].includes(x.image_rights_status);
  const poster=posterAllowed&&safeUrl(x.poster_image_url).startsWith("https:")?safeUrl(x.poster_image_url):"";
  const posterSource=safeUrl(x.image_source_url);
- const posterHtml=poster?'<figure class="master-poster"><img src="'+esc(poster)+'" alt="'+esc(x.image_alt_zh||((x.title_zh||x.title)+" 活动海报"))+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">'+(posterSource?'<figcaption><a href="'+esc(posterSource)+'" target="_blank" rel="noopener noreferrer">图片来源 ↗</a></figcaption>':'')+'</figure>':"";
+ const posterHtml=poster?'<figure class="master-poster"><img src="'+esc(poster)+'" alt="'+esc(x.image_alt_zh||((x.title_zh||x.title)+" 活动海报"))+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">'+(posterSource?'<figcaption><a href="'+esc(posterSource)+'" target="_blank" rel="noopener noreferrer">图片来源</a></figcaption>':'')+'</figure>':"";
  const detailHref=x.id?"masterclasses.html?id="+encodeURIComponent(String(x.id))+"#masterList":"";
- const evidence=(Array.isArray(x.evidence)?x.evidence:[]).find(item=>item&&item.excerpt&&safeUrl(item.url));
+ const evidence=(Array.isArray(x.evidence)?x.evidence:[]).filter(item=>item&&item.excerpt&&safeUrl(item.url));
  const verified=fmt(x.last_verified_at||x.checked_at);
- const evidenceHtml=evidence?'<details class="master-evidence"><summary>查看官方依据</summary><p>'+esc(evidence.excerpt)+'</p>'+(verified?'<p>来源核对日期：'+esc(verified)+'</p>':'')+'<a href="'+esc(safeUrl(evidence.url))+'" target="_blank" rel="noopener noreferrer">打开对应官方来源 ↗</a></details>':'';
- return '<article class="master-card"'+(x.id?' id="course-'+esc(x.id)+'"':'')+'>'+posterHtml+'<div class="master-card-top"><span class="master-kind-wrap"><span class="master-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></span><span class="master-kind">声乐大师班</span></span><span class="master-date">'+esc(dateLabel)+'</span><span class="master-status master-status--'+statusKey+'">'+esc(statusLabel)+'</span></div><h3>'+(detailHref?'<a class="master-detail-link" href="'+esc(detailHref)+'">':'')+esc(String(x.title_zh||x.title).replace(/\s*(?:声乐)?大师班\s*$/,''))+(detailHref?'</a>':'')+'</h3>'+(x.title_zh?'<p class="master-original">'+esc(x.title)+'</p>':'')+(x.focus_zh?'<span class="master-focus">'+esc(x.focus_zh)+'</span>':'')+'<p class="master-description">'+esc(x.description_zh||"课程详情请查看主办方公告。")+'</p><dl class="master-facts">'+factsHtml+'</dl><div class="master-source"><span class="master-source-mark">'+esc(initials)+'</span><span>主办机构：'+esc(x.source_name)+'</span></div><p class="master-checked">'+esc(status)+'</p>'+(verified?'<p class="master-checked">最近核验：'+esc(verified)+'</p>':'')+evidenceHtml+'<div class="master-actions">'+(statusKey==="open"&&deadlineRaw?(window.calendarLink?.(x.title_zh||x.title,deadlineRaw,source,'master-link')||''):'')+(source?'<a class="master-link" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">官方课程介绍 ↗</a>':'')+(apply?'<a class="master-link master-link-primary" href="'+esc(apply)+'" target="_blank" rel="noopener noreferrer">'+(statusKey==="preview"?"查看主办方公告 ↗":statusKey==="closed"?"查看活动信息 ↗":"报名表 / 申请详情 ↗")+'</a>':'')+'</div></article>';
+ const stale=Date.now()-Date.parse(x.last_verified_at||x.checked_at)>7*86400000;
+ const evidenceHtml='<p class="course-review">最近核验：'+esc(verified)+'</p>'+(stale?'<p class="notice-critical">上次核对已超过 7 天，报名和付款前请先核实课表、名额与费用。</p>':'')+
+  '<details class="master-evidence"><summary>查看官方依据（'+evidence.length+'）</summary><ol>'+evidence.map(e=>'<li>'+esc(e.excerpt)+' <a href="'+esc(safeUrl(e.url))+(Number.isInteger(e.pdf_page)?'#page='+e.pdf_page:'')+'" target="_blank" rel="noopener noreferrer">打开对应官方来源 ↗</a></li>').join('')+'</ol></details>';
+ return '<article class="master-card"'+(x.id?' id="course-'+esc(x.id)+'"':'')+'>'+posterHtml+'<div class="master-card-top"><span class="master-kind-wrap"><span class="master-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></span><span class="master-kind">声乐大师班</span></span><span class="master-date">'+esc(dateLabel)+'</span><span class="master-status master-status--'+statusKey+'">'+esc(statusLabel)+'</span></div><h3>'+(detailHref?'<a class="master-detail-link" href="'+esc(detailHref)+'">':'')+esc(String(x.title_zh||x.title).replace(/\s*(?:声乐)?大师班\s*$/,''))+(detailHref?'</a>':'')+'</h3>'+(x.title_zh?'<p class="master-original">'+esc(x.title)+'</p>':'')+(x.focus_zh?'<span class="master-focus">'+esc(x.focus_zh)+'</span>':'')+'<p class="master-description">'+esc(Opera.auditionText(x.description_zh)||"课程详情请查看主办方公告。")+'</p><dl class="master-facts">'+factsHtml+'</dl><div class="master-source"><span>主办机构：'+esc(x.source_name)+'</span></div>'+evidenceHtml+'<div class="master-actions">'+Opera.saveButton(Opera.course(x,statusKey))+(statusKey==="open"&&!deadlinePassed&&deadlineRaw?(window.calendarLink?.(x.title_zh||x.title,deadlineRaw,source,'master-link')||''):'')+(source?'<a class="master-link" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">官方课程介绍</a>':'')+(apply&&apply!==source&&statusKey==="open"?'<a class="master-link master-link-primary" href="'+esc(apply)+'" target="_blank" rel="noopener noreferrer">'+"报名表 / 申请详情"+'</a>':'')+'</div></article>';
 }
 async function init(){
  const root=document.getElementById("masterCards");
  try{
-  const r=await fetch("data/masterclasses.json",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);
-  if(r.headers.get("X-OperaLab-Cache")==="offline"){
-    const note=document.createElement("p");
-    note.setAttribute("role","status");
-    note.textContent="更新暂时失败，以下为上次保存的课程。报名前请核对官网。";
-    root.before(note);
+  const data=await Opera.get("data/masterclasses.json"),today=Date.now();
+  if(data.offline){
+    const note=document.getElementById('feedNote');
+    note.textContent='更新暂时失败，以下为上次保存的课程。报名前请核对官网。';
+    note.hidden=false;
   }
-  const data=await r.json(),today=Date.now(),romeToday=romeTodayDate();
-  const registrationState=item=>{const raw=item.application_deadline_at||item.application_deadline_date||"";const passed=Boolean(raw)&&(/T/.test(raw)?Number.isFinite(Date.parse(raw))&&Date.parse(raw)<Date.now():/^\d{4}-\d{2}-\d{2}$/.test(String(raw).slice(0,10))&&String(raw).slice(0,10)<romeToday);return passed||item.registration_status==="closed"?"closed":item.registration_status==="preview"||!raw?"preview":"open";};
-  const items=(data.items||[]).filter(x=>{const eventEnd=x.end_at||x.start_at;const eventNotPast=!eventEnd||(Number.isFinite(Date.parse(eventEnd))&&Date.parse(eventEnd)>=today);return x.publisher_status==="official"&&x.review_status==="verified"&&x.publication_status==="published"&&eventNotPast;}).sort((a,b)=>{const rank={open:0,preview:1,closed:2};const stateDiff=rank[registrationState(a)]-rank[registrationState(b)];if(stateDiff)return stateDiff;const da=Date.parse(a.start_at),db=Date.parse(b.start_at);if(!Number.isFinite(da))return Number.isFinite(db)?1:0;if(!Number.isFinite(db))return -1;return da-db;});
+  const items=(data.items||[]).filter(x=>{const eventEnd=x.end_at||x.start_at;const eventNotPast=!eventEnd||(Number.isFinite(Date.parse(eventEnd))&&Date.parse(eventEnd)>=today);return x.publisher_status==="official"&&x.review_status==="verified"&&x.publication_status==="published"&&eventNotPast&&Opera.trusted(x);}).sort((a,b)=>{const rank={open:0,preview:1,closed:2};const stateDiff=rank[registrationState(a)]-rank[registrationState(b)];if(stateDiff)return stateDiff;const da=Date.parse(a.start_at),db=Date.parse(b.start_at);if(!Number.isFinite(da))return Number.isFinite(db)?1:0;if(!Number.isFinite(db))return -1;return da-db;});
   const search=document.getElementById("masterSearch"),city=document.getElementById("masterCity"),deadlineFilter=document.getElementById("masterDeadline"),sort=document.getElementById("masterSort"),status=document.getElementById("masterResultStatus");
   const detailBack=document.getElementById("masterDetailBack"),detailId=new URLSearchParams(location.search).get("id");
-  const cityOf=value=>{const parts=String(value||"").split(",").map(part=>part.trim()).filter(Boolean);return parts.length>1?parts[parts.length-2]:"";};
+  const stateFilter=document.getElementById("courseState");
+  const cityOf=value=>{
+    const parts=String(value||"").split(",").map(part=>part.trim()).filter(Boolean);
+    if(parts.length<2)return "";
+    if(/^(italia|italy)$/i.test(parts.at(-1)))parts.pop();
+    if(/^(puglia|marche|lombardia|veneto|emilia-romagna|piemonte|toscana|umbria|lazio|liguria|sicilia|sardegna|campania)$/i.test(parts.at(-1)))parts.pop();
+    return parts.length===1 && /academy|accademia|teatro|scuola/i.test(parts[0])?"":parts.at(-1)||"";
+  };
   [...new Set(items.map(item=>cityOf(item.location)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh")).forEach(value=>city.add(new Option(value,value)));
   const render=()=>{
     const detail=detailId?items.find(item=>String(item.id)===detailId):null;
     if(detailId){
-      document.getElementById("masterEyebrow").textContent="OFFICIAL COURSE DETAIL";
+      document.querySelector(".master-head").hidden=true;
+      document.getElementById("master-list-title").setAttribute("role","heading");
+      document.getElementById("master-list-title").setAttribute("aria-level","1");
+      document.getElementById("masterEyebrow").textContent="Corso";
       document.getElementById("master-list-title").textContent="课程详情";
       document.getElementById("masterListDescription").textContent=detail?"课程日期、费用和报名要求以主办方当前公告为准。":"该课程不存在或已不符合近期列表的日期条件。你仍可从近期课程列表查看其他项目。";
       document.getElementById("masterFilters").hidden=true;status.hidden=true;detailBack.hidden=false;
@@ -270,26 +163,26 @@ async function init(){
     }
     detailBack.hidden=true;
     const query=search.value.trim().toLocaleLowerCase("zh-CN"),selectedCity=city.value,selectedDeadline=deadlineFilter.value;
-    const filtered=items.filter(item=>{const text=[item.title,item.title_zh,item.teacher,item.location,item.focus_zh,item.instrument_or_voice,item.description_zh].filter(Boolean).join(" ").toLocaleLowerCase("zh-CN");const hasDeadline=Boolean(item.application_deadline_at||item.application_deadline_date);return(!query||text.includes(query))&&(selectedCity==="all"||cityOf(item.location)===selectedCity)&&(selectedDeadline==="all"||(selectedDeadline==="known"?hasDeadline:!hasDeadline));});
+    const filtered=items.filter(item=>{const text=[item.title,item.title_zh,item.teacher,item.location,Opera.translated(item.location),item.focus_zh,item.instrument_or_voice,Opera.auditionText(item.description_zh)].filter(Boolean).join(" ").toLocaleLowerCase("zh-CN");const hasDeadline=Boolean(item.application_deadline_at||item.application_deadline_date);return(!stateFilter.value||registrationState(item)===stateFilter.value)&&(!query||text.includes(query))&&(selectedCity==="all"||cityOf(item.location)===selectedCity)&&(selectedDeadline==="all"||(selectedDeadline==="known"?hasDeadline:!hasDeadline));});
     const deadlineValue=item=>item.application_deadline_at||item.application_deadline_date||"9999-12-31";
     const registrationRank={open:0,preview:1,closed:2};
     filtered.sort((a,b)=>{const stateDiff=registrationRank[registrationState(a)]-registrationRank[registrationState(b)];if(stateDiff)return stateDiff;return sort.value==="deadline"?(deadlineValue(a).localeCompare(deadlineValue(b))||String(a.start_at||"").localeCompare(String(b.start_at||""))):((a.start_at||"9999-12-31").localeCompare(b.start_at||"9999-12-31"));});
     root.innerHTML=filtered.length?filtered.map(renderCard).join(""):'<div class="master-empty">没有找到符合条件的课程。试试更宽泛的关键词，或清除部分筛选。</div>';
-    status.textContent=`显示 ${filtered.length} / ${items.length} 条符合官方来源条件的近期课程；报名状态分为开放报名、报名截止和预告中。`;
+    status.textContent=`显示 ${filtered.length} / ${items.length} 门近期课程`;
     document.getElementById("masterCount").textContent=`${filtered.length} 个项目`;
   };
-  document.getElementById("masterCountHero").textContent="近期课程";
-  search.addEventListener("input",render);city.addEventListener("change",render);deadlineFilter.addEventListener("change",render);sort.addEventListener("change",render);
+  document.getElementById("masterCountHero").textContent=items.filter(x=>registrationState(x)==="open").length+" 门有报名期限，"+items.filter(x=>registrationState(x)==="preview").length+" 门预告";
+  stateFilter.addEventListener("change",render);search.addEventListener("input",render);city.addEventListener("change",render);deadlineFilter.addEventListener("change",render);sort.addEventListener("change",render);
   document.getElementById("masterFilters").addEventListener("submit",event=>event.preventDefault());
-  document.getElementById("masterClear").addEventListener("click",()=>{search.value="";city.value="all";deadlineFilter.value="all";sort.value="deadline";render();search.focus();});
+  document.getElementById("masterClear").addEventListener("click",()=>{search.value="";stateFilter.value="";city.value="all";deadlineFilter.value="all";sort.value="deadline";render();search.focus();});
   if(!items.length)document.getElementById("masterCount").textContent="暂无有效课程";
   render();
 
  }catch(e){document.getElementById("masterCountHero").textContent="课程数据暂时不可用";document.getElementById("masterCount").textContent="载入失败";root.innerHTML='<div class="master-empty">暂时无法载入大师班资料。请稍后重试；这不会影响其他板块的使用。</div>';console.error("Masterclass page load failed:",e);}
 }
-init();
+document.addEventListener('DOMContentLoaded',init,{once:true});
 </script>
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"42879f330b824eb4843baa5bd13ba002"}'></script>
   <script type="module" src="assets/moments/moments.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
+
 </body></html>

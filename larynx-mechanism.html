@@ -12,113 +12,25 @@
 <meta property="og:locale" content="zh_CN">
 <meta property="og:site_name" content="OperaLab.">
 <meta property="og:title" content="喉部发声机制实验室｜OperaLab.">
-<meta property="og:description" content="通过大学医学教育模型学习喉部软骨、声带、喉内肌及发声机制。">
+<meta property="og:description" content="对照喉部图版和三维模型，了解喉内肌的作用。">
 <meta property="og:url" content="https://operalirico.github.io/Opera-Lirico/larynx-mechanism.html">
 <meta property="og:image" content="https://operalirico.github.io/Opera-Lirico/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="喉部发声机制实验室｜OperaLab.">
-<meta name="twitter:description" content="通过大学医学教育模型学习喉部软骨、声带、喉内肌及发声机制。">
+<meta name="twitter:description" content="对照喉部图版和三维模型，了解喉内肌的作用。">
 <meta name="twitter:image" content="https://operalirico.github.io/Opera-Lirico/og-image.png">
-<link rel="stylesheet" href="styles.css?v=ux18">
+
 <title>喉部发声机制实验室｜OperaLab.</title>
-<style>
-:root{--ink:#203b34;--muted:#64766d;--line:#dce5dd;--paper:#f5f7f2;--green:#23483c;--rust:#a96150}
-.mechanism{max-width:1180px;margin:auto;padding:34px 24px 84px;color:var(--ink)}
-.crumb{font-size:12px;color:#7b8980;margin:0 0 22px}.crumb a{color:inherit}
-.hero{max-width:800px;margin-bottom:28px}.eyebrow{font-size:10px;letter-spacing:.17em;color:#9a6c58;font-weight:750}
-.hero h1{font:500 clamp(32px,5vw,52px)/1.12 Georgia,serif;margin:12px 0;color:#183b34}
-.hero p{max-width:760px;color:#586b63;font-size:15px;line-height:1.85;margin:0}
-.notice{margin:20px 0 26px;padding:14px 17px;border:1px solid #e4d8c8;border-radius:12px;background:#fbf8f1;color:#6d5b49;font-size:12px;line-height:1.8}
-.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(310px,.85fr);gap:18px;align-items:start}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 12px 34px #1c49300a}
-.card-head{padding:17px 20px;border-bottom:1px solid #e7ede8;display:flex;justify-content:space-between;gap:12px;align-items:center}
-.card-head strong{font-size:14px}.tag{font-size:10px;color:#557165;background:#edf3ed;padding:6px 9px;border-radius:99px;white-space:nowrap}
-.viewer{background:#eef1ec;padding:12px}
-.viewer-frame{position:relative;aspect-ratio:4/3;background:#e4e8e2;border-radius:12px;overflow:hidden}
-.viewer-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.viewer-caption{padding:11px 5px 2px;color:#68786e;font-size:11px;line-height:1.75}
-.model-switcher{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.model-switcher button{border:1px solid #cbd7ce;background:#fff;color:#365448;border-radius:99px;padding:8px 12px;font:inherit;font-size:11px;cursor:pointer}.model-switcher button[aria-pressed=true]{background:#23483c;color:#fff;border-color:#23483c}.mech-observation{margin:14px 0 2px;padding:14px 16px;border:1px solid #e2e9e1;border-radius:12px;background:#f4f7f3}.mech-observation strong{display:block;font-size:12px;color:#29463d;margin-bottom:6px}.mech-observation p{font-size:12px;line-height:1.8;color:#5d7067;margin:0}
-.credit{display:flex;gap:8px 14px;flex-wrap:wrap;padding:0 17px 16px;font-size:10px;color:#77867c}
-.credit a,.source a{color:#47695b}
-.interaction{padding:18px 20px 20px}
-.interaction h2,.section-title{font:500 23px Georgia,serif;color:#183b34;margin:0 0 8px}
-.interaction>p{font-size:12px;line-height:1.75;color:var(--muted);margin:0 0 14px}
-.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.mode{border:1px solid #d2ded5;background:#fff;color:#365448;border-radius:11px;padding:11px 12px;text-align:left;font:inherit;cursor:pointer;min-height:68px}
-.mode strong{display:block;font-size:12px;margin-bottom:4px}.mode span{display:block;font-size:10px;color:#7a8981;line-height:1.5}
-.mode[aria-pressed=true]{border-color:#23483c;background:#edf3ed;box-shadow:inset 0 0 0 1px #23483c}
-.readout{margin-top:13px;padding:15px;background:#f4f7f3;border-radius:12px}
-.readout .readout-kicker{font-size:9px;letter-spacing:.14em;color:#9a6c58;font-weight:750}
-.readout h3{font:500 20px Georgia,serif;margin:7px 0;color:#183b34}
-.readout p{font-size:12px;line-height:1.8;color:#566a60;margin:0}
-.readout ul{font-size:11px;line-height:1.8;color:#566a60;padding-left:18px;margin:8px 0 0}
-.plate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:16px}
-.plate{margin:0;background:#fff;border:1px solid #e2e9e1;border-radius:14px;overflow:hidden}
-.plate img{width:100%;height:auto;display:block;background:#fff}
-.plate figcaption{padding:12px 16px 16px;font-size:12px;line-height:1.8;color:#566a60}
-.plate figcaption b{display:block;margin-bottom:5px;color:#183b34;font-size:13px}
-@media(max-width:820px){.plate-grid{grid-template-columns:1fr}}
-.side{display:grid;gap:14px}
-.info{padding:19px 20px}
-.info h2{font:500 21px Georgia,serif;margin:0 0 10px;color:#183b34}
-.info p,.info li{font-size:12px;line-height:1.8;color:#5d7067}
-.info p{margin:0}.info ul{padding-left:18px;margin:8px 0 0}
-.structure-list{display:grid;gap:0}
-.structure{padding:12px 0;border-top:1px solid #edf1ed}
-.structure:first-child{border-top:0;padding-top:0}
-.structure strong{display:block;font-size:12px;color:#29463d;margin-bottom:4px}
-.structure p{font-size:11px;line-height:1.7;color:#65766c;margin:0}
-.section{margin-top:26px}.section-intro{font-size:12px;color:#697a70;line-height:1.8;margin:0 0 14px;max-width:800px}
-.muscle-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-.muscle{padding:15px 14px;background:#fff;border:1px solid var(--line);border-radius:13px}
-.muscle .abbr{font:500 21px Georgia,serif;color:#9a6c58}
-.muscle h3{font-size:12px;margin:7px 0 5px;color:#29463d}
-.muscle p{font-size:10px;line-height:1.7;color:#66776e;margin:0}
-.source{margin-top:24px;padding:18px 20px;background:#f4f7f3;border:1px solid var(--line);border-radius:14px}
-.source h2{font:500 20px Georgia,serif;margin:0 0 9px}
-.source p,.source li{font-size:11px;line-height:1.8;color:#63746a}
-.source ul{padding-left:18px;margin:7px 0}
-.disclaimer{font-size:10px;line-height:1.8;color:#87948b;margin:16px 2px 0}
-@media(max-width:900px){.layout{grid-template-columns:1fr}.muscle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.mechanism{padding:24px 15px 60px}.viewer-frame{aspect-ratio:1/1}.modes{grid-template-columns:1fr}.muscle-grid{grid-template-columns:1fr 1fr}.card-head{padding:14px}.interaction,.info{padding:16px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-
-
-/* Anatomy learning tools: searchable glossary and evidence-aligned knowledge check */
-.learning-loop{margin:24px auto 0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:16px}
-.learning-card{min-width:0;padding:18px 20px;border:1px solid #dce5dc;border-radius:15px;background:#fff}
-.learning-card h2{font:500 21px Georgia,serif;color:#183b34;margin:0 0 8px}
-.learning-card>p{font-size:12px;line-height:1.75;color:#66776e;margin:0 0 12px}
-.glossary-search{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #d4dfd6;border-radius:9px;font:inherit;font-size:12px;margin:0 0 10px}
-.glossary-list{display:grid;gap:7px;max-height:340px;overflow:auto}
-.glossary-list details{border:1px solid #e5ebe5;border-radius:9px;padding:9px 11px;background:#fbfcfa}
-.glossary-list summary{cursor:pointer;color:#29463d;font-size:12px;font-weight:650}
-.glossary-list summary span{font-weight:400;color:#718178;margin-left:5px}
-.glossary-list details p{font-size:11px;line-height:1.7;color:#63746b;margin:8px 0 0}
-.quiz-progress{font-size:10px;letter-spacing:.08em;color:#718178;margin-bottom:5px}
-.quiz-question{font-size:13px;line-height:1.7;color:#29463d;font-weight:650;margin:8px 0 10px}
-.quiz-options{display:grid;gap:7px}
-.quiz-option{width:100%;text-align:left;border:1px solid #d5e0d7;background:#fff;color:#365448;border-radius:9px;padding:10px 11px;font:inherit;font-size:12px;cursor:pointer}
-.quiz-option[aria-pressed=true]{border-color:#315e50;background:#edf3ed}
-.quiz-option:focus-visible,.quiz-next:focus-visible{outline:2px solid #315e50;outline-offset:2px}
-.quiz-feedback{min-height:46px;margin-top:10px;padding:10px 11px;border-radius:9px;background:#f4f7f3;color:#52645a;font-size:11px;line-height:1.7}
-.quiz-next{margin-top:10px;border:0;border-radius:999px;padding:9px 14px;background:#23483c;color:white;font:inherit;font-size:11px;cursor:pointer}
-.quiz-next:disabled{opacity:.45;cursor:not-allowed}
-@media(max-width:760px){.learning-loop{grid-template-columns:1fr}.learning-card{padding:16px}}
-
-</style>
-<link rel="stylesheet" href="taste-interior.css?v=1">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-  <link rel="stylesheet" href="assets/taste-polish.css?v=1">
-  <link rel="stylesheet" href="assets/site-system.css?v=20261123">
+<link rel="stylesheet" href="assets/site-system.css?v=edition2">
+<link rel="stylesheet" href="assets/voice-study.css?v=1">
+<script src="edition.js?v=2" defer></script>
 </head>
 <body class="mechanism-page">
 <header class="topbar nav">
   <a class="skip-link" href="#main-content">跳转至主要内容</a>
-  <div class="wrap topbar-inner">
-    <a class="brand" href="./" aria-label="OperaLab. 首页"><span class="brand-mark" aria-hidden="true">♫</span><span class="brand-text">OperaLab.</span></a>
-    <nav class="nav-links" aria-label="主要板块">
+  <div class="mast">
+    <a class="wordmark" href="./" aria-label="OperaLab. 首页"><img width="34" height="36" src="assets/loggia.svg" alt="">OperaLab<span>.</span></a>
+    <nav id="primaryNav" aria-label="主要板块">
       <a href="./">首页</a>
       <a href="./#open-calls">招募与比赛</a>
       <a href="./#conservatori">音乐学院</a>
@@ -127,34 +39,22 @@
       <a href="./#music-library">曲目资料</a>
       <a href="voice-anatomy.html" aria-current="page">发声解剖</a>
     </nav>
-    
+    <a href="./#planner" class="plan-nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" width="21" height="21" aria-hidden="true"><path d="M5.5 4a1.5 1.5 0 0 1 1.5-1.5h10A1.5 1.5 0 0 1 18.5 4v17L12 16.8 5.5 21Z"/></svg>申请清单<span data-saved-count hidden></span></a>
+    <button class="menu-switch" type="button" aria-controls="primaryNav" aria-expanded="false" aria-label="展开导航"><span></span><span></span></button>
   </div>
 </header>
-<nav class="science-subnav" aria-label="发声科学学习路径">
-  <span class="science-subnav-label">发声科学学习路径</span>
-  <a href="voice-anatomy.html">01 · 解剖总览</a>
-  <a href="voice-lab.html">02 · 结构索引</a>
-  <a href="larynx-mechanism.html" aria-current="page">03 · 喉部机制</a>
-</nav>
+<div id="feedNote" role="status" hidden></div>
+<div id="saveNotice" role="status" hidden></div>
+
 <main class="mechanism" id="main-content">
-<section class="hero wrap" data-enter><div class="mechanism-hero-copy"><p class="crumb"><a href="./">首页</a> / 学习实验室 / <a href="voice-anatomy.html">发声系统解剖</a> / 喉部发声机制</p><p class="lab-entry"><a href="voice-lab.html">→ 发声系统结构索引（鼻腔至膈肌）</a><span>查看各结构的位置、功能、歌唱关联与神经支配，并核对资料来源</span></p><div class="eyebrow">LARYNGEAL MECHANICS · 5 GROUPS OF INTRINSIC MUSCLES</div><h1>喉部发声机制与解剖学习</h1><p class="page-h1-en">Laryngeal anatomy and phonation for singers</p><p class="mo-wh__text" data-moment="word-highlight">先认识杓状软骨、环状软骨、声带和喉内肌之间的空间关系，再理解声门开放、闭合与声带张力调节。页面使用大学医学教学项目提供的解剖模型。</p><div class="hero-actions"><a href="#larynxModelFrame">查看真实三维模型 ↓</a><a href="#modeTitle">查看发声机制</a></div></div><img class="mechanism-hero-visual" src="assets/anatomy/larynx-intrinsic-muscles.png" width="960" height="640" loading="eager" decoding="async" alt="喉内肌真实解剖线描图，显示环甲肌、甲杓肌、环杓肌与杓间肌的空间关系"></section>
-<section class="model-section wrap" aria-label="真实喉部三维模型与肌肉机制">
-<article class="card" aria-label="真实喉部三维解剖与机制说明">
-  <div class="card-head"><strong>喉部真实标本与肌肉解剖 · 三维模型</strong><span class="tag">真实来源模型</span></div><p class="notice"><strong>模型说明：</strong>模型由大学医学教育团队制作或基于真实解剖标本/CT 数据建立，通过原平台官方播放器展示。机制按钮只更新生理说明和观察重点，不会伪装成真实的软骨运动或声带组织形变。本站不下载或重新分发第三方模型文件。</p>
-  <div class="viewer">
-    <div class="model-switcher" role="group" aria-label="切换喉部真实解剖模型">
-      <button type="button" data-larynx-model="specimen" aria-pressed="true">真实人体标本 · UBC</button>
-      <button type="button" data-larynx-model="muscles" aria-pressed="false">肌肉与韧带 · Dundee</button>
-    </div>
-    <p id="larynxModelCaption" class="sr-only" aria-live="polite">UBC Medicine 的人体喉部解剖标本数字模型，包含喉、咽、下颌、气管与食管。</p><div class="viewer-frame"><iframe id="larynxModelFrame" tabindex="0" title="UBC Medicine 人体喉部真实解剖标本三维模型" src="https://sketchfab.com/models/9cb56f0a20654072810a12959b812632/embed?autostart=0&amp;ui_controls=1&amp;ui_infos=1&amp;ui_inspector=0" loading="lazy" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe></div>
-    
+  <div class="study-heading" data-enter><h1>喉部发声机制</h1>
+    <nav class="lab-nav" aria-label="发声学习">
+      <a href="voice-anatomy.html">解剖图谱</a>
+      <a href="larynx-mechanism.html" aria-current="page">喉部机制</a>
+      <a href="voice-lab.html">结构索引</a>
+    </nav>
   </div>
-  
-  
-</article>
-</section>
-<section class="interaction-section wrap" aria-label="喉内肌机制交互"><div class="interaction-visual"><figure><img id="mechanismVisual" src="assets/anatomy/glottis-pca.jpg" width="640" height="420" alt="声门外展状态示意图"></figure></div><div class="interaction">
-    <h2>选择一个机制，理解肌肉如何工作</h2><p>切换下列机制，右侧说明和观察重点会更新。可旋转模型查看空间关系；涉及肌肉附着的细节，可切换到 Dundee 肌肉与韧带模型。</p>
+<section id="actions" aria-label="喉内肌机制">
     <div class="modes" role="group" aria-label="选择喉部肌肉机制">
       <button class="mode" type="button" data-mode="pca" aria-pressed="true"><strong>声带外展 · PCA</strong><span>后环杓肌 · 打开声门</span></button>
       <button class="mode" type="button" data-mode="lca" aria-pressed="false"><strong>声带内收 · LCA</strong><span>外侧环杓肌 · 使声带靠拢</span></button>
@@ -162,27 +62,54 @@
       <button class="mode" type="button" data-mode="ta" aria-pressed="false"><strong>声带体调节 · TA</strong><span>甲杓肌 · 改变声带体的形态与力学性质</span></button>
       <button class="mode" type="button" data-mode="ct" aria-pressed="false"><strong>声带伸长 · CT</strong><span>环甲肌 · 使声带伸长并增加张力</span></button>
     </div>
+
+  <div class="action-study">
+    <figure>
+      <img id="mechanismVisual" src="assets/anatomy/glottis-pca.jpg" width="1200" height="800" alt="声门外展状态示意图">
+      <figcaption class="plate-legend"><span id="viewTitle">声门外展示意 · PCA</span><span>教学示意图</span></figcaption>
+    </figure>
+    <div>    <div class="readout" aria-live="polite" aria-atomic="true"><h3 id="modeTitle">后环杓肌 · 声带外展</h3><p id="modeDescription">后环杓肌是喉内肌中负责声带外展的唯一肌肉。它作用于杓状软骨的肌突，使杓状软骨在环杓关节上发生旋转，从而使声带突向外侧移动、声门开放。</p><ul id="modePoints"><li>观察杓状软骨及其肌突、声带突。</li><li>注意这是杓状软骨在环杓关节上的运动，不是整片声带向外平移。</li><li>主要生理作用：吸气时开放声门。</li></ul></div>
+
+      <div class="hero-actions"><a href="#modelStudy">观察三维模型 ↓</a><a href="#larynxQuizTitle">复习小测 ↓</a></div>
+    </div>
+  </div>
+</section>
+<details id="modelStudy" class="reading-list">
+  <summary>三维解剖模型</summary>
     <div class="mech-observation" aria-live="polite" aria-atomic="true">
       <strong>在真实模型中定位</strong>
       <p id="mechanismObservationText">先观察后方左右杓状软骨、声带突与肌突，再沿声带突向前追踪声带韧带。若要辨认肌肉附着，请切换到 Dundee 肌肉与韧带模型。机制切换只更新观察重点，不改变真实模型。</p>
     </div>
-    <div class="readout" aria-live="polite" aria-atomic="true"><div class="readout-kicker">SELECTED MECHANISM</div><h3 id="modeTitle">后环杓肌 · 声带外展</h3><p id="modeDescription">后环杓肌是喉内肌中负责声带外展的唯一肌肉。它作用于杓状软骨的肌突，使杓状软骨在环杓关节上发生旋转，从而使声带突向外侧移动、声门开放。</p><ul id="modePoints"><li>观察杓状软骨及其肌突、声带突。</li><li>注意这是杓状软骨在环杓关节上的运动，不是整片声带向外平移。</li><li>主要生理作用：吸气时开放声门。</li></ul></div>
-  </div></section>
-<section class="structure-section wrap" aria-labelledby="structure-guide-title">
-  <div class="structure-intro"><span class="eyebrow">ANATOMY NOTES</span><h2 id="structure-guide-title">先认清结构，再理解动作</h2><p>以下结构说明用于对照三维模型，重点是软骨、附着点与肌肉作用之间的关系。</p></div>
-  <aside class="side">
-  <article class="card info"><h3>先认清这几个结构</h3><div class="structure-list">
+<div class="viewer">
+    <div class="model-switcher" role="group" aria-label="切换喉部真实解剖模型">
+      <button type="button" data-larynx-model="specimen" aria-pressed="true">真实人体标本 · UBC</button>
+      <button type="button" data-larynx-model="muscles" aria-pressed="false">肌肉与韧带 · Dundee</button>
+    </div>
+    <p id="larynxModelCaption" class="model-description" aria-live="polite">UBC Medicine 的人体喉部解剖标本数字模型，包含喉、咽、下颌、气管与食管。</p><div class="viewer-frame"><iframe id="larynxModelFrame" tabindex="0" title="UBC Medicine 人体喉部真实解剖标本三维模型" data-src="https://sketchfab.com/models/9cb56f0a20654072810a12959b812632/embed?autostart=0&amp;ui_controls=1&amp;ui_infos=1&amp;ui_inspector=0" loading="lazy" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe></div>
+
+  </div>
+  <a id="openModel" href="https://sketchfab.com/3d-models/human-larynx-9cb56f0a20654072810a12959b812632" target="_blank" rel="noopener noreferrer">在 Sketchfab 打开 ↗</a>
+</details>
+<section class="muscle-desk" aria-label="喉部结构对照">
+  <figure><img src="assets/anatomy/Gray960.png" width="489" height="600" alt="喉内肌上面观，声门裂位于正中" loading="lazy">
+    <figcaption class="plate-legend"><span>喉内肌上面观</span><a href="https://commons.wikimedia.org/wiki/File:Gray960.png" target="_blank" rel="noopener noreferrer">Gray · Fig. 960 ↗</a></figcaption>
+  </figure>
+  <div><h2>对照图版认识喉内肌</h2>
+<div class="structure-list">
     <div class="structure"><strong>杓状软骨 · Arytenoid cartilages</strong><p>一对位于喉后部的锥形软骨，坐落于环状软骨板上方。声带突和肌突是理解内收、外展运动的关键。</p></div>
     <div class="structure"><strong>环状软骨 · Cricoid cartilage</strong><p>完整环形软骨，构成喉骨架下部；其上方与杓状软骨形成环杓关节。</p></div>
     <div class="structure"><strong>声带韧带 · Vocal ligament</strong><p>位于声带游离缘深层，是声带组织结构的一部分，不等同于整条声带。</p></div>
     <div class="structure"><strong>甲杓肌 · Thyroarytenoid</strong><p>构成声带体的重要部分，可改变声带长度、厚度、刚度及内侧缘形态，作用受具体发声任务影响。</p></div>
     <div class="structure"><strong>环甲肌 · Cricothyroid</strong><p>通过甲状软骨与环状软骨之间的相对运动，使声带伸长并增加张力，是调节音高的重要肌肉之一。</p></div>
-  </div></article>
-  <article class="card info"><h3>模型观察顺序</h3><ul><li>从后上方找左右杓状软骨。</li><li>辨认每侧的声带突与肌突。</li><li>沿声带突向前追踪声带韧带的走向。</li><li>观察外侧环杓肌与后环杓肌相对环杓关节的位置。</li><li>最后观察甲状软骨、环状软骨及环甲肌的关系。</li></ul></article>
+  </div>
+  </div>
+</section>
+<details class="reading-list"><summary>模型观察、神经支配与肌肉协同</summary>  <article class="card info"><h3>模型观察顺序</h3><ul><li>从后上方找左右杓状软骨。</li><li>辨认每侧的声带突与肌突。</li><li>沿声带突向前追踪声带韧带的走向。</li><li>观察外侧环杓肌与后环杓肌相对环杓关节的位置。</li><li>最后观察甲状软骨、环状软骨及环甲肌的关系。</li></ul></article>
   <article class="card info"><h3>一个重要区别</h3><p>“声带靠拢”不是一个肌肉单独完成的动作。LCA 主要使杓状软骨旋转、声带突靠近中线；杓间肌有助于两侧杓状软骨靠近，尤其影响声门后部闭合。不同肌肉的作用不能混为一谈。</p></article>
   <article class="card info"><h3>喉内肌的神经支配</h3><p>喉内肌的运动控制主要来自迷走神经的喉部分支：喉返神经支配大多数喉内肌，包括 PCA、LCA、IA 与 TA；环甲肌 CT 是重要例外，由喉上神经外支支配。这个区别有助于理解不同肌群的神经控制，不应把所有肌肉都归到同一条神经分支。</p></article>
-</aside>
-</section>
+
+</details>
+<details class="reading-list"><summary>喉部线描图与五组肌肉对照</summary>
 <section class="section wrap plate-section" aria-label="喉部线描对照图">
   <h2 class="section-title">线描对照：上面观与喉内肌</h2>
   <p class="section-intro">上面的三维模型负责真实形态与空间关系，这两张静态线描负责把位置关系一次看清。先在模型里旋转找到结构，再回到图上确认。</p>
@@ -200,6 +127,7 @@
   <article class="muscle"><img class="muscle-visual" src="assets/anatomy/glottis-ct.jpg" width="640" height="420" loading="lazy" alt="声带伸长与张力调节示意图"><div class="abbr">CT</div><h3>环甲肌</h3><p>使声带伸长、增加张力，参与音高调节；并非唯一的音高控制因素。</p></article>
 </div></section>
 
+</details>
 <section class="learning-loop wrap" aria-label="喉部解剖学习工具">
   <section class="learning-card" aria-labelledby="larynxGlossaryTitle">
     <h2 id="larynxGlossaryTitle">喉部术语索引</h2>
@@ -221,21 +149,21 @@
     <p id="larynxGlossaryEmpty" hidden>没有找到匹配的术语。</p>
   </section>
   <section class="learning-card" aria-labelledby="larynxQuizTitle">
-    <h2 id="larynxQuizTitle">理解检查 · 3 题</h2>
+    <h2 id="larynxQuizTitle" data-moment="word-highlight">喉部小测</h2>
     <p>完成后会显示解释。题目检验结构与肌肉功能，不评价歌唱能力。</p>
-    <div class="quiz-progress" id="larynxQuizProgress">QUESTION 1 / 3</div>
+    <div class="quiz-progress" id="larynxQuizProgress">第 1 / 3</div>
     <div class="quiz-question" id="larynxQuizQuestion">喉内肌中，哪一组是主要负责声带外展的肌肉？</div>
     <div class="quiz-options" id="larynxQuizOptions">
       <button class="quiz-option" type="button" data-answer="0">A · 外侧环杓肌（LCA）</button>
       <button class="quiz-option" type="button" data-answer="1">B · 后环杓肌（PCA）</button>
       <button class="quiz-option" type="button" data-answer="2">C · 甲杓肌（TA）</button>
     </div>
-    <div class="quiz-feedback" id="larynxQuizFeedback" aria-live="polite">选择一个答案，查看原因。</div>
+    <div class="quiz-feedback" id="larynxQuizFeedback" aria-live="polite">选出答案，查看解析。</div>
     <button class="quiz-next" id="larynxQuizNext" type="button" disabled>下一题</button>
   </section>
 </section>
 
-<section class="source wrap" aria-labelledby="source-title"><span class="eyebrow">REFERENCES &amp; MODEL CREDITS</span><h2 id="source-title">模型来源与科学依据</h2><div class="source-grid">
+<section class="source wrap" aria-labelledby="source-title"><h2 id="source-title">模型来源与科学依据</h2><div class="source-grid">
 <article class="source-group"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 4 18 10v20L24 44 6 34V14L24 4Z"/><path d="m6 14 18 10 18-10M24 24v20"/></svg><h3>三维模型与制作来源</h3><ul>
 <li><a href="https://sketchfab.com/3d-models/human-larynx-9cb56f0a20654072810a12959b812632" target="_blank" rel="noopener">UBC Medicine · Human larynx</a>：人体喉部解剖标本数字模型，本站通过 Sketchfab 官方播放器嵌入。</li><li><a href="https://sketchfab.com/3d-models/larynx-with-muscles-and-ligaments-3b247ff11b104e24acbb1c453f5bad46" target="_blank" rel="noopener">Larynx with Muscles and Ligaments · University of Dundee School of Medicine</a>：Eve Laws 为 Dundee Centre for Anatomy and Human Identification 制作；学校说明该模型用于 ENT 教学，模型由 CT 数据导入并结合医学艺术雕塑制作。</li>
 <li><a href="https://www.dundee.ac.uk/tilt/medical-illustration/parapharyngeal-space" target="_blank" rel="noopener">University of Dundee · Medical illustration project</a>：项目背景、医学艺术家与教学用途。</li>
@@ -246,9 +174,9 @@
 <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK545265/" target="_blank" rel="noopener">NCBI Bookshelf · Laryngeal Muscles</a>：喉内肌的附着与主要作用。</li>
 <li><a href="https://med.umn.edu/ent/patient-care/lions-voice-clinic/about-the-voice/how-it-works/anatomy" target="_blank" rel="noopener">University of Minnesota · Lions Voice Clinic: Anatomy</a>：喉软骨、喉内肌、声带组织分层与发声相关说明。</li>
 </ul></article></div>
-<p>模型形态用于结构识别；肌肉功能说明以解剖学文献为依据。若模型标注与权威解剖资料存在差异，应以可靠医学资料为准并记录修订。</p><p class="disclaimer">本实验室为歌唱教育用途，不提供医疗诊断。当前交互只切换肌肉功能说明和真实模型中的观察重点；模型本身是静态数字模型，不模拟肌肉收缩、声带振动或组织形变。声带真实振动涉及黏膜波、组织分层、气流与声道声学负载；本页不提供未经验证的生物力学仿真。</p><a class="source-cta" href="https://www.ncbi.nlm.nih.gov/books/NBK545265/" target="_blank" rel="noopener">查阅喉内肌医学资料 ↗</a></section>
+<p>模型形态用于结构识别；肌肉功能说明以解剖学文献为依据。若模型标注与权威解剖资料存在差异，应以可靠医学资料为准并记录修订。</p><p class="disclaimer">本实验室为歌唱教育用途，不提供医疗诊断。当前交互只切换肌肉功能说明和真实模型中的观察重点；模型本身是静态数字模型，不模拟肌肉收缩、声带振动或组织形变。声带真实振动涉及黏膜波、组织分层、气流与声道声学负载；本页不提供未经验证的生物力学仿真。</p><a class="source-cta" href="https://www.ncbi.nlm.nih.gov/books/NBK545265/" target="_blank" rel="noopener">查阅喉内肌医学资料</a></section>
 </main>
-<footer class="closing wrap"><span>三维模型来源：UBC Medicine 与 University of Dundee；完整来源、版权及医学参考见本页资料区。</span><a href="./">回到 OperaLab. 首页 ↗</a></footer>
+<footer class="closing wrap"><span>三维模型来源：UBC Medicine 与 University of Dundee；完整来源、版权及医学参考见本页资料区。</span><a href="./">回到 OperaLab. 首页</a></footer>
 <script>
 (()=> {
  const modes={
@@ -259,30 +187,39 @@
   ct:{visual:'assets/anatomy/glottis-ct.jpg',visualAlt:'声带伸长与张力调节示意图',visualCaption:'声带伸长与张力调节示意 · CT',title:'环甲肌 · 声带伸长与张力调节',description:'环甲肌连接环状软骨与甲状软骨。收缩时使两者之间产生相对倾斜或旋转，增加声带长度与纵向张力，是调节音高的重要机制之一。',points:['观察甲状软骨与环状软骨之间的相对运动关系。','CT 增加声带纵向张力，但音高不是由 CT 单独控制。','声带振动还受到 TA、声门下压力、组织特性与声道负载等因素影响。'],focus:'从喉前外侧观察环甲肌连接甲状软骨与环状软骨的位置；CT 收缩会增加声带长度与纵向张力。'}
  };
  const title=document.getElementById('modeTitle'),description=document.getElementById('modeDescription'),points=document.getElementById('modePoints'),focus=document.getElementById('mechanismObservationText');
+ const modelPanel=document.getElementById('modelStudy'),viewer=document.getElementById('larynxModelFrame');
+ function reveal(){if(location.hash==='#modelStudy')modelPanel.open=true;}
+ document.querySelector('a[href="#modelStudy"]').onclick=()=>{modelPanel.open=true;};
+ window.addEventListener('hashchange',reveal);
+ modelPanel.addEventListener('toggle',()=>{
+   if(modelPanel.open)document.querySelector('[data-larynx-model][aria-pressed="true"]').click();
+   else viewer.removeAttribute('src');
+ });
+ reveal();
  document.querySelectorAll('[data-larynx-model]').forEach(button=>button.addEventListener('click',()=>{
   const models={
    specimen:{src:'https://sketchfab.com/models/9cb56f0a20654072810a12959b812632/embed?autostart=0&ui_controls=1&ui_infos=1&ui_inspector=0',title:'UBC Medicine 人体喉部真实解剖标本三维模型',caption:'UBC Medicine 的人体喉部解剖标本数字模型，包含喉、咽、下颌、气管与食管。适合先建立真实组织和器官之间的空间关系；拖动旋转、缩放观察。',credit:'模型：UBC Medicine · Educational Media / HIVE；人体解剖标本数字化。NoAI；本站仅使用原平台官方嵌入。',url:'https://sketchfab.com/3d-models/human-larynx-9cb56f0a20654072810a12959b812632'},
    muscles:{src:'https://sketchfab.com/models/3b247ff11b104e24acbb1c453f5bad46/embed?autostart=0&ui_controls=1&ui_infos=1&ui_inspector=0&ui_watermark=1',title:'University of Dundee 喉部肌肉、软骨与韧带三维解剖模型',caption:'University of Dundee 医学教学模型，依据 CT 数据并结合医学艺术雕塑制作，重点观察喉内肌、软骨与韧带的附着和空间关系。',credit:'医学插画：Eve Laws · University of Dundee / CAHID；CT 数据与医学艺术雕塑。',url:'https://sketchfab.com/3d-models/larynx-with-muscles-and-ligaments-3b247ff11b104e24acbb1c453f5bad46'}
   };
   const model=models[button.dataset.larynxModel];if(!model)return;
-  const frame=document.getElementById('larynxModelFrame');frame.src=model.src;frame.title=model.title;
+  const frame=document.getElementById('larynxModelFrame');frame.src=model.src;document.getElementById('openModel').href=model.url;frame.title=model.title;
   const modelCaption=document.getElementById('larynxModelCaption');if(modelCaption)modelCaption.textContent=model.caption;
-  
+
   document.querySelectorAll('[data-larynx-model]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
  }));
  document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{
   const item=modes[button.dataset.mode];if(!item)return;
   title.textContent=item.title;description.textContent=item.description;
-  const visual=document.getElementById('mechanismVisual');if(visual){visual.src=item.visual;visual.alt=item.visualAlt;}
-  
+  const visual=document.getElementById('mechanismVisual');if(visual){visual.src=item.visual;visual.alt=item.visualAlt;document.getElementById('viewTitle').textContent=item.visualCaption;}
+
   if(focus)focus.textContent=item.focus;
   points.replaceChildren(...item.points.map(value=>{const li=document.createElement('li');li.textContent=value;return li}));
   document.querySelectorAll('[data-mode]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
  }));
 })();
 </script>
-  <script type="module" src="assets/moments/moments.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
+
+
 
 <script>
 (() => {
@@ -312,19 +249,19 @@
  let index=0,answered=false,score=0;
  function render(){
   const item=questions[index];answered=false;
-  progress.textContent='QUESTION '+(index+1)+' / '+questions.length+' · 得分 '+score;
+  progress.textContent='第 '+(index+1)+' / '+questions.length+' · 得分 '+score;
   qEl.textContent=item.q;
   opts.replaceChildren(...item.a.map((label,i)=>{
    const b=document.createElement('button');b.type='button';b.className='quiz-option';b.dataset.answer=String(i);b.textContent=String.fromCharCode(65+i)+' · '+label;
    b.addEventListener('click',()=>answer(i));return b;
   }));
-  feedback.textContent='选择一个答案，查看原因。';next.disabled=true;next.textContent=index===questions.length-1?'查看结果':'下一题';
+  feedback.textContent='选出答案，查看解析。';next.disabled=true;next.textContent=index===questions.length-1?'查看结果':'下一题';
  }
  function answer(choice){
   if(answered)return;answered=true;const item=questions[index];const correct=choice===item.correct;if(correct)score++;
   opts.querySelectorAll('button').forEach((b,i)=>{b.disabled=true;b.setAttribute('aria-pressed',String(i===choice));if(i===item.correct)b.style.borderColor='#315e50';});
   feedback.textContent=(correct?'回答正确。':'再记一下：正确答案是 '+item.a[item.correct]+'。')+' '+item.why;
-  progress.textContent='QUESTION '+(index+1)+' / '+questions.length+' · 得分 '+score;
+  progress.textContent='第 '+(index+1)+' / '+questions.length+' · 得分 '+score;
   next.disabled=false;
  }
  next.addEventListener('click',()=>{
@@ -336,6 +273,7 @@
 })();
 </script>
 
-  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"42879f330b824eb4843baa5bd13ba002"}'></script>
+  <script type="module" src="assets/moments/moments.js"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"42879f330b824eb4843baa5bd13ba002"}'></script>
 </body>
 </html>

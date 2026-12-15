@@ -68,3 +68,12 @@ test('date-only calls have no invented time and titles cannot insert properties'
   assert.ok(!result.includes('\nATTENDEE:'));
   assert.ok(result.includes('TRIGGER:-P1D'));
 });
+
+test('audition search supports both 试镜 and the legacy term',()=>{
+  for (const term of ['试镜','歌剧试镜','试唱','audizioni']) {
+    const result=api.parseOpportunityIntent('女高音 '+term);
+    assert.equal(result.voice,'soprano');
+    assert.equal(result.type,'opera_role');
+    assert.equal(result.terms,'');
+  }
+});

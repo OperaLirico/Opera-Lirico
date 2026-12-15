@@ -21,6 +21,7 @@ const browser = await chromium.launch({
   headless: true,
   args: ["--no-sandbox", "--disable-dev-shm-usage"],
 });
+fs.mkdirSync("artifacts", { recursive: true });
 const failures = [];
 const pageErrors = [];
 
@@ -40,6 +41,10 @@ for (const path of pages) {
       }
       await page.waitForTimeout(500);
 
+      if ([1440,390].includes(viewport.width) && path !== "masterclasses.html") {
+        await page.evaluate(()=>document.fonts.ready);
+        await page.screenshot({path:"artifacts/"+path.split(".")[0]+"-"+viewport.width+".png",animations:"disabled"});
+      }
       const result = await page.evaluate(() => {
         const width = window.innerWidth;
         const rootWidth = Math.max(
@@ -65,7 +70,13 @@ for (const path of pages) {
           .filter((href) => href && href.length > 1)
           .filter((href) => {
             try {
-              return !document.getElementById(decodeURIComponent(href.slice(1)));
+              const hash = decodeURIComponent(href.slice(1));
+              const route = hash.match(/^(open-calls|conservatori|opera-academies)\/((?:school|call):[^/]+)$/);
+              if (route) {
+                const id = route[1] === "open-calls" ? route[2].replace(/^school:/, "listing:") : route[2];
+                return document.getElementById("record-" + id)?.closest(".panel")?.id !== route[1];
+              }
+              return !document.getElementById(hash);
             } catch {
               return true;
             }
@@ -260,9 +271,20 @@ await interactionCheck(
 );
 await interactionCheck(
   "voice-anatomy.html",
-  "[data-organ-select]",
+  '[data-pin="nose"]',
   "select an anatomy structure",
-  (page) => page.locator("[data-organ-select]").first().getAttribute("aria-pressed").then((value) => value === "true")
+  async (page) => {
+    if (await page.locator('[data-organ-select="nose"]').getAttribute("aria-pressed") !== "true") return false;
+    if (await page.locator("#organTitle").innerText() !== "鼻腔") return false;
+    await page.selectOption("#organChooser", "diaphragm");
+    if (!(await page.locator("#plateImage").getAttribute("src")).endsWith("Gray391.png")) return false;
+    await page.locator("#enlarge").click();
+    await page.locator("#more").click();
+    if (await page.locator("#fit").innerText() !== "200%") return false;
+    await page.keyboard.press("Escape");
+    await page.locator('[data-breath="phonate"]').click();
+    return (await page.locator("#air").innerText()).includes("声带");
+  }
 );
 await interactionCheck(
   "larynx-mechanism.html",

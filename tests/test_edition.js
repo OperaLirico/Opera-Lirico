@@ -1,0 +1,97 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+function edition(storage = new Map(), query = () => null) {
+  const handlers = {};
+  const window = { addEventListener() {} };
+  const ctx = {
+    window, Intl, URL, AbortController, setTimeout: () => 1, clearTimeout() {},
+    document: {
+      addEventListener(type, fn) {handlers[type] = fn;},
+      querySelector: query, querySelectorAll: () => []
+    },
+    localStorage: {
+      getItem: key => storage.get(key) ?? null,
+      setItem: (key, value) => storage.set(key, value)
+    }
+  };
+  vm.runInNewContext(fs.readFileSync('edition.js', 'utf8'), ctx);
+  return {api:window.Opera, handlers};
+}
+const key='operalab.applications.v1';
+
+test('Rome date conversions respect winter, summer and date-only announcements', () => {
+  const {api} = edition();
+  assert.equal(api.day('2027-01-18T23:15:00Z'),'2027-01-19');
+  assert.equal(api.day('2027-07-18T22:15:00Z'),'2027-07-19');
+  assert.equal(api.label('2027-01-19'),'2027 年 1 月 19 日');
+  assert.match(api.label('2027-01-18T23:15:00Z'),/00:15/);
+  assert.equal(api.label(''),'报名截止日期暂未公布');
+  assert.equal(api.upcoming(''),false);
+  assert.equal(api.upcoming('2000-01-01'),false);
+  assert.equal(api.upcoming('2999-12-31'),true);
+});
+
+test('legacy saves migrate once and removed projects are not restored on refresh', () => {
+  const storage=new Map([['operaSaved',JSON.stringify(['opera','course'])]]);
+  const {api,handlers}=edition(storage,selector=>selector==='#saveNotice'?{}:null);
+  api.add({id:'call:opera',title:'歌剧比赛'});
+  api.course({id:'course',title_zh:'米兰大师班',location:'Milano',teacher:'Kunde'},'open');
+  api.importBookmarks();
+  const saved=new Map(JSON.parse(storage.get(key)));
+  assert.equal(saved.get('course:course').title,'米兰大师班');
+  assert.equal(saved.get('call:opera').stage,'已收藏');
+  assert.equal(saved.size,2);
+  handlers.click({target:{closest:()=>({dataset:{bookmark:'call:opera'}})}});
+  const reloaded=edition(storage).api;
+  reloaded.importBookmarks();
+  assert.equal(JSON.parse(storage.get(key)).length,1);
+});
+
+test('search aliases and instructors work for published course data', () => {
+  const {api}=edition();
+  const id=api.course({id:'winter',location:'Nardò, Puglia, Italia',teacher:'S. Singer',title:'Winter'},'preview');
+  const course=api.catalog.get(id);
+  assert.match(course.search,/纳尔多/);
+  assert.match(course.search,/nardo/);
+  assert.match(course.search,/singer/);
+  assert.equal(course.state,'preview');
+  assert.equal(course.deadline,'');
+  assert.match(api.translated('Milano, Italia'),/米兰/);
+});
+
+test('bookmark rendering escapes titles and only permits external web links', () => {
+  const {api}=edition();
+  const id=api.add({id:'call:1',title:'" <script> (test)',url:'javascript:void(0)'});
+  assert.equal(api.catalog.get(id).url,'');
+  assert.equal(api.safeLink('data:text/plain,foo'),'');
+  assert.equal(api.safeLink('https://user:pass@example.org'),'');
+  assert.equal(api.safeLink('https://example.org'),'https://example.org/');
+  assert.doesNotMatch(api.saveButton(id),/<script>/);
+  assert.match(api.saveButton(id),/&lt;script&gt;/);
+});
+
+test('official evidence must identify the record, with a real, unambiguous deadline',()=>{
+  const {api}=edition();
+  const url='https://festival.example.org/rules.pdf';
+  const checked_at='2025-01-03T08:30:00+01:00';
+  const row={id:'a',title:'A',publisher_status:'official',review_status:'verified',publication_status:'published',source_url:url,checked_at,
+    application_deadline_date:'2028-02-29',evidence:[{url,checked_at,excerpt:'Art. 4'}]};
+  assert.equal(api.trusted(row),true);
+  for(const override of [{publication_status:'draft'},{review_status:'pending_manual_review'},
+    {evidence:[]},{evidence:[{url:'https://other.example.org/',checked_at,excerpt:'details'}]},
+    {evidence:[{url,checked_at,excerpt:'  '}]},{application_deadline_date:'2027-02-29'},
+    {application_deadline_at:'2028-02-29T13:00:00+01:00'},{application_deadline_at:'2028-02-29T13:00',application_deadline_date:null},
+    {application_open_at:'2028-03-20T08:00:00+01:00'}])assert.equal(api.trusted({...row,...override}),false);
+});
+
+test('Audition labels are localized in the UI and names in the source stay intact',()=>{
+  const {api}=edition();
+  const original={id:'a',title_zh:'声乐试唱',title:'Audizione'};
+  const id=api.course(original,'open');
+  assert.equal(api.catalog.get(id).title,'声乐试镜');
+  assert.equal(original.title_zh,'声乐试唱');
+  assert.equal(api.auditionText('视唱练耳'),'视唱练耳');
+});

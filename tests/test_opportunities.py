@@ -235,7 +235,7 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertIn("contentUpdatedAt:record.content_updated_at||null", APP)
         self.assertIn("官方公告更新：", render)
         self.assertIn("${contentUpdateNote}${verificationDateNote(o.verificationCheckedAt)}", render)
-        card = render.split('<article class="opportunity-card">', 1)[1].split("</article>", 1)[0]
+        card = render.split('<article class="opportunity-card" id="record-', 1)[1].split("</article>", 1)[0]
         self.assertIn("${contentUpdateNote}", card)
         self.assertIn("${verificationDateNote(o.verificationCheckedAt)}", card)
         self.assertIn("verificationCheckedAt:record.last_verified_at||record.checked_at", APP)

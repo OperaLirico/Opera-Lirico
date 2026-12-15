@@ -31,6 +31,7 @@ let candidatesLoaded = false;
 let candidatesLoading = false;
 let candidatesFailed = false;
 let masterclassCount = null;
+let callsReady=false, coursesReady=false, callsFailed=false, schoolsFailed=false;
 let europeInstitutions = [];
 let europeQuery = "";
 let europeCountry = "all";
@@ -160,7 +161,7 @@ function zhDate(iso){
 }
 function daysUntil(iso){
   if(!iso)return null;
-  const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const today=romeTodayDate();
   const [ty,tm,td]=today.split('-').map(Number);
   const [dy,dm,dd]=iso.split('-').map(Number);
   if(!ty||!dy)return null;
@@ -193,7 +194,7 @@ function formatDateOnly(value){
 
 /* 把英文日期、冗余前缀改成人话再上屏 */
 function humanText(value){
-  let text=String(value||'').trim();
+  let text=String(Opera.auditionText(value)||'').trim();
   text=text.replace(/^(报名申请|报名截止日期|报名截止|报名时间|注册申请截止日期|注册报名截止日期|入学考试|声乐入学考试|考试日期|考试时间|报名|考试|要求)：/,'');
   text=text.replace(/(20\d{2})-(\d{2})-(\d{2})/g,(m,y,mo,d)=>`${y} 年 ${Number(mo)} 月 ${Number(d)} 日`);
   text=text.replace(/（已截止）/g,'，已过');
@@ -298,13 +299,15 @@ function renderMusicSearch(rawQuery){
   const visibleRepertoire=repertoire.filter(item=>matchesVoiceFilter(item,voiceFilter));
   if(query){ensureArchive();ensureCandidates();}
   if(!query){
+    if(!repertoireLoaded){target.innerHTML='<p class="quiet">正在读取曲库…</p>';return;}
     if(!visibleRepertoire.length){target.innerHTML='<div class="music-empty">这个声部暂时没有收录曲目。可以切换到“全部声部”查看完整曲库。</div>';return;}
     const groups=[...new Set(visibleRepertoire.filter(item=>item.section).map(item=>item.section))];
+    if(voiceFilter!=='all'&&visibleRepertoire.some(item=>!item.section))groups.push('归档曲目');
     const featured=groups.map(group=>{
-      const items=visibleRepertoire.filter(item=>item.section===group).sort((a,b)=>(a.priority||999)-(b.priority||999));
+      const items=visibleRepertoire.filter(item=>(item.section||'归档曲目')===group).sort((a,b)=>(a.priority||999)-(b.priority||999));
       return items.length?'<section class="music-feature-group"><h3>'+esc(group)+'</h3><div class="music-feature-list">'+items.map(item=>'<button type="button" class="music-feature-item" data-suggest="'+esc(item.title)+'"><strong>'+esc(item.title)+'</strong><span>'+esc(cleanName(item.composer||''))+'</span></button>').join('')+'</div></section>':'';
     }).join('');
-    target.innerHTML='<p class="result-meta">先浏览常被排练的经典曲目；输入作品名、作曲家或歌词中的一句，可搜到'+(archiveLoaded?`全部 ${repertoire.length} 首`:'完整曲库（含归档收录）')+'。</p>'+featured;
+    target.innerHTML='<p class="result-meta">输入作品名、作曲家或一句唱词，搜索'+(archiveLoaded?`全部 ${repertoire.length} 首`:'完整曲库（含归档收录）')+'。</p>'+featured;
     return;
   }
   if(!repertoireLoaded){
@@ -349,26 +352,25 @@ function renderMusicSearch(rawQuery){
    ${tags.length?`<div class="music-result-top">${tags.map(value=>`<span class="music-kind">${esc(value)}</span>`).join('')}</div>`:''}
    <h3>${esc(item.title)}</h3>
    <p class="music-byline">${esc(bylineOf(item))}</p>
-   <div class="music-text"><div class="music-text-label">作品原文 · ${esc(languageLabel(item.language))}</div><p class="lyrics lyrics-preview">${plain?esc(preview)+(hasMore?'…':''):'原文暂未收录，先查看作品信息与来源说明。'}</p>${hasMore?`<div class="lyrics-full" hidden><p class="lyrics">${esc(item.text).replace(/\n/g,'<br>')}</p></div><button type="button" class="lyrics-toggle" data-open="0" >展开完整文本 ↓</button>`:''}</div>
-   <div class="music-reading"><div><span class="music-text-label">原文发音</span><p>打开 Google 翻译后，点击扬声器即可收听原文发音。</p></div>${readLink?'<a class="reading-link" href="'+esc(readLink)+'" target="_blank" rel="noopener noreferrer" >收听原文发音 ↗</a>':'<span class="score-unavailable">'+(plain?'文本较长，无法直接生成朗读':'原文未收录，暂不提供朗读')+'</span>'}</div>
+   <div class="music-text"><div class="music-text-label">作品原文 · ${esc(languageLabel(item.language))}</div><p class="lyrics lyrics-preview">${plain?esc(preview)+(hasMore?'…':''):'原文暂未收录，先查看作品信息与来源说明。'}</p>${hasMore?`<div class="lyrics-full" hidden><p class="lyrics">${esc(item.text).replace(/\n/g,'<br>')}</p></div><button type="button" class="lyrics-toggle" data-open="0" >展开完整文本</button>`:''}</div>
+   <div class="music-reading"><div><span class="music-text-label">原文发音</span><p>打开 Google 翻译后，点击扬声器即可收听原文发音。</p></div>${readLink?'<a class="reading-link" href="'+esc(readLink)+'" target="_blank" rel="noopener noreferrer" >收听原文发音</a>':'<span class="score-unavailable">'+(plain?'文本较长，无法直接生成朗读':'原文未收录，暂不提供朗读')+'</span>'}</div>
    ${summary?`<p class="music-meaning"><strong>大意：</strong>${esc(summary)}</p>`:''}
-   <div class="music-score"><div><span class="music-text-label">乐谱</span><p>${item.downloadUrl?'此版本已核对，可下载。':'本站暂未提供乐谱文件。可前往 IMSLP 查看相关版本，并留意作品及版本的版权信息。'}</p></div>${item.downloadUrl?'<a class="score-download" href="'+esc(item.downloadUrl)+'" download>下载乐谱 PDF ↓</a>':item.scoreUrl?'<a class="score-imslp" href="'+esc(item.scoreUrl)+'" target="_blank" rel="noopener noreferrer">IMSLP 查看乐谱 ↗</a>':'<span class="score-unavailable" >暂未收录乐谱链接</span>'}</div>
+   <div class="music-score"><div><span class="music-text-label">乐谱</span><p>${item.downloadUrl?'此版本已核对，可下载。':'本站暂未提供乐谱文件。可前往 IMSLP 查看相关版本，并留意作品及版本的版权信息。'}</p></div>${item.downloadUrl?'<a class="score-download" href="'+esc(Opera.safeLink(item.downloadUrl))+'" download>下载乐谱 PDF</a>':item.scoreUrl?'<a class="score-imslp" href="'+esc(Opera.safeLink(item.scoreUrl))+'" target="_blank" rel="noopener noreferrer">IMSLP 查看乐谱</a>':'<span class="score-unavailable" >暂未收录乐谱链接</span>'}</div>
    <div class="music-source"><span>${esc(sourceNoteOf(item))}</span>${item.attributionNote?`<p class="music-match-line">${esc(item.attributionNote)}</p>`:''}</div>
  </article>`;
   }).join('');
   const extraBlock=(main.length&&extra.length)?`<details class="music-extra"><summary>歌词中也有匹配：${extra.length} 首（展开查看对应句子）</summary><div class="music-extra-body">${extra.slice(0,12).map(entry=>{const item=entry.item;const line=entry.text?entry.text.line:'';return `<div class="music-extra-row"><strong>${esc(item.title)}</strong><span class="music-byline">${esc(bylineOf(item))}</span><p class="music-match-line">${esc(line)}</p><button type="button" class="search-chip" data-suggest="${esc(item.title)}" >查看完整文本</button></div>`;}).join('')}${extra.length>12?`<p class="music-match-line">另有 ${extra.length-12} 首未显示。可增加关键词缩小范围。</p>`:''}</div></details>`:'';
-  const candidateBlock=candidateMatches.length?'<section class="music-extra"><h3>自动发现 · 待核实候选（'+candidateMatches.length+'条）</h3><p class="music-match-line">以下是系统抓取到的作品或剧本线索，尚未确认为独立咏叹调/艺术歌曲，不计入正式曲目数量。</p>'+candidateMatches.map(item=>'<article class="music-extra-row"><strong>'+esc(item.title||item.work||'未命名候选')+'</strong><span class="music-byline">'+esc([cleanName(item.composer),cleanName(item.work)].filter(Boolean).join(' · '))+'</span><p class="music-match-line">'+esc(item.kind||'声乐曲目候选')+' · '+esc(item.review_status||'pending')+'</p>'+(item.candidate_reason?'<p class="music-match-line">'+esc(item.candidate_reason)+'</p>':'')+(item.textSource?'<a class="reading-link" href="'+esc(item.textSource)+'" target="_blank" rel="noopener noreferrer">查看原始来源 ↗</a>':'')+'</article>').join('')+'</section>':'';
+  const candidateBlock=candidateMatches.length?'<section class="music-extra"><h3>自动发现 · 待核实候选（'+candidateMatches.length+'条）</h3><p class="music-match-line">以下是系统抓取到的作品或剧本线索，尚未确认为独立咏叹调/艺术歌曲，不计入正式曲目数量。</p>'+candidateMatches.map(item=>'<article class="music-extra-row"><strong>'+esc(item.title||item.work||'未命名候选')+'</strong><span class="music-byline">'+esc([cleanName(item.composer),cleanName(item.work)].filter(Boolean).join(' · '))+'</span><p class="music-match-line">'+esc(item.kind||'声乐曲目候选')+' · '+esc(item.review_status||'pending')+'</p>'+(item.candidate_reason?'<p class="music-match-line">'+esc(item.candidate_reason)+'</p>':'')+(item.textSource?'<a class="reading-link" href="'+esc(item.textSource)+'" target="_blank" rel="noopener noreferrer">查看原始来源</a>':'')+'</article>').join('')+'</section>':'';
   target.innerHTML=head+cards+extraBlock+candidateBlock;
 }
 async function loadRepertoire(){
   try{
-    const response=await fetch(new URL('data/repertoire.json',sourceRoot),{cache:'no-store'});
-    if(!response.ok)throw new Error('HTTP '+response.status);
-    const data=await response.json();
+    const data=await Opera.get('data/repertoire.json');
     repertoire=data.items||[];
     repertoireCuratedCount=repertoire.length;
     repertoireLoaded=true;
-    $('#repertoireCount').textContent='正在载入完整曲库…';
+    $('#repertoireCount').textContent=repertoire.length+' 首精选';
+    if(!$('#music-library').hidden)ensureArchive();
     renderTiles();
     renderMusicSearch($('#musicSearchInput').value);
   }catch(error){
@@ -379,7 +381,7 @@ async function loadRepertoire(){
 }
 /* 归档曲目在进入曲库板块时自动载入；首页首屏仍保持轻量，完整曲库按需展示。 */
 function ensureCandidates(){
-  if(candidatesLoaded||candidatesLoading||candidatesFailed)return;
+  if(!document.querySelector('[data-include-candidates]')||candidatesLoaded||candidatesLoading||candidatesFailed)return;
   loadRepertoireCandidates();
 }
 async function loadRepertoireCandidates(){
@@ -404,14 +406,13 @@ async function loadArchive(){
   if(archiveLoaded||archiveLoading)return;
   archiveLoading=true;
   try{
-    const response=await fetch(new URL('data/repertoire_archive.json',sourceRoot),{cache:'no-store'});
-    if(!response.ok)throw new Error('HTTP '+response.status);
-    const data=await response.json();
+    const data=await Opera.get('data/repertoire_archive.json');
     const incoming=(data.items||[]).filter(item=>item&&String(item.title||'').trim());
     const known=new Set(repertoire.map(item=>normalizeSearch(item.title||'')+'|'+normalizeSearch(cleanName(item.composer||''))));
     const merged=incoming.filter(item=>{
       const key=normalizeSearch(item.title||'')+'|'+normalizeSearch(cleanName(item.composer||''));
-      return !known.has(key);
+      if(known.has(key))return false;
+      known.add(key);return true;
     });
     archiveCount=merged.length;
     repertoire=repertoire.concat(merged);
@@ -428,41 +429,106 @@ async function loadArchive(){
 }
 
 /* ---------- panels ---------- */
-function closePanels(){
-  $$('.panel').forEach(panel=>{panel.hidden=true;});
-}
+const homeTitle=document.title;
+const panelNames=['open-calls','music-library','conservatori','opera-academies','planner'];
 function openPanel(name,{scroll=true}={}){
   const target=document.getElementById(name);
-  if(!target)return;
-  closePanels();
-  target.hidden=false;
+  if(!panelNames.includes(name)||!target)return;
+  $$('.panel').forEach(panel=>{panel.hidden=panel!==target;});
+  $('#front').hidden=true;
+  $('#weekly').hidden=true;
   if(name==='music-library'){ensureArchive();ensureCandidates();}
-  if(scroll)target.scrollIntoView({behavior:'smooth',block:'start'});
+  if(name==='planner')Opera.renderPlans();
+  document.title=target.querySelector('h2').textContent+'｜OperaLab.';
+  markNavigation(name);
+  if(scroll)focusSection(target);
 }
 function backToTiles(){
-  closePanels();
-  const tiles=$('#tiles');
-  if(tiles)tiles.scrollIntoView({behavior:'smooth',block:'start'});
+  $$('.panel').forEach(panel=>{panel.hidden=true;});
+  $('#front').hidden=false;
+  $('#weekly').hidden=false;
+  markNavigation('');
+  document.title=homeTitle;
+  focusSection($('#top'));
 }
+function markNavigation(name){
+  $$('.mast nav a, .plan-nav').forEach(a=>{
+    if(name ? a.dataset.open===name : a.getAttribute('href')==='./')a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
+}
+function focusSection(target){
+  if(!target)return;
+  target.tabIndex=-1;
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start',behavior:'instant'});
+}
+function route(){
+  const [name,encoded]=location.hash.slice(1).split('/');
+  if(!name||name==='top'){backToTiles();return;}
+  if(['tiles','weekly','study','board'].includes(name)){backToTiles();focusSection(document.getElementById(name));return;}
+  if(!panelNames.includes(name)){
+    if(['europeDirectory','consGroups'].includes(name)){
+      openPanel('conservatori',{scroll:false});
+      focusSection(document.getElementById(name));
+    }
+    return;
+  }
+  openPanel(name,{scroll:!encoded});
+  if(!encoded)return;
+  if(!callsReady)return;
+  let id;
+  try{id=decodeURIComponent(encoded);}catch{id='';}
+  if(name==='open-calls')resetCalls();
+  if(name==='conservatori'||name==='opera-academies'){
+    const academy=name==='opera-academies';
+    if(academy){
+      academyQuery='';academyDateOnly=false;$('#academySearchInput').value='';
+      $('#academyDateOnly').setAttribute('aria-pressed','false');renderAcademies();
+    }else{
+      consQuery='';consDateOnly=false;consLevelFilter=consAudienceFilter='all';
+      $('#consSearchInput').value='';$('#consLevelFilter').value=$('#consAudienceFilter').value='all';
+      $('#consDateOnly').setAttribute('aria-pressed','false');renderConservatori();
+    }
+  }
+  const card=document.getElementById('record-'+(name==='open-calls'?id.replace(/^school:/,'listing:'):id));
+  if(card&&card.closest('.panel')?.id===name){
+    if(card.matches('details'))card.open=true;
+    if(card.querySelector('.requirements'))card.querySelector('.requirements').open=true;
+    focusSection(card);
+  }else focusSection(document.getElementById(name));
+}
+function visit(path){
+  if(location.hash!==path) history.pushState(null,'',path||location.pathname+location.search);
+  route();
+}
+window.addEventListener('popstate',route);
 
 /* ---------- open calls ---------- */
 function publishedOpportunity(record){
   if(record.publication_status!=='published'||record.review_status!=='verified'||record.publisher_status!=='official')return null;
+  if(!Opera.trusted(record)||['closed','preview','cancelled','withdrawn'].includes(record.registration_status))return null;
+  if(!Opera.safeLink(record.announcement_url)||record.application_open_at&&Date.parse(record.application_open_at)>Date.now())return null;
+  record={...record,title_zh:Opera.auditionText(record.title_zh),notes:Opera.auditionText(record.notes),
+    eligibility_summary:Opera.auditionText(record.eligibility_summary)};
   const dateOnly=!record.application_deadline_at&&Boolean(record.application_deadline_date);
   const deadline=record.application_deadline_at||record.application_deadline_date||null;
+  if(dateOnly&&(!/^\d{4}-\d{2}-\d{2}$/.test(deadline)||!Number.isFinite(Date.parse(deadline))||new Date(deadline).toISOString().slice(0,10)!==deadline))return null;
   if(deadline&&(dateOnly?deadline<romeTodayDate():!Number.isFinite(Date.parse(deadline))||Date.parse(deadline)<Date.now()))return null;
-  const categories={opera_role:'歌剧角色招募',choir:'合唱团招募',vocal_competition:'国际声乐比赛',young_artist:'青年艺术家项目',conservatory_admission:'音乐学院招生',academy:'歌剧学院',theatre_recruitment:'剧院招聘',concert_performance:'音乐会与演出',other_vocal:'声乐机会'};
+  const categories={opera_role:'歌剧试镜',choir:'合唱团招募',vocal_competition:'国际声乐比赛',young_artist:'青年艺术家项目',conservatory_admission:'音乐学院招生',academy:'歌剧学院',theatre_recruitment:'剧院招聘',concert_performance:'音乐会与演出',other_vocal:'声乐机会'};
   const voices=(record.voice_types||[]).filter(v=>v!=='unspecified').map(v=>({soprano:'女高音',mezzo_soprano:'女中音',contralto:'女低音',countertenor:'假声男高音',tenor:'男高音',baritone:'男中音',bass:'男低音',all_voices:'不限声部',unspecified:'声部未注明'}[v]||v));
   const ageLabel=record.age_min!=null&&record.age_max!=null?`年龄要求：${record.age_min}–${record.age_max} 岁`:
     record.age_min!=null?`年龄要求：至少 ${record.age_min} 岁`:record.age_max!=null?`年龄要求：不超过 ${record.age_max} 岁`:'';
-  const details=[record.eligibility_summary,voices.length?`声部：${voices.join('、')}`: '',ageLabel,record.fee_eur!=null?(record.fee_eur===0?'报名费：免费':`报名费：€${record.fee_eur}`):'',record.audition_start_at?`试唱/比赛：${formatDate(record.audition_start_at)}${record.audition_end_at&&record.audition_end_at.slice(0,10)!==record.audition_start_at.slice(0,10)?' 至 '+formatDate(record.audition_end_at):''}`: '',record.notes?`说明：${record.notes}`: ''].filter(Boolean);
+  const eventLabel=record.opportunity_type==='vocal_competition'?'比赛日期':
+    ['opera_role','choir','theatre_recruitment','young_artist'].includes(record.opportunity_type)?'试镜日期':'活动日期';
+  const details=[record.eligibility_summary,voices.length?`声部：${voices.join('、')}`: '',ageLabel,record.fee_eur!=null?(record.fee_eur===0?'报名费：免费':`报名费：€${record.fee_eur}`):'',record.audition_start_at?`${eventLabel}：${formatDate(record.audition_start_at)}${record.audition_end_at&&record.audition_end_at.slice(0,10)!==record.audition_start_at.slice(0,10)?' 至 '+formatDate(record.audition_end_at):''}`: '',record.notes?`说明：${record.notes}`: ''].filter(Boolean);
   const imageCandidate=record.poster_image_url||record.institution_image_url||'';
   const imageAllowed=['official_provided','permission_granted','public_domain'].includes(record.image_rights_status);
   let imageUrl='',imageSourceUrl='';
   if(imageAllowed){try{const parsed=new URL(imageCandidate);if(parsed.protocol==='https:')imageUrl=parsed.href;}catch(error){}}
   try{const source=new URL(record.image_source_url||'');if(['https:','http:'].includes(source.protocol))imageSourceUrl=source.href;}catch(error){}
-  const evidence=(record.evidence||[]).filter(item=>item&&typeof item.url==='string'&&/^https:\/\//i.test(item.url)&&String(item.excerpt||'').trim()).slice(0,4).map(item=>({url:item.url,excerpt:publicExcerpt(item.excerpt).slice(0,320),checkedAt:item.checked_at||'',pdfPage:Number.isInteger(item.pdf_page)?item.pdf_page:null}));
-  return {title:record.title_zh||record.title,originalTitle:record.title_zh&&record.title_zh!==record.title?record.title:'',category:categories[record.opportunity_type]||'声乐机会',type:record.opportunity_type,voiceTypes:record.voice_types||[],ageMin:record.age_min??null,ageMax:record.age_max??null,feeEur:record.fee_eur??null,evidence,contentUpdatedAt:record.content_updated_at||null,verificationCheckedAt:record.last_verified_at||record.checked_at,place:record.location||'地点以公告为准',deadline:record.deadline_conflict?null:deadline,deadlineConflict:record.deadline_conflict,deadlineIsDateOnly:dateOnly,summary:details.join('；')||'详情请以主办方公告为准。',url:record.announcement_url,applicationUrl:record.application_url,officialPdfUrl:record.official_pdf_url,source:record.source_name,imageUrl,imageSourceUrl,imageAlt:record.image_alt_zh||((record.title_zh||record.title)+' 官方图片')};
+  const evidence=(record.evidence||[]).filter(item=>item&&typeof item.url==='string'&&/^https:\/\//i.test(item.url)&&String(item.excerpt||'').trim()).filter(item=>Opera.safeLink(item.url)).map(item=>({url:item.url,excerpt:publicExcerpt(item.excerpt).slice(0,320),checkedAt:item.checked_at||'',pdfPage:Number.isInteger(item.pdf_page)?item.pdf_page:null}));
+  return {id:'call:'+record.id,voices,ageLabel:record.age_label_zh,feeLabel:record.fee_label_zh,warning:record.source_warning_zh,documents:record.documents,eligibility:record.eligibility_summary,notes:record.notes,eventLabel,event:record.audition_start_at,eventEnd:record.audition_end_at,title:record.title_zh||record.title,originalTitle:record.title_zh&&record.title_zh!==record.title?record.title:'',category:categories[record.opportunity_type]||'声乐机会',type:record.opportunity_type,voiceTypes:record.voice_types||[],ageMin:record.age_min??null,ageMax:record.age_max??null,feeEur:record.fee_eur??null,evidence,contentUpdatedAt:record.content_updated_at||null,verificationCheckedAt:record.last_verified_at||record.checked_at,place:record.location||'地点以公告为准',deadline:record.deadline_conflict?null:deadline,deadlineConflict:record.deadline_conflict,deadlineIsDateOnly:dateOnly,summary:details.join('；')||'详情请以主办方公告为准。',url:record.announcement_url,applicationUrl:record.application_url,officialPdfUrl:record.official_pdf_url,source:record.source_name,imageUrl,imageSourceUrl,imageAlt:record.image_alt_zh||((record.title_zh||record.title)+' 官方图片')};
 }
 function parseOpportunityIntent(raw=''){
   let terms=normalizeSearch(raw);
@@ -477,22 +543,22 @@ function parseOpportunityIntent(raw=''){
     ['bass',['男低音','bass','basso','bassi']]
   ];
   for(const [voice,aliases] of voiceAliases){
-    const alias=aliases.find(value=>terms.includes(normalizeSearch(value)));
+    const alias=aliases.slice().sort((a,b)=>b.length-a.length).find(value=>terms.includes(normalizeSearch(value)));
     if(alias){intent.voice=voice;terms=terms.replace(normalizeSearch(alias),' ');break;}
   }
   const typeAliases=[
     ['vocal_competition',['声乐比赛','歌唱比赛','比赛','competition','concorso']],
-    ['opera_role',['歌剧角色','歌剧试唱','试唱','audition','audizione','casting']],
+    ['opera_role',['歌剧角色试镜','歌剧角色试唱','歌剧角色','歌剧试镜','歌剧试唱','试镜','试唱','auditions','audition','audizioni','audizione','casting']],
     ['academy',['歌剧学院','academy','accademia']],['young_artist',['青年艺术家项目','青年艺术家','young artist','yap']],['concert_performance',['音乐会','演出']],['theatre_recruitment',['剧院招聘']],
     ['conservatory_admission',['音乐学院招生','学院招生','入学考试','admission','ammissione']]
   ];
   for(const [type,aliases] of typeAliases){
-    const alias=aliases.find(value=>terms.includes(normalizeSearch(value)));
+    const alias=aliases.slice().sort((a,b)=>b.length-a.length).find(value=>terms.includes(normalizeSearch(value)));
     if(alias){intent.type=type;terms=terms.replace(normalizeSearch(alias),' ');break;}
   }
-  const range=String(raw).match(/(\d{1,2})\s*(?:-|–|至|到)\s*(\d{1,2})\s*(?:岁|anni|years?\s*old)?/i);
+  const range=String(raw).match(/(?<!\d)(\d{1,2})\s*(?:-|–|至|到)\s*(\d{1,2})\s*(?:岁|anni|years?\s*old)?/i);
   const single=String(raw).match(/(\d{1,2})\s*(?:岁|anni|years?\s*old)/i);
-  if(range){
+  if(range&&Number(range[2])>=Number(range[1])){
     intent.age={min:Number(range[1]),max:Number(range[2])};
     terms=terms.replace(normalizeSearch(range[0]),' ');
   }else if(single){
@@ -517,20 +583,23 @@ function verificationDateNote(value){
 }
 function renderCalls(){
   const now=Date.now();
-  const managedSchoolSources=new Set(opportunities.filter(o=>['young_artist','conservatory_admission'].includes(o.opportunity_type)).map(o=>o.source_url));
+  const managedSchoolSources=new Set(opportunities.filter(o=>publishedOpportunity(o)&&['young_artist','conservatory_admission'].includes(o.opportunity_type)).map(o=>o.source_url));
   const derived=conservatoriData.filter(c=>c.manual_status==='open'&&!managedSchoolSources.has(c.manual_source||c.url)).map(c=>{
-    const iso=isoFromText((c.deadline_lines||[]).join(' '));
-    if(!iso||iso<romeTodayDate())return null;
+    const iso=schoolDeadline(c);
+    if(!iso||iso<romeTodayDate()||!Opera.safeLink(c.manual_source||c.url))return null;
     return {
+      id:'school:'+c.number,school:c.number,
       title:`${c.city} · ${c.school}`,
-      category:'学院报名中',
+      eligibility:[...(c.zh?.r||[]),...(c.zh?.notes||[])].join(' '),evidence:(manualNotes[c.number]?.evidence||[]).map(e=>({...e,checkedAt:e.checked_at})),
+      feeLabel:manualNotes[c.number]?.fee_label_zh,ageLabel:manualNotes[c.number]?.age_label_zh,
+      category:c.number>=300?'歌剧院培训':'学院报名中',
       type:'conservatory_admission',
       voiceTypes:[],
       place:c.city,
       deadline:iso,
       deadlineIsDateOnly:true,
-      summary:(c.zh&&((c.zh.d||[])[0]||(c.zh.x||[])[0]))||(c.deadline_lines||[])[0]||'',
-      url:c.manual_source||c.url,
+      summary:[c.zh?.d?.[0],c.zh?.x?.[0],...(c.zh?.r||[]),...(c.zh?.notes||[])].filter(Boolean).join(' '),
+      url:c.manual_source||c.url,applicationUrl:manualNotes[c.number]?.application_url,
       source:'学院官网', verificationCheckedAt:manualNotes[c.number]?.checked_at
     };
   }).filter(Boolean);
@@ -543,17 +612,90 @@ function renderCalls(){
   });
   const today=romeTodayDate();
   const current=merged.filter(o=>!o.deadline||(o.deadlineIsDateOnly?o.deadline>=today:Date.parse(o.deadline)>=now));
+  for(const [id] of Opera.catalog)if(id.startsWith('call:'))Opera.catalog.delete(id);
+  for(const o of current){
+    const panel=o.school?(o.school>=300?'opera-academies':'conservatori'):'open-calls';
+    Opera.add({...o,kind:o.category,path:'#'+panel+'/'+encodeURIComponent(o.id)});
+  }
   const box=$('#opportunities');
   if(box)box.innerHTML=current.length?current.map(o=>{
     const checkedAt=o.verificationCheckedAt?Date.parse(o.verificationCheckedAt):NaN;
     const isStale=Number.isFinite(checkedAt)&&now-checkedAt>7*24*60*60*1000;
     const verificationNote=isStale?'<p class="opportunity-verified">本站已超过 7 天未核对该公告，报名前请查看主办方最新信息。</p>':'';
     const contentUpdateNote=o.contentUpdatedAt&&Number.isFinite(Date.parse(o.contentUpdatedAt))?'<p class="opportunity-updated">官方公告更新：'+esc(formatDate(o.contentUpdatedAt))+'</p>':'';
-    const evidencePanel=o.evidence?.length?`<details class="opportunity-evidence"><summary>查看官方依据（${o.evidence.length}）</summary><ol>${o.evidence.map(item=>`<li><p>${esc(item.excerpt)}</p><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">查看原文证据 ↗</a>${item.pdfPage?` <span>PDF 第${item.pdfPage}页</span>`:''}${item.checkedAt?`<small>核验日期：${esc(formatVerificationDate(item.checkedAt))}</small>`:''}</li>`).join('')}</ol></details>`:'';
-    const deadlineLabel=o.deadlineConflict?'截止日期有出入 · 请向主办方确认':o.deadline?(o.deadlineIsDateOnly?'报名截止：'+formatDateOnly(o.deadline):'报名截止：'+formatDate(o.deadline))+countdown(String(o.deadline).slice(0,10)):'报名截止日期暂未公布 · 请查看主办方公告';
-    return `<article class="opportunity-card">${o.imageUrl?'<figure class="opportunity-media"><img class="opportunity-poster" src="'+esc(o.imageUrl)+'" alt="'+esc(o.imageAlt)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">'+(o.imageSourceUrl?'<figcaption><a href="'+esc(o.imageSourceUrl)+'" target="_blank" rel="noopener noreferrer">图片来源 ↗</a></figcaption>':'')+'</figure>':''}<div class="card-top"><span class="badge">${esc(o.category)}</span><span class="deadline">${esc(deadlineLabel)}</span></div><h3>${esc(o.title)}</h3>${o.originalTitle?`<p class="opportunity-original">${esc(o.originalTitle)}</p>`:'' }<p>${esc(humanText(o.summary))}</p>${contentUpdateNote}${verificationDateNote(o.verificationCheckedAt)}${evidencePanel}<div class="card-meta"><span>⌖ ${esc(o.place)}</span><span>${esc(o.source)}</span></div>${verificationNote}<a class="card-link" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">查看主办方公告 <span>↗</span></a>${window.calendarLink?.(o.title,o.deadline,o.url,"card-link")||""}${o.applicationUrl&&o.applicationUrl!==o.url?`<a class="card-link" href="${esc(o.applicationUrl)}" target="_blank" rel="noopener noreferrer">在线申请 <span>↗</span></a>`:'' }${o.officialPdfUrl?`<a class="card-link" href="${esc(o.officialPdfUrl)}" target="_blank" rel="noopener noreferrer">下载官方简章 PDF <span>↗</span></a>`:''}</article>`;
-  }).join(''):'<div class="empty">'+(current.length?'没有符合这些筛选条件的项目，请调整声部、类型或关键词。':'现在没有确认在招的项目。可以先看考试那栏，挑几个能提前准备的。')+'</div>';
+    const evidencePanel=o.evidence?.length?`<details class="opportunity-evidence"><summary>查看官方依据（${o.evidence.length}）</summary><ol>${o.evidence.map(item=>`<li><p>${esc(item.excerpt)}</p><a href="${esc(item.url)}${item.pdfPage?'#page='+item.pdfPage:''}" target="_blank" rel="noopener noreferrer">查看原文证据</a>${item.pdfPage?` <span>PDF 第${item.pdfPage}页</span>`:''}${item.checkedAt?`<small>核验日期：${esc(formatVerificationDate(item.checkedAt))}</small>`:''}</li>`).join('')}</ol></details>`:'';
+    const deadlineLabel=o.deadlineConflict?'截止日期有出入 · 请向主办方确认':o.deadline?(o.title.includes('早申')?'早申截止：':'报名截止：')+Opera.label(o.deadline)+countdown(Opera.day(o.deadline)):'报名截止日期暂未公布 · 请查看主办方公告';
+    const facts = [
+      ['声部',o.voices?.length?o.voices.join('、'):'请查阅公告'],
+      ['年龄',o.ageLabel||(o.ageMin!=null&&o.ageMax!=null?o.ageMin+'–'+o.ageMax+' 岁':o.ageMin!=null?o.ageMin+' 岁起':o.ageMax!=null?'至 '+o.ageMax+' 岁':'请核对简章')],
+      ['报名费',o.feeLabel||(o.feeEur==null?'未核实':o.feeEur===0?'免费':'€'+o.feeEur)],
+      ...(o.event?[[o.eventLabel,zhDate(Opera.day(o.event))+(o.eventEnd&&Opera.day(o.eventEnd)!==Opera.day(o.event)?' 至 '+zhDate(Opera.day(o.eventEnd)):'')]]:[])
+    ];
+    const link=(url,caption)=>Opera.safeLink(url)?`<a class="card-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(caption)}</a>`:'';
+    return `<article class="opportunity-card" id="record-${esc(o.school?'listing:'+o.school:o.id)}">
+      <div class="card-top"><span class="badge">${esc(o.category)}</span>${Opera.saveButton(o.id)}</div>
+      <h3>${esc(o.title)}</h3>
+      <p class="deadline">${esc(deadlineLabel)}</p>
+      <p class="card-meta">${esc(o.place)} · ${esc(o.source)}</p>
+      ${o.warning?'<p class="notice-critical">'+esc(o.warning)+'</p>':''}
+      <p class="call-brief">${esc([o.feeLabel||(o.feeEur==null?'费用待核实':o.feeEur===0?'免报名费':'报名费 €'+o.feeEur),o.ageLabel,o.voices?.length&&o.voices[0]!=='声部未注明'?o.voices.join('、'):''].filter(Boolean).join(' · '))}</p>
+      ${contentUpdateNote}${verificationDateNote(o.verificationCheckedAt)}${verificationNote}
+      <p class="opportunity-uncertainty" hidden></p>
+      <details class="requirements"><summary>申请条件与材料</summary>
+      ${o.originalTitle?`<p class="opportunity-original">${esc(o.originalTitle)}</p>`:''}
+      ${o.imageUrl?'<figure class="opportunity-media"><img class="opportunity-poster" src="'+esc(o.imageUrl)+'" alt="'+esc(o.imageAlt)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">'+(o.imageSourceUrl?'<figcaption>'+link(o.imageSourceUrl,'图片来源')+'</figcaption>':'')+'</figure>':''}
+      <p>${esc(humanText(o.eligibility||o.summary))}</p>
+      ${o.notes&&o.eligibility?'<p>'+esc(o.notes)+'</p>':''}
+      <dl>${facts.map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+esc(v)+'</dd></div>').join('')}</dl>
+      ${Array.isArray(o.documents)?'<div class="action-row">'+o.documents.map(d=>link(d.url,d.label_zh)).join('')+'</div>':''}
+      </details>${evidencePanel}<div class="action-row">${link(o.url,'查看主办方公告')}${o.applicationUrl!==o.url?link(o.applicationUrl,'申请入口'):''}${link(o.officialPdfUrl,'下载官方简章 PDF')}${window.calendarLink?.(o.title,o.deadline,o.url,"card-link")||""}</div></article>`;
+  }).join(''):'<div class="empty">'+(callsFailed?'项目暂时无法读取，请重新加载。':'暂无已确认仍在报名的项目。')+'</div>';
+  wireCallFilters(current);
   renderTiles();
+}
+function resetCalls(){
+  if($('#callTabs form')){$('#callTabs form').reset();$('#callTabs form').dispatchEvent(new Event('input'));}
+}
+function wireCallFilters(records){
+  const host=$('#callTabs');
+  if(!records.length){host.innerHTML='';return;}
+  const options=[...new Set(records.map(r=>r.category))];
+  const voices={soprano:'女高音',mezzo_soprano:'女中音',contralto:'女低音',countertenor:'假声男高音',tenor:'男高音',baritone:'男中音',bass:'男低音'};
+  host.innerHTML=`<form class="discovery" role="search">
+    <label>关键词<input id="callQuery" type="search" placeholder="如 30 岁 男高音 比赛" autocomplete="off"></label>
+    <label>项目类型<select id="callType"><option value="">全部类型</option>${options.map(v=>'<option>'+esc(v)+'</option>').join('')}</select></label>
+    <label>声部<select id="callVoice"><option value="">全部声部</option>${Object.entries(voices).map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('')}</select></label>
+    <button class="plain" id="resetCalls" type="button">清除筛选</button>
+    </form><p id="callResult" class="quiet" role="status"></p>`;
+  const form=host.querySelector('form');
+  const cards=$$('#opportunities .opportunity-card');
+  function filter(){
+    const intent=parseOpportunityIntent($('#callQuery').value);
+    const voice=$('#callVoice').value||intent.voice;
+    const type=$('#callType').value;
+    let count=0;
+    records.forEach((o,i)=>{
+      const unknown=!o.voiceTypes?.length||o.voiceTypes.includes('unspecified');
+      const types=type?o.category===type:!intent.type||o.type===intent.type||(intent.type==='academy'&&(o.type==='young_artist'||o.school))||(intent.type==='opera_role'&&o.type==='choir');
+      const text=normalizeSearch([o.title,o.originalTitle,o.feeLabel,o.ageLabel,o.summary,o.place,Opera.translated(o.place),o.source,o.category].join(' ')).replace(/italy/g,'italia');
+      const match=types&&(!voice||unknown||o.voiceTypes.includes('all_voices')||o.voiceTypes.includes(voice))
+        &&ageMatchesOpportunity(intent.age,o)&&(!intent.free||o.feeEur===0)
+        &&intent.terms.split(' ').every(t=>text.includes(t));
+      const missing=[voice&&unknown?'声部':'',intent.age&&(o.ageMin==null||o.ageMax==null)?'年龄':''].filter(Boolean);
+      cards[i].hidden=!match;
+      const warning=cards[i].querySelector('.opportunity-uncertainty');
+      warning.hidden=!missing.length;
+      warning.textContent=missing.length?'需另行核对'+missing.join('、')+'要求。':'';
+      if(match)count++;
+    });
+    const tags=[voice?voices[voice]:'',intent.free?'免费':'',intent.age?intent.age.min+(intent.age.max!==intent.age.min?'–'+intent.age.max:'')+' 岁':''].filter(Boolean);
+    $('#callResult').textContent=!count&&intent.free?'未找到明确免报名费的项目。费用未核实的项目已排除。':count?['共 '+count+' 项',...tags].join(' · '):'没有符合条件的项目，请更换关键词或清除筛选。';
+  }
+  form.addEventListener('input',filter);
+  form.addEventListener('change',filter);
+  form.addEventListener('submit',e=>{e.preventDefault();filter();});
+  $('#resetCalls').addEventListener('click',()=>{resetCalls();$('#callQuery').focus();});
+  filter();
 }
 
 /* ---------- conservatories ---------- */
@@ -584,7 +726,7 @@ function isExpiredAcademicSnippet(text){
     });
     return !hasCurrentOrFutureRange;
   }
-  if(years.some(year=>year<currentYear)&&/ammission|admission|bando|selezione|iscrizion|audizion|报名|截止|试唱|考试|招募/i.test(value))return true;
+  if(years.some(year=>year<currentYear)&&/ammission|admission|bando|selezione|iscrizion|audizion|报名|截止|试镜|试唱|考试|招募/i.test(value))return true;
   return Math.max(...years)<currentYear;
 }
 function visibleCurrentLines(lines){
@@ -593,20 +735,19 @@ function visibleCurrentLines(lines){
 function currentDocs(list){
   return (list||[]).filter(url=>{
     const years=(String(url).match(/20\d{2}/g)||[]).map(Number);
-    return !years.length || Math.max(...years)>=2026;
+    return !years.length || Math.max(...years)>=2026 && Math.max(...years)>=currentRomeYear();
   });
 }
 function pickDocs(list){
-  const items=currentDocs(list).filter(url=>!/guida-dsa|dsa|accessibilit|english|inglese/i.test(url))
+  const items=currentDocs(list).filter(url=>Opera.safeLink(url)&&!/guida-dsa|dsa|accessibilit|english|inglese/i.test(url))
     .map(url=>({url,rank:/bando|ammission|iscrizion/i.test(url)?2:(/calendario|programma|prova|gradando|graduatori/i.test(url)?1:0)}))
     .sort((a,b)=>b.rank-a.rank||a.url.length-b.url.length);
   const top=items.filter(x=>x.rank===2);
   return (top.length?top.slice(0,2):items.slice(0,3)).map(x=>x.url);
 }
 function localPdfs(c){
-  const list=[];
-  if(c.pdf_local)list.push(c.pdf_local);
-  for(const extra of c.pdf_locals||[])if(!list.includes(extra))list.push(extra);
+  const paths=[c.pdf_local,...(c.pdf_locals||[])];
+  const list=[...new Set(paths.filter(path=>/^data\/pdfs\/[a-zA-Z0-9._-]+$/.test(path)))];
   return currentDocs(list);
 }
 function stateLabel(state){
@@ -625,6 +766,19 @@ function stateClass(state=''){
   if(/已截止|上期已截止|上一期已截止|旧公告/.test(state))return 'state--closed';
   if(/读不到|暂无法读取/.test(state))return 'state--offline';
   return 'state--neutral';
+}
+function schoolDeadline(c){
+  const n=manualNotes[c.number];
+  if(!n||n.status!=='open'||!Opera.safeLink(n.source_url))return '';
+  const end=n.application_deadline_date||isoFromText((n.deadline_lines||[]).join(' '));
+  if(n.application_open_date&&(!Opera.validDate(n.application_open_date)||n.application_open_date>romeTodayDate()))return '';
+  return Opera.validDate(end)?end:'';
+}
+function schoolState(c){
+  const deadline=schoolDeadline(c);
+  if(c.manual_status==='closed'||deadline&&deadline<romeTodayDate())return '已截止';
+  if(c.manual_status==='open'&&deadline)return '报名中';
+  return c.zh?.state||'日期待核实';
 }
 function consLine(c){
   const zh=c.zh||{};
@@ -646,7 +800,8 @@ function consLine(c){
 }
 function consCard(c){
   const zh=c.zh||{};
-  const state=zh.state||(c.manual_status==='open'?'报名中':c.manual_status==='closed'?'已截止':'招生信息未注明');
+  const state=schoolState(c);
+  const stale=c.cached||c.status!=='ok'||c.http_status>=400;
   const zhNoteLines=Array.isArray(zh.notes)?zh.notes:(zh.notes?[zh.notes]:[]);
   const rawLines=[...(c.deadline_lines||[]),...(c.exam_dates||[]),...(c.requirements||[]),...(c.fallback_lines||[]),...(zh.d||[]),...(zh.x||[]),...(zh.r||[]),...zhNoteLines];
   const hasHiddenHistory=rawLines.some(isExpiredAcademicSnippet);
@@ -674,7 +829,7 @@ function consCard(c){
     reqs.length?`<span class="orig-key">官方页面摘录 · 申请要求</span>${reqs.map(v=>esc(publicExcerpt(v))).join('<br>')}`:'',
     soft.length?`<span class="orig-key">官网页面其他信息</span>${soft.map(v=>esc(publicExcerpt(v))).join('<br>')}`:''
   ].filter(Boolean).join('<br><br>');
-  return `<details class="cons-card${c.number>=300?' cons-card--academy':''}">
+  return `<details id="record-school:${esc(c.number)}" class="cons-card${c.number>=300?' cons-card--academy':''}">
    <summary>
      <span class="cons-city">${esc(publicExcerpt(c.city))}</span>
      <span class="cons-school">${esc(publicExcerpt(c.school))}</span>
@@ -683,14 +838,18 @@ function consCard(c){
      <span class="cons-caret" aria-hidden="true">›</span>
    </summary>
    <div class="cons-body">
+     ${Opera.saveButton('school:'+c.number)}
+     ${state==='报名中'&&Opera.safeLink(manualNotes[c.number]?.application_url)?'<a class="doc-link" target="_blank" rel="noopener noreferrer" href="'+esc(manualNotes[c.number].application_url)+'">官方报名表 ↗</a>':''}
      ${zhBlocks?`<div class="cons-zh">${zhBlocks}</div>`:''}
-     ${verificationDateNote(manualNotes[c.number]?.checked_at||c.last_verified_at||c.content_updated_at)}
+     ${verificationDateNote(manualNotes[c.number]?.checked_at||c.last_verified_at)}
+     ${state==='报名中'?'<p><a href="#open-calls/'+encodeURIComponent('school:'+c.number)+'" class="doc-link">查看简章依据与日历</a></p>':''}
+     ${c.manual_checked_at&&Date.now()-Date.parse(c.manual_checked_at)>604800000?'<p class="opportunity-verified">上次核对已超过 7 天，请查阅本季公告。</p>':''}
      ${origBlocks?`<details class="cons-orig-wrap"><summary>查看官方原文与页面摘录</summary><div class="cons-orig">${origBlocks}${staleMark(said)}</div></details>`:''}
-     <p class="cons-docs"><span class="docs-key">对应官方文件</span>
-       ${locals.map((u,i)=>`<a class="doc-link doc-link--local" href="${esc(u)}" target="_blank" rel="noopener">站内文件 ${locals.length>1?i+1:''} ↓</a>`).join('')}
-       ${docs.map(d=>`<a class="doc-link" href="${esc(d)}" target="_blank" rel="noopener">${esc(fileLabel(d))} ↗</a>`).join('')}
-       <a class="doc-link" href="${esc(c.url)}" target="_blank" rel="noopener">招生与报名入口（院校官网）↗</a>
-     </p>
+     ${locals.length||docs.length?'<p class="cons-docs"><span class="docs-key">对应官方文件</span>':'<p class="cons-docs">'}
+       ${locals.map((u,i)=>`<a class="doc-link doc-link--local" href="${esc(u)}" target="_blank" rel="noopener">站内文件 ${locals.length>1?i+1:''}</a>`).join('')}
+       ${docs.map(d=>`<a class="doc-link" href="${esc(d)}" target="_blank" rel="noopener">${esc(fileLabel(d))}</a>`).join('')}
+       <a class="doc-link" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">招生与报名入口（院校官网）↗</a>
+       </p>
    </div>
  </details>`;
 }
@@ -698,7 +857,7 @@ function filterInstitutionRecords(records,query,dateOnly,levelFilter='all',audie
   const q=normalizeSearch(query);
   return records.filter(c=>{
     const zh=c.zh||{};
-    const searchable=[c.city,c.school,c.status,zh.state,...visibleCurrentLines(c.deadline_lines),...visibleCurrentLines(c.exam_dates),...visibleCurrentLines(c.requirements),...visibleCurrentLines(c.fallback_lines),...visibleCurrentLines(zh.d),...visibleCurrentLines(zh.x),...visibleCurrentLines(zh.r),...visibleCurrentLines(Array.isArray(zh.notes)?zh.notes:[zh.notes||''])].filter(Boolean).join(' ');
+    const searchable=[c.city,c.school,schoolState(c),...visibleCurrentLines(c.deadline_lines),...visibleCurrentLines(c.exam_dates),...visibleCurrentLines(c.requirements),...visibleCurrentLines(c.fallback_lines),...visibleCurrentLines(zh.d),...visibleCurrentLines(zh.x),...visibleCurrentLines(zh.r),...visibleCurrentLines(Array.isArray(zh.notes)?zh.notes:[zh.notes||''])].filter(Boolean).join(' ');
     if(q&&!normalizeSearch(searchable).includes(q))return false;
     const sourceText=normalizeSearch(searchable);
     const levelMatch=levelFilter==='all'||
@@ -706,7 +865,7 @@ function filterInstitutionRecords(records,query,dateOnly,levelFilter='all',audie
       (levelFilter==='biennio'&&/\bbiennio\b/.test(sourceText))||
       (levelFilter==='propedeutico'&&/\bpropedeutic/.test(sourceText));
     if(!levelMatch)return false;
-    const internationalMatch=/studenti internazionali|international students|extra ue|non eu|non-eu|international applicants/.test(sourceText);
+    const internationalMatch=/国际生|国际学生|studenti stranieri|studenti internazionali|international students|extra ue|non eu|non-eu|international applicants/.test(sourceText);
     if(audienceFilter==='international'&&!internationalMatch)return false;
     if(dateOnly){
       const z=c.zh||{};
@@ -741,8 +900,6 @@ function renderConservatori(){
   const wrap=$('#consGroups');
   if(!wrap)return;
   const schools=conservatoriData.filter(c=>(c.number||0)<300);
-  const readable=schools.filter(c=>c.status==='ok');
-
   const filtered=filterInstitutionRecords(schools,consQuery,consDateOnly,consLevelFilter,consAudienceFilter);
   const groups=filtered.length?[{title:'公立音乐学院',hint:'Conservatorio',items:filtered}]:[];
   wrap.innerHTML=groups.map(g=>`<section class="cons-group"><div class="cons-group-head"><h3>${g.title}</h3><span>${g.hint} · ${g.items.length} 所</span></div><div class="cons-list">${g.items.map(consCard).join('')}</div></section>`).join('');
@@ -759,11 +916,11 @@ function renderAcademies(){
     {title:'歌剧院 Accademia',hint:'Opera Academy',items:filtered.filter(c=>c.institution_type==='opera_academy')},
     {title:'剧院合唱学校',hint:'Choral School · 独立培养类别',items:filtered.filter(c=>c.institution_type==='choral_school')}
   ].filter(g=>g.items.length);
-  const activeAcademies=opportunities.map(publishedOpportunity).filter(item=>item&&item.category==='青年艺术家项目')
+  const activeAcademies=opportunities.map(publishedOpportunity).filter(item=>item&&['young_artist','academy'].includes(item.type)&&(!academyDateOnly||item.deadline))
     .filter(item=>!academyQuery||normalizeSearch([item.title,item.place,item.summary].join(' ')).includes(normalizeSearch(academyQuery)));
   const institutionHtml=groups.map(g=>'<section class="cons-group"><div class="cons-group-head"><h3>'+esc(g.title)+'</h3><span>'+esc(g.hint)+' · '+g.items.length+' 个项目</span></div><div class="cons-list">'+g.items.map(consCard).join('')+'</div></section>').join('');
-  const academyHtml=activeAcademies.map(item=>'<article class="opportunity-card academy-opportunity-card"><div class="card-top"><span class="badge">官方核验 · 青年歌唱家培养</span><span class="deadline">报名截止：'+esc(formatDate(item.deadline))+esc(countdown(String(item.deadline).slice(0,10)))+'</span></div><h3>'+esc(item.title)+'</h3>'+(item.originalTitle?'<p class="opportunity-original">'+esc(item.originalTitle)+'</p>':'')+'<p>'+esc(humanText(item.summary))+'</p>'+verificationDateNote(item.verificationCheckedAt)+'<div class="card-meta"><span>⌖ '+esc(item.place)+'</span><span>'+esc(item.source)+'</span></div><a class="card-link" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">查看主办方公告 <span>↗</span></a>'+(item.applicationUrl?'<a class="card-link" href="'+esc(item.applicationUrl)+'" target="_blank" rel="noopener noreferrer">查看申请材料 <span>↗</span></a>':'')+(item.officialPdfUrl?'<a class="card-link" href="'+esc(item.officialPdfUrl)+'" target="_blank" rel="noopener noreferrer">下载官方简章 PDF <span>↗</span></a>':'')+'</article>').join('');
-  wrap.innerHTML=institutionHtml+(academyHtml?'<section class="cons-group"><div class="cons-group-head"><h3>正在开放报名的培养项目</h3><span>Verified · '+activeAcademies.length+' 个</span></div><div class="opportunity-list">'+academyHtml+'</div></section>':'');
+  const academyHtml=activeAcademies.map(item=>'<article class="opportunity-card academy-opportunity-card"><div class="card-top"><span class="badge">歌剧研修</span><span class="deadline">'+(item.title.includes('早申')?'早申截止：':'报名截止：')+esc(item.deadline?Opera.label(item.deadline)+countdown(Opera.day(item.deadline)):'暂未公布')+'</span></div><h3>'+esc(item.title)+'</h3>'+Opera.saveButton(item.id)+(item.originalTitle?'<p class="opportunity-original">'+esc(item.originalTitle)+'</p>':'')+'<p>'+esc(humanText(item.eligibility))+'</p><p>'+esc(item.feeLabel||'费用待核实')+'</p><a class="card-link" href="#open-calls/'+encodeURIComponent(item.id)+'">查看完整要求与依据</a>'+verificationDateNote(item.verificationCheckedAt)+'<div class="card-meta"><span>'+esc(item.place)+'</span><span>'+esc(item.source)+'</span></div><a class="card-link" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer">查看主办方公告</a>'+(item.applicationUrl!==item.url&&Opera.safeLink(item.applicationUrl)?'<a class="card-link" href="'+esc(item.applicationUrl)+'" target="_blank" rel="noopener noreferrer">查看申请材料</a>':'')+(Opera.safeLink(item.officialPdfUrl)?'<a class="card-link" href="'+esc(item.officialPdfUrl)+'" target="_blank" rel="noopener noreferrer">下载官方简章 PDF</a>':'')+'</article>').join('');
+  wrap.innerHTML=(academyHtml?'<section class="cons-group"><div class="cons-group-head"><h3>近期研修项目</h3><span>'+activeAcademies.length+' 个</span></div><div class="opportunity-list">'+academyHtml+'</div></section>':'')+institutionHtml;
   const total=programs.filter(c=>c.institution_type==='opera_academy').length+activeAcademies.length;
   const count=$('#academyCount');
   if(count)count.textContent=total+' 个已核验项目';
@@ -773,73 +930,74 @@ function renderAcademies(){
 }
 
 function renderTiles(){
-  const callsCount=$('#opportunities')?$('#opportunities').querySelectorAll('.opportunity-card').length:0;
-  const schools=conservatoriData.filter(c=>(c.number||0)<300);
-  const readable=schools.filter(c=>c.status==='ok').length;
-  const academyCount=conservatoriData.filter(c=>c.institution_type==='opera_academy').length+opportunities.filter(o=>['young_artist','academy'].includes(o.opportunity_type)&&publishedOpportunity(o)).length;
-  const set=(id,text)=>{const el=document.getElementById(id);if(el)el.textContent=text;};
-  set('statCalls',callsCount?String(callsCount):'0');
-  set('statSchools',schools.length?String(readable):'—');
-  set('statAcademies',academyCount?String(academyCount):'—');
-  set('statSongs',archiveLoaded?String(repertoire.length):(repertoireLoaded?'持续更新':'—'));
-  set('statMasterclasses',masterclassCount===null?'—':String(masterclassCount));
+  if(callsReady&&coursesReady){
+    if(!callsFailed&&masterclassCount!==null)Opera.importBookmarks();
+    Opera.diary();
+    const note=$('#diaryStatus');
+    note.hidden=!callsFailed&&!schoolsFailed&&masterclassCount!==null;
+  }
+  if(!$('#planner').hidden)Opera.renderPlans();
 }
-
-/* ---------- loading ---------- */
 async function loadMasterclassCount(){
   try{
-    const response=await fetch(new URL('data/masterclasses.json',sourceRoot),{cache:'no-store'});
-    if(!response.ok)throw new Error('HTTP '+response.status);
-    const data=await response.json();
-    const isCurrentOrUndated=value=>!value||(Number.isFinite(Date.parse(value))&&Date.parse(value)>=Date.now());masterclassCount=(data.items||[]).filter(item=>{if(item.publication_status!=='published'||item.review_status!=='verified'||item.publisher_status!=='official')return false;const eventEnd=item.end_at||item.start_at;return !eventEnd||isCurrentOrUndated(eventEnd);}).length;
-  }catch(error){masterclassCount=null;}
+    const data=await Opera.get('data/masterclasses.json');
+    const isCurrentOrUndated=value=>!value||(Number.isFinite(Date.parse(value))&&Date.parse(value)>=Date.now());
+    const courseNotice=$('#courseDataStatus');
+    courseNotice.hidden=!data.offline;
+    courseNotice.textContent=data.offline?'课程更新暂时失败，以下为上次保存的课程。报名前请核对官网。':'';
+    const items=data.items.filter(item=>{
+      if(!Opera.trusted(item))return false;
+      if(item.publication_status!=='published'||item.review_status!=='verified'||item.publisher_status!=='official')return false;
+      const eventEnd=item.end_at||item.start_at;
+      return !eventEnd||isCurrentOrUndated(eventEnd);
+    });
+    for(const [id] of Opera.catalog)if(id.startsWith('course:'))Opera.catalog.delete(id);
+    for(const item of items){
+      const onTime=item.application_deadline_at?Opera.upcoming(item.application_deadline_at):item.application_deadline_date>=romeTodayDate();
+      const state=item.registration_status==='closed'?'closed':item.registration_status==='preview'||Date.parse(item.application_open_at)>Date.now()||(!item.application_deadline_at&&!item.application_deadline_date)?'preview':onTime?'open':'closed';
+      Opera.course(item,state);
+    }
+    masterclassCount=items.length;
+  }catch{masterclassCount=null;}
+  coursesReady=true;
   renderTiles();
 }
-async function loadCallData(){
-  const status=$('#callDataStatus');
-  try{
-    const response=await fetch(new URL('data/opportunities.json',sourceRoot),{cache:'no-store',signal:AbortSignal.timeout?.(15000)});
-    if(!response.ok)throw new Error('HTTP '+response.status);
-    const data=await response.json();
-    if(!Array.isArray(data.items))throw new Error('Invalid catalog');
-    opportunities=data.items;
-    status.hidden=response.headers.get('X-OperaLab-Cache')!=='offline';
-    status.textContent=status.hidden?'':'更新暂时失败，以下为上次保存的项目。报名前请核对官网。';
-  }catch(error){
-    status.hidden=false;
-    status.textContent='项目暂时无法更新，请稍后刷新页面。';
-  }
-}
-
 async function loadConservatori(){
-  const calls=loadCallData().then(renderCalls);
   try{
-    const [res,manual,zh]=await Promise.all([
-      fetch(new URL('data/conservatori.json',sourceRoot),{cache:'no-store'}),
-      fetch(new URL('data/conservatori_manual.json',sourceRoot),{cache:'no-store'}).catch(()=>null),
-      fetch(new URL('data/conservatori_zh.json',sourceRoot),{cache:'no-store'}).catch(()=>null)
-    ]);
-    if(!res.ok)throw new Error(`HTTP ${res.status}`);
-    const data=await res.json();
-    conservatoriData=data.items||[];
-    if(manual&&manual.ok){
-      const m=await manual.json();
+    const [data,manual,zh,opportunityData]=await Promise.all([
+      'data/conservatori.json','data/conservatori_manual.json','data/conservatori_zh.json','data/opportunities.json'
+    ].map(file=>Opera.get(file).catch(()=>null)));
+    callsFailed=!opportunityData;
+    const callStatus=$('#callDataStatus');
+    callStatus.hidden=!callsFailed&&!opportunityData.offline;
+    callStatus.textContent=callsFailed?'招募与比赛暂时无法刷新，请稍后重试。':callStatus.hidden?'':'更新暂时失败，以下为上次保存的项目。报名前请核对官网。';
+    schoolsFailed=!data||!manual;
+    opportunities=opportunityData?.items||[];
+    conservatoriData=(data?.items||[]).filter(c=>Opera.safeLink(c.url));
+    manualNotes={};
+    if(manual){
+      const m=manual;
       manualNotes={};
       for(const entry of m.items||[])manualNotes[entry.number]=entry;
       for(const item of conservatoriData){
         const note=manualNotes[item.number];
+        if(note&&Opera.safeLink(note.source_url)){
+          item.manual_checked_at=note.checked_at;item.manual_source=note.source_url;
+          for(const field of ['deadline_lines','exam_dates','requirements'])item[field]=note[field]||[];
+          item.fallback_lines=note.notes||[];
+        }
         if(note&&note.zh)item.zh=Object.assign({},note.zh);
         if(note&&note.notes&&note.notes.length)item.zh=Object.assign({},item.zh||{},{notes:note.notes});
         if(note&&note.institution_type)item.institution_type=note.institution_type;
         if(note&&['open','closed','unknown'].includes(note.status))item.manual_status=note.status;
       }
     }
-    if(zh&&zh.ok){
-      const z=await zh.json();
+    if(zh){
+      const z=zh;
       zhNotes=z.items||{};
       for(const item of conservatoriData){
         const note=zhNotes[String(item.number)];
-        if(!note)continue;
+        if(!note||manualNotes[item.number]?.zh)continue;
         const merged=Object.assign({},item.zh||{});
         if(note.state)merged.state=note.state;
         if(note.d&&note.d.length)merged.d=note.d;
@@ -849,21 +1007,29 @@ async function loadConservatori(){
       }
     }
     const updateEl=$('#updatedAt');
-    const contentUpdatedAt=data.content_updated_at||'';
+    const contentUpdatedAt=data?data.content_updated_at||'':'';
     if(updateEl){
       if(contentUpdatedAt&&Number.isFinite(Date.parse(contentUpdatedAt))){
         updateEl.textContent=`院校最近更新：${new Intl.DateTimeFormat('zh-CN',{timeZone:'Europe/Rome',year:'numeric',month:'numeric',day:'numeric'}).format(new Date(contentUpdatedAt))}`;
-      }else if(data.generated_at&&Number.isFinite(Date.parse(data.generated_at))){
+      }else if(data?.generated_at&&Number.isFinite(Date.parse(data.generated_at))){
         updateEl.textContent='本站数据最近更新：'+new Intl.DateTimeFormat('zh-CN',{timeZone:'Europe/Rome',year:'numeric',month:'numeric',day:'numeric'}).format(new Date(data.generated_at))+' · 非院校公告发布日期';
       }else{
         updateEl.textContent='院校官网未统一注明内容更新时间；数据读取时间不是公告更新时间。';
       }
     }
-  }catch(error){conservatoriData=[];$('#updatedAt').textContent='暂时无法载入数据，请重新载入。';}
-  await calls;
+  }catch(error){schoolsFailed=true;conservatoriData=[];}
+  for(const [id] of Opera.catalog)if(id.startsWith('school:'))Opera.catalog.delete(id);
+  for(const c of conservatoriData){
+    const academy=c.number>=300;
+    Opera.add({id:'school:'+c.number,title:c.city+' · '+c.school,url:c.url,kind:academy?'歌剧院培训':'院校招生',
+      path:'#'+(academy?'opera-academies':'conservatori')+'/school:'+c.number,state:c.manual_status==='closed'?'closed':''});
+  }
+  callsReady=true;
+  renderCalls();
   renderConservatori();
   renderAcademies();
-  renderCalls();
+  if(schoolsFailed)$('#updatedAt').textContent='部分院校资料载入失败，请重试。';
+  if(location.hash.includes('/'))route();
 }
 
 
@@ -905,8 +1071,8 @@ function renderEuropeInstitutions(){
         '<h4>'+esc(item.institution||"未命名机构")+'</h4>'+
         '<p>'+esc(europeCountryNames[item.country]||item.country)+(item.city?" · "+esc(item.city):"")+'</p>'+
         '<div class="europe-institution-links">'+
-        (website?'<a href="'+esc(website)+'" target="_blank" rel="noopener noreferrer">院校官网 ↗</a>':"")+
-        (profile?'<a href="'+esc(profile)+'" target="_blank" rel="noopener noreferrer">AEC 档案 ↗</a>':"")+
+        (website?'<a href="'+esc(website)+'" target="_blank" rel="noopener noreferrer">院校官网</a>':"")+
+        (profile?'<a href="'+esc(profile)+'" target="_blank" rel="noopener noreferrer">AEC 档案</a>':"")+
         '</div></article>';
     }).join("");
     return '<details class="europe-country-group" '+(query||europeCountry!=="all"?"open":"")+'><summary><span>'+
@@ -917,9 +1083,7 @@ function renderEuropeInstitutions(){
 async function loadEuropeInstitutions(){
   const target=$("#europeInstitutions");
   try{
-    const response=await fetch(new URL("data/europe_institutions.json",sourceRoot),{cache:"no-store"});
-    if(!response.ok)throw new Error("HTTP "+response.status);
-    const data=await response.json();
+    const data=await Opera.get("data/europe_institutions.json");
     europeInstitutions=Array.isArray(data.items)?data.items:[];
     const countries=[...new Set(europeInstitutions.map(item=>item.country).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
     const select=$("#europeCountryFilter");
@@ -937,18 +1101,25 @@ async function loadEuropeInstitutions(){
 /* ---------- wiring ---------- */
 function bindPanelLinks(){
   document.addEventListener('click',event=>{
-    const opener=event.target.closest('[data-open]');
-    if(opener&&!opener.classList.contains('lyrics-toggle')){
-      const name=opener.dataset.open;
-      if(document.getElementById(name)){event.preventDefault();openPanel(name);}
-      return;
+    if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button>0)return;
+    const button=event.target.closest('button.tile[data-open]');
+    if(button){visit('#'+button.dataset.open);return;}
+    const link=event.target.closest('a[href^="#"]');
+    if(link&&(panelNames.includes(link.hash.slice(1).split('/')[0])||link.closest('.admission-links'))){
+      event.preventDefault();visit(link.hash);return;
     }
-    const back=event.target.closest('[data-back]');
-    if(back){event.preventDefault();backToTiles();}
+    if(event.target.closest('[data-back],.mast a[href="./"]')){
+      event.preventDefault();visit('');
+    }
   });
 }
 bindPanelLinks();
-$('#refreshButton').addEventListener('click',()=>{loadConservatori();loadRepertoire();});
+$('#refreshButton').addEventListener('click',async event=>{
+  const button=event.currentTarget;
+  button.textContent='更新中…';button.disabled=true;
+  await Promise.all([loadConservatori(),loadMasterclassCount()]);
+  button.textContent='更新数据';button.disabled=false;
+});
 const europeInput=$('#europeSearchInput');
 if(europeInput)europeInput.addEventListener('input',event=>{europeQuery=event.target.value;renderEuropeInstitutions();});
 const europeSelect=$('#europeCountryFilter');
@@ -982,12 +1153,12 @@ if(expandAll)expandAll.addEventListener('click',()=>{
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;$('#installButton').hidden=false;});
 $('#installButton').addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;$('#installButton').hidden=true;}else{alert('请使用 Safari 打开本网站，点击“分享”，再选择“添加到主屏幕”。');}});
 if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone){$('#installButton').hidden=false;}
-if('serviceWorker' in navigator && /^https?:$/.test(location.protocol))navigator.serviceWorker.register(new URL('service-worker.js',sourceRoot)).catch(()=>{});
+if(!document.querySelector('meta[name=opera-feed]') && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol))navigator.serviceWorker.register(new URL('service-worker.js',sourceRoot)).catch(()=>{});
 $('#musicSearchForm').addEventListener('submit',event=>{event.preventDefault();renderMusicSearch($('#musicSearchInput').value);});
 const musicVoiceFilter=$('#musicVoiceFilter');
 if(musicVoiceFilter)musicVoiceFilter.addEventListener('change',()=>renderMusicSearch($('#musicSearchInput').value));
 let musicSearchTimer=null;
-$('#musicSearchInput').addEventListener('input',event=>{const value=event.target.value;clearTimeout(musicSearchTimer);musicSearchTimer=setTimeout(()=>renderMusicSearch(value),160);});
+$('#musicSearchInput').addEventListener('input',event=>{clearTimeout(musicSearchTimer);musicSearchTimer=setTimeout(()=>renderMusicSearch($('#musicSearchInput').value),160);});
 document.addEventListener('click',event=>{
   const suggest=event.target.closest('[data-suggest]');
   if(suggest){
@@ -1007,7 +1178,7 @@ document.addEventListener('click',event=>{
     if(full)full.hidden=open;
     if(preview)preview.hidden=!open;
     toggle.dataset.open=open?'0':'1';
-    toggle.textContent=open?'展开完整文本 ↓':'收起文本 ↑';
+    toggle.textContent=open?'展开完整文本':'收起文本';
   }
 });
 $$('.search-chip').forEach(button=>button.addEventListener('click',()=>{const q=button.dataset.query;if(!q)return;$('#musicSearchInput').value=q;renderMusicSearch(q);}));
@@ -1020,12 +1191,4 @@ loadConservatori();
 loadMasterclassCount();
 loadEuropeInstitutions();
 
-/* Direct links from other pages can open a homepage panel by hash. */
-window.addEventListener('load',()=>{
-  const panelName=decodeURIComponent(location.hash.slice(1));
-  if(['open-calls','conservatori','opera-academies','music-library'].includes(panelName)){
-    openPanel(panelName,{scroll:false});
-    const panel=document.getElementById(panelName);
-    if(panel)requestAnimationFrame(()=>panel.scrollIntoView({behavior:'smooth',block:'start'}));
-  }
-},{once:true});
+if(location.hash)route();
