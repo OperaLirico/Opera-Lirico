@@ -89,7 +89,11 @@ button{font:inherit;color:inherit}
 .card-link:hover{color:var(--gold)}
 .empty{border:1px dashed var(--line);border-radius:12px;padding:26px;text-align:center;color:var(--ink-soft);font-size:13px}
 /* music */
-.music-filter-row{display:flex;justify-content:flex-end;margin-top:12px}\n.music-voice-filter{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--ink-soft)}\n.music-voice-filter select{border:1px solid var(--line);border-radius:999px;background:var(--paper-2);color:var(--brand);padding:7px 13px;font:inherit;max-width:180px}\n.music-voice-filter select:focus-visible{outline:2px solid var(--action);outline-offset:3px;}\n.music-search{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.music-filter-row{display:flex;justify-content:flex-end;margin-top:12px}
+.music-voice-filter{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--ink-soft)}
+.music-voice-filter select{border:1px solid var(--line);border-radius:999px;background:var(--paper-2);color:var(--brand);padding:7px 13px;font:inherit;max-width:180px}
+.music-voice-filter select:focus-visible{outline:2px solid var(--action);outline-offset:3px;}
+.music-search{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
 .music-search-field{display:flex;align-items:center;gap:8px;flex:1 1 320px;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:10px 16px}
 .music-search-field input{flex:1;border:0;background:none;font-size:15px;outline:none;min-width:0}
 .music-search button[type=submit]{border:0;border-radius:999px;background:var(--brand);color:#f4ecdb;padding:10px 22px;font-size:14px;cursor:pointer}
@@ -200,39 +204,6 @@ footer a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(
   .count-pill{margin-left:0}
   .cons-card summary{grid-template-columns:auto 1fr auto;grid-template-areas:"city state caret" "school school caret" "line line line"}
 }
-@media (prefers-color-scheme:dark){
-  :root{
-    color-scheme:dark;
-    --ink:#efe9dc;
-    --ink-soft:#a8b3ac;
-    --paper:#111613;
-    --paper-2:#18201d;
-    --line:#2b3733;
-    --brand:#0d2b25;
-    --brand-2:#8fc7b5;
-    --gold:#e0b074;
-    --gold-soft:#e8c58f;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px rgba(0,0,0,.45);
-  }
-  body::before{background:radial-gradient(1000px 520px at 10% -12%,rgba(224,176,116,.1),transparent 62%),radial-gradient(900px 480px at 94% 0,rgba(143,199,181,.08),transparent 65%)}
-  .topbar{background:rgba(17,22,19,.86)}
-  .brand-mark{background:#f3e9d3;color:#12211c}
-  .tile-stat b{color:#e8c58f}
-  .tile-stat span{color:#a8b3ac}
-  .badge,.badge--gold,.cons-state.state--open,.doc-link--local,.pdf-kind--local,.score-download{background:#3a2c1a;color:#f0c08a;border-color:#4a3722}
-  .deadline{color:#e6b078}
-  .music-hit{background:#2a2318;color:#ecc392}
-  .cons-state.state--closed{background:#202b27;color:#93a29b}
-  .cons-state.state--offline{background:#2b2220;color:#c79a9a}
-  .cons-state.state--neutral{background:#242927;color:#a8b3ac}
-  .cons-zh{background:#1b2420;border-left-color:#5a4a30}
-  .cons-orig{background:#151c19;border-color:var(--line)}
-  .music-search button[type=submit],.reading-link{background:#8fc7b5;color:#0f1b17}
-  .music-search button[type=submit]:hover,.reading-link:hover{background:#a7d6c5}
-  .ghost-toggle[aria-pressed="true"]{background:#8fc7b5;border-color:#8fc7b5;color:#0f1b17}
-}
-
-
 /* Curated repertoire landing groups */
 .music-feature-group{margin:22px 0 28px;padding-top:14px;border-top:1px solid var(--line,#e7e2d8)}
 .music-feature-group h3{margin:0 0 12px;font-size:1.05rem;color:var(--ink,#20332e)}
