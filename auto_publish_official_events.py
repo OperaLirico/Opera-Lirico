@@ -4,7 +4,7 @@ from __future__ import annotations
 import hashlib, json, re
 from datetime import date, datetime
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 from discover_masterclasses import canonical_url, is_already_published, is_generic_candidate_title
 from discover_italian_vocal_web import extract_event_dates
@@ -191,6 +191,13 @@ NOTICE_TOKEN = re.compile(r"(?:audizion\w*|selezion\w*|concors\w*|competition\w*
 NOTICE_INDEX_TOKENS = set("i il le gli avvisi bandi bando concorsi concorso audizioni audizione selezioni selezione competition competitions auditions recruitment open current closed opportunita opportunities lavori lavoro vacancies jobs di e ed per and or all archive archivio index html htm vocal opera".split())
 
 
+def notice_identity(url):
+    parts = urlsplit(canonical_url(url))
+    pairs = [(key, value) for key, value in parse_qsl(parts.query, keep_blank_values=True)
+             if not key.lower().startswith("utm_")]
+    return urlunsplit(parts._replace(query=urlencode(pairs)))
+
+
 def opportunity_notice_keys(item, fields=("source_url", "official_pdf_url", "announcement_url")):
     keys = set()
     for field in fields:
@@ -205,7 +212,7 @@ def opportunity_notice_keys(item, fields=("source_url", "official_pdf_url", "ann
             and tokens - NOTICE_INDEX_TOKENS
             and any(NOTICE_TOKEN.fullmatch(token) for token in tokens)
         ):
-            keys.add(canonical_url(url))
+            keys.add(notice_identity(url))
     return keys
 
 
@@ -228,7 +235,7 @@ def exclude_curated_opportunities(candidates, published_items):
         if keys and urlsplit(primary).path.lower().endswith(".pdf"):
             for field in ("announcement_url", "application_url"):
                 link = clean(item.get(field))
-                if (https(link) and canonical_url(link) not in keys
+                if (https(link) and notice_identity(link) not in keys
                         and not urlsplit(link).path.lower().endswith(".pdf")
                         and (field == "application_url" or opportunity_notice_keys(item, (field,)))):
                     return False
