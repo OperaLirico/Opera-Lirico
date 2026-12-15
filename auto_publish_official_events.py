@@ -300,7 +300,11 @@ def merge(path,incoming,keyfn,today=None,cancelled=()):
             if row.get("publication_status")!="published": continue
             end=row.get("end_at") or row.get("performance_end_at") or row.get("audition_end_at")
             deadline=row.get("application_deadline_at") or row.get("application_deadline_date")
-            if "opportunity_type" not in row: deadline=None
+            if "opportunity_type" not in row:
+                # A dated course remains visible after registration closes.
+                # Without a session date, the application deadline is the only known cutoff.
+                end = end or row.get("start_at")
+                if end: deadline = None
             auto_cancelled = row.get("id","").startswith("auto-") and keyfn(row) in cancelled
             if auto_cancelled or any(v and v[:10]<today.isoformat() for v in (end,deadline)):
                 row["publication_status"]="archived"

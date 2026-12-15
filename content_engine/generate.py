@@ -5,7 +5,6 @@ import html, json, re
 from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
-import cairosvg
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "build" / "social-drafts"
@@ -23,6 +22,10 @@ def date_is_current(value):
         return True
     try:
         parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        if "T" in str(value):
+            if parsed.tzinfo is None:
+                return False
+            return parsed >= datetime.now(ZoneInfo("Europe/Rome"))
         return parsed.date() >= TODAY
     except (TypeError, ValueError):
         return False
@@ -54,11 +57,12 @@ def eligible(item, category):
         return False
     if not item.get("id") or not item.get("title") or not item.get("source_url") or not item.get("source_name"):
         return False
-    if category == "声乐大师班":
-        # A masterclass needs a dated upcoming session; undated listings are not promoted.
-        date_value = item.get("application_deadline_at") or item.get("end_at") or item.get("start_at")
-        return bool(date_value) and date_is_current(date_value)
-    return date_is_current(item.get("application_deadline_at"))
+    if item.get("deadline_conflict") or item.get("registration_status") in {"preview","closed"}:
+        return False
+    if category == "声乐大师班" and not date_is_current(item.get("end_at") or item.get("start_at")):
+        return False
+    cutoff = item.get("application_deadline_at") or item.get("application_deadline_date")
+    return bool(cutoff) and date_is_current(cutoff)
 
 def records():
     sources = [
@@ -74,6 +78,7 @@ def records():
                 yield category, item
 
 def main():
+    import cairosvg
     OUT.mkdir(parents=True, exist_ok=True)
     index, used_ids = [], set()
     for category, item in records():
@@ -83,10 +88,10 @@ def main():
         used_ids.add(ident)
         title = str(item.get("title") or "音乐机会")
         location = item.get("location", "")
-        deadline_raw = item.get("application_deadline_at") or ""
+        deadline_raw = item.get("application_deadline_at") or item.get("application_deadline_date") or ""
         try:
             deadline_dt = datetime.fromisoformat(str(deadline_raw).replace("Z", "+00:00"))
-            deadline = deadline_dt.strftime("%Y-%m-%d %H:%M")
+            deadline = deadline_dt.strftime("%Y-%m-%d %H:%M") if "T" in deadline_raw else deadline_raw
         except (TypeError, ValueError):
             deadline = str(deadline_raw)[:10]
         source = item.get("source_name", "")

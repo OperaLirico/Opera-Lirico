@@ -681,15 +681,21 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     extracted_at = now_iso()
     now = datetime.fromisoformat(extracted_at)
     extra = coverage_batch(candidates, sources, previous, coverage_limit, now) if coverage_limit else []
-    extra_urls = {x["url"] for x in extra}
+    extra_domains = {x["source_domain"] for x in extra}
     start = extraction_start_index(data)
     # Keep the cursor anchored to the full list even as cooldowns expire.
     start %= max(1, len(candidates))
     ring = candidates[start:] + candidates[:start]
-    eligible = [x for x in ring if x["url"] not in extra_urls and not cooling(previous.get(x["url"], {}), now)
+    eligible = [x for x in ring if not cooling(previous.get(x["url"], {}), now)
                 and not (previous.get(x["url"], {}).get("fetch_status") == "ok"
                          and age_hours(previous[x["url"]], now) < 8)]
-    selected = select_page_batch(eligible, 0, batch_size=batch_size,
+    # Prefer different hosts across the two queues. Keep the spare capacity
+    # available to other URLs if this is a small or nearly exhausted list.
+    independent = [x for x in eligible if x["source_domain"] not in extra_domains]
+    if len(independent) < batch_size:
+        extra_urls = {x["url"] for x in extra}
+        independent = [x for x in eligible if x["url"] not in extra_urls]
+    selected = select_page_batch(independent, 0, batch_size=batch_size,
         reviewed_urls={x["url"] for x in previous.values() if is_currently_reviewed(x)})
     rotating_urls = {x["url"] for x in selected if not x.get("_selected_as_priority")}
     advance = max((i+1 for i, x in enumerate(ring) if x["url"] in rotating_urls), default=0)

@@ -1,6 +1,7 @@
 import json
 import unittest
 from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 from discover_masterclasses import canonical_url, has_future_date, is_already_published, make_candidate, preserve_review_state, slug
@@ -241,13 +242,10 @@ class MasterclassDiscoveryTests(unittest.TestCase):
             self.assertEqual(item.get("review_status"), "verified")
             self.assertIn(item.get("publication_status"), {"published", "archived"})
             if item.get("publication_status") == "archived":
-                event_end = item.get("end_at") or item.get("start_at")
-                self.assertTrue(event_end, f"Archived masterclass needs an event date: {item.get('id')}")
-                self.assertLess(
-                    datetime.fromisoformat(event_end),
-                    datetime.now().astimezone(),
-                    f"Only ended masterclasses may be archived by the scheduled cleanup: {item.get('id')}",
-                )
+                cutoff = (item.get("end_at") or item.get("start_at") or
+                          item.get("application_deadline_at") or item.get("application_deadline_date"))
+                self.assertTrue(cutoff, f"Missing course or application cutoff: {item.get('id')}")
+                self.assertLess(date.fromisoformat(cutoff[:10]), datetime.now(ZoneInfo("Europe/Rome")).date())
             self.assertTrue(item.get("source_url", "").startswith(("https://", "http://")))
             self.assertTrue(item.get("title_zh", "").strip(), f"Missing Chinese display title for {item.get('id')}")
             self.assertTrue(item.get("description_zh", "").strip(), f"Missing Chinese editorial description for {item.get('id')}")

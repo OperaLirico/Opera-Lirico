@@ -452,8 +452,9 @@ function publishedOpportunity(record){
   const deadline=record.application_deadline_at||record.application_deadline_date||null;
   if(deadline&&(dateOnly?deadline<romeTodayDate():!Number.isFinite(Date.parse(deadline))||Date.parse(deadline)<Date.now()))return null;
   const categories={opera_role:'歌剧角色招募',choir:'合唱团招募',vocal_competition:'国际声乐比赛',young_artist:'青年艺术家项目',conservatory_admission:'音乐学院招生',academy:'歌剧学院',theatre_recruitment:'剧院招聘',concert_performance:'音乐会与演出',other_vocal:'声乐机会'};
-  const voices=(record.voice_types||[]).map(v=>({soprano:'女高音',mezzo_soprano:'女中音',contralto:'女低音',countertenor:'假声男高音',tenor:'男高音',baritone:'男中音',bass:'男低音',all_voices:'不限声部',unspecified:'声部未注明'}[v]||v));
-  const ageLabel=record.age_min!=null||record.age_max!=null?`年龄要求：${record.age_min??'未注明'}–${record.age_max??'未注明'}岁`:'';
+  const voices=(record.voice_types||[]).filter(v=>v!=='unspecified').map(v=>({soprano:'女高音',mezzo_soprano:'女中音',contralto:'女低音',countertenor:'假声男高音',tenor:'男高音',baritone:'男中音',bass:'男低音',all_voices:'不限声部',unspecified:'声部未注明'}[v]||v));
+  const ageLabel=record.age_min!=null&&record.age_max!=null?`年龄要求：${record.age_min}–${record.age_max} 岁`:
+    record.age_min!=null?`年龄要求：至少 ${record.age_min} 岁`:record.age_max!=null?`年龄要求：不超过 ${record.age_max} 岁`:'';
   const details=[record.eligibility_summary,voices.length?`声部：${voices.join('、')}`: '',ageLabel,record.fee_eur!=null?(record.fee_eur===0?'报名费：免费':`报名费：€${record.fee_eur}`):'',record.audition_start_at?`试唱/比赛：${formatDate(record.audition_start_at)}${record.audition_end_at&&record.audition_end_at.slice(0,10)!==record.audition_start_at.slice(0,10)?' 至 '+formatDate(record.audition_end_at):''}`: '',record.notes?`说明：${record.notes}`: ''].filter(Boolean);
   const imageCandidate=record.poster_image_url||record.institution_image_url||'';
   const imageAllowed=['official_provided','permission_granted','public_domain'].includes(record.image_rights_status);

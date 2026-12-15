@@ -219,6 +219,29 @@ class AutoPublishTests(unittest.TestCase):
         result=p.masterclass(self.mc(),date(2026,12,14),"now")
         self.assertEqual(result["start_at"],"2027-01-04T00:00:00+01:00")
 
+    def test_archive_across_new_year_and_keep_dated_courses_until_end(self):
+        import json, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/"courses.json"
+            course = {"id":"course", "publication_status":"published", "application_deadline_date":"2026-12-31"}
+            path.write_text(json.dumps({"items":[course,dict(course,id="session",end_at="2027-01-09T23:59:00+01:00"),
+                                                   {"id":"preview","publication_status":"published"}]}))
+            def step(day):
+                p.merge(path, [], lambda x:x["id"], day)
+                return [x["publication_status"] for x in json.loads(path.read_text())["items"]]
+            self.assertEqual(step(date(2026,12,31)),["published"]*3)
+            self.assertEqual(step(date(2027,1,1)),["archived","published","published"])
+            self.assertEqual(step(date(2027,1,10)),["archived","archived","published"])
+
+    def test_health_detects_silent_archive_lag_after_grace_day(self):
+        from system_health_check import check_archive_lag
+        item = {"publication_status":"published", "application_deadline_date":"2026-12-31"}
+        check_archive_lag([item],date(2027,1,1))
+        with self.assertRaises(ValueError):
+            check_archive_lag([item],date(2027,1,2))
+        check_archive_lag([dict(item,end_at="2027-01-08")],date(2027,1,2))
+
     def test_deadline_refresh_is_idempotent_and_archives(self):
         import json, tempfile
         from pathlib import Path

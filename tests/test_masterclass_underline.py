@@ -37,7 +37,9 @@ class MasterclassUnderlineTests(unittest.TestCase):
                 item = by_id[item_id]
                 self.assertEqual(item["publisher_status"], "official")
                 self.assertEqual(item["review_status"], "verified")
-                self.assertEqual(item["publication_status"], "published")
+                cutoff = item.get("end_at") or item.get("start_at") or deadline
+                expected = "archived" if cutoff[:10] < data["updated_at"][:10] else "published"
+                self.assertEqual(item["publication_status"], expected)
                 self.assertEqual(item["application_deadline_date"], deadline)
                 self.assertTrue(item["evidence"])
 

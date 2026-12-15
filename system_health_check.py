@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
 BASE_URL = "https://operalirico.github.io/Opera-Lirico"
@@ -43,11 +44,31 @@ def load_json(path):
 
 def check_discovery_freshness(payload, now):
     # A missing scheduled run produces no failure event. Check the last persisted data.
-    stamp = parse_datetime(payload.get("updated_at"), "Italy discovery")
+    # A no-op or cooldown batch must not mask a stalled fetcher.
+    last_read = next((r.get("started_at") for r in payload.get("runs", [])
+                      if r.get("pages_read", r.get("pages_checked", 0)) > 0), None)
+    if payload.get("runs") and not last_read:
+        raise ValueError("No successful discovery batch in the retained history")
+    stamp = parse_datetime(last_read or payload.get("updated_at"), "Italy discovery")
     if stamp > now + timedelta(minutes=10) or now - stamp > timedelta(hours=48):
         raise ValueError(f"Italy discovery last updated at {stamp.isoformat()}. Check the scheduled workflow.")
     if not any(row.get("fetch_status") == "ok" for row in payload.get("pages", [])):
         raise ValueError("Italy discovery has no readable sources")
+
+
+def check_archive_lag(items, today):
+    for item in items:
+        if item.get("publication_status") != "published":
+            continue
+        deadline = item.get("application_deadline_at") or item.get("application_deadline_date")
+        if "opportunity_type" in item:
+            end = item.get("performance_end_at") or item.get("audition_end_at")
+            cutoffs = (end, deadline)
+        else:
+            cutoffs = (item.get("end_at") or item.get("start_at") or deadline,)
+        for value in cutoffs:
+            if value and datetime.fromisoformat(value).date() < today - timedelta(days=1):
+                raise ValueError(f"Archive overdue for {item.get('id')}. Check the automatic publisher.")
 
 
 def check_local_data():
@@ -60,6 +81,8 @@ def check_local_data():
         payload = load_json(path)
         if not isinstance(payload, dict) or not isinstance(payload.get("items"), list):
             raise ValueError(f"{relative}: expected an object with an items array")
+        if relative in {"data/opportunities.json", "data/masterclasses.json"}:
+            check_archive_lag(payload["items"], datetime.now(ZoneInfo("Europe/Rome")).date())
         checked.append(relative)
 
     masterclasses = load_json(ROOT / "data/masterclasses.json")

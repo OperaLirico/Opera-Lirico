@@ -73,6 +73,33 @@ class OfficialPageExtractionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_discovery_freshness({**record, "pages":[]},now)
 
+    def test_empty_batch_cannot_make_stale_discovery_look_fresh(self):
+        from datetime import datetime, timezone, timedelta
+        from system_health_check import check_discovery_freshness
+        now = datetime.now(timezone.utc)
+        record = {"pages":[{"fetch_status":"ok"}],"updated_at":now.isoformat(),
+                  "runs":[{"pages_read":0, "started_at":now.isoformat()},
+                          {"pages_read":4, "started_at":(now-timedelta(hours=60)).isoformat()}]}
+        with self.assertRaises(ValueError):
+            check_discovery_freshness(record,now)
+
+    def test_extra_source_does_not_repeat_in_main_queue(self):
+        import json, tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        import extract_official_opportunity_pages as m
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            endpoints = root/"sources.json"
+            endpoints.write_text(json.dumps({"sources":[{"domain":"a.it","official_website":"https://a.it/"}],
+                "items":[{"url":"https://a.it/audizioni","source_domain":"a.it"},
+                         {"url":"https://b.it/news","source_domain":"b.it"}]}))
+            def fixture(rows):
+                return {x["url"]:(True,"loaded",(b"<main>News</main>",200,"text/html",x["url"],"")) for x in rows}
+            with patch.multiple(m,ENDPOINTS=endpoints,OUTPUT=root/"reviews",ROOT=root,OPPORTUNITY_SEED_FILE=root/"absent"), patch.object(m,"fetch_domain",side_effect=fixture):
+                result=m.run_extraction(1,coverage_limit=1,dry_run=True)
+                self.assertEqual(result["successful_domains"],2)
+
     def test_encode_pdf_url_once(self):
         from extract_official_opportunity_pages import request_url
         self.assertEqual(request_url("https://a.it/à b%20c.pdf?k=è&x=1#p"),

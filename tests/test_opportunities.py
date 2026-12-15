@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 
 def expected_status(row):
     cutoff=row.get("application_deadline_at") or row["application_deadline_date"]
-    return "archived" if cutoff[:10]<datetime.now(ZoneInfo("Europe/Rome")).date().isoformat() else "published"
+    return "archived" if cutoff[:10]<DATA["updated_at"][:10] else "published"
 
 from urllib.parse import urlparse
 
@@ -37,6 +37,16 @@ class OpportunityDataTests(unittest.TestCase):
         seghizzi = items["seghizzi-24-canto-cameristico-2027"]
         self.assertEqual(seghizzi["fee_eur"], 40)
         self.assertEqual(seghizzi["application_deadline_date"], "2027-04-20")
+
+    def test_drafts_do_not_promote_conflicting_or_elapsed_dates(self):
+        from content_engine.generate import eligible
+        item = {"id":"sample","title":"Sample","source_url":"https://example.it","source_name":"Sample",
+                "publisher_status":"official","review_status":"verified","publication_status":"published",
+                "application_deadline_date":"2099-12-31"}
+        self.assertTrue(eligible(item,"音乐机会"))
+        self.assertFalse(eligible(dict(item,deadline_conflict=True),"音乐机会"))
+        self.assertFalse(eligible(dict(item,application_deadline_date="2000-01-01"),"声乐大师班"))
+        self.assertFalse(eligible(dict(item,registration_status="preview"),"声乐大师班"))
 
     def test_dataset_shape_and_unique_ids(self):
         self.assertIsInstance(DATA, dict)
@@ -300,7 +310,7 @@ class OpportunityDataTests(unittest.TestCase):
 class MasterclassDateStatusTests(unittest.TestCase):
     def test_ended_masterclasses_are_archived(self):
         masterclasses = json.loads((ROOT / "data" / "masterclasses.json").read_text(encoding="utf-8"))
-        today = date(2026, 12, 14)
+        today = date.fromisoformat(masterclasses["updated_at"][:10])
         for item in masterclasses["items"]:
             end_at = item.get("end_at") or item.get("start_at")
             if end_at and datetime.fromisoformat(end_at).date() < today:
@@ -312,7 +322,7 @@ class MasterclassDateStatusTests(unittest.TestCase):
         self.assertIn('item.registration_status==="preview"', (ROOT / "masterclasses.html").read_text(encoding="utf-8"))
 
     def test_past_deadlines_are_archived_in_opportunity_data(self):
-        today = date(2026, 12, 14)
+        today = date.fromisoformat(DATA["updated_at"][:10])
         for item in DATA["items"]:
             deadline = item.get("application_deadline_at") or item.get("application_deadline_date")
             if not deadline:
