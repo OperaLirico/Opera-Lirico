@@ -128,6 +128,38 @@ class AutoPublishTests(unittest.TestCase):
                 self.assertIn(domain, domains)
 
 
+    def test_curated_specific_notice_blocks_reextraction_without_suppressing_shared_lists(self):
+        pdf = "https://example.it/docs/Bando-Premio-Borso-IV_ed_2027.pdf"
+        event = "https://example.it/bandi-e-concorsi/concorso-pubblico-internazionale-complesso-corale-n-3-tenori/"
+        index = "https://example.it/bandi-e-concorsi/"
+        home = "https://example.it/"
+        curated = {
+            "id": "curated-competition", "title": "Official competition title",
+            "source_url": home, "announcement_url": index, "official_pdf_url": pdf,
+            "opportunity_type": "vocal_competition", "publisher_status": "official",
+            "review_status": "verified", "publication_status": "published",
+            "application_deadline_date": "2027-01-09",
+        }
+        choir = {**curated, "id": "curated-choir", "official_pdf_url": None,
+                 "source_url": event, "opportunity_type": "chorus_recruitment"}
+
+        def candidate(key, source, kind="vocal_competition"):
+            return {"id": "auto-" + key, "title": "Different extracted title",
+                    "source_url": source, "opportunity_type": kind,
+                    "application_deadline_date": "2027-01-30"}
+
+        duplicate_pdf = candidate("pdf", pdf + "?utm_source=feed#page=2")
+        duplicate_event = candidate("same-event", event, "chorus_recruitment")
+        different_pdf = candidate("different-pdf", "https://example.it/docs/other-bando.pdf")
+        different_type = candidate("different-type", pdf, "chorus_recruitment")
+        shared_list = candidate("shared", index)
+        shared_home = candidate("home", home)
+        candidates = [duplicate_pdf, duplicate_event, different_pdf,
+                      different_type, shared_list, shared_home]
+        self.assertEqual(p.exclude_curated_opportunities(candidates, [curated, choir]),
+                         [different_pdf, different_type, shared_list, shared_home])
+        self.assertEqual(curated["application_deadline_date"], "2027-01-09")
+
     def test_merge_preserves_both_organizer_notice_and_application_form_evidence(self):
         import json
         import tempfile
