@@ -1,11 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-15T22:29:56+01:00",
+  "generated_at": "2026-12-15T22:38:50+01:00",
   "measurement_note": "Inventory and discovery diagnostics only. Seed counts are not the total number of Italian organizations; located leads are not verified opportunities; unverified location does not mean the lead is irrelevant.",
   "watch": {
-    "generated_at": "2026-12-15T22:26:44+01:00",
+    "generated_at": "2026-12-15T22:34:45+01:00",
     "records": [
       {
+        "verified_scans": {},
         "id": "spoleto-libere-audizioni-2027",
         "name": "斯波莱托歌剧实验剧院自由试唱（2027）",
         "urgent": false,
@@ -25,6 +26,7 @@
             "url": "https://tls-belli.it/libere-audizioni/",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [
               "2027-02-01"
             ],
@@ -34,6 +36,7 @@
             "url": "https://tls-belli.it/wp-content/uploads/2026/11/Audizioni-Libere-2027_ITA.docx.pdf",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [
               "2026-02-01"
             ],
@@ -43,6 +46,7 @@
             "url": "https://tls-belli.it/wp-content/uploads/2026/11/Audizioni-Libere-2027_ENG.docx.pdf",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [
               "2027-02-01"
             ],
@@ -53,6 +57,7 @@
         ]
       },
       {
+        "verified_scans": {},
         "id": "accademia-opera-italiana-winter-masterclass-2027",
         "name": "Accademia dell’Opera Italiana：意大利歌剧冬季大师班",
         "urgent": true,
@@ -68,6 +73,7 @@
             "url": "https://accademiadelloperaitaliana.com/masterclasses",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [
               "2026-12-21"
             ],
@@ -76,6 +82,7 @@
         ]
       },
       {
+        "verified_scans": {},
         "id": "auto-official-opportunity-93e49d194de38ce2",
         "name": "莫诺波利音乐学院｜外聘歌手试唱（限欧盟公民）",
         "urgent": true,
@@ -92,6 +99,7 @@
             "url": "https://conservatoriodimonopoli.org/bando-di-audizione-finalizzato-al-conferimento-di-contratti-di-collaborazione-per-cantanti-esterni-a-supporto-della-didattica-nella-classe-di-maestro-collaboratore-per-anno-accademico-2026-2027/",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [
               "2026-12-17"
             ],
@@ -101,6 +109,7 @@
             "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2026/12/BANDO_MAESTRO-COLLABORATORE_ESTERNI_2026-27.pdf",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [
               "2026-12-17"
             ],
@@ -109,166 +118,7 @@
         ]
       },
       {
-        "id": "carlofelice-choir-mezzosoprani-2027",
-        "name": "热那亚 Carlo Felice 剧院合唱团女中音选拔（2027）",
-        "urgent": false,
-        "urls": [
-          "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-mezzosoprani/",
-          "https://www.carlofelice.it/audizioni-e-concorsi/",
-          "https://www.carlofelice.it/wp-content/uploads/2026/12/BANDO-AUDIZIONI-TCF-CORO-MS-TN-27.01.pdf"
-        ],
-        "issues": [
-          "扫描件日期与收录日期相符",
-          "扫描件需核对"
-        ],
-        "hold": false,
-        "readable": 2,
-        "last_success": "2026-12-15T22:26:44+01:00",
-        "evidence": [
-          {
-            "url": "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-mezzosoprani/",
-            "error": null,
-            "scan": false,
-            "dates": [],
-            "fees": []
-          },
-          {
-            "url": "https://www.carlofelice.it/audizioni-e-concorsi/",
-            "error": null,
-            "scan": false,
-            "dates": [
-              "2026-11-19",
-              "2026-11-23",
-              "2026-12-07",
-              "2026-12-13",
-              "2026-12-15",
-              "2026-12-29",
-              "2027-01-05",
-              "2027-01-14",
-              "2027-01-19",
-              "2027-01-28"
-            ],
-            "fees": []
-          },
-          {
-            "url": "https://www.carlofelice.it/wp-content/uploads/2026/12/BANDO-AUDIZIONI-TCF-CORO-MS-TN-27.01.pdf",
-            "error": null,
-            "scan": true,
-            "dates": [
-              "2027-01-19"
-            ],
-            "fees": []
-          }
-        ]
-      },
-      {
-        "id": "carlofelice-choir-soprani-contralti-2027",
-        "name": "热那亚 Carlo Felice 剧院合唱团女低音及女高音国际选拔（2027）",
-        "urgent": false,
-        "urls": [
-          "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-contralti-soprani-2/",
-          "https://www.carlofelice.it/audizioni-e-concorsi/",
-          "https://www.carlofelice.it/wp-content/uploads/2026/12/Bando-Soprani-e-Contralti.pdf"
-        ],
-        "issues": [
-          "扫描件日期与收录日期相符",
-          "扫描件需核对"
-        ],
-        "hold": false,
-        "readable": 2,
-        "last_success": "2026-12-15T22:26:44+01:00",
-        "evidence": [
-          {
-            "url": "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-contralti-soprani-2/",
-            "error": null,
-            "scan": false,
-            "dates": [],
-            "fees": []
-          },
-          {
-            "url": "https://www.carlofelice.it/audizioni-e-concorsi/",
-            "error": null,
-            "scan": false,
-            "dates": [
-              "2026-11-19",
-              "2026-11-23",
-              "2026-12-07",
-              "2026-12-13",
-              "2026-12-15",
-              "2026-12-29",
-              "2027-01-05",
-              "2027-01-14",
-              "2027-01-19",
-              "2027-01-28"
-            ],
-            "fees": []
-          },
-          {
-            "url": "https://www.carlofelice.it/wp-content/uploads/2026/12/Bando-Soprani-e-Contralti.pdf",
-            "error": null,
-            "scan": true,
-            "dates": [
-              "2027-01-14",
-              "2028-08-31"
-            ],
-            "fees": []
-          }
-        ]
-      },
-      {
-        "id": "carlofelice-choir-tenors-2027",
-        "name": "热那亚 Carlo Felice 剧院合唱团男高音选拔（2027）",
-        "urgent": false,
-        "urls": [
-          "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-tenori-6/",
-          "https://www.carlofelice.it/audizioni-e-concorsi/",
-          "https://www.carlofelice.it/wp-content/uploads/2026/12/BANDO-AUDIZIONI-TCF-CORO-MS-TN-27.01.pdf"
-        ],
-        "issues": [
-          "扫描件日期与收录日期不一致",
-          "扫描件需核对"
-        ],
-        "hold": false,
-        "readable": 2,
-        "last_success": "2026-12-15T22:26:44+01:00",
-        "evidence": [
-          {
-            "url": "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-tenori-6/",
-            "error": null,
-            "scan": false,
-            "dates": [],
-            "fees": []
-          },
-          {
-            "url": "https://www.carlofelice.it/audizioni-e-concorsi/",
-            "error": null,
-            "scan": false,
-            "dates": [
-              "2026-11-19",
-              "2026-11-23",
-              "2026-12-07",
-              "2026-12-13",
-              "2026-12-15",
-              "2026-12-29",
-              "2027-01-05",
-              "2027-01-14",
-              "2027-01-19",
-              "2027-01-28"
-            ],
-            "fees": []
-          },
-          {
-            "url": "https://www.carlofelice.it/wp-content/uploads/2026/12/BANDO-AUDIZIONI-TCF-CORO-MS-TN-27.01.pdf",
-            "error": null,
-            "scan": true,
-            "dates": [
-              "2027-01-19"
-            ],
-            "fees": []
-          }
-        ]
-      },
-      {
+        "verified_scans": {},
         "id": "gaetano-zinetti-opera-singing-competition-2027",
         "name": "第31届 Gaetano Zinetti 国际歌剧演唱比赛（2027）",
         "urgent": false,
@@ -287,6 +137,7 @@
             "url": "https://concorsogaetanozinetti.it/premio-zinetti-lirico/",
             "error": "empty or unreadable",
             "scan": false,
+            "verified_page": null,
             "dates": [],
             "fees": []
           },
@@ -294,6 +145,7 @@
             "url": "https://concorsogaetanozinetti.it/wp-content/uploads/2026/11/Rules-Opera-Singing-Competition-2027.pdf",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [],
             "fees": [
               90.0
@@ -302,6 +154,7 @@
         ]
       },
       {
+        "verified_scans": {},
         "id": "accademia-lirica-osimo-masterclasses-2026-27",
         "name": "Accademia Lirica Osimo：2026–2027声乐大师班计划",
         "urgent": false,
@@ -317,6 +170,7 @@
             "url": "https://www.accademialiricaosimo.com/en/master-class/",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [
               "2026-12-10",
               "2027-01-07"
@@ -328,6 +182,7 @@
         ]
       },
       {
+        "verified_scans": {},
         "id": "agora-lyric-world-competition-2027",
         "name": "Agorà Lyric World 国际声乐比赛（2027）",
         "urgent": false,
@@ -344,6 +199,7 @@
             "url": "https://www.agoralyricworld.com/competition",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [],
             "fees": [
               100.0
@@ -353,6 +209,7 @@
             "url": "https://www.agoralyricworld.com/_files/ugd/51fee6_24bd807e89544d648e8ffec08d7e841b.pdf",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [
               "2027-01-31"
             ],
@@ -361,6 +218,7 @@
         ]
       },
       {
+        "verified_scans": {},
         "id": "amigdala-xvi-opera-singing-online-2027",
         "name": "第16届 Amigdala 国际音乐比赛：线上歌剧演唱组（2027）",
         "urgent": false,
@@ -376,6 +234,7 @@
             "url": "https://www.amigdalainternationalcompetition.it/regulation/",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [
               "2027-03-18"
             ],
@@ -384,6 +243,7 @@
         ]
       },
       {
+        "verified_scans": {},
         "id": "auto-masterclass-0a777662aeefa887",
         "name": "布雷诺国际音乐学院｜声乐强化大师班",
         "urgent": false,
@@ -399,6 +259,7 @@
             "url": "https://biimaperformance.com/voice-intensive-masterclass/",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [
               "2027-03-01"
             ],
@@ -407,6 +268,7 @@
         ]
       },
       {
+        "verified_scans": {},
         "id": "cantoalato-alessandro-corbelli-milano-2027-03",
         "name": "Alessandro Corbelli：从古典主义到美声唱法",
         "urgent": false,
@@ -422,6 +284,7 @@
             "url": "https://www.cantoalato.it/masterclass-di-canto-con-alessandro-corbelli/",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [
               "2027-02-19"
             ],
@@ -433,6 +296,7 @@
         ]
       },
       {
+        "verified_scans": {},
         "id": "cantoalato-giorgio-lormi-milano-2027-08",
         "name": "Giorgio Lormi 声乐大师班",
         "urgent": false,
@@ -448,12 +312,14 @@
             "url": "https://www.cantoalato.it/masterclass/",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [],
             "fees": []
           }
         ]
       },
       {
+        "verified_scans": {},
         "id": "cantoalato-gregory-kunde-milano-2027-02",
         "name": "Gregory Kunde 声乐大师班（2027 年 2 月）",
         "urgent": false,
@@ -469,6 +335,7 @@
             "url": "https://www.cantoalato.it/masterclass-con-gregory-kunde-2/",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [
               "2027-01-22"
             ],
@@ -480,6 +347,7 @@
         ]
       },
       {
+        "verified_scans": {},
         "id": "cantoalato-leo-nucci-milano-2027-03",
         "name": "Leo Nucci：威尔第歌剧选段与角色诠释",
         "urgent": false,
@@ -495,6 +363,7 @@
             "url": "https://www.cantoalato.it/masterclass-di-canto-con-leo-nucci-nabucco-macbeth-ernani/",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [
               "2027-03-15"
             ],
@@ -506,6 +375,7 @@
         ]
       },
       {
+        "verified_scans": {},
         "id": "cantoalato-leo-nucci-milano-2027-06",
         "name": "Leo Nucci：威尔第歌剧选段与角色诠释",
         "urgent": false,
@@ -521,6 +391,7 @@
             "url": "https://www.cantoalato.it/masterclass-di-canto-con-leo-nucci-un-ballo-in-maschera-la-forza-del-destino-don-carlo/",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [
               "2027-05-31"
             ],
@@ -532,6 +403,187 @@
         ]
       },
       {
+        "verified_scans": {
+          "https://www.carlofelice.it/wp-content/uploads/2026/12/BANDO-AUDIZIONI-TCF-CORO-MS-TN-27.01.pdf": {
+            "date": "2027-01-19",
+            "page": 2,
+            "digest": "eec929dff5d7669046c31f0ca0836682d45f2d7306aa517670c103609b1adc74"
+          }
+        },
+        "id": "carlofelice-choir-mezzosoprani-2027",
+        "name": "热那亚 Carlo Felice 剧院合唱团女中音选拔（2027）",
+        "urgent": false,
+        "urls": [
+          "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-mezzosoprani/",
+          "https://www.carlofelice.it/audizioni-e-concorsi/",
+          "https://www.carlofelice.it/wp-content/uploads/2026/12/BANDO-AUDIZIONI-TCF-CORO-MS-TN-27.01.pdf"
+        ],
+        "issues": [],
+        "hold": false,
+        "readable": 2,
+        "last_success": "2026-12-15T22:26:44+01:00",
+        "evidence": [
+          {
+            "url": "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-mezzosoprani/",
+            "error": null,
+            "scan": false,
+            "verified_page": null,
+            "dates": [],
+            "fees": []
+          },
+          {
+            "url": "https://www.carlofelice.it/audizioni-e-concorsi/",
+            "error": null,
+            "scan": false,
+            "verified_page": null,
+            "dates": [
+              "2026-11-19",
+              "2026-11-23",
+              "2026-12-07",
+              "2026-12-13",
+              "2026-12-15",
+              "2026-12-29",
+              "2027-01-05",
+              "2027-01-14",
+              "2027-01-19",
+              "2027-01-28"
+            ],
+            "fees": []
+          },
+          {
+            "url": "https://www.carlofelice.it/wp-content/uploads/2026/12/BANDO-AUDIZIONI-TCF-CORO-MS-TN-27.01.pdf",
+            "error": null,
+            "scan": true,
+            "verified_page": 2,
+            "dates": [
+              "2027-01-19"
+            ],
+            "fees": []
+          }
+        ]
+      },
+      {
+        "verified_scans": {
+          "https://www.carlofelice.it/wp-content/uploads/2026/12/Bando-Soprani-e-Contralti.pdf": {
+            "date": "2027-01-14",
+            "page": 2,
+            "digest": "a234674a4ba6fac8e25830e7fc0423d9ec1799210ffc16992d509d9cfcd631cd"
+          }
+        },
+        "id": "carlofelice-choir-soprani-contralti-2027",
+        "name": "热那亚 Carlo Felice 剧院合唱团女低音及女高音国际选拔（2027）",
+        "urgent": false,
+        "urls": [
+          "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-contralti-soprani-2/",
+          "https://www.carlofelice.it/audizioni-e-concorsi/",
+          "https://www.carlofelice.it/wp-content/uploads/2026/12/Bando-Soprani-e-Contralti.pdf"
+        ],
+        "issues": [],
+        "hold": false,
+        "readable": 2,
+        "last_success": "2026-12-15T22:26:44+01:00",
+        "evidence": [
+          {
+            "url": "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-contralti-soprani-2/",
+            "error": null,
+            "scan": false,
+            "verified_page": null,
+            "dates": [],
+            "fees": []
+          },
+          {
+            "url": "https://www.carlofelice.it/audizioni-e-concorsi/",
+            "error": null,
+            "scan": false,
+            "verified_page": null,
+            "dates": [
+              "2026-11-19",
+              "2026-11-23",
+              "2026-12-07",
+              "2026-12-13",
+              "2026-12-15",
+              "2026-12-29",
+              "2027-01-05",
+              "2027-01-14",
+              "2027-01-19",
+              "2027-01-28"
+            ],
+            "fees": []
+          },
+          {
+            "url": "https://www.carlofelice.it/wp-content/uploads/2026/12/Bando-Soprani-e-Contralti.pdf",
+            "error": null,
+            "scan": true,
+            "verified_page": 2,
+            "dates": [
+              "2027-01-14"
+            ],
+            "fees": []
+          }
+        ]
+      },
+      {
+        "verified_scans": {
+          "https://www.carlofelice.it/wp-content/uploads/2026/12/BANDO-AUDIZIONI-TCF-CORO-MS-TN-27.01.pdf": {
+            "date": "2027-01-28",
+            "page": 2,
+            "digest": "eec929dff5d7669046c31f0ca0836682d45f2d7306aa517670c103609b1adc74"
+          }
+        },
+        "id": "carlofelice-choir-tenors-2027",
+        "name": "热那亚 Carlo Felice 剧院合唱团男高音选拔（2027）",
+        "urgent": false,
+        "urls": [
+          "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-tenori-6/",
+          "https://www.carlofelice.it/audizioni-e-concorsi/",
+          "https://www.carlofelice.it/wp-content/uploads/2026/12/BANDO-AUDIZIONI-TCF-CORO-MS-TN-27.01.pdf"
+        ],
+        "issues": [],
+        "hold": false,
+        "readable": 2,
+        "last_success": "2026-12-15T22:26:44+01:00",
+        "evidence": [
+          {
+            "url": "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-tenori-6/",
+            "error": null,
+            "scan": false,
+            "verified_page": null,
+            "dates": [],
+            "fees": []
+          },
+          {
+            "url": "https://www.carlofelice.it/audizioni-e-concorsi/",
+            "error": null,
+            "scan": false,
+            "verified_page": null,
+            "dates": [
+              "2026-11-19",
+              "2026-11-23",
+              "2026-12-07",
+              "2026-12-13",
+              "2026-12-15",
+              "2026-12-29",
+              "2027-01-05",
+              "2027-01-14",
+              "2027-01-19",
+              "2027-01-28"
+            ],
+            "fees": []
+          },
+          {
+            "url": "https://www.carlofelice.it/wp-content/uploads/2026/12/BANDO-AUDIZIONI-TCF-CORO-MS-TN-27.01.pdf",
+            "error": null,
+            "scan": true,
+            "verified_page": 2,
+            "dates": [
+              "2027-01-28"
+            ],
+            "fees": []
+          }
+        ]
+      },
+      {
+        "verified_scans": {},
         "id": "music-fest-perugia-opera-gala-2027",
         "name": "佩鲁贾音乐节｜歌剧晚会演出申请",
         "urgent": false,
@@ -547,6 +599,7 @@
             "url": "https://musicfestperugia.net/voice/",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [
               "2027-05-30"
             ],
@@ -555,6 +608,7 @@
         ]
       },
       {
+        "verified_scans": {},
         "id": "regium-lepidi-verdi-marathon-busseto-2027-03",
         "name": "Verdi Marathon 2027：声乐进修与歌剧 Gala",
         "urgent": false,
@@ -570,12 +624,14 @@
             "url": "https://www.regiumlepidi.com/en/academy/masterclasses",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [],
             "fees": []
           }
         ]
       },
       {
+        "verified_scans": {},
         "id": "seghizzi-24-canto-cameristico-2027",
         "name": "第24届 Seghizzi 国际艺术歌曲比赛（2027）",
         "urgent": false,
@@ -592,6 +648,7 @@
             "url": "https://www.seghizzi.it/it/24-concorso-internazionale-di-canto-cameristico-seghizzi/",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [],
             "fees": []
           },
@@ -599,6 +656,7 @@
             "url": "https://www.seghizzi.it/wp-content/uploads/2026/11/24th_International_Vocal_Chamber_Music_Competition_C_A_Seghizzi.pdf",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [
               "2027-04-20"
             ],
@@ -609,6 +667,7 @@
         ]
       },
       {
+        "verified_scans": {},
         "id": "spoleto-81st-international-singing-competition-2027",
         "name": "斯波莱托第81届国际声乐比赛（2027）",
         "urgent": false,
@@ -625,6 +684,7 @@
             "url": "https://tls-belli.it/concorso-di-canto/",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [
               "2027-02-01"
             ],
@@ -634,6 +694,7 @@
             "url": "https://tls-belli.it/wp-content/uploads/2026/11/Bando_ENG_2027.pdf",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [],
             "fees": [
               100.0
@@ -642,6 +703,7 @@
         ]
       },
       {
+        "verified_scans": {},
         "id": "umberto-borso-international-opera-singing-prize-2027",
         "name": "第4届 Umberto Borsò 国际声乐比赛（2027）",
         "urgent": false,
@@ -658,6 +720,7 @@
             "url": "https://www.amicidellaliricaborso.it/wp-content/uploads/2026/10/Bando-Premio-Borso-IV_ed_2027.pdf",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [
               "2027-01-09"
             ],
@@ -670,6 +733,7 @@
             "url": "https://www.amicidellaliricaborso.it/",
             "error": null,
             "scan": false,
+            "verified_page": null,
             "dates": [],
             "fees": []
           }
@@ -679,51 +743,83 @@
   },
   "queue": {
     "pending": {
-      "active": 2170,
-      "results_or_admin": 467,
-      "instrumental": 420,
-      "historic": 995,
-      "duplicate": 13
+      "active": 2383,
+      "historic": 1080,
+      "results_or_admin": 520,
+      "instrumental": 440,
+      "duplicate": 17
     },
     "last_batch": {
       "pages_checked": 228,
-      "pages_read": 213,
-      "new_reads": 151,
-      "directory_reads": 43,
-      "access_limited": 8,
-      "fetch_errors": 7
+      "pages_read": 214,
+      "new_reads": 162,
+      "directory_reads": 47,
+      "access_limited": 6,
+      "fetch_errors": 8
     },
     "errors": [
       {
-        "url": "https://www.chopinroma.it/wp-content/uploads/2026/05/bando_roma_piano_2026_sitoweb.pdf",
-        "error": "too_large"
-      },
-      {
-        "url": "https://www.chopinroma.it/wp-content/uploads/2026/10/Programma2026_RomaPianoCompetition.pdf",
-        "error": "too_large"
-      },
-      {
-        "url": "https://www.associazionefenaroli.it/stagione/342/concerto-finale-masterclass-di-contrabbasso",
-        "error": "HTTP 503"
-      },
-      {
-        "url": "https://www.conservatoriovenezia.eu/blog/bacheca-docenti/masterclass-di-contrabbasso-joel-quarrington/ufficio.produzione@conservatoriovenezia.eu",
+        "url": "https://www.conservatoriovivaldi.it/WIP/wp-content/uploads/Prova-Finale-T-Canto-Rinascimentale-Barocco.pdf",
         "error": "HTTP 404"
       },
       {
-        "url": "https://www.conservatoriotorino.eu/produzione/altri-eventi/seminari-e-masterclass/",
+        "url": "https://www.consba.it/it/it/ammissioni2026-2027",
+        "error": "HTTP 404"
+      },
+      {
+        "url": "https://www.carlofelice.it/wp-content/uploads/2026/06/4.-Verdi-Messa-da-Requiem-n°-7-Libera-me.pdf",
+        "error": "too_large"
+      },
+      {
+        "url": "https://www.amicimusicafoligno.it/documenti/rassegna-stampa.pdf",
+        "error": "too_large"
+      },
+      {
+        "url": "https://www.conservatoriovivaldi.it/WIP/wp-content/uploads/Ammissione-B-Canto-Barocco.pdf",
+        "error": "HTTP 404"
+      },
+      {
+        "url": "https://www.conservatoriovivaldi.it/WIP/wp-content/uploads/Prova-Finale-B-Canto-Rinascimentale-Barocco.pdf",
+        "error": "HTTP 404"
+      },
+      {
+        "url": "https://www.barocco-europeo.org/wp-content/uploads/2022/02/BANDO-e-REGOLAMENTO-VEDOVA-INGEGNOSA-2022.pdf",
+        "error": "HTTP 404"
+      },
+      {
+        "url": "https://www.conservatoriotorino.eu/segreteria/ammissioni/",
         "error": "HTTP 403"
-      },
-      {
-        "url": "https://www.jazznetwork.it/",
-        "error": "empty_body"
-      },
-      {
-        "url": "https://www.conservatorio.net/",
-        "error": "TimeoutError: The read operation timed out"
       }
     ],
     "scans": [
+      {
+        "url": "https://www.consbs.it/content/uploads/2026/07/Errata-corrige-grad.-amm.-26-27-corsi-accademici.pdf",
+        "domain": "consbs.it",
+        "ocr": true,
+        "comparison": "待核对",
+        "dates": []
+      },
+      {
+        "url": "https://www.barocco-europeo.org/media/pages/notizie/open-call-internazionale-per-giovani-cantanti-barocchi-scadenza-15-marzo-2026/49ab9eeda5-1770902206/Aria-Le-povere-donne-copia-1-6.pdf",
+        "domain": "barocco-europeo.org",
+        "ocr": true,
+        "comparison": "待核对",
+        "dates": []
+      },
+      {
+        "url": "https://www.barocco-europeo.org/media/pages/notizie/open-call-internazionale-per-giovani-cantanti-barocchi-scadenza-15-marzo-2026/c6b65e187b-1770902206/Aria-Le-povere-donne-copia-7-12.pdf",
+        "domain": "barocco-europeo.org",
+        "ocr": true,
+        "comparison": "待核对",
+        "dates": []
+      },
+      {
+        "url": "https://www.barocco-europeo.org/media/pages/notizie/open-call-internazionale-per-giovani-cantanti-barocchi-scadenza-15-marzo-2026/c916949e53-1770902206/Aria-Un-guerriero-giovinetto-pagg-1-6.pdf",
+        "domain": "barocco-europeo.org",
+        "ocr": true,
+        "comparison": "待核对",
+        "dates": []
+      },
       {
         "url": "https://www.carlofelice.it/wp-content/uploads/2026/11/Bando-Accademia-TCF_261110.pdf",
         "domain": "carlofelice.it",
@@ -738,22 +834,6 @@
         "comparison": "待核对",
         "dates": [
           "2026-12-07"
-        ]
-      },
-      {
-        "url": "https://www.carlofelice.it/wp-content/uploads/2026/12/BANDO-AUDIZIONI-TCF-CORO-MS-TN-27.01.pdf",
-        "domain": "carlofelice.it",
-        "ocr": true,
-        "comparison": "待核对",
-        "dates": []
-      },
-      {
-        "url": "https://www.carlofelice.it/wp-content/uploads/2026/12/Bando-Soprani-e-Contralti.pdf",
-        "domain": "carlofelice.it",
-        "ocr": true,
-        "comparison": "与收录日期相符",
-        "dates": [
-          "2027-01-14"
         ]
       },
       {
@@ -772,8 +852,8 @@
     "mur_institution_seeds": 72,
     "music_network_seeds": 286,
     "aiam_directory_refresh_status": "success",
-    "aiam_directory_last_success_at": "2026-12-15T22:26:12+01:00",
-    "aiam_directory_last_attempt_at": "2026-12-15T22:26:12+01:00",
+    "aiam_directory_last_success_at": "2026-12-15T22:34:05+01:00",
+    "aiam_directory_last_attempt_at": "2026-12-15T22:34:05+01:00",
     "aiam_member_seeds": 267,
     "aiam_member_profiles_available": 253,
     "aiam_member_profiles_scanned": 253,
@@ -783,27 +863,24 @@
     "agis_atit_seeds": 15,
     "confederazione_lirica_seeds": 5,
     "official_website_seeds": 236,
-    "official_sites_discovered": 197,
-    "official_sites_checked": 197,
-    "official_sitemaps_found": 137,
-    "official_rss_feeds_found": 21,
-    "official_candidate_pages": 5326,
-    "monitored_domains_read": 189,
-    "monitored_domains_with_details": 89,
+    "official_sites_discovered": 215,
+    "official_sites_checked": 215,
+    "official_sitemaps_found": 151,
+    "official_rss_feeds_found": 22,
+    "official_candidate_pages": 5863,
+    "monitored_domains_read": 205,
+    "monitored_domains_with_details": 104,
     "directory_only_domains": [
       "academiamontisregalis.it",
       "accademia-di-santa-sofia.webnode.it",
-      "accademiafilarmonicadimessina.it",
       "albamusicfestival.com",
       "amadeusarte.com",
       "amicidellamusicadimestre.it",
       "amicidellamusicamonza.it",
       "amicidellamusicapalermo.net",
-      "amicidellamusicataranto.it",
       "amicidellamusicavr.it",
       "amicimusica.an.it",
       "amicimusicacocito.it",
-      "amicimusicafirenze.it",
       "associazioneauditorium.it",
       "associazioneclementi.org",
       "associazioneluogocomune.it",
@@ -823,18 +900,15 @@
       "cameratastrumentale.org",
       "centrodarte.it",
       "chigiana.org",
-      "chopinroma.it",
       "collegiumphilarmonicum.it",
       "comitatoamur.it",
       "comune.rovigo.it",
-      "cons.bz.it",
       "consalerno.it",
       "conscfv.it",
       "conservatorio-frosinone.it",
       "conservatorio.sassari.it",
       "conservatorio.udine.it",
       "conservatoriocagliari.it",
-      "conservatoriocimarosa.org",
       "conservatoriomantova.com",
       "conservatorionicolini.com",
       "conservatoriope.it",
@@ -847,22 +921,17 @@
       "cristoforipianofestival.it",
       "curvaminore.org",
       "dissonanzen.it",
-      "domenicoscarlatti.it",
       "emiliaromagnaconcerti.com",
       "ensemblemarenostrum.com",
       "ensemblemercadante.org",
       "entemanifestazionipescaresi.com",
-      "falaut.com",
       "festivaldellecittamedievali.it",
       "festivalpianistico.it",
       "festivalstradella.org",
-      "filarmonica-umbra.com",
       "filarmonicalaudamo.it",
-      "filarmonicarovereto.it",
       "filarmonicifriulani.com",
       "fondazioneomizzoloperuzzi.it",
       "fondazioneteatrococcia.it",
-      "fvgorchestra.it",
       "gamo.it",
       "gog.it",
       "gressoneymusica.it",
@@ -878,21 +947,33 @@
       "magiebarocche.it",
       "marialisadecarolis.it",
       "massimotesta.com",
-      "masterclass.lealtrenote.org",
-      "mittelfest.org",
       "musicaimmagine.it",
       "musicaporcia.it",
       "musikamera.org",
       "musikante.eu",
       "nuovaconsonanza.it",
-      "ofbn.it",
       "oft.it",
-      "ondeserene.it",
       "operagiocosa.it",
       "orchestrabaroccasiciliana.it",
-      "orchestrabusoni.it"
+      "orchestrabusoni.it",
+      "orchestracanova.com",
+      "orchestradacamerafiorentina.it",
+      "orchestrafilarmonicaitaliana.it",
+      "orchestrafilarmonicaumbra.it",
+      "orchestragiovaniletoscana.com",
+      "orchestrasinfonicaoles.com",
+      "paisiello.it",
+      "pasqualeanfossi.it",
+      "perugiamusicaclassica.com",
+      "pittaluga.org",
+      "primoriccitelli.it",
+      "quartettomilano.it",
+      "quartettovicenza.org",
+      "r3o.org",
+      "romafestivalbarocco.it",
+      "sanpietroamajella.it"
     ],
-    "ocr_pending_review": 5,
+    "ocr_pending_review": 7,
     "monitored_domains_without_reads": [
       "amicidellamusicadicagliari.it",
       "amicidellamusicasansevero.it",
@@ -901,33 +982,35 @@
       "conssp.it",
       "jazznetwork.it",
       "lealtrenote.org",
-      "liszt2011.com"
+      "liszt2011.com",
+      "peri-merulo.it",
+      "ravennafestival.org"
     ],
-    "candidate_urls_read": 1261,
-    "candidate_urls_pending": 4065,
-    "official_pdf_link_candidates": 902,
-    "official_related_announcement_candidates": 311,
+    "candidate_urls_read": 1423,
+    "candidate_urls_pending": 4440,
+    "official_pdf_link_candidates": 1047,
+    "official_related_announcement_candidates": 527,
     "source_check_interval_hours_counts": {
-      "168": 26,
-      "24": 32,
-      "48": 109,
-      "72": 29,
+      "168": 27,
+      "24": 35,
+      "48": 119,
+      "72": 33,
       "720": 1
     },
-    "official_pages_reviewed": 1404,
-    "official_vocal_opportunity_candidates": 327,
-    "official_pages_with_application_deadline": 215,
-    "official_pages_with_classified_event_dates": 295,
-    "official_pages_with_unknown_date_roles": 721,
-    "official_vocal_references": 138,
-    "official_pdf_pages_extracted": 498,
-    "official_pdf_needs_ocr": 16,
-    "official_page_fetch_errors": 30,
-    "official_source_errors": 22,
-    "unique_discovery_leads": 858,
-    "leads_with_resolved_region": 330,
-    "leads_with_unverified_region": 528,
-    "distinct_publisher_domains_in_leads": 284,
+    "official_pages_reviewed": 1608,
+    "official_vocal_opportunity_candidates": 380,
+    "official_pages_with_application_deadline": 239,
+    "official_pages_with_classified_event_dates": 318,
+    "official_pages_with_unknown_date_roles": 796,
+    "official_vocal_references": 163,
+    "official_pdf_pages_extracted": 542,
+    "official_pdf_needs_ocr": 14,
+    "official_page_fetch_errors": 36,
+    "official_source_errors": 24,
+    "unique_discovery_leads": 863,
+    "leads_with_resolved_region": 333,
+    "leads_with_unverified_region": 530,
+    "distinct_publisher_domains_in_leads": 286,
     "top_publisher_domains": [
       {
         "domain": "instagram.com",
@@ -1006,19 +1089,19 @@
         "lead_count": 7
       },
       {
-        "domain": "consli.it",
+        "domain": "conservatoriovenezia.eu",
         "lead_count": 6
       }
     ],
     "review_status_counts": {
-      "pending_source_verification": 858
+      "pending_source_verification": 863
     },
     "publication_status_counts": {
-      "not_publishable": 858
+      "not_publishable": 863
     },
     "source_freshness_counts": {
-      "recent": 481,
-      "stale": 377
+      "recent": 484,
+      "stale": 379
     }
   },
   "regions": [
@@ -1035,17 +1118,17 @@
       "agis_atit_seeds": 0,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 12,
-      "official_sites_monitored": 10,
+      "official_sites_monitored": 11,
       "official_sitemaps_found": 8,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 188,
-      "official_pdf_link_candidates": 2,
-      "official_related_announcement_candidates": 21,
-      "official_pages_reviewed": 22,
+      "official_candidate_pages": 201,
+      "official_pdf_link_candidates": 4,
+      "official_related_announcement_candidates": 32,
+      "official_pages_reviewed": 31,
       "official_vocal_opportunity_candidates": 5,
       "official_pages_with_application_deadline": 0,
       "official_pages_with_classified_event_dates": 9,
-      "official_pdf_pages_extracted": 1,
+      "official_pdf_pages_extracted": 2,
       "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 13,
       "institutional_reference_leads": 11,
@@ -1067,10 +1150,10 @@
       "official_sites_monitored": 2,
       "official_sitemaps_found": 2,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 148,
+      "official_candidate_pages": 154,
       "official_pdf_link_candidates": 55,
-      "official_related_announcement_candidates": 3,
-      "official_pages_reviewed": 52,
+      "official_related_announcement_candidates": 9,
+      "official_pages_reviewed": 53,
       "official_vocal_opportunity_candidates": 8,
       "official_pages_with_application_deadline": 9,
       "official_pages_with_classified_event_dates": 15,
@@ -1096,10 +1179,10 @@
       "official_sites_monitored": 7,
       "official_sitemaps_found": 5,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 311,
+      "official_candidate_pages": 325,
       "official_pdf_link_candidates": 87,
-      "official_related_announcement_candidates": 0,
-      "official_pages_reviewed": 148,
+      "official_related_announcement_candidates": 14,
+      "official_pages_reviewed": 149,
       "official_vocal_opportunity_candidates": 17,
       "official_pages_with_application_deadline": 20,
       "official_pages_with_classified_event_dates": 24,
@@ -1122,17 +1205,17 @@
       "agis_atit_seeds": 0,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 18,
-      "official_sites_monitored": 16,
-      "official_sitemaps_found": 12,
+      "official_sites_monitored": 17,
+      "official_sitemaps_found": 13,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 261,
-      "official_pdf_link_candidates": 10,
-      "official_related_announcement_candidates": 8,
-      "official_pages_reviewed": 35,
-      "official_vocal_opportunity_candidates": 8,
-      "official_pages_with_application_deadline": 0,
-      "official_pages_with_classified_event_dates": 0,
-      "official_pdf_pages_extracted": 1,
+      "official_candidate_pages": 370,
+      "official_pdf_link_candidates": 28,
+      "official_related_announcement_candidates": 19,
+      "official_pages_reviewed": 52,
+      "official_vocal_opportunity_candidates": 10,
+      "official_pages_with_application_deadline": 3,
+      "official_pages_with_classified_event_dates": 1,
+      "official_pdf_pages_extracted": 5,
       "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 57,
       "institutional_reference_leads": 41,
@@ -1151,17 +1234,17 @@
       "agis_atit_seeds": 4,
       "confederazione_lirica_seeds": 2,
       "official_website_seeds": 22,
-      "official_sites_monitored": 13,
+      "official_sites_monitored": 15,
       "official_sitemaps_found": 9,
       "official_rss_feeds_found": 2,
-      "official_candidate_pages": 408,
-      "official_pdf_link_candidates": 46,
-      "official_related_announcement_candidates": 42,
-      "official_pages_reviewed": 49,
-      "official_vocal_opportunity_candidates": 14,
-      "official_pages_with_application_deadline": 7,
-      "official_pages_with_classified_event_dates": 1,
-      "official_pdf_pages_extracted": 17,
+      "official_candidate_pages": 448,
+      "official_pdf_link_candidates": 63,
+      "official_related_announcement_candidates": 65,
+      "official_pages_reviewed": 73,
+      "official_vocal_opportunity_candidates": 22,
+      "official_pages_with_application_deadline": 12,
+      "official_pages_with_classified_event_dates": 2,
+      "official_pdf_pages_extracted": 21,
       "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 36,
       "institutional_reference_leads": 27,
@@ -1183,14 +1266,14 @@
       "official_sites_monitored": 10,
       "official_sitemaps_found": 8,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 150,
-      "official_pdf_link_candidates": 24,
+      "official_candidate_pages": 181,
+      "official_pdf_link_candidates": 55,
       "official_related_announcement_candidates": 19,
-      "official_pages_reviewed": 20,
-      "official_vocal_opportunity_candidates": 4,
-      "official_pages_with_application_deadline": 4,
-      "official_pages_with_classified_event_dates": 5,
-      "official_pdf_pages_extracted": 2,
+      "official_pages_reviewed": 33,
+      "official_vocal_opportunity_candidates": 11,
+      "official_pages_with_application_deadline": 9,
+      "official_pages_with_classified_event_dates": 9,
+      "official_pdf_pages_extracted": 6,
       "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 9,
       "institutional_reference_leads": 8,
@@ -1209,13 +1292,13 @@
       "agis_atit_seeds": 0,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 18,
-      "official_sites_monitored": 14,
-      "official_sitemaps_found": 8,
+      "official_sites_monitored": 17,
+      "official_sitemaps_found": 11,
       "official_rss_feeds_found": 4,
-      "official_candidate_pages": 235,
+      "official_candidate_pages": 270,
       "official_pdf_link_candidates": 20,
-      "official_related_announcement_candidates": 17,
-      "official_pages_reviewed": 45,
+      "official_related_announcement_candidates": 43,
+      "official_pages_reviewed": 53,
       "official_vocal_opportunity_candidates": 14,
       "official_pages_with_application_deadline": 1,
       "official_pages_with_classified_event_dates": 4,
@@ -1238,14 +1321,14 @@
       "agis_atit_seeds": 1,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 7,
-      "official_sites_monitored": 7,
-      "official_sitemaps_found": 4,
+      "official_sites_monitored": 8,
+      "official_sitemaps_found": 5,
       "official_rss_feeds_found": 1,
-      "official_candidate_pages": 144,
+      "official_candidate_pages": 158,
       "official_pdf_link_candidates": 39,
-      "official_related_announcement_candidates": 7,
-      "official_pages_reviewed": 56,
-      "official_vocal_opportunity_candidates": 20,
+      "official_related_announcement_candidates": 21,
+      "official_pages_reviewed": 60,
+      "official_vocal_opportunity_candidates": 21,
       "official_pages_with_application_deadline": 11,
       "official_pages_with_classified_event_dates": 5,
       "official_pdf_pages_extracted": 11,
@@ -1267,17 +1350,17 @@
       "agis_atit_seeds": 3,
       "confederazione_lirica_seeds": 1,
       "official_website_seeds": 24,
-      "official_sites_monitored": 17,
-      "official_sitemaps_found": 13,
+      "official_sites_monitored": 20,
+      "official_sitemaps_found": 16,
       "official_rss_feeds_found": 2,
-      "official_candidate_pages": 557,
-      "official_pdf_link_candidates": 64,
-      "official_related_announcement_candidates": 48,
-      "official_pages_reviewed": 122,
-      "official_vocal_opportunity_candidates": 34,
-      "official_pages_with_application_deadline": 22,
-      "official_pages_with_classified_event_dates": 22,
-      "official_pdf_pages_extracted": 30,
+      "official_candidate_pages": 586,
+      "official_pdf_link_candidates": 77,
+      "official_related_announcement_candidates": 60,
+      "official_pages_reviewed": 147,
+      "official_vocal_opportunity_candidates": 40,
+      "official_pages_with_application_deadline": 26,
+      "official_pages_with_classified_event_dates": 23,
+      "official_pdf_pages_extracted": 34,
       "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 15,
       "institutional_reference_leads": 10,
@@ -1299,13 +1382,13 @@
       "official_sites_monitored": 3,
       "official_sitemaps_found": 3,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 202,
-      "official_pdf_link_candidates": 0,
+      "official_candidate_pages": 206,
+      "official_pdf_link_candidates": 4,
       "official_related_announcement_candidates": 2,
-      "official_pages_reviewed": 16,
-      "official_vocal_opportunity_candidates": 4,
+      "official_pages_reviewed": 20,
+      "official_vocal_opportunity_candidates": 8,
       "official_pages_with_application_deadline": 1,
-      "official_pages_with_classified_event_dates": 1,
+      "official_pages_with_classified_event_dates": 3,
       "official_pdf_pages_extracted": 0,
       "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 7,
@@ -1331,11 +1414,11 @@
       "official_candidate_pages": 21,
       "official_pdf_link_candidates": 1,
       "official_related_announcement_candidates": 17,
-      "official_pages_reviewed": 2,
+      "official_pages_reviewed": 4,
       "official_vocal_opportunity_candidates": 0,
       "official_pages_with_application_deadline": 0,
       "official_pages_with_classified_event_dates": 0,
-      "official_pdf_pages_extracted": 0,
+      "official_pdf_pages_extracted": 1,
       "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 14,
       "institutional_reference_leads": 13,
@@ -1354,20 +1437,20 @@
       "agis_atit_seeds": 1,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 12,
-      "official_sites_monitored": 10,
-      "official_sitemaps_found": 6,
+      "official_sites_monitored": 11,
+      "official_sitemaps_found": 7,
       "official_rss_feeds_found": 2,
-      "official_candidate_pages": 474,
-      "official_pdf_link_candidates": 59,
-      "official_related_announcement_candidates": 9,
-      "official_pages_reviewed": 93,
-      "official_vocal_opportunity_candidates": 24,
-      "official_pages_with_application_deadline": 27,
-      "official_pages_with_classified_event_dates": 27,
-      "official_pdf_pages_extracted": 28,
+      "official_candidate_pages": 511,
+      "official_pdf_link_candidates": 77,
+      "official_related_announcement_candidates": 25,
+      "official_pages_reviewed": 113,
+      "official_vocal_opportunity_candidates": 31,
+      "official_pages_with_application_deadline": 30,
+      "official_pages_with_classified_event_dates": 32,
+      "official_pdf_pages_extracted": 42,
       "official_pdf_needs_ocr": 0,
-      "located_discovery_leads": 21,
-      "institutional_reference_leads": 8,
+      "located_discovery_leads": 22,
+      "institutional_reference_leads": 9,
       "opportunity_candidate_leads": 13
     },
     {
@@ -1383,17 +1466,17 @@
       "agis_atit_seeds": 0,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 14,
-      "official_sites_monitored": 12,
-      "official_sitemaps_found": 9,
+      "official_sites_monitored": 14,
+      "official_sitemaps_found": 11,
       "official_rss_feeds_found": 1,
-      "official_candidate_pages": 619,
-      "official_pdf_link_candidates": 284,
-      "official_related_announcement_candidates": 19,
-      "official_pages_reviewed": 351,
-      "official_vocal_opportunity_candidates": 75,
-      "official_pages_with_application_deadline": 79,
-      "official_pages_with_classified_event_dates": 87,
-      "official_pdf_pages_extracted": 199,
+      "official_candidate_pages": 683,
+      "official_pdf_link_candidates": 291,
+      "official_related_announcement_candidates": 39,
+      "official_pages_reviewed": 361,
+      "official_vocal_opportunity_candidates": 76,
+      "official_pages_with_application_deadline": 80,
+      "official_pages_with_classified_event_dates": 88,
+      "official_pdf_pages_extracted": 201,
       "official_pdf_needs_ocr": 2,
       "located_discovery_leads": 11,
       "institutional_reference_leads": 3,
@@ -1415,11 +1498,11 @@
       "official_sites_monitored": 5,
       "official_sitemaps_found": 1,
       "official_rss_feeds_found": 1,
-      "official_candidate_pages": 37,
+      "official_candidate_pages": 42,
       "official_pdf_link_candidates": 0,
-      "official_related_announcement_candidates": 17,
-      "official_pages_reviewed": 5,
-      "official_vocal_opportunity_candidates": 0,
+      "official_related_announcement_candidates": 22,
+      "official_pages_reviewed": 10,
+      "official_vocal_opportunity_candidates": 1,
       "official_pages_with_application_deadline": 0,
       "official_pages_with_classified_event_dates": 0,
       "official_pdf_pages_extracted": 0,
@@ -1444,14 +1527,14 @@
       "official_sites_monitored": 19,
       "official_sitemaps_found": 14,
       "official_rss_feeds_found": 3,
-      "official_candidate_pages": 326,
-      "official_pdf_link_candidates": 65,
-      "official_related_announcement_candidates": 16,
-      "official_pages_reviewed": 130,
-      "official_vocal_opportunity_candidates": 37,
-      "official_pages_with_application_deadline": 8,
+      "official_candidate_pages": 349,
+      "official_pdf_link_candidates": 79,
+      "official_related_announcement_candidates": 25,
+      "official_pages_reviewed": 139,
+      "official_vocal_opportunity_candidates": 38,
+      "official_pages_with_application_deadline": 9,
       "official_pages_with_classified_event_dates": 39,
-      "official_pdf_pages_extracted": 44,
+      "official_pdf_pages_extracted": 48,
       "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 11,
       "institutional_reference_leads": 3,
@@ -1470,18 +1553,18 @@
       "agis_atit_seeds": 1,
       "confederazione_lirica_seeds": 1,
       "official_website_seeds": 18,
-      "official_sites_monitored": 14,
-      "official_sitemaps_found": 11,
+      "official_sites_monitored": 16,
+      "official_sitemaps_found": 13,
       "official_rss_feeds_found": 2,
-      "official_candidate_pages": 391,
-      "official_pdf_link_candidates": 21,
-      "official_related_announcement_candidates": 14,
-      "official_pages_reviewed": 69,
-      "official_vocal_opportunity_candidates": 26,
+      "official_candidate_pages": 406,
+      "official_pdf_link_candidates": 25,
+      "official_related_announcement_candidates": 24,
+      "official_pages_reviewed": 88,
+      "official_vocal_opportunity_candidates": 33,
       "official_pages_with_application_deadline": 6,
       "official_pages_with_classified_event_dates": 22,
-      "official_pdf_pages_extracted": 14,
-      "official_pdf_needs_ocr": 2,
+      "official_pdf_pages_extracted": 15,
+      "official_pdf_needs_ocr": 1,
       "located_discovery_leads": 10,
       "institutional_reference_leads": 7,
       "opportunity_candidate_leads": 3
@@ -1502,13 +1585,13 @@
       "official_sites_monitored": 6,
       "official_sitemaps_found": 6,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 220,
-      "official_pdf_link_candidates": 26,
+      "official_candidate_pages": 225,
+      "official_pdf_link_candidates": 31,
       "official_related_announcement_candidates": 12,
-      "official_pages_reviewed": 19,
-      "official_vocal_opportunity_candidates": 3,
+      "official_pages_reviewed": 25,
+      "official_vocal_opportunity_candidates": 4,
       "official_pages_with_application_deadline": 1,
-      "official_pages_with_classified_event_dates": 4,
+      "official_pages_with_classified_event_dates": 7,
       "official_pdf_pages_extracted": 0,
       "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 1,
@@ -1528,18 +1611,18 @@
       "agis_atit_seeds": 0,
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 10,
-      "official_sites_monitored": 7,
+      "official_sites_monitored": 8,
       "official_sitemaps_found": 5,
-      "official_rss_feeds_found": 2,
-      "official_candidate_pages": 83,
-      "official_pdf_link_candidates": 14,
-      "official_related_announcement_candidates": 18,
-      "official_pages_reviewed": 45,
-      "official_vocal_opportunity_candidates": 8,
+      "official_rss_feeds_found": 3,
+      "official_candidate_pages": 96,
+      "official_pdf_link_candidates": 22,
+      "official_related_announcement_candidates": 23,
+      "official_pages_reviewed": 53,
+      "official_vocal_opportunity_candidates": 10,
       "official_pages_with_application_deadline": 7,
-      "official_pages_with_classified_event_dates": 6,
+      "official_pages_with_classified_event_dates": 8,
       "official_pdf_pages_extracted": 8,
-      "official_pdf_needs_ocr": 1,
+      "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 8,
       "institutional_reference_leads": 4,
       "opportunity_candidate_leads": 4
@@ -1560,14 +1643,14 @@
       "official_sites_monitored": 2,
       "official_sitemaps_found": 2,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 173,
-      "official_pdf_link_candidates": 8,
+      "official_candidate_pages": 176,
+      "official_pdf_link_candidates": 11,
       "official_related_announcement_candidates": 4,
-      "official_pages_reviewed": 9,
-      "official_vocal_opportunity_candidates": 4,
+      "official_pages_reviewed": 16,
+      "official_vocal_opportunity_candidates": 7,
       "official_pages_with_application_deadline": 0,
-      "official_pages_with_classified_event_dates": 6,
-      "official_pdf_pages_extracted": 1,
+      "official_pages_with_classified_event_dates": 8,
+      "official_pdf_pages_extracted": 4,
       "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 4,
       "institutional_reference_leads": 0,
@@ -1586,21 +1669,21 @@
       "agis_atit_seeds": 2,
       "confederazione_lirica_seeds": 1,
       "official_website_seeds": 22,
-      "official_sites_monitored": 21,
-      "official_sitemaps_found": 11,
+      "official_sites_monitored": 22,
+      "official_sitemaps_found": 12,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 378,
-      "official_pdf_link_candidates": 77,
-      "official_related_announcement_candidates": 18,
-      "official_pages_reviewed": 116,
-      "official_vocal_opportunity_candidates": 22,
-      "official_pages_with_application_deadline": 12,
-      "official_pages_with_classified_event_dates": 18,
-      "official_pdf_pages_extracted": 47,
+      "official_candidate_pages": 455,
+      "official_pdf_link_candidates": 78,
+      "official_related_announcement_candidates": 52,
+      "official_pages_reviewed": 128,
+      "official_vocal_opportunity_candidates": 24,
+      "official_pages_with_application_deadline": 14,
+      "official_pages_with_classified_event_dates": 19,
+      "official_pdf_pages_extracted": 49,
       "official_pdf_needs_ocr": 0,
-      "located_discovery_leads": 20,
-      "institutional_reference_leads": 13,
-      "opportunity_candidate_leads": 7
+      "located_discovery_leads": 22,
+      "institutional_reference_leads": 14,
+      "opportunity_candidate_leads": 8
     }
   ]
 }
