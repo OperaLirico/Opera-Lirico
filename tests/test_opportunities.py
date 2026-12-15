@@ -213,12 +213,25 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertIn("box.innerHTML=current.length?current.map", render)
         self.assertNotIn("current.filter(", render)
         self.assertIn("contentUpdatedAt:record.content_updated_at||null", APP)
-        self.assertIn("官方公告更新：", APP)
-        self.assertNotIn("最近核验：", APP)
+        self.assertIn("官方公告更新：", render)
+        self.assertIn("${contentUpdateNote}${verificationDateNote(o.verificationCheckedAt)}", render)
+        card = render.split('<article class="opportunity-card">', 1)[1].split("</article>", 1)[0]
+        self.assertIn("${contentUpdateNote}", card)
+        self.assertIn("${verificationDateNote(o.verificationCheckedAt)}", card)
+        self.assertIn("verificationCheckedAt:record.last_verified_at||record.checked_at", APP)
         self.assertNotIn("contentUpdatedAt:record.last_verified_at", APP)
         self.assertIn("本站已超过 7 天未核对该公告", APP)
         self.assertIn("报名截止日期暂未公布", APP)
         self.assertIn(".opportunity-verified", styles)
+
+    def test_verification_date_is_item_scoped_and_omits_invalid_values(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        helper = APP[APP.index("function verificationDateNote"):APP.index("function renderCalls")]
+        self.assertIn("最近核验：", helper)
+        self.assertIn("value&&Number.isFinite(Date.parse(value))", helper)
+        self.assertIn(":'';", helper)
+        self.assertNotIn("最近核验：", html)
+        self.assertNotIn("最近核验：", APP.replace(helper, "", 1))
 
     def test_publisher_update_time_is_never_replaced_by_a_background_check(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
