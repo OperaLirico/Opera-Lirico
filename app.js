@@ -511,6 +511,9 @@ function ageMatchesOpportunity(age,opportunity){
   return (opportunity.ageMin==null||age.min>=opportunity.ageMin)
     &&(opportunity.ageMax==null||age.max<=opportunity.ageMax);
 }
+function verificationDateNote(value){
+  return value&&Number.isFinite(Date.parse(value))?'<p class="opportunity-updated">最近核验：'+esc(formatVerificationDate(value))+'</p>':'';
+}
 function renderCalls(){
   const now=Date.now();
   const managedSchoolSources=new Set(opportunities.filter(o=>['young_artist','conservatory_admission'].includes(o.opportunity_type)).map(o=>o.source_url));
@@ -527,7 +530,7 @@ function renderCalls(){
       deadlineIsDateOnly:true,
       summary:(c.zh&&((c.zh.d||[])[0]||(c.zh.x||[])[0]))||(c.deadline_lines||[])[0]||'',
       url:c.manual_source||c.url,
-      source:'学院官网'
+      source:'学院官网', verificationCheckedAt:manualNotes[c.number]?.checked_at
     };
   }).filter(Boolean);
   const verified=opportunities.map(publishedOpportunity).filter(Boolean);
@@ -547,7 +550,7 @@ function renderCalls(){
     const contentUpdateNote=o.contentUpdatedAt&&Number.isFinite(Date.parse(o.contentUpdatedAt))?'<p class="opportunity-updated">官方公告更新：'+esc(formatDate(o.contentUpdatedAt))+'</p>':'';
     const evidencePanel=o.evidence?.length?`<details class="opportunity-evidence"><summary>查看官方依据（${o.evidence.length}）</summary><ol>${o.evidence.map(item=>`<li><p>${esc(item.excerpt)}</p><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">查看原文证据 ↗</a>${item.pdfPage?` <span>PDF 第${item.pdfPage}页</span>`:''}${item.checkedAt?`<small>核验日期：${esc(formatVerificationDate(item.checkedAt))}</small>`:''}</li>`).join('')}</ol></details>`:'';
     const deadlineLabel=o.deadline?(o.deadlineIsDateOnly?'报名截止：'+formatDateOnly(o.deadline):'报名截止：'+formatDate(o.deadline))+countdown(String(o.deadline).slice(0,10)):'报名截止日期暂未公布 · 请查看主办方公告';
-    return `<article class="opportunity-card">${o.imageUrl?'<figure class="opportunity-media"><img class="opportunity-poster" src="'+esc(o.imageUrl)+'" alt="'+esc(o.imageAlt)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">'+(o.imageSourceUrl?'<figcaption><a href="'+esc(o.imageSourceUrl)+'" target="_blank" rel="noopener noreferrer">图片来源 ↗</a></figcaption>':'')+'</figure>':''}<div class="card-top"><span class="badge">${esc(o.category)}</span><span class="deadline">${esc(deadlineLabel)}</span></div><h3>${esc(o.title)}</h3>${o.originalTitle?`<p class="opportunity-original">${esc(o.originalTitle)}</p>`:'' }<p>${esc(humanText(o.summary))}</p>${contentUpdateNote}${evidencePanel}<div class="card-meta"><span>⌖ ${esc(o.place)}</span><span>${esc(o.source)}</span></div>${verificationNote}<a class="card-link" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">查看主办方公告 <span>↗</span></a>${window.calendarLink?.(o.title,o.deadline,o.url,"card-link")||""}${o.applicationUrl&&o.applicationUrl!==o.url?`<a class="card-link" href="${esc(o.applicationUrl)}" target="_blank" rel="noopener noreferrer">在线申请 <span>↗</span></a>`:'' }${o.officialPdfUrl?`<a class="card-link" href="${esc(o.officialPdfUrl)}" target="_blank" rel="noopener noreferrer">下载官方简章 PDF <span>↗</span></a>`:''}</article>`;
+    return `<article class="opportunity-card">${o.imageUrl?'<figure class="opportunity-media"><img class="opportunity-poster" src="'+esc(o.imageUrl)+'" alt="'+esc(o.imageAlt)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">'+(o.imageSourceUrl?'<figcaption><a href="'+esc(o.imageSourceUrl)+'" target="_blank" rel="noopener noreferrer">图片来源 ↗</a></figcaption>':'')+'</figure>':''}<div class="card-top"><span class="badge">${esc(o.category)}</span><span class="deadline">${esc(deadlineLabel)}</span></div><h3>${esc(o.title)}</h3>${o.originalTitle?`<p class="opportunity-original">${esc(o.originalTitle)}</p>`:'' }<p>${esc(humanText(o.summary))}</p>${contentUpdateNote}${verificationDateNote(o.verificationCheckedAt)}${evidencePanel}<div class="card-meta"><span>⌖ ${esc(o.place)}</span><span>${esc(o.source)}</span></div>${verificationNote}<a class="card-link" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">查看主办方公告 <span>↗</span></a>${window.calendarLink?.(o.title,o.deadline,o.url,"card-link")||""}${o.applicationUrl&&o.applicationUrl!==o.url?`<a class="card-link" href="${esc(o.applicationUrl)}" target="_blank" rel="noopener noreferrer">在线申请 <span>↗</span></a>`:'' }${o.officialPdfUrl?`<a class="card-link" href="${esc(o.officialPdfUrl)}" target="_blank" rel="noopener noreferrer">下载官方简章 PDF <span>↗</span></a>`:''}</article>`;
   }).join(''):'<div class="empty">'+(current.length?'没有符合这些筛选条件的项目，请调整声部、类型或关键词。':'现在没有确认在招的项目。可以先看考试那栏，挑几个能提前准备的。')+'</div>';
   renderTiles();
 }
@@ -680,6 +683,7 @@ function consCard(c){
    </summary>
    <div class="cons-body">
      ${zhBlocks?`<div class="cons-zh">${zhBlocks}</div>`:''}
+     ${verificationDateNote(manualNotes[c.number]?.checked_at||c.last_verified_at||c.content_updated_at)}
      ${origBlocks?`<details class="cons-orig-wrap"><summary>查看官方原文与页面摘录</summary><div class="cons-orig">${origBlocks}${staleMark(said)}</div></details>`:''}
      <p class="cons-docs"><span class="docs-key">对应官方文件</span>
        ${locals.map((u,i)=>`<a class="doc-link doc-link--local" href="${esc(u)}" target="_blank" rel="noopener">站内文件 ${locals.length>1?i+1:''} ↓</a>`).join('')}
@@ -805,19 +809,7 @@ async function loadConservatori(){
     if(opportunityRes&&opportunityRes.ok){
       const opportunityData=await opportunityRes.json();
       opportunities=opportunityData.items||[];
-      const updated=$('#callsUpdated');
-      if(updated&&Number.isFinite(Date.parse(opportunityData.updated_at)))updated.textContent='招募与比赛最近更新 '+formatDate(opportunityData.updated_at);
-      const next=$('#nextCalls');
-      if(next){
-        const calls=opportunities.map(publishedOpportunity).filter(o=>o&&o.deadline)
-          .sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,3);
-        next.replaceChildren(...calls.map(o=>{
-          const link=document.createElement('a');
-          link.href=o.url;
-          link.textContent=(o.deadlineIsDateOnly?formatDateOnly(o.deadline):formatDate(o.deadline)+'（意大利时间）')+' 截止 · '+o.title;
-          return link;
-        }));
-      }
+
     }
     if(manual&&manual.ok){
       const m=await manual.json();
