@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T20:57:32+01:00",
+  "updated_at": "2026-12-15T20:51:14+01:00",
   "sources": [
     {
       "domain": "agoralyricworld.com",
@@ -70,6 +70,66 @@
       ],
       "source_names": [
         "Music Fest Perugia"
+      ]
+    },
+    {
+      "domain": "madernalettimi.it",
+      "official_website": "https://www.madernalettimi.it/",
+      "source_names": [
+        "Conservatorio statale di musica di Cesena e Rimini “Bruno Maderna-Giovanni Lettimi”"
+      ],
+      "regions": [
+        "Emilia-Romagna"
+      ]
+    },
+    {
+      "domain": "conservatoriocagliari.it",
+      "official_website": "https://www.conservatoriocagliari.it/",
+      "source_names": [
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
+      ],
+      "regions": [
+        "Sardegna"
+      ]
+    },
+    {
+      "domain": "conservatorioferrara.it",
+      "official_website": "https://www.conservatorioferrara.it/",
+      "source_names": [
+        "Conservatorio statale di musica di Ferrara “Girolamo Frescobaldi”"
+      ],
+      "regions": [
+        "Emilia-Romagna"
+      ]
+    },
+    {
+      "domain": "conservatorio.sassari.it",
+      "official_website": "https://www.conservatorio.sassari.it/",
+      "source_names": [
+        "Conservatorio statale di musica di Sassari “Luigi Canepa”"
+      ],
+      "regions": [
+        "Sardegna"
+      ]
+    },
+    {
+      "domain": "conservatorioperosi.it",
+      "official_website": "https://www.conservatorioperosi.it/",
+      "source_names": [
+        "Conservatorio statale di musica di Campobasso “Lorenzo Perosi”"
+      ],
+      "regions": [
+        "Molise"
+      ]
+    },
+    {
+      "domain": "conservatorio.tn.it",
+      "official_website": "https://conservatorio.tn.it/",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
       ]
     }
   ],
@@ -268,6 +328,102 @@
       "evidence_type": "manual_official_opportunity_seed",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocagliari.it/studenti/istruzioni-per-le-ammissioni-on-line.html",
+      "source_domain": "conservatoriocagliari.it",
+      "regions": [
+        "Sardegna"
+      ],
+      "source_names": [
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
+      ],
+      "first_discovered_at": "2026-12-15T20:51:14+01:00",
+      "last_seen_at": "2026-12-15T20:51:14+01:00",
+      "evidence_type": "manual_official_opportunity_seed",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable",
+      "monitor_only": true
+    },
+    {
+      "url": "https://www.conservatorioferrara.it/index.php/features/amm-imm/ammissione-agli-studi",
+      "source_domain": "conservatorioferrara.it",
+      "regions": [
+        "Emilia-Romagna"
+      ],
+      "source_names": [
+        "Conservatorio statale di musica di Ferrara “Girolamo Frescobaldi”"
+      ],
+      "first_discovered_at": "2026-12-15T20:51:14+01:00",
+      "last_seen_at": "2026-12-15T20:51:14+01:00",
+      "evidence_type": "manual_official_opportunity_seed",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable",
+      "monitor_only": true
+    },
+    {
+      "url": "https://www.conservatorio.sassari.it/Home/Page?post_name=stu-1&culture=it-IT",
+      "source_domain": "conservatorio.sassari.it",
+      "regions": [
+        "Sardegna"
+      ],
+      "source_names": [
+        "Conservatorio statale di musica di Sassari “Luigi Canepa”"
+      ],
+      "first_discovered_at": "2026-12-15T20:51:14+01:00",
+      "last_seen_at": "2026-12-15T20:51:14+01:00",
+      "evidence_type": "manual_official_opportunity_seed",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable",
+      "monitor_only": true
+    },
+    {
+      "url": "https://www.madernalettimi.it/didattica/ammissioni",
+      "source_domain": "madernalettimi.it",
+      "regions": [
+        "Emilia-Romagna"
+      ],
+      "source_names": [
+        "Conservatorio statale di musica di Cesena e Rimini “Bruno Maderna-Giovanni Lettimi”"
+      ],
+      "first_discovered_at": "2026-12-15T20:51:14+01:00",
+      "last_seen_at": "2026-12-15T20:51:14+01:00",
+      "evidence_type": "manual_official_opportunity_seed",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable",
+      "monitor_only": true
+    },
+    {
+      "url": "https://www.conservatorioperosi.it/cms/it/didattica/ammissioni-2025-26.html",
+      "source_domain": "conservatorioperosi.it",
+      "regions": [
+        "Molise"
+      ],
+      "source_names": [
+        "Conservatorio statale di musica di Campobasso “Lorenzo Perosi”"
+      ],
+      "first_discovered_at": "2026-12-15T20:51:14+01:00",
+      "last_seen_at": "2026-12-15T20:51:14+01:00",
+      "evidence_type": "manual_official_opportunity_seed",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable",
+      "monitor_only": true
+    },
+    {
+      "url": "https://conservatorio.tn.it/ammissioni-2-2/",
+      "source_domain": "conservatorio.tn.it",
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "first_discovered_at": "2026-12-15T20:51:14+01:00",
+      "last_seen_at": "2026-12-15T20:51:14+01:00",
+      "evidence_type": "manual_official_opportunity_seed",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable",
+      "monitor_only": true
     }
   ]
 }

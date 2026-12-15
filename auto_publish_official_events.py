@@ -148,14 +148,24 @@ def opportunity(p,domains,today,stamp):
     title=clean(p.get("title"),300); excerpt=clean(p.get("content_excerpt"),2000); blob=title+" "+excerpt
     if REFERENCE_ONLY_PAGE.search(url) or REFERENCE_ONLY_PAGE.search(title): return None
     if p.get("fetch_status")!="ok" or p.get("classification")!="potential_vocal_opportunity": return None
+    if p.get("monitor_only") or not https(url) or not urlsplit(url).path.strip("/"): return None
+    if p.get("source_domain") and p["source_domain"].removeprefix("www.") != domain: return None
+    years = re.findall(r"(?<!\d)(20\d{2})\s*[/–-]\s*(20\d{2}|\d{2})(?!\d)", title)
+    if any(int(year) + 1 < today.year and int(end[-2:]) == (int(year)+1) % 100 for year, end in years):
+        return None
+    if p.get("extractor_version") and p["extractor_version"] < 6 and p.get("application_deadline_candidates") and p.get("review_status") != "verified":
+        # Old parsers also treated notification dates as deadlines.
+        return None
     if p.get("extraction_status","").startswith("pdf_ocr"): return None
     if not https(url) or domain not in domains or len(excerpt)<120: return None
     if not OPPORTUNITY.search(blob) or not VOICE.search(blob): return None
     # Some conservatory pages append related announcements or site-wide news to
     # their extracted text. Do not let a vocal notice in that unrelated text turn
     # an instrument-specific course/admission page into a singer opportunity.
+    if re.search(r"\b(?:basso elettrico|electric bass|bass guitar)\b", title, re.I): return None
     if INSTRUMENTAL_TITLE.search(title) and not VOICE.search(title): return None
-    if CANCELLED.search(blob) or p.get("review_status")=="rejected": return None
+    if len(re.findall(r"20\d\d-\d\d-\d\dT\d\d:\d\d", excerpt)) > 1: return None
+    if CANCELLED.search(blob) or p.get("review_status") in {"rejected","needs_re_review"}: return None
     if len(set(p.get("application_deadline_candidates",[])))>1: return None
     stamp=p.get("extracted_at") or stamp
     deadlines=future(p.get("application_deadline_candidates",[]),today)
@@ -164,6 +174,13 @@ def opportunity(p,domains,today,stamp):
     if p.get("classified_event_date_candidates") and not events: return None
     if len(events)>2 or (events and deadlines and deadlines[0]>events[-1]): return None
     if not deadlines and not events: return None
+    if p.get("extractor_version", 0) >= 6:
+        if not deadlines or (events and deadlines[0] > events[0]): return None
+        # The excerpt may end before the application instructions. Keep the actual evidence.
+        proof = next((clean(m.get("evidence"), 220) for m in p.get("date_mentions", [])
+                      if m.get("date") == deadlines[0] and m.get("role") == "application_deadline"), "")
+        if not proof: return None
+        if proof not in excerpt: excerpt = excerpt + " … " + proof
     names=p.get("source_names") or []; name=clean(names[0] if names else domain,180)
     voices=[v for pat,v in VOICE_MAP if pat.search(blob)] or ["unspecified"]
     if re.search(r"\ball voices|tutte le vocalità|tutte le voci\b",blob,re.I): voices=["all_voices"]
@@ -252,13 +269,13 @@ def merge(path,incoming,keyfn,today=None,cancelled=()):
         key=keyfn(new)
         if key in index:
             i=index[key]; old=items[i]; merged={**new,**old}
-            if old.get("publication_status")=="archived": continue
+            if old.get("publication_status")=="archived" or old.get("deadline_conflict"): continue
             if old.get("checked_at","") > new.get("checked_at",""): continue
             if not old.get("id","").startswith("auto-") and old.get("review_status")=="verified":
                 # Preserve curated title, eligibility and time precision.
                 merged=dict(old)
-                if old.get("application_deadline_date") and new.get("application_deadline_date") and not old.get("application_deadline_at") and new.get("checked_at","")>old.get("checked_at",""):
-                    merged["application_deadline_date"]=new["application_deadline_date"]
+                if new.get("application_deadline_date") and (old.get("application_deadline_date") or (old.get("application_deadline_at") or "")[:10]) != new["application_deadline_date"]:
+                    continue
             if old.get("id","").startswith("auto-"):
                 for k in ("application_deadline_date","start_at","end_at","audition_start_at","audition_end_at"):
                     if k in new and not (k=="application_deadline_date" and old.get("application_deadline_at")):
@@ -284,7 +301,8 @@ def merge(path,incoming,keyfn,today=None,cancelled=()):
             end=row.get("end_at") or row.get("performance_end_at") or row.get("audition_end_at")
             deadline=row.get("application_deadline_at") or row.get("application_deadline_date")
             if "opportunity_type" not in row: deadline=None
-            if keyfn(row) in cancelled or any(v and v[:10]<today.isoformat() for v in (end,deadline)):
+            auto_cancelled = row.get("id","").startswith("auto-") and keyfn(row) in cancelled
+            if auto_cancelled or any(v and v[:10]<today.isoformat() for v in (end,deadline)):
                 row["publication_status"]="archived"
                 updated+=1
     if added or updated:
@@ -315,6 +333,8 @@ def run(today=None):
         return canonical_url(x.get("source_url","")),clean(x.get("title")).casefold()
     cancelled={(canonical_url(p.get("final_url") or p["url"]),clean(p.get("title")).casefold())
                for p in reviews["pages"] if p.get("fetch_status")=="ok" and
+               not p.get("monitor_only") and not p.get("extraction_status","").startswith("pdf_ocr") and
+               p.get("review_status") not in {"rejected","needs_re_review"} and
                host(p.get("final_url") or p["url"]) in domains and CANCELLED.search(p.get("content_excerpt","")[:300])}
     courses=existing_courses
     linked={canonical_url(e["url"]) for x in courses if not x["id"].startswith("auto-") for e in x["evidence"]}

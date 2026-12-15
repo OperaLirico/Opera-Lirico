@@ -243,6 +243,12 @@ async function init(){
  const root=document.getElementById("masterCards");
  try{
   const r=await fetch("data/masterclasses.json",{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);
+  if(r.headers.get("X-OperaLab-Cache")==="offline"){
+    const note=document.createElement("p");
+    note.setAttribute("role","status");
+    note.textContent="更新暂时失败，以下为上次保存的课程。报名前请核对官网。";
+    root.before(note);
+  }
   const data=await r.json(),today=Date.now(),romeToday=romeTodayDate();
   const registrationState=item=>{const raw=item.application_deadline_at||item.application_deadline_date||"";const passed=Boolean(raw)&&(/T/.test(raw)?Number.isFinite(Date.parse(raw))&&Date.parse(raw)<Date.now():/^\d{4}-\d{2}-\d{2}$/.test(String(raw).slice(0,10))&&String(raw).slice(0,10)<romeToday);return passed||item.registration_status==="closed"?"closed":item.registration_status==="preview"||!raw?"preview":"open";};
   const items=(data.items||[]).filter(x=>{const eventEnd=x.end_at||x.start_at;const eventNotPast=!eventEnd||(Number.isFinite(Date.parse(eventEnd))&&Date.parse(eventEnd)>=today);return x.publisher_status==="official"&&x.review_status==="verified"&&x.publication_status==="published"&&eventNotPast;}).sort((a,b)=>{const rank={open:0,preview:1,closed:2};const stateDiff=rank[registrationState(a)]-rank[registrationState(b)];if(stateDiff)return stateDiff;const da=Date.parse(a.start_at),db=Date.parse(b.start_at);if(!Number.isFinite(da))return Number.isFinite(db)?1:0;if(!Number.isFinite(db))return -1;return da-db;});

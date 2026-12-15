@@ -18,8 +18,8 @@ class MasterclassDiscoveryUiTests(unittest.TestCase):
     def test_official_evidence_is_expandable_and_unknown_deadline_is_explicit(self):
         self.assertIn("查看官方依据", PAGE)
         self.assertIn("打开对应官方来源", PAGE)
-        self.assertIn("报名截止日期暂未公布", PAGE)
-        self.assertNotIn("最近核验：", PAGE)
+        self.assertIn("预告中 · 报名安排尚未开放或公布", PAGE)
+        self.assertIn("最近核验：'+esc(verified)", PAGE)
 
     def test_shareable_masterclass_detail_view_uses_an_official_record_id(self):
         self.assertIn('new URLSearchParams(location.search).get("id")', PAGE)

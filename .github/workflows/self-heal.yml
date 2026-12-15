@@ -34,6 +34,17 @@ jobs:
             // Test suites and deterministic validation steps are intentionally
             // absent: rerunning them only creates more noise.
             const RETRYABLE_STEPS = {
+              "Italy-wide vocal discovery": new Set([
+                "Refresh the AIAM member directory",
+                "Discover official websites from AIAM member profiles",
+                "Monitor official websites, sitemaps and RSS endpoints",
+                "Install open-source PDF text extraction",
+                "Extract and classify official HTML/PDF pages",
+                "Search public web indexes across Italy",
+              ]),
+              "Auto-publish official vocal events": new Set([
+                "Install publisher dependencies",
+              ]),
               "Daily source refresh": new Set([
                 "Install scraping dependencies",
                 "Scrape public source pages",
@@ -81,7 +92,7 @@ jobs:
             // success means the workflow has already recovered.
             const latestByWorkflow = new Map();
             for (const run of (data.workflow_runs || [])
-              .filter(item => item.status === "completed")
+              .filter(item => item.status === "completed" && item.head_branch === "main" && item.event !== "pull_request")
               .sort((a, b) => new Date(a.created_at) - new Date(b.created_at))) {
               latestByWorkflow.set(run.workflow_id, run);
             }

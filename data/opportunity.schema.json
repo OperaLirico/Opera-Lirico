@@ -223,6 +223,10 @@
       ],
       "description": "Rights review state; unknown images must not be copied or republished."
     },
+    "deadline_conflict": {
+      "type": "boolean",
+      "description": "Conflicting first-party dates. Keep the organizer website cutoff for retirement only and withhold the calendar link."
+    },
     "application_deadline_date": {
       "type": "string",
       "format": "date",

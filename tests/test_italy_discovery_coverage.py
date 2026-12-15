@@ -7,6 +7,22 @@ from build_italy_discovery_coverage import REGIONS, build_report
 
 
 class ItalyDiscoveryCoverageTests(unittest.TestCase):
+    def test_directory_and_external_seed_do_not_inflate_candidate_reads(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            empty, sources, reviews = (root / f for f in ("empty", "sources", "reviews"))
+            empty.write_text("{}")
+            sources.write_text(json.dumps({"sources":[{"domain":"a.it"},{"domain":"b.it"}],
+                                           "items":[{"url":"https://a.it/bando"}]}))
+            reviews.write_text(json.dumps({"pages":[
+                {"url":"https://a.it/", "source_domain":"a.it","fetch_status":"ok"},
+                {"url":"https://c.it/", "source_domain":"c.it","fetch_status":"ok"}]}))
+            summary = build_report(empty,empty,empty,sources,reviews)["national_summary"]
+            self.assertEqual(summary["monitored_domains_read"],1)
+            self.assertEqual(summary["monitored_domains_without_reads"],["b.it"])
+            self.assertEqual(summary["candidate_urls_read"],0)
+            self.assertEqual(summary["candidate_urls_pending"],1)
+
     def test_report_includes_all_regions_and_does_not_claim_complete_coverage(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -48,6 +64,22 @@ class ItalyDiscoveryCoverageTests(unittest.TestCase):
         self.assertEqual(report["national_summary"]["leads_with_resolved_region"], 1)
         self.assertEqual(report["national_summary"]["leads_with_unverified_region"], 1)
         self.assertIn("not the total number", report["measurement_note"])
+
+    def test_directory_and_external_seed_do_not_inflate_candidate_reads(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            empty, sources, reviews = (root / f for f in ("empty", "sources", "reviews"))
+            empty.write_text("{}")
+            sources.write_text(json.dumps({"sources":[{"domain":"a.it"},{"domain":"b.it"}],
+                                           "items":[{"url":"https://a.it/bando"}]}))
+            reviews.write_text(json.dumps({"pages":[
+                {"url":"https://a.it/", "source_domain":"a.it","fetch_status":"ok"},
+                {"url":"https://c.it/", "source_domain":"c.it","fetch_status":"ok"}]}))
+            summary = build_report(empty,empty,empty,sources,reviews)["national_summary"]
+            self.assertEqual(summary["monitored_domains_read"],1)
+            self.assertEqual(summary["monitored_domains_without_reads"],["b.it"])
+            self.assertEqual(summary["candidate_urls_read"],0)
+            self.assertEqual(summary["candidate_urls_pending"],1)
 
     def test_report_includes_official_source_monitoring_metrics(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -237,7 +237,7 @@ await interactionCheck(
     });
     await page.locator("#masterClear").click();
     await page.locator("#masterDeadline").selectOption("known");
-    const deadlineMatches = await page.locator("#masterCards .master-card").evaluateAll((cards) => cards.length > 0 && cards.every((card) => [...card.querySelectorAll(".master-fact dt")].some((label) => label.textContent === "申请截止")));
+    const deadlineMatches = await page.locator("#masterCards .master-card").evaluateAll((cards) => cards.length > 0 && cards.every((card) => [...card.querySelectorAll(".master-fact dt")].some((label) => label.textContent === "报名截止")));
     await page.locator("#masterClear").click();
     return found === 1 && evidenceOpened === 1 && cleared === "" && cityMatches && deadlineMatches;
   }

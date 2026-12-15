@@ -42,6 +42,11 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
     endpoint_items = endpoints_doc.get("items", [])
     page_reviews_doc = read_json(page_reviews_path) if page_reviews_path and page_reviews_path.exists() else {}
     page_reviews = page_reviews_doc.get("pages", [])
+    monitored = {x["domain"] for x in endpoint_sources if x.get("domain")}
+    successful = [x for x in page_reviews if x.get("fetch_status") == "ok"]
+    successful_domains = {x.get("source_domain") for x in successful}
+    read_urls = {x.get("url") for x in successful if x.get("url")}
+    candidate_urls = {x.get("url") for x in endpoint_items if x.get("url")}
     leads = leads_doc.get("items", leads_doc.get("leads", [])) if isinstance(leads_doc, dict) else leads_doc
     if not isinstance(leads, list):
         raise ValueError("discovery leads must be a JSON list in the items field")
@@ -144,6 +149,10 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
             "official_sitemaps_found": sum(row.get("sitemap_status") in {"found", "rss_found"} for row in endpoint_sources),
             "official_rss_feeds_found": sum(len(row.get("rss_feeds", [])) for row in endpoint_sources),
             "official_candidate_pages": len(endpoint_items),
+            "monitored_domains_read": len(monitored & successful_domains),
+            "monitored_domains_without_reads": sorted(monitored - successful_domains),
+            "candidate_urls_read": len(candidate_urls & read_urls),
+            "candidate_urls_pending": len(candidate_urls - read_urls),
             "official_pdf_link_candidates": sum(row.get("evidence_type") == "official_page_pdf_link" for row in endpoint_items),
             "official_related_announcement_candidates": sum(row.get("evidence_type") == "official_related_announcement_link" for row in endpoint_items),
             "source_check_interval_hours_counts": dict(sorted(Counter(

@@ -86,8 +86,18 @@ jobs:
           fi
       - name: Extract and classify official HTML/PDF pages
         if: github.event_name != 'pull_request'
-        # Process 72 pages per run (three scheduled runs daily), doubling review throughput while staying within the 25-minute job limit.
-        run: python extract_official_opportunity_pages.py --batch-size 72
+        # Supplement the rotating queue with one page per additional publisher.
+        run: python extract_official_opportunity_pages.py --batch-size 72 --coverage-limit 60
+      - name: Report page reads and blocked sources
+        if: github.event_name != 'pull_request'
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          with open('data/italy_official_page_reviews.json') as f:
+              run = json.load(f)['runs'][0]
+          print(f"Official pages read {run['pages_read']}/{run['pages_checked']} across {run['successful_domains']} domains.")
+          print(f"Access limited {run['access_limited']}, errors {run['fetch_errors']}, directory reads {run['directory_reads']}.")
+          PY
       - name: Search public web indexes across Italy
         if: github.event_name != 'pull_request'
         run: python discover_italian_vocal_web.py
@@ -101,33 +111,23 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/italy_discovery_leads.json data/italy_discovery_coverage.json data/italian_music_network_seeds.json data/italy_official_source_endpoints.json data/italy_official_page_reviews.json
+          if git diff --cached --quiet; then
+            echo "No discovery lead changes."
+            exit 0
+          fi
+          git commit -m 'Refresh Italy-wide vocal discovery leads'
           for attempt in 1 2 3; do
-            git add data/italy_discovery_leads.json data/italy_discovery_coverage.json data/italian_music_network_seeds.json data/italy_official_source_endpoints.json data/italy_official_page_reviews.json
-            if git diff --cached --quiet; then
-              echo "No discovery lead changes."
-              exit 0
-            fi
-            git commit -m 'Refresh Italy-wide vocal discovery leads'
             git fetch origin main
             if ! git rebase origin/main; then
-              echo "::warning::Concurrent main update caused a data conflict; restarting from the latest main."
               git rebase --abort || true
-              git reset --hard origin/main
-              if [ "$attempt" -lt 3 ]; then
-                python discover_italian_vocal_web.py
-                continue
-              fi
-              echo "::error::Could not rebase discovery data after 3 attempts."
+              echo "::error::Discovery data changed concurrently. Keeping the repository version."
               exit 1
             fi
             if git push origin HEAD:main; then
               exit 0
             fi
-            echo "::warning::Main advanced during push; refreshing discovery against latest main."
-            git reset --hard origin/main
-            if [ "$attempt" -lt 3 ]; then
-              python discover_italian_vocal_web.py
-            fi
+            sleep "$((attempt * 3))"
           done
           echo "::error::Could not persist discovery leads after 3 attempts."
           exit 1

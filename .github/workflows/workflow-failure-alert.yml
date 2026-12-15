@@ -40,6 +40,8 @@ jobs:
             core.info(`PR-only quality-gate failures are intentionally excluded from production alerts: ${PR_ONLY.size}.`);
 
             const CRITICAL = new Set([
+              "Italy-wide vocal discovery",
+              "Auto-publish official vocal events",
               "Daily source refresh",
               "Deploy GitHub Pages",
               "Deploy private operations dashboard",
@@ -53,7 +55,7 @@ jobs:
             // earlier failed attempt when a later run has already recovered.
             const latestByWorkflow = new Map();
             for (const run of runs
-              .filter(item => item.status === "completed")
+              .filter(item => item.status === "completed" && item.head_branch === "main" && item.event !== "pull_request")
               .sort((a, b) => new Date(a.created_at) - new Date(b.created_at))) {
               latestByWorkflow.set(run.workflow_id, run);
             }

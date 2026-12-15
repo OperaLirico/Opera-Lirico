@@ -19,6 +19,8 @@ on:
       - "assets/taste-polish.css"
       - "assets/site-system.css"
       - "scripts/responsive-smoke.mjs"
+      - "scripts/catalog-recovery.mjs"
+      - "service-worker.js"
       - "scripts/operalab-design-audit.mjs"
       - "assets/opportunity-discovery.css"
       - ".github/workflows/taste-browser-gate.yml"
@@ -47,6 +49,9 @@ jobs:
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+
+      - name: Verify catalog recovery after an outage
+        run: node scripts/catalog-recovery.mjs
 
       - name: Start local website
         run: |

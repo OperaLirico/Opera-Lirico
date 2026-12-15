@@ -28,6 +28,16 @@ def parse_aware(value):
 
 
 class OpportunityDataTests(unittest.TestCase):
+    def test_verified_fees_and_conflicting_deadlines(self):
+        items = {x["id"]: x for x in DATA["items"]}
+        spoleto = items["spoleto-libere-audizioni-2027"]
+        self.assertEqual(spoleto["fee_eur"], 75)
+        self.assertTrue(spoleto["deadline_conflict"])
+        self.assertIn("deadline:record.deadline_conflict?null:deadline", APP)
+        seghizzi = items["seghizzi-24-canto-cameristico-2027"]
+        self.assertEqual(seghizzi["fee_eur"], 40)
+        self.assertEqual(seghizzi["application_deadline_date"], "2027-04-20")
+
     def test_dataset_shape_and_unique_ids(self):
         self.assertIsInstance(DATA, dict)
         self.assertIsInstance(DATA.get("items"), list)

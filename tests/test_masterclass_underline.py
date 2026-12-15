@@ -16,10 +16,11 @@ class MasterclassUnderlineTests(unittest.TestCase):
         self.assertIn('eventNotPast', PAGE)
 
     def test_date_only_application_deadlines_are_displayed_and_filtered_by_rome_date(self):
-        self.assertIn('x.application_deadline_date?fmt(x.application_deadline_date)', PAGE)
-        self.assertIn('x.application_deadline_date>=romeToday', PAGE)
+        self.assertIn('deadlineRaw?fmt(deadlineRaw)', PAGE)
+        self.assertIn('String(deadlineRaw).slice(0,10)<romeTodayDate()', PAGE)
         self.assertIn('function romeTodayDate', (ROOT / "app.js").read_text(encoding="utf-8"))
-        self.assertIn('item.application_deadline_date>=romeTodayDate()', (ROOT / "app.js").read_text(encoding="utf-8"))
+        self.assertIn('String(raw).slice(0,10)<romeToday', PAGE)
+        self.assertIn('x.application_deadline_at||x.application_deadline_date', PAGE)
         import json
         schema = json.loads((ROOT / "data" / "masterclass.schema.json").read_text(encoding="utf-8"))
         self.assertEqual(schema["properties"]["application_deadline_date"]["format"], "date")

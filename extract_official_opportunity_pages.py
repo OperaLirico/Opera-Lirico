@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from email.utils import parsedate_to_datetime
 from hashlib import sha256
@@ -26,7 +27,7 @@ OPPORTUNITY_SEED_FILE = ROOT / "data" / "italy_official_opportunity_seeds.json"
 OUTPUT = ROOT / "data" / "italy_official_page_reviews.json"
 USER_AGENT = "OperaLab-OfficialPageReview/1.0"
 BATCH_SIZE = 72
-EXTRACTOR_VERSION = 5
+EXTRACTOR_VERSION = 6
 TIMEOUT = 10
 DELAY = 0.3
 MAX_BYTES = 5_000_000
@@ -229,16 +230,22 @@ def classify_date_mentions(text: str) -> list[dict]:
     seen: set[tuple[str, str]] = set()
     for match in DATE_MENTION_RE.finditer(text or ""):
         dates = extract_event_dates(match.group(0))
-        before = text[max(0, match.start() - 45):match.start()]
-        after = text[match.end():min(len(text), match.end() + 45)]
-        before_local = re.split(r"[.!?;\n]", before)[-1]
-        after_local = re.split(r"[.!?;\n]", after)[0]
-        context = before_local + " " + after_local
+        # Bound each cue to its own date. Results, fees and opening dates also use "entro".
+        before = text[max(0, match.start() - 230):match.start()]
+        before = DATE_MENTION_RE.split(before)[-1]
+        local = re.split(r"[!?;\n]|(?<!\d)\.(?:\s|$)", before)[-1]
+        after = re.split(r"[.!?;,\n]", text[match.end():match.end()+42])[0]
         if re.match(r"T\d{2}:\d{2}", text[match.end():]):
             role = "unknown"
-        elif DEADLINE_CONTEXT_RE.search(before_local) or DEADLINE_CONTEXT_RE.search(after_local):
+        elif re.search(r"esit[oi]\b|comunicat[ioa]|comunicher|convocazion|ammessi alla|risultat[oi]|notifi|results?|graduatoria|saldo|payment|pagamento|nati? (?:dopo|prima)|entro.{0,30}anni", local[-180:], re.I) and not re.search(r"scadenza.{0,40}(?:domand|iscrizion)", local, re.I):
+            role = "unknown"
+        elif re.search(r"\b(?:dal|from|apertura|opens?|a partire dal)\s*(?:il\s*)?$", local, re.I):
+            role = "unknown"
+        elif (re.search(r"\b(?:scadenza|termine (?:ultimo|di iscrizione)|deadline|applications? close|apply by|iscrizioni (?:aperte )?fino al|iscrizioni (?:si )?chiuderanno il)\b", local[-115:], re.I)
+              or re.search(r"(?:domand|iscrizion|candidatur|inoltrat|trasmess|presentat|pervenire|modulo|application|register|submit).{0,110}\b(?:entro|by|non oltre)\b", local, re.I)
+              or re.match(r"\s*[-–:]?\s*(?:scadenza (?:domande|iscrizioni)|application deadline)\b", after, re.I)):
             role = "application_deadline"
-        elif EVENT_CONTEXT_RE.search(context):
+        elif EVENT_CONTEXT_RE.search(local[-65:]):
             role = "event_date"
         else:
             role = "unknown"
@@ -253,7 +260,7 @@ def classify_date_mentions(text: str) -> list[dict]:
 
 
 def classify_page(title: str, description: str, text: str, url: str) -> dict:
-    primary_text = text if len(clean_text(text)) >= 80 else description
+    primary_text = text if len(clean_text(text)) >= 80 else clean_text(description + " " + text)
     combined = " ".join((title, primary_text[:MAX_TEXT]))
     has_voice = bool(VOICE_RE.search(combined))
     has_singer_specific = bool(SINGER_SPECIFIC_RE.search(combined))
@@ -261,7 +268,9 @@ def classify_page(title: str, description: str, text: str, url: str) -> dict:
     is_faculty_admin = bool(FACULTY_ADMIN_RE.search(combined))
     orchestra_only = bool(ORCHESTRA_RE.search(combined)) and not has_singer_specific
     instrumental_only = (bool(INSTRUMENTAL_ONLY_RE.search(combined)) and not has_voice) or orchestra_only
-    if is_faculty_admin:
+    if re.search(r"\b(?:graduatorie?|graduatoria|verbale|elenco (?:degli )?ammessi)\b", title, re.I):
+        classification = "vocal_reference" if has_voice else "not_vocal"
+    elif is_faculty_admin:
         classification = "excluded_faculty_admin"
     elif instrumental_only:
         classification = "excluded_instrumental_only"
@@ -309,8 +318,17 @@ def get_robots(root: str) -> tuple[urllib.robotparser.RobotFileParser | None, st
         return None, f"error_{type(exc).__name__}"
 
 
+def request_url(url: str) -> str:
+    """Encode path and query for urllib without double-encoding existing escapes."""
+    u = urllib.parse.urlsplit(url)
+    return urllib.parse.urlunsplit((
+        u.scheme, u.netloc, urllib.parse.quote(u.path, safe="/%:@!$&'()*+,;=-._~"),
+        urllib.parse.quote(u.query, safe="=&%/?+:;,!@$'()*"), "",
+    ))
+
+
 def fetch_page(url: str) -> tuple[bytes, int, str, str, str]:
-    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/pdf,*/*"})
+    request = urllib.request.Request(request_url(url), headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/pdf,*/*"})
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
             body = response.read(MAX_BYTES + 1)
@@ -417,12 +435,56 @@ def select_page_batch(
     def recency(row: dict) -> str:
         return row.get("sitemap_lastmod") or row.get("last_seen_at") or row.get("first_discovered_at") or ""
 
+    year = datetime.now(ZoneInfo("Europe/Rome")).year
+
+    def current_call(row):
+        signal = row["url"] + " " + row.get("anchor_text", "")
+        years = [int(y) for y in re.findall(r"(?<!\d)20\d{2}(?!\d)", signal)]
+        return (not years or max(years) >= year, bool(VOICE_RE.search(signal)),
+                bool(re.search(r"audizion|bando|canto|soprani|tenori|ammission|master.?class", signal, re.I)))
+
+    # Protect a small part of each batch from high-volume sitemap and PDF sites.
+    # Rotate first reads across publishers before revisiting previously seen URLs.
+    reserved = min(12, batch_size // 6)
+    if reserved:
+        fresh = [x for x in items if x.get("_first_read") and x.get("source_domain")]
+        fresh.sort(key=lambda x: (current_call(x), recency(x)), reverse=True)
+        fresh.sort(key=lambda x: (not x.get("_uncovered"), not x.get("_new_domain"),
+                                   x.get("evidence_type") != "manual_official_opportunity_seed",
+                                   not HIGH_VALUE_PAGE_RE.search(x["url"])))
+        seen_domains = set()
+        for row in fresh:
+            if row["source_domain"] in seen_domains or row["url"] in selected_urls:
+                continue
+            seen_domains.add(row["source_domain"])
+            selected_urls.add(row["url"])
+            selected.append({**row, "_selected_as_priority": True})
+            if len(selected) == reserved:
+                break
+
     pdfs = [
         row for row in items
         if row.get("url") not in reviewed_urls
+        and row.get("url") not in selected_urls
         and (row.get("evidence_type") == "official_page_pdf_link" or PDF_CANDIDATE_RE.search(row.get("url", "")))
     ]
-    pdfs.sort(key=recency, reverse=True)
+    def relevance(row):
+        signal = row["url"] + " " + row.get("anchor_text", "")
+        return (not bool(re.search(r"graduatori|verbale|esit[oi]-|ammessi-|vincitori|risultati", signal, re.I)),
+                current_call(row), row.get("_first_read", False), recency(row))
+
+    def distribute(rows):
+        # Limit monopolies without starving a sole publisher.
+        counts = {}
+        ranked = []
+        for i, row in enumerate(rows):
+            domain = row.get("source_domain")
+            counts[domain] = counts.get(domain, 0) + 1
+            ranked.append(((counts[domain]-1)//3, i, row))
+        return [row for _, _, row in sorted(ranked)]
+
+    pdfs.sort(key=relevance, reverse=True)
+    pdfs = distribute(pdfs)
     for row in pdfs[:max(1, batch_size // 2)]:
         selected.append({**row, "_selected_as_priority": True})
         selected_urls.add(row.get("url", ""))
@@ -440,13 +502,16 @@ def select_page_batch(
             or PDF_CANDIDATE_RE.search(row.get("url", ""))
         )
     ]
-    high_value.sort(key=lambda row: (row.get("_related_lead",False),recency(row)), reverse=True)
-    for row in high_value[:max(1, batch_size // 4)]:
+    high_value.sort(key=lambda row: (row.get("_related_lead",False),relevance(row)), reverse=True)
+    high_value = distribute(high_value)
+    for row in high_value[:min(batch_size - len(selected), max(1, batch_size // 4))]:
         selected.append({**row, "_selected_as_priority": True})
         selected_urls.add(row.get("url", ""))
 
     start = start_index % len(items)
     for offset in range(len(items)):
+        if len(selected) >= batch_size:
+            break
         row = items[(start + offset) % len(items)]
         url = row.get("url", "")
         if url in selected_urls:
@@ -463,9 +528,16 @@ def merge_page_reviews(existing: list[dict], incoming: list[dict]) -> list[dict]
     for row in incoming:
         prior = by_url.get(row["url"], {})
         item = {**prior, **row}
+        if row.get("fetch_status") == "ok":
+            item.pop("fetch_error", None)
+            item.pop("robots_status", None)
+        elif prior.get("content_sha256"):
+            # Preserve the last successful extraction timestamp on failed checks.
+            item["extracted_at"] = prior.get("extracted_at", row["extracted_at"])
+            item["extractor_version"] = prior.get("extractor_version", 0)
         item["first_seen_at"] = prior.get("first_seen_at", row["extracted_at"])
         if row.get("content_sha256") and prior.get("content_sha256") and prior.get("content_sha256") != row.get("content_sha256"):
-            if prior.get("review_status") in {"verified", "approved", "published"}:
+            if prior.get("review_status") in {"verified", "approved", "published", "needs_re_review", "rejected"}:
                 item["review_status"] = "needs_re_review"
                 item["publication_status"] = "not_publishable"
             else:
@@ -483,7 +555,97 @@ def merge_page_reviews(existing: list[dict], incoming: list[dict]) -> list[dict]
     return sorted(by_url.values(), key=lambda row: row.get("last_seen_at", ""), reverse=True)[:15000]
 
 
-def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
+def age_hours(row, now):
+    try:
+        return (now - datetime.fromisoformat(row["last_seen_at"])).total_seconds() / 3600
+    except (ValueError, KeyError, TypeError):
+        return float("inf")
+
+
+def cooling(row, now):
+    status = row.get("fetch_status")
+    if status == "blocked_by_robots":
+        return age_hours(row, now) < 168
+    if status in {"robots_unavailable", "fetch_error"}:
+        permanent = row.get("fetch_error") in {"HTTP 401", "HTTP 403", "HTTP 404", "HTTP 410"}
+        return age_hours(row, now) < (72 if permanent else 8)
+    return False
+
+
+def coverage_batch(candidates, sources, previous, limit, now):
+    """One request per publisher. Use official navigation when feeds are missing."""
+    grouped = {d: [] for d in sources}
+    for x in candidates:
+        grouped.setdefault(x.get("source_domain"), []).append(x)
+    successes = {x.get("source_domain") for x in previous.values() if x.get("fetch_status") == "ok"}
+    picks = []
+    for domain, source in sources.items():
+        rows = grouped[domain]
+        home = source.get("official_website", "")
+        rows = [{**x, "monitor_only": True} if x["url"] == home else x for x in rows]
+        if home and not any(x["url"] == home for x in rows):
+            rows.append(dict(url=home, source_domain=domain, regions=source.get("regions", []),
+                             source_names=source.get("source_names", []), monitor_only=True,
+                             evidence_type="official_home"))
+        def priority(x):
+            old = previous.get(x["url"], {})
+            age = age_hours(old, now)
+            if cooling(old, now) or (old.get("fetch_status") == "ok" and age < (24 if x.get("monitor_only") else 48)):
+                return None
+            signal = x["url"] + " " + x.get("anchor_text", "")
+            stale = bool(re.search(r"graduatori|verbale|esit[oi]-|ammessi-|vincitori|risultati", signal, re.I))
+            # A homepage should not displace its own newly discovered notices every day.
+            overdue = bool(x.get("monitor_only") and (not old or age >= 72))
+            return (domain in successes, stale, not overdue, bool(old),
+                    not bool(HIGH_VALUE_PAGE_RE.search(signal)), not bool(VOICE_RE.search(signal)),
+                    -age, x["url"])
+        options = [(priority(x), x) for x in rows]
+        options = [(score, x) for score, x in options if score is not None]
+        if options:
+            picks.append(min(options, key=lambda pair: pair[0]))
+    return [x for _, x in sorted(picks, key=lambda pair: pair[0])[:limit]]
+
+
+def navigation_links(html, base):
+    parser = PageParser()
+    parser.feed(html)
+    links = {}
+    for a in parser.links:
+        url = urllib.parse.urldefrag(urllib.parse.urljoin(base, a["href"]))[0]
+        parts = urllib.parse.urlsplit(url)
+        if parts.scheme not in {"https", "http"} or parts.netloc != urllib.parse.urlsplit(base).netloc:
+            continue
+        label = clean_text(a["text"] + " " + a["title"])
+        if url.rstrip("/") == base.rstrip("/") or PDF_CANDIDATE_RE.search(url):
+            continue
+        if re.search(r"audizion|audition|casting|ammission|bandi|concor[sz]|master.?class|opera.?studio|iscrizion|open.call|selezion|lavora.con.noi", label+" "+parts.path, re.I):
+            links[url] = {"url": url, "anchor_text": label[:240]}
+    return list(links.values())[:15]
+
+
+def fetch_domain(rows):
+    results = {}
+    robots = {}
+    for i, x in enumerate(rows):
+        url = x["url"]
+        if i:
+            time.sleep(DELAY)
+        try:
+            u = urllib.parse.urlsplit(url)
+            root = (u.scheme, u.netloc)
+            if root not in robots:
+                robots[root] = get_robots(url)
+            robot, status = robots[root]
+            if robot is None or not robot.can_fetch(USER_AGENT, url):
+                results[url] = (robot, status, None)
+            else:
+                results[url] = (robot, status, fetch_page(url))
+        except Exception as exc:
+            results[url] = (None, type(exc).__name__, None)
+    return results
+
+
+def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_run: bool = False) -> dict:
     if batch_size < 1:
         raise ValueError("batch_size must be at least 1")
     endpoint_doc = json.loads(ENDPOINTS.read_text(encoding="utf-8"))
@@ -494,9 +656,15 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
     candidates_by_url = {row.get("url"): row for row in endpoint_doc.get("items", []) if row.get("url")}
     for seed in opportunity_seeds.get("pages", []):
         if seed.get("url"):
-            candidates_by_url.setdefault(seed["url"], seed)
+            candidates_by_url[seed["url"]] = {**candidates_by_url.get(seed["url"], {}), **seed}
     previous = {row["url"]: row for row in data.get("pages", [])}
-    candidates = list(candidates_by_url.values())
+    covered = {reg for item in previous.values() if item.get("fetch_status") == "ok"
+               for reg in item.get("regions", [])}
+    seen_domains = {item.get("source_domain") for item in previous.values()}
+    candidates = [{**x, "_first_read": url not in previous,
+                   "_new_domain": x.get("source_domain") not in seen_domains,
+                   "_uncovered": bool(set(x.get("regions", [])) - covered)}
+                  for url, x in candidates_by_url.items()]
     # News feeds point to aggregators. Use publisher matches to prioritize
     # already trusted endpoints without treating a feed URL as evidence.
     leads_path = ROOT / "data/italy_discovery_leads.json"
@@ -507,31 +675,37 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
                    and lead.get("freshness_status") == "recent"}
         candidates = [{**row, "_related_lead": row.get("source_domain") in domains}
                       for row in candidates]
-    start = extraction_start_index(data)
-    selected = select_page_batch(
-        candidates,
-        start,
-        batch_size=batch_size,
-        reviewed_urls={
-            row.get("url", "")
-            for row in data.get("pages", [])
-            if is_currently_reviewed(row)
-        },
-    )
     sources = {row["domain"]: row for row in endpoint_doc.get("sources", [])}
-    sources.update({row["domain"]: row for row in opportunity_seeds.get("sources", []) if row.get("domain")})
-    robots_cache: dict[str, tuple[urllib.robotparser.RobotFileParser | None, str]] = {}
+    for source in opportunity_seeds.get("sources", []):
+        sources.setdefault(source["domain"], source)
     extracted_at = now_iso()
+    now = datetime.fromisoformat(extracted_at)
+    extra = coverage_batch(candidates, sources, previous, coverage_limit, now) if coverage_limit else []
+    extra_urls = {x["url"] for x in extra}
+    start = extraction_start_index(data)
+    # Keep the cursor anchored to the full list even as cooldowns expire.
+    start %= max(1, len(candidates))
+    ring = candidates[start:] + candidates[:start]
+    eligible = [x for x in ring if x["url"] not in extra_urls and not cooling(previous.get(x["url"], {}), now)
+                and not (previous.get(x["url"], {}).get("fetch_status") == "ok"
+                         and age_hours(previous[x["url"]], now) < 8)]
+    selected = select_page_batch(eligible, 0, batch_size=batch_size,
+        reviewed_urls={x["url"] for x in previous.values() if is_currently_reviewed(x)})
+    rotating_urls = {x["url"] for x in selected if not x.get("_selected_as_priority")}
+    advance = max((i+1 for i, x in enumerate(ring) if x["url"] in rotating_urls), default=0)
+    selected = [{**x, "monitor_only": True} if x["url"] == sources.get(x["source_domain"], {}).get("official_website") else x for x in selected]
+    selected.extend(extra)
+    groups = {}
+    for x in selected:
+        groups.setdefault(x["source_domain"], []).append(x)
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        fetched = {url: result for group in pool.map(fetch_domain, groups.values()) for url, result in group.items()}
     incoming: list[dict] = []
     errors: list[dict] = []
-    for index, candidate in enumerate(selected):
+    for candidate in selected:
         domain = candidate.get("source_domain", "")
-        source = sources.get(domain, {})
-        root = source.get("official_website", f"https://{domain}/")
-        if domain not in robots_cache:
-            robots_cache[domain] = get_robots(root)
-        robot, robot_status = robots_cache[domain]
-        if robot is None or not robot.can_fetch(USER_AGENT, candidate["url"]):
+        robot, robot_status, response = fetched.pop(candidate["url"])
+        if response is None:
             incoming.append({
                 "url": candidate["url"], "source_domain": domain,
                 "regions": candidate.get("regions", []), "source_names": candidate.get("source_names", []),
@@ -543,7 +717,7 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
                 "publication_status": "not_publishable",
             })
             continue
-        body, status, content_type, final_url, last_modified = fetch_page(candidate["url"])
+        body, status, content_type, final_url, last_modified = response
         if status != 200 or not body:
             error = last_modified if status in (0, 200) and last_modified else ("empty_body" if status == 200 else f"HTTP {status}")
             errors.append({"url": candidate["url"], "error": error})
@@ -556,13 +730,27 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
                 "classification": "not_reviewed", "review_status": "pending_source_verification",
                 "publication_status": "not_publishable",
             })
-        elif (prior := previous.get(candidate["url"])) and prior.get("content_sha256") == sha256(body).hexdigest() and prior.get("extractor_version") == EXTRACTOR_VERSION and prior.get("final_url") == final_url and prior.get("extraction_status") in ("html", "pdf_text"):
+        elif not candidate.get("monitor_only") and (prior := previous.get(candidate["url"])) and prior.get("fetch_status") == "ok" and prior.get("content_sha256") == sha256(body).hexdigest() and prior.get("extractor_version") == EXTRACTOR_VERSION and prior.get("final_url") == final_url and prior.get("extraction_status") in ("html", "pdf_text"):
             incoming.append({**prior, "last_seen_at": extracted_at, "fetch_status": "ok"})
         else:
-            extracted, extraction_status = page_text(body, content_type, final_url)
-            classification = classify_page(extracted["title"] or extracted["heading"], extracted["meta_description"], extracted["text"], final_url)
+            try:
+                extracted, extraction_status = page_text(body, content_type, final_url)
+                classification = classify_page(extracted["title"] or extracted["heading"], extracted["meta_description"], extracted["text"], final_url)
+                if candidate.get("monitor_only") and extraction_status == "html":
+                    extracted["related_announcement_links"] = navigation_links(body.decode("utf8", "replace"), final_url)
+                    extracted["pdf_links"] = [url for url in extracted["pdf_links"] if OPPORTUNITY_RE.search(url) or VOICE_RE.search(url)]
+            except Exception as exc:
+                error = "parse: " + type(exc).__name__
+                errors.append({"url": candidate["url"], "error": error})
+                incoming.append(dict(url=candidate["url"], source_domain=domain, regions=candidate.get("regions", []),
+                                     extracted_at=extracted_at, last_seen_at=extracted_at, fetch_status="fetch_error",
+                                     fetch_error=error, classification="not_reviewed", publication_status="not_publishable"))
+                continue
+            if candidate.get("monitor_only"):
+                classification.update(classification="directory_only", application_deadline_candidates=[],
+                                      classified_event_date_candidates=[], date_mentions=[])
             related_links = extracted.get("related_announcement_links", [])
-            if related_links and not VOICE_RE.search(extracted["title"] or extracted["heading"]):
+            if not candidate.get("monitor_only") and related_links and not VOICE_RE.search(extracted["title"] or extracted["heading"]):
                 classification["classification"] = "vocal_reference"
             incoming.append({
                 "url": candidate["url"], "final_url": final_url,
@@ -572,7 +760,7 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
                 "last_modified": last_modified,
                 "fetch_status": "ok", "content_type": content_type,
                 "extractor_version": EXTRACTOR_VERSION,
-                "extraction_status": extraction_status,
+                "extraction_status": extraction_status, "monitor_only": bool(candidate.get("monitor_only")),
                 "title": extracted["title"] or extracted["heading"],
                 "meta_description": extracted["meta_description"],
                 "content_excerpt": extracted["text"][:2500],
@@ -583,15 +771,21 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
                 "review_status": "pending_source_verification",
                 "publication_status": "not_publishable",
             })
-        if index < len(selected) - 1:
-            time.sleep(DELAY)
 
+
+    # Do not let a network-wide failure replace the last usable review set.
+    if not candidates or (incoming and not any(x["fetch_status"] == "ok" for x in incoming)):
+        raise RuntimeError("No readable official pages in batch. Keeping previous discovery data.")
     merged = merge_page_reviews(data.get("pages", []), incoming)
     discovered_pdf_items = []
     discovered_related_items = []
     known_urls = {row.get("url") for row in endpoint_doc.get("items", [])}
     for page in incoming:
         if page.get("fetch_status") != "ok":
+            continue
+        final_host = (urllib.parse.urlsplit(page.get("final_url") or page["url"]).hostname or "").removeprefix("www.")
+        domain = page.get("source_domain", "")
+        if final_host != domain and not final_host.endswith("." + domain):
             continue
         for pdf_url in page.get("pdf_links", []):
             if pdf_url in known_urls:
@@ -626,7 +820,7 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
                 "publication_status": "not_publishable",
             })
     new_endpoint_items = discovered_pdf_items + discovered_related_items
-    if new_endpoint_items:
+    if new_endpoint_items and not dry_run:
         endpoint_doc["items"] = endpoint_doc.get("items", []) + new_endpoint_items
         endpoint_doc["updated_at"] = now_iso()
         ENDPOINTS.write_text(json.dumps(endpoint_doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -634,6 +828,11 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
         "started_at": extracted_at,
         "candidate_pages_available": len(candidates),
         "pages_checked": len(selected),
+        "pages_read": sum(x["fetch_status"] == "ok" for x in incoming),
+        "access_limited": sum(x["fetch_status"] in {"blocked_by_robots", "robots_unavailable"} for x in incoming),
+        "additional_sources": len(extra),
+        "successful_domains": len({x["source_domain"] for x in incoming if x["fetch_status"] == "ok"}),
+        "directory_reads": sum(bool(x.get("monitor_only")) and x["fetch_status"] == "ok" for x in incoming),
         "potential_vocal_opportunities": sum(row.get("classification") == "potential_vocal_opportunity" for row in incoming),
         "vocal_references": sum(row.get("classification") == "vocal_reference" for row in incoming),
         "pdf_pages": sum(row.get("extraction_status") == "pdf_text" for row in incoming),
@@ -647,12 +846,13 @@ def run_extraction(batch_size: int = BATCH_SIZE) -> dict:
         "extractor_version": EXTRACTOR_VERSION,
         "updated_at": now_iso(),
         "candidate_pages_available": len(candidates),
-        "next_page_index": (start + rotating_batch_advance(selected)) % max(1, len(candidates)),
+        "next_page_index": (start + advance) % max(1, len(candidates)),
         "pages": merged,
     })
     data["runs"] = ([run] + data.get("runs", []))[:90]
-    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if not dry_run:
+        OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+        OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return run
 
 
@@ -660,16 +860,13 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--batch-size", type=int, default=BATCH_SIZE, help=f"maximum official pages to process per run (default: {BATCH_SIZE})")
+    parser.add_argument("--coverage-limit", type=int, default=0)
     args = parser.parse_args()
+    if args.coverage_limit < 0:
+        parser.error("--coverage-limit cannot be negative")
     if args.batch_size < 1:
         parser.error("--batch-size must be at least 1")
-    original = OUTPUT.read_bytes() if args.dry_run and OUTPUT.exists() else None
-    run = run_extraction(batch_size=args.batch_size)
-    if args.dry_run:
-        if original is None:
-            OUTPUT.unlink(missing_ok=True)
-        else:
-            OUTPUT.write_bytes(original)
+    run = run_extraction(batch_size=args.batch_size, coverage_limit=args.coverage_limit, dry_run=args.dry_run)
     print(json.dumps(run, ensure_ascii=False, indent=2))
 
 

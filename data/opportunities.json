@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T20:23:06+01:00",
+  "updated_at": "2026-12-15T21:52:01+01:00",
   "items": [
     {
       "id": "aslico-2027-78th-young-singers",
@@ -962,33 +962,35 @@
       "publisher_status": "official",
       "review_status": "verified",
       "publication_status": "published",
-      "checked_at": "2026-12-14T16:00:00+01:00",
-      "last_verified_at": "2026-12-14T20:06:56+01:00",
+      "checked_at": "2026-12-15T21:52:01+01:00",
+      "last_verified_at": "2026-12-15T21:52:01+01:00",
       "evidence": [
         {
           "url": "https://tls-belli.it/libere-audizioni/",
-          "excerpt": "剧院官方页面公布Spoleto自由试唱日期2027年2月21日、报名截止2027年2月1日23:59及最多30名申请者。",
-          "checked_at": "2026-12-14T16:00:00+01:00"
+          "excerpt": "剧院网页写明 2027 年 2 月 1 日 23:59 截止，最多接受 30 份有效申请。",
+          "checked_at": "2026-12-15T21:52:01+01:00"
         },
         {
-          "url": "https://iicmontreal.esteri.it/it/news/dall_istituto/2026/12/81-concorso-internazionale-di-canto-del-teatro-lirico-sperimentale-di-spoleto/",
-          "excerpt": "意大利外交部文化机构2026年12月公告确认，不符合正式比赛资格的歌手可参加2027年2月21日的免费自由试唱。",
-          "checked_at": "2026-12-14T16:00:00+01:00"
+          "url": "https://tls-belli.it/wp-content/uploads/2026/11/Audizioni-Libere-2027_ITA.docx.pdf",
+          "excerpt": "意大利文简章第 2 页要求 €75 转账凭证，截止年份与官网不一致。",
+          "checked_at": "2026-12-15T21:52:01+01:00"
         },
         {
-          "url": "https://tls-belli.it/libere-audizioni/",
-          "excerpt": "Libere audizioni per cantanti lirici che non possiedono i requisiti per il Concorso internazionale di canto. Spoleto, Teatro Caio Melisso, 21 febbraio 2027. Termine iscrizioni 1 febbraio 2027 ore 23:59; massimo 30 candidati.",
-          "checked_at": "2026-12-14T20:06:56+01:00"
+          "url": "https://tls-belli.it/wp-content/uploads/2026/11/Audizioni-Libere-2027_ENG.docx.pdf",
+          "excerpt": "英文简章列出 2027 年 2 月 1 日截止，并要求 €75 转账凭证。",
+          "checked_at": "2026-12-15T21:52:01+01:00"
         }
       ],
       "title_zh": "斯波莱托歌剧实验剧院自由试唱（2027）",
-      "notes": "这是独立于第81届比赛的自由试唱，不是比赛。官方页面公布试唱日期为2027年2月21日，报名截止2027年2月1日23:59，最多接受30名申请者；意大利文化机构官方公告说明该自由试唱免费。报名方式和资格以剧院页面及附件章程为准。",
+      "notes": "报名前请向剧院确认截止日期和剩余名额。官网和英文简章写的是 2027 年 2 月 1 日，意大利文简章写的是 2026 年。两版简章均要求提供 €75 转账凭证。",
       "application_url": "https://tls-belli.it/libere-audizioni/",
       "application_deadline_date": "2027-02-01",
       "audition_start_at": "2027-02-21T00:00:00+01:00",
       "audition_end_at": "2027-02-21T23:59:00+01:00",
-      "fee_eur": 0,
-      "eligibility_summary": "面向不符合斯波莱托第81届国际声乐比赛资格、但希望向剧院艺术指导展示个人经历的歌剧歌唱家。名额最多30人。"
+      "fee_eur": 75,
+      "eligibility_summary": "面向不符合斯波莱托第81届国际声乐比赛资格、但希望向剧院艺术指导展示个人经历的歌剧歌唱家。名额最多30人。",
+      "official_pdf_url": "https://tls-belli.it/wp-content/uploads/2026/11/Audizioni-Libere-2027_ITA.docx.pdf",
+      "deadline_conflict": true
     },
     {
       "id": "carlofelice-choir-mezzosoprani-2027",
@@ -1195,16 +1197,25 @@
       "audition_start_at": "2027-07-03T14:00:00+02:00",
       "audition_end_at": "2027-07-04T23:59:00+02:00",
       "age_max": 34,
-      "eligibility_summary": "官方已宣布开放报名。歌唱家须未满35岁，可与钢琴家组成二重奏或以独唱身份参赛；独唱者可自带伴奏或使用主办方提供的钢琴伴奏。初选为视频，半决赛及决赛于2027年7月3日至4日举行。具体报名截止日期及费用请查阅官方简章。",
-      "checked_at": "2026-12-15T16:05:00+01:00",
-      "last_verified_at": "2026-12-15T16:05:00+01:00",
+      "eligibility_summary": "歌唱家须未满 35 岁，可独唱或与钢琴家组队。初选视频 8–10 分钟，至少两首声乐与钢琴作品，其中至少一首为 19 世纪德国艺术歌曲。",
+      "checked_at": "2026-12-15T21:52:01+01:00",
+      "last_verified_at": "2026-12-15T21:52:01+01:00",
       "evidence": [
         {
           "url": "https://www.seghizzi.it/it/24-concorso-internazionale-di-canto-cameristico-seghizzi/",
           "excerpt": "Official organizer announces registration is open for the 24th chamber singing competition; singers must be under 35; video preliminary round, live rounds on 3–4 July 2027.",
           "checked_at": "2026-12-15T16:05:00+01:00"
+        },
+        {
+          "url": "https://www.seghizzi.it/wp-content/uploads/2026/11/24th_International_Vocal_Chamber_Music_Competition_C_A_Seghizzi.pdf",
+          "excerpt": "英文简章第 2–3 页列明 2027 年 4 月 20 日前提交初选视频和报名材料，报名费 €40，半决赛如使用主办方钢琴伴奏另付 €20。",
+          "checked_at": "2026-12-15T21:52:01+01:00"
         }
-      ]
+      ],
+      "fee_eur": 40,
+      "official_pdf_url": "https://www.seghizzi.it/wp-content/uploads/2026/11/24th_International_Vocal_Chamber_Music_Competition_C_A_Seghizzi.pdf",
+      "application_deadline_date": "2027-04-20",
+      "notes": "报名和视频提交同日截止。独唱与二重奏的报名费相同。入围半决赛后如需主办方安排钢琴伴奏，另付 €20。"
     }
   ]
 }

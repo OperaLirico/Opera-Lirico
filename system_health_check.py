@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 ROOT = Path(__file__).resolve().parent
 BASE_URL = "https://operalirico.github.io/Opera-Lirico"
@@ -41,8 +41,18 @@ def load_json(path):
     except Exception as exc:
         raise ValueError(f"{path.relative_to(ROOT)}: cannot parse JSON: {exc}") from exc
 
+def check_discovery_freshness(payload, now):
+    # A missing scheduled run produces no failure event. Check the last persisted data.
+    stamp = parse_datetime(payload.get("updated_at"), "Italy discovery")
+    if stamp > now + timedelta(minutes=10) or now - stamp > timedelta(hours=48):
+        raise ValueError(f"Italy discovery last updated at {stamp.isoformat()}. Check the scheduled workflow.")
+    if not any(row.get("fetch_status") == "ok" for row in payload.get("pages", [])):
+        raise ValueError("Italy discovery has no readable sources")
+
+
 def check_local_data():
-    checked = []
+    check_discovery_freshness(load_json(ROOT / "data/italy_official_page_reviews.json"), datetime.now(timezone.utc))
+    checked = ["official source discovery freshness"]
     for relative in JSON_FILES:
         path = ROOT / relative
         if not path.is_file():

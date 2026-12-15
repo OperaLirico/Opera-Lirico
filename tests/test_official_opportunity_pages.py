@@ -4,6 +4,101 @@ from extract_official_opportunity_pages import BATCH_SIZE, classify_page, extrac
 
 
 class OfficialPageExtractionTests(unittest.TestCase):
+    def test_no_notification_as_registration(self):
+        from extract_official_opportunity_pages import classify_date_mentions
+        dates = classify_date_mentions("Termine di scadenza per la presentazione delle domande di iscrizione è il giorno sabato 9 gennaio 2027. I nomi degli ammessi alla semifinale saranno comunicati entro il 30 gennaio 2027.")
+        self.assertEqual([x["date"] for x in dates if x["role"] == "application_deadline"], ["2027-01-09"])
+
+    def test_homepage_navigation_stays_local(self):
+        from extract_official_opportunity_pages import navigation_links
+        html = '<nav><a href="/info#x">Ammissioni</a><a href="//other.it/ban">Bandi</a><a href="/info">Ammissioni</a></nav>'
+        self.assertEqual([x["url"] for x in navigation_links(html,"https://a.it/")],["https://a.it/info"])
+
+    def test_missing_feeds_and_retry_window(self):
+        from datetime import datetime
+        from extract_official_opportunity_pages import coverage_batch, cooling
+        now = datetime.fromisoformat("2026-12-15T12:00:00+01:00")
+        src = {"a.it": {"official_website":"https://a.it/"}}
+        batch = coverage_batch([], src, {}, 1, now)
+        self.assertTrue(batch[0]["monitor_only"])
+        row = dict(fetch_status="fetch_error",last_seen_at="2026-12-15T10:00:00+01:00")
+        self.assertFalse(coverage_batch([], src, {"https://a.it/":row}, 1, now))
+        row["last_seen_at"]="2026-12-15T01:00:00+01:00"
+        self.assertFalse(cooling(row, now))
+        self.assertTrue(cooling(dict(row, fetch_error="HTTP 403"), now))
+        self.assertTrue(cooling(dict(row, fetch_status="blocked_by_robots"), now))
+
+    def test_robots_and_domain_failures_do_not_stop_other_pages(self):
+        from unittest.mock import patch, Mock
+        import extract_official_opportunity_pages as m
+        robot = Mock()
+        robot.can_fetch.side_effect = [False, True]
+        rows = [{"url":"https://a.it/private"}, {"url":"https://a.it/public"}]
+        with patch.object(m,"get_robots",return_value=(robot, "loaded")), patch.object(m,"DELAY",0), patch.object(m,"fetch_page") as fetch:
+            result = m.fetch_domain(rows)
+            fetch.assert_called_once_with(rows[1]["url"])
+            self.assertIsNone(result[rows[0]["url"]][2])
+
+    def test_outage_and_dry_run_leave_both_files_intact(self):
+        import json
+        from pathlib import Path
+        import tempfile
+        from unittest.mock import patch
+        import extract_official_opportunity_pages as m
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            endpoints, reviews = root/"sources.json", root/"reviews.json"
+            url = "https://a.it/bando"
+            endpoints.write_text(json.dumps({"items":[{"url":url,"source_domain":"a.it"}]}))
+            reviews.write_text('{"pages":[{"url":"https://a.it/old","fetch_status":"ok"}]}')
+            original = (endpoints.read_bytes(), reviews.read_bytes())
+            with patch.multiple(m, ENDPOINTS=endpoints, OUTPUT=reviews, ROOT=root, OPPORTUNITY_SEED_FILE=root/"absent"), patch.object(m,"fetch_domain") as fetch:
+                fetch.return_value = {url:(None,"unavailable",None)}
+                with self.assertRaises(RuntimeError):
+                    m.run_extraction(1)
+                self.assertEqual(original, (endpoints.read_bytes(),reviews.read_bytes()))
+                body = b'<main><a href="/news.pdf">PDF</a></main>'
+                fetch.return_value = {url:(True,"loaded",(body,200,"text/html",url,""))}
+                self.assertEqual(m.run_extraction(1, dry_run=True)["pdf_links_discovered"],1)
+                self.assertEqual(original, (endpoints.read_bytes(),reviews.read_bytes()))
+
+    def test_discovery_health_catches_silent_stalls(self):
+        from datetime import datetime, timezone, timedelta
+        from system_health_check import check_discovery_freshness
+        now = datetime.now(timezone.utc)
+        record = {"pages":[{"fetch_status":"ok"}],"updated_at":now.isoformat()}
+        check_discovery_freshness(record,now)
+        with self.assertRaises(ValueError):
+            check_discovery_freshness(record,now + timedelta(hours=49))
+        with self.assertRaises(ValueError):
+            check_discovery_freshness({**record, "pages":[]},now)
+
+    def test_encode_pdf_url_once(self):
+        from extract_official_opportunity_pages import request_url
+        self.assertEqual(request_url("https://a.it/à b%20c.pdf?k=è&x=1#p"),
+                         "https://a.it/%C3%A0%20b%20c.pdf?k=%C3%A8&x=1")
+
+    def test_repeated_edits_keep_review_required(self):
+        rows = [{"url":"u","review_status":"verified","content_sha256":"a"}]
+        for digest in ("b","c"):
+            rows = merge_page_reviews(rows,[{"url":"u","content_sha256":digest,"extracted_at":"2026-12-15"}])
+            self.assertEqual(rows[0]["review_status"],"needs_re_review")
+
+    def test_recovered_page_clears_error(self):
+        rows = merge_page_reviews([{"url":"u","fetch_error":"timeout"}],
+                                  [{"url":"u","fetch_status":"ok","extracted_at":"2026-12-15"}])
+        self.assertNotIn("fetch_error",rows[0])
+
+    def test_first_reads_preserve_rotation(self):
+        rows = [{"url":f"https://a.it/{i}.pdf","source_domain":"a.it","_first_read":True} for i in range(90)]
+        rows += [{"url":f"https://{i}.it/","source_domain":f"{i}.it","_uncovered":True,"_first_read":True} for i in range(15)]
+        batch = select_page_batch(rows,0,72)
+        self.assertEqual(len({x["url"] for x in batch}),72)
+        self.assertEqual(len({x["source_domain"] for x in batch[:12]}),12)
+        self.assertTrue(all(x.get("_uncovered") for x in batch[:12]))
+        self.assertGreater(rotating_batch_advance(batch),0)
+        self.assertEqual(len(select_page_batch(rows,0,1)),1)
+
     def test_extracts_title_description_and_visible_text(self):
         html = """
         <html><head><title>Audizioni per cantanti lirici</title>
@@ -140,7 +235,7 @@ class OfficialPageExtractionTests(unittest.TestCase):
         self.assertEqual(extraction_start_index({"extractor_version": 2, "next_page_index": 48}), 0)
         self.assertEqual(extraction_start_index({"extractor_version": 3, "next_page_index": 48}), 0)
         self.assertEqual(extraction_start_index({"extractor_version": 4, "next_page_index": 48}), 0)
-        self.assertEqual(extraction_start_index({"extractor_version": 5, "next_page_index": 48}), 48)
+        self.assertEqual(extraction_start_index({"extractor_version": 6, "next_page_index": 48}), 48)
 
     def test_generic_meta_description_cannot_create_a_false_positive(self):
         result = classify_page(
@@ -161,16 +256,16 @@ class OfficialPageExtractionTests(unittest.TestCase):
 
     def test_only_successfully_processed_pages_are_skipped(self):
         self.assertTrue(is_currently_reviewed({
-            "extractor_version": 5, "fetch_status": "ok",
+            "extractor_version": 6, "fetch_status": "ok",
         }))
         self.assertTrue(is_currently_reviewed({
-            "extractor_version": 5, "fetch_status": "blocked_by_robots",
+            "extractor_version": 6, "fetch_status": "blocked_by_robots",
         }))
         self.assertFalse(is_currently_reviewed({
-            "extractor_version": 5, "fetch_status": "fetch_error",
+            "extractor_version": 6, "fetch_status": "fetch_error",
         }))
         self.assertFalse(is_currently_reviewed({
-            "extractor_version": 5, "fetch_status": "robots_unavailable",
+            "extractor_version": 6, "fetch_status": "robots_unavailable",
         }))
         self.assertFalse(is_currently_reviewed({
             "extractor_version": 3, "fetch_status": "ok",
@@ -213,7 +308,7 @@ class OfficialPageExtractionTests(unittest.TestCase):
             "url": "https://example.it/audizione",
             "extracted_at": "2026-12-06T10:00:00+01:00",
             "last_seen_at": "2026-12-06T10:00:00+01:00",
-            "extractor_version": 5,
+            "extractor_version": 6,
             "review_status": "pending_source_verification",
             "publication_status": "not_publishable",
         }]

@@ -461,7 +461,7 @@ function publishedOpportunity(record){
   if(imageAllowed){try{const parsed=new URL(imageCandidate);if(parsed.protocol==='https:')imageUrl=parsed.href;}catch(error){}}
   try{const source=new URL(record.image_source_url||'');if(['https:','http:'].includes(source.protocol))imageSourceUrl=source.href;}catch(error){}
   const evidence=(record.evidence||[]).filter(item=>item&&typeof item.url==='string'&&/^https:\/\//i.test(item.url)&&String(item.excerpt||'').trim()).slice(0,4).map(item=>({url:item.url,excerpt:publicExcerpt(item.excerpt).slice(0,320),checkedAt:item.checked_at||'',pdfPage:Number.isInteger(item.pdf_page)?item.pdf_page:null}));
-  return {title:record.title_zh||record.title,originalTitle:record.title_zh&&record.title_zh!==record.title?record.title:'',category:categories[record.opportunity_type]||'声乐机会',type:record.opportunity_type,voiceTypes:record.voice_types||[],ageMin:record.age_min??null,ageMax:record.age_max??null,feeEur:record.fee_eur??null,evidence,contentUpdatedAt:record.content_updated_at||null,verificationCheckedAt:record.last_verified_at||record.checked_at,place:record.location||'地点以公告为准',deadline,deadlineIsDateOnly:dateOnly,summary:details.join('；')||'详情请以主办方公告为准。',url:record.announcement_url,applicationUrl:record.application_url,officialPdfUrl:record.official_pdf_url,source:record.source_name,imageUrl,imageSourceUrl,imageAlt:record.image_alt_zh||((record.title_zh||record.title)+' 官方图片')};
+  return {title:record.title_zh||record.title,originalTitle:record.title_zh&&record.title_zh!==record.title?record.title:'',category:categories[record.opportunity_type]||'声乐机会',type:record.opportunity_type,voiceTypes:record.voice_types||[],ageMin:record.age_min??null,ageMax:record.age_max??null,feeEur:record.fee_eur??null,evidence,contentUpdatedAt:record.content_updated_at||null,verificationCheckedAt:record.last_verified_at||record.checked_at,place:record.location||'地点以公告为准',deadline:record.deadline_conflict?null:deadline,deadlineConflict:record.deadline_conflict,deadlineIsDateOnly:dateOnly,summary:details.join('；')||'详情请以主办方公告为准。',url:record.announcement_url,applicationUrl:record.application_url,officialPdfUrl:record.official_pdf_url,source:record.source_name,imageUrl,imageSourceUrl,imageAlt:record.image_alt_zh||((record.title_zh||record.title)+' 官方图片')};
 }
 function parseOpportunityIntent(raw=''){
   let terms=normalizeSearch(raw);
@@ -549,7 +549,7 @@ function renderCalls(){
     const verificationNote=isStale?'<p class="opportunity-verified">本站已超过 7 天未核对该公告，报名前请查看主办方最新信息。</p>':'';
     const contentUpdateNote=o.contentUpdatedAt&&Number.isFinite(Date.parse(o.contentUpdatedAt))?'<p class="opportunity-updated">官方公告更新：'+esc(formatDate(o.contentUpdatedAt))+'</p>':'';
     const evidencePanel=o.evidence?.length?`<details class="opportunity-evidence"><summary>查看官方依据（${o.evidence.length}）</summary><ol>${o.evidence.map(item=>`<li><p>${esc(item.excerpt)}</p><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">查看原文证据 ↗</a>${item.pdfPage?` <span>PDF 第${item.pdfPage}页</span>`:''}${item.checkedAt?`<small>核验日期：${esc(formatVerificationDate(item.checkedAt))}</small>`:''}</li>`).join('')}</ol></details>`:'';
-    const deadlineLabel=o.deadline?(o.deadlineIsDateOnly?'报名截止：'+formatDateOnly(o.deadline):'报名截止：'+formatDate(o.deadline))+countdown(String(o.deadline).slice(0,10)):'报名截止日期暂未公布 · 请查看主办方公告';
+    const deadlineLabel=o.deadlineConflict?'截止日期有出入 · 请向主办方确认':o.deadline?(o.deadlineIsDateOnly?'报名截止：'+formatDateOnly(o.deadline):'报名截止：'+formatDate(o.deadline))+countdown(String(o.deadline).slice(0,10)):'报名截止日期暂未公布 · 请查看主办方公告';
     return `<article class="opportunity-card">${o.imageUrl?'<figure class="opportunity-media"><img class="opportunity-poster" src="'+esc(o.imageUrl)+'" alt="'+esc(o.imageAlt)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">'+(o.imageSourceUrl?'<figcaption><a href="'+esc(o.imageSourceUrl)+'" target="_blank" rel="noopener noreferrer">图片来源 ↗</a></figcaption>':'')+'</figure>':''}<div class="card-top"><span class="badge">${esc(o.category)}</span><span class="deadline">${esc(deadlineLabel)}</span></div><h3>${esc(o.title)}</h3>${o.originalTitle?`<p class="opportunity-original">${esc(o.originalTitle)}</p>`:'' }<p>${esc(humanText(o.summary))}</p>${contentUpdateNote}${verificationDateNote(o.verificationCheckedAt)}${evidencePanel}<div class="card-meta"><span>⌖ ${esc(o.place)}</span><span>${esc(o.source)}</span></div>${verificationNote}<a class="card-link" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">查看主办方公告 <span>↗</span></a>${window.calendarLink?.(o.title,o.deadline,o.url,"card-link")||""}${o.applicationUrl&&o.applicationUrl!==o.url?`<a class="card-link" href="${esc(o.applicationUrl)}" target="_blank" rel="noopener noreferrer">在线申请 <span>↗</span></a>`:'' }${o.officialPdfUrl?`<a class="card-link" href="${esc(o.officialPdfUrl)}" target="_blank" rel="noopener noreferrer">下载官方简章 PDF <span>↗</span></a>`:''}</article>`;
   }).join(''):'<div class="empty">'+(current.length?'没有符合这些筛选条件的项目，请调整声部、类型或关键词。':'现在没有确认在招的项目。可以先看考试那栏，挑几个能提前准备的。')+'</div>';
   renderTiles();
@@ -794,23 +794,33 @@ async function loadMasterclassCount(){
   }catch(error){masterclassCount=null;}
   renderTiles();
 }
-async function loadConservatori(){
+async function loadCallData(){
+  const status=$('#callDataStatus');
   try{
-    const [res,manual,zh,opportunityRes]=await Promise.all([
+    const response=await fetch(new URL('data/opportunities.json',sourceRoot),{cache:'no-store',signal:AbortSignal.timeout?.(15000)});
+    if(!response.ok)throw new Error('HTTP '+response.status);
+    const data=await response.json();
+    if(!Array.isArray(data.items))throw new Error('Invalid catalog');
+    opportunities=data.items;
+    status.hidden=response.headers.get('X-OperaLab-Cache')!=='offline';
+    status.textContent=status.hidden?'':'更新暂时失败，以下为上次保存的项目。报名前请核对官网。';
+  }catch(error){
+    status.hidden=false;
+    status.textContent='项目暂时无法更新，请稍后刷新页面。';
+  }
+}
+
+async function loadConservatori(){
+  const calls=loadCallData().then(renderCalls);
+  try{
+    const [res,manual,zh]=await Promise.all([
       fetch(new URL('data/conservatori.json',sourceRoot),{cache:'no-store'}),
       fetch(new URL('data/conservatori_manual.json',sourceRoot),{cache:'no-store'}).catch(()=>null),
-      fetch(new URL('data/conservatori_zh.json',sourceRoot),{cache:'no-store'}).catch(()=>null),
-      fetch(new URL('data/opportunities.json',sourceRoot),{cache:'no-store'}).catch(()=>null)
+      fetch(new URL('data/conservatori_zh.json',sourceRoot),{cache:'no-store'}).catch(()=>null)
     ]);
     if(!res.ok)throw new Error(`HTTP ${res.status}`);
     const data=await res.json();
     conservatoriData=data.items||[];
-    opportunities=[];
-    if(opportunityRes&&opportunityRes.ok){
-      const opportunityData=await opportunityRes.json();
-      opportunities=opportunityData.items||[];
-
-    }
     if(manual&&manual.ok){
       const m=await manual.json();
       manualNotes={};
@@ -848,7 +858,8 @@ async function loadConservatori(){
         updateEl.textContent='院校官网未统一注明内容更新时间；数据读取时间不是公告更新时间。';
       }
     }
-  }catch(error){conservatoriData=[];opportunities=[];$('#updatedAt').textContent='暂时无法载入数据，请重新载入。';}
+  }catch(error){conservatoriData=[];$('#updatedAt').textContent='暂时无法载入数据，请重新载入。';}
+  await calls;
   renderConservatori();
   renderAcademies();
   renderCalls();

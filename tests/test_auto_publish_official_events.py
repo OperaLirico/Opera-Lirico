@@ -191,8 +191,25 @@ class AutoPublishTests(unittest.TestCase):
             self.assertEqual({row["url"] for row in merged["evidence"]},
                              {"https://example.it/notice", "https://example.it/application"})
 
+    def test_electric_bass_course_with_embedded_singing_news_is_not_an_audition(self):
+        for fields in ({"title":"Basso elettrico Jazz - propedeutico"},
+                       {"content_excerpt":"2026-10-24T14:44:10 2026-12-02T11:07:47 " + self.page()["content_excerpt"]}):
+            self.assertIsNone(p.opportunity(self.page(**fields),{"conservatorio.example"},date(2026,12,15),"now"))
+
+    def test_new_extractions_must_cite_the_actual_application_deadline(self):
+        page = self.page(extractor_version=6)
+        def publish(record):
+            return p.opportunity(record,{"conservatorio.example"},date(2026,12,15),"now")
+        self.assertIsNone(publish(page))
+        page["date_mentions"] = [{"role":"application_deadline","date":"2026-12-17","evidence":"Scadenza 17 dicembre 2026"}]
+        self.assertIn("Scadenza 17 dicembre 2026",publish(page)["evidence"][0]["excerpt"])
+        self.assertIsNone(publish(dict(page,source_domain="another.example")))
+        self.assertIsNone(publish(dict(page,classified_event_date_candidates=["2026-12-16","2026-12-20"])))
+
     def test_skip_cancelled_ocr_and_past_calls(self):
-        for fields in ({"title":"Audizione annullata"}, {"extraction_status":"pdf_ocr_pending"},
+        for fields in ({"monitor_only":True}, {"extractor_version":5},
+                       {"title":"Ammissioni A.A. 2024/2025 per cantanti"},
+                       {"review_status":"needs_re_review"}, {"title":"Audizione annullata"}, {"extraction_status":"pdf_ocr_pending"},
                        {"application_deadline_candidates":["2026-12-01"],"classified_event_date_candidates":["2027-01-01"]}):
             self.assertIsNone(p.opportunity(self.page(**fields),{"conservatorio.example"},date(2026,12,14),"now"))
 
