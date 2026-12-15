@@ -41,7 +41,7 @@
   <link rel="icon" href="assets/loggia.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
   <link rel="stylesheet" href="styles.css?v=ux20">
-  <link rel="stylesheet" href="taste-home.css?v=1.2">
+  <link rel="stylesheet" href="taste-home.css?v=1.3">
   <link rel="preload" as="font" type="font/woff2" href="assets/operalab-sc.woff2" crossorigin>
   <link rel="preload" href="assets/teatro.webp" as="image">
   <title>OperaLab.｜欧洲声乐机会、音乐学院招生与曲目资料</title>
@@ -50,7 +50,7 @@
 
 
 <link rel="stylesheet" href="assets/site-system.css?v=edition2">
-<script src="edition.js?v=2" defer></script>
+<script src="edition.js?v=3" defer></script>
 </head>
 <body class="taste-home">
   <header class="topbar nav">
@@ -81,7 +81,7 @@
     <img class="stage" src="assets/teatro.webp" alt="" width="2172" height="724" fetchpriority="high">
     <div class="measure cover">
       <h1 id="home-title">意大利声乐机会</h1>
-      <p id="issueSummary" aria-live="polite">正在读取报名安排…</p>
+      <p id="issueSummary" aria-live="polite">试镜、比赛和大师班</p>
       <form class="quick-find" id="boardSearch" role="search" aria-label="搜索本期机会">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5.3 5.3"/></svg>
         <input id="query" type="search" aria-label="搜索机会" placeholder="搜索比赛、导师、声部或城市" autocomplete="off" enterkeyhint="search">
@@ -99,22 +99,24 @@
       </div>
       <div id="agendaTabs" role="group" aria-label="按机会类型浏览"></div>
       <div id="filterSummary" role="status" hidden></div>
-      <p class="quiet" id="diaryStatus" hidden>部分列表暂时无法读取，以下只显示已载入的项目。</p>
-      <div id="nextList" aria-live="polite"><p class="quiet">正在读取报名安排…</p></div>
-      <p class="quiet" id="agendaNote" data-moment="word-highlight">按报名截止时间排列。只公布日期的项目不推算具体时刻。</p>
+      <p class="quiet" id="diaryStatus" hidden>部分项目没能加载，请稍后刷新。</p>
+      <div id="nextList" aria-live="polite"><p class="quiet">正在加载…</p></div>
+      <div id="otherDays" hidden></div>
+      <p class="quiet" id="agendaNote" data-moment="word-highlight">左侧为报名截止日，均为意大利当地时间。</p>
     </section>
     <section id="calendar" class="almanac" aria-labelledby="calendarTitle">
       <div class="spread-title"><h2 id="calendarTitle" tabindex="-1">报名日历</h2><button class="plain" id="thisMonth" type="button">回到本月</button></div>
       <div class="month-nav"><button type="button" id="prevMonth" aria-label="上个月"></button><strong id="calendarMonth" aria-live="polite"></strong><button type="button" id="nextMonth" aria-label="下个月"></button></div>
       <div class="dates" id="dates"></div>
+      <div class="day-details" id="dayDetails" aria-live="polite" hidden></div>
       <p id="monthStatus" class="quiet" role="status" hidden></p><p class="legend"><span>报名截止</span><span>今天</span>意大利时间</p>
       <aside class="corrections" id="errata" hidden aria-labelledby="errataTitle">
-        <h3 id="errataTitle">报名前请核对</h3><div id="correctionList"></div>
+        <h3 id="errataTitle">报名前请留意</h3><div id="correctionList"></div>
       </aside>
       <details class="method">
-        <summary>资料如何核对</summary>
-        <p>试镜、比赛和大师班须有主办方公告或简章，并保留原文与核对日期。截止时间按罗马当地时间显示。超过七天没有复核的项目会提示再次确认。</p>
-        <p>预告不计入报名日历。往期招生摘录只供参考。日期、费用或资格有出入时，请先联系主办方。</p>
+        <summary>日历里有哪些日期？</summary>
+        <p>点有圆点的日期，查看当天截止的项目和相应的课程、比赛日期。</p>
+        <p>日历只标报名截止日。课程预告、简章中截止日期不一致的项目暂不列入。</p>
       </details>
     </section>
   </div>
@@ -135,7 +137,7 @@
 <section class="shell wrap section panel" id="planner" hidden>
   <button class="panel-back" type="button" data-back="tiles">返回首页</button>
   <div class="section-head"><div><div class="eyebrow" lang="it">Le mie candidature</div><h2>申请清单</h2>
-    <p>勾选准备事项，记录申请进度。清单只保存在当前浏览器，清除网站数据后会丢失。</p>
+    <p>清单保存在这个浏览器里。换设备或清除浏览器数据前，记得先导出。</p>
   </div></div>
   <div class="plan-bar"><label>申请进度<select id="planFilter"><option value="">全部项目</option><option>已收藏</option><option>准备中</option><option>已提交</option><option>已结束</option></select></label>
     <button type="button" class="plain" id="exportPlan">导出清单</button>
@@ -145,7 +147,7 @@
 <section class="shell wrap section panel" id="open-calls" hidden>
       <button class="panel-back" type="button" data-back="tiles">返回首页</button>
       <div class="section-head">
-        <div><div class="eyebrow">Auditions · Competitions</div><h2>招募与比赛</h2><p>按报名截止时间排列，日期与时间均以意大利当地为准。点击项目查看资格条件和主办方公告。</p></div>
+        <div><div class="eyebrow">Auditions · Competitions</div><h2>招募与比赛</h2><p>最早截止的排在前面，时间以意大利当地为准。</p></div>
       </div>
       <div id="callTabs" role="group" aria-label="项目类别"></div>
       <div id="opportunities" class="opportunity-list" aria-live="polite"></div>
@@ -185,7 +187,7 @@
     <section class="shell wrap section panel" id="conservatori" hidden>
       <button class="panel-back" type="button" data-back="tiles">返回首页</button>
       <div class="section-head">
-        <div><div class="eyebrow">Conservatorio · Ammissioni</div><h2>意大利公立音乐学院招生考试</h2><p>按城市或校名查询。层级和国际生筛选仅匹配校方资料中明确提及的条件。</p></div>
+        <div><div class="eyebrow">Conservatorio · Ammissioni</div><h2>意大利公立音乐学院招生考试</h2><p>可以按城市或校名查找。国际学生请留意简章中的语言和居留要求。</p></div>
         <span id="updatedAt" class="updated-at" role="note"></span>
       </div>
       <nav class="admission-links" aria-label="院校目录"><a href="#consGroups">意大利招生</a><a href="#europeDirectory">欧洲院校目录</a><a href="https://www.mur.gov.it/it/aree-tematiche/afam/gli-istituti/conservatori-di-musica-pubblici" target="_blank" rel="noopener noreferrer">意大利大学与研究部名录 ↗</a></nav>
@@ -198,7 +200,7 @@
         </label>
         <label class="cons-filter-label">申请人群
           <select id="consAudienceFilter" aria-label="按申请人群筛选">
-            <option value="all">全部申请人</option><option value="international">仅明确标注国际学生</option>
+            <option value="all">全部申请人</option><option value="international">简章提到国际学生</option>
           </select>
         </label>
         <button id="consDateOnly" class="ghost-toggle" type="button" aria-pressed="false">只看有日期的院校</button>
@@ -209,7 +211,7 @@
       <div id="conservatoriEmpty"></div>
       <section id="europeDirectory" class="europe-discovery">
           <div class="europe-discovery-head">
-            <div><h3 id="europe-directory-title">欧洲院校目录 · 拓展查找</h3><p>目录用于发现欧洲音乐院校；收录不代表声乐课程、国际生资格或当前招生已核验。申请前请查看院校官方招生页面。</p></div>
+            <div><h3 id="europe-directory-title">欧洲院校目录</h3><p>这里列的是院校官网。学校是否开设声乐专业、今年是否招收国际学生，请看各校招生简章。</p></div>
           </div>
           <div class="europe-toolbar">
             <label class="searchbox"><span aria-hidden="true">⌕</span><input id="europeSearchInput" type="search" placeholder="搜索国家、城市或院校名称" autocomplete="off" aria-label="搜索欧洲音乐院校"></label>
@@ -221,12 +223,12 @@
     <section class="shell wrap section panel" id="opera-academies" hidden>
       <button class="panel-back" type="button" data-back="tiles">返回首页</button>
       <div class="section-head">
-        <div><div class="eyebrow">Accademie d’opera</div><h2>歌剧院培训</h2><p>查阅歌剧院学院和合唱学校的选拔安排。培训项目是否授予学位，请核对各校简章。</p></div>
+        <div><div class="eyebrow">Accademie d’opera</div><h2>歌剧院培训</h2><p>青年艺术家计划和合唱学校的选拔安排。是否授予学位，见各校简章。</p></div>
 
       </div>
       <div class="cons-toolbar">
         <label class="searchbox"><span aria-hidden="true">⌕</span><input id="academySearchInput" type="search" placeholder="搜索城市、剧院或 Accademia 名称" autocomplete="off" aria-label="搜索剧院学院与专业培养项目"></label>
-        <button id="academyDateOnly" class="ghost-toggle" type="button" aria-pressed="false">只显示有明确日期的项目</button>
+        <button id="academyDateOnly" class="ghost-toggle" type="button" aria-pressed="false">只看有日期的项目</button>
         <button id="academyExpandAll" class="ghost-toggle" type="button" aria-pressed="false">展开全部项目</button>
       </div>
       <div id="academyGroups" class="cons-groups" aria-live="polite"></div>
@@ -260,8 +262,8 @@
   <script src="site-config.js?v=1" defer></script>
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"42879f330b824eb4843baa5bd13ba002"}'></script>
   <script src="subscribe.js?v=1" defer></script>
-  <script src="deadline-calendar.js" defer></script>
-  <script src="app.js?v=edition2" defer></script>
+  <script src="deadline-calendar.js?v=2" defer></script>
+  <script src="app.js?v=edition3" defer></script>
 
   <script src="structured-data.js?v=1" defer></script>
   <script type="module" src="assets/moments/moments.js"></script>

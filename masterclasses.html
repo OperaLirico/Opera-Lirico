@@ -29,12 +29,12 @@
 .master-page,.master-page *{text-decoration:none!important}
 .master-page a,.master-page a:any-link:visited,.master-page a:-webkit-any-link{ text-decoration:none!important;text-decoration-line:none!important;-webkit-text-decoration:none!important;border-bottom:0!important }
 </style>
-<link rel="stylesheet" href="masterclasses-wine.css?v=edition2">
+<link rel="stylesheet" href="masterclasses-wine.css?v=edition3">
 
 
 
 <link rel="stylesheet" href="assets/site-system.css?v=edition2">
-<script src="edition.js?v=2" defer></script>
+<script src="edition.js?v=3" defer></script>
 </head>
 <body class="master-page">
 <header class="topbar nav">
@@ -62,22 +62,22 @@
   <div class="master-head-inner">
     <div class="eyebrow">Corsi di perfezionamento</div>
     <h1 id="master-title">声乐大师班与进修</h1>
-    <p class="master-description" data-moment="word-highlight">查找导师和课程，比较费用、上课日期与报名条件。</p>
+    <p class="master-description" data-moment="word-highlight">按导师、城市或开课时间找课。</p>
     <span id="masterCountHero" role="status" hidden></span>
     <a class="master-hero-cta" href="#masterList">查看近期课程</a>
   </div>
 </section>
-<section id="masterList" class="master-list-section wrap" aria-labelledby="master-list-title"><div class="master-list-inner"><div class="master-list-overview"><div class="master-list-head"><div><span id="masterEyebrow" hidden>Corsi</span><h2 id="master-list-title">近期课程</h2><p id="masterListDescription">日期采用意大利当地时间。预告课程的报名安排尚未开放或公布。</p></div><span id="masterCount" class="master-count">正在载入…</span></div></div><a id="masterDetailBack" class="master-detail-back" href="masterclasses.html#masterList" hidden>返回课程列表</a><form id="masterFilters" class="master-filters" role="search" aria-label="搜索和筛选大师班">
+<section id="masterList" class="master-list-section wrap" aria-labelledby="master-list-title"><div class="master-list-inner"><div class="master-list-overview"><div class="master-list-head"><div><span id="masterEyebrow" hidden>Corsi</span><h2 id="master-list-title">近期课程</h2><p id="masterListDescription">日期按意大利当地时间显示。</p></div><span id="masterCount" class="master-count">正在载入…</span></div></div><a id="masterDetailBack" class="master-detail-back" href="masterclasses.html#masterList" hidden>返回课程列表</a><form id="masterFilters" class="master-filters" role="search" aria-label="搜索和筛选大师班">
   <label class="master-search">关键词<input id="masterSearch" type="search" placeholder="导师、城市或课程方向" autocomplete="off"></label>
   <label>城市<select id="masterCity"><option value="all">全部城市</option></select></label>
   <label>报名截止<select id="masterDeadline"><option value="all">全部安排</option><option value="known">已公布截止日期</option><option value="unknown">截止日期未公布</option></select></label>
-  <label>报名状态<select id="courseState"><option value="">全部状态</option><option value="open">开放报名</option><option value="preview">预告中</option><option value="closed">已截止</option></select></label>
+  <label>报名状态<select id="courseState"><option value="">全部状态</option><option value="open">开放报名</option><option value="preview">课程预告</option><option value="closed">已截止</option></select></label>
   <label>排序<select id="masterSort"><option value="deadline">按报名截止</option><option value="event">按开课日期</option></select></label>
   <button id="masterClear" type="button" class="master-clear">清除筛选</button>
 </form><p id="masterResultStatus" class="master-result-status" aria-live="polite"></p><div class="master-list-results"><div id="masterCards" class="master-list" aria-live="polite"><div class="master-empty">正在载入官方课程信息…</div></div></div></div></section>
 </main>
-<footer class="closing wrap"><div class="footer-inner"><div class="footer-copy"><strong>OperaLab.</strong><p>为中国声乐学习者整理欧洲大师班与专业进修信息。课程详情、费用和报名条件以主办方公告为准。</p><nav aria-label="页脚导航"><a href="./">首页</a><a href="voice-anatomy.html">发声解剖</a><a href="larynx-mechanism.html">喉部机制</a><a href="privacy.html">隐私说明</a></nav><small>课程信息以主办方最新公告为准</small></div></div></footer>
-<script src="deadline-calendar.js"></script>
+<footer class="closing wrap"><div class="footer-inner"><div class="footer-copy"><strong>OperaLab.</strong><p>声乐大师班与进修</p><nav aria-label="页脚导航"><a href="./">首页</a><a href="voice-anatomy.html">发声解剖</a><a href="larynx-mechanism.html">喉部机制</a><a href="privacy.html">隐私说明</a></nav><small>课程信息以主办方最新公告为准</small></div></div></footer>
+<script src="deadline-calendar.js?v=2"></script>
 <script>
 "use strict";
 const esc=s=>String(s??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -95,21 +95,24 @@ function registrationState(item){
  return "open";
 }
 function renderCard(x){
- const dateLabel=x.date_label_zh||(fmt(x.start_at)+(x.end_at?" — "+fmt(x.end_at):""))||"具体日期待公布";
  const source=safeUrl(x.source_url),apply=safeUrl(x.application_url);
  const deadlineRaw=x.application_deadline_at||x.application_deadline_date||"";
  const deadline=x.application_deadline_at?Opera.label(x.application_deadline_at):deadlineRaw?fmt(deadlineRaw):"";
  const deadlinePassed=deadlineRaw&&String(deadlineRaw).slice(0,10)<romeTodayDate();
  const statusKey=registrationState(x);
- const statusLabel=statusKey==="closed"?"已截止":statusKey==="preview"?"预告中":"开放报名";
+ const statusLabel=statusKey==="closed"?"已截止":statusKey==="preview"?"课程预告":"开放报名";
 
+ const id=Opera.course(x,statusKey);
+ const {session,repertoire,title}=Opera.catalog.get(id);
  const teacher=teacherLabel(x.teacher);
  const facts=[
   teacher?["导师",teacher]:null,
+  repertoire?["曲目",repertoire]:null,
   x.location?["地点",formatLocation(x.location)]:null,
-  x.fee_label_zh?["费用",x.fee_label_zh]:(x.fee_eur!=null?["费用",x.fee_eur===0?"免费":"€"+x.fee_eur]:["费用","尚未公布"]),
+  x.fee_label_zh?["费用",x.fee_label_zh.replace(/^费用(?=尚未公布)/,"")]:(x.fee_eur!=null?["费用",x.fee_eur===0?"免费":"€"+x.fee_eur]:["费用","尚未公布"]),
   x.language?["授课语言",x.language]:null,
-  deadline?["报名截止",deadline]:["报名安排",statusKey==="preview"?"预告中 · 报名安排尚未开放或公布":"报名截止日期暂未公布"]
+  statusKey==="preview"&&Date.parse(x.application_open_at)>Date.now()?["开始报名",Opera.label(x.application_open_at)]:null,
+  deadline?["报名截止",deadline]:statusKey==="closed"?null:["报名时间","尚未公布"]
  ].filter(Boolean);
 
  const factsHtml=facts.map(([label,value])=>'<div class="master-fact"><dt>'+esc(label)+'</dt><dd class="'+(label==="费用"?"master-fee":"")+'">'+esc(value)+'</dd></div>').join("");
@@ -120,10 +123,12 @@ function renderCard(x){
  const detailHref=x.id?"masterclasses.html?id="+encodeURIComponent(String(x.id))+"#masterList":"";
  const evidence=(Array.isArray(x.evidence)?x.evidence:[]).filter(item=>item&&item.excerpt&&safeUrl(item.url));
  const verified=fmt(x.last_verified_at||x.checked_at);
- const stale=Date.now()-Date.parse(x.last_verified_at||x.checked_at)>7*86400000;
- const evidenceHtml='<p class="course-review">最近核验：'+esc(verified)+'</p>'+(stale?'<p class="notice-critical">上次核对已超过 7 天，报名和付款前请先核实课表、名额与费用。</p>':'')+
-  '<details class="master-evidence"><summary>查看官方依据（'+evidence.length+'）</summary><ol>'+evidence.map(e=>'<li>'+esc(e.excerpt)+' <a href="'+esc(safeUrl(e.url))+(Number.isInteger(e.pdf_page)?'#page='+e.pdf_page:'')+'" target="_blank" rel="noopener noreferrer">打开对应官方来源 ↗</a></li>').join('')+'</ol></details>';
- return '<article class="master-card"'+(x.id?' id="course-'+esc(x.id)+'"':'')+'>'+posterHtml+'<div class="master-card-top"><span class="master-kind-wrap"><span class="master-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></span><span class="master-kind">声乐大师班</span></span><span class="master-date">'+esc(dateLabel)+'</span><span class="master-status master-status--'+statusKey+'">'+esc(statusLabel)+'</span></div><h3>'+(detailHref?'<a class="master-detail-link" href="'+esc(detailHref)+'">':'')+esc(String(x.title_zh||x.title).replace(/\s*(?:声乐)?大师班\s*$/,''))+(detailHref?'</a>':'')+'</h3>'+(x.title_zh?'<p class="master-original">'+esc(x.title)+'</p>':'')+(x.focus_zh?'<span class="master-focus">'+esc(x.focus_zh)+'</span>':'')+'<p class="master-description">'+esc(Opera.auditionText(x.description_zh)||"课程详情请查看主办方公告。")+'</p><dl class="master-facts">'+factsHtml+'</dl><div class="master-source"><span>主办机构：'+esc(x.source_name)+'</span></div>'+evidenceHtml+'<div class="master-actions">'+Opera.saveButton(Opera.course(x,statusKey))+(statusKey==="open"&&!deadlinePassed&&deadlineRaw?(window.calendarLink?.(x.title_zh||x.title,deadlineRaw,source,'master-link')||''):'')+(source?'<a class="master-link" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">官方课程介绍</a>':'')+(apply&&apply!==source&&statusKey==="open"?'<a class="master-link master-link-primary" href="'+esc(apply)+'" target="_blank" rel="noopener noreferrer">'+"报名表 / 申请详情"+'</a>':'')+'</div></article>';
+ const evidenceHtml='<details class="master-evidence"><summary>主办方原文</summary><p class="course-review">查阅于 '+esc(verified)+'</p>'+
+  '<ol>'+evidence.map(e=>'<li>'+esc(e.excerpt)+' <a href="'+esc(safeUrl(e.url))+(Number.isInteger(e.pdf_page)?'#page='+e.pdf_page:'')+'" target="_blank" rel="noopener noreferrer">读原文 ↗</a></li>').join('')+'</ol></details>';
+ const description=Opera.auditionText(x.description_zh);
+ const overview=description?'<p class="master-description">'+esc(description)+'</p>':'';
+ const preview=statusKey==="preview"&&overview?'<details class="course-overview"><summary>课程介绍</summary>'+overview+'</details>':overview;
+ return '<article class="master-card"'+(x.id?' id="course-'+esc(x.id)+'"':'')+'>'+posterHtml+'<div class="master-card-top"><span class="master-kind-wrap"><span class="master-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></span><span class="master-kind">声乐大师班</span></span><span class="master-date">'+esc(session||"上课日期未定")+'</span><span class="master-status master-status--'+statusKey+'">'+esc(statusLabel)+'</span></div><h3>'+(detailHref?'<a class="master-detail-link" href="'+esc(detailHref)+'">':'')+esc(title)+(detailHref?'</a>':'')+'</h3>'+(x.title_zh?'<p class="master-original">'+esc(x.title)+'</p>':'')+preview+'<dl class="master-facts">'+factsHtml+'</dl><div class="master-source"><span>主办机构：'+esc(x.source_name)+'</span></div>'+evidenceHtml+'<div class="master-actions">'+Opera.saveButton(id)+(statusKey==="open"&&!deadlinePassed&&deadlineRaw?(window.calendarLink?.(title,deadlineRaw,source,'master-link',session)||''):'')+(source?'<a class="master-link" href="'+esc(source)+'" target="_blank" rel="noopener noreferrer">课程官网</a>':'')+(apply&&apply!==source&&statusKey==="open"?'<a class="master-link master-link-primary" href="'+esc(apply)+'" target="_blank" rel="noopener noreferrer">'+"查看报名方式"+'</a>':'')+'</div></article>';
 }
 async function init(){
  const root=document.getElementById("masterCards");
@@ -154,31 +159,31 @@ async function init(){
       document.getElementById("master-list-title").setAttribute("aria-level","1");
       document.getElementById("masterEyebrow").textContent="Corso";
       document.getElementById("master-list-title").textContent="课程详情";
-      document.getElementById("masterListDescription").textContent=detail?"课程日期、费用和报名要求以主办方当前公告为准。":"该课程不存在或已不符合近期列表的日期条件。你仍可从近期课程列表查看其他项目。";
+      document.getElementById("masterListDescription").textContent=detail?"时间按意大利当地时间显示。":"这门课已不在近期课程里。";
       document.getElementById("masterFilters").hidden=true;status.hidden=true;detailBack.hidden=false;
-      root.innerHTML=detail?renderCard(detail):'<div class="master-empty">未找到这条近期课程。请返回课程列表继续查找。</div>';
-      document.getElementById("masterCount").textContent=detail?"1 个课程":"未找到课程";
-      if(detail)document.title=(detail.title_zh||detail.title)+"｜课程详情｜OperaLab.";
+      root.innerHTML=detail?renderCard(detail):'<div class="master-empty">请返回课程列表查看其他课程。</div>';
+      document.getElementById("masterCount").textContent=detail?"1 门课":"未找到课程";
+      if(detail)document.title=[detail.title_zh||detail.title,Opera.courseDates(detail),"OperaLab."].filter(Boolean).join("｜");
       return;
     }
     detailBack.hidden=true;
     const query=search.value.trim().toLocaleLowerCase("zh-CN"),selectedCity=city.value,selectedDeadline=deadlineFilter.value;
-    const filtered=items.filter(item=>{const text=[item.title,item.title_zh,item.teacher,item.location,Opera.translated(item.location),item.focus_zh,item.instrument_or_voice,Opera.auditionText(item.description_zh)].filter(Boolean).join(" ").toLocaleLowerCase("zh-CN");const hasDeadline=Boolean(item.application_deadline_at||item.application_deadline_date);return(!stateFilter.value||registrationState(item)===stateFilter.value)&&(!query||text.includes(query))&&(selectedCity==="all"||cityOf(item.location)===selectedCity)&&(selectedDeadline==="all"||(selectedDeadline==="known"?hasDeadline:!hasDeadline));});
+    const filtered=items.filter(item=>{const text=[item.title,item.title_zh,item.teacher,item.location,Opera.translated(item.location),item.focus_zh,Opera.courseDates(item),item.instrument_or_voice,Opera.auditionText(item.description_zh)].filter(Boolean).join(" ").toLocaleLowerCase("zh-CN");const hasDeadline=Boolean(item.application_deadline_at||item.application_deadline_date);return(!stateFilter.value||registrationState(item)===stateFilter.value)&&(!query||text.includes(query))&&(selectedCity==="all"||cityOf(item.location)===selectedCity)&&(selectedDeadline==="all"||(selectedDeadline==="known"?hasDeadline:!hasDeadline));});
     const deadlineValue=item=>item.application_deadline_at||item.application_deadline_date||"9999-12-31";
     const registrationRank={open:0,preview:1,closed:2};
     filtered.sort((a,b)=>{const stateDiff=registrationRank[registrationState(a)]-registrationRank[registrationState(b)];if(stateDiff)return stateDiff;return sort.value==="deadline"?(deadlineValue(a).localeCompare(deadlineValue(b))||String(a.start_at||"").localeCompare(String(b.start_at||""))):((a.start_at||"9999-12-31").localeCompare(b.start_at||"9999-12-31"));});
-    root.innerHTML=filtered.length?filtered.map(renderCard).join(""):'<div class="master-empty">没有找到符合条件的课程。试试更宽泛的关键词，或清除部分筛选。</div>';
+    root.innerHTML=filtered.length?filtered.map(renderCard).join(""):'<div class="master-empty">没找到合适的课，试试清除筛选。</div>';
     status.textContent=`显示 ${filtered.length} / ${items.length} 门近期课程`;
-    document.getElementById("masterCount").textContent=`${filtered.length} 个项目`;
+    document.getElementById("masterCount").textContent=`${filtered.length} 门课`;
   };
-  document.getElementById("masterCountHero").textContent=items.filter(x=>registrationState(x)==="open").length+" 门有报名期限，"+items.filter(x=>registrationState(x)==="preview").length+" 门预告";
+  document.getElementById("masterCountHero").textContent=items.filter(x=>registrationState(x)==="open").length+" 门正在报名，"+items.filter(x=>registrationState(x)==="preview").length+" 门预告";
   stateFilter.addEventListener("change",render);search.addEventListener("input",render);city.addEventListener("change",render);deadlineFilter.addEventListener("change",render);sort.addEventListener("change",render);
   document.getElementById("masterFilters").addEventListener("submit",event=>event.preventDefault());
   document.getElementById("masterClear").addEventListener("click",()=>{search.value="";stateFilter.value="";city.value="all";deadlineFilter.value="all";sort.value="deadline";render();search.focus();});
-  if(!items.length)document.getElementById("masterCount").textContent="暂无有效课程";
+  if(!items.length)document.getElementById("masterCount").textContent="近期暂无课程";
   render();
 
- }catch(e){document.getElementById("masterCountHero").textContent="课程数据暂时不可用";document.getElementById("masterCount").textContent="载入失败";root.innerHTML='<div class="master-empty">暂时无法载入大师班资料。请稍后重试；这不会影响其他板块的使用。</div>';console.error("Masterclass page load failed:",e);}
+ }catch(e){document.getElementById("masterCountHero").textContent="课程数据暂时不可用";document.getElementById("masterCount").textContent="载入失败";root.innerHTML='<div class="master-empty">课程暂时打不开，请稍后再试。</div>';console.error("Masterclass page load failed:",e);}
 }
 document.addEventListener('DOMContentLoaded',init,{once:true});
 </script>
