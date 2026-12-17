@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from social_sources import priority_domains
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from email.utils import parsedate_to_datetime
@@ -242,7 +243,7 @@ def classify_date_mentions(text: str) -> list[dict]:
             role = "unknown"
         elif re.search(r"\b(?:dal|from|apertura|opens?|a partire dal)\s*(?:il\s*)?$", local, re.I):
             role = "unknown"
-        elif (re.search(r"\b(?:scadenza|termine (?:ultimo|di iscrizione)|deadline|applications? close|apply by|iscrizioni (?:aperte )?fino al|iscrizioni (?:si )?chiuderanno il)\b", local[-115:], re.I)
+        elif (re.search(r"\b(?:scadenza|chiusura (?:delle )?iscrizioni|termine (?:ultimo|di iscrizione)|deadline|applications? close|apply by|iscrizioni (?:aperte )?fino al|iscrizioni (?:si )?chiuderanno il)\b", local[-115:], re.I)
               or re.search(r"(?:domand|iscrizion|candidatur|inoltrat|trasmess|presentat|pervenire|modulo|application|register|submit).{0,110}\b(?:entro|by|non oltre)\b", local, re.I)
               or re.match(r"\s*[-–:]?\s*(?:scadenza (?:domande|iscrizioni)|application deadline)\b", after, re.I)):
             role = "application_deadline"
@@ -701,6 +702,8 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
         domains = {lead.get("publisher_domain") for lead in leads
                    if lead.get("category") != "institutional_vocal_reference"
                    and lead.get("freshness_status") == "recent"}
+        organizers = endpoint_doc.get("sources", []) + opportunity_seeds.get("sources", [])
+        domains.update(priority_domains(leads, organizers))
         candidates = [{**row, "_related_lead": row.get("source_domain") in domains}
                       for row in candidates]
     sources = {row["domain"]: row for row in endpoint_doc.get("sources", [])}
@@ -733,7 +736,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     scans.sort(key=lambda x: (not bool(queue.VOCAL.search(x["url"])), previous[x["url"]].get("last_seen_at","")))
     scans = scans[:min(5, batch_size//20)]
     pending = [x for x in independent if x["_first_read"]]
-    pending.sort(key=lambda x: (not bool(queue.VOCAL.search(x["url"]+" "+x.get("anchor_text",""))),
+    pending.sort(key=lambda x: (not x.get("_related_lead"), not bool(queue.VOCAL.search(x["url"]+" "+x.get("anchor_text",""))),
                                 not bool(queue.PRIORITY.search(x["url"]+" "+x.get("anchor_text",""))),
                                 -int((x.get("sitemap_lastmod") or "0")[:4]) if (x.get("sitemap_lastmod") or "0")[:4].isdigit() else 0))
     reserved, per_site = list(scans), {}

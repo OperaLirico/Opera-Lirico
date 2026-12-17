@@ -62,6 +62,7 @@ def signals(text):
     dates = sorted({m["date"] for m in classify_date_mentions(text) if m["role"] == "application_deadline"})
     fee_tokens = FEE.findall(text)
     fee_tokens += re.findall(r"(?:ricevuta di bonifico bancario di|receipt of a) (?:Euro?|€)\s*(\d{1,4}(?:[.,]\d{2})?)",text,re.I)
+    fee_tokens += re.findall(r"quota di iscrizione(?: su [a-z]+)?(?: \([^)]{1,35}\))?\s*:?\s*(\d{1,4}(?:[.,]\d{2})?)\s*(?:€|euro\b)", text, re.I)
     fees = sorted({float(f.replace(",", ".")) for f in fee_tokens})
     return {"deadlines": dates[-10:], "fees": fees[:10], "cancelled": bool(CANCEL.search(text)),
             "extension": bool(EXTEND.search(text))}

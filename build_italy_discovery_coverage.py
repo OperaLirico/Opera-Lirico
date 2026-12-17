@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import discovery_queue
+import social_review
 import json
 from collections import Counter
 from datetime import datetime
@@ -168,6 +169,7 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
             "of Italian organizations; located leads are not verified opportunities; "
             "unverified location does not mean the lead is irrelevant."
         ),
+        "social": social_review.report(leads_doc, leads_path.parent, watch, page_reviews, endpoint_sources),
         "watch": {"generated_at":watch.get("generated_at"),"records":watch_rows},
         "queue": {"pending":queue_counts, "last_batch":{k:last_run.get(k,0) for k in (
             "pages_checked","pages_read","new_reads","directory_reads","access_limited","fetch_errors")},

@@ -19,6 +19,13 @@ class AutoPublishTests(unittest.TestCase):
           "content_excerpt":"Bando di AUDIZIONE per cantanti esterni. Selezione per soprani, tenori e baritoni. Domande entro il 17 dicembre 2026. Audizione organizzata dal Conservatorio.",
           "application_deadline_candidates":["2026-12-17"],"classified_event_date_candidates":[],"extracted_at":"2026-12-07T10:00:00+01:00"}
         return {**x,**kw}
+    def test_platform_links_never_qualify_even_if_mislabeled_as_official(self):
+        today=date(2026,12,7)
+        for domain in ("instagram.com","m.facebook.com","news.google.com"):
+            link="https://"+domain+"/post"
+            self.assertIsNone(p.masterclass(self.mc(source_url=link),today,"now"))
+            self.assertIsNone(p.opportunity(self.page(url=link,final_url=link,source_domain=domain),{domain},today,"now"))
+        self.assertIsNone(p.opportunity(self.page(publisher_type="social_media"),{"conservatorio.example"},today,"now"))
     def test_auto_publishes_official_future_masterclass(self):
         r=p.masterclass(self.mc(),date(2026,12,7),"now")
         self.assertEqual((r["publisher_status"],r["review_status"],r["publication_status"]),("official","verified","published"))

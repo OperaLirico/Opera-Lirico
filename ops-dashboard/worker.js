@@ -59,6 +59,11 @@ input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10
 <h1>运营概览</h1><p class="intro">网站访问与邮件订阅 · 数据实时读取，不保存订阅者个人邮箱</p>
 <div id="status" class="status">正在读取数据…</div>
 <section class="section" style="margin-top:0"><h2>自动化运行状态</h2><div class="panel"><p class="hint">最近 20 次 GitHub Actions 运行 · 失败会自动记录并提醒</p><div id="workflowRuns" class="workflowList"><div class="empty">正在读取运行记录…</div></div></div></section>
+<section class="section" id="social"><h2>试镜与课程线索</h2><div class="panel" style="overflow-wrap:anywhere">
+<p class="hint">下列内容仅供查阅。海报文字可能有误，日期和费用请对照主办方简章。</p>
+<h3>读者投稿</h3><div id="privateTips" aria-live="polite"></div>
+<details><summary style="cursor:pointer">Instagram 与 Facebook 公开检索 · 最多显示 60 条</summary>
+<div id="publicSocial">等待本轮检索报告…</div></details></div></section>
 <section class="section"><h2>意大利声乐信息源覆盖</h2><div class="panel">
  <div id="discoveryAction" role="status" aria-live="polite" style="overflow-wrap:anywhere;margin-bottom:20px">正在核对在招项目…</div>
  <div id="discoverySummary" class="grid"><div class="empty">正在读取覆盖率报告…</div></div>
@@ -218,7 +223,75 @@ function renderDiscoveryAction(data){
  add(panel,"p","暂缓处理 · 往年资料 "+(queue.historic||0)+"、器乐 "+(queue.instrumental||0)+"、名单及行政文件 "+(queue.results_or_admin||0)+"、重复链接 "+(queue.duplicate||0)+"。保留原始记录，定期抽查。").className="hint";
 }
 
+const socialLabels={candidate:"找到相关官网公告",change:"延期或取消",conflict:"与简章有出入",ambiguous:"涉及多期或多个日期",past:"往期",
+  incomplete:"缺少截止日证据",unmatched:"未找到对应简章",matched:"已收录，截止日相符",link_only:"只有链接"};
+function socialLine(parent, tag, content) {
+  const line=document.createElement(tag);line.textContent=content;parent.appendChild(line);return line;
+}
+function socialLink(parent, url, label) {
+  try {
+    const link=new URL(url);
+    if(link.protocol!=="https:"||link.username||link.password)return;
+    const a=socialLine(parent,"a",label); a.href=link.href;a.target="_blank";a.rel="noreferrer noopener";
+    a.style.marginRight="16px";
+  }catch{}
+}
+function socialRow(parent, tip, data) {
+  const row=socialLine(parent,"details","");row.style.cssText="padding:12px 0;border-top:1px solid #e4deda";
+  const name=tip?.text||tip?.ocr||data.title||tip?.url||(tip?.has_poster?"海报":"未读出海报文字");
+  const summary=socialLine(row,"summary",(socialLabels[data.status]||"新投稿")+" · "+name.slice(0,115));
+  summary.style.cursor="pointer";
+  if(tip){
+    socialLine(row,"p",new Date(tip.created).toLocaleString("zh-CN")+" 收到"+(tip.checked?" · 上次核对 "+new Date(tip.checked).toLocaleString("zh-CN"):""));
+    if(tip.text)socialLine(row,"p",tip.text);
+    if(tip.ocr)socialLine(row,"p","海报文字 · "+tip.ocr);
+    if(tip.has_poster){
+      const show=socialLine(row,"button","查看海报");
+      show.onclick=async()=>{
+        const r=await fetch("/api/social/inbox/"+tip.id,{cache:"no-store"});
+        const image=r.ok&&(await r.json()).poster;
+        if(!image){show.textContent="暂无原图";return;}
+        const img=socialLine(row,"img","");img.alt="投稿海报";img.src="data:image/jpeg;base64,"+image;
+        img.style.cssText="display:block;max-width:100%";show.remove();
+      };
+    }
+  }else socialLine(row,"p",data.title);
+  const facts=[["截止",data.deadlines],["其他日期",data.dates],["声部",data.voices],["金额 (€)",data.fees]];
+  socialLine(row,"p",facts.filter(x=>x[1]?.length).map(x=>x[0]+" "+x[1].join("、")).join(" · ")||"原文中没有明确的日期、声部或金额。");
+  for(const [site,url] of Object.entries(data.links||{})) socialLink(row,url,site==="instagram"?"Instagram":"Facebook");
+  if(tip?.url)socialLink(row,tip.url,"查看原帖");
+  if(data.official_url)socialLink(row,data.official_url,"对照官网");
+  if(tip){
+    const remove=socialLine(row,"button","删除投稿");
+    remove.onclick=async()=>{
+      if(!confirm("删除这条投稿和所附海报？"))return;
+      const r=await fetch("/api/social/inbox/"+tip.id,{method:"DELETE"});
+      if(r.ok)row.remove();else remove.textContent="删除失败，请刷新";
+    };
+  }
+}
+function renderSocial(data) {
+  const box=$("publicSocial");if(!box||!data)return;
+  box.replaceChildren();
+  const summary=["instagram","facebook"].map(site=>(site==="instagram"?"Instagram":"Facebook")+" "+(data.profiles[site]||0)+" 个账号 · "+(data.raw[site]||0)+" 条线索");
+  socialLine(box,"p",summary.join("　")+"　合并 "+data.duplicates+" 条重复消息，排除 "+(data.counts.past||0)+" 条往期消息。");
+  socialLine(box,"p","本轮完成 "+data.queries.length+" 组检索"+(data.failed.length?"，失败 "+data.failed.length+" 组。":"。"));
+  for(const dataRow of data.items)socialRow(box,null,dataRow);
+}
+async function loadSocialTips(cursor="") {
+  const box=$("privateTips");if(!box)return;
+  if(!cursor)box.replaceChildren();
+  try{
+    const r=await fetch("/api/social/inbox?cursor="+encodeURIComponent(cursor),{cache:"no-store"});
+    if(!r.ok)throw Error();
+    const d=await r.json();
+    if(!cursor&&!d.items.length)socialLine(box,"p","还没有收到投稿。");
+    for(const tip of d.items)socialRow(box,tip,tip.analysis||{});
+    if(d.next){const more=socialLine(box,"button","继续查看");more.onclick=()=>{more.remove();loadSocialTips(d.next);};}
+  }catch{socialLine(box,"p","暂时无法读取投稿，请刷新重试。");}
+}
 function renderDiscoveryCoverage(data){
+ renderSocial(data.social);
  renderDiscoveryAction(data);
  const summary=data.national_summary||{};
  const root=$("discoverySummary");root.replaceChildren();
@@ -347,6 +420,7 @@ async function loadData(){
   loadContentQueue();
   loadWorkflowRuns();
   loadDiscoveryCoverage();
+  loadSocialTips();
   $("status").textContent=(issues.length?issues.join("；"):"两项数据源均已连接")+" · 更新于 "+new Date(d.generated_at).toLocaleString("zh-CN");
  }catch(err){$("status").textContent=err.message;}
 }
@@ -560,9 +634,128 @@ async function getDashboardData(env) {
     buttondown: bd.status === "fulfilled" ? { ok: true, ...bd.value } : { ok: false, error: "读取失败，请检查 Buttondown API Key" }
   };
 }
+const tipAttempts = new Map();
+const tipLifetime = 30 * 86400;
+const posterLifetime = 7 * 86400;
+const inboxPath = "/api/social/inbox";
+function postUrl(raw) {
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== "https:" || url.port || url.username || url.password ||
+        !/^(?:www\.|m\.|it-it\.)?(?:instagram|facebook)\.com$/.test(url.hostname) ||
+        /^\/(?:login|accounts|sharer|dialog|l\.php)(?:[/.]|$)/i.test(url.pathname) ||
+        !url.pathname.slice(1)) return "";
+    const clean = new URL("https://" + url.hostname.replace(/^(www|m|it-it)\./, "") + url.pathname);
+    if (clean.hostname === "facebook.com") {
+      for (const key of ["story_fbid", "id", "v", "fbid"]) {
+        const value = url.searchParams.get(key);
+        if (value && /^[A-Za-z0-9_-]{1,120}$/.test(value)) clean.searchParams.set(key, value);
+      }
+    }
+    return clean.href;
+  } catch { return ""; }
+}
+
+async function submitTip(request, kv) {
+  const origin = allowedOrigin(request);
+  if (!origin || origin !== "https://operalirico.github.io") return json({error:"forbidden"},403);
+  if (request.method === "OPTIONS") return new Response(null,{status:204,headers:corsHeaders(origin)});
+  const reply = (status, error) => corsJson(error ? {error} : {ok:true}, status, origin);
+  if (request.method !== "POST") return reply(405,"method_not_allowed");
+  if (!kv) return reply(503,"unavailable");
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const now = Date.now();
+  if (tipAttempts.size > 2000) {
+    for (const [key, value] of tipAttempts) if (value.end <= now) tipAttempts.delete(key);
+  }
+  let attempts = tipAttempts.get(ip);
+  if (!attempts || attempts.end <= now) {
+    attempts = {count:0, end:now + 600000};
+    if (tipAttempts.size >= 10000) return reply(429,"busy");
+    tipAttempts.set(ip, attempts);
+  }
+  if (++attempts.count > 6) return reply(429,"rate_limited");
+  if (!/^application\/json(?:;|$)/i.test(request.headers.get("Content-Type") || "")) return reply(415,"json_required");
+  if (Number(request.headers.get("Content-Length")) > 600000) return reply(413,"too_large");
+  let input;
+  try {
+    const reader = request.body.getReader(), decoder = new TextDecoder();
+    let raw = "", size = 0;
+    for (;;) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      if ((size += value.length) > 600000) { await reader.cancel(); return reply(413,"too_large"); }
+      raw += decoder.decode(value,{stream:true});
+    }
+    input = JSON.parse(raw + decoder.decode());
+  } catch { return reply(400,"invalid_json"); }
+  if (input?.hp) return reply(202);
+  if (input?.consent !== true) return reply(400,"consent_required");
+  const caption = typeof input.text === "string" ? input.text.trim() : "";
+  const poster = typeof input.poster === "string" ? input.poster : "";
+  const url = input.url ? postUrl(input.url) : "";
+  if (input.url && (!url || url.length > 1500)) return reply(400,"invalid_url");
+  if (caption.length > 3000 || (!url && !poster && caption.length < 10)) return reply(400,"missing_text");
+  if (poster && (poster.length > 550000 || poster.length % 4 || !poster.startsWith("/9j/") ||
+      !/^[A-Za-z0-9+/]+={0,2}$/.test(poster))) return reply(400,"invalid_poster");
+  // Include new evidence even if it is submitted against an existing post URL.
+  const bytes = new TextEncoder().encode(JSON.stringify([url, caption, poster]));
+  const hash = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+  const id = Array.from(hash,b=>b.toString(16).padStart(2,"0")).join("");
+  const record = {id, url, text:caption, has_poster:!!poster, created:new Date(now).toISOString()};
+  try {
+    if (!await kv.get("tip:"+id)) {
+      if (poster) await kv.put("poster:"+id, poster, {expirationTtl:posterLifetime});
+      await kv.put("tip:"+id, JSON.stringify(record), {expirationTtl:tipLifetime});
+    }
+    return reply(202);
+  } catch { return reply(503,"unavailable"); }
+}
+
+async function privateInbox(request, env, url) {
+  if (!await validSession(request, env.OPS_DASHBOARD_PASSWORD)) return json({error:"unauthorized"},401);
+  const kv = env.CONTENT_DRAFTS;
+  if (!kv) return json({error:"unavailable"},503);
+  const id = url.pathname.slice(inboxPath.length+1);
+  if (!id && request.method === "GET") {
+    const cursor = url.searchParams.get("cursor");
+    const page = await kv.list({prefix:"tip:",limit:30,...(cursor ? {cursor} : {})});
+    const rows = await Promise.all(page.keys.map(k=>kv.get(k.name,"json")));
+    const items = rows.filter(Boolean).sort((a,b)=>b.created.localeCompare(a.created));
+    return json({items, next:page.list_complete ? null : page.cursor});
+  }
+  if (!/^[a-f0-9]{64}$/.test(id)) return json({error:"not_found"},404);
+  const key = "tip:"+id;
+  if (request.method === "GET") return json({poster:await kv.get("poster:"+id)});
+  if (!sameOrigin(request)) return json({error:"forbidden"},403);
+  if (request.method === "DELETE") {
+    await Promise.all([kv.delete(key),kv.delete("poster:"+id)]);
+    return json({ok:true});
+  }
+  if (request.method !== "PATCH") return json({error:"method_not_allowed"},405);
+  const row = await kv.get(key,"json");
+  if (!row) return json({error:"not_found"},404);
+  const expiration = Math.floor(Date.parse(row.created)/1000)+tipLifetime;
+  if (expiration < Date.now()/1000+90) return json({error:"expired"},410);
+  const data = await request.json().catch(()=>null);
+  if (!data?.analysis || JSON.stringify(data.analysis).length > 5000 ||
+      data.analysis.publication_status !== "not_publishable") return json({error:"invalid_analysis"},400);
+  row.analysis = data.analysis;
+  row.checked = new Date().toISOString();
+  if (typeof data.ocr === "string") {
+    row.ocr = data.ocr.slice(0,4000);
+    row.has_poster = false;
+  }
+  await kv.put(key, JSON.stringify(row), {expiration});
+  if (typeof data.ocr === "string") await kv.delete("poster:"+id);
+  return json({ok:true});
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/social/tips") return submitTip(request,env.CONTENT_DRAFTS);
+    if (url.pathname === inboxPath || url.pathname.startsWith(inboxPath+"/")) return privateInbox(request,env,url);
     if (url.pathname === "/api/admin/backup" && request.method === "GET") {
       const expected = env.OPS_BACKUP_TOKEN || "";
       const supplied = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");

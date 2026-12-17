@@ -8,6 +8,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 from discover_masterclasses import canonical_url, is_already_published, is_generic_candidate_title
 from discover_italian_vocal_web import extract_event_dates
+from social_sources import untrusted_publisher
 
 ROOT=Path(__file__).resolve().parent
 MC_CANDIDATES=ROOT/"data/masterclass_candidates.json"
@@ -64,6 +65,7 @@ def course_dates(context):
     return []
 
 def masterclass(c,today,stamp):
+    if untrusted_publisher(c): return None
     url=canonical_url(c.get("source_url","")); title=clean(c.get("title_hint"),240)
     excerpt=clean(c.get("evidence_excerpt"),2000)
     context=[clean(x,500) for x in c.get("date_context",[]) if clean(x)]
@@ -144,6 +146,7 @@ def classify_type(blob):
         return "academy"
     return "other_vocal"
 def opportunity(p,domains,today,stamp):
+    if untrusted_publisher(p): return None
     url=clean(p.get("final_url") or p.get("url"),2000); domain=host(url)
     title=clean(p.get("title"),300); excerpt=clean(p.get("content_excerpt"),2000); blob=title+" "+excerpt
     if REFERENCE_ONLY_PAGE.search(url) or REFERENCE_ONLY_PAGE.search(title): return None
