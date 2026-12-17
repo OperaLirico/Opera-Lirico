@@ -223,7 +223,7 @@ function renderDiscoveryAction(data){
  add(panel,"p","暂缓处理 · 往年资料 "+(queue.historic||0)+"、器乐 "+(queue.instrumental||0)+"、名单及行政文件 "+(queue.results_or_admin||0)+"、重复链接 "+(queue.duplicate||0)+"。保留原始记录，定期抽查。").className="hint";
 }
 
-const socialLabels={candidate:"找到相关官网公告",change:"延期或取消",conflict:"与简章有出入",ambiguous:"涉及多期或多个日期",past:"往期",
+const socialLabels={session:"同一期，官网已列截止日",reference:"非招募信息",candidate:"找到相关官网公告",change:"延期或取消",conflict:"与简章有出入",ambiguous:"涉及多期或多个日期",past:"往期",
   incomplete:"缺少截止日证据",unmatched:"未找到对应简章",matched:"已收录，截止日相符",link_only:"只有链接"};
 function socialLine(parent, tag, content) {
   const line=document.createElement(tag);line.textContent=content;parent.appendChild(line);return line;
@@ -255,11 +255,12 @@ function socialRow(parent, tip, data) {
         img.style.cssText="display:block;max-width:100%";show.remove();
       };
     }
-  }else socialLine(row,"p",data.title);
+  }else socialLine(row,"p",(data.posted?data.posted+" · ":"")+data.title);
   const facts=[["截止",data.deadlines],["其他日期",data.dates],["声部",data.voices],["金额 (€)",data.fees]];
   socialLine(row,"p",facts.filter(x=>x[1]?.length).map(x=>x[0]+" "+x[1].join("、")).join(" · ")||"原文中没有明确的日期、声部或金额。");
   for(const [site,url] of Object.entries(data.links||{})) socialLink(row,url,site==="instagram"?"Instagram":"Facebook");
   if(tip?.url)socialLink(row,tip.url,"查看原帖");
+  if(data.official_deadline)socialLine(row,"p",(data.official_title||"主办方公告")+" · 官网报名截止 "+data.official_deadline);
   if(data.official_url)socialLink(row,data.official_url,"对照官网");
   if(tip){
     const remove=socialLine(row,"button","删除投稿");
@@ -274,7 +275,7 @@ function renderSocial(data) {
   const box=$("publicSocial");if(!box||!data)return;
   box.replaceChildren();
   const summary=["instagram","facebook"].map(site=>(site==="instagram"?"Instagram":"Facebook")+" "+(data.profiles[site]||0)+" 个账号 · "+(data.raw[site]||0)+" 条线索");
-  socialLine(box,"p",summary.join("　")+"　合并 "+data.duplicates+" 条重复消息，排除 "+(data.counts.past||0)+" 条往期消息。");
+  socialLine(box,"p",summary.join("　")+"　合并 "+data.duplicates+" 条重复消息，排除 "+(data.counts.past||0)+" 条往期消息、"+(data.counts.reference||0)+" 条非招募信息。");
   socialLine(box,"p","本轮完成 "+data.queries.length+" 组检索"+(data.failed.length?"，失败 "+data.failed.length+" 组。":"。"));
   for(const dataRow of data.items)socialRow(box,null,dataRow);
 }
