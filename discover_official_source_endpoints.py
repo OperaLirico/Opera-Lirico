@@ -8,6 +8,7 @@ crawl arbitrary site paths or auto-publish content.
 from __future__ import annotations
 
 import argparse
+from social_sources import priority_domains
 from datetime import datetime, timedelta
 from html.parser import HTMLParser
 import json
@@ -494,7 +495,12 @@ def run_monitor() -> dict:
     if any(x["domain"] == "conservatoriope.it" for x in sources):
         source_state.pop("conservatoriopescara.it", None)
     due_sources = select_due_sources(sources, source_state, checked_dt, limit=len(sources))
-    selected = due_sources[:BATCH_SIZE]
+    # Reserve at most four due slots. A post never overrides a host's cooldown.
+    feeds = ROOT / "data/italy_discovery_leads.json"
+    leads = json.loads(feeds.read_text(encoding="utf-8")).get("items", []) if feeds.exists() else []
+    matches = priority_domains(leads, due_sources)
+    priority = [s for s in due_sources if s["domain"] in matches][:4]
+    selected = (priority + [s for s in due_sources if s not in priority])[:BATCH_SIZE]
     if not selected:
         return {
             "started_at": checked_at,

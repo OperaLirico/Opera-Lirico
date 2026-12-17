@@ -1,0 +1,65 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const source=fs.readFileSync('ops-dashboard/worker.js','utf8');
+const worker=import('data:text/javascript;base64,'+Buffer.from(source).toString('base64')).then(m=>m.default);
+const site='https://operalirico.github.io', origin='https://ops.test';
+const post='/api/social/tips', inbox='/api/social/inbox';
+async function sandbox(){
+  const data=new Map(), lifetime=new Map();
+  const env={OPS_DASHBOARD_PASSWORD:'x'.repeat(48),CONTENT_DRAFTS:{
+    async put(key,value,expires){data.set(key,value);lifetime.set(key,expires);},
+    async get(key,type){const v=data.get(key)||null;return type==='json'?JSON.parse(v):v;},
+    async list({prefix}){return {keys:[...data.keys()].filter(k=>k.startsWith(prefix)).map(name=>({name})),list_complete:true};},
+    async delete(key){data.delete(key);}
+  }};
+  const call=async(path,method='GET',body,from=origin,cookie='')=>{
+    const req=new Request(origin+path,{method,headers:{Origin:from,'Content-Type':'application/json',Cookie:cookie,
+      'CF-Connecting-IP':String(Math.random())},body:body?JSON.stringify(body):undefined});
+    return (await worker).fetch(req,env);
+  };
+  const cookie=(await call('/api/login','POST',{password:env.OPS_DASHBOARD_PASSWORD})).headers.get('set-cookie').split(';')[0];
+  return {data,lifetime,call,cookie};
+}
+test('public route checks consent, rejects non-platform URLs and blocks private reads',async()=>{
+  const {call,data}=await sandbox();
+  const page=await (await call('/')).text();
+  new vm.Script(page.match(/<script>([\s\S]+?)<\/script>/)[1]);
+  assert.equal((await call(inbox)).status,401);
+  assert.equal((await call(inbox+'/'+'0'.repeat(64))).status,401);
+  assert.equal((await call(post,'OPTIONS',null,site)).headers.get('access-control-allow-origin'),site);
+  assert.equal((await call(post,'POST',{text:'Audizioni 2027',consent:true},origin)).status,403);
+  assert.equal((await call(post,'POST',{text:'Audizioni 2027'},site)).status,400);
+  for(const url of ['https://facebook.com.invalid/p/q','https://user@instagram.com/p/q','http://facebook.com/p/q',
+    'https://facebook.com/l.php?u=some','javascript:alert(1)']){
+    assert.equal((await call(post,'POST',{url,consent:true},site)).status,400);
+  }
+  assert.equal((await call(post,'POST',{poster:'abcd',consent:true},site)).status,400);
+  assert.equal((await call(post,'POST',{text:'x'.repeat(3001),consent:true},site)).status,400);
+  assert.equal(data.size,0);
+});
+test('private tips deduplicate tracking parameters, keep fixed expiry and discard recognized images',async()=>{
+  const {call,data,lifetime,cookie}=await sandbox();
+  const url='https://www.facebook.com/story.php?story_fbid=123&id=4';
+  for(const suffix of ['&fbclid=extra','&utm_source=test']){
+    const r=await call(post,'POST',{url:url+suffix,consent:true,poster:'/9j/2Q==',text:'Canto lirico'},site);
+    assert.deepEqual(await r.json(),{ok:true});
+  }
+  assert.equal(data.size,2);
+  const items=(await (await call(inbox,'GET',null,origin,cookie)).json()).items;
+  assert.equal(items.length,1);
+  const [record]=items, id=record.id, path=inbox+'/'+id;
+  assert.equal(record.url,'https://facebook.com/story.php?story_fbid=123&id=4');
+  assert.equal(record.poster,undefined);
+  assert.equal(lifetime.get('poster:'+id).expirationTtl,7*86400);
+  assert.equal(lifetime.get('tip:'+id).expirationTtl,30*86400);
+  assert.equal((await call(path,'DELETE',null,site,cookie)).status,403);
+  assert.equal((await call(path,'PATCH',{analysis:{publication_status:'published'}},origin,cookie)).status,400);
+  const update={analysis:{status:'unmatched',publication_status:'not_publishable'},ocr:'Audizioni'};
+  assert.equal((await call(path,'PATCH',update,origin,cookie)).status,200);
+  assert.equal(data.has('poster:'+id),false);
+  assert.equal(lifetime.get('tip:'+id).expiration,Math.floor(Date.parse(record.created)/1000)+30*86400);
+  assert.equal((await call(path,'DELETE',null,origin,cookie)).status,200);
+  assert.equal(data.size,0);
+});

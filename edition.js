@@ -8,7 +8,7 @@ window.Opera = (() => {
   const stages = ['已收藏', '准备中', '已提交', '已结束'];
   const tasks = ['核对资格和截止时间','确认曲目与考试安排','备齐简章要求的材料','提交后保存回执'];
   const catalog = new Map();
-  const cities = {Saluzzo:'萨卢佐',Lucca:'卢卡',Pesaro:'佩萨罗',Milano:'米兰',Genova:'热那亚',Spoleto:'斯波莱托',Verona:'维罗纳','Nardò':'纳尔多',
+  const cities = {Campobasso:'坎波巴索',Saluzzo:'萨卢佐',Lucca:'卢卡',Pesaro:'佩萨罗',Milano:'米兰',Genova:'热那亚',Spoleto:'斯波莱托',Verona:'维罗纳','Nardò':'纳尔多',
     Perugia:'佩鲁贾',Sanguinetto:'桑圭内托',Castelfiorentino:'卡斯泰尔菲奥伦蒂诺',Gorizia:'戈里齐亚',Breno:'布雷诺',Osimo:'奥西莫',Firenze:'佛罗伦萨',
     Busseto:'布塞托',Monopoli:'莫诺波利',Roma:'罗马',Torino:'都灵',Parma:'帕尔马',Italia:'意大利',Italy:'意大利'};
   const categories = {choir:'合唱团',opera_role:'试镜',vocal_competition:'比赛',concert_performance:'演出',
@@ -96,7 +96,7 @@ window.Opera = (() => {
     const {application_deadline_at:at,application_deadline_date:date,application_open_at:opens}=r;
     if(at&&date||date&&!validDate(date)||at&&!exact(at)||opens&&!exact(opens))return false;
     if(opens&&(at&&Date.parse(opens)>Date.parse(at)||date&&day(opens)>date))return false;
-    if([r.start_at,r.end_at,r.audition_start_at,r.audition_end_at].some(x=>x&&!exact(x)))return false;
+    if([r.start_at,r.end_at,r.audition_start_at,r.audition_end_at,r.performance_start_at,r.performance_end_at].some(x=>x&&!exact(x)))return false;
     if(r.start_at&&r.end_at&&Date.parse(r.start_at)>Date.parse(r.end_at))return false;
     return true;
   }

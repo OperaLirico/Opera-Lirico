@@ -1,11 +1,11 @@
 /* Only cache the public site's own assets. Never serve a stale call before trying the network. */
-const CACHE='vocal-italia-v45';
+const CACHE='vocal-italia-v46';
 const CATALOG='operalab-catalog-v1';
-const SHELL=['./','./index.html','./styles.css?v=ux20','./taste-home.css?v=1.3',
+const SHELL=['./','./index.html','./styles.css?v=ux20','./taste-home.css?v=1.4',
  './assets/site-system.css?v=edition2','./assets/opportunity-discovery.css?v=edition2',
  './assets/scala-1779.jpg','./assets/reddit-sans.woff2','./assets/teatro.webp','./assets/operalab-sc.woff2','./assets/loggia.svg',
- './app.js?v=edition3','./edition.js?v=3','./deadline-calendar.js?v=2',
- './site-config.js?v=1','./subscribe.js?v=1','./manifest.webmanifest','./icon.svg'];
+ './app.js?v=edition4','./edition.js?v=4','./deadline-calendar.js?v=2',
+ './site-config.js?v=1','./subscribe.js?v=1','./social-submit.js?v=1','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>event.waitUntil(
   caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())
 ));

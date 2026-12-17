@@ -466,6 +466,7 @@ function focusSection(target){
 function route(){
   const [name,encoded]=location.hash.slice(1).split('/');
   if(!name||name==='top'){backToTiles();return;}
+  if(name==='share-call'){backToTiles();$('#share-call').open=true;focusSection($('#share-call'));return;}
   if(['tiles','weekly','study','board'].includes(name)){backToTiles();focusSection(document.getElementById(name));return;}
   if(!panelNames.includes(name)){
     if(['europeDirectory','consGroups'].includes(name)){
@@ -519,16 +520,18 @@ function publishedOpportunity(record){
   const voices=(record.voice_types||[]).filter(v=>v!=='unspecified').map(v=>({soprano:'女高音',mezzo_soprano:'女中音',contralto:'女低音',countertenor:'假声男高音',tenor:'男高音',baritone:'男中音',bass:'男低音',all_voices:'不限声部',unspecified:'声部未注明'}[v]||v));
   const ageLabel=record.age_min!=null&&record.age_max!=null?`年龄要求：${record.age_min}–${record.age_max} 岁`:
     record.age_min!=null?`年龄要求：至少 ${record.age_min} 岁`:record.age_max!=null?`年龄要求：不超过 ${record.age_max} 岁`:'';
-  const eventLabel=record.opportunity_type==='vocal_competition'?'比赛日期':
+  const event=record.audition_start_at||record.performance_start_at;
+  const eventEnd=record.audition_start_at?record.audition_end_at:record.performance_end_at;
+  const eventLabel=!record.audition_start_at&&event?'演出日期':record.opportunity_type==='vocal_competition'?'比赛日期':
     ['opera_role','choir','theatre_recruitment','young_artist'].includes(record.opportunity_type)?'试镜日期':'活动日期';
-  const details=[record.eligibility_summary,voices.length?`声部：${voices.join('、')}`: '',ageLabel,record.fee_eur!=null?(record.fee_eur===0?'报名费：免费':`报名费：€${record.fee_eur}`):'',record.audition_start_at?`${eventLabel}：${formatDate(record.audition_start_at)}${record.audition_end_at&&record.audition_end_at.slice(0,10)!==record.audition_start_at.slice(0,10)?' 至 '+formatDate(record.audition_end_at):''}`: '',record.notes?`说明：${record.notes}`: ''].filter(Boolean);
+  const details=[record.eligibility_summary,voices.length?`声部：${voices.join('、')}`: '',ageLabel,record.fee_eur!=null?(record.fee_eur===0?'报名费：免费':`报名费：€${record.fee_eur}`):'',event?`${eventLabel}：${formatDate(event)}${eventEnd&&eventEnd.slice(0,10)!==event.slice(0,10)?' 至 '+formatDate(eventEnd):''}`: '',record.notes?`说明：${record.notes}`: ''].filter(Boolean);
   const imageCandidate=record.poster_image_url||record.institution_image_url||'';
   const imageAllowed=['official_provided','permission_granted','public_domain'].includes(record.image_rights_status);
   let imageUrl='',imageSourceUrl='';
   if(imageAllowed){try{const parsed=new URL(imageCandidate);if(parsed.protocol==='https:')imageUrl=parsed.href;}catch(error){}}
   try{const source=new URL(record.image_source_url||'');if(['https:','http:'].includes(source.protocol))imageSourceUrl=source.href;}catch(error){}
   const evidence=(record.evidence||[]).filter(item=>item&&typeof item.url==='string'&&/^https:\/\//i.test(item.url)&&String(item.excerpt||'').trim()).filter(item=>Opera.safeLink(item.url)).map(item=>({url:item.url,excerpt:publicExcerpt(item.excerpt).slice(0,320),checkedAt:item.checked_at||'',pdfPage:Number.isInteger(item.pdf_page)?item.pdf_page:null}));
-  return {id:'call:'+record.id,voices,ageLabel:record.age_label_zh,feeLabel:record.fee_label_zh,warning:record.source_warning_zh,documents:record.documents,eligibility:record.eligibility_summary,notes:record.notes,eventLabel,event:record.audition_start_at,eventEnd:record.audition_end_at,title:record.title_zh||record.title,originalTitle:record.title_zh&&record.title_zh!==record.title?record.title:'',category:categories[record.opportunity_type]||'声乐机会',type:record.opportunity_type,voiceTypes:record.voice_types||[],ageMin:record.age_min??null,ageMax:record.age_max??null,feeEur:record.fee_eur??null,evidence,contentUpdatedAt:record.content_updated_at||null,verificationCheckedAt:record.last_verified_at||record.checked_at,place:record.location||'地点以公告为准',deadline:record.deadline_conflict?null:deadline,deadlineConflict:record.deadline_conflict,deadlineIsDateOnly:dateOnly,summary:details.join('；')||'详情请以主办方公告为准。',url:record.announcement_url,applicationUrl:record.application_url,officialPdfUrl:record.official_pdf_url,source:record.source_name,imageUrl,imageSourceUrl,imageAlt:record.image_alt_zh||((record.title_zh||record.title)+' 官方图片')};
+  return {id:'call:'+record.id,voices,ageLabel:record.age_label_zh,feeLabel:record.fee_label_zh,warning:record.source_warning_zh,documents:record.documents,eligibility:record.eligibility_summary,notes:record.notes,eventLabel,event,eventEnd,title:record.title_zh||record.title,originalTitle:record.title_zh&&record.title_zh!==record.title?record.title:'',category:categories[record.opportunity_type]||'声乐机会',type:record.opportunity_type,voiceTypes:record.voice_types||[],ageMin:record.age_min??null,ageMax:record.age_max??null,feeEur:record.fee_eur??null,evidence,contentUpdatedAt:record.content_updated_at||null,verificationCheckedAt:record.last_verified_at||record.checked_at,place:record.location||'地点以公告为准',deadline:record.deadline_conflict?null:deadline,deadlineConflict:record.deadline_conflict,deadlineIsDateOnly:dateOnly,summary:details.join('；')||'详情请以主办方公告为准。',url:record.announcement_url,applicationUrl:record.application_url,officialPdfUrl:record.official_pdf_url,source:record.source_name,imageUrl,imageSourceUrl,imageAlt:record.image_alt_zh||((record.title_zh||record.title)+' 官方图片')};
 }
 function parseOpportunityIntent(raw=''){
   let terms=normalizeSearch(raw);
@@ -1107,7 +1110,7 @@ function bindPanelLinks(){
     const button=event.target.closest('button.tile[data-open]');
     if(button){visit('#'+button.dataset.open);return;}
     const link=event.target.closest('a[href^="#"]');
-    if(link&&(panelNames.includes(link.hash.slice(1).split('/')[0])||link.closest('.admission-links'))){
+    if(link&&(link.hash==="#share-call"||panelNames.includes(link.hash.slice(1).split('/')[0])||link.closest('.admission-links'))){
       event.preventDefault();visit(link.hash);return;
     }
     if(event.target.closest('[data-back],.mast a[href="./"]')){

@@ -7,6 +7,9 @@ It deliberately stores leads separately from the production opportunity database
 from __future__ import annotations
 
 import argparse
+import unicodedata
+from collections import Counter
+import social_sources
 from email.utils import parsedate_to_datetime
 import json
 import re
@@ -76,20 +79,20 @@ NATIONAL_TERMS = (
 )
 VOCAL_RE = re.compile(
     r"canto|cantant|soprano|mezzosoprano|contralto|tenore|baritono|basso|"
-    r"vocal|voice|opera studio|accademia lirica|opera singer|cantante liric",
+    r"artisti del coro|audizioni coro|vocal|voice|opera studio|accademia lirica|opera singer|cantante liric",
     re.I,
 )
 EXPLICIT_VOICE_RE = re.compile(
     r"canto|cantant|soprano|mezzosoprano|contralto|tenore|baritono|basso|"
-    r"vocal|voice|opera singer|cantante liric|opera studio|accademia lirica", re.I,
+    r"artisti del coro|audizioni coro|vocal|voice|opera singer|cantante liric|opera studio|accademia lirica", re.I,
 )
 INSTRUMENTAL_ONLY_RE = re.compile(
     r"violino|violin|viola(?!ce)|violoncello|cello|pianoforte|piano|flauto|"
     r"clarinetto|oboe|fagotto|tromba|trombone|corno|arpa|chitarra|percussioni", re.I,
 )
 MASTERCLASS_RE = re.compile(r"master.?class|corso di canto|perfezionamento|vocal course|voice intensive|workshop|stage di canto|laboratorio vocale", re.I)
-AUDITION_RE = re.compile(r"audizion|audition|casting|selezion|concorso|competition|open call", re.I)
-OPPORTUNITY_SIGNAL_RE = re.compile(r"bando|ammission|iscrizion|audizion|audition|casting|selezion|concorso|competition|open call|master.?class|master on line|workshop|stage di canto|laboratorio vocale|vocal workshop|borsa|premio|prova di ammissione|esame di ammissione", re.I)
+AUDITION_RE = re.compile(r"ricerca cantanti|sostituzione urgente|audizion|audition|casting|selezion|concorso|competition|open call", re.I)
+OPPORTUNITY_SIGNAL_RE = re.compile(r"ricerca cantanti|sostituzione urgente|bando|ammission|iscrizion|audizion|audition|casting|selezion|concorso|competition|open call|master.?class|master on line|workshop|stage di canto|laboratorio vocale|vocal workshop|borsa|premio|prova di ammissione|esame di ammissione", re.I)
 ITALIAN_MONTHS = {name: index for index, name in enumerate(("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"), start=1)}
 FACULTY_ADMIN_RE = re.compile(r"graduatoria d[’\u0027]istituto|docenza|incarico di insegnamento|personale docente|bando docenti|concorso pubblico.{0,100}docent|docente AFAM|profilo di docente|reclutamento.{0,80}docent|posti?.{0,40}docent", re.I)
 SOCIAL_HOST_RE = re.compile(r"(^|\.)instagram\.com$|(^|\.)facebook\.com$|(^|\.)tiktok\.com$", re.I)
@@ -218,6 +221,12 @@ def parse_feed(xml_text: str, region: str, query_label: str, discovered_at: str)
         source_url = source_node.attrib.get("url", "") if source_node is not None else ""
         article_url = clean(node.findtext("link", default=""))
         published = clean(node.findtext("pubDate", default=""))
+        platform = social_sources.network(host_of(source_url))
+        if query_label.startswith("social:") and not platform:
+            continue
+        if platform:
+            title = unicodedata.normalize("NFKC", title)
+            description = unicodedata.normalize("NFKC", description)
         combined_text = f"{title} {description}"
         if not title or not article_url or not VOCAL_RE.search(combined_text):
             continue
@@ -437,6 +446,13 @@ def run_discovery() -> dict:
         ("Italia", NATIONAL_TERMS, "national:vocal-opportunities"),
         ("Italia", SOCIAL_TERMS, "social:public-instagram-index"),
     ])
+    seeds = ROOT / "data/italy_official_opportunity_seeds.json"
+    organizers = json.loads(seeds.read_text(encoding="utf-8"))["sources"]
+    profiles = social_sources.accounts(music_network_seeds + [
+        {**x, "name":x["source_names"][0]} for x in organizers if x.get("social_profiles")])
+    cursor = data.get("social_cursor",0)
+    queries.extend(social_sources.searches(profiles, cursor))
+    social_results = []
     incoming: list[dict] = []
     errors: list[dict] = []
     for index, (region, query, label) in enumerate(queries):
@@ -444,6 +460,8 @@ def run_discovery() -> dict:
             xml_text = fetch_feed(with_recency(query))
             found = parse_feed(xml_text, region, label, discovered_at)
             incoming.extend(found)
+            if label.startswith("social:"):
+                social_results.append({"query":label, "found":len(found)})
         except Exception as exc:  # retain failures as observable coverage data
             errors.append({"query": label, "error": f"{type(exc).__name__}: {exc}"[:500]})
         if index < len(queries) - 1:
@@ -453,6 +471,8 @@ def run_discovery() -> dict:
     run = {
         "started_at": discovered_at,
         "queries_attempted": len(queries),
+        "social_results":social_results,
+        "profile_counts":dict(Counter(x["platform"] for x in profiles)),
         "regions_queried": len(selected_regions),
         "regions_selected": selected_regions,
         "next_region_index": next_region_index,
@@ -470,6 +490,7 @@ def run_discovery() -> dict:
     data.update({
         "schema_version": 1,
         "updated_at": now_iso(),
+        "social_cursor":cursor+1,
         "regions": REGIONS,
         "next_region_index": next_region_index,
         "next_institution_index": next_institution_index,
