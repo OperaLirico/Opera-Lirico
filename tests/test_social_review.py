@@ -65,6 +65,33 @@ class SocialReviewTests(unittest.TestCase):
             with patch.dict(self.watch["checks"][URL],extra):
                 self.assertEqual(self.check_text(TEXT)["status"],"incomplete")
 
+    def test_match_residency_without_claiming_the_post_gave_a_deadline(self):
+        path = self.directory / "opportunities.json"
+        doc = json.loads(path.read_text())
+        doc["items"][0]["evidence"] = [{"url": URL, "excerpt": "Residenza 27 agosto – 13 settembre 2027"}]
+        path.write_text(json.dumps(doc))
+        post = "Audizioni aperte Falstaff Operastudio Molise 27 Agosto – 13 Settembre 2027"
+        result = self.check_text(post)
+        self.assertEqual(result["status"], "session")
+        self.assertEqual(result["official_deadline"], "2027-02-28")
+        self.assertEqual(result["deadlines"], [])
+        self.assertEqual(self.check_text(post.replace("13 Settembre","14 Settembre"))["status"], "incomplete")
+        self.assertEqual(self.check_text(post.replace("2027","2028"))["status"], "incomplete")
+        self.watch["checks"][URL]["error"] = "403"
+        self.assertNotIn("official_deadline", self.check_text(post))
+
+    def test_generic_musical_terms_and_profiles_do_not_match_a_different_school(self):
+        path = self.directory / "opportunities.json"
+        doc = json.loads(path.read_text())
+        doc["items"][0].update(source_name="Accademia Lirica di Osimo",title="Master Class Programme")
+        path.write_text(json.dumps(doc))
+        for post in ("Accademia Lirica di Recanati presenta Master Class di canto",
+                     "Bando Accademia Lirica di Roma bit.ly/accademialiricaproroga"):
+            self.assertEqual(self.check_text(post)["status"], "unmatched")
+        for post in ("Ha partecipato a masterclass di perfezionamento vocale", "Audizioni al Congresso"):
+            self.assertEqual(self.check_text(post)["status"], "reference")
+        self.assertEqual(self.check_text("Bando scaduto! Atelier Opera")["status"],"past")
+
     def test_account_rotation_excludes_shared_logins_and_theme(self):
         profiles = accounts([{"name":"Studio", "social_profiles":[
             "https://www.facebook.com/profile.php?id=1234", "https://instagram.com/a.b/",
