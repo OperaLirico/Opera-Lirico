@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T12:40:22+01:00",
-  "requests": 3,
+  "generated_at": "2026-12-17T12:53:16+01:00",
+  "requests": 1,
   "records": [
     {
       "verified_scans": {},
@@ -257,6 +257,19 @@
       "hold": false,
       "readable": 1,
       "last_success": "2026-12-15T22:26:44+01:00"
+    },
+    {
+      "verified_scans": {},
+      "id": "operastudio-molise-falstaff-2027",
+      "name": "Operastudio Molise 2027｜威尔第《法斯塔夫》角色试镜",
+      "urgent": false,
+      "urls": [
+        "https://operastudiomolise.com/bando-2027"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 1,
+      "last_success": "2026-12-17T12:53:16+01:00"
     },
     {
       "verified_scans": {},
@@ -803,6 +816,23 @@
       },
       "scan": false,
       "digest": "4b942709278b3a1ec6b9c9f89c6d303dadaf11480d89d65521e458ef781c3ec3"
+    },
+    "https://operastudiomolise.com/bando-2027": {
+      "last_seen_at": "2026-12-17T12:53:16+01:00",
+      "url": "https://operastudiomolise.com/bando-2027",
+      "last_success": "2026-12-17T12:53:16+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-02-28"
+        ],
+        "fees": [
+          30.0
+        ],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "4da988f82faa07b362f3fdbde8ae177798a4ae808d5067ff012c07af93f9f809"
     }
   }
 }
