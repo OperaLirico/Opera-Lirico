@@ -1,30 +1,11 @@
 {
-  "generated_at": "2026-12-16T18:22:05+01:00",
+  "generated_at": "2026-12-17T14:16:55+01:00",
   "source_file": "data/opportunities.json",
-  "total_records": 25,
-  "published_records_in_file": 12,
+  "total_records": 26,
+  "published_records_in_file": 13,
   "currently_open_public_records": 12,
-  "deadlines_within_7_days": [
-    {
-      "id": "auto-official-opportunity-93e49d194de38ce2",
-      "title": "Bando di AUDIZIONE finalizzato al conferimento di contratti di collaborazione per cantanti ESTERNI a supporto della didattica nella classe di Maestro collaboratore per Anno Accademico 2026/2027 - Conservatorio di Musica di Monopoli",
-      "deadline": "2026-12-17T13:00:00+01:00",
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": false,
-      "verification_timestamp": "2026-12-14T21:18:22+01:00"
-    }
-  ],
+  "deadlines_within_7_days": [],
   "deadlines_within_30_days": [
-    {
-      "id": "auto-official-opportunity-93e49d194de38ce2",
-      "title": "Bando di AUDIZIONE finalizzato al conferimento di contratti di collaborazione per cantanti ESTERNI a supporto della didattica nella classe di Maestro collaboratore per Anno Accademico 2026/2027 - Conservatorio di Musica di Monopoli",
-      "deadline": "2026-12-17T13:00:00+01:00",
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": false,
-      "verification_timestamp": "2026-12-14T21:18:22+01:00"
-    },
     {
       "id": "umberto-borso-international-opera-singing-prize-2027",
       "title": "Concorso internazionale di canto lirico Umberto Borsò — 4ª edizione",
@@ -44,7 +25,17 @@
       "verification_timestamp": "2026-12-15T22:32:57+01:00"
     }
   ],
-  "expired_but_still_published_in_file": [],
+  "expired_but_still_published_in_file": [
+    {
+      "id": "auto-official-opportunity-93e49d194de38ce2",
+      "title": "Bando di AUDIZIONE finalizzato al conferimento di contratti di collaborazione per cantanti ESTERNI a supporto della didattica nella classe di Maestro collaboratore per Anno Accademico 2026/2027 - Conservatorio di Musica di Monopoli",
+      "deadline": "2026-12-17T13:00:00+01:00",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": false,
+      "verification_timestamp": "2026-12-14T21:18:22+01:00"
+    }
+  ],
   "published_missing_application_url": [],
   "published_missing_official_pdf_url": [
     {
@@ -64,6 +55,15 @@
       "application_url_missing": false,
       "official_pdf_missing": true,
       "verification_timestamp": "2026-12-14T20:57:32+01:00"
+    },
+    {
+      "id": "operastudio-molise-falstaff-2027",
+      "title": "Bando 2027 · Falstaff di Verdi — Operastudio Molise",
+      "deadline": "2027-02-28",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2026-12-17T12:37:56+01:00"
     }
   ],
   "published_missing_both_application_and_pdf": [],
