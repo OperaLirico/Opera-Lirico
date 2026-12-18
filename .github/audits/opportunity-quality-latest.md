@@ -1,12 +1,12 @@
 # Daily opportunity data quality
 
-- Generated: 2026-12-17T14:16:55+01:00 (Europe/Rome)
+- Generated: 2026-12-18T13:56:13+01:00 (Europe/Rome)
 - Records in file: 26
-- Published records in file: 13
+- Published records in file: 12
 - Currently open and publication-eligible: 12
 - Deadline within 7 days: 0
 - Deadline within 30 days: 2
-- Expired but still present as published: 1
+- Expired but still present as published: 0
 - Missing application URL: 0
 - Missing official PDF: 3
 - Missing both application URL and PDF: 0
@@ -32,7 +32,7 @@ No issues.
 
 ## Expired records still in file
 
-- Bando di AUDIZIONE finalizzato al conferimento di contratti di collaborazione per cantanti ESTERNI a supporto della didattica nella classe di Maestro collaboratore per Anno Accademico 2026/2027 - Conservatorio di Musica di Monopoli — 2026-12-17T13:00:00+01:00
+No issues.
 
 ## Records missing both application URL and PDF
 
