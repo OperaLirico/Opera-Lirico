@@ -109,3 +109,16 @@ class MaintenanceTests(unittest.TestCase):
         self.assertIn(watch.ERROR,watch.evaluate(item,[dict(check,error="HTTP 404")]))
         self.assertIn(watch.SCAN,watch.evaluate(item,[dict(check,url=pdf+"?v=2")]))
         self.assertIn(watch.CANCELLED,watch.evaluate(item,[check,{"signals":{"cancelled":True}}]))
+
+    def test_workflow_uses_fresh_main_for_writes_and_event_revision_for_prs(self):
+        workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/italy-vocal-discovery.yml").read_text()
+        job = workflow.split("\n  discover:\n", 1)[1].split("\n  private-inbox:", 1)[0]
+        self.assertIn("    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'\n", job)
+        checkouts = [s for s in job.split("\n      - name: ") if "uses: actions/checkout@" in s]
+        self.assertEqual(len(checkouts), 2)
+        writer, pr = checkouts
+        self.assertIn("if: github.event_name != 'pull_request'", writer)
+        self.assertIn("ref: refs/heads/main", writer)
+        self.assertIn("if: github.event_name == 'pull_request'", pr)
+        self.assertNotIn("ref:", pr)  # checkout uses the triggering merge SHA
+        self.assertIn("persist-credentials: false", pr)

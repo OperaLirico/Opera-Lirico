@@ -60,13 +60,23 @@ concurrency:
 
 jobs:
   discover:
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
     permissions:
       contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 32
     steps:
-      - name: Check out repository
+      # A queued trigger SHA can predate the previous writer's generated-data commit.
+      - name: Check out current main for discovery writes
+        if: github.event_name != 'pull_request'
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: refs/heads/main
+      - name: Check out the triggering PR for tests
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
