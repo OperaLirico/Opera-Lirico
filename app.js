@@ -535,6 +535,18 @@ function publishedOpportunity(record){
 }
 function parseOpportunityIntent(raw=''){
   let terms=normalizeSearch(raw);
+  const consumeAlias=aliases=>{
+    for(const alias of aliases.slice().sort((a,b)=>b.length-a.length)){
+      const term=normalizeSearch(alias);
+      if(/[\u3400-\u9fff]/.test(term)){
+        if(terms.includes(term)){terms=terms.replace(term,' ');return true;}
+      }else{
+        const match=new RegExp('(^| )'+term+'(?= |$)','i');
+        if(match.test(terms)){terms=terms.replace(match,' ');return true;}
+      }
+    }
+    return false;
+  };
   const intent={type:null,voice:null,age:null,free:false,terms};
   const voiceAliases=[
     ['mezzo_soprano',['女中音','mezzo soprano','mezzosoprano']],
@@ -546,21 +558,20 @@ function parseOpportunityIntent(raw=''){
     ['bass',['男低音','bass','basso','bassi']]
   ];
   for(const [voice,aliases] of voiceAliases){
-    const alias=aliases.slice().sort((a,b)=>b.length-a.length).find(value=>terms.includes(normalizeSearch(value)));
-    if(alias){intent.voice=voice;terms=terms.replace(normalizeSearch(alias),' ');break;}
+    if(consumeAlias(aliases)){intent.voice=voice;break;}
   }
   const typeAliases=[
     ['vocal_competition',['声乐比赛','歌唱比赛','比赛','competition','concorso']],
+    ['choir',['合唱团招募','合唱团','coro','choir','chorus']],
     ['opera_role',['歌剧角色试镜','歌剧角色试唱','歌剧角色','歌剧试镜','歌剧试唱','试镜','试唱','auditions','audition','audizioni','audizione','casting']],
     ['academy',['歌剧学院','academy','accademia']],['young_artist',['青年艺术家项目','青年艺术家','young artist','yap']],['concert_performance',['音乐会','演出']],['theatre_recruitment',['剧院招聘']],
     ['conservatory_admission',['音乐学院招生','学院招生','入学考试','admission','ammissione']]
   ];
   for(const [type,aliases] of typeAliases){
-    const alias=aliases.slice().sort((a,b)=>b.length-a.length).find(value=>terms.includes(normalizeSearch(value)));
-    if(alias){intent.type=type;terms=terms.replace(normalizeSearch(alias),' ');break;}
+    if(consumeAlias(aliases)){intent.type=type;break;}
   }
-  const range=String(raw).match(/(?<!\d)(\d{1,2})\s*(?:-|–|至|到)\s*(\d{1,2})\s*(?:岁|anni|years?\s*old)?/i);
-  const single=String(raw).match(/(\d{1,2})\s*(?:岁|anni|years?\s*old)/i);
+  const range=String(raw).match(/(?<!\d)(\d{1,2})\s*(?:-|–|至|到)\s*(\d{1,2})\s*(?:岁|anni|years?\s*old)/i);
+  const single=String(raw).match(/(?<!\d)(\d{1,2})\s*(?:岁|anni|years?\s*old)/i);
   if(range&&Number(range[2])>=Number(range[1])){
     intent.age={min:Number(range[1]),max:Number(range[2])};
     terms=terms.replace(normalizeSearch(range[0]),' ');
@@ -568,10 +579,7 @@ function parseOpportunityIntent(raw=''){
     intent.age={min:Number(single[1]),max:Number(single[1])};
     terms=terms.replace(normalizeSearch(single[0]),' ');
   }
-  if(/免费|免报名费|free|gratis|no fee/i.test(raw)){
-    intent.free=true;
-    terms=terms.replace(/免费|免报名费|free|gratis|no fee/gi,' ');
-  }
+  intent.free=consumeAlias(['免费','免报名费','free','gratis','no fee']);
   terms=terms.replace(/意大利/g,'italia').replace(/适合|寻找|查找|有没有|我想要|我想找|机会|项目|岁|anni|years old/g,' ');
   intent.terms=normalizeSearch(terms);
   return intent;
