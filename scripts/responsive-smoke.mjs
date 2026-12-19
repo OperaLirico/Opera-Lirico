@@ -165,6 +165,23 @@ async function captureOpportunitySamples() {
         const list = document.querySelector("#opportunities");
         return panel && !panel.hidden && list && (list.querySelector(".opportunity-card, .empty") || list.textContent.trim());
       }, null, { timeout: 20000 });
+      if (viewport.width < 500) {
+        const cards = page.locator("#opportunities .opportunity-card:visible");
+        const search = page.getByRole("searchbox", { name: "关键词" });
+        const before = await cards.count();
+        const choirBefore = (await cards.locator(".badge").allTextContents()).filter(label => label === "合唱团招募").length;
+        if (before && choirBefore) {
+          await search.fill("coro");
+          await page.waitForFunction(count =>
+            document.querySelectorAll("#opportunities .opportunity-card:not([hidden])").length === count,
+            choirBefore);
+          const labels = await cards.locator(".badge").allTextContents();
+          if (!labels.every(label => label === "合唱团招募")) failures.push("mobile opportunities: Italian choir search shows a non-choir card");
+          await page.getByRole("button", { name: "清除筛选" }).click();
+          if (await cards.count() !== before) failures.push("mobile opportunities: reset did not restore the full list");
+          if (!(await search.evaluate(input => input === document.activeElement))) failures.push("mobile opportunities: reset did not restore search focus");
+        }
+      }
       let text = await page.locator("#open-calls").innerText();
       if (text.includes("核验时间：")) failures.push("opportunity discovery: exact verification times should not be shown");
       await page.evaluate(() => {
