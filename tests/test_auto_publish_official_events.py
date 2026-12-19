@@ -56,7 +56,7 @@ class AutoPublishTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             endpoints, seeds = Path(tmp)/"endpoints.json", Path(tmp)/"seeds.json"
             endpoints.write_text(json.dumps({"items":[{"url":page["url"], "source_domain":domain}]}))
-            config = {"captured_notice_sources":[{"number":19, "url":page["url"]}]}
+            config = {"sources": []}
             seeds.write_text(json.dumps(config))
             with patch.object(p, "ENDPOINTS", endpoints), patch.object(p, "OPPORTUNITY_SEED_FILE", seeds):
                 self.assertIsNone(p.opportunity(page, p.official_domains(), date(2026,12,7), "now"))

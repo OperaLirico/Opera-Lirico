@@ -175,7 +175,7 @@ class OfficialSourceEndpointTests(unittest.TestCase):
         capture = dict(number=19, source="Sipario", url=page, status="ok", http_status=200,
                        last_attempt_status="ok", stale=False, last_success_at=stamp, relevant_links=urls,
                        page_text="BANDO AUDIZIONI 2027\nModulo per il bando audizioni 2027\nEventi terminati\nBANDO AUDIZIONI 2026")
-        config = [dict(number=19, url=page, regions=["Lazio"])]
+        config = [dict(source_id="source-19", url=page, captured_notice_review={"regions":["Lazio"]})]
         now = datetime.fromisoformat("2026-12-19T13:00:00+00:00")
         def found(rows, known=()):
             return monitor.captured_notice_candidates(config, rows, set(known), now)
@@ -195,9 +195,11 @@ class OfficialSourceEndpointTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             out, snap, conf = (Path(tmp)/name for name in ("endpoints","sources","config"))
             snap.write_text(json.dumps([capture]))
-            conf.write_text(json.dumps({"captured_notice_sources":config}))
+            conf.write_text(json.dumps({"entries":config}))
+            seed = Path(tmp)/"seeds.json"
             with patch.object(monitor, "OUTPUT", out), patch.object(monitor, "CAPTURE_FILE", snap), \
-                 patch.object(monitor, "OPPORTUNITY_SEED_FILE", conf), patch.object(monitor, "load_sources", return_value=[]), \
+                 patch.object(monitor, "CAPTURE_POLICY", conf), patch.object(monitor, "OPPORTUNITY_SEED_FILE", seed), \
+                 patch.object(monitor, "load_sources", return_value=[]), \
                  patch.object(monitor, "datetime", wraps=datetime) as clock, patch.object(monitor, "scan_source") as fetch:
                 clock.now.return_value = now
                 self.assertEqual(monitor.run_monitor()["captured_notices_added"], 1)

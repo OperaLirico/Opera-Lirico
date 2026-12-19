@@ -28,6 +28,7 @@ CONSERVATORY_FILE = ROOT / "data" / "italian_conservatory_seeds.json"
 NETWORK_FILE = ROOT / "data" / "italian_music_network_seeds.json"
 OPPORTUNITY_SEED_FILE = ROOT / "data" / "italy_official_opportunity_seeds.json"
 CAPTURE_FILE = ROOT / "data" / "sources.json"
+CAPTURE_POLICY = ROOT / "data" / "source_fetch_policies.json"
 OUTPUT = ROOT / "data" / "italy_official_source_endpoints.json"
 USER_AGENT = "OperaLab-OfficialSourceMonitor/1.0"
 BATCH_SIZE = 18
@@ -518,12 +519,15 @@ def select_due_sources(
 
 def captured_notice_candidates(config: list[dict], snapshots: list[dict], trusted: set[str], now: datetime) -> list[dict]:
     """Reuse opted-in first-party captures for review, never to register a publisher."""
-    by_identity = {(row["number"], row["url"]): row for row in snapshots if "number" in row and "url" in row}
+    by_identity = {(f"source-{row['number']}", row["url"]): row for row in snapshots if "number" in row and "url" in row}
     seen, items = set(), []
     for pin in config:
+        policy = pin.get("captured_notice_review")
+        if not isinstance(policy, dict):
+            continue
         landing = pin["url"]
         domain = host_of(landing)
-        row = by_identity.get((pin["number"], landing))
+        row = by_identity.get((pin["source_id"], landing))
         if (domain in trusted or not row or row.get("status") != "ok" or row.get("http_status") != 200
                 or row.get("stale") is not False or row.get("last_attempt_status") != "ok"):
             continue
@@ -564,7 +568,7 @@ def captured_notice_candidates(config: list[dict], snapshots: list[dict], truste
             seen.add(url)
             items.append({
                 "url": url, "discovered_from_url": landing, "source_domain": domain,
-                "source_names": [row["source"]], "regions": pin.get("regions", []),
+                "source_names": [row["source"]], "regions": policy.get("regions", []),
                 "anchor_text": text, "first_discovered_at": now.isoformat(timespec="seconds"),
                 "last_seen_at": stamp, "evidence_type": "registered_capture_notice",
                 "verification_status": "pending_official_page_review", "publication_status": "not_publishable",
@@ -595,7 +599,8 @@ def run_monitor() -> dict:
     priority = [s for s in due_sources if s["domain"] in matches][:4]
     selected = (priority + [s for s in due_sources if s not in priority])[:BATCH_SIZE]
     opportunity_seeds = json.loads(OPPORTUNITY_SEED_FILE.read_text(encoding="utf-8")) if OPPORTUNITY_SEED_FILE.exists() else {}
-    pins = opportunity_seeds.get("captured_notice_sources", [])
+    policies = json.loads(CAPTURE_POLICY.read_text(encoding="utf-8")) if CAPTURE_POLICY.exists() else {}
+    pins = [entry for entry in policies.get("entries", []) if "captured_notice_review" in entry]
     snapshots = json.loads(CAPTURE_FILE.read_text(encoding="utf-8")) if pins and CAPTURE_FILE.exists() else []
     # The publisher trusts endpoint source domains, not isolated candidate items. Never
     # insert captured sites into sources or expand discovery on already publishable hosts.
