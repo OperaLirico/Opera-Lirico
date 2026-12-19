@@ -920,10 +920,16 @@ export default {
         // entire line. Match that exact format, never a different date or edit.
         const singleLink = caption.replace(marker,"- 官方链接："+application);
         const dateOnlyLegacy = singleLink.replace(/^- 申请截止：\d{4}-\d{2}-\d{2}（意大利当地时间）\n/m, "");
+        // A later official recheck may have moved only the generated timestamp.
+        const verifiedLine = /^- 最近核验：(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2}))$/m;
+        const oldCheck = String(existing.caption || "").match(verifiedLine);
+        const newCheck = singleLink.match(verifiedLine);
+        const previous = oldCheck && newCheck && Date.parse(oldCheck[1]) < Date.parse(newCheck[1])
+          ? existing.caption.replace(verifiedLine, newCheck[0]) : existing.caption;
         const migration = application && application!==source && !existing.application_url &&
           existing.source_url===application && existing.status==="pending_review" &&
           !existing.edited_at && existing.title===item.title && existing.category===item.category &&
-          caption.includes(marker) && (existing.caption===singleLink || existing.caption===dateOnlyLegacy);
+          caption.includes(marker) && (previous===singleLink || previous===dateOnlyLegacy);
         if (!migration) return json({ ok: true, skipped: true, id, status: existing.status });
       }
       const record = {
