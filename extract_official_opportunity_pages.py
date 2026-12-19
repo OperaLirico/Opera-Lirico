@@ -33,6 +33,7 @@ EXTRACTOR_VERSION = 6
 TIMEOUT = 10
 DELAY = 0.3
 MAX_BYTES = 5_000_000
+MAX_PDF_BYTES = 12_000_000
 MAX_PDF_PAGES = 10
 MAX_TEXT = 20_000
 VOICE_RE = re.compile(
@@ -94,6 +95,7 @@ def clean_text(value: str) -> str:
 
 
 class PageParser(HTMLParser):
+    VOID_TAGS = set("area base br col embed hr img input link meta param source track wbr".split())
     SKIP_TAGS = {"script", "style", "noscript", "svg", "nav", "footer", "header", "aside"}
     SKIP_CLASSES = {"sidebar", "widget-area", "related-posts", "related-content", "site-navigation", "main-navigation", "breadcrumb", "cookie-banner", "cookie-notice", "cookie-consent"}
     SKIP_IDS = {"secondary", "sidebar", "site-header", "site-footer", "navigation", "menu"}
@@ -125,6 +127,10 @@ class PageParser(HTMLParser):
         identifiers = set(values.get("id", "").casefold().split())
         is_skip = tag in self.SKIP_TAGS or bool(classes & self.SKIP_CLASSES) or bool(identifiers & self.SKIP_IDS)
         is_content = tag in {"main", "article"} or bool((classes | identifiers) & self.CONTENT_CLASSES)
+        if tag in self.VOID_TAGS:
+            if tag == "meta" and (values.get("name") or values.get("property", "")).casefold() in {"description", "og:description"}:
+                self.meta_description = values.get("content", "")[:1000]
+            return
         self.tag_stack.append((tag, is_skip, is_content))
         if is_skip:
             self.skip_depth += 1
@@ -141,11 +147,12 @@ class PageParser(HTMLParser):
             self.in_title = True
         if tag in {"h1", "h2"}:
             self.in_heading = True
-        if tag == "meta" and values.get("name", "").casefold() in {"description", "og:description"}:
-            self.meta_description = values.get("content", "")[:1000]
 
     def handle_endtag(self, tag: str) -> None:
         tag = tag.lower()
+        # A stray </p> in a CMS block must not unwind <main> or a skipped footer.
+        if tag in self.VOID_TAGS or not any(name == tag for name, _, _ in reversed(self.tag_stack)):
+            return
         if tag == "a" and self.anchor_stack:
             anchor = self.anchor_stack.pop()
             anchor["text"] = clean_text(" ".join(anchor["text"]))
@@ -184,6 +191,11 @@ class PageParser(HTMLParser):
                 self.content_text_parts.append(data)
 
 
+def email_link(url):
+    path = urllib.parse.unquote(urllib.parse.urlsplit(url).path)
+    return bool(re.fullmatch(r"[^/@\s]+@[^/@\s]+\.[^/@\s]+", path.rsplit("/", 1)[-1]))
+
+
 def extract_html_page(html: str, base_url: str = "") -> dict:
     parser = PageParser()
     parser.feed(html)
@@ -193,6 +205,8 @@ def extract_html_page(html: str, base_url: str = "") -> dict:
     pdf_links: list[str] = []
     related_announcement_links: list[dict] = []
     for anchor in parser.links:
+        if email_link(anchor["href"]):
+            continue
         href = urllib.parse.urljoin(base_url, anchor["href"])
         parts = urllib.parse.urlsplit(href)
         anchor_label = " ".join((anchor.get("text", ""), anchor.get("title", "")))
@@ -244,7 +258,7 @@ def classify_date_mentions(text: str) -> list[dict]:
         elif re.search(r"\b(?:dal|from|apertura|opens?|a partire dal)\s*(?:il\s*)?$", local, re.I):
             role = "unknown"
         elif (re.search(r"\b(?:scadenza|chiusura (?:delle )?iscrizioni|termine (?:ultimo|di iscrizione)|deadline|applications? close|apply by|iscrizioni (?:aperte )?fino al|iscrizioni (?:si )?chiuderanno il)\b", local[-115:], re.I)
-              or re.search(r"(?:domand|iscrizion|candidatur|inoltrat|trasmess|presentat|pervenire|modulo|application|register|submit).{0,110}\b(?:entro|by|non oltre)\b", local, re.I)
+              or re.search(r"(?:domand|iscrizion|candidatur|inoltrat|trasmess|presentat|pervenire|modulo|application|register|submit).{0,110}\b(?:entro|by|non oltre|no later than)\b", local, re.I)
               or re.match(r"\s*[-–:]?\s*(?:scadenza (?:domande|iscrizioni)|application deadline)\b", after, re.I)):
             role = "application_deadline"
         elif EVENT_CONTEXT_RE.search(local[-65:]):
@@ -333,8 +347,11 @@ def fetch_page(url: str) -> tuple[bytes, int, str, str, str]:
     request = urllib.request.Request(request_url(url), headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/pdf,*/*"})
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-            body = response.read(MAX_BYTES + 1)
-            if len(body) > MAX_BYTES:
+            # Bound all downloads and only extend the limit for actual PDF data.
+            prefix = response.read(5)
+            limit = MAX_PDF_BYTES if prefix == b"%PDF-" else MAX_BYTES
+            body = prefix + response.read(limit + 1 - len(prefix))
+            if len(body) > limit:
                 return b"", response.status, response.headers.get("Content-Type", ""), response.geturl(), "too_large"
             return body, response.status, response.headers.get("Content-Type", ""), response.geturl(), response.headers.get("Last-Modified", "")
     except urllib.error.HTTPError as exc:
@@ -682,7 +699,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     data = {"schema_version": 1, "pages": [], "runs": []}
     if OUTPUT.exists():
         data = json.loads(OUTPUT.read_text(encoding="utf-8"))
-    candidates_by_url = {row.get("url"): row for row in endpoint_doc.get("items", []) if row.get("url")}
+    candidates_by_url = {row.get("url"): row for row in endpoint_doc.get("items", []) if row.get("url") and not email_link(row["url"])}
     for seed in opportunity_seeds.get("pages", []):
         if seed.get("url"):
             candidates_by_url[seed["url"]] = {**candidates_by_url.get(seed["url"], {}), **seed}

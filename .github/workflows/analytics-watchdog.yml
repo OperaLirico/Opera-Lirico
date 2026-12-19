@@ -6,6 +6,11 @@ name: Analytics watchdog
 # on its own instead of waiting for someone to notice a dash.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "analytics_watchdog.py"
+      - ".github/workflows/analytics-watchdog.yml"
   schedule:
     - cron: "45 9 * * *"
     - cron: "45 21 * * *"
