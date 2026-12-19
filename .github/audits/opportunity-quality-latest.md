@@ -1,6 +1,6 @@
 # Daily opportunity data quality
 
-- Generated: 2026-12-18T13:56:13+01:00 (Europe/Rome)
+- Generated: 2026-12-19T13:21:28+01:00 (Europe/Rome)
 - Records in file: 26
 - Published records in file: 12
 - Currently open and publication-eligible: 12
@@ -15,7 +15,7 @@
 - Missing/invalid verification timestamp: 0
 - Invalid HTTPS URLs: 0
 - Pending/non-official: 3
-- Verification older than 7 days: 1
+- Verification older than 7 days: 0
 - Invalid/non-Europe-Rome offsets: 0
 - Duplicate IDs: 0
 
@@ -52,4 +52,4 @@ No issues.
 
 ## Stale verification
 
-- International Singing Competition — 81st Edition — 2027-02-01T23:59:00+01:00
+No issues.

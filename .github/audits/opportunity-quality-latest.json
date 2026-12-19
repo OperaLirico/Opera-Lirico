@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T13:56:13+01:00",
+  "generated_at": "2026-12-19T13:21:28+01:00",
   "source_file": "data/opportunities.json",
   "total_records": 26,
   "published_records_in_file": 12,
@@ -90,17 +90,7 @@
       "verification_timestamp": "2026-12-09T11:49:30+01:00"
     }
   ],
-  "stale_verification_over_7_days": [
-    {
-      "id": "spoleto-81st-international-singing-competition-2027",
-      "title": "International Singing Competition — 81st Edition",
-      "deadline": "2027-02-01T23:59:00+01:00",
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": false,
-      "verification_timestamp": "2026-12-07T13:06:00+01:00"
-    }
-  ],
+  "stale_verification_over_7_days": [],
   "invalid_or_non_rome_timezone_dates": [],
   "duplicate_ids": [],
   "frontend_publication_gate_violations": []
