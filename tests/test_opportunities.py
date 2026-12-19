@@ -195,7 +195,7 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertEqual(record["application_deadline_at"], "2027-02-01T23:59:00+01:00")
         self.assertEqual(record["audition_start_at"], "2027-02-16T00:00:00+01:00")
         self.assertEqual(record["audition_end_at"], "2027-02-20T23:59:00+01:00")
-        self.assertIn("100份有效申请", record["eligibility_summary"])
+        self.assertIn("100 份有效申请", record["eligibility_summary"])
         self.assertIn("非竞赛试唱", record["notes"])
         self.assertIn("2027 年 2 月 21 日举行", record["notes"])
         self.assertIn("报名费 €75", record["notes"])
