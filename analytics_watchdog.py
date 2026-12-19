@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import json
 import os
+import re
+from pathlib import Path
 import sys
 import urllib.error
 import urllib.request
@@ -27,7 +29,6 @@ SITE_TAG = os.environ.get("CF_WEB_ANALYTICS_SITE_TAG", "e6657aea01794d4295506abb
 
 PUBLIC_HOME = "https://operalirico.github.io/Opera-Lirico/"
 BEACON = "https://static.cloudflareinsights.com/beacon.min.js"
-BEACON_TOKEN = "42879f330b824eb4843baa5bd13ba002"
 
 QUERY = (
     'query { viewer { accounts(filter: { accountTag: "%s" }) { '
@@ -73,7 +74,10 @@ def check_instrumentation():
             return response.read(500000).decode("utf-8", "replace")
     scripts = []
     Scripts().feed(download(PUBLIC_HOME))
-    if len(scripts) != 1 or json.loads(scripts[0].get("data-cf-beacon") or "{}").get("token") != BEACON_TOKEN:
+    config = Path(__file__).with_name("site-config.js").read_text(encoding="utf-8")
+    expected = re.search(r'cloudflareWebAnalyticsToken\s*:\s*"([a-f0-9]{32})"', config)
+    if (len(scripts) != 1 or not expected or
+            json.loads(scripts[0].get("data-cf-beacon") or "{}").get("token") != expected[1]):
         raise ValueError("首页统计脚本缺失、重复或配置不符")
     script = download(BEACON)
     if len(script) < 500 or script.lstrip().startswith("<"):
