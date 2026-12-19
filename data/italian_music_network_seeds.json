@@ -18778,10 +18778,11 @@
     }
   ],
   "aiam_directory_refresh": {
-    "last_attempt_at": "2026-12-19T08:58:45+01:00",
+    "last_attempt_at": "2026-12-19T11:44:51+01:00",
     "last_success_at": "2026-12-19T08:58:45+01:00",
-    "status": "success",
+    "status": "stale_cache_retained",
     "parsed_members": 252,
-    "error": null
+    "error": "ValueError: AIAM directory parser found only 0 members; refusing to overwrite the existing seed inventory",
+    "cached_aiam_members": 267
   }
 }
