@@ -916,10 +916,14 @@ export default {
       if (existing) {
         const marker = "- 官方链接："+source+"\n- 报名入口："+application;
         const caption = String(item.caption || "");
+        // Before date-only cutoffs were supported, the generator omitted this
+        // entire line. Match that exact format, never a different date or edit.
+        const singleLink = caption.replace(marker,"- 官方链接："+application);
+        const dateOnlyLegacy = singleLink.replace(/^- 申请截止：\d{4}-\d{2}-\d{2}（意大利当地时间）\n/m, "");
         const migration = application && application!==source && !existing.application_url &&
           existing.source_url===application && existing.status==="pending_review" &&
           !existing.edited_at && existing.title===item.title && existing.category===item.category &&
-          caption.includes(marker) && existing.caption===caption.replace(marker,"- 官方链接："+application);
+          caption.includes(marker) && (existing.caption===singleLink || existing.caption===dateOnlyLegacy);
         if (!migration) return json({ ok: true, skipped: true, id, status: existing.status });
       }
       const record = {
