@@ -32,7 +32,18 @@ jobs:
       - name: Generate drafts from verified published records
         run: python content_engine/generate.py
       - name: Upload drafts to the private operations dashboard
+        id: upload
         env:
           OPS_DASHBOARD_PASSWORD: ${{ secrets.OPS_DASHBOARD_PASSWORD }}
           OPS_DASHBOARD_URL: https://opera-lirico-ops.wl19971007.workers.dev
         run: python content_engine/upload_drafts.py
+      # Allow the updated records to propagate between Workers KV locations.
+      - name: Let corrected links propagate
+        if: steps.upload.outputs.migrated == 'true'
+        run: sleep 65
+      - name: Recheck migrated drafts under the normal private review rules
+        if: steps.upload.outputs.migrated == 'true'
+        env:
+          OPS_DASHBOARD_PASSWORD: ${{ secrets.OPS_DASHBOARD_PASSWORD }}
+          OPS_DASHBOARD_URL: https://opera-lirico-ops.wl19971007.workers.dev
+        run: python content_engine/auto_review.py

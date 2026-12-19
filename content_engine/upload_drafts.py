@@ -35,7 +35,7 @@ def main():
     jar = http.cookiejar.CookieJar()
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
     request(opener, "/api/login", {"password": PASSWORD})
-    uploaded = 0
+    uploaded = refreshed = skipped = 0
     for item in index["items"]:
         image_path = OUT / item["image"]
         text_path = OUT / item["markdown"]
@@ -44,6 +44,7 @@ def main():
             "title": item["title"],
             "category": item["category"],
             "source_url": item["source_url"],
+            "application_url": item.get("application_url", ""),
             "caption": text_path.read_text(encoding="utf-8"),
             "image_base64": base64.b64encode(image_path.read_bytes()).decode("ascii"),
         }
@@ -59,8 +60,16 @@ def main():
             raise RuntimeError(f"Draft upload failed: HTTP {exc.code}; response: {detail[:500]}") from None
         if not result.get("ok"):
             raise RuntimeError(f"Upload failed for {item['id']}")
-        uploaded += 1
-    print(f"Uploaded {uploaded} draft(s) to the private review queue.")
+        if result.get("skipped"):
+            skipped += 1
+        elif result.get("refreshed"):
+            refreshed += 1
+        else:
+            uploaded += 1
+    if refreshed and os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as handle:
+            handle.write("migrated=true\n")
+    print(f"Private drafts created={uploaded} links_updated={refreshed} unchanged={skipped}")
 
 if __name__ == "__main__":
     main()
