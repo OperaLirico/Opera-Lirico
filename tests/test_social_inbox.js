@@ -91,3 +91,27 @@ test('separate the registration link on untouched drafts and preserve editorial 
   const archived=await patch('legacy',{status:'archived',review:{auto:true},expected_updated_at:migrated.updated_at});
   assert.equal(archived.status,'archived');
 });
+test('upgrade a generated draft that predated date-only deadlines, never overwrite a different date',async()=>{
+  const {call,data,cookie}=await sandbox();
+  const api='/api/content/drafts';
+  const registration='https://forms.gle/registration',notice='https://organizer.example/call.pdf';
+  const submit=async body=>(await call(api,'POST',body,origin,cookie)).json();
+  const cutoff='- 申请截止：2027-01-09（意大利当地时间）\n';
+  const facts='- 报名费用：€25\n- 官方来源：Teatro\n';
+  for(const [id,prefix] of [['no_date',''],['other_date',cutoff.replace('09','08')],['changed','editor\n']]){
+    const record={id,source_url:registration,title:'Trial',caption:prefix+facts+'- 官方链接：'+registration,
+      category:'音乐机会',image_base64:'YWJj'};
+    assert.ok((await submit(record)).ok);
+    const upgraded={...record,source_url:notice,application_url:registration,
+      caption:cutoff+facts+'- 官方链接：'+notice+'\n- 报名入口：'+registration};
+    const result=await submit(upgraded);
+    const stored=JSON.parse(data.get('draft:'+id));
+    if(id==='no_date'){
+      assert.ok(result.refreshed);
+      assert.equal(stored.caption,upgraded.caption);
+    }else{
+      assert.ok(result.skipped);
+      assert.equal(stored.caption,record.caption);
+    }
+  }
+});
