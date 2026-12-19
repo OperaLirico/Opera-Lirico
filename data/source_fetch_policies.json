@@ -501,7 +501,12 @@
       "timeout_seconds": 30,
       "minimum_delay_seconds": 1.2,
       "last_assessed_at": null,
-      "assessment_note": "Current production fetch path is Scrapling. No source-specific alternative has been verified yet."
+      "assessment_note": "Current production fetch path is Scrapling. No source-specific alternative has been verified yet.",
+      "captured_notice_review": {
+        "regions": [
+          "Lazio"
+        ]
+      }
     },
     {
       "source_id": "source-20",

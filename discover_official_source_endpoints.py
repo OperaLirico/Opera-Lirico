@@ -27,6 +27,8 @@ ROOT = Path(__file__).resolve().parent
 CONSERVATORY_FILE = ROOT / "data" / "italian_conservatory_seeds.json"
 NETWORK_FILE = ROOT / "data" / "italian_music_network_seeds.json"
 OPPORTUNITY_SEED_FILE = ROOT / "data" / "italy_official_opportunity_seeds.json"
+CAPTURE_FILE = ROOT / "data" / "sources.json"
+CAPTURE_POLICY = ROOT / "data" / "source_fetch_policies.json"
 OUTPUT = ROOT / "data" / "italy_official_source_endpoints.json"
 USER_AGENT = "OperaLab-OfficialSourceMonitor/1.0"
 BATCH_SIZE = 18
@@ -514,6 +516,66 @@ def select_due_sources(
     return [row[2] for row in due[:max(0, limit)]]
 
 
+
+def captured_notice_candidates(config: list[dict], snapshots: list[dict], trusted: set[str], now: datetime) -> list[dict]:
+    """Reuse opted-in first-party captures for review, never to register a publisher."""
+    by_identity = {(f"source-{row['number']}", row["url"]): row for row in snapshots if "number" in row and "url" in row}
+    seen, items = set(), []
+    for pin in config:
+        policy = pin.get("captured_notice_review")
+        if not isinstance(policy, dict):
+            continue
+        landing = pin["url"]
+        domain = host_of(landing)
+        row = by_identity.get((pin["source_id"], landing))
+        if (domain in trusted or not row or row.get("status") != "ok" or row.get("http_status") != 200
+                or row.get("stale") is not False or row.get("last_attempt_status") != "ok"):
+            continue
+        stamp = row.get("last_success_at", "")
+        try:
+            age = now - datetime.fromisoformat(stamp)
+        except (TypeError, ValueError):
+            continue
+        if not timedelta(0) <= age <= timedelta(days=7):
+            continue
+        # The same page may list past editions below an archive heading. An anchor
+        # must occur in the current text; ambiguous labels in both sections are held.
+        active, archive = set(), set()
+        section = active
+        for line in row.get("page_text", "").splitlines():
+            label = " ".join(line.casefold().split())
+            if label in {"eventi terminati", "eventi passati", "archivio", "past events"}:
+                section = archive
+            section.add(label)
+        origin = urllib.parse.urlsplit(landing)
+        for link in row.get("relevant_links", []):
+            text = " ".join(link.get("text", "").split())
+            label = text.casefold()
+            if (link.get("link_type") != "official_document" or label not in active or label in archive
+                    or not re.search(r"\b(?:bando|avviso|regolamento)\b", label)
+                    or re.search(r"\b(?:modulo|domanda|estratti|allegato|application form)\b", label)
+                    or not re.search(r"audizion|concors|selezion|master.?class", label)
+                    or not {str(now.year), str(now.year + 1)}.intersection(re.findall(r"\b20\d{2}\b", label))):
+                continue
+            try:
+                url = urllib.parse.urldefrag(link["url"]).url
+                parts = urllib.parse.urlsplit(url)
+                if (parts.scheme != "https" or parts.netloc.lower() != origin.netloc.lower()
+                        or parts.query or not parts.path.lower().endswith(".pdf") or url in seen):
+                    continue
+            except (KeyError, ValueError):
+                continue
+            seen.add(url)
+            items.append({
+                "url": url, "discovered_from_url": landing, "source_domain": domain,
+                "source_names": [row["source"]], "regions": policy.get("regions", []),
+                "anchor_text": text, "first_discovered_at": now.isoformat(timespec="seconds"),
+                "last_seen_at": stamp, "evidence_type": "registered_capture_notice",
+                "verification_status": "pending_official_page_review", "publication_status": "not_publishable",
+            })
+    return items
+
+
 def run_monitor() -> dict:
     sources = load_sources()
     data = {"schema_version": 1, "sources": [], "items": [], "runs": []}
@@ -536,7 +598,16 @@ def run_monitor() -> dict:
     matches = priority_domains(leads, due_sources)
     priority = [s for s in due_sources if s["domain"] in matches][:4]
     selected = (priority + [s for s in due_sources if s not in priority])[:BATCH_SIZE]
-    if not selected:
+    opportunity_seeds = json.loads(OPPORTUNITY_SEED_FILE.read_text(encoding="utf-8")) if OPPORTUNITY_SEED_FILE.exists() else {}
+    policies = json.loads(CAPTURE_POLICY.read_text(encoding="utf-8")) if CAPTURE_POLICY.exists() else {}
+    pins = [entry for entry in policies.get("entries", []) if "captured_notice_review" in entry]
+    snapshots = json.loads(CAPTURE_FILE.read_text(encoding="utf-8")) if pins and CAPTURE_FILE.exists() else []
+    # The publisher trusts endpoint source domains, not isolated candidate items. Never
+    # insert captured sites into sources or expand discovery on already publishable hosts.
+    trusted = set(source_state) | active_hosts
+    existing = {row["url"] for row in data.get("items", [])}
+    captured = [r for r in captured_notice_candidates(pins, snapshots, trusted, checked_dt) if r["url"] not in existing]
+    if not selected and not captured:
         return {
             "started_at": checked_at,
             "sources_available": len(sources),
@@ -568,8 +639,7 @@ def run_monitor() -> dict:
         result["check_interval_hours"] = interval_hours
         result["next_check_at"] = (checked_dt + timedelta(hours=interval_hours)).isoformat(timespec="seconds")
         source_state[result["domain"]] = result
-    items = merge_results(data.get("items", []), incoming)
-    opportunity_seeds = json.loads(OPPORTUNITY_SEED_FILE.read_text(encoding="utf-8")) if OPPORTUNITY_SEED_FILE.exists() else {}
+    items = merge_results(data.get("items", []) + captured, incoming)
     items_by_url = {row.get("url"): row for row in items if row.get("url")}
     for seed in opportunity_seeds.get("pages", []):
         url = seed.get("url", "")
@@ -588,6 +658,7 @@ def run_monitor() -> dict:
         "sources_available": len(sources),
         "due_sources_available": len(due_sources),
         "sources_checked": len(selected),
+        "captured_notices_added": len(captured),
         "domains_checked": [row["domain"] for row in selected],
         "sitemaps_found": sum(row.get("sitemap_status") in {"found", "rss_found"} for row in incoming),
         "rss_feeds_found": sum(len(row.get("rss_feeds", [])) for row in incoming),
