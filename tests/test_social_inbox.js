@@ -63,3 +63,31 @@ test('private tips deduplicate tracking parameters, keep fixed expiry and discar
   assert.equal((await call(path,'DELETE',null,origin,cookie)).status,200);
   assert.equal(data.size,0);
 });
+test('separate the registration link on untouched drafts and preserve editorial decisions',async()=>{
+  const {call,data,cookie}=await sandbox();
+  const api='/api/content/drafts';
+  const registration='https://forms.gle/signup',notice='https://organizer.example/call';
+  const previous={id:'legacy',source_url:registration,title:'Trial',caption:'test\n- 官方链接：'+registration,
+    category:'音乐机会',image_base64:'YWJj'};
+  const updated={...previous,source_url:notice,application_url:registration,
+    caption:'test\n- 官方链接：'+notice+'\n- 报名入口：'+registration};
+  const upload=async payload=>(await call(api,'POST',payload,origin,cookie)).json();
+  assert.ok((await upload(previous)).ok);
+  assert.ok((await upload(updated)).refreshed);
+  const migrated=JSON.parse(data.get('draft:legacy'));
+  assert.equal(migrated.source_url,notice);
+  assert.equal(migrated.application_url,registration);
+  assert.ok((await upload(updated)).skipped);
+  assert.equal((await call(api,'POST',{...updated,application_url:'javascript:alert()'},origin,cookie)).status,400);
+  const patch=async (id,body)=>(await call(api+'/'+id,'PATCH',body,origin,cookie)).json();
+  for(const status of ['approved','needs_changes','pending_review','published']){
+    await upload({...previous,id:status});
+    await patch(status,{caption:'editor changes',status});
+    assert.ok((await upload({...updated,id:status})).skipped);
+    assert.equal(JSON.parse(data.get('draft:'+status)).caption,'editor changes');
+  }
+  assert.ok((await patch('approved',{status:'archived',review:{auto:true}})).skipped);
+  assert.ok((await patch('legacy',{status:'approved',review:{auto:true},expected_updated_at:'stale'})).skipped);
+  const archived=await patch('legacy',{status:'archived',review:{auto:true},expected_updated_at:migrated.updated_at});
+  assert.equal(archived.status,'archived');
+});

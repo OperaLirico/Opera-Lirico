@@ -44,13 +44,16 @@ def target_urls(record):
     return list(dict.fromkeys(u for u in urls if u and u.startswith("https://") and host(u)))
 
 
+SIGNAL_VERSION = 2
+
+
 def normalize_dates(text):
     # This normalization is for review signals only. It never writes application dates.
     months = dict(zip(calendar.month_name[1:], ITALIAN_MONTHS))
     names = "|".join(months)
-    text = re.sub(rf"\b({names})\s+(\d{{1,2}})(?:st|nd|rd|th)?,?\s+(20\d{{2}})\b",
+    text = re.sub(rf"\b({names})\s+(\d{{1,2}})(?:\s*(?:st|nd|rd|th))?,?\s+(20\d{{2}})\b",
                   lambda m: f"{m[2]} {months[m[1].title()]} {m[3]}", text, flags=re.I)
-    text = re.sub(rf"\b(\d{{1,2}})(?:st|nd|rd|th)?\s+({names}),?\s+(20\d{{2}})\b",
+    text = re.sub(rf"\b(\d{{1,2}})(?:\s*(?:st|nd|rd|th))?\s+({names}),?\s+(20\d{{2}})\b",
                   lambda m: f"{m[1]} {months[m[2].title()]} {m[3]}", text, flags=re.I)
     text = re.sub(r"\btermine (?:per le )?iscrizioni\b","scadenza",text,flags=re.I)
     return re.sub(r"\b(?:video (?:audition|submission)|applications? (?:must be )?(?:received|submitted)) by\b",
@@ -80,7 +83,8 @@ def inspect_response(url, fetched, previous, now):
     if host(final_url) != host(url) or (urlsplit(url).path.strip("/") and not urlsplit(final_url).path.strip("/")):
         return dict(result, error="redirect")
     digest = hashlib.sha256(body).hexdigest()
-    if digest == previous.get("digest") and previous.get("signals") and not previous.get("scan"):
+    if (digest == previous.get("digest") and previous.get("signals") and not previous.get("scan")
+            and previous.get("signal_version") == SIGNAL_VERSION):
         result.pop("error", None)
         return dict(result, last_success=stamp)
     try:
@@ -97,7 +101,7 @@ def inspect_response(url, fetched, previous, now):
         result["previous_signals"] = before
         result["changed_at"] = stamp
     result.pop("error", None)
-    return dict(result, last_success=stamp, signals=facts, scan=scan, digest=digest)
+    return dict(result, last_success=stamp, signals=facts, scan=scan, digest=digest, signal_version=SIGNAL_VERSION)
 
 
 def verified_deadline(record, check):
@@ -184,7 +188,12 @@ def run(data=DATA, now=None, limit=48):
                 if prior.get("error") in {"robots:blocked","robots:http_403","HTTP 403","HTTP 404"}:
                     interval = 72
                 age = age_hours(prior, now)
-                if age >= interval:
+                # Revisit failed reads and unparsed evidence after an extractor change.
+                outdated = (prior.get("signal_version") != SIGNAL_VERSION and age >= 6
+                            and (prior.get("error") in {"empty or unreadable", "unavailable"}
+                                 or (not prior.get("error") and not prior.get("scan")
+                                     and not prior.get("signals", {}).get("deadlines"))))
+                if age >= interval or outdated:
                     due[url] = min(due.get(url, (1000,0)), (days, -age))
     groups = {}
     for url in sorted(due, key=due.get)[:limit]:

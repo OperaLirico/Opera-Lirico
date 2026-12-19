@@ -372,14 +372,22 @@ async function loadContentQueue(){
   if(r.status===401){showLogin();return;}
   if(!r.ok)throw new Error("内容草稿读取失败");
   const d=await r.json();root.replaceChildren();
-  if(!d.items||!d.items.length){const p=document.createElement("div");p.className="empty";p.textContent="目前没有待审核内容。";root.append(p);return;}
-  d.items.forEach(item=>{
+  const items=(d.items||[]).filter(item=>item.status!=="archived");
+  if(!items.length){const p=document.createElement("div");p.className="empty";p.textContent="目前没有待审核内容。";root.append(p);return;}
+  items.forEach(item=>{
    const card=document.createElement("article");card.className="socialCard";
    const image=document.createElement("img");image.className="socialImage";image.alt=item.title||"社交媒体图片";image.src="data:image/png;base64,"+item.image_base64;
    const editor=document.createElement("div");editor.className="socialEditor";
    const heading=document.createElement("strong");heading.textContent=item.title||"未命名内容";editor.append(heading);
    const meta=document.createElement("div");meta.className="socialMeta";meta.textContent=(item.category||"音乐机会")+" · "+({approved:"已审核，待手动发布",needs_changes:"需要修改",published:"已发布",pending_review:"待审核"}[item.status]||"待审核");editor.append(meta);
    const link=document.createElement("a");link.href=item.source_url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="打开官方来源 ↗";editor.append(link);
+   if(item.application_url&&item.application_url!==item.source_url){
+    const apply=document.createElement("a");apply.href=item.application_url;apply.target="_blank";
+    apply.rel="noopener noreferrer";apply.textContent="报名入口 ↗";editor.append(apply);
+   }
+   if(item.status==="pending_review"&&item.review?.reasons?.length){
+    const note=document.createElement("p");note.className="socialMeta";note.textContent=item.review.reasons.join(" · ");editor.append(note);
+   }
    const area=document.createElement("textarea");area.value=item.caption||"";area.setAttribute("aria-label","社交媒体文案");editor.append(area);
    const actions=document.createElement("div");actions.className="socialActions";
    const save=document.createElement("button");save.textContent="保存文案";save.addEventListener("click",()=>updateDraft(item.id,{caption:area.value,status:"pending_review"},save));
@@ -576,8 +584,8 @@ async function getCloudflare(env) {
   }
   const pageviews = days.reduce((sum, day) => sum + day.pageviews, 0);
   const visits = days.reduce((sum, day) => sum + day.visits, 0);
-  return { pageviews, visits, days, event_rows: rows.length, has_events: rows.length > 0,
-    latest_event_date: rows.length ? rows.map(row => row.dimensions.date).sort().at(-1) : null,
+  return { pageviews, visits, days, event_rows: rows.length, has_events: pageviews > 0,
+    latest_event_date: days.filter(day => day.pageviews > 0).at(-1)?.date || null,
     query_window: { start, end } };
 }
 async function getButtondown(env) {
@@ -889,20 +897,39 @@ export default {
       let item = {}; try { item = JSON.parse(raw); } catch { return json({ error: "invalid_json" }, 400); }
       const id = String(item.id || "");
       const source = String(item.source_url || "");
-      if (!/^[a-zA-Z0-9_-]{1,100}$/.test(id) || !String(item.title||"").trim() || !/^https:\/\//i.test(source) || !/^[A-Za-z0-9+/]+=*$/.test(String(item.image_base64||"")) || String(item.image_base64).length > 1400000) {
+      const application = String(item.application_url || "");
+      function validLink(raw){
+        try {
+          const value = new URL(raw);
+          return raw.length <= 2000 && value.protocol==="https:" && !value.username && !value.password;
+        } catch { return false; }
+      }
+      if (!/^[a-zA-Z0-9_-]{1,100}$/.test(id) || !String(item.title||"").trim() || !validLink(source) ||
+          (application && !validLink(application)) || !/^[A-Za-z0-9+/]+=*$/.test(String(item.image_base64||"")) ||
+          String(item.image_base64).length > 1400000) {
         return json({ error: "invalid_draft" }, 400);
       }
       const key = "draft:"+id;
       const existing = await env.CONTENT_DRAFTS.get(key, "json");
-      if (existing) return json({ ok: true, skipped: true, id, status: existing.status });
+      // Correct only an unedited generated draft with the previous single-link template.
+      // Compare the entire original caption before changing text or the rendered card.
+      if (existing) {
+        const marker = "- 官方链接："+source+"\n- 报名入口："+application;
+        const caption = String(item.caption || "");
+        const migration = application && application!==source && !existing.application_url &&
+          existing.source_url===application && existing.status==="pending_review" &&
+          !existing.edited_at && existing.title===item.title && existing.category===item.category &&
+          caption.includes(marker) && existing.caption===caption.replace(marker,"- 官方链接："+application);
+        if (!migration) return json({ ok: true, skipped: true, id, status: existing.status });
+      }
       const record = {
         id, title: String(item.title).slice(0,240), category: String(item.category||"音乐机会").slice(0,80),
-        caption: String(item.caption||"").slice(0,12000), source_url: source.slice(0,2000),
+        caption: String(item.caption||"").slice(0,12000), source_url: source, application_url: application,
         image_base64: String(item.image_base64), status: "pending_review",
-        created_at: new Date().toISOString(), updated_at: new Date().toISOString()
+        created_at: existing?.created_at || new Date().toISOString(), updated_at: new Date().toISOString()
       };
       await env.CONTENT_DRAFTS.put(key, JSON.stringify(record), { expirationTtl: 60*60*24*30 });
-      return json({ ok: true, id, status: record.status }, 201);
+      return json({ ok: true, id, status: record.status, refreshed: !!existing }, 201);
     }
     if (url.pathname.startsWith("/api/content/drafts/") && request.method === "PATCH") {
       if (!await validSession(request, env.OPS_DASHBOARD_PASSWORD)) return json({ error: "unauthorized" }, 401);
@@ -913,7 +940,11 @@ export default {
       const record = await env.CONTENT_DRAFTS.get("draft:"+id, "json");
       if (!record) return json({ error: "not_found" }, 404);
       let input = {}; try { input = await request.json(); } catch { return json({ error: "invalid_json" }, 400); }
-      if (input.status && !["pending_review","approved","needs_changes","published"].includes(input.status)) return json({ error: "invalid_status" }, 400);
+      if (input.review?.auto && (record.status!=="pending_review" ||
+          (input.expected_updated_at && input.expected_updated_at!==record.updated_at))) {
+        return json({ok:true, skipped:true, id, status:record.status});
+      }
+      if (input.status && !["pending_review","approved","needs_changes","published","archived"].includes(input.status)) return json({ error: "invalid_status" }, 400);
       if (input.caption !== undefined) record.caption = String(input.caption).slice(0,12000);
       if (input.status) record.status = input.status;
       if (input.review && typeof input.review === "object") {

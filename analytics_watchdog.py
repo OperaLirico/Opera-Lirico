@@ -25,11 +25,59 @@ TOKEN = os.environ.get("CF_ANALYTICS_API_TOKEN", "")
 # The GraphQL siteTag is the Web Analytics site id, not the beacon token.
 SITE_TAG = os.environ.get("CF_WEB_ANALYTICS_SITE_TAG", "e6657aea01794d4295506abb40a09e99")
 
+PUBLIC_HOME = "https://operalirico.github.io/Opera-Lirico/"
+BEACON = "https://static.cloudflareinsights.com/beacon.min.js"
+BEACON_TOKEN = "42879f330b824eb4843baa5bd13ba002"
+
 QUERY = (
     'query { viewer { accounts(filter: { accountTag: "%s" }) { '
     'rumPageloadEventsAdaptiveGroups(limit: 1000, filter: { siteTag: "%s", date_geq: "%s", date_leq: "%s" }) '
-    "{ count sum { visits } dimensions { date } } } } }"
+    '{ count sum { visits } dimensions { date } } '
+    'rolling: rumPageloadEventsAdaptiveGroups(limit: 1, filter: { siteTag: "%s", datetime_geq: "%s", datetime_lt: "%s" }) '
+    '{ count } } } }'
 )
+
+
+def analytics_window(now):
+    """The daily chart is UTC. The rolling count covers exactly [now - 48 h, now)."""
+    end = now.astimezone(timezone.utc).replace(microsecond=0)
+    start = end - timedelta(hours=48)
+    return tuple(value.isoformat().replace("+00:00", "Z") for value in (start, end))
+
+
+def rolling_pageviews(account):
+    rows = account.get("rolling")
+    if not isinstance(rows, list) or len(rows) > 1:
+        raise ValueError("缺少最近 48 小时的独立统计")
+    if not rows:
+        return 0
+    count = rows[0].get("count") if isinstance(rows[0], dict) else None
+    if type(count) is not int or count < 0:
+        raise ValueError("最近 48 小时的浏览数无效")
+    return count
+
+
+def check_instrumentation():
+    """Verify the public script and configuration without generating a visitor event."""
+    from html.parser import HTMLParser
+
+    class Scripts(HTMLParser):
+        def handle_starttag(self, tag, attrs):
+            values = dict(attrs)
+            if tag == "script" and values.get("src") == BEACON:
+                scripts.append(values)
+
+    def download(url):
+        req = urllib.request.Request(url, headers={"User-Agent":"OperaLab-AnalyticsHealth/1.0"})
+        with urllib.request.urlopen(req, timeout=15) as response:
+            return response.read(500000).decode("utf-8", "replace")
+    scripts = []
+    Scripts().feed(download(PUBLIC_HOME))
+    if len(scripts) != 1 or json.loads(scripts[0].get("data-cf-beacon") or "{}").get("token") != BEACON_TOKEN:
+        raise ValueError("首页统计脚本缺失、重复或配置不符")
+    script = download(BEACON)
+    if len(script) < 500 or script.lstrip().startswith("<"):
+        raise ValueError("统计脚本返回异常内容")
 
 
 def post_json(url: str, payload: dict, headers: dict, timeout: int = 25) -> dict:
@@ -58,22 +106,14 @@ def assess_traffic_freshness(
 ) -> tuple[list[str], list[str]]:
     """Avoid treating a quiet site or Cloudflare's reporting delay as an outage.
 
-    Cloudflare documents up to 24 hours of analytics delay on Free plans.
-    A zero in the rolling two-day bucket is therefore a warning while the
-    latest observed day is within the last 72 hours; it becomes an error only
-    when the data itself is older than that grace window.
+    Report low traffic separately from query failures and missing instrumentation.
     """
     problems: list[str] = []
     notes: list[str] = []
 
-    # A quiet 48-hour window is not proof of broken instrumentation when
-    # the same seven-day query still contains meaningful, recent traffic.
-    # Missing data for the entire query is handled as a hard failure in main().
-    # A quiet recent window is a warning regardless of whether weekly traffic
-    # is moderate or low; it is not evidence that instrumentation is broken.
     if pageviews_7d > 0 and pageviews_last_48h == 0:
         message = (
-            f"最近 48 小时没有浏览记录；最近一次统计为 "
+            f"最近 48 小时没有浏览记录，最近一次统计为 "
             f"{latest_date.isoformat() if latest_date else '未知'}"
         )
         if latest_date and latest_date >= today - timedelta(days=2):
@@ -81,9 +121,9 @@ def assess_traffic_freshness(
         elif pageviews_7d >= 30:
             notes.append(message + f"，但最近 7 天仍有 {pageviews_7d} 次浏览，不能据此判定埋点中断")
         elif pageviews_7d >= 10:
-            notes.append(message + "；流量样本不足，列为观察项而非工作流失败")
+            notes.append(message + "，流量样本不足，继续观察")
         else:
-            notes.append(message + "；样本量过低，需结合后续周期判断")
+            notes.append(message + "，样本量过低，需结合后续周期判断")
 
     return problems, notes
 
@@ -96,13 +136,15 @@ def main() -> int:
         print("CF_ANALYTICS_API_TOKEN 或 CF_ACCOUNT_ID 缺失，无法运行看门狗。", file=sys.stderr)
         return 1
 
-    today = datetime.now(timezone.utc).date()
+    now = datetime.now(timezone.utc)
+    since, until = analytics_window(now)
+    today = now.date()
     start = (today - timedelta(days=6)).isoformat()
     end = today.isoformat()
 
     body = post_json(
         GRAPHQL,
-        {"query": QUERY % (ACCOUNT, SITE_TAG, start, end)},
+        {"query": QUERY % (ACCOUNT, SITE_TAG, start, end, SITE_TAG, since, until)},
         {"Authorization": "Bearer " + TOKEN},
     )
     if body.get("errors"):
@@ -131,12 +173,23 @@ def main() -> int:
     days.sort(key=lambda item: item["date"])
     pv7 = sum(day["pageviews"] for day in days)
     visits7 = sum(day["visits"] for day in days)
-    last48 = sum(day["pageviews"] for day in days if day["date"] >= today - timedelta(days=1))
-    latest = days[-1]["date"] if days else None
-
-    traffic_problems, traffic_notes = assess_traffic_freshness(pv7, last48, latest, today)
-    problems.extend(traffic_problems)
-    notes.extend(traffic_notes)
+    latest = max((d["date"] for d in days if d["pageviews"] > 0), default=None)
+    last48 = None
+    if accounts:
+        try:
+            last48 = rolling_pageviews(accounts[0])
+        except ValueError as exc:
+            problems.append(str(exc))
+    if days and pv7 == 0:
+        problems.append("最近 7 天的所有日期都没有浏览记录")
+    if last48 is not None:
+        traffic_problems, traffic_notes = assess_traffic_freshness(pv7, last48, latest, today)
+        problems.extend(traffic_problems)
+        notes.extend(traffic_notes)
+    try:
+        check_instrumentation()
+    except (OSError, ValueError, AttributeError) as exc:
+        problems.append("首页访问统计脚本检查失败 " + str(exc)[:140])
     if pv7 and visits7 > pv7:
         notes.append(f"visits({visits7}) 高于 pageviews({pv7})，口径需人工确认")
 
@@ -147,10 +200,13 @@ def main() -> int:
     except urllib.error.URLError as exc:
         problems.append(f"运营后台健康检查不可达：{exc}")
 
+    state = "异常" if problems else "需观察" if notes else "正常"
     print(
         json.dumps(
             {
                 "window": {"start": start, "end": end},
+                "rolling_utc": {"since":since, "until":until},
+                "state": state,
                 "site_tag": SITE_TAG,
                 "days_with_data": len(days),
                 "pageviews_7d": pv7,
@@ -171,7 +227,7 @@ def main() -> int:
             handle.write("## 访问统计看门狗\n")
             handle.write(f"- 窗口：{start} → {end}，有效日期 {len(days)} 天\n")
             handle.write(f"- 7 天浏览 **{pv7}** / 访问 **{visits7}**；最近 48h 浏览 **{last48}**\n")
-            handle.write(f"- 结论：**{'异常' if problems else '正常'}**\n")
+            handle.write(f"- 结论：**{state}**\n")
             for item in problems:
                 handle.write(f"- ❌ {item}\n")
             for item in notes:
@@ -181,7 +237,7 @@ def main() -> int:
         for item in problems:
             print("::error::" + item)
         return 1
-    print("analytics watchdog: ok")
+    print("analytics watchdog:", state)
     return 0
 
 

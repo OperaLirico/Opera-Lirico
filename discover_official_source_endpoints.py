@@ -289,6 +289,12 @@ def robots_parser(robots_url: str) -> tuple[urllib.robotparser.RobotFileParser, 
     return parser, "robots_loaded"
 
 
+def html_response(text):
+    """Some CMSs serve their homepage with HTTP 200 on missing sitemap paths."""
+    return bool(re.match(r"^(?:\s|\ufeff|<!--.*?-->|<\?xml[^>]*>)*(?:<!doctype\s+html\b|<html\b|<head\b|<meta\b)",
+                         text, re.I | re.S))
+
+
 def scan_source(source: dict, checked_at: str) -> dict:
     root = source["official_website"]
     robots_url = urllib.parse.urljoin(root, "/robots.txt")
@@ -356,10 +362,13 @@ def scan_source(source: dict, checked_at: str) -> dict:
     for sitemap_url in sitemap_urls[:MAX_SITEMAPS_PER_SOURCE]:
         if not rp.can_fetch(USER_AGENT, sitemap_url):
             continue
-        text, status, _ = fetch_text(sitemap_url)
+        text, status, final = fetch_text(sitemap_url)
         result["sitemaps_checked"].append({"url": sitemap_url, "http_status": status})
         checked += 1
         if status != 200 or not text:
+            continue
+        if html_response(text):
+            result["sitemaps_checked"][-1].update(response_type="html", final_url=final)
             continue
         try:
             kind, records = parse_sitemap_records(text)
@@ -372,7 +381,14 @@ def scan_source(source: dict, checked_at: str) -> dict:
                     result["sitemaps_checked"].append({"url": child_url, "http_status": child_status})
                     if child_status != 200 or not child_text:
                         continue
-                    child_kind, child_records = parse_sitemap_records(child_text)
+                    if html_response(child_text):
+                        result["sitemaps_checked"][-1]["response_type"] = "html"
+                        continue
+                    try:
+                        child_kind, child_records = parse_sitemap_records(child_text)
+                    except (ET.ParseError, ValueError) as exc:
+                        result["errors"].append(f"sitemap_parse:{type(exc).__name__}:{exc}"[:300])
+                        continue
                     ingest_sitemap_records(child_kind, child_records, child_url)
             else:
                 ingest_sitemap_records(kind, records, sitemap_url)
@@ -386,11 +402,26 @@ def scan_source(source: dict, checked_at: str) -> dict:
     if result["sitemap_status"] not in {"found", "rss_found"}:
         homepage_text, homepage_status, final_home = fetch_text(root)
         if homepage_status == 200 and homepage_text:
+            # A same-site home page can expose announcement links without a feed.
+            if host_of(final_home) == source["domain"]:
+                for match in re.finditer(r"""<a\b[^>]*?\shref\s*=\s*["']([^"'<>\s]+)["']""", homepage_text, re.I):
+                    try:
+                        link = urllib.parse.urljoin(final_home, html.unescape(match[1]))
+                        parts = urllib.parse.urlsplit(link)
+                        if (parts.scheme in ("https", "http") and not parts.username and not parts.port
+                                and host_of(link) == source["domain"] and "@" not in parts.path
+                                and RELEVANT_URL_RE.search(parts.path)):
+                            add_url({"url":link.split("#")[0]}, "official_homepage")
+                    except ValueError:
+                        continue
             for feed_url in parse_rss_links(homepage_text, final_home)[:MAX_SITEMAPS_PER_SOURCE]:
                 if not rp.can_fetch(USER_AGENT, feed_url):
                     continue
                 feed_text, feed_status, _ = fetch_text(feed_url)
                 if feed_status != 200 or not feed_text:
+                    continue
+                if html_response(feed_text):
+                    result["errors"].append("rss_expected_xml_got_html")
                     continue
                 try:
                     feed_kind, feed_records = parse_sitemap_records(feed_text)
@@ -492,8 +523,12 @@ def run_monitor() -> dict:
     checked_dt = datetime.now(ZoneInfo("Europe/Rome"))
     checked_at = checked_dt.isoformat(timespec="seconds")
     # Pescara moved to conservatoriope.it. Keep the old URL history, but stop polling the retired host.
-    if any(x["domain"] == "conservatoriope.it" for x in sources):
-        source_state.pop("conservatoriopescara.it", None)
+    active_hosts = {x["domain"] for x in sources}
+    for retired, current in (("conservatoriopescara.it", "conservatoriope.it"),
+                             ("istitutobellini.it", "conservatoriocatania.it"),
+                             ("istitutobraga.it", "conservatoriobraga.it")):
+        if current in active_hosts and retired not in active_hosts:
+            source_state.pop(retired, None)
     due_sources = select_due_sources(sources, source_state, checked_dt, limit=len(sources))
     # Reserve at most four due slots. A post never overrides a host's cooldown.
     feeds = ROOT / "data/italy_discovery_leads.json"
