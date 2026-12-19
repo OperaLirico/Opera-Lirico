@@ -1,4 +1,8 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from datetime import date
 import auto_publish_official_events as p
 
@@ -45,6 +49,20 @@ class AutoPublishTests(unittest.TestCase):
         self.assertIsNone(p.opportunity(self.page(application_deadline_candidates=["2026-11-17"]),{"conservatorio.example"},date(2026,12,7),"now"))
         self.assertIsNone(p.opportunity(self.page(fetch_status="blocked_by_robots"),{"conservatorio.example"},date(2026,12,7),"now"))
         self.assertIsNone(p.opportunity(self.page(classification="vocal_reference"),{"conservatorio.example"},date(2026,12,7),"now"))
+
+    def test_registered_capture_is_not_a_publisher_grant(self):
+        domain = "conservatorio.example"
+        page = self.page()
+        with TemporaryDirectory() as tmp:
+            endpoints, seeds = Path(tmp)/"endpoints.json", Path(tmp)/"seeds.json"
+            endpoints.write_text(json.dumps({"items":[{"url":page["url"], "source_domain":domain}]}))
+            config = {"captured_notice_sources":[{"number":19, "url":page["url"]}]}
+            seeds.write_text(json.dumps(config))
+            with patch.object(p, "ENDPOINTS", endpoints), patch.object(p, "OPPORTUNITY_SEED_FILE", seeds):
+                self.assertIsNone(p.opportunity(page, p.official_domains(), date(2026,12,7), "now"))
+                # Positive control: publication requires separate, explicit source registration.
+                seeds.write_text(json.dumps({**config, "sources":[{"domain":domain}]}))
+                self.assertIsNotNone(p.opportunity(page, p.official_domains(), date(2026,12,7), "now"))
 
     def test_conservatory_organised_audition_is_classified_as_opera_role(self):
         blob = (

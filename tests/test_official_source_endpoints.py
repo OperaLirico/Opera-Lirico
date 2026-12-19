@@ -1,4 +1,10 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
+
+import discover_official_source_endpoints as monitor
 from datetime import datetime, timezone
 
 from discover_official_source_endpoints import (
@@ -147,6 +153,61 @@ class OfficialSourceEndpointTests(unittest.TestCase):
             ],
         )
 
+
+    def test_registered_capture_bridges_notice_only_and_never_grants_publisher_trust(self):
+        # Shape of the registered Sipario snapshot: applications and archive share its host.
+        stamp = "2026-12-18T12:00:00+00:00"
+        page = "https://www.siparioliricoaps.it/audizioni/"
+        root = "https://www.siparioliricoaps.it/"
+        notice = root + "media/bando-audizioni-2027.pdf"
+        def link(label, url):
+            return dict(text=label, url=url, link_type="official_document", same_host=True)
+        urls = [
+            link("BANDO AUDIZIONI 2027", notice), link("BANDO AUDIZIONI 2027", notice + "#page=2"),
+            link("Modulo iscrizione sezione A Audizioni 2027", root + "form-A.pdf"),
+            link("Modulo iscrizione sezione B Audizioni 2027", root + "form-B.pdf"),
+            link("Modulo per il bando audizioni 2027", root + "other-form.pdf"),
+            link("BANDO AUDIZIONI 2027", "https://other.example/bando.pdf"),
+            link("BANDO AUDIZIONI 2027", "https://www.siparioliricoaps.it:444/bando.pdf"),
+            link("BANDO AUDIZIONI 2027", "https://guest@www.siparioliricoaps.it/bando.pdf"),
+            link("BANDO AUDIZIONI 2026", root + "archive/bando-audizioni-2026.pdf"),
+        ]
+        capture = dict(number=19, source="Sipario", url=page, status="ok", http_status=200,
+                       last_attempt_status="ok", stale=False, last_success_at=stamp, relevant_links=urls,
+                       page_text="BANDO AUDIZIONI 2027\nModulo per il bando audizioni 2027\nEventi terminati\nBANDO AUDIZIONI 2026")
+        config = [dict(number=19, url=page, regions=["Lazio"])]
+        now = datetime.fromisoformat("2026-12-19T13:00:00+00:00")
+        def found(rows, known=()):
+            return monitor.captured_notice_candidates(config, rows, set(known), now)
+        items = found([capture])
+        self.assertEqual([x["url"] for x in items], [notice])
+        self.assertEqual(items[0]["discovered_from_url"], page)
+        self.assertEqual(items[0]["last_seen_at"], stamp)
+        self.assertEqual(items[0]["verification_status"], "pending_official_page_review")
+        self.assertEqual(items[0]["publication_status"], "not_publishable")
+        # No new candidate when a domain is already trusted, capture is stale, mismatched or blocked.
+        self.assertEqual(found([capture], ["siparioliricoaps.it"]), [])
+        for bad in ({"number":27}, {"url":root+"other/"}, {"stale":True}, {"last_attempt_status":"error"},
+                    {"http_status":403}, {"last_success_at":"2026-10-12T12:00:00+00:00"},
+                    {"last_success_at":"2026-12-20T12:00:00+00:00"}):
+            self.assertEqual(found([{**capture, **bad}]), [], bad)
+        # Repeated no-network discovery runs deduplicate and never register the host.
+        with TemporaryDirectory() as tmp:
+            out, snap, conf = (Path(tmp)/name for name in ("endpoints","sources","config"))
+            snap.write_text(json.dumps([capture]))
+            conf.write_text(json.dumps({"captured_notice_sources":config}))
+            with patch.object(monitor, "OUTPUT", out), patch.object(monitor, "CAPTURE_FILE", snap), \
+                 patch.object(monitor, "OPPORTUNITY_SEED_FILE", conf), patch.object(monitor, "load_sources", return_value=[]), \
+                 patch.object(monitor, "datetime", wraps=datetime) as clock, patch.object(monitor, "scan_source") as fetch:
+                clock.now.return_value = now
+                self.assertEqual(monitor.run_monitor()["captured_notices_added"], 1)
+                first = out.read_bytes()
+                self.assertEqual(monitor.run_monitor()["skipped_reason"], "no_sources_due")
+                self.assertEqual(first, out.read_bytes())
+                fetch.assert_not_called()
+            result = json.loads(first)
+            self.assertEqual(result["sources"], [])
+            self.assertEqual(result["items"], items)
 
 if __name__ == "__main__":
     unittest.main()
