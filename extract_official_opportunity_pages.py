@@ -85,6 +85,21 @@ EVENT_CONTEXT_RE = re.compile(
     re.I,
 )
 
+REPERTOIRE_CHANGE_RE = re.compile(
+    r"\b(?:(?:variazion[ei]|modifich[ea]|cambiament[oi]|sostituzion[ei])\s+"
+    r"(?:al|del|nel|di|delle|alle|dei|ai|nei)\s+(?:programma|repertorio|bran[oi]|ari[ae])|"
+    r"(?:changes?|amendments?|revisions?|substitutions?)\s+(?:to|of|in)\s+"
+    r"(?:(?:the|your|submitted|musical)\s+)*(?:program(?:me)?|repertoire|pieces|arias)|"
+    r"(?:repertoire|program(?:me)?)\s+(?:changes?|amendments?|revisions?))\b",
+    re.I,
+)
+REPERTOIRE_CLAUSE_BREAK_RE = re.compile(
+    r",\s+|\b(?:ma|mentre|but|whereas)\b|\b(?:e|and)\s+(?="
+    r"(?:(?:le|la|the|all|your)\s+)?"
+    r"(?:domand[ae]|candidatur[ae]|iscrizion[ei]|applications?|registrations?|scadenza|apply|submit)\b)",
+    re.I,
+)
+
 
 def now_iso() -> str:
     return datetime.now(ZoneInfo("Europe/Rome")).isoformat(timespec="seconds")
@@ -241,6 +256,19 @@ def extract_html_page(html: str, base_url: str = "") -> dict:
     }
 
 
+def repertoire_change_clause(local: str) -> bool:
+    # Look only at the clause introducing this date, not at a neighboring
+    # instruction. A repertoire update enclosed with an application is not
+    # a separate deadline.
+    clause = REPERTOIRE_CLAUSE_BREAK_RE.split(local)[-1]
+    change = REPERTOIRE_CHANGE_RE.search(clause)
+    return bool(change and not re.search(
+        r"\b(?:domand[ae]|candidatur[ae]|application)\b.{0,65}"
+        r"\b(?:includ\w*|contain\w*|contener\w*|alleg\w*|with)\b",
+        clause[:change.start()], re.I,
+    ))
+
+
 def classify_date_mentions(text: str) -> list[dict]:
     mentions: list[dict] = []
     seen: set[tuple[str, str]] = set()
@@ -254,6 +282,8 @@ def classify_date_mentions(text: str) -> list[dict]:
         if re.match(r"T\d{2}:\d{2}", text[match.end():]):
             role = "unknown"
         elif re.search(r"esit[oi]\b|comunicat[ioa]|comunicher|convocazion|ammessi alla|risultat[oi]|notifi|results?|graduatoria|saldo|payment|pagamento|nati? (?:dopo|prima)|entro.{0,30}anni", local[-180:], re.I) and not re.search(r"scadenza.{0,40}(?:domand|iscrizion)", local, re.I):
+            role = "unknown"
+        elif repertoire_change_clause(local):
             role = "unknown"
         elif re.search(r"\b(?:dal|from|apertura|opens?|a partire dal)\s*(?:il\s*)?$", local, re.I):
             role = "unknown"

@@ -9,6 +9,38 @@ class OfficialPageExtractionTests(unittest.TestCase):
         dates = classify_date_mentions("Termine di scadenza per la presentazione delle domande di iscrizione è il giorno sabato 9 gennaio 2027. I nomi degli ammessi alla semifinale saranno comunicati entro il 30 gennaio 2027.")
         self.assertEqual([x["date"] for x in dates if x["role"] == "application_deadline"], ["2027-01-09"])
 
+    def test_repertoire_changes_in_italian_are_not_application_deadlines(self):
+        from extract_official_opportunity_pages import classify_date_mentions
+        dates = classify_date_mentions(
+            "Le domande d’iscrizione dovranno essere inviate entro le ore 23.59 del 20 gennaio 2027. "
+            "Il programma deve essere presentato. Eventuali variazioni al programma presentato "
+            "dovranno essere comunicate per iscritto entro il 23 gennaio 2027."
+        )
+        self.assertEqual([(x["date"], x["role"]) for x in dates], [
+            ("2027-01-20", "application_deadline"),
+            ("2027-01-23", "unknown"),
+        ])
+
+    def test_english_repertoire_deadline_does_not_hide_registration(self):
+        from extract_official_opportunity_pages import classify_date_mentions
+        for line in (
+            "Submit your repertoire changes by 2027-01-23, but apply by 2027-01-20.",
+            "The deadline for changes to the musical programme is 2027-01-23; "
+            "applications close on 2027-01-20.",
+            "Changes to the submitted repertoire are optional and applications close on 2027-01-20.",
+            "Include the repertoire programme when you submit your application by 2027-01-20.",
+            "Your application must include any changes to the repertoire and be submitted by 2027-01-20.",
+            "Le modifiche al repertorio sono facoltative e le domande devono pervenire entro il 20 gennaio 2027.",
+        ):
+            with self.subTest(line=line):
+                dates = classify_date_mentions(line)
+                self.assertEqual(
+                    [x["date"] for x in dates if x["role"] == "application_deadline"],
+                    ["2027-01-20"],
+                )
+                if "2027-01-23" in line:
+                    self.assertIn(("2027-01-23", "unknown"), [(x["date"], x["role"]) for x in dates])
+
     def test_homepage_navigation_stays_local(self):
         from extract_official_opportunity_pages import navigation_links
         html = '<nav><a href="/info#x">Ammissioni</a><a href="//other.it/ban">Bandi</a><a href="/info">Ammissioni</a></nav>'
