@@ -1,0 +1,61 @@
+import unittest
+from unittest.mock import patch
+from content_engine import auto_review as review
+from content_engine import generate
+
+
+class DraftEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        self.row = dict(id='sample', publication_status='published', registration_status='open',
+                        publisher_status='official', review_status='verified', source_name='Teatro',
+                        source_url='https://teatro.example/2027/call',
+                        application_url='https://forms.gle/official-application',
+                        application_deadline_date='2099-01-03', title='Bando di canto')
+        self.draft = dict(id='sample', source_url=self.row['source_url'], application_url=self.row['application_url'],
+                          title='Bando di canto', category='音乐机会',
+                          caption='正文'*81+'\n'+self.row['source_url']+'\n'+self.row['application_url'])
+
+    def status(self, held=(), allowed=('teatro.example',)):
+        return review.disposition(self.draft, {'sample':('音乐机会', self.row)}, set(held), set(allowed),set())[0]
+
+    def test_external_form_is_not_the_official_evidence(self):
+        self.assertEqual(self.status(), 'approved')
+        self.assertEqual(self.status(allowed=()),'pending_review')
+        self.draft['source_url'] = self.row['application_url']
+        self.assertEqual(self.status(allowed=('forms.gle',)),'pending_review')
+
+    def test_opera_hub_can_only_be_used_as_the_registered_application_url(self):
+        url = 'https://myoperahub.com/portal?apply=2027'
+        self.draft['caption'] = self.draft['caption'].replace(self.draft['application_url'],url)
+        self.draft['application_url'] = self.row['application_url'] = url
+        self.assertEqual(self.status(), 'approved')
+        self.draft['application_url'] = url+'-unrelated'
+        self.assertEqual(self.status(), 'pending_review')
+
+    def test_block_conflicts_and_unrelated_links(self):
+        self.assertEqual(self.status(held={'sample'}),'pending_review')
+        self.row['deadline_conflict'] = True
+        self.assertEqual(self.status(),'pending_review')
+        self.row['deadline_conflict'] = False
+        self.draft['caption'] += '\nhttps://forms.gle/unrelated'
+        self.assertEqual(self.status(), 'pending_review')
+
+    def test_old_draft_never_approved_just_by_shortening_it(self):
+        self.row['title'] = 'A'*231
+        self.row['title_zh'] = '音乐学院外聘歌手试唱'
+        self.assertEqual(generate.draft_title(self.row), '音乐学院外聘歌手试镜')
+        self.row['application_deadline_date'] = '2000-12-17'
+        self.assertEqual(self.status(), 'archived')
+        self.row['publication_status'] = 'archived'
+        self.assertEqual(self.status(), 'archived')
+
+    def test_ambiguous_and_unknown_ids_are_never_approved(self):
+        with patch.object(review, 'catalogue', return_value=[('音乐机会',self.row)]*2):
+            lookup=review.catalogue_by_id()
+        for collection in [lookup,{}]:
+            status,_=review.disposition(self.draft, collection, set(), {'teatro.example'},set())
+            self.assertEqual(status,'pending_review')
+
+    def test_identical_source_and_registration_only_appears_once(self):
+        self.row['application_url']=self.row['source_url']
+        self.assertEqual(generate.draft_links(self.row),(self.row['source_url'],''))

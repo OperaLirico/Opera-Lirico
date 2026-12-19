@@ -57,14 +57,14 @@ def eligible(item, category):
         return False
     if not item.get("id") or not item.get("title") or not item.get("source_url") or not item.get("source_name"):
         return False
-    if item.get("deadline_conflict") or item.get("registration_status") in {"preview","closed"}:
+    if item.get("deadline_conflict") or item.get("registration_status") in {"preview","closed","cancelled","withdrawn"}:
         return False
     if category == "声乐大师班" and not date_is_current(item.get("end_at") or item.get("start_at")):
         return False
     cutoff = item.get("application_deadline_at") or item.get("application_deadline_date")
     return bool(cutoff) and date_is_current(cutoff)
 
-def records():
+def catalogue():
     sources = [
         ("opportunity", ROOT / "data" / "opportunities.json"),
         ("masterclass", ROOT / "data" / "masterclasses.json"),
@@ -74,8 +74,26 @@ def records():
         data = load(path, {"items": []})
         for item in data.get("items", []):
             category = "声乐大师班" if kind == "masterclass" else labels.get(item.get("opportunity_type"), "音乐机会")
-            if eligible(item, category):
-                yield category, item
+            yield category, item
+
+
+def records():
+    for category, item in catalogue():
+        if eligible(item, category):
+            yield category, item
+
+
+def draft_title(item):
+    title = item["title"].strip()
+    if len(title) > 120:
+        title = (item.get("title_zh") or title).strip()
+    return title.replace("试唱", "试镜")
+
+
+def draft_links(item):
+    source = item["source_url"]
+    application = item.get("application_url") or ""
+    return source, application if application != source else ""
 
 def main():
     import cairosvg
@@ -86,7 +104,7 @@ def main():
         if ident in used_ids:
             ident = f"{ident}-{len(used_ids)+1}"
         used_ids.add(ident)
-        title = str(item.get("title") or "音乐机会")
+        title = draft_title(item)
         location = item.get("location", "")
         deadline_raw = item.get("application_deadline_at") or item.get("application_deadline_date") or ""
         try:
@@ -95,7 +113,7 @@ def main():
         except (TypeError, ValueError):
             deadline = str(deadline_raw)[:10]
         source = item.get("source_name", "")
-        url = item.get("application_url") or item.get("source_url", "")
+        url, application = draft_links(item)
         voices = "、".join(VOICE.get(v, v) for v in item.get("voice_types", []) if v)
         facts = [f"类别：{category}", f"地点：{location or '以官方公告为准'}"]
         if item.get("teacher"): facts.append(f"导师：{item['teacher']}")
@@ -104,13 +122,16 @@ def main():
         if item.get("fee_eur") is not None: facts.append(f"报名费用：€{item['fee_eur']}")
         if item.get("start_at"): facts.append(f"活动开始：{str(item['start_at'])[:10]}")
         if item.get("eligibility_summary"): facts.append(f"申请要求：{item['eligibility_summary']}")
-        facts += [f"官方来源：{source}", f"官方链接：{url}", f"最近核验：{item.get('last_verified_at') or item.get('checked_at') or '未记录'}"]
+        facts += [f"官方来源：{source}", f"官方链接：{url}"]
+        if application:
+            facts.append(f"报名入口：{application}")
+        facts += [f"最近核验：{item.get('last_verified_at') or item.get('checked_at') or '未记录'}"]
         body = f"# {title}\n\n{category}｜Opera Lirico 精选\n\n这是一条面向声乐学习者与青年歌唱家的机会信息。建议先确认自身条件，再通过官方渠道提交申请。\n\n" + "\n".join(f"- {x}" for x in facts) + "\n\n**申请提醒**：具体资格、曲目、材料与预选安排，请以官方章程为准；信息可能更新，提交前请再次核对官方页面。\n\n更多欧洲声乐机会，关注 Italia Audizioni。\n\n#古典音乐 #声乐 #歌剧 #音乐留学 #国际声乐比赛"
         (OUT / f"{ident}.md").write_text(body, encoding="utf-8")
         card_deadline = ("报名截止：" + deadline) if deadline else "具体时间请查看官方公告"
         (OUT / f"{ident}.svg").write_text(card_svg(title, category, location, card_deadline, source, url), encoding="utf-8")
         cairosvg.svg2png(bytestring=(OUT / f"{ident}.svg").read_bytes(), write_to=str(OUT / f"{ident}.png"), output_width=1080, output_height=1440)
-        index.append({"id": ident, "category": category, "title": title, "status": "draft", "markdown": f"{ident}.md", "image": f"{ident}.png", "source_svg": f"{ident}.svg", "source_url": url})
+        index.append({"id": ident, "category": category, "title": title, "status": "draft", "markdown": f"{ident}.md", "image": f"{ident}.png", "source_svg": f"{ident}.svg", "source_url": url, "application_url": application})
     (OUT / "index.json").write_text(json.dumps({"generated_at": datetime.now(ZoneInfo("Europe/Rome")).isoformat(timespec="seconds"), "count": len(index), "items": index}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Generated {len(index)} private draft(s) from verified published records.")
 
