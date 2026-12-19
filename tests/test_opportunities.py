@@ -188,13 +188,18 @@ class OpportunityDataTests(unittest.TestCase):
         self.assertEqual(record["publication_status"], expected_status(record))
         self.assertEqual(record["publisher_status"], "official")
         self.assertEqual(record["age_min"], 18)
-        self.assertEqual(record["age_max"], 31)
+        self.assertNotIn("age_max", record)  # Official sources disagree on the reference date.
+        self.assertIn("2027 年 1 月 1 日", record["eligibility_summary"])
+        self.assertIn("英文简章写的是 2 月 1 日", record["eligibility_summary"])
         self.assertEqual(record["fee_eur"], 100)
         self.assertEqual(record["application_deadline_at"], "2027-02-01T23:59:00+01:00")
         self.assertEqual(record["audition_start_at"], "2027-02-16T00:00:00+01:00")
         self.assertEqual(record["audition_end_at"], "2027-02-20T23:59:00+01:00")
-        self.assertIn("100份有效申请", record["eligibility_summary"])
+        self.assertIn("100 份有效申请", record["eligibility_summary"])
         self.assertIn("非竞赛试唱", record["notes"])
+        self.assertIn("2027 年 2 月 21 日举行", record["notes"])
+        self.assertIn("报名费 €75", record["notes"])
+        self.assertNotIn("免费", record["notes"])
 
     def test_teatro_massimo_contralto_exam_date_conflict_is_not_silently_published(self):
         record = next(item for item in DATA["items"]
