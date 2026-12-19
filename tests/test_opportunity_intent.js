@@ -88,3 +88,22 @@ test('audition search supports both 试镜 and the legacy term',()=>{
     assert.equal(result.terms,'');
   }
 });
+
+test('an ISO calendar date is not an implicit age range',()=>{
+  const result=api.parseOpportunityIntent('Spoleto 2027-01-30');
+  assert.equal(result.age,null);
+  assert.equal(result.terms,'spoleto 2027 01 30');
+});
+test('Latin voice and fee aliases cannot consume parts of words',()=>{
+  const result=api.parseOpportunityIntent('Bassano Freedom');
+  assert.equal(result.voice,null);
+  assert.equal(result.free,false);
+  assert.equal(result.terms,'bassano freedom');
+});
+test('choir search recognises both Italian and compound Chinese queries',()=>{
+  for(const [query,term] of [['coro Genova','genova'],['热那亚合唱团招募','热那亚']]){
+    const result=api.parseOpportunityIntent(query);
+    assert.equal(result.type,'choir');
+    assert.equal(result.terms,term);
+  }
+});
