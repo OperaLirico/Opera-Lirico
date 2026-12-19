@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-19T01:29:09+01:00",
-  "requests": 1,
+  "generated_at": "2026-12-19T09:00:05+01:00",
+  "requests": 12,
   "records": [
     {
       "verified_scans": {},
@@ -30,39 +30,7 @@
       "issues": [],
       "hold": false,
       "readable": 1,
-      "last_success": "2026-12-19T01:29:09+01:00"
-    },
-    {
-      "verified_scans": {},
-      "id": "gaetano-zinetti-opera-singing-competition-2027",
-      "name": "第31届 Gaetano Zinetti 国际歌剧演唱比赛（2027）",
-      "urgent": false,
-      "urls": [
-        "https://concorsogaetanozinetti.it/premio-zinetti-lirico/",
-        "https://concorsogaetanozinetti.it/wp-content/uploads/2026/11/Rules-Opera-Singing-Competition-2027.pdf"
-      ],
-      "issues": [
-        "部分来源暂时无法访问"
-      ],
-      "hold": false,
-      "readable": 1,
-      "last_success": "2026-12-18T01:33:54+01:00"
-    },
-    {
-      "verified_scans": {},
-      "id": "umberto-borso-international-opera-singing-prize-2027",
-      "name": "第4届 Umberto Borsò 国际声乐比赛（2027）",
-      "urgent": false,
-      "urls": [
-        "https://www.amicidellaliricaborso.it/wp-content/uploads/2026/10/Bando-Premio-Borso-IV_ed_2027.pdf",
-        "https://www.amicidellaliricaborso.it/"
-      ],
-      "issues": [
-        "部分来源暂时无法访问"
-      ],
-      "hold": false,
-      "readable": 1,
-      "last_success": "2026-12-18T19:08:06+01:00"
+      "last_success": "2026-12-19T09:00:05+01:00"
     },
     {
       "verified_scans": {},
@@ -89,7 +57,7 @@
       "issues": [],
       "hold": false,
       "readable": 2,
-      "last_success": "2026-12-18T01:33:54+01:00"
+      "last_success": "2026-12-19T09:00:05+01:00"
     },
     {
       "verified_scans": {},
@@ -141,7 +109,7 @@
       "issues": [],
       "hold": false,
       "readable": 1,
-      "last_success": "2026-12-18T01:33:54+01:00"
+      "last_success": "2026-12-19T09:00:05+01:00"
     },
     {
       "verified_scans": {},
@@ -201,7 +169,7 @@
       "issues": [],
       "hold": false,
       "readable": 2,
-      "last_success": "2026-12-18T19:08:06+01:00"
+      "last_success": "2026-12-19T09:00:05+01:00"
     },
     {
       "verified_scans": {
@@ -222,7 +190,7 @@
       "issues": [],
       "hold": false,
       "readable": 2,
-      "last_success": "2026-12-18T19:08:06+01:00"
+      "last_success": "2026-12-19T09:00:05+01:00"
     },
     {
       "verified_scans": {
@@ -243,7 +211,21 @@
       "issues": [],
       "hold": false,
       "readable": 2,
-      "last_success": "2026-12-18T19:08:06+01:00"
+      "last_success": "2026-12-19T09:00:05+01:00"
+    },
+    {
+      "verified_scans": {},
+      "id": "gaetano-zinetti-opera-singing-competition-2027",
+      "name": "第31届 Gaetano Zinetti 国际歌剧演唱比赛（2027）",
+      "urgent": false,
+      "urls": [
+        "https://concorsogaetanozinetti.it/premio-zinetti-lirico/",
+        "https://concorsogaetanozinetti.it/wp-content/uploads/2026/11/Rules-Opera-Singing-Competition-2027.pdf"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 2,
+      "last_success": "2026-12-19T09:00:05+01:00"
     },
     {
       "verified_scans": {},
@@ -282,7 +264,7 @@
       "issues": [],
       "hold": false,
       "readable": 1,
-      "last_success": "2026-12-18T01:33:54+01:00"
+      "last_success": "2026-12-19T09:00:05+01:00"
     },
     {
       "verified_scans": {},
@@ -296,7 +278,7 @@
       "issues": [],
       "hold": false,
       "readable": 2,
-      "last_success": "2026-12-18T01:33:54+01:00"
+      "last_success": "2026-12-19T09:00:05+01:00"
     },
     {
       "verified_scans": {},
@@ -310,7 +292,21 @@
       "issues": [],
       "hold": false,
       "readable": 2,
-      "last_success": "2026-12-18T01:33:54+01:00"
+      "last_success": "2026-12-19T09:00:05+01:00"
+    },
+    {
+      "verified_scans": {},
+      "id": "umberto-borso-international-opera-singing-prize-2027",
+      "name": "第4届 Umberto Borsò 国际声乐比赛（2027）",
+      "urgent": false,
+      "urls": [
+        "https://www.amicidellaliricaborso.it/wp-content/uploads/2026/10/Bando-Premio-Borso-IV_ed_2027.pdf",
+        "https://www.amicidellaliricaborso.it/"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 2,
+      "last_success": "2026-12-19T09:00:05+01:00"
     }
   ],
   "checks": {
@@ -330,9 +326,9 @@
       "digest": "86496d9e124d0d3b62918ff2871096153c35ee8066e25ddace43adc10f2de784"
     },
     "https://tls-belli.it/wp-content/uploads/2026/11/Bando_ENG_2027.pdf": {
-      "last_seen_at": "2026-12-18T01:33:54+01:00",
+      "last_seen_at": "2026-12-19T09:00:05+01:00",
       "url": "https://tls-belli.it/wp-content/uploads/2026/11/Bando_ENG_2027.pdf",
-      "last_success": "2026-12-18T01:33:54+01:00",
+      "last_success": "2026-12-19T09:00:05+01:00",
       "signals": {
         "deadlines": [],
         "fees": [
@@ -342,12 +338,13 @@
         "extension": false
       },
       "scan": false,
-      "digest": "fe4b2b386cc98688867a6a257d45826d03909ed0ebc3c52eed9ab5ef734826ba"
+      "digest": "fe4b2b386cc98688867a6a257d45826d03909ed0ebc3c52eed9ab5ef734826ba",
+      "signal_version": 2
     },
     "https://www.agoralyricworld.com/competition": {
-      "last_seen_at": "2026-12-18T01:33:54+01:00",
+      "last_seen_at": "2026-12-19T09:00:05+01:00",
       "url": "https://www.agoralyricworld.com/competition",
-      "last_success": "2026-12-18T01:33:54+01:00",
+      "last_success": "2026-12-19T09:00:05+01:00",
       "signals": {
         "deadlines": [],
         "fees": [
@@ -357,7 +354,8 @@
         "extension": false
       },
       "scan": false,
-      "digest": "72ca00694babc19f390afba1e21f232d13ddb6e163e9b56dd3f84cbcff284098"
+      "digest": "72ca00694babc19f390afba1e21f232d13ddb6e163e9b56dd3f84cbcff284098",
+      "signal_version": 2
     },
     "https://www.agoralyricworld.com/_files/ugd/51fee6_24bd807e89544d648e8ffec08d7e841b.pdf": {
       "last_seen_at": "2026-12-18T01:33:54+01:00",
@@ -375,16 +373,29 @@
       "digest": "279682941d28d5e0768b739283cfe91708007c2e926e7e2fc58402f85e78d57c"
     },
     "https://concorsogaetanozinetti.it/premio-zinetti-lirico/": {
-      "last_seen_at": "2026-12-18T01:33:54+01:00",
+      "last_seen_at": "2026-12-19T09:00:05+01:00",
       "url": "https://concorsogaetanozinetti.it/premio-zinetti-lirico/",
-      "error": "empty or unreadable"
+      "last_success": "2026-12-19T09:00:05+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-03-22"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "20300d85cae67c14f0436a9991d85e7328198800d024894fbb8e77516d95fc80",
+      "signal_version": 2
     },
     "https://concorsogaetanozinetti.it/wp-content/uploads/2026/11/Rules-Opera-Singing-Competition-2027.pdf": {
-      "last_seen_at": "2026-12-18T01:33:54+01:00",
+      "last_seen_at": "2026-12-19T09:00:05+01:00",
       "url": "https://concorsogaetanozinetti.it/wp-content/uploads/2026/11/Rules-Opera-Singing-Competition-2027.pdf",
-      "last_success": "2026-12-18T01:33:54+01:00",
+      "last_success": "2026-12-19T09:00:05+01:00",
       "signals": {
-        "deadlines": [],
+        "deadlines": [
+          "2027-03-22"
+        ],
         "fees": [
           90.0
         ],
@@ -392,7 +403,17 @@
         "extension": false
       },
       "scan": false,
-      "digest": "c38cf35f8b14c458845d47d4c62e780af4fcd645c6395350dc90ec7bd9cf7dcb"
+      "digest": "c38cf35f8b14c458845d47d4c62e780af4fcd645c6395350dc90ec7bd9cf7dcb",
+      "previous_signals": {
+        "deadlines": [],
+        "fees": [
+          90.0
+        ],
+        "cancelled": false,
+        "extension": false
+      },
+      "changed_at": "2026-12-19T09:00:05+01:00",
+      "signal_version": 2
     },
     "https://www.amicidellaliricaborso.it/wp-content/uploads/2026/10/Bando-Premio-Borso-IV_ed_2027.pdf": {
       "last_seen_at": "2026-12-18T19:08:06+01:00",
@@ -413,9 +434,9 @@
       "digest": "980594950341588d2007276d60017732b030762ea7b9b0cad6984dc01c816bda"
     },
     "https://www.amicidellaliricaborso.it/": {
-      "last_seen_at": "2026-12-18T19:08:06+01:00",
+      "last_seen_at": "2026-12-19T09:00:05+01:00",
       "url": "https://www.amicidellaliricaborso.it/",
-      "last_success": "2026-12-17T19:26:34+01:00",
+      "last_success": "2026-12-19T09:00:05+01:00",
       "signals": {
         "deadlines": [],
         "fees": [],
@@ -423,8 +444,8 @@
         "extension": false
       },
       "scan": false,
-      "digest": "5f805ad1b765a86e6dba22b05cf2e8ca578942acfe7c5a2254e164efc5039f73",
-      "error": "unavailable"
+      "digest": "70fe005e4da4288c2e05a763449daf1ac1f5006f7b9848dd7ca37d3c709f1a43",
+      "signal_version": 2
     },
     "https://www.amigdalainternationalcompetition.it/regulation/": {
       "last_seen_at": "2026-12-18T01:33:54+01:00",
@@ -489,9 +510,9 @@
       "digest": "c0090c4ddebc9ee6df36196fa2b82b069d2d03784c54d4593ec125038fdd169a"
     },
     "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-mezzosoprani/": {
-      "last_seen_at": "2026-12-18T01:33:54+01:00",
+      "last_seen_at": "2026-12-19T09:00:05+01:00",
       "url": "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-mezzosoprani/",
-      "last_success": "2026-12-18T01:33:54+01:00",
+      "last_success": "2026-12-19T09:00:05+01:00",
       "signals": {
         "deadlines": [],
         "fees": [],
@@ -499,7 +520,8 @@
         "extension": false
       },
       "scan": false,
-      "digest": "61e39ddb5562e3e8eb9299c6ccaadc835cc2a0863ac8e73536a33ff35091743b"
+      "digest": "56fec4e1f1bb08177a9969e237e20dcd74461b20d13529f6f0d36453ba2c7352",
+      "signal_version": 2
     },
     "https://www.carlofelice.it/audizioni-e-concorsi/": {
       "last_seen_at": "2026-12-18T19:08:06+01:00",
@@ -541,9 +563,9 @@
       "digest": "eec929dff5d7669046c31f0ca0836682d45f2d7306aa517670c103609b1adc74"
     },
     "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-tenori-6/": {
-      "last_seen_at": "2026-12-18T01:33:54+01:00",
+      "last_seen_at": "2026-12-19T09:00:05+01:00",
       "url": "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-tenori-6/",
-      "last_success": "2026-12-18T01:33:54+01:00",
+      "last_success": "2026-12-19T09:00:05+01:00",
       "signals": {
         "deadlines": [],
         "fees": [],
@@ -551,12 +573,13 @@
         "extension": false
       },
       "scan": false,
-      "digest": "6200e029e8ef7215d74be149a0d4e42b6f9d8d570b07966a23d7a808b557f94c"
+      "digest": "0e5b6b66e7b784ee206905ac6a640e32cf105f2e2d74554a33cfa48de08b4b1e",
+      "signal_version": 2
     },
     "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-contralti-soprani-2/": {
-      "last_seen_at": "2026-12-18T19:08:06+01:00",
+      "last_seen_at": "2026-12-19T09:00:05+01:00",
       "url": "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-contralti-soprani-2/",
-      "last_success": "2026-12-18T19:08:06+01:00",
+      "last_success": "2026-12-19T09:00:05+01:00",
       "signals": {
         "deadlines": [],
         "fees": [],
@@ -564,7 +587,8 @@
         "extension": false
       },
       "scan": false,
-      "digest": "9a4cd0f6fa61aab1a5cf13faa1eeaeb7d243669c69337e2328d7e8e937c0ab4f"
+      "digest": "12a13a512b015c8926d35d8e376c31c7bbfc1ff0508851e43a15ea2d7bab162c",
+      "signal_version": 2
     },
     "https://www.carlofelice.it/wp-content/uploads/2026/12/Bando-Soprani-e-Contralti.pdf": {
       "last_seen_at": "2026-12-18T19:08:06+01:00",
@@ -598,9 +622,9 @@
       "digest": "f2556d2d15b1a464d36665c49870f5e49293603c5012b31898242ad4d4e088a0"
     },
     "https://www.seghizzi.it/it/24-concorso-internazionale-di-canto-cameristico-seghizzi/": {
-      "last_seen_at": "2026-12-18T01:33:54+01:00",
+      "last_seen_at": "2026-12-19T09:00:05+01:00",
       "url": "https://www.seghizzi.it/it/24-concorso-internazionale-di-canto-cameristico-seghizzi/",
-      "last_success": "2026-12-18T01:33:54+01:00",
+      "last_success": "2026-12-19T09:00:05+01:00",
       "signals": {
         "deadlines": [],
         "fees": [],
@@ -608,7 +632,8 @@
         "extension": false
       },
       "scan": false,
-      "digest": "3e7728fca3c0e4032aa3b944281d376515f9f3f177f7bc8b4eee4ee7e77222f2"
+      "digest": "28518ebbe565364df7637cd79dce5a25ac551d00da47fd319443790085a0939d",
+      "signal_version": 2
     },
     "https://www.seghizzi.it/wp-content/uploads/2026/11/24th_International_Vocal_Chamber_Music_Competition_C_A_Seghizzi.pdf": {
       "last_seen_at": "2026-12-18T01:33:54+01:00",
@@ -645,9 +670,9 @@
       "digest": "4da988f82faa07b362f3fdbde8ae177798a4ae808d5067ff012c07af93f9f809"
     },
     "https://www.regiumlepidi.com/en/academy/masterclasses": {
-      "last_seen_at": "2026-12-18T01:33:54+01:00",
+      "last_seen_at": "2026-12-19T09:00:05+01:00",
       "url": "https://www.regiumlepidi.com/en/academy/masterclasses",
-      "last_success": "2026-12-18T01:33:54+01:00",
+      "last_success": "2026-12-19T09:00:05+01:00",
       "signals": {
         "deadlines": [],
         "fees": [],
@@ -655,7 +680,8 @@
         "extension": false
       },
       "scan": false,
-      "digest": "b53bf096342fbaad5c691ca5efdedf4f17fef5e6f62e4ceeca17ccb7426a9022"
+      "digest": "724417815e0ddce12194ad9c2ef141242284a34d56512fbdd4264819c9199592",
+      "signal_version": 2
     },
     "https://www.cantoalato.it/masterclass-di-canto-con-alessandro-corbelli/": {
       "last_seen_at": "2026-12-18T01:33:54+01:00",
@@ -730,9 +756,9 @@
       "digest": "8b9ec86ed2c7e01bf8d4a350fb88bcdefab70e60318b9e7c3b53c0ad9bbb955c"
     },
     "https://www.cantoalato.it/masterclass/": {
-      "last_seen_at": "2026-12-18T01:33:54+01:00",
+      "last_seen_at": "2026-12-19T09:00:05+01:00",
       "url": "https://www.cantoalato.it/masterclass/",
-      "last_success": "2026-12-18T01:33:54+01:00",
+      "last_success": "2026-12-19T09:00:05+01:00",
       "signals": {
         "deadlines": [],
         "fees": [],
@@ -740,12 +766,13 @@
         "extension": false
       },
       "scan": false,
-      "digest": "28fcbbe55ed83e53d89f962f5203e5bd38e83d85c370b19bb5863ef1d8264f1a"
+      "digest": "2170efd5ee6579eaceabf0222b2ae9bc838502f1cfe802964e8f6cdcc1eec65f",
+      "signal_version": 2
     },
     "https://accademiadelloperaitaliana.com/masterclasses": {
-      "last_seen_at": "2026-12-19T01:29:09+01:00",
+      "last_seen_at": "2026-12-19T09:00:05+01:00",
       "url": "https://accademiadelloperaitaliana.com/masterclasses",
-      "last_success": "2026-12-19T01:29:09+01:00",
+      "last_success": "2026-12-19T09:00:05+01:00",
       "signals": {
         "deadlines": [
           "2026-12-21"
@@ -755,7 +782,8 @@
         "extension": false
       },
       "scan": false,
-      "digest": "40857380f556fff4ff9163ac9c47d3f93b6e6485f3b05ab98dd7e6c662f810f0"
+      "digest": "6f234bfc5a903970ea6f891f565139fa6a8c824041d90c9d3dff7d4b27650c1b",
+      "signal_version": 2
     },
     "https://www.accademialiricaosimo.com/en/master-class/": {
       "last_seen_at": "2026-12-18T19:08:06+01:00",
