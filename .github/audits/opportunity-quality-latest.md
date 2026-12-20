@@ -1,14 +1,14 @@
 # Daily opportunity data quality
 
-- Generated: 2026-12-19T13:21:28+01:00 (Europe/Rome)
-- Records in file: 26
-- Published records in file: 12
-- Currently open and publication-eligible: 12
+- Generated: 2026-12-20T13:32:02+01:00 (Europe/Rome)
+- Records in file: 28
+- Published records in file: 14
+- Currently open and publication-eligible: 14
 - Deadline within 7 days: 0
-- Deadline within 30 days: 2
+- Deadline within 30 days: 3
 - Expired but still present as published: 0
 - Missing application URL: 0
-- Missing official PDF: 3
+- Missing official PDF: 5
 - Missing both application URL and PDF: 0
 - Missing deadline: 0
 - Missing source URL: 0
@@ -29,6 +29,7 @@ No issues.
 
 - Concorso internazionale di canto lirico Umberto Borsò — 4ª edizione — 2027-01-09
 - Audizione e concorso Internazionale per Artisti del Coro — Contralti e Soprani 2027 — 2027-01-14T23:59:00+01:00
+- Conservatorio Pollini — 2027-01-18
 
 ## Expired records still in file
 

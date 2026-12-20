@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-19T13:21:28+01:00",
+  "generated_at": "2026-12-20T13:32:02+01:00",
   "source_file": "data/opportunities.json",
-  "total_records": 26,
-  "published_records_in_file": 12,
-  "currently_open_public_records": 12,
+  "total_records": 28,
+  "published_records_in_file": 14,
+  "currently_open_public_records": 14,
   "deadlines_within_7_days": [],
   "deadlines_within_30_days": [
     {
@@ -23,6 +23,15 @@
       "application_url_missing": false,
       "official_pdf_missing": false,
       "verification_timestamp": "2026-12-15T22:32:57+01:00"
+    },
+    {
+      "id": "auto-official-opportunity-567aef4ab5781b93",
+      "title": "Conservatorio Pollini",
+      "deadline": "2027-01-18",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2026-12-19T18:38:11+01:00"
     }
   ],
   "expired_but_still_published_in_file": [],
@@ -54,6 +63,24 @@
       "application_url_missing": false,
       "official_pdf_missing": true,
       "verification_timestamp": "2026-12-17T12:37:56+01:00"
+    },
+    {
+      "id": "auto-official-opportunity-fc97a824ad718ffc",
+      "title": "LIVE - AMIGDALA International Music Competition - memorial \"Giuseppe Raciti\"",
+      "deadline": "2027-05-15",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2026-12-19T18:38:11+01:00"
+    },
+    {
+      "id": "auto-official-opportunity-567aef4ab5781b93",
+      "title": "Conservatorio Pollini",
+      "deadline": "2027-01-18",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2026-12-19T18:38:11+01:00"
     }
   ],
   "published_missing_both_application_and_pdf": [],

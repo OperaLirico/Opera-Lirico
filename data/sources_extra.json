@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-19T13:19:59+01:00",
-  "cursor": 10,
+  "updated_at": "2026-12-20T13:29:57+01:00",
+  "cursor": 7,
   "items": [
     {
       "number": 96,
       "source": "Bando audizioni per Filottete - INDA | Istituto Nazionale Dramma Antic",
       "url": "https://www.indafondazione.org/bando-audizioni-per-filottete/",
-      "checked_at": "2026-12-19T13:19:35+01:00",
+      "checked_at": "2026-12-20T13:28:38+01:00",
       "status": "ok",
       "http_status": 200,
       "title": "Bando audizioni per Filottete - INDA | Istituto Nazionale Dramma Antico | Fondazione ONLUS | Siracusa",
@@ -52,7 +52,7 @@
       "number": 97,
       "source": "OPEN CALL Artists - Winterwerft",
       "url": "https://winterwerft.de/opencall/",
-      "checked_at": "2026-12-19T13:19:37+01:00",
+      "checked_at": "2026-12-20T13:28:41+01:00",
       "status": "ok",
       "http_status": 200,
       "title": "OPEN CALL Artists - Winterwerft",
@@ -98,9 +98,9 @@
       "number": 98,
       "source": "Partecipa al Festival – Fondazione Campania dei Festival",
       "url": "https://contact.fondazionecampaniadeifestival.it/partecipa-al-festival/",
-      "checked_at": "2026-12-19T13:19:39+01:00",
+      "checked_at": "2026-12-20T13:28:44+01:00",
       "status": "ok",
-      "http_status": 200,
+      "http_status": null,
       "title": "Partecipa al Festival – Fondazione Campania dei Festival",
       "relevant_lines": [
         "Il termine ultimo per l’invio delle candidature è il 15 novembre 2026 alle ore 16.",
@@ -109,7 +109,7 @@
         "Le candidature si potevano inviare fino al 15 novembre 2026 alle ore 16.00.",
         "Questo sito usa solo cookie tecnici e il servizio Google reCAPTCHA, che protegge i moduli di candidatura dallo spam. Non usiamo cookie di profilazione né di statistica. Trovi tutti i dettagli nella cookie policy."
       ],
-      "error": null,
+      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
       "discovered_from": "https://www.sportellospettacolo.it/bandi-call/",
       "discovered_at": "2026-11-10T06:14:37+01:00",
       "review_status": "legacy_unreviewed",
@@ -136,15 +136,16 @@
       "audit_page_title": "Partecipa al Festival – Fondazione Campania dei Festival",
       "audit_access_status": "accessible_via_web_open",
       "review_notes": "Time-sensitive official project call: deadline 2026-11-15 16:00 Europe/Rome. Do not add it as an individual singer opportunity. Keep as a possible project-proposal source pending a clear scope decision.",
-      "production_activation": false
+      "production_activation": false,
+      "misses": 1
     },
     {
       "number": 99,
       "source": "Audizioni per la produzione \"Pulcinella, ovvero una cosa che somiglia ",
       "url": "https://www.teatrotrianon.org/audizioni-per-la-produzione-pulcinella-ovvero-una-cosa-che-somiglia-al-mondo/",
-      "checked_at": "2026-12-19T13:19:41+01:00",
+      "checked_at": "2026-12-20T13:29:15+01:00",
       "status": "ok",
-      "http_status": 200,
+      "http_status": null,
       "title": "Audizioni per la produzione \"Pulcinella, ovvero una cosa che somiglia al mondo\" - teatro Trianon Viviani",
       "relevant_lines": [
         "Le candidature dovranno pervenire entro e non oltre il 13 novembre 2026 all’indirizzo",
@@ -162,7 +163,7 @@
         "Stagione 2025|2026",
         "Il periodo di impegno previsto è aprile e maggio 2027."
       ],
-      "error": null,
+      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
       "discovered_from": "https://www.sportellospettacolo.it/bandi-call/",
       "discovered_at": "2026-11-10T06:26:06+01:00",
       "review_status": "legacy_unreviewed",
@@ -188,13 +189,14 @@
       "audit_page_title": "Audizioni per la produzione Pulcinella, ovvero una cosa che somiglia al mondo",
       "audit_access_status": "accessible_via_web_open",
       "review_notes": "Keep the source record for audit history only. The notice is not relevant to a classical voice/opera opportunity feed.",
-      "production_activation": false
+      "production_activation": false,
+      "misses": 1
     },
     {
       "number": 100,
       "source": "Lavora con noi - Elfo Puccini",
       "url": "https://www.elfo.org/chi-siamo/lavora-con-noi.htm",
-      "checked_at": "2026-12-19T13:19:44+01:00",
+      "checked_at": "2026-12-20T13:29:46+01:00",
       "status": "ok",
       "http_status": 200,
       "title": "Lavora con noi - Elfo Puccini",
@@ -243,7 +245,7 @@
       "number": 101,
       "source": "Audizioni - MusicalMusical",
       "url": "https://www.musical.it/audizioni/",
-      "checked_at": "2026-12-19T13:19:48+01:00",
+      "checked_at": "2026-12-20T13:29:51+01:00",
       "status": "ok",
       "http_status": 200,
       "title": "Audizioni - MusicalMusical",
@@ -297,7 +299,7 @@
       "number": 102,
       "source": "Audizioni Cantanti Lirici e Professori d'Orchestra a cura di Opera e L",
       "url": "https://www.castingeprovini.com/audizioni-cantanti-lirici-professori-dorchestra-roma/",
-      "checked_at": "2026-12-19T13:19:51+01:00",
+      "checked_at": "2026-12-20T13:29:54+01:00",
       "status": "ok",
       "http_status": 200,
       "title": "Audizioni Cantanti Lirici e Professori d'Orchestra a cura di Opera e Lirica - Roma - www.castingeprovini.com",
@@ -309,14 +311,14 @@
         "Corìma seleziona attori/attrici per stagione TV 2027",
         "Casting call ruoli e figurazioni per il corto “Gǎiguān” da girare a Prato nel 2027, la…",
         "Casting Uomini e Donne 2026: Come partecipare alle selezioni per Trono Classico e Trono Over",
+        "Casting 2027 per partecipare al game show “REAZIONE A CATENA”, il programma di Rai1 che permette a…",
         "©2010-2026 - www.castingeprovini.com - All Rights Reserved",
         "Audizioni Cantanti Lirici e Professori d'Orchestra a cura di Opera e Lirica - Roma - www.castingeprovini.com",
         "Casting, provini, audizioni, selezioni e informazioni per lavorare e formarsi nei settori dello spettacolo.",
         "Audizioni Cantanti Lirici e Professori d’Orchestra a cura di Opera e Lirica – Roma",
         "Le Audizioni si svolgeranno il",
         "Durante l’audizione sarà presente un pianista accompagnatore di Opera e Lirica.",
-        "Per partecipare all’audizione è necessario inviare richiesta tramite mail",
-        ", sarà possibile sostenere l’audizione esclusivamente dopo aver ricevuto la conferma scritta da parte di Opera e Lirica."
+        "Per partecipare all’audizione è necessario inviare richiesta tramite mail"
       ],
       "error": null,
       "discovered_from": "https://www.sportellospettacolo.it/bandi-call/",
@@ -512,7 +514,7 @@
       "number": 118,
       "source": "Lavora con noi • Teatro Franco Parenti • Milano",
       "url": "https://teatrofrancoparenti.it/lavora-con-noi/",
-      "checked_at": "2026-12-18T13:55:11+01:00",
+      "checked_at": "2026-12-20T13:27:55+01:00",
       "status": "ok",
       "http_status": 200,
       "title": "Lavora con noi • Teatro Franco Parenti • Milano",
@@ -560,7 +562,7 @@
       "number": 120,
       "source": "Concorsi 2026 / Primo Oboe - Orchestra della Toscana",
       "url": "https://www.orchestradellatoscana.it/concorsi-2026-primo-oboe/",
-      "checked_at": "2026-12-18T13:55:13+01:00",
+      "checked_at": "2026-12-20T13:27:57+01:00",
       "status": "ok",
       "http_status": 404,
       "title": "Concorsi 2026 / Primo Oboe - Orchestra della Toscana",
@@ -613,15 +615,15 @@
       "audit_http_status": 200,
       "review_notes": "官方公告明确为第一双簧管岗位，属于器乐招聘，不涉及歌唱家。",
       "production_activation": false,
-      "misses": 1
+      "misses": 2
     },
     {
       "number": 121,
       "source": "Casting Robin Hood: cercasi attori, cantanti e ballerini per spettacol",
       "url": "https://www.provinispettacolo.it/casting-robin-hood-prima-della-leggenda-piemonte/",
-      "checked_at": "2026-12-18T13:55:16+01:00",
+      "checked_at": "2026-12-20T13:27:59+01:00",
       "status": "ok",
-      "http_status": 200,
+      "http_status": null,
       "title": "Casting Robin Hood: cercasi attori, cantanti e ballerini per spettacolo teatrale - Piemonte - Provinispettacolo",
       "relevant_lines": [
         "Oltre ai ruoli principali, il casting è aperto anche a",
@@ -640,7 +642,7 @@
         "Dopo aver visionato il materiale ricevuto, la produzione assegnerà ai candidati selezionati",
         "da preparare per l’audizione in presenza."
       ],
-      "error": null,
+      "error": "Timeout: Failed to perform, curl: (28) Connection timed out after 30000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.",
       "discovered_from": "https://www.sportellospettacolo.it/bandi-call/",
       "discovered_at": "2026-11-10T10:07:41+01:00",
       "review_status": "legacy_unreviewed",
@@ -683,13 +685,14 @@
       "audit_access_status": "accessible",
       "audit_http_status": 200,
       "review_notes": "Provinispettacolo 的隐私/条款页明确其运营者及 2011 年创办背景，身份可确认，作为第三方线索保留。该公告列出多个声部角色且申请截止声称为 2026-11-16；但尚无制作方/活动主办方一手公告，不能把这条线索写入公开机会库，需继续找主办方证据。",
-      "production_activation": false
+      "production_activation": false,
+      "misses": 1
     },
     {
       "number": 123,
       "source": "Fringe in Progress 2027 | Un’azione per progetti in crescita – Torino ",
       "url": "https://www.tofringe.it/partecipa/fringe-in-progress-selezione-per-progetti-in-crescita-torino-fringe-festival-2027/",
-      "checked_at": "2026-12-19T13:19:27+01:00",
+      "checked_at": "2026-12-20T13:28:30+01:00",
       "status": "ok",
       "http_status": 200,
       "title": "Fringe in Progress 2027 - Torino Fringe Festival",
@@ -755,7 +758,7 @@
       "number": 124,
       "source": "Selezione per Strumentisti | Accademia Nazionale di Santa Cecilia",
       "url": "https://santacecilia.it/bandi/selezione-per-strumentisti-2027/",
-      "checked_at": "2026-12-19T13:19:31+01:00",
+      "checked_at": "2026-12-20T13:28:34+01:00",
       "status": "ok",
       "http_status": 200,
       "title": "Selezione per Strumentisti | Accademia Nazionale di Santa Cecilia",
