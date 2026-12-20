@@ -41,7 +41,7 @@
   <link rel="icon" href="assets/loggia.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
   <link rel="stylesheet" href="styles.css?v=ux20">
-  <link rel="stylesheet" href="taste-home.css?v=1.4">
+  <link rel="stylesheet" href="taste-home.css?v=1.5">
   <link rel="preload" as="font" type="font/woff2" href="assets/operalab-sc.woff2" crossorigin>
   <link rel="preload" href="assets/teatro.webp" as="image">
   <title>OperaLab.｜欧洲声乐机会、音乐学院招生与曲目资料</title>
@@ -50,7 +50,7 @@
 
 
 <link rel="stylesheet" href="assets/site-system.css?v=edition2">
-<script src="edition.js?v=4" defer></script>
+<script src="edition.js?v=5" defer></script>
 </head>
 <body class="taste-home">
   <header class="topbar nav">
@@ -82,9 +82,9 @@
     <div class="measure cover">
       <h1 id="home-title">意大利声乐机会</h1>
       <p id="issueSummary" aria-live="polite">试镜、比赛和大师班</p>
-      <form class="quick-find" id="boardSearch" role="search" aria-label="搜索本期机会">
+      <form class="quick-find" id="boardSearch" role="search" aria-label="搜索机会和院校">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5.3 5.3"/></svg>
-        <input id="query" type="search" aria-label="搜索机会" placeholder="搜索比赛、导师、声部或城市" autocomplete="off" enterkeyhint="search">
+        <input id="query" type="search" aria-label="搜索机会和院校" placeholder="搜索试镜、声部、城市或院校" autocomplete="off" enterkeyhint="search">
         <button type="submit" aria-label="查看搜索结果"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 11h20m-7-7 7 7-7 7"/></svg></button>
       </form>
     </div>
@@ -102,7 +102,8 @@
       <p class="quiet" id="diaryStatus" hidden>部分项目没能加载，请稍后刷新。</p>
       <div id="nextList" aria-live="polite"><p class="quiet">正在加载…</p></div>
       <div id="otherDays" hidden></div>
-      <p class="quiet" id="agendaNote" data-moment="word-highlight">左侧为报名截止日，均为意大利当地时间。</p>
+      <p class="quiet" id="agendaNote" role="note" data-moment="word-highlight">左侧为报名截止日，均为意大利当地时间。</p>
+      <section id="directoryHits" aria-label="院校目录匹配结果" hidden></section>
     </section>
     <section id="calendar" class="almanac" aria-labelledby="calendarTitle">
       <div class="spread-title"><h2 id="calendarTitle" tabindex="-1">报名日历</h2><button class="plain" id="thisMonth" type="button">回到本月</button></div>
@@ -279,7 +280,7 @@
   <script src="subscribe.js?v=1" defer></script>
   <script src="social-submit.js?v=1" defer></script>
   <script src="deadline-calendar.js?v=2" defer></script>
-  <script src="app.js?v=edition4" defer></script>
+  <script src="app.js?v=edition5" defer></script>
 
   <script src="structured-data.js?v=1" defer></script>
   <script type="module" src="assets/moments/moments.js"></script>

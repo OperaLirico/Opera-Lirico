@@ -15,6 +15,55 @@ window.Opera = (() => {
     young_artist:'培训',academy:'培训',master:'大师班',conservatory_admission:'招生'};
   const canon = val=>String(val||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
   const translated = place=>Object.entries(cities).filter(([city])=>canon(place).includes(canon(city))).map(([,name])=>name).join(' ');
+  // Keep directory matches separate from applications and their calendar.
+  const places = {
+    ...cities, Rome:'罗马', Milan:'米兰', Bologna:'博洛尼亚', Venezia:'威尼斯', Napoli:'那不勒斯',
+    Florence:'佛罗伦萨', Venice:'威尼斯', Turin:'都灵', Genoa:'热那亚', Naples:'那不勒斯',
+    Paris:'巴黎', Lyon:'里昂', Berlin:'柏林', Wien:'维也纳', Vienna:'维也纳', Salzburg:'萨尔茨堡',
+    München:'慕尼黑', Munich:'慕尼黑', Leipzig:'莱比锡', Köln:'科隆', London:'伦敦',
+    Madrid:'马德里', Barcelona:'巴塞罗那', Amsterdam:'阿姆斯特丹', Brussels:'布鲁塞尔',
+    Dublin:'都柏林', Prague:'布拉格', Copenhagen:'哥本哈根', Helsinki:'赫尔辛基', Zürich:'苏黎世'
+  };
+  const names = new Map(Object.entries(places).map(([key,name])=>[canon(key),name]));
+  function cityNames(city) {
+    const name=names.get(canon(city))||city;
+    return [name,...Object.keys(places).filter(key=>places[key]===name)].join(' ');
+  }
+  const synonyms = {
+    soprano:'女高音', mezzosoprano:'女中音', contralto:'女低音', countertenor:'假声男高音',
+    tenor:'男高音', tenore:'男高音', baritono:'男中音', baritone:'男中音', bass:'男低音', basso:'男低音',
+    auditions:'试镜', audizioni:'试镜', audizione:'试镜', casting:'试镜', audition:'试镜',
+    competition:'比赛', concorso:'比赛', masterclass:'大师班', masterclasses:'大师班', choir:'合唱团'
+  };
+  function termsFor(query) {
+    return canon(auditionText(query)).replace(/(德国|法国|英国|奥地利|意大利|西班牙|荷兰|瑞士|俄罗斯)(?=[一-龥])/g,'$1 ').replace(/\bmezzo[ -]soprano\b/g,'mezzosoprano')
+      .replace(/(大师班|女高音|女中音|女低音|假声男高音|男高音|男中音|男低音|比赛|试镜|合唱团|院校|音乐学院|招生|免费)/g,' $1 ')
+      .split(/\s+/).filter(Boolean).map(t=>Object.hasOwn(synonyms,t)?synonyms[t]:t);
+  }
+  function matchesTerms(entry,terms){
+    return terms.every(t=>{
+      if(t==='免费')return entry.feeEur===0||/免费/.test(entry.feeLabel||'');
+      if(['女高音','女中音','女低音','男高音','男中音','男低音','假声男高音'].includes(t)&&entry.voices?.length)
+        return entry.voices.includes(t)||entry.voiceTypes?.includes('all_voices');
+      return entry.search.includes(t);
+    });
+  }
+  let directory=[];
+  function setDirectory(items){
+    directory=items;
+    if($('#query')?.value)diary();
+  }
+  function showDirectory(terms){
+    const target=$('#directoryHits');
+    if(!target)return 0;
+    const results=terms.length&&!group?directory.filter(r=>matchesTerms(r,terms)):[];
+    target.hidden=!results.length;
+    const link=r=>'<a href="'+esc(r.path)+'"><span>'+esc(r.label)+'</span><strong>'+esc(r.title)+'</strong></a>';
+    target.innerHTML=results.length?'<h3>院校目录 · '+results.length+'</h3><p>院校资料，招生时间请看各校简章。</p>'+
+      results.slice(0,3).map(link).join('')+(results.length>3?'<details><summary>另有 '+(results.length-3)+' 条院校资料</summary>'+
+      results.slice(3).map(link).join('')+'</details>':''):'';
+    return results.length;
+  }
   const marker = '<svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5.5 4a1.5 1.5 0 0 1 1.5-1.5h10A1.5 1.5 0 0 1 18.5 4v17L12 16.8 5.5 21Z"/></svg>';
   let memory = false, saved = read(), noticeTimer;
   function read() {
@@ -168,7 +217,7 @@ window.Opera = (() => {
   function add(record) {
     const group=record.kind==='歌剧院培训'?'培训':categories[record.type]||record.kind;
     const session=sessionOf(record);
-    const search=canon([record.title,record.originalTitle,record.teacher,record.place,translated(record.place),record.summary,record.source,record.voices?.join(" "),record.kind,group,session,record.repertoire,['opera_role','choir'].includes(record.type)?'试镜 audition audizione casting':''].join(' '));
+    const search=canon([record.title,record.originalTitle,record.teacher,record.place,translated(record.place),cityNames(record.place),record.summary,record.source,record.voices?.join(" "),record.kind,group,session,record.repertoire,['opera_role','choir'].includes(record.type)?'试镜 audition audizione casting':''].join(' '));
     catalog.set(record.id,{...record,group,session,search,url:safeLink(record.url)});
     return record.id;
   }
@@ -233,7 +282,9 @@ window.Opera = (() => {
       tabs.innerHTML=groups.map(g=>'<button type="button" data-group="'+esc(g)+'">'+esc(g||'全部')+'</button>').join('');
     }
     for(const button of tabs.children)button.setAttribute('aria-pressed',String(group===button.dataset.group));
-    const matches=all.filter(e=>(!group||group===e.group)&&query.split(/\s+/).every(t=>e.search.includes(t)));
+    const terms=termsFor(query);
+    const matches=all.filter(e=>(!group||group===e.group)&&matchesTerms(e,terms));
+    const schools=showDirectory(terms);
     const entries = matches.filter(ready);
     const summary=$('#filterSummary');
     if(selected&&!entries.some(e=>day(e.deadline)===selected))selected='';
@@ -244,9 +295,18 @@ window.Opera = (() => {
     if(issue)issue.hidden=!!filterDay;
     summary.hidden=!query&&!group&&!filterDay;
     const shown=filterDay?dailyEntries:matches;
-    summary.textContent=[filterDay?dayHeading(selected):'',query?'“'+$('#query').value.trim()+'”':'',group,shown.length+' 项'].filter(Boolean).join(' · ');
+    summary.textContent=[filterDay?dayHeading(selected):'',query?'“'+$('#query').value.trim()+'”':'',group,shown.length+' 项机会',schools?schools+' 条院校资料':''].filter(Boolean).join(' · ');
     renderDay(dailyEntries);
     const toggle = $('#showMore');
+    if(schools&&shown.length){
+      const jump=document.createElement('button');
+      jump.type='button';jump.className='plain';jump.textContent='看院校 ↓';
+      jump.onclick=()=>{
+        const section=$('#directoryHits');
+        section.tabIndex=-1;section.focus({preventScroll:true});section.scrollIntoView({block:'start'});
+      };
+      summary.append(' ',jump);
+    }
     toggle.hidden = !filterDay && matches.length <= 5 && !query && !group;
     toggle.textContent = filterDay ? '返回列表' : query||group?'清除筛选':more ? '收起' : '查看全部';
     $('#nextTitle').textContent = filterDay ? '当日截止' : query?'搜索结果':group||more?'近期报名':'近期截止';
@@ -268,7 +328,8 @@ window.Opera = (() => {
         '<div class="row-facts">'+metadata+(e.deadlineConflict?'<strong>简章中的截止日期不一致</strong>':e.warning?'<strong>请看简章说明</strong>':'')+'</div></div></a>'+saveButton(e.id,true)+'</div>';
     };
     $('#nextList').innerHTML = shown.length ? shown.slice(0,filterDay||more||query||group ? undefined : 5).map(row).join(''):
-      '<p class="quiet">没有找到符合条件的项目。<button class="plain" id="clearBoard" type="button">清除筛选</button></p>';
+      schools?'':'<p class="quiet">没有找到符合条件的项目。<button class="plain" id="clearBoard" type="button">清除筛选</button></p>';
+    $('#agendaNote').hidden=!shown.length;
     $('#clearBoard')?.addEventListener('click',resetBoard);
     const [year,num] = month.split('-').map(Number);
     const other=filterDay?entries.filter(e=>day(e.deadline).startsWith(month)&&day(e.deadline)!==selected):[];
@@ -413,5 +474,5 @@ window.Opera = (() => {
   window.addEventListener('storage',e=>{if(!memory&&(e.key===key||!e.key)){saved=read();sync();renderPlans();}});
   window.addEventListener('pageshow',()=>{if(!memory)saved=read();sync();renderPlans();});
   sync();
-  return {trusted,validDate,auditionText,add,course,courseDates,saveButton,day,upcoming,label,diary,renderPlans,safeLink,get,catalog,importBookmarks,translated};
+  return {setDirectory,termsFor,cityNames,canon,trusted,validDate,auditionText,add,course,courseDates,saveButton,day,upcoming,label,diary,renderPlans,safeLink,get,catalog,importBookmarks,translated};
 })();

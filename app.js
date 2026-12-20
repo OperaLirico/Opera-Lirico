@@ -477,6 +477,17 @@ function route(){
   }
   openPanel(name,{scroll:!encoded});
   if(!encoded)return;
+  if(name==='conservatori'&&encoded.startsWith('europe:')){
+    const item=europeInstitutions.find(x=>'europe:'+x.id===encoded);
+    if(!item)return;
+    europeQuery='';europeCountry='all';
+    $('#europeSearchInput').value='';
+    $('#europeCountryFilter').value='all';
+    renderEuropeInstitutions();
+    const card=document.getElementById('record-'+encoded);
+    if(card){card.closest('details').open=true;focusSection(card);}
+    return;
+  }
   if(!callsReady)return;
   let id;
   try{id=decodeURIComponent(encoded);}catch{id='';}
@@ -870,7 +881,7 @@ function filterInstitutionRecords(records,query,dateOnly,levelFilter='all',audie
   const q=normalizeSearch(query);
   return records.filter(c=>{
     const zh=c.zh||{};
-    const searchable=[c.city,c.school,schoolState(c),...visibleCurrentLines(c.deadline_lines),...visibleCurrentLines(c.exam_dates),...visibleCurrentLines(c.requirements),...visibleCurrentLines(c.fallback_lines),...visibleCurrentLines(zh.d),...visibleCurrentLines(zh.x),...visibleCurrentLines(zh.r),...visibleCurrentLines(Array.isArray(zh.notes)?zh.notes:[zh.notes||''])].filter(Boolean).join(' ');
+    const searchable=[c.city,Opera.cityNames(c.city),c.school,schoolState(c),...visibleCurrentLines(c.deadline_lines),...visibleCurrentLines(c.exam_dates),...visibleCurrentLines(c.requirements),...visibleCurrentLines(c.fallback_lines),...visibleCurrentLines(zh.d),...visibleCurrentLines(zh.x),...visibleCurrentLines(zh.r),...visibleCurrentLines(Array.isArray(zh.notes)?zh.notes:[zh.notes||''])].filter(Boolean).join(' ');
     if(q&&!normalizeSearch(searchable).includes(q))return false;
     const sourceText=normalizeSearch(searchable);
     const levelMatch=levelFilter==='all'||
@@ -1037,6 +1048,7 @@ async function loadConservatori(){
     Opera.add({id:'school:'+c.number,title:c.city+' · '+c.school,url:c.url,kind:academy?'歌剧院培训':'院校招生',
       path:'#'+(academy?'opera-academies':'conservatori')+'/school:'+c.number,state:c.manual_status==='closed'?'closed':''});
   }
+  indexDirectory();
   callsReady=true;
   renderCalls();
   renderConservatori();
@@ -1051,19 +1063,42 @@ const europeCountryNames={
   Armenia:"亚美尼亚",Austria:"奥地利",Belarus:"白俄罗斯",Belgium:"比利时",
   "Bosnia and Herzegovina":"波黑",Bulgaria:"保加利亚",Croatia:"克罗地亚",Cyprus:"塞浦路斯",
   "Czech Republic":"捷克",Denmark:"丹麦",Estonia:"爱沙尼亚",Finland:"芬兰",France:"法国",
-  Georgia:"格鲁吉亚",Germany:"德国",Greece:"希腊",Hungary:"匈牙利",Iceland:"冰岛",Ireland:"爱尔兰"
+  Georgia:"格鲁吉亚",Germany:"德国",Greece:"希腊",Hungary:"匈牙利",Iceland:"冰岛",Ireland:"爱尔兰",
+  Italy:"意大利",Latvia:"拉脱维亚",Lithuania:"立陶宛",Luxembourg:"卢森堡","Moldova, Republic of":"摩尔多瓦",
+  Montenegro:"黑山",Netherlands:"荷兰",Norway:"挪威",Poland:"波兰",Portugal:"葡萄牙",Romania:"罗马尼亚",
+  "Russian Federation":"俄罗斯",Serbia:"塞尔维亚",Slovakia:"斯洛伐克",Slovenia:"斯洛文尼亚",Spain:"西班牙",
+  Sweden:"瑞典",Switzerland:"瑞士",Turkey:"土耳其",Ukraine:"乌克兰","United Kingdom":"英国"
 };
 function safeExternalUrl(value){
   try{const url=new URL(String(value||""));return ["https:","http:"].includes(url.protocol)?url.href:"";}catch{return "";}
 }
+function europeSearchText(item){
+  return Opera.canon([item.institution,item.city,Opera.cityNames(item.city),item.country,
+    europeCountryNames[item.country],'院校','音乐学院'].join(' '));
+}
+function indexDirectory(){
+  const local=conservatoriData.map(c=>({
+    label:c.number>=300?'意大利 · 剧院培训':'意大利 · 招生简章',
+    title:c.city+' · '+c.school,
+    path:'#'+(c.number>=300?'opera-academies':'conservatori')+'/school:'+c.number,
+    search:Opera.canon(['意大利 Italia Italy 院校',c.number>=300?'剧院培训':'音乐学院 招生',
+      c.city,Opera.cityNames(c.city),c.school].join(' '))
+  }));
+  const members=europeInstitutions.map(item=>({
+    label:[europeCountryNames[item.country]||item.country,item.city,'AEC 档案'].filter(Boolean).join(' · '),
+    title:item.institution,path:'#conservatori/europe:'+item.id,search:europeSearchText(item)
+  }));
+  Opera.setDirectory([...local,...members]);
+}
 function renderEuropeInstitutions(){
   const target=$("#europeInstitutions");
   if(!target)return;
-  const query=normalizeSearch(europeQuery);
+  const query=Opera.canon(europeQuery);
+  const terms=Opera.termsFor(query);
   const filtered=europeInstitutions.filter(item=>{
     const countryMatch=europeCountry==="all"||item.country===europeCountry;
-    const haystack=normalizeSearch([item.institution,item.city,item.country].join(" "));
-    return countryMatch&&(!query||haystack.includes(query));
+    const haystack=europeSearchText(item);
+    return countryMatch&&terms.every(t=>haystack.includes(t));
   }).sort((a,b)=>String(a.country).localeCompare(String(b.country))||String(a.institution).localeCompare(String(b.institution)));
   const count=$("#europeCount");
   if(count)count.textContent=filtered.length+" / "+europeInstitutions.length+" 所候选院校";
@@ -1077,9 +1112,9 @@ function renderEuropeInstitutions(){
     const cards=items.map(item=>{
       const website=safeExternalUrl(item.official_website);
       const profile=safeExternalUrl(item.aec_profile_url);
-      const membership=item.aec_membership==="active_members"?"AEC 正式成员":"AEC 副成员";
+      const membership=item.aec_membership==="active_members"?"AEC 正式成员":item.aec_membership==="associate_members"?"AEC 副成员":"AEC 成员";
       const status=item.official_website?"目录已列出官网":item.profile_fetch_status==="no_official_website_listed"?"AEC 档案未列官网":item.profile_fetch_status==="fetch_error"?"AEC 档案读取失败":"AEC 档案待读取";
-      return '<article class="europe-institution-card">'+
+      return '<article id="record-europe:'+esc(item.id)+'" class="europe-institution-card">'+
         '<div class="europe-institution-meta"><span>'+esc(membership)+'</span><span>'+esc(status)+'</span></div>'+
         '<h4>'+esc(item.institution||"未命名机构")+'</h4>'+
         '<p>'+esc(europeCountryNames[item.country]||item.country)+(item.city?" · "+esc(item.city):"")+'</p>'+
@@ -1104,7 +1139,9 @@ async function loadEuropeInstitutions(){
     const websites=europeInstitutions.filter(item=>safeExternalUrl(item.official_website)).length;
     const webCount=$("#europeWebCount");
     if(webCount)webCount.textContent=websites+" 所已从 AEC 档案找到官网入口";
-    renderEuropeInstitutions();
+    indexDirectory();
+    if(location.hash.startsWith('#conservatori/europe:'))route();
+    else renderEuropeInstitutions();
   }catch(error){
     if(target)target.innerHTML='<div class="empty">欧洲院校目录暂时无法载入，请稍后刷新。</div>';
     const count=$("#europeCount");if(count)count.textContent="目录暂不可用";

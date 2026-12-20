@@ -53,5 +53,32 @@ class EuropeInstitutionDiscoveryTests(unittest.TestCase):
         self.assertNotIn("United States", EUROPEAN_COUNTRIES)
 
 
+class EuropePaginationTests(unittest.TestCase):
+    def test_follow_past_old_limit_and_non_european_page(self):
+        import discover_europe_institutions as aec
+        from unittest.mock import patch
+
+        def directory(url):
+            n = 1 if url == aec.BASE else int(url.rsplit("-", 1)[-1])
+            country = "Canada" if n == 5 else "France"
+            link = f'<a href="{aec.BASE}/page-{n+1}">Next</a>' if n < 13 else ""
+            return (f'<h2>{country}</h2><a href="/member/a{n}">Example</a>' + link).encode()
+
+        with patch.object(aec, "load_existing", return_value={}), patch.object(aec, "fetch", directory), \
+             patch.object(aec, "MAX_PROFILE_FETCHES", 0), patch.object(aec.time, "sleep"):
+            report = aec.discover()
+        self.assertEqual(report["pages_scanned"], 13)
+        self.assertEqual(report["total_institutions"], 12)
+        self.assertEqual(report["pagination_status"], "complete")
+        self.assertTrue(all(x["admissions_status"] == "not_checked" for x in report["items"]))
+
+    def test_skip_external_member_and_unlabelled_links(self):
+        import discover_europe_institutions as aec
+        page = b'<h2>Italy</h2><a href="https://elsewhere.org/member/bad">Fake</a>'
+        self.assertEqual(member_cards(page, aec.BASE), [])
+        self.assertIsNone(official_website(b'<a href="https://tickets.example/">Tickets</a>', aec.BASE))
+        self.assertIsNone(official_website(b'<p>Website <a href="https://facebook.com/x">FB</a></p>', aec.BASE))
+
+
 if __name__ == "__main__":
     unittest.main()

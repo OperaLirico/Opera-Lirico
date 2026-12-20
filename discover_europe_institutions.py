@@ -22,7 +22,7 @@ from lxml import html
 BASE = "https://aec-music.eu/members/our-members"
 OUT = Path(__file__).resolve().parent / "data" / "europe_institutions.json"
 USER_AGENT = "OperaLab-Europe-Discovery/1.0 (public institutional research)"
-MAX_PAGES = 12
+MAX_PAGES = 48  # safety ceiling, not a target page count
 MAX_PROFILE_FETCHES = 50
 REQUEST_TIMEOUT = 25
 PAUSE_SECONDS = 0.25
@@ -55,6 +55,10 @@ def text_content(node) -> str:
     return re.sub(r"\s+", " ", " ".join(node.itertext())).strip()
 
 
+def member_url(url: str) -> bool:
+    return bool(re.fullmatch(r"https://aec-music[.]eu/member/[a-zA-Z0-9_%.-]+/?", url))
+
+
 def member_cards(document: bytes, page_url: str) -> list[dict]:
     """Extract member profile links and their nearest country/status context."""
     root = html.fromstring(document)
@@ -62,7 +66,7 @@ def member_cards(document: bytes, page_url: str) -> list[dict]:
     seen: set[str] = set()
     for anchor in root.xpath("//a[contains(@href, '/member/')]"):
         href = urljoin(page_url, anchor.get("href", ""))
-        if not href or href in seen:
+        if not member_url(href) or href in seen:
             continue
         name = text_content(anchor)
         if not name or name.lower() in {"view member", "member details"}:
@@ -105,28 +109,21 @@ def member_cards(document: bytes, page_url: str) -> list[dict]:
 def official_website(profile_document: bytes, profile_url: str) -> str | None:
     """Prefer the explicitly labelled Website field on the AEC profile."""
     root = html.fromstring(profile_document)
-    for node in root.xpath("//li | //tr | //p | //div"):
-        label = text_content(node).lower()
-        if "website" not in label or len(label) > 700:
-            continue
-        for href in node.xpath(".//a/@href"):
-            absolute = urljoin(profile_url, href)
-            host = (urlparse(absolute).hostname or "").lower()
-            if absolute.startswith("http") and host and not host.endswith("aec-music.eu"):
-                return absolute
-
-    # Fallback: profile text sometimes embeds the institution's domain as a link.
     excluded = ("aec-music.eu", "facebook.com", "instagram.com", "youtube.com",
-                "linkedin.com", "x.com", "twitter.com", "mailto:")
-    candidates = []
-    for anchor in root.xpath("//a[@href]"):
-        href = urljoin(profile_url, anchor.get("href", ""))
-        host = (urlparse(href).hostname or "").lower()
-        if not host or any(term in host for term in excluded):
+                "linkedin.com", "x.com", "twitter.com")
+    for node in root.xpath("//li | //tr | //p | //div"):
+        if not re.match(r"^website\b", text_content(node), re.I):
             continue
-        if href.startswith("http"):
-            candidates.append(href)
-    return candidates[0] if candidates else None
+        links = node.xpath(".//a/@href")
+        if len(links) != 1:
+            continue
+        url = urljoin(profile_url, links[0])
+        parsed = urlparse(url)
+        host = (parsed.hostname or "").rstrip(".")
+        if (parsed.scheme in ("https", "http") and host and not parsed.username
+                and not any(host == domain or host.endswith("." + domain) for domain in excluded)):
+            return url
+    return None
 
 
 def load_existing() -> dict[str, dict]:
@@ -142,22 +139,32 @@ def load_existing() -> dict[str, dict]:
 def discover() -> dict:
     existing = load_existing()
     discovered: dict[str, dict] = {}
-    page_urls = [BASE] + [f"{BASE}/page-{number}" for number in range(2, MAX_PAGES + 1)]
     pages_read = 0
-    for page_url in page_urls:
+    status = "limit"
+    page_url = BASE
+    for number in range(1, MAX_PAGES + 1):
         try:
             document = fetch(page_url)
+            cards = member_cards(document, page_url)
+            links = {urljoin(page_url, href) for href in html.fromstring(document).xpath("//a/@href")}
+            if not any(member_url(link) for link in links):
+                raise ValueError("Missing AEC member links")
         except Exception as exc:
             if pages_read == 0:
                 raise RuntimeError(f"AEC directory could not be fetched: {exc}") from exc
             print(f"Stopping pagination at {page_url}: {type(exc).__name__}")
-            break
-        cards = member_cards(document, page_url)
-        if not cards:
+            status = "interrupted"
             break
         pages_read += 1
         for item in cards:
             discovered.setdefault(item["id"], item)
+        # An entire page may be outside the European pilot. Follow only the
+        # exact next AEC URL, never arbitrary links supplied by the page.
+        page_url = f"{BASE}/page-{number + 1}"
+        if page_url not in links:
+            status = "complete"
+            break
+        time.sleep(PAUSE_SECONDS)
 
     if not discovered and not existing:
         raise RuntimeError("AEC directory returned no European member records")
@@ -179,10 +186,11 @@ def discover() -> dict:
 
     retryable = [
         key for key, item in merged.items()
-        if item.get("country") in EUROPEAN_COUNTRIES
+        if member_url(item.get("aec_profile_url") or "") and item.get("country") in EUROPEAN_COUNTRIES
         and item.get("profile_fetch_status") not in {"ok", "no_official_website_listed"}
     ]
     # Process new institutions first, then retry transient profile fetch failures.
+    retryable.sort(key=lambda key: merged[key].get("profile_last_attempt_at", ""))
     batch = list(dict.fromkeys(new_ids + retryable))[:MAX_PROFILE_FETCHES]
     checked_at = datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
     for key in batch:
@@ -190,6 +198,8 @@ def discover() -> dict:
         try:
             profile = fetch(item["aec_profile_url"])
             website = official_website(profile, item["aec_profile_url"])
+            item.pop("profile_error", None)
+            item.pop("profile_last_attempt_at", None)
             item["official_website"] = website
             item["profile_fetch_status"] = "ok" if website else "no_official_website_listed"
             item["profile_checked_at"] = checked_at
@@ -219,6 +229,7 @@ def discover() -> dict:
         "discovery_method": "AEC official member directory; European-country allow-list",
         "source_url": AEC_DIRECTORY_SOURCE,
         "pages_scanned": pages_read,
+        "pagination_status": status,
         "profile_fetches_this_run": len(batch),
         "total_institutions": len(items),
         "countries": sorted({x["country"] for x in items if x.get("country")}),
@@ -236,7 +247,7 @@ def main() -> int:
         statuses[status] = statuses.get(status, 0) + 1
     print(
         f"Europe discovery: {payload['total_institutions']} institutions, "
-        f"{len(payload['countries'])} countries, {payload['pages_scanned']} AEC pages; "
+        f"{len(payload['countries'])} countries, {payload['pages_scanned']} AEC pages ({payload['pagination_status']}); "
         f"profile fetches this run: {payload['profile_fetches_this_run']}; "
         f"profile statuses: {statuses}"
     )

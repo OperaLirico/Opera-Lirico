@@ -277,3 +277,18 @@ html body .quick-find input:focus-visible{outline:0!important}
 #tipForm button{margin:12px 0 0;background:var(--brand);color:white;padding:10px 24px;min-height:44px}
 #tipForm button:disabled{opacity:.6}
 #tipForm #tipResult:not(:empty){margin:12px 0 0;color:var(--brand)}
+
+#directoryHits{margin-top:24px;padding-top:16px;border-top:1px solid var(--ink);overflow-wrap:anywhere}
+#directoryHits h3{font:700 1.25rem/1.45 var(--serif)}
+#directoryHits p,#directoryHits span{font-size:.9rem;color:var(--ink-soft);line-height:1.55}
+#directoryHits a{display:grid;gap:4px;padding-block:14px;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+#directoryHits strong{font:700 1.1rem/1.4 var(--serif)}
+#directoryHits summary{padding:14px 0;cursor:pointer;color:var(--brand)}
+#directoryHits a:hover strong,#directoryHits a:focus-visible strong{text-decoration:underline;text-underline-offset:4px}
+#directoryHits a:focus-visible,.europe-institution-card:focus{outline:2px solid var(--brand);outline-offset:-2px}
+@media(max-width:660px){
+ #board .spread-title{flex-wrap:wrap}
+ #filterSummary{overflow-wrap:anywhere}
+ #agendaTabs button{min-width:32px}
+ #front #directoryHits strong{font-size:1.04rem}
+}
