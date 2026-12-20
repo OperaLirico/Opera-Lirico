@@ -20,7 +20,6 @@ on:
       - "data/sources_extra.json"
       - "data/source_fetch_policies.json"
       - "data/conservatori_extra.json"
-      - "data/europe_institutions.json"
       # Italy-wide discovery engine and its review queues are backend-only.
       - "discover_italian_vocal_web.py"
       - "build_italy_discovery_coverage.py"

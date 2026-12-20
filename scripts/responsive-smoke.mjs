@@ -1,5 +1,6 @@
 import { chromium } from "playwright";
 import fs from "node:fs";
+import axe from "axe-core";
 
 const base = (process.argv[2] || "http://127.0.0.1:4173").replace(/\/$/, "");
 const pages = [
@@ -140,6 +141,38 @@ for (const path of pages) {
           }
           await day.click();
           if (await page.locator("#dayDetails").isVisible()) failures.push("Calendar selection did not clear");
+        }
+        if ([1440,390,320].includes(viewport.width)) {
+          await page.addScriptTag({content:axe.source});
+          const checkAccessibility = async state => {
+            const violations = await page.evaluate(async () => {
+              const result = await window.axe.run(document, {
+                runOnly: {type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}
+              });
+              return result.violations.map(v=>[v.id,v.impact,v.nodes.map(n=>n.target)]);
+            });
+            for (const [rule,impact,nodes] of violations) {
+              failures.push(state+" ["+viewport.width+"] "+impact+" "+rule+" "+JSON.stringify(nodes.slice(0,4)));
+            }
+          };
+          await checkAccessibility("agenda");
+          await page.waitForSelector("#europeInstitutions .europe-institution-card",{state:"attached"});
+          await page.fill("#query","德国慕尼黑");
+          const first=page.locator("#directoryHits a").first();
+          await first.waitFor();
+          if (!/München/i.test(await first.innerText())) failures.push("Missing bilingual Munich result");
+          if (await page.locator("#dates [data-day]").count()) failures.push("School leaked into calendar");
+          await page.locator("#query").press("Enter");
+          await checkAccessibility("directory search");
+          if (await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)) {
+            failures.push("Directory results overflow at "+viewport.width);
+          }
+          await page.screenshot({path:"artifacts/search-"+viewport.width+".png",animations:"disabled"});
+          const id=(await first.getAttribute("href")).split("/")[1];
+          await first.click();
+          await page.waitForFunction(id=>document.activeElement?.id==="record-"+id,id);
+          await page.fill("#europeSearchInput","Munchen");
+          if (!await page.locator(".europe-institution-card:visible").count()) failures.push("Missing unaccented match");
         }
       }
     } catch (error) {
@@ -365,7 +398,11 @@ await interactionCheck(
       { timeout: 12000 }
     );
     const total = await page.locator("#europeInstitutions .europe-institution-card").count();
-    if (total !== 105) return false;
+    const resp = await page.request.get(base+"/data/europe_institutions.json");
+    const directory = await resp.json();
+    const ids = new Set(directory.items.map(item => item.id));
+    if (total !== directory.total_institutions || total !== directory.items.length || ids.size !== total ||
+        !directory.countries.includes("United Kingdom") || !directory.countries.includes("Italy")) return false;
     await page.locator("#europeCountryFilter").selectOption("Germany");
     await page.waitForFunction(
       () => document.querySelectorAll("#europeInstitutions .europe-country-group").length === 1,
