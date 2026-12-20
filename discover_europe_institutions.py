@@ -117,10 +117,19 @@ def official_website(profile_document: bytes, profile_url: str) -> str | None:
         links = node.xpath(".//a/@href")
         if len(links) != 1:
             continue
-        url = urljoin(profile_url, links[0])
-        parsed = urlparse(url)
-        host = (parsed.hostname or "").rstrip(".")
-        if (parsed.scheme in ("https", "http") and host and not parsed.username
+        # AEC sometimes puts several addresses, separated by whitespace or
+        # semicolons, in one href. Keep only the first explicit web URL.
+        first = re.split(r"\s+", links[0].strip(), maxsplit=1)[0].rstrip(";")
+        try:
+            url = urljoin(profile_url, first)
+            parsed = urlparse(url)
+            host = (parsed.hostname or "").rstrip(".")
+            valid_host = re.fullmatch(r"(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?[.])+[a-z]{2,63}", host)
+            if parsed.port not in (None, 80, 443):
+                continue
+        except ValueError:
+            continue
+        if (parsed.scheme in ("https", "http") and valid_host and parsed.username is None
                 and not any(host == domain or host.endswith("." + domain) for domain in excluded)):
             return url
     return None
