@@ -39,6 +39,19 @@ class EuropeInstitutionDiscoveryTests(unittest.TestCase):
             "https://www.mdw.ac.at/",
         )
 
+    def test_profile_uses_first_explicit_address_and_excludes_invalid_hosts(self):
+        for raw, expected in (
+            ("http://www.csmsev.es; www.example.es", "http://www.csmsev.es"),
+            (" https://school.example/   and our campus: https://other.example/", "https://school.example/"),
+            ("https://rome.example; ", "https://rome.example"),
+            ("https://example.org/programme?q=opera", "https://example.org/programme?q=opera"),
+            ("https://127.0.0.1", None), ("https://user:pass@fake.example", None),
+            ("https://bad;name.example", None), ("javascript:void(0)", None),
+        ):
+            with self.subTest(raw=raw):
+                page = f'<li><span>Website</span><a href="{raw}">Link</a></li>'
+                self.assertEqual(official_website(page.encode(), "https://aec-music.eu/member/test"), expected)
+
     def test_profile_without_official_site_is_not_given_a_fabricated_url(self):
         page = b"""<html><body><p>Member details</p>
           <a href="https://facebook.com/example">Facebook</a>

@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-20T13:41:28+00:00",
+  "generated_at": "2026-12-20T14:48:05+01:00",
   "scope": "Europe",
   "discovery_method": "AEC official member directory; European-country allow-list",
   "source_url": "https://aec-music.eu/members/our-members",
   "pages_scanned": 31,
   "pagination_status": "complete",
-  "profile_fetches_this_run": 50,
+  "profile_fetches_this_run": 4,
   "total_institutions": 263,
   "countries": [
     "Armenia",
@@ -198,9 +198,9 @@
       "aec_membership": "associate_members",
       "aec_profile_url": "https://aec-music.eu/member/jam-music-lab-private-university-vienna",
       "directory_source": "https://aec-music.eu/members/our-members",
-      "official_website": "https://www.jammusiclab.com/       and our conservatory:  https://www.amp-vienna.com/",
+      "official_website": "https://www.jammusiclab.com/",
       "profile_fetch_status": "ok",
-      "profile_checked_at": "2026-11-23T16:08:06+00:00",
+      "profile_checked_at": "2026-12-20T14:48:05+01:00",
       "website_host": "www.jammusiclab.com",
       "institution_type": "higher_music_education",
       "vocal_program_status": "not_checked",
@@ -1765,10 +1765,10 @@
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
       "coverage_note": null,
-      "official_website": "http://www.musikhochschule-muenchen.de ",
+      "official_website": "http://www.musikhochschule-muenchen.de",
       "profile_fetch_status": "ok",
-      "profile_checked_at": "2026-11-30T08:09:22+00:00",
-      "website_host": "www.musikhochschule-muenchen.de "
+      "profile_checked_at": "2026-12-20T14:48:05+01:00",
+      "website_host": "www.musikhochschule-muenchen.de"
     },
     {
       "id": "musikhochschule-munster",
@@ -2798,10 +2798,10 @@
       "aec_membership": "active_members",
       "aec_profile_url": "https://aec-music.eu/member/conservatorio-di-musica-santa-cecilia-rome",
       "directory_source": "https://aec-music.eu/members/our-members",
-      "official_website": "http://www.conservatoriosantacecilia.it; ",
+      "official_website": "http://www.conservatoriosantacecilia.it",
       "profile_fetch_status": "ok",
-      "profile_checked_at": "2026-12-19T09:26:12+01:00",
-      "website_host": "www.conservatoriosantacecilia.it; ",
+      "profile_checked_at": "2026-12-20T14:48:05+01:00",
+      "website_host": "www.conservatoriosantacecilia.it",
       "institution_type": "higher_music_education",
       "vocal_program_status": "not_checked",
       "admissions_status": "not_checked",
@@ -4164,7 +4164,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.csmbadajoz.es",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.csmbadajoz.es"
     },
     {
       "id": "conservatori-superior-de-musica-del-liceu",
@@ -4180,7 +4184,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.conservatori-liceu.es",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.conservatori-liceu.es"
     },
     {
       "id": "escola-superior-de-musica-de-catalunya-esmuc",
@@ -4196,7 +4204,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.esmuc.cat",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.esmuc.cat"
     },
     {
       "id": "taller-de-musics-escola-superior-destudis-musicals",
@@ -4212,7 +4224,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://tallerdemusics.com/en/superior/",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "tallerdemusics.com"
     },
     {
       "id": "conservatorio-superior-de-musica-salvador-segui",
@@ -4228,7 +4244,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.conservatorisuperiorcastello.com",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.conservatorisuperiorcastello.com"
     },
     {
       "id": "conservatorio-superior-de-musica-da-coruna",
@@ -4244,7 +4264,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.csmcoruna.com",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.csmcoruna.com"
     },
     {
       "id": "musikene-higher-school-of-music-of-the-basque-country",
@@ -4260,7 +4284,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.musikene.net",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.musikene.net"
     },
     {
       "id": "real-conservatorio-superior-de-musica-victoria-eugenia-de-granada",
@@ -4276,7 +4304,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "https://conservatoriosuperiorgranada.com/",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "conservatoriosuperiorgranada.com"
     },
     {
       "id": "centro-superior-katarina-gurska",
@@ -4292,7 +4324,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": null,
+      "profile_fetch_status": "no_official_website_listed",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": null
     },
     {
       "id": "centro-superior-musica-creativa",
@@ -4308,7 +4344,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": null,
+      "profile_fetch_status": "no_official_website_listed",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": null
     },
     {
       "id": "escuela-superior-de-musica-reina-sofia",
@@ -4324,7 +4364,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.escuelasuperiordemusicareinasofia.es/",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.escuelasuperiordemusicareinasofia.es"
     },
     {
       "id": "real-conservatorio-superior-de-musica-de-madrid",
@@ -4340,7 +4384,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.rcsmm.eu/",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.rcsmm.eu"
     },
     {
       "id": "conservatorio-superior-de-musica-manuel-massotti-littel",
@@ -4356,7 +4404,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.csmmurcia.com",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.csmmurcia.com"
     },
     {
       "id": "conservatorio-superior-de-musica-e-martinez-torner",
@@ -4372,7 +4424,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.consmupa.es",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.consmupa.es"
     },
     {
       "id": "conservatorio-superior-de-musica-de-navarra-csmn",
@@ -4388,7 +4444,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://csmn.educacion.navarra.es/",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "csmn.educacion.navarra.es"
     },
     {
       "id": "conservatorio-superior-de-musica-de-castilla-y-leon",
@@ -4404,7 +4464,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.coscyl.com",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.coscyl.com"
     },
     {
       "id": "conservatorio-superior-de-musica-manuel-castillo",
@@ -4420,7 +4484,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.erasmus.csmsev.es",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:48:05+01:00",
+      "website_host": "www.erasmus.csmsev.es"
     },
     {
       "id": "berklee-college-of-music-valencia-campus",
@@ -4436,7 +4504,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://valencia.berklee.edu",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "valencia.berklee.edu"
     },
     {
       "id": "conservatorio-superior-de-musica-joaquin-rodrigo",
@@ -4452,7 +4524,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.csmvalencia.es/",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.csmvalencia.es"
     },
     {
       "id": "conservatorio-superior-de-musica-de-vigo",
@@ -4468,7 +4544,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": null,
+      "profile_fetch_status": "no_official_website_listed",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": null
     },
     {
       "id": "conservatorio-superior-de-musica-de-aragon",
@@ -4484,7 +4564,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "https://csma.es/",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "csma.es"
     },
     {
       "id": "ingesund-school-of-music-karlstad-university",
@@ -4500,7 +4584,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.kau.se/mhi",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.kau.se"
     },
     {
       "id": "academy-of-music-and-drama-university-of-gothenborg",
@@ -4516,7 +4604,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.hsm.gu.se",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.hsm.gu.se"
     },
     {
       "id": "smi-stockholm-university-college-of-music-education",
@@ -4532,7 +4624,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.smi.se/english/index.html",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.smi.se"
     },
     {
       "id": "malmo-academy-of-music",
@@ -4548,7 +4644,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.mhm.lu.se",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.mhm.lu.se"
     },
     {
       "id": "lulea-university-of-technology-school-of-music-in-pitea",
@@ -4564,7 +4664,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.ltu.se",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.ltu.se"
     },
     {
       "id": "royal-college-of-music-in-stockholm",
@@ -4580,7 +4684,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": null,
+      "profile_fetch_status": "no_official_website_listed",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": null
     },
     {
       "id": "university-college-of-opera-part-of-the-stockholm-university-of-the-arts",
@@ -4596,7 +4704,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.uniarts.se",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.uniarts.se"
     },
     {
       "id": "school-of-music-orebro-university",
@@ -4612,7 +4724,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.oru.se/musik",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.oru.se"
     },
     {
       "id": "musik-akademie-basel-hochschule-fur-musik-basel-fhnw",
@@ -4628,7 +4744,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "https://www.fhnw.ch/en/about-fhnw/schools/music",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.fhnw.ch"
     },
     {
       "id": "hkb-hochschule-der-kunste-bern",
@@ -4644,7 +4764,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.hkb.bfh.ch",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.hkb.bfh.ch"
     },
     {
       "id": "haute-ecole-de-musique-de-geneve",
@@ -4660,7 +4784,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.hesge.ch/hem",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.hesge.ch"
     },
     {
       "id": "haute-ecole-de-musique-et-conservatoire-de-lausanne",
@@ -4676,7 +4804,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "https://www.hemu-cl.ch",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.hemu-cl.ch"
     },
     {
       "id": "hochschule-luzern-musik",
@@ -4692,7 +4824,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.hslu.ch/musik",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.hslu.ch"
     },
     {
       "id": "conservatorio-della-svizzera-italiana",
@@ -4708,7 +4844,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "https://www.conservatorio.ch",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.conservatorio.ch"
     },
     {
       "id": "lucerne-festival-academy",
@@ -4724,7 +4864,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": null,
+      "profile_fetch_status": "no_official_website_listed",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": null
     },
     {
       "id": "zurich-university-of-the-arts",
@@ -4740,7 +4884,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "https://www.zhdk.ch/en/degree-programmes/music",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.zhdk.ch"
     },
     {
       "id": "ankara-music-and-fine-arts-university",
@@ -4756,7 +4904,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": null,
+      "profile_fetch_status": "no_official_website_listed",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": null
     },
     {
       "id": "maltepe-university-conservatory",
@@ -4772,7 +4924,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": null,
+      "profile_fetch_status": "no_official_website_listed",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": null
     },
     {
       "id": "mimar-sinan-fine-arts-university-state-conservatory",
@@ -4788,7 +4944,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.msgsu.edu.tr",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.msgsu.edu.tr"
     },
     {
       "id": "dokuz-eylul-university-state-conservatory",
@@ -4804,7 +4964,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.deu.edu.tr/konservatuvar",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.deu.edu.tr"
     },
     {
       "id": "yasar-university-department-of-music",
@@ -4820,7 +4984,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "https://music.yasar.edu.tr/",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "music.yasar.edu.tr"
     },
     {
       "id": "hs-skovoroda-kharkiv-national-pedagogical-university",
@@ -4836,7 +5004,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://hnpu.edu.ua/en",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "hnpu.edu.ua"
     },
     {
       "id": "kharkiv-ip-kotlyarevsky-national-university-of-arts",
@@ -4852,7 +5024,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://num.kharkiv.ua/",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "num.kharkiv.ua"
     },
     {
       "id": "kyiv-national-university-of-culture-and-arts",
@@ -4868,7 +5044,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "https://knukim.edu.ua/",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "knukim.edu.ua"
     },
     {
       "id": "ukrainian-national-tchaikovsky-academy-of-music",
@@ -4884,7 +5064,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://knmau.com.ua/",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "knmau.com.ua"
     },
     {
       "id": "mykola-lysenko-national-music-academy-of-lviv",
@@ -4900,7 +5084,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://lnma.edu.ua",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "lnma.edu.ua"
     },
     {
       "id": "a-v-nezhdanova-odesa-national-academy-of-music",
@@ -4916,7 +5104,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": null,
+      "profile_fetch_status": "no_official_website_listed",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": null
     },
     {
       "id": "royal-birmingham-conservatoire",
@@ -4932,7 +5124,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.conservatoire.bcu.ac.uk",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.conservatoire.bcu.ac.uk"
     },
     {
       "id": "royal-welsh-college-of-music-drama",
@@ -4948,7 +5144,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.rwcmd.ac.uk/",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:45:24+01:00",
+      "website_host": "www.rwcmd.ac.uk"
     },
     {
       "id": "royal-conservatoire-of-scotland",
@@ -4964,7 +5164,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.rcs.ac.uk",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:46:31+01:00",
+      "website_host": "www.rcs.ac.uk"
     },
     {
       "id": "university-of-leeds-school-of-music",
@@ -4980,7 +5184,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": null,
+      "profile_fetch_status": "no_official_website_listed",
+      "profile_checked_at": "2026-12-20T14:46:31+01:00",
+      "website_host": null
     },
     {
       "id": "guildhall-school-of-music-and-drama",
@@ -4996,7 +5204,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.gsmd.ac.uk",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:46:31+01:00",
+      "website_host": "www.gsmd.ac.uk"
     },
     {
       "id": "london-performing-academy-of-music-lpmam",
@@ -5012,7 +5224,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.lpmam.com",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:46:31+01:00",
+      "website_host": "www.lpmam.com"
     },
     {
       "id": "royal-academy-of-music-london",
@@ -5028,7 +5244,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.ram.ac.uk/exchanges",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:46:31+01:00",
+      "website_host": "www.ram.ac.uk"
     },
     {
       "id": "royal-college-of-music-london",
@@ -5044,7 +5264,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.rcm.ac.uk",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:46:31+01:00",
+      "website_host": "www.rcm.ac.uk"
     },
     {
       "id": "trinity-laban-conservatoire-of-music-and-dance",
@@ -5060,7 +5284,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": null,
+      "profile_fetch_status": "no_official_website_listed",
+      "profile_checked_at": "2026-12-20T14:46:31+01:00",
+      "website_host": null
     },
     {
       "id": "royal-northern-college-of-music",
@@ -5076,7 +5304,11 @@
       "review_status": "institution_candidate",
       "coverage_layer": "europe",
       "discovery_source": "aec_member_directory",
-      "coverage_note": null
+      "coverage_note": null,
+      "official_website": "http://www.rncm.ac.uk",
+      "profile_fetch_status": "ok",
+      "profile_checked_at": "2026-12-20T14:46:31+01:00",
+      "website_host": "www.rncm.ac.uk"
     }
   ]
 }
