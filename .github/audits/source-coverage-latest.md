@@ -2,16 +2,16 @@
 
 - Cycle: 2026-W52
 - Started: 2026-12-21T19:04:59+01:00
-- Last updated: 2026-12-21T19:06:10+01:00
+- Last updated: 2026-12-21T19:06:58+01:00
 - Status: **in_progress**
-- Coverage: **24/49** checked; 25 remaining
+- Coverage: **36/49** checked; 13 remaining
 - Failed/restricted/extraction errors: 1 (restricted: 0)
-- Changed normalized text hashes: 13
-- Sources with anomalies: 13
-- Registered sources: 19; candidate queue entries: 5
-- Source review classifications: auto_approved_official=8, auto_approved_third_party=3, duplicate_candidate=1, irrelevant_candidate=7, needs_review=2, pending_manual_review=3
-- Official + relevant: 7
-- Third-party + relevant: 2
+- Changed normalized text hashes: 14
+- Sources with anomalies: 14
+- Registered sources: 31; candidate queue entries: 5
+- Source review classifications: auto_approved_official=19, auto_approved_third_party=4, duplicate_candidate=1, irrelevant_candidate=7, needs_review=2, pending_manual_review=3
+- Official + relevant: 18
+- Third-party + relevant: 3
 - Needs review / irrelevant / unclassified: 9
 - Duplicate candidates (registered): 1
 - Inventory SHA-256: eb5923824dd7ade9c7b980d93abe2fbb84adb24b9f1d98f96564f64a768068dd (inventory identity only)
@@ -97,6 +97,12 @@ Keyword/vocal signals are discovery clues only. Source identity and relevance ar
 - URL: https://www.portofinoclip.it/clip-2026/
 - Status: ok / HTTP 200
 - Last success: 2026-12-21T19:05:36+01:00
+- Anomalies: normalized_page_text_changed
+
+### Sportello Spettacolo（演艺行业信息平台） (source-27)
+- URL: https://www.sportellospettacolo.it/bandi-call/
+- Status: ok / HTTP 200
+- Last success: 2026-12-21T19:06:13+01:00
 - Anomalies: normalized_page_text_changed
 
 ## Coverage limitations
