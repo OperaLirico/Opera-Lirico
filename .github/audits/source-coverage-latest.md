@@ -2,17 +2,17 @@
 
 - Cycle: 2026-W52
 - Started: 2026-12-21T19:04:59+01:00
-- Last updated: 2026-12-21T19:05:33+01:00
+- Last updated: 2026-12-21T19:06:10+01:00
 - Status: **in_progress**
-- Coverage: **12/49** checked; 37 remaining
-- Failed/restricted/extraction errors: 0 (restricted: 0)
-- Changed normalized text hashes: 7
-- Sources with anomalies: 7
-- Registered sources: 7; candidate queue entries: 5
-- Source review classifications: auto_approved_official=4, auto_approved_third_party=2, duplicate_candidate=1, irrelevant_candidate=2, pending_manual_review=3
-- Official + relevant: 3
-- Third-party + relevant: 1
-- Needs review / irrelevant / unclassified: 2
+- Coverage: **24/49** checked; 25 remaining
+- Failed/restricted/extraction errors: 1 (restricted: 0)
+- Changed normalized text hashes: 13
+- Sources with anomalies: 13
+- Registered sources: 19; candidate queue entries: 5
+- Source review classifications: auto_approved_official=8, auto_approved_third_party=3, duplicate_candidate=1, irrelevant_candidate=7, needs_review=2, pending_manual_review=3
+- Official + relevant: 7
+- Third-party + relevant: 2
+- Needs review / irrelevant / unclassified: 9
 - Duplicate candidates (registered): 1
 - Inventory SHA-256: eb5923824dd7ade9c7b980d93abe2fbb84adb24b9f1d98f96564f64a768068dd (inventory identity only)
 
@@ -61,6 +61,42 @@ Keyword/vocal signals are discovery clues only. Source identity and relevance ar
 - URL: https://www.castingeprovini.com/audizioni-cantanti-lirici-professori-dorchestra-roma/
 - Status: ok / HTTP 200
 - Last success: 2026-12-21T19:04:59+01:00
+- Anomalies: normalized_page_text_changed
+
+### Lavora con noi - Fondazione Aida (source-115)
+- URL: https://www.fondazioneaida.it/lavora-con-noi/
+- Status: ok / HTTP 200
+- Last success: 2026-12-21T19:05:36+01:00
+- Anomalies: normalized_page_text_changed
+
+### Audizioni attori e attrici per la commedia brillante "Napule è" (source-117)
+- URL: https://www.attoricasting.it/casting-teatro/audizioni-attori-e-attrici-per-la-commedia-brillante-napule-e/91421/
+- Status: ok / HTTP 200
+- Last success: 2026-12-21T19:05:36+01:00
+- Anomalies: normalized_page_text_changed
+
+### Concorsi 2026 / Primo Oboe - Orchestra della Toscana (source-120)
+- URL: https://www.orchestradellatoscana.it/concorsi-2026-primo-oboe/
+- Status: http_error / HTTP 404
+- Last success: 2026-12-14T18:35:47+01:00
+- Anomalies: previously_accessible_now_failed, normalized_page_text_changed
+
+### Casting Robin Hood: cercasi attori, cantanti e ballerini per spettacol (source-121)
+- URL: https://www.provinispettacolo.it/casting-robin-hood-prima-della-leggenda-piemonte/
+- Status: ok / HTTP 200
+- Last success: 2026-12-21T19:05:36+01:00
+- Anomalies: normalized_page_text_changed
+
+### Fringe in Progress 2027 | Un’azione per progetti in crescita – Torino  (source-123)
+- URL: https://www.tofringe.it/partecipa/fringe-in-progress-selezione-per-progetti-in-crescita-torino-fringe-festival-2027/
+- Status: ok / HTTP 200
+- Last success: 2026-12-21T19:05:36+01:00
+- Anomalies: normalized_page_text_changed
+
+### CLIP Portofino (source-14)
+- URL: https://www.portofinoclip.it/clip-2026/
+- Status: ok / HTTP 200
+- Last success: 2026-12-21T19:05:36+01:00
 - Anomalies: normalized_page_text_changed
 
 ## Coverage limitations
