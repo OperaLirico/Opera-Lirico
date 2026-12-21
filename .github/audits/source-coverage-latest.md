@@ -1,18 +1,18 @@
 # Weekly source coverage audit
 
-- Cycle: 2026-W51
-- Started: 2026-12-14T18:35:14+01:00
-- Last updated: 2026-12-14T19:58:26+01:00
-- Status: **completed**
-- Coverage: **49/49** checked; 0 remaining
-- Failed/restricted/extraction errors: 2 (restricted: 0)
-- Change comparison: first baseline; no previous complete weekly scan exists yet
-- Sources with anomalies: 0
-- Registered sources: 44; candidate queue entries: 5
-- Source review classifications: auto_approved_official=26, auto_approved_third_party=6, duplicate_candidate=1, irrelevant_candidate=9, needs_review=4, pending_manual_review=3
-- Official + relevant: 25
-- Third-party + relevant: 5
-- Needs review / irrelevant / unclassified: 13
+- Cycle: 2026-W52
+- Started: 2026-12-21T19:04:59+01:00
+- Last updated: 2026-12-21T19:05:33+01:00
+- Status: **in_progress**
+- Coverage: **12/49** checked; 37 remaining
+- Failed/restricted/extraction errors: 0 (restricted: 0)
+- Changed normalized text hashes: 7
+- Sources with anomalies: 7
+- Registered sources: 7; candidate queue entries: 5
+- Source review classifications: auto_approved_official=4, auto_approved_third_party=2, duplicate_candidate=1, irrelevant_candidate=2, pending_manual_review=3
+- Official + relevant: 3
+- Third-party + relevant: 1
+- Needs review / irrelevant / unclassified: 2
 - Duplicate candidates (registered): 1
 - Inventory SHA-256: eb5923824dd7ade9c7b980d93abe2fbb84adb24b9f1d98f96564f64a768068dd (inventory identity only)
 
@@ -21,19 +21,47 @@ Keyword/vocal signals are discovery clues only. Source identity and relevance ar
 
 ## Exceptions and changes
 
-### Accademia d'Arte Lirica di Osimo (source-18)
-- URL: https://www.accademialiricaosimo.com/
-- Status: error / HTTP None
-- Last success: not yet successful
-- Anomalies: none
-- Error: Timeout: Failed to perform, curl: (28) Operation timed out after 25001 milliseconds with 0 bytes received. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+### Provinispettacolo — Musica (candidate-1)
+- URL: https://www.provinispettacolo.it/casting/musica/
+- Status: ok / HTTP 200
+- Last success: 2026-12-21T19:04:59+01:00
+- Anomalies: normalized_page_text_changed
 
-### Teatro Carlo Felice (source-2)
-- URL: https://carlofelice.it/audizioni-e-concorsi/
-- Status: error / HTTP None
-- Last success: not yet successful
-- Anomalies: none
-- Error: Timeout: Failed to perform, curl: (28) Connection timed out after 25000 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+### Teatro Lirico Sperimentale di Spoleto — 81st International Singing Competition (candidate-2)
+- URL: https://tls-belli.it/concorso-di-canto/
+- Status: ok / HTTP 200
+- Last success: 2026-12-21T19:04:59+01:00
+- Anomalies: normalized_page_text_changed
+
+### Avis d'audition - Ballet du Grand Théâtre de Genève - Grand Théâtre de (candidate-3)
+- URL: https://www.gtg.ch/danseuses-danseurs-ballet-gtg-saison2027-2028/
+- Status: ok / HTTP 200
+- Last success: 2026-12-21T19:04:59+01:00
+- Anomalies: normalized_page_text_changed
+
+### Casting Stagione Teatrale 2027/2028 - Teatro di Roma casting-Teatro di (candidate-5)
+- URL: https://www.teatrodiroma.net/comunicazione/news/casting-stagione-teatrale-2027-2028/
+- Status: ok / HTTP 200
+- Last success: 2026-12-21T19:04:59+01:00
+- Anomalies: normalized_page_text_changed
+
+### Teatro Lirico Sperimentale di Spoleto (source-10)
+- URL: https://www.tls-belli.it/
+- Status: ok / HTTP 200
+- Last success: 2026-12-21T19:04:59+01:00
+- Anomalies: normalized_page_text_changed
+
+### Audizioni - MusicalMusical (source-101)
+- URL: https://www.musical.it/audizioni/
+- Status: ok / HTTP 200
+- Last success: 2026-12-21T19:04:59+01:00
+- Anomalies: normalized_page_text_changed
+
+### Audizioni Cantanti Lirici e Professori d'Orchestra a cura di Opera e L (source-102)
+- URL: https://www.castingeprovini.com/audizioni-cantanti-lirici-professori-dorchestra-roma/
+- Status: ok / HTTP 200
+- Last success: 2026-12-21T19:04:59+01:00
+- Anomalies: normalized_page_text_changed
 
 ## Coverage limitations
 
