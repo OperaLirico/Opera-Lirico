@@ -22,7 +22,25 @@
       "downloadUrl": null,
       "language": "it",
       "section": "歌剧咏叹调",
-      "priority": 1
+      "priority": 1,
+      "score": {
+        "format": "external_page",
+        "source_url": "https://imslp.org/wiki/Special:ImagefromIndex/13537",
+        "file_url": null,
+        "edition_title": "男高音与钢琴 · 意大利语",
+        "publisher": "G. Ricordi",
+        "editor": "Guido Zuccoli",
+        "publication_year": 1926,
+        "source_name": "IMSLP",
+        "attribution": "Turandot, Act III, Milan, Ricordi, pl. 120205. IMSLP #13537.",
+        "rights_status": "link_only",
+        "rights_basis": "Regional rights for the text and reduction not established for redistribution. Link only.",
+        "territories": [],
+        "rights_checked_at": "2026-12-22T19:33:53Z",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "Three-page excerpt. Follow the source’s local copyright instructions."
+      }
     },
     {
       "title": "La donna è mobile",
@@ -43,8 +61,30 @@
       "textSource": "https://www.lieder.net/lieder/get_text.html?TextId=522591",
       "textSourceName": "LiederNet 原文与作品归属记录",
       "scoreUrl": "https://imslp.org/wiki/Rigoletto_(Verdi,_Giuseppe)",
-      "downloadUrl": null,
-      "language": "it"
+      "downloadUrl": "data/scores/la-donna-e-mobile.pdf",
+      "language": "it",
+      "score": {
+        "format": "pdf",
+        "source_url": "https://archive.org/details/rigolettooperain00verd_1",
+        "file_url": "https://operalirico.github.io/Opera-Lirico/data/scores/la-donna-e-mobile.pdf",
+        "edition_title": "男高音与钢琴 · 意英双语",
+        "publisher": "Boosey",
+        "editor": "Arthur Sullivan, J. Pittman",
+        "publication_year": null,
+        "source_name": "多伦多大学",
+        "attribution": "Rigoletto, The Royal Edition, Boosey, London. English version by John Oxenford. University of Toronto Music Library.",
+        "rights_status": "public_domain_verified",
+        "rights_basis": "19th-century Boosey edition, public domain in the US. Verdi (1901), Piave (1876), Oxenford (1877), Sullivan (1900) and Pittman (1886) all died more than 70 years ago.",
+        "territories": [
+          "US"
+        ],
+        "rights_checked_at": "2026-12-22T19:33:53Z",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "Source file pages 184–188. Printed pp. 174–178, including the piano introduction and postlude."
+      },
+      "scorePages": 5,
+      "scoreSha256": "55a0ba4d8ae689e79a7d2834e2a03941a2c37ba4f5b96b12412ec2e1a42b0cb1"
     },
     {
       "title": "Casta Diva",
@@ -63,10 +103,32 @@
       "textSource": "https://it.wikisource.org/wiki/Casta_Diva",
       "textSourceName": "Wikisource 原文",
       "scoreUrl": "https://imslp.org/wiki/Norma_(Bellini,_Vincenzo)",
-      "downloadUrl": null,
+      "downloadUrl": "data/scores/casta-diva.pdf",
       "language": "it",
       "section": "歌剧咏叹调",
-      "priority": 3
+      "priority": 3,
+      "score": {
+        "format": "pdf",
+        "source_url": "https://archive.org/details/b10200745",
+        "file_url": "https://operalirico.github.io/Opera-Lirico/data/scores/casta-diva.pdf",
+        "edition_title": "女高音与钢琴 · 意英双语",
+        "publisher": "S. Brainard’s Sons",
+        "editor": null,
+        "publication_year": 1866,
+        "source_name": "圣路易斯华盛顿大学",
+        "attribution": "Gentle Goddess (Casta Diva), Cleveland. Washington University in St. Louis, University Libraries.",
+        "rights_status": "public_domain_verified",
+        "rights_basis": "1866 Cleveland edition including English words, published before 1931. US public domain.",
+        "territories": [
+          "US"
+        ],
+        "rights_checked_at": "2026-12-22T19:33:53Z",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "Source file pages 3–11. "
+      },
+      "scorePages": 9,
+      "scoreSha256": "e675abc9759028f6a31d366f3bae2269c990abb28475f5e3fb6976c454f32b1b"
     },
     {
       "title": "Libiamo ne’ lieti calici",
@@ -86,10 +148,32 @@
       "textSource": "https://it.wikisource.org/wiki/Pagina:La_traviata.djvu/7",
       "textSourceName": "Wikisource 原文",
       "scoreUrl": "https://imslp.org/wiki/La_traviata_(Verdi,_Giuseppe)",
-      "downloadUrl": null,
+      "downloadUrl": "data/scores/libiamo.pdf",
       "language": "it",
       "section": "歌剧咏叹调",
-      "priority": 4
+      "priority": 4,
+      "score": {
+        "format": "pdf",
+        "source_url": "https://archive.org/details/31761034914499",
+        "file_url": "https://operalirico.github.io/Opera-Lirico/data/scores/libiamo.pdf",
+        "edition_title": "二重唱、合唱与钢琴 · 意大利语",
+        "publisher": "L. Escudier",
+        "editor": null,
+        "publication_year": null,
+        "source_name": "多伦多大学",
+        "attribution": "La traviata, Brindisi, Paris. University of Toronto Music Library.",
+        "rights_status": "public_domain_verified",
+        "rights_basis": "Paris edition catalogued to the 1860s. Verdi (1901) and Piave (1876). Public domain in the US.",
+        "territories": [
+          "US"
+        ],
+        "rights_checked_at": "2026-12-22T19:33:53Z",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "Source file pages 29–40. Complete Brindisi up to No. 3."
+      },
+      "scorePages": 12,
+      "scoreSha256": "31dbc6fbad5d8b85055d931c2fed5b674ca3ad1b0e5b03fea478a9e22781b20d"
     },
     {
       "title": "Voi che sapete",
@@ -108,10 +192,32 @@
       "textSource": "https://it.wikisource.org/wiki/Le_nozze_di_Figaro/Atto_Secondo/Scena_terza",
       "textSourceName": "Wikisource 原文",
       "scoreUrl": "https://imslp.org/wiki/Le_nozze_di_Figaro,_K.492_(Mozart,_Wolfgang_Amadeus)",
-      "downloadUrl": null,
+      "downloadUrl": "data/scores/voi-che-sapete.pdf",
       "language": "it",
       "section": "歌剧咏叹调",
-      "priority": 5
+      "priority": 5,
+      "score": {
+        "format": "pdf",
+        "source_url": "https://archive.org/details/operaticantholog01spic",
+        "file_url": "https://operalirico.github.io/Opera-Lirico/data/scores/voi-che-sapete.pdf",
+        "edition_title": "独唱与钢琴 · 意英双语",
+        "publisher": "G. Schirmer",
+        "editor": "Max Spicker",
+        "publication_year": 1904,
+        "source_name": "纽约公共图书馆",
+        "attribution": "Operatic Anthology, Vol. I, ed. Max Spicker. New York Public Library.",
+        "rights_status": "public_domain_verified",
+        "rights_basis": "Early Schirmer edition, catalogue c1904, marked NOT_IN_COPYRIGHT. US public domain.",
+        "territories": [
+          "US"
+        ],
+        "rights_checked_at": "2026-12-22T19:33:53Z",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "Source file pages 209–213. Printed pp. 199–203."
+      },
+      "scorePages": 5,
+      "scoreSha256": "ff1be50a272591e8caae0c1a97888e9c4f5ca0f96e43f2fd28b5d839ba2cad17"
     },
     {
       "title": "Una furtiva lagrima",
@@ -132,7 +238,29 @@
       "textSource": "https://www.accordispartiticlassica.it/brano/una-furtiva-lagrima",
       "textSourceName": "Accordi & Spartiti Classica · 歌剧唱段与文本",
       "scoreUrl": "https://imslp.org/wiki/L%27elisir_d%27amore_(Donizetti,_Gaetano)",
-      "downloadUrl": null
+      "downloadUrl": "data/scores/una-furtiva-lagrima.pdf",
+      "score": {
+        "format": "pdf",
+        "source_url": "https://archive.org/details/loc-american-sheet-mus-2023821331-furtiva-lagrima-una-one-furtive-tear",
+        "file_url": "https://operalirico.github.io/Opera-Lirico/data/scores/una-furtiva-lagrima.pdf",
+        "edition_title": "独唱与钢琴 · 意英德三语",
+        "publisher": null,
+        "editor": "Harrison Millard",
+        "publication_year": 1874,
+        "source_name": "美国国会图书馆",
+        "attribution": "Music Division, Library of Congress. One Furtive Tear, arranged by H. Millard.",
+        "rights_status": "public_domain_verified",
+        "rights_basis": "Music for the Nation, American Sheet Music, ca. 1870–1885, identified as public domain by the Library of Congress.",
+        "territories": [
+          "US"
+        ],
+        "rights_checked_at": "2026-12-22T19:37:23Z",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "Source file pages 2–5. Library of Congress item https://www.loc.gov/item/2023821331/. Original scans assembled from the linked archive."
+      },
+      "scorePages": 4,
+      "scoreSha256": "953e5c0d83b4977175401c4193267a2990ce1cdde6af07a9d72c668031659f73"
     },
     {
       "title": "Lascia ch'io pianga",
@@ -153,7 +281,29 @@
       "textSource": "https://www.lieder.net/lieder/get_text.html?SettingId=27077&TextId=25612",
       "textSourceName": "LiederNet · Händel《Rinaldo》唱段文本",
       "scoreUrl": "https://imslp.org/wiki/Rinaldo,_HWV_7a_(Handel,_George_Frideric)",
-      "downloadUrl": null
+      "downloadUrl": "data/scores/lascia-chio-pianga.pdf",
+      "score": {
+        "format": "pdf",
+        "source_url": "https://archive.org/details/rinaldo1711lasci00hand",
+        "file_url": "https://operalirico.github.io/Opera-Lirico/data/scores/lascia-chio-pianga.pdf",
+        "edition_title": "宣叙调与咏叹调 · 意英双语",
+        "publisher": "G. Schirmer",
+        "editor": "Henry G. Chapman",
+        "publication_year": 1911,
+        "source_name": "杨百翰大学",
+        "attribution": "Rinaldo, Lascia ch’io pianga, New York, Schirmer, plate 22478. Harold B. Lee Library, BYU.",
+        "rights_status": "public_domain_verified",
+        "rights_basis": "1911 US edition including Chapman’s English text. US public domain.",
+        "territories": [
+          "US"
+        ],
+        "rights_checked_at": "2026-12-22T19:33:53Z",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "Source file pages 3–5. Piano accompaniment. D.S. al Fine."
+      },
+      "scorePages": 3,
+      "scoreSha256": "7cea74498c5e0a70163b57b6784585ddc13217e4369ae881a1f31bce9659b078"
     },
     {
       "title": "O mio babbino caro",
@@ -175,7 +325,25 @@
       "textSourceName": "LiederNet · 原文与作曲者记录",
       "scoreUrl": "https://imslp.org/wiki/Gianni_Schicchi_(Puccini,_Giacomo)",
       "downloadUrl": null,
-      "attributionNote": "歌词由 Giovacchino Forzano 创作，仍受版权保护；本站不复制全文，请前往来源页查看。"
+      "attributionNote": "歌词由 Giovacchino Forzano 创作，仍受版权保护；本站不复制全文，请前往来源页查看。",
+      "score": {
+        "format": "pdf",
+        "source_url": "https://archive.org/details/omiobabbinocaroo00pucc",
+        "file_url": "https://archive.org/download/omiobabbinocaroo00pucc/omiobabbinocaroo00pucc.pdf#page=2",
+        "edition_title": "独唱与钢琴 · 从第 2 页开始",
+        "publisher": "G. Ricordi",
+        "editor": null,
+        "publication_year": 1918,
+        "source_name": "Internet Archive",
+        "attribution": "O mio babbino caro, Gianni Schicchi. New York, Ricordi.",
+        "rights_status": "link_only",
+        "rights_basis": "1918 US edition. Librettist Giovacchino Forzano died in 1970. Rights differ by territory. External library link only.",
+        "territories": [],
+        "rights_checked_at": "2026-12-22T19:33:53Z",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "Library PDF, six scanned pages including cover."
+      }
     },
     {
       "title": "Amarilli, mia bella",
@@ -196,9 +364,31 @@
       "textSource": "https://www.lieder.net/lieder/get_text.html?SettingId=3950&TextId=3505",
       "textSourceName": "LiederNet 原文与作品归属记录",
       "scoreUrl": null,
-      "downloadUrl": null,
+      "downloadUrl": "data/scores/amarilli-mia-bella.pdf",
       "language": "it",
-      "attributionNote": "音乐由 Giulio Caccini 创作，1601 年收入《Le nuove musiche》；诗歌作者通常认为可能是 Giovanni Battista Guarini，但仍有归属不确定性。"
+      "attributionNote": "音乐由 Giulio Caccini 创作，1601 年收入《Le nuove musiche》；诗歌作者通常认为可能是 Giovanni Battista Guarini，但仍有归属不确定性。",
+      "score": {
+        "format": "pdf",
+        "source_url": "https://archive.org/details/anthologyofitali00pari",
+        "file_url": "https://operalirico.github.io/Opera-Lirico/data/scores/amarilli-mia-bella.pdf",
+        "edition_title": "独唱与钢琴 · 意英双语",
+        "publisher": "G. Schirmer",
+        "editor": "Alessandro Parisotti",
+        "publication_year": 1894,
+        "source_name": "纽约公共图书馆",
+        "attribution": "Anthology of Italian Song, Vol. I, ed. A. Parisotti, English translation by Theodore Baker. New York Public Library.",
+        "rights_status": "public_domain_verified",
+        "rights_basis": "1894 US edition, marked NOT_IN_COPYRIGHT. Parisotti (1913), Baker (1934). US public domain.",
+        "territories": [
+          "US"
+        ],
+        "rights_checked_at": "2026-12-22T19:33:53Z",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "Source file pages 37–39. "
+      },
+      "scorePages": 3,
+      "scoreSha256": "194f603d04141673adc22e301c174ea4c09da275b8edae28299d62b62abeb7ea"
     },
     {
       "title": "Nina (Tre giorni son che Nina)",
@@ -219,9 +409,31 @@
       "textSource": "https://artsongcentral.com/2009/pergolesi-attr-nina/",
       "textSourceName": "Art Song Central 原文与归属说明",
       "scoreUrl": "https://imslp.org/wiki/Tre_giorni_son_che_Nina_(Pergolesi,_Giovanni_Battista)",
-      "downloadUrl": null,
+      "downloadUrl": "data/scores/nina.pdf",
       "language": "it",
-      "attributionNote": "这首歌长期传统归于 Pergolesi，但现代目录与研究指出归属存在争议，常见版本认为作曲者可能是 Legrenzio Vincenzo Ciampi；本站不把传统署名当作已证实事实。"
+      "attributionNote": "这首歌长期传统归于 Pergolesi，但现代目录与研究指出归属存在争议，常见版本认为作曲者可能是 Legrenzio Vincenzo Ciampi；本站不把传统署名当作已证实事实。",
+      "score": {
+        "format": "pdf",
+        "source_url": "https://imslp.org/wiki/Tre_giorni_son_che_Nina_(Pergolesi,_Giovanni_Battista)#IMSLP116333",
+        "file_url": "https://operalirico.github.io/Opera-Lirico/data/scores/nina.pdf",
+        "edition_title": "独唱与钢琴 · 意德双语",
+        "publisher": "Johann André",
+        "editor": null,
+        "publication_year": null,
+        "source_name": "IMSLP",
+        "attribution": "Nina, Weltliche und geistliche Lieder älterer Meister. Johann André, Offenbach. Russian State Library, IMSLP #116333.",
+        "rights_status": "public_domain_verified",
+        "rights_basis": "Public domain scan of the 19th-century André voice and piano edition, with Italian and German text. IMSLP #116333. US public domain.",
+        "territories": [
+          "US"
+        ],
+        "rights_checked_at": "2026-12-22T19:37:23Z",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "Source file pages 1–2. Printed pp. 2–3. Historical attribution to Pergolesi. No modern transcription."
+      },
+      "scorePages": 2,
+      "scoreSha256": "113ced25ec198883b553ba127c413ce6c5c8d865553b2b9191ba98beed578bdc"
     },
     {
       "title": "Ideale",
@@ -239,10 +451,32 @@
       "textSource": "https://www.lieder.net/lieder/get_text.html?RF=0&TextId=5465",
       "textSourceName": "LiederNet 原文与出处",
       "scoreUrl": "https://imslp.org/wiki/Ideale_(Tosti,_Francesco_Paolo)",
-      "downloadUrl": null,
+      "downloadUrl": "data/scores/ideale.pdf",
       "language": "it",
       "section": "意大利艺术歌曲",
-      "priority": 1
+      "priority": 1,
+      "score": {
+        "format": "pdf",
+        "source_url": "https://hdl.handle.net/1802/9300",
+        "file_url": "https://operalirico.github.io/Opera-Lirico/data/scores/ideale.pdf",
+        "edition_title": "低声部与钢琴 · F 大调",
+        "publisher": "G. Schirmer",
+        "editor": "Harrison Millard",
+        "publication_year": 1884,
+        "source_name": "西布利音乐图书馆",
+        "attribution": "Tosti, Ideale, New York, Schirmer, plate 3747. Sibley Music Library, University of Rochester.",
+        "rights_status": "public_domain_verified",
+        "rights_basis": "1884 US print. University of Rochester identifies this item as public domain.",
+        "territories": [
+          "US"
+        ],
+        "rights_checked_at": "2026-12-22T19:33:53Z",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "Source file pages 2–5. "
+      },
+      "scorePages": 4,
+      "scoreSha256": "4cb845765efc5bf94a76dad1f4db5ef986b6941d64f3042a2b33c29646b853ca"
     },
     {
       "title": "Quanto t’amo",
@@ -261,10 +495,32 @@
       "textSource": "https://it.wikisource.org/wiki/Quanto_t%27amo",
       "textSourceName": "Wikisource 原文",
       "scoreUrl": "https://imslp.org/wiki/Raccolta_per_canto_e_piano_1875-79_(Frontini,_Francesco_Paolo)",
-      "downloadUrl": null,
+      "downloadUrl": "data/scores/quanto-tamo.pdf",
       "language": "it",
       "section": "意大利艺术歌曲",
-      "priority": 2
+      "priority": 2,
+      "score": {
+        "format": "pdf",
+        "source_url": "https://imslp.org/wiki/Raccolta_per_canto_e_piano_1875-79_(Frontini,_Francesco_Paolo)#IMSLP568111",
+        "file_url": "https://operalirico.github.io/Opera-Lirico/data/scores/quanto-tamo.pdf",
+        "edition_title": "独唱与钢琴 · 意大利语",
+        "publisher": "Giuseppe Benenati",
+        "editor": null,
+        "publication_year": null,
+        "source_name": "IMSLP",
+        "attribution": "F. P. Frontini, Quanto t’amo, 2 Melodie. Catania, Giuseppe Benenati. Archivio Frontini, scan by Pietro Rizzo. IMSLP #568111.",
+        "rights_status": "public_domain_verified",
+        "rights_basis": "Original Giuseppe Benenati edition published ca. 1875–79. Public domain in the US. Music and words by Frontini (1860–1939). Historic print marked public domain at IMSLP #568111.",
+        "territories": [
+          "US"
+        ],
+        "rights_checked_at": "2026-12-22T19:39:13Z",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "Source PDF pages 2–5, including only the first song. Spreads split into individual printed pages 1–6."
+      },
+      "scorePages": 6,
+      "scoreSha256": "2a7840b6941031d1d6fc78ecd39e23952a3f0a7f32c83080746d9b6fc1ac676b"
     },
     {
       "title": "Ständchen (Schwanengesang, D 957 No. 4)",
@@ -286,7 +542,29 @@
       "textSource": "https://www.lieder.net/lieder/assemble_texts.html?SongCycleId=13",
       "textSourceName": "LiederNet · Schwanengesang 原文",
       "scoreUrl": null,
-      "downloadUrl": null
+      "downloadUrl": "data/scores/staendchen-d957-4.pdf",
+      "score": {
+        "format": "pdf",
+        "source_url": "https://archive.org/details/schwanengesangin01schu",
+        "file_url": "https://operalirico.github.io/Opera-Lirico/data/scores/staendchen-d957-4.pdf",
+        "edition_title": "独唱与钢琴 · 德语",
+        "publisher": "Tobias Haslinger",
+        "editor": null,
+        "publication_year": null,
+        "source_name": "波士顿公共图书馆",
+        "attribution": "Schwanengesang, No. 4, Wien, Haslinger. Boston Public Library.",
+        "rights_status": "public_domain_verified",
+        "rights_basis": "Vienna printing catalogued to the 1840s. Schubert (1828) and Rellstab (1860). US public domain.",
+        "territories": [
+          "US"
+        ],
+        "rights_checked_at": "2026-12-22T19:33:53Z",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "Source file pages 38–41. "
+      },
+      "scorePages": 4,
+      "scoreSha256": "8c7175e18789ce4b025265ac6653f46fd02cdac2e4dceb30adeeb59a6ee29409"
     },
     {
       "title": "An die Musik, D 547",
@@ -308,7 +586,29 @@
       "textSource": "https://schubert-digital.acdh-dev.oeaw.ac.at/W-00522.html",
       "textSourceName": "Schubert-Digital · 作品与原文记录",
       "scoreUrl": null,
-      "downloadUrl": null
+      "downloadUrl": "data/scores/an-die-musik.pdf",
+      "score": {
+        "format": "pdf",
+        "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1001",
+        "file_url": "https://operalirico.github.io/Opera-Lirico/data/scores/an-die-musik.pdf",
+        "edition_title": "独唱与钢琴 · 德语",
+        "publisher": "Mutopia Project",
+        "editor": "Ph. Raynaud",
+        "publication_year": 2007,
+        "source_name": "Mutopia",
+        "attribution": "An die Musik, D 547. Ph. Raynaud, Mutopia-2007/09/07-1001.",
+        "rights_status": "public_domain_verified",
+        "rights_basis": "Mutopia typesetting dedicated to the public domain, source license CC0-1.0, https://creativecommons.org/publicdomain/zero/1.0/.",
+        "territories": [
+          "US"
+        ],
+        "rights_checked_at": "2026-12-22T19:33:53Z",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "Source file pages 1–2. "
+      },
+      "scorePages": 2,
+      "scoreSha256": "b44d223f62f95cfb1ae82271951219cb6085fb1f31d685f7f73c9d1a961860b6"
     },
     {
       "title": "Wiegenlied, Op. 49 No. 4",
@@ -329,7 +629,29 @@
       "textSource": "https://www.lieder.net/lieder/get_multi_text_setting.html?SettingId=21065",
       "textSourceName": "LiederNet · Brahms 作品与原文记录",
       "scoreUrl": null,
-      "downloadUrl": null
+      "downloadUrl": "data/scores/wiegenlied-op49-4.pdf",
+      "score": {
+        "format": "pdf",
+        "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1037",
+        "file_url": "https://operalirico.github.io/Opera-Lirico/data/scores/wiegenlied-op49-4.pdf",
+        "edition_title": "独唱与钢琴 · 德语",
+        "publisher": "Mutopia Project",
+        "editor": "森 章吾",
+        "publication_year": 2007,
+        "source_name": "Mutopia",
+        "attribution": "Brahms, Wiegenlied, Op. 49 No. 4. 森 章吾, Mutopia-2007/11/04-1037.",
+        "rights_status": "public_domain_verified",
+        "rights_basis": "Mutopia #1037 score for voice and piano, dedicated to the public domain in source and printed footer.",
+        "territories": [
+          "US"
+        ],
+        "rights_checked_at": "2026-12-22T19:33:53Z",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "Source file pages 1–1. "
+      },
+      "scorePages": 1,
+      "scoreSha256": "38255ca0d683352b5c5aab2abc9a81dd5c24da147ee9fca55a36a55cfe35eae8"
     },
     {
       "title": "L'invitation au voyage",
@@ -351,7 +673,29 @@
       "textSource": "https://www.lieder.net/lieder/get_text.html?TextId=2255",
       "textSourceName": "LiederNet · Baudelaire 原诗及 Duparc 选段说明",
       "scoreUrl": null,
-      "downloadUrl": null
+      "downloadUrl": "data/scores/invitation-au-voyage.pdf",
+      "score": {
+        "format": "pdf",
+        "source_url": "https://hdl.handle.net/1802/17432",
+        "file_url": "https://operalirico.github.io/Opera-Lirico/data/scores/invitation-au-voyage.pdf",
+        "edition_title": "高声部与钢琴 · 法语",
+        "publisher": "Rouart, Lerolle & Cie.",
+        "editor": null,
+        "publication_year": 1909,
+        "source_name": "西布利音乐图书馆",
+        "attribution": "Henri Duparc, Mélodies, Paris. Sibley Music Library, University of Rochester.",
+        "rights_status": "public_domain_verified",
+        "rights_basis": "1909 Paris edition, identified as public domain in the US by Sibley. Duparc (1933) and Baudelaire (1867).",
+        "territories": [
+          "US"
+        ],
+        "rights_checked_at": "2026-12-22T19:33:53Z",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "Source file pages 3–10. Printed pp. 1–8. Library scan 39087012959922score.pdf."
+      },
+      "scorePages": 8,
+      "scoreSha256": "5e9a7a45999438a18041106ab27f7d9cdc5427e27f4fddfa4e2e8a1ca147b020"
     }
   ],
   "scan_cursor": 144

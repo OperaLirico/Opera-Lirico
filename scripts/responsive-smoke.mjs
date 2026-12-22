@@ -181,6 +181,14 @@ for (const path of pages) {
           await page.waitForFunction(id=>document.activeElement?.id==="record-"+id,id);
           await page.fill("#europeSearchInput","Munchen");
           if (!await page.locator(".europe-institution-card:visible").count()) failures.push("Missing unaccented match");
+          await page.locator('#conservatori [data-back="tiles"]').first().click();
+          await page.locator('.tile[data-open="music-library"]').click();
+          const aria = page.locator('.music-feature-item[data-suggest="La donna è mobile"]');
+          await aria.waitFor();
+          await checkAccessibility("score list");
+          await aria.click();
+          await page.locator(".music-score a[download]").first().waitFor();
+          await checkAccessibility("score details");
         }
       }
     } catch (error) {
@@ -308,6 +316,37 @@ async function interactionCheck(path, selector, label, verify) {
 
 await interactionCheck(
   "index.html",
+  '.tile[data-open="music-library"]',
+  "filter vocal scores and download an aria on mobile",
+  async (page) => {
+    const rows = page.locator("#musicSearchResults .music-row");
+    await rows.first().waitFor();
+    if (await page.evaluate(() => performance.getEntriesByType("resource").some(r => r.name.includes("/data/scores/")))) return false;
+    const available = rows.locator('a[href^="data/scores/"]');
+    const count = await available.count();
+    if (!count || !(await rows.locator('a[href^="https://imslp.org/"]').count())) return false;
+    await page.check("#musicPdfOnly");
+    if (await rows.count() !== count || await available.count() !== count) return false;
+    const title = page.locator('.music-feature-item[data-suggest="La donna è mobile"]');
+    await title.click();
+    const card = page.locator(".music-result").first();
+    const link = "data/scores/la-donna-e-mobile.pdf";
+    if (await card.locator(".sheet-link").getAttribute("href") !== link) return false;
+    if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) return false;
+    const [download] = await Promise.all([
+      page.waitForEvent("download"),
+      card.locator("a[download]").click()
+    ]);
+    if (await download.failure() || download.suggestedFilename() !== link.split("/").pop()) return false;
+    await page.uncheck("#musicPdfOnly");
+    await page.fill("#musicSearchInput", "Nessun dorma");
+    await page.locator("#musicSearchForm button").click();
+    return await card.locator('a.sheet-link[href^="https://imslp.org/"]').count() === 1 &&
+      await card.locator("a[download]").count() === 0;
+  }
+);
+await interactionCheck(
+  "index.html",
   '.tile[data-open="open-calls"]',
   "open the auditions and competitions panel",
   (page) => page.locator("#open-calls").evaluate((element) => !element.hidden)
@@ -424,7 +463,7 @@ await browser.close();
 
 for (const error of pageErrors) failures.push(`JavaScript runtime error: ${error}`);
 
-console.log(`Checked ${pages.length} pages at ${viewports.length} viewport widths and exercised 8 key interactions.`);
+console.log(`Checked ${pages.length} pages at ${viewports.length} viewport widths and exercised 9 key interactions.`);
 if (failures.length) {
   console.error(`Responsive smoke test failed with ${failures.length} issue(s):`);
   for (const failure of failures) console.error(`- ${failure}`);

@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "data/repertoire.json"
+      - "data/repertoire-score.schema.json"
+      - "data/scores/**"
       - "app.js"
       - "edition.js"
       - "data/europe_institutions.json"
