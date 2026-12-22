@@ -8,6 +8,9 @@ const types={'.html':'text/html;charset=utf-8','.js':'text/javascript','.json':'
 let mode='online';
 let stamps=null;
 const server=createServer(async(req,res)=>{
+  // Drop the connection for the page and the service worker alike. Browser
+  // offline emulation does not cover worker fetches in every Chromium build.
+  if(mode==='offline')return req.socket.destroy();
   const path=new URL(req.url,'http://localhost').pathname;
   const file=resolve('.'+(path==='/'?'/index.html':path));
   if(!file.startsWith(process.cwd()+sep)||path.startsWith('/.'))return res.writeHead(404).end();
@@ -66,12 +69,14 @@ try{
   await page.waitForSelector('.opportunity-card',{state:'attached'});
   assert.equal(await page.locator('#callDataStatus[hidden]').count(),1);
   await updated.waitFor({state:'visible'});
-  await page.context().setOffline(true);
+  mode='offline';
   await page.reload();
   await page.waitForSelector('#diaryStatus:not([hidden])',{state:'attached'});
   assert.equal(await updated.isVisible(),false);
   assert.equal(await page.locator('.opportunity-card').count(),count);
-  await page.context().setOffline(false);
+  assert.match(await page.locator('#callDataStatus').innerText(),/上次保存/);
+  assert.match(await page.locator('#courseDataStatus').innerText(),/上次保存/);
+  mode='online';
   // Simulate content edits independently of the visitor clock and crawler runs.
   const calls='/data/opportunities.json', coursesFile='/data/masterclasses.json', schools='/data/conservatori_manual.json';
   stamps={[calls]:'2024-01-03T08:47:03Z',[coursesFile]:'2024-01-03T09:30:00+01:00',[schools]:'2023-12-01T10:00:00Z'};
