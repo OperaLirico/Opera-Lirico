@@ -38,8 +38,8 @@ html body .spread-title .plain{padding:0;font-size:.92rem;font-weight:500;min-he
 #tiles .tile:hover{color:var(--brand);border-color:currentColor}
 #tiles .tile .tile-title{color:inherit;display:block;margin:0;font:600 1.35rem/1.5 var(--serif)}
 #tiles .tile span:not(.tile-title){display:block;color:var(--ink-soft);margin-top:4px;font-size:.9375rem}
-#weekly{width:var(--measure);max-width:1240px;display:block;background:transparent;padding:0 0 0 0;border:none;border-radius:0;margin:62px auto;box-shadow:none}
-.newsletter-content{display:grid;grid-template-columns:1fr 1.12fr;gap:38px;align-items:center;border-top:1px solid var(--line);padding:38px 0}
+#weekly{width:var(--measure);max-width:1240px;display:block;background:transparent;padding:0;border:none;border-radius:0;margin:0 auto;box-shadow:none}
+.newsletter-content{display:grid;grid-template-columns:1fr 1.12fr;gap:38px;align-items:center;padding-top:38px}
 .newsletter-copy p,.newsletter-copy a{font-size:1rem}
 .newsletter-copy .eyebrow,.panel .eyebrow,.master-head .eyebrow{font:italic 1.23rem/1.2 Georgia,serif;color:var(--gold);text-transform:none;letter-spacing:.02em}
 .newsletter-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:none}
@@ -73,7 +73,7 @@ html body .spread-title .plain{padding:0;font-size:.92rem;font-weight:500;min-he
  #tiles .tile .tile-title{font-size:1.125rem}
  #tiles .tile span:not(.tile-title){font-size:.875rem}
  .newsletter-form{grid-template-columns:1fr}
- #weekly{margin:40px auto}
+ .newsletter-content{padding-top:30px}
 }
 @media(max-width:360px){
  .legend{gap:12px}
@@ -191,7 +191,9 @@ html body #front #agendaTabs button{font-weight:500;white-space:nowrap}
 .opening{position:relative;display:grid;align-items:center;background:#200c0c;isolation:isolate;overflow:hidden;color:#fff9ed}
 .opening .stage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 52%;z-index:-2}
 .opening:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(17,5,9,.48),rgba(22,4,8,.27) 36%,transparent 65%)}
-.cover{padding:clamp(44px,4.4vw,82px) 0}
+.cover{padding:clamp(26px,calc(4.4vw - 20px),54px) 0 clamp(36px,3.8vw,60px)}
+.issue-date{color:#f7e7d4;font:500 .875rem/1.5 var(--sans);font-variant-numeric:tabular-nums;word-spacing:.11em;text-shadow:0 1px 3px #160409;min-height:1.5em;margin:0 0 10px}
+.issue-date time::before{content:"";display:inline-block;width:25px;height:1px;background:#d1a878;margin-right:10px;vertical-align:middle}
 html body #home-title{font:700 clamp(2.6rem,4.05vw,4.6rem)/1.3 var(--serif);letter-spacing:.022em;color:inherit;margin:0}
 #issueSummary{color:#f9eee1;font-size:1.04rem;line-height:1.65;margin:12px 0 24px;font-variant-numeric:tabular-nums}
 .quick-find{width:min(418px,52%);background:var(--ol-paper);color:var(--ink-soft);display:flex;align-items:center;padding:0 6px 0 15px;gap:12px;border-radius:3px}
@@ -202,12 +204,13 @@ html body .quick-find input:focus-visible{outline:0!important}
 .quick-find button{width:46px;height:44px;background:transparent;border:0;color:var(--brand);display:grid;place-items:center;transition:background .16s ease,color .16s ease}
 .quick-find button:hover{background:#f1e7df}
 .quick-find button:active{transform:translateY(1px)}
-#romeIssue{display:block;color:var(--ink-soft);font:italic 1.06rem/1.35 Georgia,serif;margin-right:auto}
+#board .spread-title h2{margin-right:auto}
 #front #jumpCalendar{display:none}
 #front #filterSummary{font-size:.92rem;color:var(--ink-soft);padding-top:12px}
 #front .spread-title h2{flex:none}
 #front .agenda-row>a{padding-block:15px}
 #front .byline{font-size:.83rem;letter-spacing:.01em}
+#front .byline>span+span{text-wrap:balance}
 #front .agenda-copy h3{margin:2px 0 3px}
 #front .row-facts span{display:inline}
 #front #thisMonth:disabled{opacity:.68}
@@ -221,30 +224,30 @@ html body .quick-find input:focus-visible{outline:0!important}
 .engraving img{display:block;width:100%;height:auto;filter:grayscale(1) contrast(1.54) brightness(1.05)}
 .engraving:after{content:"";position:absolute;inset:0;background:var(--brand);mix-blend-mode:screen}
 #front #monthStatus button{font-size:.94rem;min-height:44px}
-@media(min-width:1500px){.opening{min-height:350px}.cover{padding:60px 0}}
+@media(min-width:1500px){.opening{min-height:350px}.cover{padding:41px 0 48px}}
 @media(max-width:849px){
  #front #jumpCalendar{display:inline-flex}
  #front .almanac .spread-title{border-top:1px solid var(--ink);padding:16px 0 0;border-bottom:0}
  #front .diary{gap:28px}
  #front #tiles{grid-template-columns:1fr;gap:20px}
  .engraving{width:min(68%,390px);margin:auto}
- .cover{padding:42px 0}
- #romeIssue{font-size:1rem}
+ .cover{padding:24px 0 32px}
  .opening .stage{object-position:64% 52%}
  .quick-find{width:min(380px,65%)}
  .opening:before{background:linear-gradient(90deg,#160409aa,transparent 90%)}
 }
 @media(max-width:620px){
- .cover{padding:72px 0 26px}
+ .cover{padding:44px 0 26px}
+ .issue-date{font-size:.8125rem;margin-bottom:8px}
+ .issue-date time::before{width:18px;margin-right:8px}
  .opening .stage{object-position:77% center}
- .opening:before{background:linear-gradient(0deg,#18070cec,rgba(20,5,9,.6) 56%,rgba(20,5,9,.08)),linear-gradient(90deg,#17040777,transparent 85%)}
+ .opening:before{background:linear-gradient(0deg,#18070cec,rgba(20,5,9,.64) 56%,rgba(20,5,9,.12)),linear-gradient(90deg,#17040777,transparent 85%)}
  html body #home-title{font-size:clamp(1.95rem,8.35vw,2.85rem)}
  #issueSummary{font-size:.95rem;margin:10px 0 17px}
  .quick-find{width:100%;max-width:418px;padding-left:13px;gap:9px}
  .quick-find input{height:48px}
  #board .spread-title{display:flex;gap:15px;border-bottom:1px solid var(--ink);min-height:51px;padding-bottom:6px}
- #board .spread-title h2{margin-right:auto;font-size:1.4rem}
- #front #romeIssue{display:none}
+ #board .spread-title h2{font-size:1.4rem}
  #front .row-facts{line-height:1.5}
  #front .agenda-copy h3{margin:4px 0}
  #front #tiles .home-card-grid{column-gap:16px}
@@ -252,6 +255,7 @@ html body .quick-find input:focus-visible{outline:0!important}
  #front .legend{font-size:.875rem}
 }
 @media(max-width:374px){
+ .issue-date time::before{display:none}
  .quick-find input{font-size:1rem}
  .quick-find>svg{display:none}
  #board .spread-title{gap:9px}
@@ -260,7 +264,7 @@ html body .quick-find input:focus-visible{outline:0!important}
 }
 
 /* Reader submissions */
-#share-call{margin-block:28px 48px;border-block:1px solid var(--line);scroll-margin-top:96px;color:var(--ink)}
+#share-call{margin-block:28px 0;border-block:1px solid var(--line);scroll-margin-top:96px;color:var(--ink)}
 #share-call summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:18px 0;font:600 1.15rem/1.5 var(--serif);color:var(--brand)}
 #share-call summary::-webkit-details-marker{display:none}
 #share-call summary::after{content:'+';font:400 1.65rem Georgia}

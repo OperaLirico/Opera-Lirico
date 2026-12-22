@@ -1,10 +1,10 @@
 /* Only cache the public site's own assets. Never serve a stale call before trying the network. */
-const CACHE='vocal-italia-v47';
+const CACHE='vocal-italia-v48';
 const CATALOG='operalab-catalog-v1';
-const SHELL=['./','./index.html','./styles.css?v=ux20','./taste-home.css?v=1.5',
+const SHELL=['./','./index.html','./styles.css?v=ux20','./taste-home.css?v=1.6',
  './assets/site-system.css?v=edition2','./assets/opportunity-discovery.css?v=edition2',
  './assets/scala-1779.jpg','./assets/reddit-sans.woff2','./assets/teatro.webp','./assets/operalab-sc.woff2','./assets/loggia.svg',
- './app.js?v=edition5','./edition.js?v=5','./deadline-calendar.js?v=2',
+ './app.js?v=edition6','./edition.js?v=6','./deadline-calendar.js?v=2',
  './site-config.js?v=1','./subscribe.js?v=1','./social-submit.js?v=1','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>event.waitUntil(
   caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())
@@ -13,6 +13,9 @@ self.addEventListener('activate',event=>event.waitUntil(
   caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('vocal-italia-') && k!==CACHE).map(k=>caches.delete(k))))
     .then(()=>self.clients.claim())
 ));
+function offlineJSON(saved){
+  return new Response(saved.body,{headers:{'Content-Type':'application/json; charset=utf-8','X-OperaLab-Cache':'offline','Cache-Control':'no-store'}});
+}
 // Never replace the last usable catalog with an error page or a partial response.
 async function fetchCatalog(request){
   let response;
@@ -29,7 +32,7 @@ async function fetchCatalog(request){
   }catch(error){
     const saved=await caches.open(CATALOG).then(cache=>cache.match(request)).catch(()=>null);
     if(!saved)return new Response('Catalog unavailable',{status:503});
-    return new Response(saved.body,{headers:{'Content-Type':'application/json; charset=utf-8','X-OperaLab-Cache':'offline','Cache-Control':'no-store'}});
+    return offlineJSON(saved);
   }
 }
 self.addEventListener('fetch',event=>{
@@ -43,15 +46,20 @@ self.addEventListener('fetch',event=>{
   if(request.mode!=='navigate'&&!/\.(?:json|css|js|webp|png|jpg|svg|woff2|webmanifest|html)$/.test(path))return;
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE);
+    async function fallback(error){
+      const saved=await cache.match(request);
+      if(!saved)return error;
+      return path.endsWith('.json') ? offlineJSON(saved) : saved;
+    }
     try{
       const response=await fetch(request,{cache:'no-store'});
-      if(!response.ok)return (await cache.match(request))||response;
+      if(!response.ok)return fallback(response);
       if(!response.redirected && response.status===200){
         await cache.put(request,response.clone()).catch(()=>{});
       }
       return response;
     } catch {
-      return (await cache.match(request))||Response.error();
+      return fallback(Response.error());
     }
   })());
 });
