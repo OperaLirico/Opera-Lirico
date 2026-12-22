@@ -194,6 +194,45 @@ class AutoPublishTests(unittest.TestCase):
                          [different_type])
         self.assertEqual(curated["application_deadline_date"], "2027-01-09")
 
+    def test_student_support_call_is_not_an_opera_audition(self):
+        item = self.page(title="Conservatorio Pollini", content_excerpt=(
+            "BANDO PER COLLABORAZIONI STUDENTESCHE A.A. 2026/2027 - 200 ORE. "
+            "Bando di selezione per supporto ai corsi di Batteria jazz, Canto, Canto jazz e Pianoforte."))
+        self.assertIsNone(p.opportunity(item, {"conservatorio.example"}, date(2026,12,7), "now"))
+        # A related item in the footer must not hide a genuine audition.
+        real = self.page()
+        real["content_excerpt"] += " " + ("Altre notizie " * 22) + item["content_excerpt"]
+        self.assertIsNotNone(p.opportunity(real, {"conservatorio.example"}, date(2026,12,7), "now"))
+
+    def test_application_page_matches_only_its_curated_competition(self):
+        url = "https://example.it/domanda-di-ammissione-concorso-lirico/"
+        curated = dict(id="contest", opportunity_type="vocal_competition",
+                       publisher_status="official", review_status="verified",
+                       publication_status="published", application_url=url,
+                       application_deadline_date="2027-03-22")
+        form = dict(id="auto-form", source_url=url+"?utm_source=a",
+                    opportunity_type="vocal_competition", application_deadline_date="2027-03-22")
+        other = [dict(form, application_deadline_date="2028-03-22"),
+                 dict(form, opportunity_type="choir"), dict(form, source_url="https://example.it/iscrizioni/")]
+        self.assertEqual(p.exclude_curated_opportunities([form]+other,[curated]),other)
+        shared = dict(curated, application_url=other[-1]["source_url"])
+        self.assertEqual(p.exclude_curated_opportunities([other[-1]],[shared]),[other[-1]])
+
+    def test_competition_across_months_does_not_collapse_to_last_day(self):
+        page = self.page(title="Concorso di canto lirico", content_excerpt=(
+            "Sez. 8 Canto Lirico (solisti e gruppi max 4 elementi). Scadenza iscrizioni 15 Maggio 2027 "
+            "Competizione dal 30 Maggio al 5 Giugno 2027 Gala Conclusivo 6 Giugno 2027"),
+            application_deadline_candidates=["2027-05-15"],
+            classified_event_date_candidates=["2027-06-05"])
+        result = p.opportunity(page,{"conservatorio.example"},date(2026,12,7),"now")
+        self.assertEqual(result["audition_start_at"][:10],"2027-05-30")
+        self.assertEqual(result["audition_end_at"][:10],"2027-06-05")
+        self.assertEqual(result["application_deadline_date"],"2027-05-15")
+        page["content_excerpt"]=page["content_excerpt"].replace("30 Maggio","31 Aprile")
+        self.assertIsNone(p.opportunity(page,{"conservatorio.example"},date(2026,12,7),"now"))
+        page["content_excerpt"]=page["content_excerpt"].replace("31 Aprile","12 Maggio")
+        self.assertIsNone(p.opportunity(page,{"conservatorio.example"},date(2026,12,7),"now"))
+
     def test_merge_preserves_both_organizer_notice_and_application_form_evidence(self):
         import json
         import tempfile
