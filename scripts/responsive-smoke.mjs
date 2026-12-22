@@ -181,6 +181,14 @@ for (const path of pages) {
           await page.waitForFunction(id=>document.activeElement?.id==="record-"+id,id);
           await page.fill("#europeSearchInput","Munchen");
           if (!await page.locator(".europe-institution-card:visible").count()) failures.push("Missing unaccented match");
+          await page.locator('#conservatori [data-back="tiles"]').first().click();
+          await page.locator('.tile[data-open="music-library"]').click();
+          const aria = page.locator('.music-feature-item[data-suggest="La donna è mobile"]');
+          await aria.waitFor();
+          await checkAccessibility("score list");
+          await aria.click();
+          await page.locator(".music-score a[download]").first().waitFor();
+          await checkAccessibility("score details");
         }
       }
     } catch (error) {

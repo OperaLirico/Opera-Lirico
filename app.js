@@ -330,7 +330,7 @@ function musicScore(item){
   return `<div class="music-score">
     <div><strong>${esc(s?.edition_title||'乐谱')}${path?' · '+esc(item.scorePages)+' 页':''}</strong>
       ${credits.length?`<p>${credits.join('　')}</p>`:''}</div>
-    <div class="sheet-actions">${link}${path?`<a class="sheet-save" href="${esc(path)}" download aria-label="下载乐谱 PDF · ${esc(item.title)}">下载 PDF</a>`:''}</div>
+    <div class="sheet-actions">${link}${path?`<a class="sheet-save" href="${esc(path)}" download aria-label="下载 PDF · ${esc(item.title)}">下载 PDF</a>`:''}</div>
   </div>`;
 }
 function renderMusicSearch(rawQuery){
