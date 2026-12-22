@@ -41,7 +41,7 @@
   <link rel="icon" href="assets/loggia.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
   <link rel="stylesheet" href="styles.css?v=ux20">
-  <link rel="stylesheet" href="taste-home.css?v=1.6">
+  <link rel="stylesheet" href="taste-home.css?v=1.7">
   <link rel="preload" as="font" type="font/woff2" href="assets/operalab-sc.woff2" crossorigin>
   <link rel="preload" href="assets/teatro.webp" as="image">
   <title>OperaLab.｜欧洲声乐机会、音乐学院招生与曲目资料</title>
@@ -129,7 +129,7 @@
       <button class="tile" type="button" data-open="conservatori"><span class="tile-title">音乐学院</span><span>院校名录与入学考试</span></button>
       <button class="tile" type="button" data-open="opera-academies"><span class="tile-title">歌剧院培训</span><span>青年艺术家计划与合唱学校</span></button>
       <a class="tile tile-link" href="masterclasses.html"><span class="tile-title">大师班</span><span>导师、费用与课程安排</span></a>
-      <button class="tile" type="button" data-open="music-library"><span class="tile-title">曲目资料</span><span>唱词、中文大意与乐谱出处</span></button>
+      <button class="tile" type="button" data-open="music-library"><span class="tile-title">曲目资料</span><span>乐谱 PDF、唱词与中文大意</span></button>
       <a class="tile tile-link" href="voice-anatomy.html"><span class="tile-title">发声解剖</span><span>器官图谱、喉部机制与测验</span></a>
     </div></div>
     <div class="engraving"><img src="assets/scala-1779.jpg" loading="lazy" alt="米兰斯卡拉剧院立面，1779 年" width="470" height="337"></div>
@@ -171,34 +171,38 @@
     <section class="shell wrap section music-section panel" id="music-library" hidden>
       <button class="panel-back" type="button" data-back="tiles">返回首页</button>
       <div class="section-head">
-        <div><div class="eyebrow">Vocal Repertoire</div><h2>声乐曲目库</h2><p>按作品、作曲家、唱词或声部查找咏叹调与艺术歌曲。</p></div>
+        <div><div class="eyebrow">Vocal Repertoire</div><h2>声乐曲目库</h2><p>查找声乐谱、唱词和中文大意。</p></div>
         <span id="repertoireCount" class="count-pill">读取曲目…</span>
       </div>
       <form id="musicSearchForm" class="music-search" role="search">
         <label class="music-search-field">
           <span aria-hidden="true">⌕</span>
-          <input id="musicSearchInput" type="search" placeholder="搜索作品、作曲家或歌词，例如 An die Musik" autocomplete="off" aria-label="搜索声乐曲目">
+          <input id="musicSearchInput" type="search" placeholder="作品、作曲家或唱词" autocomplete="off" aria-label="搜索声乐曲目">
         </label>
         <button type="submit">搜索</button>
       </form>
-      <div class="music-filter-row"><label class="music-voice-filter"><span>按声部筛选</span><select id="musicVoiceFilter" aria-label="按声部筛选曲目"><option value="all">全部声部</option><option value="tenor">男高音</option><option value="soprano">女高音</option><option value="mezzo">女中音</option><option value="contralto">女低音</option><option value="baritone">男中音</option><option value="bass">男低音</option></select></label></div>
-      <div class="chipbar">
-        <span>热门作品：</span>
-        <button type="button" class="search-chip" data-query="Nessun dorma">Nessun dorma</button>
-        <button type="button" class="search-chip" data-query="La donna è mobile">La donna è mobile</button>
-        <button type="button" class="search-chip" data-query="Amarilli, mia bella">Amarilli</button>
-        <button type="button" class="search-chip" data-query="Una furtiva lagrima">Una furtiva lagrima</button>
-        <button type="button" class="search-chip" data-query="Nina">Nina</button>
-        <button type="button" class="search-chip" data-query="Lascia ch'io pianga">Lascia ch'io pianga</button>
-        <button type="button" class="search-chip" data-query="O mio babbino caro">O mio babbino caro</button>
-        <button type="button" class="search-chip" data-query="Casta Diva">Casta Diva</button>
-        <button type="button" class="search-chip" data-query="An die Musik">An die Musik</button>
-        <button type="button" class="search-chip" data-query="Ständchen">Ständchen</button>
-        <button type="button" class="search-chip" data-query="L'invitation au voyage">Duparc · L'invitation</button>
-        <button type="button" class="search-chip" data-query="Ideale">Ideale</button>
+      <div class="music-filter-row">
+        <label class="sheet-filter"><input type="checkbox" id="musicPdfOnly">只看本站 PDF</label>
+        <label class="music-voice-filter"><span>按声部筛选</span><select id="musicVoiceFilter" aria-label="按声部筛选曲目"><option value="all">全部声部</option><option value="tenor">男高音</option><option value="soprano">女高音</option><option value="mezzo">女中音</option><option value="contralto">女低音</option><option value="baritone">男中音</option><option value="bass">男低音</option></select></label>
       </div>
+      <details class="quick-music"><summary>热门作品</summary>
+        <div class="chipbar">
+          <button type="button" class="search-chip" data-query="Nessun dorma">Nessun dorma</button>
+          <button type="button" class="search-chip" data-query="La donna è mobile">La donna è mobile</button>
+          <button type="button" class="search-chip" data-query="Amarilli, mia bella">Amarilli</button>
+          <button type="button" class="search-chip" data-query="Una furtiva lagrima">Una furtiva lagrima</button>
+          <button type="button" class="search-chip" data-query="Nina">Nina</button>
+          <button type="button" class="search-chip" data-query="Lascia ch'io pianga">Lascia ch'io pianga</button>
+          <button type="button" class="search-chip" data-query="O mio babbino caro">O mio babbino caro</button>
+          <button type="button" class="search-chip" data-query="Casta Diva">Casta Diva</button>
+          <button type="button" class="search-chip" data-query="An die Musik">An die Musik</button>
+          <button type="button" class="search-chip" data-query="Ständchen">Ständchen</button>
+          <button type="button" class="search-chip" data-query="L'invitation au voyage">Duparc · L'invitation</button>
+          <button type="button" class="search-chip" data-query="Ideale">Ideale</button>
+        </div>
+      </details>
       <div id="musicSearchResults" aria-live="polite"></div>
-      <p class="music-rights-note">原文朗读由 Google 翻译提供。下载乐谱前，请在 IMSLP 核对版本和版权说明。</p>
+      <p class="music-rights-note">归档曲目以唱词为主。使用乐谱请留意所在地的版权规定。</p>
     </section>
     <section class="shell wrap section panel" id="conservatori" hidden>
       <button class="panel-back" type="button" data-back="tiles">返回首页</button>
@@ -280,7 +284,7 @@
   <script src="subscribe.js?v=1" defer></script>
   <script src="social-submit.js?v=1" defer></script>
   <script src="deadline-calendar.js?v=2" defer></script>
-  <script src="app.js?v=edition6" defer></script>
+  <script src="app.js?v=edition7" defer></script>
 
   <script src="structured-data.js?v=1" defer></script>
   <script type="module" src="assets/moments/moments.js"></script>

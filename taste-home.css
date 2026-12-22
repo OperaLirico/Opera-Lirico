@@ -296,3 +296,36 @@ html body .quick-find input:focus-visible{outline:0!important}
  #agendaTabs button{min-width:32px}
  #front #directoryHits strong{font-size:1.04rem}
 }
+
+/* Vocal scores */
+#music-library .music-filter-row{justify-content:space-between;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.sheet-filter,.quick-music summary{display:flex;align-items:center;gap:9px;min-height:44px;font-size:.875rem;cursor:pointer}
+.sheet-filter input{margin:0;width:17px;height:17px}
+.quick-music summary{display:list-item;line-height:44px;width:fit-content;color:var(--brand)}
+#music-library .result-meta{margin-top:8px;font-size:.86rem}
+#music-library .music-feature-group{border-top:1px solid var(--ink);margin:18px 0 30px}
+#music-library .music-feature-group h3{margin:0 0 6px;font-size:1.26rem}
+#music-library .music-feature-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,76px)}
+.music-row{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);min-width:0}
+.music-row .music-feature-item{flex:1;min-width:0;border:0;background:none;transform:none;padding:14px 0;gap:3px}
+.music-row .music-feature-item strong{font:600 1.15rem/1.35 var(--serif)}
+.music-row .music-feature-item span{font-size:.84rem;color:var(--ink-soft)}
+.music-feature-item:hover strong,.sheet-link:hover{text-decoration:underline;text-underline-offset:.2em;color:var(--brand-2)}
+.sheet-link,.sheet-save{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--brand);font-weight:600;font-size:.91rem;white-space:nowrap;text-decoration:none}
+.music-row .sheet-link{min-width:58px;font-size:.84rem}
+#music-library .music-score{padding:14px 0;border-bottom:1px solid var(--line);gap:10px}
+.music-score strong{font-size:.94rem}
+.music-score p a{display:inline-block;padding:3px 0}
+.sheet-actions{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.sheet-save{padding:0 18px;background:var(--brand);color:white;border-radius:4px}
+.sheet-save:hover{background:var(--brand-2)}
+@media(max-width:820px){
+  #music-library .music-feature-list{grid-template-columns:1fr}
+  #music-library .music-search-field{flex:1 1 0;min-width:0;padding:9px 12px}
+  #music-library .music-search-field input{width:100%;font-size:16px}
+  #music-library .music-search button[type=submit]{padding:10px 15px}
+  #music-library .music-voice-filter span{display:none}
+  #music-library .music-voice-filter select{width:auto;min-width:0}
+  .music-row .music-feature-item strong{font-size:1.05rem}
+  #music-library .music-result{padding:16px}
+}
