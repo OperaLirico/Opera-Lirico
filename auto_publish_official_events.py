@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 from discover_masterclasses import canonical_url, is_already_published, is_generic_candidate_title
-from discover_italian_vocal_web import extract_event_dates
+from discover_italian_vocal_web import ITALIAN_MONTHS, extract_event_dates
 from social_sources import untrusted_publisher
 
 ROOT=Path(__file__).resolve().parent
@@ -145,6 +145,35 @@ def classify_type(blob):
     if re.search(r"\b(young artist|academy|accademia)\b", text, re.I):
         return "academy"
     return "other_vocal"
+
+
+# The date classifier can recognize just the end of "dal 30 maggio al 5 giugno 2027".
+# Only complete a competition range when that same end date was independently classified.
+_MONTH = "|".join(ITALIAN_MONTHS)
+COMPETITION_PERIOD = re.compile(
+    rf"\b(?:competizione|concorso)\s+dal\s+(\d{{1,2}})\s+({_MONTH})\s+al\s+"
+    rf"(\d{{1,2}})\s+({_MONTH})\s+(20\d{{2}})\b", re.I)
+
+
+def competition_period(text, dates):
+    if len(dates) != 1:
+        return dates
+    matches = COMPETITION_PERIOD.findall(text)
+    if not matches:
+        return dates
+    if len(matches) != 1:
+        return None
+    d1, m1, d2, m2, year = matches[0]
+    try:
+        start = date(int(year), ITALIAN_MONTHS[m1.casefold()], int(d1)).isoformat()
+        end = date(int(year), ITALIAN_MONTHS[m2.casefold()], int(d2)).isoformat()
+    except ValueError:
+        return None
+    if start > end or dates[0] != end:
+        return None
+    return [start, end]
+
+
 def opportunity(p,domains,today,stamp):
     if untrusted_publisher(p): return None
     url=clean(p.get("final_url") or p.get("url"),2000); domain=host(url)
@@ -166,6 +195,9 @@ def opportunity(p,domains,today,stamp):
     # their extracted text. Do not let a vocal notice in that unrelated text turn
     # an instrument-specific course/admission page into a singer opportunity.
     if re.search(r"\b(?:basso elettrico|electric bass|bass guitar)\b", title, re.I): return None
+    # A student-assistant job can mention singing in a list of supported classes.
+    if re.search(r"\bcollaborazion[ei]\s+studentesch[ea]\b", title+" "+excerpt[:250], re.I):
+        return None
     if INSTRUMENTAL_TITLE.search(title) and not VOICE.search(title): return None
     if len(re.findall(r"20\d\d-\d\d-\d\dT\d\d:\d\d", excerpt)) > 1: return None
     if CANCELLED.search(blob) or p.get("review_status") in {"rejected","needs_re_review"}: return None
@@ -175,6 +207,11 @@ def opportunity(p,domains,today,stamp):
     events=future(p.get("classified_event_date_candidates",[]),today)
     if p.get("application_deadline_candidates") and not deadlines: return None
     if p.get("classified_event_date_candidates") and not events: return None
+    kind = classify_type(blob)
+    if kind == "vocal_competition":
+        events = competition_period(excerpt, events)
+        if events is None or (events and deadlines and deadlines[0] > events[0]):
+            return None
     if len(events)>2 or (events and deadlines and deadlines[0]>events[-1]): return None
     if not deadlines and not events: return None
     if p.get("extractor_version", 0) >= 6:
@@ -188,7 +225,7 @@ def opportunity(p,domains,today,stamp):
     voices=[v for pat,v in VOICE_MAP if pat.search(blob)] or ["unspecified"]
     if re.search(r"\ball voices|tutte le vocalità|tutte le voci\b",blob,re.I): voices=["all_voices"]
     item={"id":ident("auto-official-opportunity",url,title),"title":title or clean(urlsplit(url).path.rsplit("/",1)[-1],240),
-      "opportunity_type":classify_type(blob),"voice_types":sorted(set(voices)),
+      "opportunity_type":kind,"voice_types":sorted(set(voices)),
       "location":", ".join(p.get("regions") or []) or "意大利（具体地点见官方公告）",
       "source_name":name,"source_url":url,"announcement_url":url,
       "publisher_status":"official","review_status":"verified","publication_status":"published",
@@ -238,19 +275,31 @@ def opportunity_notice_keys(item, fields=("source_url", "official_pdf_url", "ann
 
 def exclude_curated_opportunities(candidates, published_items):
     """Do not publish a second listing or overwrite curated deadlines from extraction."""
-    curated = {
-        (item.get("opportunity_type"), key)
-        for item in published_items
-        if not item.get("id", "").startswith("auto-")
-        and item.get("publisher_status") == "official"
-        and item.get("review_status") == "verified"
-        and item.get("publication_status") in {"published", "archived"}
-        for key in opportunity_notice_keys(item)
-    }
+    curated = set()
+    competition_forms = set()
+    for item in published_items:
+        if (item.get("id", "").startswith("auto-") or item.get("publisher_status") != "official"
+                or item.get("review_status") != "verified"
+                or item.get("publication_status") not in {"published", "archived"}):
+            continue
+        kind = item.get("opportunity_type")
+        curated.update((kind, key) for key in opportunity_notice_keys(item))
+        deadline = item.get("application_deadline_date") or (item.get("application_deadline_at") or "")[:10]
+        if kind == "vocal_competition" and deadline:
+            for key in opportunity_notice_keys(item, ("application_url",)):
+                if re.search(r"(?:domanda-di-ammissione|entry-form|application-form|modulo-di-iscrizione)",
+                             urlsplit(key).path, re.I):
+                    competition_forms.add((key, deadline))
+
     def is_duplicate(item):
         # The candidate primary URL is its identity. A linked regulation can
         # be shared by distinct notices, roles or voice-specific forms.
         keys = opportunity_notice_keys(item, ("source_url",))
+        # A specific entry form is not a second competition. Generic sign-up
+        # pages, shared forms for different sections and later editions stay independent.
+        if (item.get("opportunity_type") == "vocal_competition"
+                and any((key, item.get("application_deadline_date")) in competition_forms for key in keys)):
+            return True
         primary = clean(item.get("source_url"))
         if keys and urlsplit(primary).path.lower().endswith(".pdf"):
             for field in ("announcement_url", "application_url"):
