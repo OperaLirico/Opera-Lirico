@@ -41,7 +41,7 @@
   <link rel="icon" href="assets/loggia.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
   <link rel="stylesheet" href="styles.css?v=ux20">
-  <link rel="stylesheet" href="taste-home.css?v=1.5">
+  <link rel="stylesheet" href="taste-home.css?v=1.6">
   <link rel="preload" as="font" type="font/woff2" href="assets/operalab-sc.woff2" crossorigin>
   <link rel="preload" href="assets/teatro.webp" as="image">
   <title>OperaLab.｜欧洲声乐机会、音乐学院招生与曲目资料</title>
@@ -50,7 +50,7 @@
 
 
 <link rel="stylesheet" href="assets/site-system.css?v=edition2">
-<script src="edition.js?v=5" defer></script>
+<script src="edition.js?v=6" defer></script>
 </head>
 <body class="taste-home">
   <header class="topbar nav">
@@ -80,6 +80,7 @@
   <section id="top" class="opening" data-enter aria-labelledby="home-title">
     <img class="stage" src="assets/teatro.webp" alt="" width="2172" height="724" fetchpriority="high">
     <div class="measure cover">
+      <div class="issue-date"><time id="boardUpdated" hidden></time></div>
       <h1 id="home-title">意大利声乐机会</h1>
       <p id="issueSummary" aria-live="polite">试镜、比赛和大师班</p>
       <form class="quick-find" id="boardSearch" role="search" aria-label="搜索机会和院校">
@@ -93,16 +94,15 @@
     <section id="board" aria-labelledby="nextTitle">
       <div class="spread-title">
         <h2 id="nextTitle" tabindex="-1">近期截止</h2>
-        <time id="romeIssue" lang="it"></time>
         <button type="button" class="plain" id="jumpCalendar">看日历</button>
         <button id="showMore" class="plain" type="button" hidden>查看全部</button>
       </div>
       <div id="agendaTabs" role="group" aria-label="按机会类型浏览"></div>
       <div id="filterSummary" role="status" hidden></div>
-      <p class="quiet" id="diaryStatus" hidden>部分项目没能加载，请稍后刷新。</p>
+      <p class="quiet" id="diaryStatus" hidden>部分项目未能更新，请稍后刷新。</p>
       <div id="nextList" aria-live="polite"><p class="quiet">正在加载…</p></div>
       <div id="otherDays" hidden></div>
-      <p class="quiet" id="agendaNote" role="note" data-moment="word-highlight">左侧为报名截止日，均为意大利当地时间。</p>
+      <p class="quiet" id="agendaNote" role="note" data-moment="word-highlight">以上均为意大利当地时间。</p>
       <section id="directoryHits" aria-label="院校目录匹配结果" hidden></section>
     </section>
     <section id="calendar" class="almanac" aria-labelledby="calendarTitle">
@@ -115,9 +115,9 @@
         <h3 id="errataTitle">报名前请留意</h3><div id="correctionList"></div>
       </aside>
       <details class="method">
-        <summary>日历里有哪些日期？</summary>
-        <p>点有圆点的日期，查看当天截止的项目和相应的课程、比赛日期。</p>
-        <p>日历只标报名截止日。课程预告、简章中截止日期不一致的项目暂不列入。</p>
+        <summary>如何查看报名日历？</summary>
+        <p>点选带圆点的日期，可查看当天截止的项目、课程期次和比赛日期。</p>
+        <p>未公布截止日或截止日有出入的项目暂不列入日历。</p>
       </details>
     </section>
   </div>
@@ -135,15 +135,15 @@
     <div class="engraving"><img src="assets/scala-1779.jpg" loading="lazy" alt="米兰斯卡拉剧院立面，1779 年" width="470" height="337"></div>
   </section>
   <details id="share-call" class="measure">
-    <summary>分享试镜或课程消息</summary>
+    <summary>分享试镜或课程信息</summary>
     <form id="tipForm" method="post" autocomplete="off">
-      <p>在 Instagram 或 Facebook 看到招募？发来原帖、文字或海报，选一种就可以。附上主办方和年份，更方便我们找到简章。</p>
+      <p>在 Instagram 或 Facebook 上看到招募信息？发来原帖链接、文字或海报即可。</p>
       <label>原帖链接<input type="url" id="tipUrl" maxlength="1500" placeholder="https://www.instagram.com/p/…" inputmode="url"></label>
       <label>招募原文<textarea rows="4" id="tipText" maxlength="3000" placeholder="可粘贴意大利语或英语原文"></textarea></label>
       <label>海报或截图<input type="file" id="tipPoster" accept="image/jpeg,image/png,image/webp" aria-describedby="imageNote"></label>
       <small id="imageNote">JPG、PNG 或 WebP，最大 10 MB。请裁掉头像、评论和私人联系方式。</small>
       <label hidden>请留空<input id="tipWebsite" tabindex="-1"></label>
-      <p>我们会识别海报文字，向主办方官网核对。投稿仅供编辑查看，图片最多保存 7 天，文字和链接最多 30 天。<a href="privacy.html#tips" target="_blank" rel="noopener">隐私说明</a></p>
+      <p>投稿仅供编辑查看。系统会提取海报文字。图片最多保存 7 天，文字和链接最多 30 天。<a href="privacy.html#tips" target="_blank" rel="noopener">隐私说明</a></p>
       <label class="tip-consent"><input type="checkbox" id="tipConsent" required>我有权分享这则公告，同意将它用于核对招募信息。</label>
       <button type="submit" class="newsletter-link" disabled>发给编辑</button>
       <p id="tipResult" role="status" aria-live="polite"></p>
@@ -163,7 +163,7 @@
 <section class="shell wrap section panel" id="open-calls" hidden>
       <button class="panel-back" type="button" data-back="tiles">返回首页</button>
       <div class="section-head">
-        <div><div class="eyebrow">Auditions · Competitions</div><h2>招募与比赛</h2><p>最早截止的排在前面，时间以意大利当地为准。 <a href="#share-call">分享招募消息</a></p></div>
+        <div><div class="eyebrow">Auditions · Competitions</div><h2>招募与比赛</h2><p>按报名截止时间排序，均为意大利时间。 <a href="#share-call">分享招募消息</a></p></div>
       </div>
       <div id="callTabs" role="group" aria-label="项目类别"></div>
       <div id="opportunities" class="opportunity-list" aria-live="polite"></div>
@@ -198,7 +198,7 @@
         <button type="button" class="search-chip" data-query="Ideale">Ideale</button>
       </div>
       <div id="musicSearchResults" aria-live="polite"></div>
-      <p class="music-rights-note">点击“原文朗读”将跳转至 Google 翻译收听发音；乐谱链接将打开 IMSLP 的相关作品页面。不同版本的可用性和版权状态可能不同，使用或下载前请查看对应页面说明。</p>
+      <p class="music-rights-note">原文朗读由 Google 翻译提供。下载乐谱前，请在 IMSLP 核对版本和版权说明。</p>
     </section>
     <section class="shell wrap section panel" id="conservatori" hidden>
       <button class="panel-back" type="button" data-back="tiles">返回首页</button>
@@ -256,7 +256,7 @@
   <div class="newsletter-content">
     <div class="newsletter-copy">
       <h2 id="newsletter-title">每周声乐机会简报</h2>
-      <p>每周按声部整理新公告和即将截止的项目。</p>
+      <p>按声部收取新公告和报名截止提醒。</p>
     </div>
     <form id="newsletterForm" class="newsletter-form" novalidate>
       <label class="nl-field" for="nlEmail"><span>邮箱</span><input id="nlEmail" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com"></label>
@@ -269,18 +269,18 @@
       <input id="nlHp" class="nl-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="newsletter-link" type="submit" id="nlSubmit">订阅简报</button>
       <p id="nlStatus" class="nl-status" role="status" aria-live="polite"></p>
-      <p class="nl-note">提交后请点击确认邮件中的链接完成订阅。<a href="https://buttondown.com/wl19971007/archive" target="_blank" rel="noopener noreferrer">查看往期</a></p>
+      <p class="nl-note">收到邮件后，点击链接确认订阅。<a href="https://buttondown.com/wl19971007/archive" target="_blank" rel="noopener noreferrer">查看往期</a></p>
     </form>
   </div>
 </section>
   </main>
-  <footer class="closing wrap"><div class="footer-inner"><div class="footer-brand"><strong>OperaLab.</strong><p>欧洲声乐学习与舞台机会</p><p class="art-credit">剧院立面图取自 <a href="https://commons.wikimedia.org/wiki/File:Milano_-_Il_progetto_del_Piermarini_per_il_teatro_alla_Scala_-_1779.jpg" rel="noopener noreferrer" target="_blank">Giuseppe Piermarini《斯卡拉剧院设计图》</a>，1779 年，公有领域。</p></div><nav aria-label="页脚导航"><a href="./">首页</a><a href="masterclasses.html">大师班</a><a href="voice-anatomy.html">发声解剖</a><a href="privacy.html">隐私说明</a></nav><button id="installButton" class="plain" hidden>安装到主屏幕</button></div></footer>
+  <footer class="closing wrap"><div class="footer-inner"><div class="footer-brand"><strong>OperaLab.</strong><p>欧洲声乐学习与舞台机会</p></div><nav aria-label="页脚导航"><a href="./">首页</a><a href="masterclasses.html">大师班</a><a href="voice-anatomy.html">发声解剖</a><a href="privacy.html">隐私说明</a></nav><button id="installButton" class="plain" hidden>安装到主屏幕</button></div></footer>
   <script src="site-config.js?v=1" defer></script>
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"42879f330b824eb4843baa5bd13ba002"}'></script>
   <script src="subscribe.js?v=1" defer></script>
   <script src="social-submit.js?v=1" defer></script>
   <script src="deadline-calendar.js?v=2" defer></script>
-  <script src="app.js?v=edition5" defer></script>
+  <script src="app.js?v=edition6" defer></script>
 
   <script src="structured-data.js?v=1" defer></script>
   <script type="module" src="assets/moments/moments.js"></script>

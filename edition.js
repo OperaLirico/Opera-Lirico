@@ -172,6 +172,23 @@ window.Opera = (() => {
     if (typeof raw === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
     return raw && Number.isFinite(+new Date(raw)) ? dateFormat.format(new Date(raw)) : '';
   }
+  function showBoardUpdate(stamps) {
+    const time=$('#boardUpdated');
+    if(!time)return;
+    // Only timestamp a complete, online edition. A crawler run is not a content update.
+    const now=Date.now();
+    if(!stamps.length || !stamps.every(value=>exact(value)&&Date.parse(value)<=now)){
+      time.hidden=true;
+      time.removeAttribute('datetime');
+      time.textContent='';
+      return;
+    }
+    const latest=new Date(Math.max(...stamps.map(Date.parse)));
+    const format=new Intl.DateTimeFormat('zh-CN',{timeZone:'Europe/Rome',dateStyle:'long',timeStyle:'short',hourCycle:'h23'});
+    time.dateTime=latest.toISOString();
+    time.textContent='更新于 '+format.format(latest)+' · 意大利时间';
+    time.hidden=false;
+  }
   function upcoming(raw) {
     if(!raw) return false;
     if(/^\d{4}-\d{2}-\d{2}$/.test(raw)) return validDate(raw) && raw >= day();
@@ -262,12 +279,10 @@ window.Opera = (() => {
     if (!$('#diary')) return;
     const rank = r=>ready(r)?0:r.state==='closed'||r.deadline&&!upcoming(r.deadline)?3:r.state==='preview'?2:1;
     const all=[...catalog.values()].filter(r=>r.type&&rank(r)!==3).sort((a,b)=>rank(a)-rank(b)||order(a,b));
-    const issue=$('#romeIssue');
+    const issue=$('#issueSummary');
     if(issue){
-      issue.dateTime=day();
-      issue.textContent=new Intl.DateTimeFormat('it-IT',{day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Rome'}).format(new Date());
       const timed=all.filter(ready).length,preview=all.filter(r=>r.state==='preview').length;
-      $('#issueSummary').textContent=[
+      issue.textContent=[
         timed?timed+' 项正在报名':'',preview?preview+' 门大师班预告':''
       ].filter(Boolean).join('，')||'近期试镜、比赛和大师班';
       const flags=all.filter(r=>r.warning||r.deadlineConflict);
@@ -292,7 +307,6 @@ window.Opera = (() => {
     // and show the selected day by the grid, so changing days doesn't move it.
     const dailyEntries=selected?entries.filter(e=>day(e.deadline)===selected):[];
     const filterDay=selected&&!stacked?.matches;
-    if(issue)issue.hidden=!!filterDay;
     summary.hidden=!query&&!group&&!filterDay;
     const shown=filterDay?dailyEntries:matches;
     summary.textContent=[filterDay?dayHeading(selected):'',query?'“'+$('#query').value.trim()+'”':'',group,shown.length+' 项机会',schools?schools+' 条院校资料':''].filter(Boolean).join(' · ');
@@ -474,5 +488,5 @@ window.Opera = (() => {
   window.addEventListener('storage',e=>{if(!memory&&(e.key===key||!e.key)){saved=read();sync();renderPlans();}});
   window.addEventListener('pageshow',()=>{if(!memory)saved=read();sync();renderPlans();});
   sync();
-  return {setDirectory,termsFor,cityNames,canon,trusted,validDate,auditionText,add,course,courseDates,saveButton,day,upcoming,label,diary,renderPlans,safeLink,get,catalog,importBookmarks,translated};
+  return {setDirectory,termsFor,cityNames,canon,trusted,validDate,auditionText,add,course,courseDates,saveButton,day,upcoming,label,showBoardUpdate,diary,renderPlans,safeLink,get,catalog,importBookmarks,translated};
 })();

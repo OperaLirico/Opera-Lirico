@@ -110,6 +110,14 @@ for (const path of pages) {
         if (/待复核|核对 \d{4}/.test(await page.locator("#nextList").innerText())) {
           failures.push("Review queue labels leaked into the public agenda");
         }
+        const stamp=page.locator("#boardUpdated");
+        await stamp.waitFor({state:"visible"});
+        const positioned=await stamp.evaluate(t=>{
+          const rect=t.getBoundingClientRect();
+          return rect.bottom<=document.querySelector("#home-title").getBoundingClientRect().top &&
+            rect.left>=0 && rect.right<=innerWidth && t.getClientRects().length===1;
+        });
+        if(!positioned) failures.push("Homepage update time wraps or overlaps at "+viewport.width);
         // Exercise the current catalog without hard-coding a particular season.
         const target = await page.evaluate(() => {
           const {catalog,day,upcoming}=window.Opera;

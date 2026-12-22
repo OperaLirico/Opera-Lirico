@@ -962,7 +962,12 @@ function renderTiles(){
   }
   if(!$('#planner').hidden)Opera.renderPlans();
 }
+async function loadBoard(){
+  const [updates,courseUpdate]=await Promise.all([loadConservatori(),loadMasterclassCount()]);
+  Opera.showBoardUpdate(updates ? [...updates,courseUpdate] : []);
+}
 async function loadMasterclassCount(){
+  let updatedAt;
   try{
     const data=await Opera.get('data/masterclasses.json');
     const isCurrentOrUndated=value=>!value||(Number.isFinite(Date.parse(value))&&Date.parse(value)>=Date.now());
@@ -982,11 +987,14 @@ async function loadMasterclassCount(){
       Opera.course(item,state);
     }
     masterclassCount=items.length;
+    if(!data.offline)updatedAt=data.updated_at;
   }catch{masterclassCount=null;}
   coursesReady=true;
   renderTiles();
+  return updatedAt;
 }
 async function loadConservatori(){
+  let updates;
   try{
     const [data,manual,zh,opportunityData]=await Promise.all([
       'data/conservatori.json','data/conservatori_manual.json','data/conservatori_zh.json','data/opportunities.json'
@@ -995,7 +1003,10 @@ async function loadConservatori(){
     const callStatus=$('#callDataStatus');
     callStatus.hidden=!callsFailed&&!opportunityData.offline;
     callStatus.textContent=callsFailed?'招募与比赛暂时无法刷新，请稍后重试。':callStatus.hidden?'':'更新暂时失败，以下为上次保存的项目。报名前请核对官网。';
-    schoolsFailed=!data||!manual;
+    schoolsFailed=!data||!manual||!!(data.offline||manual.offline);
+    if(!schoolsFailed&&!callsFailed&&!opportunityData.offline){
+      updates=[opportunityData.updated_at,manual.updated_at];
+    }
     opportunities=opportunityData?.items||[];
     conservatoriData=(data?.items||[]).filter(c=>Opera.safeLink(c.url));
     manualNotes={};
@@ -1053,8 +1064,9 @@ async function loadConservatori(){
   renderCalls();
   renderConservatori();
   renderAcademies();
-  if(schoolsFailed)$('#updatedAt').textContent='部分院校资料载入失败，请重试。';
+  if(schoolsFailed)$('#updatedAt').textContent='部分院校资料未能更新，请稍后重试。';
   if(location.hash.includes('/'))route();
+  return schoolsFailed ? null : updates;
 }
 
 
@@ -1167,7 +1179,7 @@ bindPanelLinks();
 $('#refreshButton').addEventListener('click',async event=>{
   const button=event.currentTarget;
   button.textContent='更新中…';button.disabled=true;
-  await Promise.all([loadConservatori(),loadMasterclassCount()]);
+  await loadBoard();
   button.textContent='更新数据';button.disabled=false;
 });
 const europeInput=$('#europeSearchInput');
@@ -1237,8 +1249,7 @@ if(sourcesLink)sourcesLink.addEventListener('click',event=>{const note=$('#sourc
 renderMusicSearch('');
 renderTiles();
 loadRepertoire();
-loadConservatori();
-loadMasterclassCount();
+loadBoard();
 loadEuropeInstitutions();
 
 if(location.hash)route();

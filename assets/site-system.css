@@ -181,8 +181,6 @@ html body .mo-wh .mo-w{color:inherit}
 
 html body .notice-critical{font-size:1rem;line-height:1.7;color:#842636;padding:10px 0;margin:0}
 html body .mast .wordmark span{color:#832738}
-html body .art-credit{max-width:37em}
-html body .art-credit a{color:inherit}
 html body :is(.card-link,.doc-link,.master-link,.tile,.plain,.bookmark):active{transform:translateY(1px)}
 
 ::selection{background:#e2c6bd;color:#351421}
