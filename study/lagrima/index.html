@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>偷洒一滴泪 · 读谱手记 | OperaLab.</title>
+  <meta name="description" content="在多尼采蒂《爱之甘醇》的原谱上，读懂四处表情记号，跟唱内莫里诺的第一句。">
+  <link rel="stylesheet" href="study.css">
+  <script defer src="study.js"></script>
+</head>
+<body>
+  <nav aria-label="曲目资料"><a href="../../#music-library">← 曲目库</a><a href="../../data/scores/una-furtiva-lagrima.pdf">原谱</a><a class="save" href="opera-lab-lagrima.pdf" download>下载注释版 PDF</a></nav>
+  <main>
+    <header>
+      <div class="folio"><b>OperaLab.</b> 读谱手记 <span>01</span></div>
+      <h1>偷洒一滴泪 <i lang="it">Una furtiva lagrima</i></h1>
+      <p>多尼采蒂《爱之甘醇》第二幕　内莫里诺 · 男高音</p>
+      <p class="listening">阿迪娜落了一滴泪。内莫里诺终于明白，她也爱着自己。先听钢琴怎么在九小节里把这句话引出来。</p>
+    </header>
+    <p class="help">点术语或唱词，对照谱上标记。再点一次看全部。<button id="magnify" aria-pressed="false" type="button" hidden>放大谱面</button></p>
+    <section aria-label="钢琴前奏">
+      <div class="system">
+        <div class="staff">
+          <img src="s1.png" width="1772" height="400" alt="第 1 至 3 小节，八六拍。开头上方标 Larghetto，两行谱之间标 p。">
+          <span data-mark="tempo" class="tempo"></span><span data-mark="soft" class="soft"></span>
+        </div>
+        <div class="notes">
+          <small>钢琴前奏　·　1 – 3</small>
+          <button type="button" data-cue="tempo"><i lang="it">Larghetto</i> 小广板</button>
+          <button type="button" data-cue="soft"><i lang="it">p · piano</i> 弱奏</button>
+          <p>听左手的分解和弦。每小节两大拍，轻轻摆动。</p>
+        </div>
+      </div>
+      <div class="system">
+        <div class="staff">
+          <img src="s2.png" width="1772" height="384" alt="第 4 至 6 小节，第 6 小节右手旋律下方标有 cresc.。">
+          <span data-mark="grow" class="grow"></span>
+        </div>
+        <div class="notes">
+          <small>第 6 小节</small>
+          <button type="button" data-cue="grow"><i lang="it">cresc. · crescendo</i> 渐强</button>
+          <p>力度随着旋律逐渐增加，留意后面的重音。</p>
+        </div>
+      </div>
+      <div class="system">
+        <div class="staff">
+          <img src="s3.png" width="1772" height="384" alt="第 7 至 9 小节，第 7 小节标 calando。第 9 小节左手转入连续的分解和弦。">
+          <span data-mark="ease" class="ease"></span>
+        </div>
+        <div class="notes">
+          <small>第 7 小节</small>
+          <button type="button" data-cue="ease"><i lang="it">calando</i> 渐弱、渐慢</button>
+          <p>把前一小节推起的力度收回来，速度也稍稍放松。</p>
+        </div>
+      </div>
+    </section>
+    <section class="sing" aria-label="第一句唱词">
+      <div class="system">
+        <div class="staff">
+          <img src="s4.png" width="1772" height="576" alt="第 10 至 12 小节，人声进入。最上方的意大利语唱到 spun-，下一页才收尾。">
+          <span class="words first" data-mark="tear"></span><span class="words last" data-mark="eyes"></span>
+        </div>
+        <div class="notes carry">
+          <small>翻页接唱　·　第 13 小节</small>
+          <div class="staff">
+            <img src="s5.png" width="538" height="176" alt="下一页第一拍，唱 spuntò 的重读音节 tò，随后是休止。">
+            <span class="words tail" data-mark="eyes"></span>
+          </div>
+          <p><i lang="it">spun-</i> 接下页的 <i lang="it">-tò</i>，重音落在末音节。</p>
+        </div>
+      </div>
+      <div class="phrases">
+        <button type="button" data-cue="tear"><small>第 10 – 11 小节</small><i lang="it">Una furtiva lagrima</i>一滴隐秘的泪，</button>
+        <button type="button" data-cue="eyes"><small>第 12 – 13 小节</small><i lang="it">negli occhi suoi spuntò.</i>悄悄涌上她的眼眶。</button>
+      </div>
+      <p class="gloss">意大利语在三行唱词的第一行。中文按乐句译意，演唱时按原文分音节。</p>
+    </section>
+    <footer>H. Millard 编配，1874 年版，第 2 页及第 3 页首小节声部片段。<a href="https://www.loc.gov/item/2023821331/">美国国会图书馆音乐部 · 2023821331</a>　公版谱影，中文注释由 OperaLab 编写。</footer>
+  </main>
+</body>
+</html>

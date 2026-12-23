@@ -11,6 +11,8 @@ on:
       - "collect_vocal_scores.py"
       - "data/repertoire-score.schema.json"
       - "data/scores/**"
+      - "study/**"
+      - "scripts/render-lagrima.py"
       - "app.js"
       - "edition.js"
       - "data/europe_institutions.json"

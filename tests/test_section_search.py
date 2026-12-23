@@ -11,7 +11,7 @@ class SectionSearchTests(unittest.TestCase):
     def test_repertoire_voice_filter_is_connected(self):
         self.assertIn('id="musicVoiceFilter"', INDEX)
         self.assertIn("function matchesVoiceFilter", APP)
-        self.assertIn("visibleRepertoire=repertoire.filter", APP)
+        self.assertIn("visibleRepertoire=repertoire.concat(vocalEntries()).filter(item=>matchesVoiceFilter(item,voiceFilter)", APP)
         self.assertIn("musicVoiceFilter.addEventListener('change'", APP)
         for voice in ("tenor", "soprano", "mezzo", "baritone", "bass", "contralto"):
             self.assertIn(voice, APP)
