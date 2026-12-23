@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
@@ -24,6 +25,8 @@ DATE_ONLY_FIELDS = ("application_deadline_date",)
 def parse_dt(value):
     if not isinstance(value, str) or not value.strip():
         return None
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:[0-5]\d)", value):
+        return None
     try:
         parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
     except (TypeError, ValueError):
@@ -44,27 +47,45 @@ def parse_date(value):
 
 
 def deadline_is_open(item, now):
-    exact = parse_dt(item.get("application_deadline_at"))
-    if exact:
-        return exact > now
+    """Italy catalogue. A calendar date never supplies an official closing time."""
+    if item.get("application_deadline_at") is not None:
+        exact = parse_dt(item["application_deadline_at"])
+        return exact is not None and not item.get("application_deadline_date") and exact > now
     day = parse_date(item.get("application_deadline_date"))
-    return day is not None and day >= now.date()
+    return day is not None and day >= now.astimezone(ROME).date()
 
 
 def deadline_is_within(item, now, days):
+    if not deadline_is_open(item, now):
+        return False
+    cutoff = now.astimezone(ROME) + timedelta(days=days)
     exact = parse_dt(item.get("application_deadline_at"))
     if exact:
-        return now < exact <= now + timedelta(days=days)
-    day = parse_date(item.get("application_deadline_date"))
-    return day is not None and now.date() <= day <= (now + timedelta(days=days)).date()
+        return exact <= cutoff
+    return parse_date(item["application_deadline_date"]) <= cutoff.date()
 
 
 def deadline_is_expired(item, now):
-    exact = parse_dt(item.get("application_deadline_at"))
-    if exact:
-        return exact <= now
+    if item.get("application_deadline_at") is not None:
+        exact = parse_dt(item["application_deadline_at"])
+        return exact is not None and not item.get("application_deadline_date") and exact <= now
     day = parse_date(item.get("application_deadline_date"))
-    return day is not None and day < now.date()
+    return day is not None and day < now.astimezone(ROME).date()
+
+
+def has_official_evidence(item, now):
+    """Structural check only. This does not re-verify the organizer online."""
+    checked = parse_dt(item.get("last_verified_at") or item.get("checked_at"))
+    links = [item.get(field) for field in ("source_url", "announcement_url", "official_pdf_url")]
+    if (not checked or checked > now or not links[0] or not links[1]
+            or invalid_urls([item]) or not isinstance(item.get("evidence"), list)):
+        return False
+    return any(
+        isinstance(e, dict) and e.get("url") and e["url"] in links
+        and isinstance(e.get("excerpt"), str) and e["excerpt"].strip()
+        and (stamp := parse_dt(e.get("checked_at"))) and stamp <= now
+        for e in item["evidence"]
+    )
 
 
 URL_FIELDS = ("source_url", "announcement_url", "application_url", "official_pdf_url")
@@ -86,14 +107,18 @@ def invalid_urls(records):
                 continue
             try:
                 parsed = urlparse(value) if isinstance(value, str) else None
+                if parsed:
+                    # Accessing port validates the numeric range, which urlparse alone does not.
+                    _ = parsed.port
             except ValueError:
                 parsed = None
             if (
                 not parsed
                 or parsed.scheme != "https"
                 or not parsed.hostname
-                or parsed.username
-                or parsed.password
+                or parsed.username is not None
+                or parsed.password is not None
+                or re.search(r"[\s\\]", value)
             ):
                 findings.append({
                     "id": item.get("id"),
@@ -109,33 +134,16 @@ def is_open_call(item, now):
     if now.utcoffset() is None:
         raise ValueError("now must be timezone-aware")
     now = now.astimezone(ROME)
-    if (item.get("publication_status") != "published"
-            or item.get("review_status") != "verified"
-            or item.get("publisher_status") != "official"
-            or item.get("registration_status") not in (None, "open")
-            or item.get("deadline_conflict")
-            or not item.get("title") or not item.get("announcement_url")
-            or invalid_urls([item])):
+    if (item.get("publication_status") != "published" or item.get("review_status") != "verified"
+            or item.get("publisher_status") != "official" or not item.get("title") or not item.get("id")
+            or item.get("hold") or item.get("deadline_conflict")
+            or item.get("registration_status") not in (None, "open")):
         return False
-    if item.get("application_open_at"):
+    if item.get("application_open_at") is not None:
         opens = parse_dt(item["application_open_at"])
         if not opens or opens > now:
             return False
-    if item.get("application_deadline_date") and item.get("application_deadline_at"):
-        return False
-    verified = parse_dt(item.get("last_verified_at") or item.get("checked_at"))
-    if not item.get("source_url") or not verified or verified > now or item.get("hold"):
-        return False
-    sources = (item["source_url"], item["announcement_url"], item.get("official_pdf_url"))
-    evidence = item.get("evidence")
-    if not isinstance(evidence, list) or not any(
-        isinstance(e, dict) and e.get("url") and e["url"] in sources
-        and isinstance(e.get("excerpt"), str) and e["excerpt"].strip()
-        and (checked := parse_dt(e.get("checked_at"))) and checked <= now
-        for e in evidence
-    ):
-        return False
-    return deadline_is_open(item, now)
+    return deadline_is_open(item, now) and has_official_evidence(item, now)
 
 
 def apply_catalog_holds(items, directory):
@@ -155,6 +163,7 @@ def main() -> None:
     published = [item for item in items if item.get("publication_status") == "published"]
     eligible = [item for item in published if is_open_call(item, now)]
     conflicts = [item for item in published if item.get("deadline_conflict")]
+    evidence_gaps = [item for item in published if not has_official_evidence(item, now)]
     within_7 = [item for item in eligible if deadline_is_within(item, now, 7)]
     within_30 = [item for item in eligible if deadline_is_within(item, now, 30)]
     expired = [item for item in published if deadline_is_expired(item, now)]
@@ -211,6 +220,7 @@ def main() -> None:
         "published_records_in_file": len(published),
         "currently_open_public_records": len(eligible),
         "deadline_conflicts": compact(conflicts),
+        "published_evidence_or_link_gaps": compact(evidence_gaps),
         "deadlines_within_7_days": compact(within_7),
         "deadlines_within_30_days": compact(within_30),
         "expired_but_still_published_in_file": compact(expired),
@@ -260,6 +270,7 @@ def main() -> None:
     ]
     for title, key in (
         ("Conflicting deadlines", "deadline_conflicts"),
+        ("Evidence or link gaps (held)", "published_evidence_or_link_gaps"),
         ("Deadlines within 7 days", "deadlines_within_7_days"),
         ("Deadlines within 30 days", "deadlines_within_30_days"),
         ("Expired records still in file", "expired_but_still_published_in_file"),

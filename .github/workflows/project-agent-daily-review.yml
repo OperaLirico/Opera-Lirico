@@ -125,7 +125,26 @@ jobs:
               core.info("No actionable findings; no issue created.");
             }
 
+            // Summarize the existing API sample only. Do not generate extra issues.
+            const measured = runs.filter(r => ['success', 'failure'].includes(r.conclusion));
+            const passed = measured.filter(r => r.conclusion === 'success').length;
+            const elapsed = measured.map(r => (Date.parse(r.updated_at) - Date.parse(r.run_started_at)) / 1000)
+              .filter(seconds => Number.isFinite(seconds) && seconds >= 0);
+            const attemptsKnown = measured.length && measured.every(r => Number.isInteger(r.run_attempt));
+            const retries = attemptsKnown ? measured.reduce((n, r) => n + r.run_attempt - 1, 0) : 'unmeasured';
+            const metrics = [
+              '### REA · 24h sample (most recent 100 runs at most)',
+              'Success among successes and failures: ' + (measured.length
+                ? passed + '/' + measured.length + ' (' + (100 * passed / measured.length).toFixed(1) + '%)' : 'unmeasured'),
+              'Excluded outcomes or pending: ' + (runs.length - measured.length),
+              'Extra attempts among measured runs: ' + retries,
+              'Mean start-to-update interval (not billed time): ' + (elapsed.length
+                ? (elapsed.reduce((a,b) => a+b, 0) / elapsed.length).toFixed(1) + ' s (n=' + elapsed.length + ')' : 'unmeasured'),
+              'Daily: check official evidence, discovery gaps and production alerts before experiments.'
+            ];
+            if (now.getUTCDay() === 1) metrics.push('Weekly: review reference coverage and replay Bench regressions.');
+            if (now.getUTCDate() === 1) metrics.push('Monthly: review cost, risks, retirement and transfer in docs/rea-research-lab/quality.md.');
             await core.summary
               .addHeading("OperaLab. project agent review")
-              .addRaw(body)
+              .addRaw(body + "\n\n" + metrics.join("\n\n"))
               .write();

@@ -5,6 +5,16 @@ import assert from 'node:assert/strict';
 import { base } from './public-catalog.mjs';
 const dir=process.env.PUBLIC_DIR||'_site';
 const read=p=>readFileSync(join(dir,p),'utf8');
+assert(!existsSync(join(dir,'.github')), 'Review data must remain outside the public directory');
+assert(read('index.html').includes('score-study.js') && read('score-study.js').includes('openScoreStudy'));
+const study=JSON.parse(read('data/study/index.json'));
+const core=JSON.parse(read('data/repertoire.json')).items;
+for (const item of core.filter(i=>i.studyId)) {
+  const edition=study.editions.find(e=>e.id===item.studyId);
+  assert(edition && edition.sha256===item.scoreSha256 && edition.pages.length===item.scorePages,item.title);
+  assert(edition.pages.every(p=>existsSync(join(dir,p.image))),item.title);
+  assert(!('review' in edition || 'questions' in edition || 'rights' in edition),item.title);
+}
 const xml=read('sitemap.xml');
 const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 const published=new Set(urls);

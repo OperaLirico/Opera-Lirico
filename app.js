@@ -381,13 +381,20 @@ function scoreLink(item,compact=false){
   const icon='<svg aria-hidden="true" width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"><path d="M3 1h8l4 4v14H3zM11 1v5h4M6 10h6M6 13h6"/></svg>';
   return `<a class="sheet-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${label} · ${esc(item.title)}（新窗口）">${local?icon:''}${compact&&local?'PDF':label}${local?'':' ↗'}</a>`;
 }
+function hasReader(item){
+  return Boolean(item.studyId && localScore(item) && window.openScoreStudy);
+}
+function studyButton(item, compact=false){
+  return hasReader(item)
+    ? `<button type="button" class="study-launch" data-study="${esc(item.studyId)}" aria-label="在线读谱 · ${esc(item.title)}">${compact?'读谱':'在线读谱'}</button>` : '';
+}
 function musicRow(item){
   const author=cleanName(item.composer||'').split(' · ')[0];
   const note=item.inVolume?item.work+' · '+item.score.edition_title:item.scoreType==='opera'?item.score.edition_title.split(' · ')[0]:item.scoreOnly?item.work:'';
   const chinese=item.titleZh||(item.scoreType==='opera'&&item.aliases?.[0]);
   return `<div class="music-row">
     <button type="button" class="music-feature-item" data-suggest="${esc(item.title)}"><strong>${chinese?esc(chinese)+' · ':''}${esc(item.title)}</strong><span>${esc([author,note].filter(Boolean).join(' · '))}</span></button>
-    ${scoreLink(item,true)}
+    ${studyButton(item,true)}${scoreLink(item,true)}
   </div>`;
 }
 function musicScore(item){
@@ -405,22 +412,41 @@ function musicScore(item){
     credits.push(`<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(name)}</a>`);
   }
   if(editions&&s&&editions!==source)credits.push(`<a href="${esc(editions)}" target="_blank" rel="noopener noreferrer">IMSLP 其他版本</a>`);
+  const study=studyButton(item);
+  const volume=item.volume;
+  if(path && source && volume?.excerptSha256===item.scoreSha256 && opera &&
+     opera.editionId===volume.id && opera.scoreSha256===volume.volumeSha256 && opera.score.source_url===source){
+    credits[0]=`<a href="${esc(source)}" target="_blank" rel="noopener noreferrer">${esc(s.source_name)}</a>　选段在全剧原文件第 ${esc(volume.sourcePages.join('–'))} 页`;
+    credits.push(`第 ${esc(volume.act)} 幕 · ${esc(volume.scene)} · ${esc(volume.roles.join('、'))}`);
+  }
   return `<div class="music-score">
     <div><strong>${esc(s?.edition_title||'乐谱')}${item.scorePages?' · '+esc(item.scorePages)+' 页':''}</strong>
       ${item.inVolume?'<p>人声从 PDF 第 '+item.startPage+' 页进入。若打开后停在封面，请手动跳页。</p>':''}
       ${credits.length?`<p>${credits.join('　')}</p>`:''}${related}</div>
-    <div class="sheet-actions">${link}${path?`<a class="sheet-save" href="${esc(path)}" download aria-label="下载 PDF · ${esc(item.title)}">下载 PDF</a>`:''}</div>
+    <div class="sheet-actions">${study}${link}${path?`<a class="sheet-save" href="${esc(path)}" download aria-label="下载 PDF · ${esc(item.title)}">下载 PDF</a>`:''}</div>
   </div>`;
 }
+document.addEventListener('click',event=>{
+  const button=event.target.closest('.study-launch[data-study]');
+  if(!button)return;
+  const item=repertoire.find(t=>t.studyId===button.dataset.study && localScore(t));
+  if(item && localScore(item) && Opera.safeLink(item.score.source_url))window.openScoreStudy?.(item);
+});
 function renderMusicSearch(rawQuery){
   const target=$('#musicSearchResults');
   const selectedVoice=$('#musicVoiceFilter')?.value||'all';
   const intent=musicIntent(rawQuery.trim(),selectedVoice);
   const query=intent?.query||rawQuery.trim();
   const voiceFilter=intent?.voice||selectedVoice;
-  const pdfOnly=$('#musicPdfOnly')?.checked;
+  const studyOnly=$('#musicStudyOnly')?.checked;
+  const pdfOnly=studyOnly||$('#musicPdfOnly')?.checked;
   const visibleRepertoire=repertoire.concat(vocalEntries()).filter(item=>matchesVoiceFilter(item,voiceFilter)
-    &&(musicCategory==='all'||scoreCategory(item)===musicCategory)&&(!pdfOnly||localScore(item)));
+    &&(musicCategory==='all'||scoreCategory(item)===musicCategory)&&(!pdfOnly||localScore(item))
+    &&(!studyOnly||hasReader(item)));
+  if(studyOnly&&!visibleRepertoire.length&&repertoireLoaded){
+    target.innerHTML='<div class="music-empty">当前筛选下没有可在线读谱的作品。请切换分类、声部或取消读谱筛选。</div>';
+    return;
+  }
   if(query&&!pdfOnly){ensureArchive();ensureCandidates();}
   if(!query){
     if(!repertoireLoaded){target.innerHTML='<p class="quiet">正在读取曲库…</p>';return;}
@@ -435,7 +461,7 @@ function renderMusicSearch(rawQuery){
       const items=visibleRepertoire.filter(item=>(item.section||'归档曲目')===group).sort((a,b)=>(a.priority||999)-(b.priority||999));
       return items.length?'<section class="music-feature-group"><h3>'+esc(group)+'</h3><div class="music-feature-list">'+items.map(musicRow).join('')+'</div></section>':'';
     }).join('');
-    const hint=libraryFailed?'馆藏暂时无法载入，仍可使用本站乐谱。':musicCategory==='opera'?
+    const hint=studyOnly?'点「读谱」翻页、放大，或点 PDF 查看完整文件。':libraryFailed?'馆藏暂时无法载入，仍可使用本站乐谱。':musicCategory==='opera'?
       `${visibleRepertoire.length} 部歌剧 · 馆藏原版文件较大，建议使用无线网络。`:
       '点曲名查看版本，点 PDF 直接看谱。';
     target.innerHTML=`<p class="result-meta">${hint}</p>`+featured;
@@ -456,6 +482,10 @@ function renderMusicSearch(rawQuery){
   const extra=evaluated.filter(entry=>!entry.nameScore)
     .sort((a,b)=>((b.text&&b.text.count)||0)-((a.text&&a.text.count)||0)||a.item.title.localeCompare(b.item.title));
   if(!evaluated.length&&!candidateMatches.length){
+    if(studyOnly){
+      target.innerHTML=`<div class="music-empty">“${esc(query)}”没有匹配的在线读谱版本。取消读谱筛选可查找其他版本。</div>`;
+      return;
+    }
     if(pdfOnly){
       target.innerHTML=`<div class="music-empty">没有找到与“${esc(query)}”匹配的本站 PDF。取消筛选可查看馆藏、外部谱源和唱词。</div>`;
       return;
@@ -1360,6 +1390,11 @@ function selectMusicCategory(value){
   const whole=value==='opera';
   $('#musicVoiceFilter').closest('label').hidden=whole;
   $('#musicPdfOnly').closest('label').hidden=whole;
+  const study=$('#musicStudyOnly');
+  if(study){
+    study.closest('label').hidden=whole;
+    if(whole)study.checked=false;
+  }
   if(whole){$('#musicVoiceFilter').value='all';$('#musicPdfOnly').checked=false;}
 }
 $$('[data-music-category]').forEach(button=>button.addEventListener('click',()=>{
@@ -1368,6 +1403,7 @@ $$('[data-music-category]').forEach(button=>button.addEventListener('click',()=>
   if(libraryFailed)ensureLibrary();
   renderMusicSearch('');
 }));
+$('#musicStudyOnly')?.addEventListener('change',()=>renderMusicSearch($('#musicSearchInput').value));
 $('#musicPdfOnly')?.addEventListener('change',()=>renderMusicSearch($('#musicSearchInput').value));
 const musicVoiceFilter=$('#musicVoiceFilter');
 if(musicVoiceFilter)musicVoiceFilter.addEventListener('change',()=>renderMusicSearch($('#musicSearchInput').value));
@@ -1394,7 +1430,7 @@ document.addEventListener('click',event=>{
     toggle.textContent=open?'展开完整文本':'收起文本';
   }
 });
-$$('.search-chip').forEach(button=>button.addEventListener('click',()=>{const q=button.dataset.query;if(!q)return;selectMusicCategory('all');$('#musicSearchInput').value=q;renderMusicSearch(q);button.closest('details').open=false;focusSection($('#musicSearchForm'));}));
+$$('.search-chip').forEach(button=>button.addEventListener('click',()=>{const q=button.dataset.query;if(!q)return;selectMusicCategory('all');if($('#musicStudyOnly'))$('#musicStudyOnly').checked=false;$('#musicSearchInput').value=q;renderMusicSearch(q);button.closest('details').open=false;focusSection($('#musicSearchForm'));}));
 const sourcesLink=$('#sourcesLink');
 if(sourcesLink)sourcesLink.addEventListener('click',event=>{const note=$('#sources-note');if(note){event.preventDefault();note.scrollIntoView({behavior:'smooth',block:'nearest'});}});
 renderMusicSearch('');

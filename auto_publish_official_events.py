@@ -117,6 +117,12 @@ def classify_type(blob):
         return "theatre_recruitment"
     if re.search(r"\b(concorso|competition|competizione)\b", text, re.I):
         return "vocal_competition"
+    # A solo-role list may include a smaller chorus participation option.
+    # Standalone choir calls above still take precedence.
+    if (re.search(r"\b(?:ruoli a bando|ruoli solistici|principal roles)\b", text, re.I)
+            and re.search(r"\b(?:cast|casting)\b", text, re.I)
+            and re.search(r"\b(?:soprano|tenore?|baritono|baritone|mezzosoprano)\b", text, re.I)):
+        return "opera_role"
     if re.search(r"\b(choir|coro|corale)\b", text, re.I):
         return "choir"
 
@@ -138,12 +144,27 @@ def classify_type(blob):
     # announcement explicitly describes an admission process, keep that type.
     if role_specific:
         return "opera_role"
+    # Vocal career academies can describe their intake as admissions. Require
+    # both the training programme and its target singers, not just its name.
+    if (re.search(r"\b(?:accademia|academy)\b", text, re.I)
+            and re.search(r"\b(?:alto perfezionamento|advanced training|professional placement)\b", text, re.I)
+            and re.search(r"\b(?:cantanti lirici|opera singers)\b", text, re.I)
+            and not re.search(r"\b(?:conservator\w+|laurea|diploma accademico)\b", text, re.I)):
+        return "young_artist"
     if admission:
         return "conservatory_admission"
     if audition:
         return "opera_role"
     if re.search(r"\b(young artist|academy|accademia)\b", text, re.I):
         return "academy"
+    # An opera-studio call with a residency and staged performances. A season
+    # calendar or a residency on its own supplies no evidence of recruitment.
+    if (re.search(r"\bopera\s*studio\b", text, re.I)
+            and re.search(r"\b(?:bando|call for applications)\b", text, re.I)
+            and re.search(r"\b(?:recite|staged performances)\b", text, re.I)
+            and re.search(r"\b(?:residenza|residency)\b", text, re.I)
+            and not re.search(r"\b(?:orchestra|pianist\w*|direttor\w*|regist[ai]|technicians?)\b", text, re.I)):
+        return "opera_role"
     return "other_vocal"
 
 

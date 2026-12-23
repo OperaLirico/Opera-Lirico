@@ -74,6 +74,7 @@ jobs:
             sudo apt-get install -y --no-install-recommends poppler-utils
           fi
           python collect_vocal_scores.py
+          python repertoire_study.py --daily --positions
           python -m unittest discover -s tests -p 'test_vocal_scores.py' -v
       - name: Preserve the last working score library on collection failure
         if: steps.scores.outcome == 'failure'
@@ -93,15 +94,19 @@ jobs:
             git commit -m 'Refresh official source snapshots and quality audits'
             git fetch origin main
             git rebase origin/main
-            git push origin HEAD:main
+            # Both independent jobs may have updated disjoint files since fetch.
+            git push origin HEAD:main || {
+              git fetch origin main
+              git rebase origin/main
+              git push origin HEAD:main
+            }
           fi
 
   repertoire-collection:
     name: Collect repertoire review candidates
-    needs: build
     permissions:
       contents: write
-    if: always() && inputs.scores_only != true && (needs.build.result == 'success' || needs.build.result == 'failure')
+    if: inputs.scores_only != true && (github.event_name != 'push' || github.actor != 'github-actions[bot]')
     runs-on: ubuntu-latest
     steps:
       - name: Get project files
@@ -129,7 +134,12 @@ jobs:
             git commit -m 'Collect daily opera repertoire review candidates'
             git fetch origin main
             git rebase origin/main
-            git push origin HEAD:main
+            # Both independent jobs may have updated disjoint files since fetch.
+            git push origin HEAD:main || {
+              git fetch origin main
+              git rebase origin/main
+              git push origin HEAD:main
+            }
           else
             echo "No new repertoire candidates."
           fi

@@ -91,7 +91,25 @@
       },
       "scorePages": 5,
       "scoreSha256": "55a0ba4d8ae689e79a7d2834e2a03941a2c37ba4f5b96b12412ec2e1a42b0cb1",
-      "titleZh": "女人善变"
+      "titleZh": "女人善变",
+      "volume": {
+        "id": "ia-rigolettooperain00verd_1",
+        "act": 3,
+        "scene": "斯帕拉富奇莱的客店",
+        "roles": [
+          "曼图亚公爵"
+        ],
+        "sourcePages": [
+          184,
+          188
+        ],
+        "printedPages": [
+          174,
+          178
+        ],
+        "excerptSha256": "55a0ba4d8ae689e79a7d2834e2a03941a2c37ba4f5b96b12412ec2e1a42b0cb1",
+        "volumeSha256": "e31bd58501a6dff740ec17208e7741f95531221d975f88db637d9df6368effa8"
+      }
     },
     {
       "title": "Casta Diva",
@@ -186,7 +204,24 @@
       },
       "scorePages": 12,
       "scoreSha256": "31dbc6fbad5d8b85055d931c2fed5b674ca3ad1b0e5b03fea478a9e22781b20d",
-      "titleZh": "饮酒歌"
+      "titleZh": "饮酒歌",
+      "volume": {
+        "id": "ia-31761034914499",
+        "act": 1,
+        "scene": "薇奥莱塔的宴会",
+        "roles": [
+          "阿尔弗雷多",
+          "薇奥莱塔",
+          "众人"
+        ],
+        "sourcePages": [
+          29,
+          40
+        ],
+        "printedPages": null,
+        "excerptSha256": "31dbc6fbad5d8b85055d931c2fed5b674ca3ad1b0e5b03fea478a9e22781b20d",
+        "volumeSha256": "e9010bd38c43a8702d458ec44b656b4c98f5e772ef72e387fb8f392a320dfc87"
+      }
     },
     {
       "title": "Voi che sapete",
@@ -665,7 +700,8 @@
       },
       "scorePages": 2,
       "scoreSha256": "b44d223f62f95cfb1ae82271951219cb6085fb1f31d685f7f73c9d1a961860b6",
-      "titleZh": "致音乐"
+      "titleZh": "致音乐",
+      "studyId": "mutopia-1001"
     },
     {
       "title": "Wiegenlied, Op. 49 No. 4",
@@ -676,17 +712,17 @@
         "勃拉姆斯",
         "布拉姆斯"
       ],
-      "composer": "Johannes Brahms · 词：传统民歌文本（Des Knaben Wunderhorn）",
+      "composer": "Johannes Brahms · 词：传统歌谣与 Georg Scherer",
       "work": "Fünf Lieder, Op. 49 · 第四首",
       "voice": "常见于女高音，也有其他声部版本",
       "kind": "艺术歌曲",
       "section": "德奥艺术歌曲",
       "priority": 3,
       "language": "de",
-      "text": "Guten Abend, gut' Nacht,\nMit Rosen bedacht,\nMit Näglein besteckt,\nSchlupf' unter die Deck'.\nMorgen früh, wenn Gott will,\nWirst du wieder geweckt.",
+      "text": "Guten Abend, gut' Nacht,\nmit Rosen bedacht,\nmit Näg'lein besteckt,\nschlupf' unter die Deck':\nMorgen früh, wenn Gott will,\nwirst du wieder geweckt.\n\nGuten Abend, gut' Nacht,\nvon Eng'lein bewacht,\ndie zeigen im Traum dir\nChristkindleins Baum:\nSchlaf nun selig und süss,\nschau' im Traum 's Paradies.",
       "summary": "温柔的摇篮曲，祝愿孩子在玫瑰与花香的守护下安睡，迎接新的一天。",
-      "textSource": "https://www.lieder.net/lieder/get_multi_text_setting.html?SettingId=21065",
-      "textSourceName": "LiederNet · Brahms 作品与原文记录",
+      "textSource": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1037",
+      "textSourceName": "Mutopia · 声乐与钢琴版两段唱词",
       "scoreUrl": null,
       "downloadUrl": "data/scores/wiegenlied-op49-4.pdf",
       "score": {
@@ -711,7 +747,8 @@
       },
       "scorePages": 1,
       "scoreSha256": "38255ca0d683352b5c5aab2abc9a81dd5c24da147ee9fca55a36a55cfe35eae8",
-      "titleZh": "摇篮曲"
+      "titleZh": "摇篮曲",
+      "studyId": "mutopia-1037"
     },
     {
       "title": "L'invitation au voyage",
@@ -1491,6 +1528,204 @@
       "scorePages": 5,
       "scoreSha256": "b842e218407f18c96c22f4fd826d139a8382a467346b422a56a326b8d41e079d",
       "titleZh": "在远方"
+    },
+    {
+      "title": "Vocalise № 1",
+      "aliases": [
+        "阿布特",
+        "练声曲第一首",
+        "Vocalise No. 1",
+        "Vocalise 1"
+      ],
+      "composer": "Franz Abt",
+      "work": "Practical Singing Tutor for All Voices",
+      "voice": "各声部",
+      "kind": "练声曲",
+      "section": "声乐练习",
+      "priority": 1,
+      "language": "it",
+      "text": "Mi re do　re mi fa mi　sol la\nsi la sol fa sol　sol la si do　si la\nsol fa mi　mi re mi fa sol　sol fa mi re do",
+      "summary": "这是一首用唱名演唱的练声曲。先把第一行的三个长音连起来，再留意渐强、渐弱和换气的位置。",
+      "textSource": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2247",
+      "textSourceName": "Mutopia · 第 1 页唱名",
+      "scoreUrl": null,
+      "downloadUrl": "data/scores/abt-vocalise-1.pdf",
+      "score": {
+        "format": "pdf",
+        "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2247",
+        "file_url": "https://operalirico.github.io/Opera-Lirico/data/scores/abt-vocalise-1.pdf",
+        "edition_title": "声乐与钢琴 · 唱名练习",
+        "publisher": "Mutopia Project",
+        "editor": "Max Spicker（原版）",
+        "publication_year": 2019,
+        "source_name": "Mutopia",
+        "attribution": "Franz Abt, Vocalise № 1. Practical Singing Tutor for All Voices, G. Schirmer, 1892, ed. Max Spicker. Typeset by Anonymous, Mutopia-2019/07/24-2247.",
+        "rights_status": "public_domain_verified",
+        "rights_basis": "US: 1892 edition, Franz Abt (1819–1885). Solfège only. Mutopia #2247 and page footer both declare the typesetting public domain. https://www.mutopiaproject.org/legal.html#publicdomain",
+        "territories": [
+          "US"
+        ],
+        "rights_checked_at": "2026-12-22T20:16:11+00:00",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "A4 page 1, annotations removed. https://www.mutopiaproject.org/ftp/AbtF/Vocalise1/Vocalise1-a4.pdf SHA256 d2ae7acc4fb75e96422898c0684e13c08f9df3dd2b4ce7cc6bd65311e2fd0bb9"
+      },
+      "scorePages": 1,
+      "scoreSha256": "f05c5b0994edd43eef284e9bb12c3dce112060f449185ef3de2704f3b5367ba0",
+      "studyId": "mutopia-2247",
+      "titleZh": "练声曲第一首"
+    },
+    {
+      "title": "Après un Rêve",
+      "aliases": [
+        "梦后",
+        "梦醒之后",
+        "福雷",
+        "Gabriel Fauré",
+        "Après un rêve",
+        "Op. 7 No. 1"
+      ],
+      "composer": "G. Fauré · 词：Romain Bussine",
+      "work": "Trois mélodies, Op. 7 · 第 1 首",
+      "voice": "独唱",
+      "kind": "艺术歌曲",
+      "section": "法国艺术歌曲",
+      "priority": 8,
+      "language": "fr",
+      "text": "Dans un sommeil que charmait ton image\nJe rêvais le bonheur, ardent mirage,\nTes yeux étaint plus doux, ta voix pure et sonore,\nTu rayonnais comme un ciel éclairé par l'aurore;\n\nTu m'appelais et je quittais la terre\nPour m'enfuir avec toi vers la lumière,\nLes cieux pour nous entr'ouvraient leurs nues,\nSplendeurs inconnues, lueurs divines entrevues,\n\nHélas! Hélas, triste réveil des songes\nJe t'appelle, ô nuit, rends moi tes mensonges,\nReviens, reviens radieuse,\nReviens, ô nuit mystérieuse!",
+      "summary": "梦里爱人引我奔向光明。醒来才发觉一切消散，我又呼唤黑夜回来。",
+      "textSource": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=368",
+      "textSourceName": "Mutopia · 本版谱下唱词",
+      "scoreUrl": null,
+      "downloadUrl": "data/scores/apres-un-reve.pdf",
+      "scorePages": 2,
+      "scoreSha256": "31d8d6fa08c09fb65d33213086285557ebd64b924b2265208798c20e77c4652e",
+      "studyId": "mutopia-368",
+      "editionId": "mutopia-368",
+      "sourceSha256": "664cf91eecb8b9982cdc30953da7596332bf3ddcec4ce06f2084dcd68fe748f9",
+      "scoreType": "song",
+      "score": {
+        "format": "pdf",
+        "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=368",
+        "file_url": "https://operalirico.github.io/Opera-Lirico/data/scores/apres-un-reve.pdf",
+        "edition_title": "独唱与钢琴 · 法语",
+        "publisher": "Mutopia Project",
+        "editor": "Tak-Shing Chan",
+        "publication_year": 2014,
+        "source_name": "Mutopia",
+        "attribution": "Gabriel Fauré, Après un Rêve. Text: Romain Bussine. Typeset by Tak-Shing Chan, Mutopia-2014/02/24-368.",
+        "rights_status": "public_domain_verified",
+        "rights_basis": "US: Gabriel Fauré (1845–1924), Choudens 1880. Romain Bussine (1830–1899), French text published in the 19th century. The edition page and engraved footer both mark this typesetting Public Domain. https://www.mutopiaproject.org/legal.html#publicdomain",
+        "territories": [
+          "US"
+        ],
+        "rights_checked_at": "2026-12-23T07:50:28+00:00",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "A4, pages 1–2. Link annotations stripped. https://www.mutopiaproject.org/ftp/FaureG/O7/apres/apres-a4.pdf SHA256 664cf91eecb8b9982cdc30953da7596332bf3ddcec4ce06f2084dcd68fe748f9"
+      },
+      "titleZh": "梦后"
+    },
+    {
+      "title": "Home, Sweet Home",
+      "aliases": [
+        "家，甜蜜的家",
+        "可爱的家",
+        "比肖普",
+        "Henry Rowley Bishop",
+        "Clari",
+        "There’s no place like home"
+      ],
+      "composer": "H. R. Bishop · 词：John Howard Payne",
+      "work": "Clari, the Maid of Milan",
+      "voice": "独唱",
+      "kind": "英语歌曲",
+      "section": "英语歌曲",
+      "priority": 8,
+      "language": "en",
+      "text": "'Mid pleasures and palaces though we may roam,\nBe it ever so humble there's no place like home.\nA charm from the skies seems to hallow us there,\nWhich, seek thro' the world is ne'er met with elsewhere.\n\nI gaze on the moon as I tread the drear wild,\nAnd feel that my mother now thinks of her child.\nAs she looks on that moon from our own cottage door,\nThro' the woodbine whose fragrance shall cheer me no more.\n\nAn exile from home, splendor dazzles in vain,\nOh give me my lowly thatch'd cottage again.\nThe birds singing gaily that came at my call,\nGive me them and that peace of mind dearer than all.\n\nHome, Home, Home sweet home.\nThere's no place like home, Oh, there's no place like home.",
+      "summary": "离家的人在月光中想起母亲与茅屋。再多的繁华，也换不来家的安宁。",
+      "textSource": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=435",
+      "textSourceName": "Mutopia · 本版谱下唱词",
+      "scoreUrl": null,
+      "downloadUrl": "data/scores/home-sweet-home.pdf",
+      "scorePages": 2,
+      "scoreSha256": "6b2944c549f889849979e1e2b02431797cbc2bc7881ed07ca05a7641262bf9a2",
+      "studyId": "mutopia-435",
+      "editionId": "mutopia-435",
+      "sourceSha256": "ac85f542f17cd2a752ceffce36e45170bc398f6681ffcc2d2b60d9211223754b",
+      "scoreType": "song",
+      "score": {
+        "format": "pdf",
+        "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=435",
+        "file_url": "https://operalirico.github.io/Opera-Lirico/data/scores/home-sweet-home.pdf",
+        "edition_title": "独唱与钢琴 · 英语",
+        "publisher": "Mutopia Project",
+        "editor": "Stan Sanderson",
+        "publication_year": 2014,
+        "source_name": "Mutopia",
+        "attribution": "Henry Rowley Bishop, Home, Sweet Home. Text: John Howard Payne. Typeset by Stan Sanderson, Mutopia-2014/09/07-435.",
+        "rights_status": "public_domain_verified",
+        "rights_basis": "US: Henry Rowley Bishop (1786–1855), 19th-century song. John Howard Payne (1792–1852), 19th-century English lyrics. The edition page and engraved footer both mark this typesetting Public Domain. https://www.mutopiaproject.org/legal.html#publicdomain",
+        "territories": [
+          "US"
+        ],
+        "rights_checked_at": "2026-12-23T07:50:28+00:00",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "A4, pages 1–2. Link annotations stripped. https://www.mutopiaproject.org/ftp/BishopHR/homeshome/homeshome-a4.pdf SHA256 ac85f542f17cd2a752ceffce36e45170bc398f6681ffcc2d2b60d9211223754b"
+      },
+      "titleZh": "家，甜蜜的家"
+    },
+    {
+      "title": "Sapphische Ode",
+      "aliases": [
+        "萨福颂",
+        "萨福式颂歌",
+        "Johannes Brahms",
+        "勃拉姆斯",
+        "Op.94 No.4"
+      ],
+      "composer": "J. Brahms · 词：Hans von Schmidt",
+      "work": "Fünf Lieder, Op. 94 · 第 4 首",
+      "voice": "独唱",
+      "kind": "艺术歌曲",
+      "section": "德奥艺术歌曲",
+      "priority": 8,
+      "language": "de",
+      "text": "Rosen brach ich nachts mir am dunklen Hage;\nsüßer hauchten Duft sie als je am Tage,\ndoch verstreuten reich die bewegten Äste\nTau, der mich näßte.\n\nAuch der Küsse Duft mich wie nie berückte,\ndie ich nachts vom Strauch deiner Lippen pflückte:\ndoch auch dir, bewegt im Gemüt gleich jenen,\ntauten die Tränen.",
+      "summary": "诗人把夜摘玫瑰时的露珠和亲吻时的泪珠并置，两次回忆互相映照。",
+      "textSource": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=580",
+      "textSourceName": "Mutopia · 本版谱下唱词",
+      "scoreUrl": null,
+      "downloadUrl": "data/scores/sapphische-ode.pdf",
+      "scorePages": 2,
+      "scoreSha256": "4eef9d57c24853a56b8f220795a1cf86c9f3267e34eb6c8d3a53d65b1d6caa88",
+      "studyId": "mutopia-580",
+      "editionId": "mutopia-580",
+      "sourceSha256": "c2bdd228ecea89ad961f4a8c22134e661c009f003ba8ddcfadcdba2bed7ee650",
+      "scoreType": "song",
+      "score": {
+        "format": "pdf",
+        "source_url": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=580",
+        "file_url": "https://operalirico.github.io/Opera-Lirico/data/scores/sapphische-ode.pdf",
+        "edition_title": "独唱与钢琴 · 德语",
+        "publisher": "Mutopia Project",
+        "editor": "Daniel Johnson",
+        "publication_year": 2006,
+        "source_name": "Mutopia",
+        "attribution": "Johannes Brahms, Sapphische Ode. Text: Hans von Schmidt. Typeset by Daniel Johnson, Mutopia-2006/12/18-580.",
+        "rights_status": "public_domain_verified",
+        "rights_basis": "US: Johannes Brahms (1833–1897), The University Society 1904. Hans von Schmidt (1856–1923), German poem in 1904 edition. The edition page and engraved footer both mark this typesetting Public Domain. https://www.mutopiaproject.org/legal.html#publicdomain",
+        "territories": [
+          "US"
+        ],
+        "rights_checked_at": "2026-12-23T07:50:28+00:00",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "A4, pages 1–2. Link annotations stripped. https://www.mutopiaproject.org/ftp/BrahmsJ/O94/brahms-sapphische-ode/brahms-sapphische-ode-a4.pdf SHA256 c2bdd228ecea89ad961f4a8c22134e661c009f003ba8ddcfadcdba2bed7ee650"
+      },
+      "titleZh": "萨福颂"
     }
   ],
   "scan_cursor": 144

@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import discovery_queue
 import social_review
+from watch_official_catalog import signals
 import json
 from collections import Counter
 from datetime import datetime
@@ -32,6 +33,33 @@ def read_json(path: Path) -> dict:
 
 def website_domain(row: dict) -> str:
     return (urllib.parse.urlsplit(row.get("official_website", "")).hostname or "").casefold().removeprefix("www.")
+
+
+def extraction_gaps(successful):
+    """Diagnose missing payloads and cues without turning them into publication facts."""
+    gaps = []
+    for row in successful:
+        if not row.get("url") or row.get("monitor_only"):
+            continue
+        kind = row.get("extraction_status", "")
+        text = (row.get("content_excerpt") or "").strip()
+        reason = None
+        if kind == "html" and not text and not (row.get("pdf_links") or row.get("related_announcement_links")):
+            reason = "04_empty_html"
+        elif kind.startswith(("pdf_parse_error", "pdf_no_text", "pdf_parser_unavailable",
+                              "pdf_ocr_empty", "pdf_ocr_error")):
+            reason = "05_unreadable_pdf"
+        elif (kind in ("html", "pdf_text") and text and not row.get("application_deadline_candidates")
+              and row.get("classification") in ("potential_vocal_opportunity", "vocal_reference")
+              and signals(text)["deadlines"]):
+            reason = "07_deadline_cue_only"
+        if reason:
+            gaps.append({"url": row["url"], "reason": reason})
+    counts = dict(sorted(Counter(x["reason"] for x in gaps).items()))
+    return {"counts": counts, "examples": {
+        reason: sorted(x["url"] for x in gaps if x["reason"] == reason)[:5]
+        for reason in counts
+    }}
 
 
 def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, endpoints_path: Path | None = None, page_reviews_path: Path | None = None) -> dict:
@@ -220,6 +248,7 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
                 str(row.get("check_interval_hours", "legacy")) for row in endpoint_sources
             ).items())),
             "official_pages_reviewed": sum(row.get("fetch_status") == "ok" for row in page_reviews),
+            "extraction_gaps": extraction_gaps(successful),
             "official_vocal_opportunity_candidates": sum(row.get("classification") == "potential_vocal_opportunity" for row in page_reviews),
             "official_pages_with_application_deadline": sum(bool(row.get("application_deadline_candidates")) for row in page_reviews),
             "official_pages_with_classified_event_dates": sum(bool(row.get("classified_event_date_candidates")) for row in page_reviews),
@@ -261,6 +290,7 @@ def main() -> None:
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     summary = report["national_summary"]
+    print("Extraction diagnostics:", summary["extraction_gaps"]["counts"])
     print(
         "Coverage snapshot: "
         f"{summary['regions_with_mur_seed']}/20 regions with MUR seeds; "

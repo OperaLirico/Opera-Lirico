@@ -3,10 +3,27 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from build_italy_discovery_coverage import REGIONS, build_report
+from build_italy_discovery_coverage import REGIONS, build_report, extraction_gaps
 
 
 class ItalyDiscoveryCoverageTests(unittest.TestCase):
+    def test_readable_response_is_not_a_complete_announcement(self):
+        rows = [
+            {"url": "https://a.it/blank", "extraction_status": "html", "content_excerpt": "  "},
+            {"url": "https://a.it/docs", "extraction_status": "html", "pdf_links": ["file.pdf"]},
+            {"url": "https://a.it/menu", "extraction_status": "html", "monitor_only": True},
+            {"url": "https://a.it/one.pdf", "extraction_status": "pdf_parse_error:PdfStreamError"},
+            {"url": "https://a.it/apply", "classification": "potential_vocal_opportunity",
+             "extraction_status": "html", "content_excerpt": "Deadline: May 30th, 2027."},
+        ]
+        rows.append(dict(rows[-1], url="https://a.it/read", application_deadline_candidates=["2027-05-30"]))
+        before = json.dumps(rows)
+        report = extraction_gaps(rows)
+        self.assertEqual(report["counts"], {"04_empty_html": 1, "05_unreadable_pdf": 1,
+                                             "07_deadline_cue_only": 1})
+        self.assertEqual(report["examples"]["07_deadline_cue_only"], ["https://a.it/apply"])
+        self.assertEqual(json.dumps(rows), before)
+
     def test_directory_and_external_seed_do_not_inflate_candidate_reads(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -64,22 +81,6 @@ class ItalyDiscoveryCoverageTests(unittest.TestCase):
         self.assertEqual(report["national_summary"]["leads_with_resolved_region"], 1)
         self.assertEqual(report["national_summary"]["leads_with_unverified_region"], 1)
         self.assertIn("not the total number", report["measurement_note"])
-
-    def test_directory_and_external_seed_do_not_inflate_candidate_reads(self):
-        with tempfile.TemporaryDirectory() as directory:
-            root = Path(directory)
-            empty, sources, reviews = (root / f for f in ("empty", "sources", "reviews"))
-            empty.write_text("{}")
-            sources.write_text(json.dumps({"sources":[{"domain":"a.it"},{"domain":"b.it"}],
-                                           "items":[{"url":"https://a.it/bando"}]}))
-            reviews.write_text(json.dumps({"pages":[
-                {"url":"https://a.it/", "source_domain":"a.it","fetch_status":"ok"},
-                {"url":"https://c.it/", "source_domain":"c.it","fetch_status":"ok"}]}))
-            summary = build_report(empty,empty,empty,sources,reviews)["national_summary"]
-            self.assertEqual(summary["monitored_domains_read"],1)
-            self.assertEqual(summary["monitored_domains_without_reads"],["b.it"])
-            self.assertEqual(summary["candidate_urls_read"],0)
-            self.assertEqual(summary["candidate_urls_pending"],1)
 
     def test_report_includes_official_source_monitoring_metrics(self):
         with tempfile.TemporaryDirectory() as directory:

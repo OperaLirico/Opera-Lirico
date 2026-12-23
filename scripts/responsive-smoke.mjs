@@ -200,6 +200,116 @@ for (const path of pages) {
   }
 }
 
+// Reader checks use the same local server as the catalogue. Test the public and review views separately.
+for (const viewport of viewports) {
+  const page = await browser.newPage({viewport,serviceWorkers:"block"});
+  page.setDefaultTimeout(7500);
+  page.on("pageerror",error=>pageErrors.push("score reader: "+error.message));
+  try {
+    const launch = async (query,id) => {
+      await page.fill("#musicSearchInput",query);
+      await page.locator('.music-result .study-launch[data-study="mutopia-'+id+'"]').click();
+    };
+    const dialog = page.locator(".study-reader");
+    // The production build must never contain the private review file.
+    await page.route("**/.github/study/annotations.json", route=>route.fulfill({
+      path:".github/study/annotations.json", contentType:"application/json"
+    }));
+    await page.goto(base+"/index.html?study=review");
+    await page.locator('.tile[data-open="music-library"]').click();
+    await launch("An die Musik",1001);
+    await dialog.locator(".study-sheet img").waitFor();
+    await page.addScriptTag({content:axe.source});
+    const issues = await dialog.evaluate(async el=>(await window.axe.run(el,{
+      runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}
+    })).violations.map(v=>v.id));
+    if (issues.length) failures.push("Reader accessibility "+viewport.width+" "+issues.join(", "));
+    await page.screenshot({path:"artifacts/reader-"+viewport.width+".png",animations:"disabled"});
+    await dialog.locator('[name="terms"]').uncheck();
+    await dialog.locator(".study-locations button").first().click();
+    if (await dialog.locator(".study-controls").innerText().then(s=>!s.includes("150%")))
+      failures.push("Score zoom failed "+viewport.width);
+    if (await dialog.evaluate(d=>d.scrollWidth>d.clientWidth+1 ||
+        d.querySelector(".study-frame").getBoundingClientRect().bottom >
+        d.querySelector(".study-notes").getBoundingClientRect().top+1 &&
+        d.querySelector(".study-frame").getBoundingClientRect().right >
+        d.querySelector(".study-notes").getBoundingClientRect().left+1))
+      failures.push("Score and notes overlap or overflow "+viewport.width);
+    await dialog.locator('[aria-label="下一页"]').click();
+    await dialog.locator('img[alt*="第 2 页"]').waitFor();
+    await dialog.getByText(/danke dir/).first().waitFor();
+    await dialog.locator('[name="original"]').uncheck();
+    if (await dialog.locator("img").isVisible()) failures.push("Original layer still visible");
+    await page.keyboard.press("Escape");
+    await dialog.waitFor({state:"detached"});
+    await launch("Wiegenlied",1037);
+    await dialog.getByText(/Christkindleins/).first().waitFor();
+    await dialog.locator('[aria-label="关闭读谱"]').click();
+    await launch("Vocalise 1",2247);
+    await dialog.locator(".study-sheet img").waitFor();
+    if (await dialog.locator('[name="lyrics"]').isEnabled()) failures.push("Unexpected vocalise lyrics");
+    await page.keyboard.press("Escape");
+    await page.fill("#musicSearchInput","");
+    await page.check("#musicStudyOnly");
+    const ready = page.locator(".music-row .study-launch");
+    await ready.first().waitFor();
+    const ids = await ready.evaluateAll(nodes => nodes.map(n=>n.dataset.study));
+    if (new Set(ids).size!==ids.length || ids.length!==await page.locator(".music-row").count())
+      failures.push("Reader list filter or duplicate edition "+viewport.width);
+    for (const id of [368,435,580]) {
+      await page.locator('.music-row [data-study="mutopia-'+id+'"]').click();
+      await dialog.locator("img").waitFor();
+      if (id===435) {
+        await dialog.getByLabel("选择歌词段落").selectOption({label:"副歌"});
+        await dialog.locator('img[alt*="第 2 页"]').waitFor();
+        await dialog.locator(".study-notes h3").filter({hasText:"There's no place like home"}).waitFor();
+        if (await dialog.locator(".study-notes small").first().innerText().then(s=>!s.startsWith("副歌")))
+          failures.push("Chorus is mislabeled "+viewport.width);
+        await dialog.getByLabel("选择歌词段落").selectOption("2");
+        await dialog.locator('img[alt*="第 1 页"]').waitFor();
+        await dialog.getByText(/I gaze on the moon/).waitFor();
+        if (await dialog.getByText(/An exile from home/).count()) failures.push("Verse mixup");
+      } else {
+        await dialog.locator('[name="detail"]').check();
+        await dialog.getByText(/待核对 ·/).first().waitFor();
+      }
+      if (await dialog.evaluate(d=>d.scrollWidth>d.clientWidth+1)) failures.push("Reader overflow "+id);
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({state:"detached"});
+    }
+    await page.locator('[data-music-category="opera"]').click();
+    if (await page.isChecked("#musicStudyOnly") || await page.isVisible("#musicStudyOnly"))
+      failures.push("Opera category retained study filter");
+    if (viewport.width===390) {
+      await page.unroute("**/.github/study/annotations.json");
+      await page.goto(base+"/index.html");
+      await page.locator('.tile[data-open="music-library"]').click();
+      await page.route("**/data/study/an-die-musik-1.png",route=>route.fulfill({body:"damaged",contentType:"image/png"}));
+      await launch("An die Musik",1001);
+      await dialog.getByText("重试",{exact:true}).waitFor();
+      if (await dialog.locator("img").isVisible() || !await dialog.locator(".study-credit a").isVisible())
+        failures.push("Corrupt page fallback failed");
+      await page.unroute("**/data/study/an-die-musik-1.png");
+      await dialog.getByText("重试",{exact:true}).click();
+      await dialog.locator("img").waitFor();
+      if (await page.evaluate(()=>performance.getEntriesByType("resource").some(r=>r.name.includes("/.github/"))))
+        failures.push("Public reader requested review data");
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({state:"detached"});
+      await page.route("**/data/study/index.json",async route=>{
+        const json = await (await route.fetch()).json();
+        json.editions.find(e=>e.id==="mutopia-1001").sha256 = "wrong edition";
+        await route.fulfill({json});
+      });
+      await launch("An die Musik",1001);
+      await dialog.getByText(/无法核对这个版本/).waitFor();
+      if (await dialog.locator("img").count()) failures.push("Swapped edition displayed");
+    }
+  } catch (error) {
+    failures.push("Score reader ["+viewport.width+"]: "+error.message);
+  } finally { await page.close(); }
+}
+
 async function captureOpportunitySamples() {
   fs.mkdirSync("artifacts", { recursive: true });
   for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }]) {

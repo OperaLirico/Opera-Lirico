@@ -1,7 +1,57 @@
-# OperaLab vocal score reader: implementation and rights gates
+# OperaLab 每日曲库增长与智能中文乐谱建设规范
 
-Date: 2026-11-24
-Status — Native PDF links and daily collection are live. The embedded viewer remains a proposal.
+V1.2 · 2026-12-23 · [REA 交接入口](rea-research-lab/quality.md) · 当前处于本地验收阶段。新接手者先看 Git 分支、未合并更改和最近的 `.github/audits/vocal-score-harvest.json`。下列数量对应合并上游 `40ca9cc` 后的实验分支，线上状态另查 Pages 发布记录。
+
+## 当前可复验成果
+
+从曲库勾选「可在线读谱」后，点「读谱」打开原谱。普通入口读取 `data/study/index.json`。审阅模式另有按段选择、学习笔记与原文位置。段落切换会跳到起始页，跨页乐句仍保留本段。点击「副歌」可直接看《家，甜蜜的家》第 2 页。练声曲的歌词开关停用。原有列表、歌曲、歌剧与 PDF 下载入口保留。
+
+本轮新增 [福雷《梦后》](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=368)、[比肖普《家，甜蜜的家》](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=435)、[勃拉姆斯《萨福颂》](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=580) 的本站版本与译注审阅稿。这三版在外部馆藏已有记录。以 `editionId`、页数、题名、作者、目录 URL 和 `sourceSha256` 核对原版。用 `scoreSha256` 校验本站导出文件。核对发行页和谱尾公版声明后去掉 PDF 链接注释，两次 `pdftoppm -scale-to 2100 -png` 输出逐页一致。三版仅记录美国范围。本站 36 份和馆藏 29 份有 3 份重合。不得把再次上线、改名或导出副本宣传为新作。
+
+**待复核**　[亨德尔《让我哭泣》](https://archive.org/details/rinaldo1711lasci00hand) 的 1911 年 Schirmer 版在馆藏说明中写 C 大调，本站文件第 2 页、印刷第 4 页的咏叹调开头有一个降号。保留现有谱面，暂不添调性结论。`editionQuestions` 绑定来源和文件摘要。歌曲中还有 Teneramante、étaint 和 Zeimlich 三处印刷疑词，原样保留。版本问题未清除时即使标记 PASS 也不可放行。歌词续点须按原文顺序匹配。末句重唱用 `repeatAt` 标明从 1 起算的定位点序号。术语通用释义和针对乐谱的 `context` 分开记录。
+
+**每日术语筛查**　原任务在 `study.termCandidates` 中缓存尚无学习版的本地 PDF。页码和左上角坐标仅供校对，匹配词表中至少三个字母的完整词或同一行的词组。每版保存计数和至多三个示例。按词表和文件摘要复用，遇到变更重新提取。每批最多取 30 个未缓存文件，达到 15 秒不再开始下一份，单文件另有超时。失败保留错误类型并重试。没有文本层的谱先核查扫描质量。13 份有候选、5 份无文字、12 份无命中。这些均不进入公开索引或已审核计数。缓存的词表仅用于定位，中文释义需单独审核。
+
+## 范围和顺序
+
+保持歌剧院选拔、比赛、大师班、学院招生、青年计划等原有发现、核验、归档与发布。曲库每天优先查精选缺项，再查去重后的归档，同时发现新作品和作曲家。覆盖咏叹调、整剧管弦总谱及钢琴缩谱、声乐与钢琴谱、艺术歌曲、剧本、歌词、术语及有权使用的学习资料。不能把一幕剧本算作咏叹调，不能把声乐缩谱标作总谱。允许同作不同调、伴奏或出版版本，版本之间独立核验。
+
+沿用现有每日任务和 `scores_only`。歌曲与整剧只走 `collect_vocal_scores.py` 一条采集路径。定向搜索将至多 5 个缺少本地 PDF 的精选曲名和作曲家加入原来的 20 条归档查询，复用同一次请求。第一轮重点是《今夜无人入睡》和《我亲爱的爸爸》。两者维持外链。新命中先查音乐主题、作品和作曲家，再查版本、许可和文件。题名相同的异领域文章不得入库。使用队列的重试时间、运行时间和字节预算限制批量。维护现有机会采集时，独立的 Wikisource 剧本候选作业可并行运行。两条写回路径仅暂存各自文件，遇到主分支变化先变基再重试一次，禁止强推。
+
+沿用 Mutopia、Internet Archive、IMSLP 公开索引和意大利 Wikisource。新馆藏可从机构字段和原始来源发现。Gallica、美国国会图书馆以及其他档案馆先验证条款、访问规则、标识符、版次和权利，再接入现有采集器。不得绕过访问限制。仅有元数据时保留线索或合法外链。
+
+## 作品、版本与权利
+
+- `data/repertoire.json` 的 `volume` 记录整剧版号、幕、场景描述、角色、原文件页码和可得的印刷页码。整剧实际链接复用 `data/vocal_scores.json`。同一版可被多首选段引用。只有两端文件摘要、来源、作品、作者和版次一致时才显示页码。换版或撤下整卷时禁止挪用旧页码。
+- 多伦多大学《弄臣》Boosey 钢琴声乐谱中，第三幕《女人善变》选段对应原文件 184–188 页、印刷 174–178 页。另一个实例为 Escudier《茶花女》第一幕饮酒歌，原文件 29–40 页。目录著录页数、数字文件页数和本地选段页数分别记录。只链接这两卷，不复制整卷。
+- 逐项核实作品、出版版本、编曲、歌词、译文与数字文件使用条款，保留地区、时间、原始署名和证据。分别判断下载、拆分、修改、托管、印刷和再分发权。美国公版判定不能直接扩展到全球。新增阿布特练声曲的来源为 [Mutopia 2247](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2247) 和[许可说明](https://www.mutopiaproject.org/legal.html#publicdomain)。原谱页脚声明公版。原文件摘要见目录，导出时去掉链接注释，渲染像素未变。
+- `.github/study/annotations.json` 保存内部审阅稿。原文术语保留语言、类别、中文释义、专业语境、歧义和参考。现有词汇参考为通用辞书，仍需音乐专业复核。初期目标 200–300 条，按实际出现频率扩充速度、力度、表情、节奏、演奏、声乐、缩写和舞台指示，逐步覆盖意德法语。复用已核定词条，避免反复机器翻译。
+- 歌词按角色、段落和完整语义乐句切分，逐句保留原文、直译、情境意译、词汇语法与情绪背景。诗体省略和跨行倒装需复核，重唱、合唱分角色。不得把中文字逐个绑定音符。IPA 须有独立依据。坐标格式是 `[本版页码, 横坐标, 纵坐标]`，页从 1 起，左上原点，坐标是页宽和页高的千分数。跨行、跨页沿用同一乐句的多个点。
+- 使用现有 Poppler 提取文字边框并渲染独立谱页。中文放在独立面板，指示箭头只占页边。原谱、术语、歌词、IPA、学习笔记可分别控制，缺内容则停用。按需加载并校验 PNG 摘要，支持翻页和 100%–300% 缩放，失败时保留原始谱源和 PDF 入口。原始文件不写入任何中文层。
+
+## 从审阅稿到验收
+
+在仓库根执行。日常用现有 Python 环境。完整校验需要 Poppler，浏览器测试复用 Playwright、Chromium 和 axe-core。
+
+```sh
+python -m unittest discover -s tests -p 'test_repertoire*.py' -v
+python -m unittest discover -s tests -p 'test_vocal_scores.py' -v
+python repertoire_study.py --positions --links
+python research/learning_segments.py .github/study/annotations.json /tmp/score-cards.csv
+python research/learning_segments.py .github/study/home.srt /tmp/english-cards.csv --duration-ms 36000
+python -m http.server 4173 --bind 127.0.0.1
+# 在另一个终端执行
+node scripts/responsive-smoke.mjs http://127.0.0.1:4173
+```
+
+用本机 `http://127.0.0.1:4173/index.html?study=review` 勾选「可在线读谱」，从列表进入六个学习版本。普通入口只读 `data/study/index.json`。审阅稿不进入公开索引，仓库本身是公开的，内部路径不得写入敏感信息或未获授权的资料。
+
+1. 运行 `pdftotext -bbox` 对照实际谱面，核实角色、页码、术语与歌词。对许可已明确的本地版本可用 `pdftoppm -scale-to 2100 -png data/scores/an-die-musik.pdf /tmp/an-die-musik` 复查渲染。核对现有图片、外链、文件哈希、移动端排版和读屏标签。自动 OCR 仅产生候选。
+2. 审核者独立查看原始谱页和翻译。只有核对完权利、版本、语义与定位后，在对应版本添加 `review` 对象，填写 `result`、`reviewer`、`evidence` 和 `sha256`。摘要取当次命令输出中对应的 `holds[].reviewHash`。记录须可追溯，字段齐全本身不证明复核已发生。只接受 PASS。改页、改译文、改词条或改依据后重审。
+3. 执行 `python repertoire_study.py --export --positions --links`，检查公开索引差异，跑全套门禁后按项目分支流程发布。正式发布需另存工作流链接、部署提交和线上复查结果。撤回一版时移除该版审核结论并重新导出。无授权时立即移除托管副本和预览图，保留合法链接。不得回退其他正常更新。
+4. 每日原采集命令后执行 `python repertoire_study.py --daily --positions`。仅更新现有审计文件的 `study` 和任务摘要，未建立基线的增量为 null。同一 UTC 日已完成批次不重复抓取，已发布量与草稿量分开。每周复查候选质量、失效来源、同名误报与跨版本测试。每月检查新增资料的收益、授权变化、积压和重复流程。计数分开记录新增作品、整剧版本、有效谱源、已补 PDF、术语、歌词、来源域及异常。首次发现某域仍需独立核实才能称为可靠来源。普通学生页面不展示运维指标。
+5. 远期依次验证扫描件定位、授权打印、IPA、语言与作品分析，再试音域、数字谱和伴奏。现阶段沿用 Poppler、pypdf 和本地 Tesseract。PyMuPDF、PDF.js、PaddleOCR、homr、Audiveris、music21、OpenSheetMusicDisplay 与 Verovio 保留候选。须先核实许可证、维护、安全、兼容、成本与真实收益。不得先安装再论证。
+
 
 ## Daily collection and release
 
@@ -37,69 +87,3 @@ digest is held for review immediately. Check the replacement score and
 its source before moving such an item back. Unavailable sources leave the
 last working catalogue intact. Verified local PDF excerpts remain in
 `data/repertoire.json` and `data/scores/` with independent file tests.
-
-## Product behavior
-
-The repertoire page should let a singer open a score from an individual work record without confusing a work page, a scene/libretto, and a standalone aria. Each score record must identify the exact edition and the rights basis for the copy being displayed.
-
-A score is eligible for an embedded viewer only when:
-- the source file is HTTPS and the file is stable/reachable;
-- the exact edition/source is identified;
-- the rights status is verified for the territories in which OperaLab makes it available;
-- the source attribution and rights-check date are recorded;
-- the score is not merely a full opera scene accidentally collected as an aria.
-
-Otherwise, show a clearly labelled external source link, or do not expose the score link if the source itself is not reliable. Do not download, mirror, OCR, or republish a scan just because it is publicly reachable. Public-domain status of a composition does not automatically prove that every modern edition or scan is reusable in every territory.
-
-## Rendering engines
-
-Use two engines according to the file format, not one engine for everything:
-
-| Source format | Engine | Role |
-| --- | --- | --- |
-| PDF | Mozilla PDF.js | Render page-based publisher/library PDFs in the browser |
-| MEI | Verovio JavaScript toolkit | Engrave structured notation into responsive SVG pages |
-| MusicXML / MXL | Verovio JavaScript toolkit | Load supported MusicXML and render via its notation pipeline |
-| External source page | Native link | Keep the user on the original library/publisher page |
-
-Official implementation references:
-- PDF.js is Mozilla's HTML5 PDF rendering/viewer project. Use its current official release and build a branded OperaLab presentation rather than exposing an unmodified viewer: https://mozilla.github.io/pdf.js/getting_started/
-- Verovio's JavaScript toolkit renders MEI in the browser and supports MusicXML input/conversion: https://book.verovio.org/first-steps/ and https://book.verovio.org/interactive-notation/encoding-formats.html
-- Verovio App demonstrates responsive/document score views and page navigation: https://www.verovio.org/app.html
-
-## Data contract
-
-`data/repertoire-score.schema.json` defines the score-source record. Keep score metadata separate from the core repertoire identity so that one work can have multiple editions and sources.
-
-Important fields:
-- `format`: pdf, mei, musicxml, mxl, or external_page;
-- `source_url` and optional `file_url`;
-- `edition_title`, `publisher`, `editor`, and `publication_year`;
-- `rights_status`: public_domain_verified, permission_granted, licensed, link_only, or unknown;
-- `rights_basis`, `territories`, and `rights_checked_at`;
-- `access_mode` and `viewer_engine`.
-
-The schema deliberately defaults to an external link. Embedded viewing requires a documented rights basis, territory list, review timestamp, file URL, and engine. Unknown rights never become an embedded score by default.
-
-## User experience requirements
-
-1. On a repertoire item, show a compact “乐谱” action only when a score source exists.
-2. Embedded viewer opens in a dedicated, responsive reading surface with page navigation, zoom, loading/error states, and a return-to-work action.
-3. Mobile view prioritizes readable single-page width and simple previous/next controls; avoid tiny two-page spreads.
-4. Always show edition/source attribution and the rights/availability note near the viewer.
-5. If the file fails to load, preserve the official source link and explain that the source may have changed.
-6. Never imply that an external link is an embedded viewer or that a scene-level libretto candidate is a verified aria.
-
-## Delivery phases
-
-- Phase 1: validate the metadata schema against representative records; audit the current 16 curated repertoire items and classify each score source as link_only or rights-verified.
-- Phase 2: implement PDF.js for a small set of explicitly cleared PDFs; test desktop and mobile loading, navigation, zoom, accessibility, and failures.
-- Phase 3: add Verovio for MEI/MusicXML where structured score files are actually available; verify rendering fidelity and unsupported notation cases.
-- Phase 4: connect the reader to search, voice filters, and work details without mixing candidate records into the curated catalogue.
-
-## Explicit non-goals
-
-- No automatic scraping or downloading of sheet-music scans.
-- No assumption that IMSLP, Wikisource, or a public URL means every score edition is freely reusable.
-- No automatic promotion of scene/libretto candidates into the aria catalogue.
-- No score publication until the specific edition, file, territory, and rights basis have been checked.
