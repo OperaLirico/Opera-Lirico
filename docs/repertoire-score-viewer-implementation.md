@@ -1,7 +1,42 @@
 # OperaLab vocal score reader: implementation and rights gates
 
 Date: 2026-11-24
-Status: architecture decision; not yet implemented in the public UI.
+Status — Native PDF links and daily collection are live. The embedded viewer remains a proposal.
+
+## Daily collection and release
+
+The existing Daily source refresh workflow runs at 06:15 UTC. The optional
+`scores_only` input runs the same checks and deployment without refreshing
+audition feeds or libretto scenes. The separate libretto queue never supplies
+score records. Repeated successful collection on the same UTC date is a no-op.
+
+`collect_vocal_scores.py` compares the archive against the catalogue and rotates
+through 20 archive rows per targeted search batch. It reads public metadata
+from the Internet Archive and the Mutopia voice catalogue. IMSLP index hits
+are leads only. Singers can see the edition and its original library. Large
+opera scores stay on the library server. Automated additions are external
+links with no redistribution permission implied.
+
+The collector uses Poppler utilities to inspect PDF structure, text and
+staff-like lines on sample pages. For scanned library scores it checks
+the published file size and digest, collection, title and composer. Entire
+operas also require evidence for scope, length and an ending. Mutopia scores
+must match the edition ID and public-domain statements in the catalogue
+and score. Additional lyric evidence is required before automatically
+attaching a score to an existing archive text. Translated titles can be
+paired manually after checking the original words, edition and work number.
+These checks do not certify every note or guarantee there is no missing
+inner page. A scene linked to an opera does not count as a standalone score.
+
+The public link catalogue lives in `data/vocal_scores.json`. The daily audit
+in `.github/audits/vocal-score-harvest.json` tracks coverage, cursors,
+rejected matches, checks and holds. The job summary shows the counts.
+Older links enter the recheck rotation after 14 days. Three failures on
+different days put a file on hold, with a retry after one week. A different
+digest is held for review immediately. Check the replacement score and
+its source before moving such an item back. Unavailable sources leave the
+last working catalogue intact. Verified local PDF excerpts remain in
+`data/repertoire.json` and `data/scores/` with independent file tests.
 
 ## Product behavior
 

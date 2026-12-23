@@ -331,7 +331,8 @@ await interactionCheck(
     await title.click();
     const card = page.locator(".music-result").first();
     const link = "data/scores/la-donna-e-mobile.pdf";
-    if (await card.locator(".sheet-link").getAttribute("href") !== link) return false;
+    if (await card.locator(".sheet-actions .sheet-link").getAttribute("href") !== link) return false;
+    await card.locator('.music-score a[href*="/rigolettooperain"]').first().waitFor();
     if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) return false;
     const [download] = await Promise.all([
       page.waitForEvent("download"),
@@ -339,6 +340,15 @@ await interactionCheck(
     ]);
     if (await download.failure() || download.suggestedFilename() !== link.split("/").pop()) return false;
     await page.uncheck("#musicPdfOnly");
+    await page.locator('[data-music-category="opera"]').click();
+    if (await page.locator("#musicVoiceFilter").isVisible()) return false;
+    if (await rows.locator('a[href^="data/scores/"]').count()) return false;
+    await page.locator('[data-suggest="Carmen"]').click();
+    if (!/全剧钢琴声乐谱/.test(await card.innerText()) || await card.locator(".music-text").count()) return false;
+    await page.locator('[data-music-category="all"]').click();
+    await page.fill("#musicSearchInput", "La luna y la muerte");
+    await page.locator("#musicSearchForm button").click();
+    if (await card.locator('a[href^="https://archive.org/search?"]').count() !== 1) return false;
     await page.fill("#musicSearchInput", "Nessun dorma");
     await page.locator("#musicSearchForm button").click();
     return await card.locator('a.sheet-link[href^="https://imslp.org/"]').count() === 1 &&

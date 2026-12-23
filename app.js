@@ -21,11 +21,15 @@ const sourceRoot = new URL('.', location.href);
 
 let repertoire = [];
 let repertoireLoaded = false;
-let repertoireCuratedCount = 0;
 let archiveLoaded = false;
 let archiveLoading = false;
 let archiveFailed = false;
 let archiveCount = 0;
+let musicCategory = 'all';
+let libraryScores = [];
+let libraryLoaded = false;
+let libraryLoading = false;
+let libraryFailed = false;
 let repertoireCandidates = [];
 let candidatesLoaded = false;
 let candidatesLoading = false;
@@ -298,25 +302,86 @@ function localScore(item){
     && /^data\/scores\/[a-z0-9-]+\.pdf$/.test(path) && s.file_url==='https://operalirico.github.io/Opera-Lirico/'+path
     ? path : '';
 }
+function externalPDF(item){
+  const s=item.score;
+  if(s?.rights_status!=='link_only'||s.format!=='pdf')return '';
+  const url=Opera.safeLink(s.file_url);
+  return /^https:\/\/(?:archive\.org\/download\/|www\.mutopiaproject\.org\/ftp\/).+\.pdf(?:#page=\d+)?$/.test(url)?url:'';
+}
+function scoreCategory(item){
+  if(item.scoreType)return item.scoreType;
+  if(item.section==='歌剧咏叹调'||item.section==='古典咏叹调')return 'aria';
+  if(item.section?.includes('歌曲')||item.kind==='艺术歌曲')return 'song';
+  return '';
+}
+function relatedOpera(item){
+  if(!item.work||item.scoreType==='opera')return null;
+  const work=normalizeSearch(item.work.split('·')[0]);
+  const author=normalizeSearch(item.composer?.split('·')[0]);
+  return libraryScores.find(op=>op.scoreType==='opera'&&normalizeSearch(op.title)===work&&normalizeSearch(op.composer)===author);
+}
+function librarySearch(item){
+  const title=item.title.replace(/["\\]/g,'').trim();
+  const author=cleanName(item.composer||'').split('·')[0].trim().split(/\s+/).pop().replace(/["\\]/g,'');
+  const q=`mediatype:texts AND title:"${title}"${author?' AND creator:"'+author+'"':''}`;
+  return `<a class="sheet-link" href="https://archive.org/search?query=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">按曲名查馆藏 ↗</a>`;
+}
+function updateLibraryCount(){
+  const local=repertoire.filter(localScore).length;
+  const external=repertoire.filter(externalPDF).length;
+  $('#repertoireCount').textContent=`本站 ${local} 份 · 馆藏 ${external} 份${archiveLoaded?' · 唱词归档 '+archiveCount+' 首':''}`;
+}
+function mergeLibrary(){
+  for(const entry of libraryScores){
+    if(entry.archiveSource){
+      const target=repertoire.find(i=>i.textSource===entry.archiveSource&&i.title===entry.title&&i.composer===entry.composer);
+      if(target&&!target.score)Object.assign(target,{score:entry.score,scorePages:entry.scorePages,
+        scoreType:entry.scoreType,section:entry.section,aliases:[...(target.aliases||[]),...(entry.aliases||[])]});
+    }else if(!repertoire.some(i=>i.editionId===entry.editionId))repertoire.push(entry);
+  }
+  updateLibraryCount();
+}
+async function ensureLibrary(){
+  if(!repertoireLoaded||libraryLoaded||libraryLoading)return;
+  libraryLoading=true;
+  try{
+    const data=await Opera.get('data/vocal_scores.json');
+    if(!Array.isArray(data.items))throw Error('Missing editions');
+    libraryScores=data.items.filter(i=>i?.editionId&&i.title&&i.composer&&i.scoreOnly&&externalPDF(i));
+    libraryLoaded=true;
+    libraryFailed=false;
+    mergeLibrary();
+  }catch(error){
+    libraryFailed=true;
+  }finally{
+    libraryLoading=false;
+    renderMusicSearch($('#musicSearchInput').value);
+  }
+}
 function scoreLink(item,compact=false){
   const s=item.score;
   const local=localScore(item);
-  const library=s?.rights_status==='link_only'&&s.format==='pdf'&&Opera.safeLink(s.file_url);
-  const url=local||library||Opera.safeLink(s?.source_url||item.scoreUrl);
+  const library=externalPDF(item);
+  const url=local||(library&&Number.isInteger(item.startPage)?library+'#page='+item.startPage:library)||Opera.safeLink(s?.source_url||item.scoreUrl);
   if(!url)return '';
   const label=local?'打开 PDF':library?'馆藏 PDF':s?.source_name==='IMSLP'?'IMSLP 取谱':'查看谱源';
   const icon='<svg aria-hidden="true" width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"><path d="M3 1h8l4 4v14H3zM11 1v5h4M6 10h6M6 13h6"/></svg>';
   return `<a class="sheet-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${label} · ${esc(item.title)}（新窗口）">${local?icon:''}${compact&&local?'PDF':label}${local?'':' ↗'}</a>`;
 }
 function musicRow(item){
+  const author=cleanName(item.composer||'').split(' · ')[0];
+  const note=item.scoreType==='opera'?item.score.edition_title.split(' · ')[0]:item.scoreOnly?item.work:'';
+  const chinese=item.scoreType==='opera'&&item.aliases?.[0];
   return `<div class="music-row">
-    <button type="button" class="music-feature-item" data-suggest="${esc(item.title)}"><strong>${esc(item.title)}</strong><span>${esc(cleanName(item.composer||'').split(' · ')[0])}</span></button>
+    <button type="button" class="music-feature-item" data-suggest="${esc(item.title)}"><strong>${esc(item.title)}${chinese?' · '+esc(chinese):''}</strong><span>${esc([author,note].filter(Boolean).join(' · '))}</span></button>
     ${scoreLink(item,true)}
   </div>`;
 }
 function musicScore(item){
   const link=scoreLink(item);
-  if(!link)return '';
+  const opera=relatedOpera(item);
+  const related=opera?`<a class="sheet-link" target="_blank" rel="noopener noreferrer" href="${esc(externalPDF(opera))}">${esc(opera.title)} · ${esc(opera.score.edition_title.split(' · ')[0])} ↗</a>`:'';
+  if(!link)return `<div class="music-score">${related||librarySearch(item)}</div>`;
   const s=item.score;
   const path=localScore(item);
   const editions=Opera.safeLink(item.scoreUrl);
@@ -328,8 +393,8 @@ function musicScore(item){
   }
   if(editions&&s&&editions!==source)credits.push(`<a href="${esc(editions)}" target="_blank" rel="noopener noreferrer">IMSLP 其他版本</a>`);
   return `<div class="music-score">
-    <div><strong>${esc(s?.edition_title||'乐谱')}${path?' · '+esc(item.scorePages)+' 页':''}</strong>
-      ${credits.length?`<p>${credits.join('　')}</p>`:''}</div>
+    <div><strong>${esc(s?.edition_title||'乐谱')}${item.scorePages?' · '+esc(item.scorePages)+' 页':''}</strong>
+      ${credits.length?`<p>${credits.join('　')}</p>`:''}${related}</div>
     <div class="sheet-actions">${link}${path?`<a class="sheet-save" href="${esc(path)}" download aria-label="下载 PDF · ${esc(item.title)}">下载 PDF</a>`:''}</div>
   </div>`;
 }
@@ -340,19 +405,25 @@ function renderMusicSearch(rawQuery){
   const query=intent?.query||rawQuery.trim();
   const voiceFilter=intent?.voice||selectedVoice;
   const pdfOnly=$('#musicPdfOnly')?.checked;
-  const visibleRepertoire=repertoire.filter(item=>matchesVoiceFilter(item,voiceFilter)&&(!pdfOnly||localScore(item)));
+  const visibleRepertoire=repertoire.filter(item=>matchesVoiceFilter(item,voiceFilter)
+    &&(musicCategory==='all'||scoreCategory(item)===musicCategory)&&(!pdfOnly||localScore(item)));
   if(query&&!pdfOnly){ensureArchive();ensureCandidates();}
   if(!query){
     if(!repertoireLoaded){target.innerHTML='<p class="quiet">正在读取曲库…</p>';return;}
-    if(!visibleRepertoire.length){target.innerHTML=pdfOnly?'<div class="music-empty">这个声部还没有可下载的乐谱。取消“只看本站 PDF”可查看其他曲目。</div>':'<div class="music-empty">这个声部暂时没有收录曲目。可以切换到“全部声部”查看完整曲库。</div>';return;}
+    if(!visibleRepertoire.length){
+      const empty=libraryLoading?'正在读取馆藏…':libraryFailed?'暂时无法连接馆藏，请稍后重试。':pdfOnly?'当前筛选下没有本站乐谱。取消“只看本站 PDF”可查看馆藏。':'当前分类没有匹配曲目。请切换分类或声部。';
+      target.innerHTML=`<div class="music-empty">${empty}</div>`;
+      return;
+    }
     const groups=[...new Set(visibleRepertoire.filter(item=>item.section).map(item=>item.section))];
     if(voiceFilter!=='all'&&visibleRepertoire.some(item=>!item.section))groups.push('归档曲目');
     const featured=groups.map(group=>{
       const items=visibleRepertoire.filter(item=>(item.section||'归档曲目')===group).sort((a,b)=>(a.priority||999)-(b.priority||999));
       return items.length?'<section class="music-feature-group"><h3>'+esc(group)+'</h3><div class="music-feature-list">'+items.map(musicRow).join('')+'</div></section>':'';
     }).join('');
-    const count=visibleRepertoire.filter(localScore).length;
-    const hint=count?`${count} 首可下载 · 点曲名看唱词，点 PDF 看谱。`:'点曲名查看唱词和作品资料。';
+    const hint=libraryFailed?'馆藏暂时无法载入，仍可使用本站乐谱。':musicCategory==='opera'?
+      `${visibleRepertoire.length} 部歌剧 · 馆藏原版文件较大，建议使用无线网络。`:
+      '点曲名查看版本，点 PDF 直接看谱。';
     target.innerHTML=`<p class="result-meta">${hint}</p>`+featured;
     return;
   }
@@ -362,7 +433,7 @@ function renderMusicSearch(rawQuery){
   }
   const terms=query.split(/[\/,，、;；|]+/).map(normalizeSearch).filter(Boolean);
   const evaluated=visibleRepertoire.map(item=>matchItem(item,terms)).filter(Boolean);
-  const candidateMatches=intent||pdfOnly?[]:repertoireCandidates.filter(item=>{
+  const candidateMatches=intent||pdfOnly||musicCategory!=='all'?[]:repertoireCandidates.filter(item=>{
     const names=[item.title,item.work,item.composer,...(Array.isArray(item.aliases)?item.aliases:[])].map(normalizeSearch).filter(Boolean);
     return terms.every(term=>names.some(name=>name.includes(term)||term.includes(name)));
   }).slice(0,8);
@@ -403,10 +474,12 @@ function renderMusicSearch(rawQuery){
    <h3>${esc(item.title)}</h3>
    <p class="music-byline">${esc(bylineOf(item))}</p>
    ${musicScore(item)}
+   ${item.scoreOnly?'':`
    <div class="music-text"><div class="music-text-label">作品原文 · ${esc(languageLabel(item.language))}</div><p class="lyrics lyrics-preview">${plain?esc(preview)+(hasMore?'…':''):'原文暂未收录，先查看作品信息与来源说明。'}</p>${hasMore?`<div class="lyrics-full" hidden><p class="lyrics">${esc(item.text).replace(/\n/g,'<br>')}</p></div><button type="button" class="lyrics-toggle" data-open="0" >展开完整文本</button>`:''}</div>
    <div class="music-reading"><div><span class="music-text-label">原文发音</span><p>打开 Google 翻译后，点击扬声器即可收听原文发音。</p></div>${readLink?'<a class="reading-link" href="'+esc(readLink)+'" target="_blank" rel="noopener noreferrer" >收听原文发音</a>':'<span class="score-unavailable">'+(plain?'文本较长，无法直接生成朗读':'原文未收录，暂不提供朗读')+'</span>'}</div>
    ${summary?`<p class="music-meaning"><strong>大意：</strong>${esc(summary)}</p>`:''}
    <div class="music-source"><span>${esc(sourceNoteOf(item))}</span>${item.attributionNote?`<p class="music-match-line">${esc(item.attributionNote)}</p>`:''}</div>
+   `}
  </article>`;
   }).join('');
   const extraBlock=(main.length&&extra.length)?`<details class="music-extra"><summary>歌词中也有匹配：${extra.length} 首（展开查看对应句子）</summary><div class="music-extra-body">${extra.slice(0,12).map(entry=>{const item=entry.item;const line=entry.text?entry.text.line:'';return `<div class="music-extra-row"><strong>${esc(item.title)}</strong><span class="music-byline">${esc(bylineOf(item))}</span><p class="music-match-line">${esc(line)}</p><button type="button" class="search-chip" data-suggest="${esc(item.title)}" >查看完整文本</button></div>`;}).join('')}${extra.length>12?`<p class="music-match-line">另有 ${extra.length-12} 首未显示。可增加关键词缩小范围。</p>`:''}</div></details>`:'';
@@ -417,10 +490,9 @@ async function loadRepertoire(){
   try{
     const data=await Opera.get('data/repertoire.json');
     repertoire=data.items||[];
-    repertoireCuratedCount=repertoire.length;
     repertoireLoaded=true;
-    $('#repertoireCount').textContent=repertoire.length+' 首精选';
-    if(!$('#music-library').hidden)ensureArchive();
+    updateLibraryCount();
+    if(!$('#music-library').hidden){ensureLibrary();ensureArchive();}
     renderTiles();
     renderMusicSearch($('#musicSearchInput').value);
   }catch(error){
@@ -467,7 +539,7 @@ async function loadArchive(){
     archiveCount=merged.length;
     repertoire=repertoire.concat(merged);
     archiveLoaded=true;
-    $('#repertoireCount').textContent=`${repertoireCuratedCount} 首精选 · ${archiveCount} 首归档`;
+    mergeLibrary();
     renderTiles();
     renderMusicSearch($('#musicSearchInput').value);
   }catch(error){
@@ -487,7 +559,7 @@ function openPanel(name,{scroll=true}={}){
   $$('.panel').forEach(panel=>{panel.hidden=panel!==target;});
   $('#front').hidden=true;
   $('#weekly').hidden=true;
-  if(name==='music-library'){ensureArchive();ensureCandidates();}
+  if(name==='music-library'){ensureLibrary();ensureArchive();ensureCandidates();}
   if(name==='planner')Opera.renderPlans();
   document.title=target.querySelector('h2').textContent+'｜OperaLab.';
   markNavigation(name);
@@ -1267,6 +1339,20 @@ $('#installButton').addEventListener('click',async()=>{if(installPrompt){install
 if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!window.navigator.standalone){$('#installButton').hidden=false;}
 if(!document.querySelector('meta[name=opera-feed]') && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol))navigator.serviceWorker.register(new URL('service-worker.js',sourceRoot)).catch(()=>{});
 $('#musicSearchForm').addEventListener('submit',event=>{event.preventDefault();renderMusicSearch($('#musicSearchInput').value);});
+function selectMusicCategory(value){
+  musicCategory=value;
+  $$('[data-music-category]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.musicCategory===value)));
+  const whole=value==='opera';
+  $('#musicVoiceFilter').closest('label').hidden=whole;
+  $('#musicPdfOnly').closest('label').hidden=whole;
+  if(whole){$('#musicVoiceFilter').value='all';$('#musicPdfOnly').checked=false;}
+}
+$$('[data-music-category]').forEach(button=>button.addEventListener('click',()=>{
+  selectMusicCategory(button.dataset.musicCategory);
+  $('#musicSearchInput').value='';
+  if(libraryFailed)ensureLibrary();
+  renderMusicSearch('');
+}));
 $('#musicPdfOnly')?.addEventListener('change',()=>renderMusicSearch($('#musicSearchInput').value));
 const musicVoiceFilter=$('#musicVoiceFilter');
 if(musicVoiceFilter)musicVoiceFilter.addEventListener('change',()=>renderMusicSearch($('#musicSearchInput').value));
@@ -1293,7 +1379,7 @@ document.addEventListener('click',event=>{
     toggle.textContent=open?'展开完整文本':'收起文本';
   }
 });
-$$('.search-chip').forEach(button=>button.addEventListener('click',()=>{const q=button.dataset.query;if(!q)return;$('#musicSearchInput').value=q;renderMusicSearch(q);button.closest('details').open=false;focusSection($('#musicSearchForm'));}));
+$$('.search-chip').forEach(button=>button.addEventListener('click',()=>{const q=button.dataset.query;if(!q)return;selectMusicCategory('all');$('#musicSearchInput').value=q;renderMusicSearch(q);button.closest('details').open=false;focusSection($('#musicSearchForm'));}));
 const sourcesLink=$('#sourcesLink');
 if(sourcesLink)sourcesLink.addEventListener('click',event=>{const note=$('#sources-note');if(note){event.preventDefault();note.scrollIntoView({behavior:'smooth',block:'nearest'});}});
 renderMusicSearch('');

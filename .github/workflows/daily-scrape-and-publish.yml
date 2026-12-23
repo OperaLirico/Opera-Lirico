@@ -15,6 +15,11 @@ on:
   schedule:
     - cron: "15 6 * * *"
   workflow_dispatch:
+    inputs:
+      scores_only:
+        description: Refresh only the vocal score library
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -42,21 +47,45 @@ jobs:
       - name: Run source quality tests
         run: python -m unittest discover -s tests -v
       - name: Scrape public source pages
+        if: inputs.scores_only != true
         run: python scrape_sources.py
       - name: Refresh discovered audition sources
+        if: inputs.scores_only != true
         run: python grow_sources.py
       - name: Scrape conservatory admission pages
+        if: inputs.scores_only != true
         run: python run_conservatori.py
       - name: Mirror the official bando PDFs into the site
+        if: inputs.scores_only != true
         run: python mirror_pdfs.py
       - name: Audit mirrored PDF byte integrity
+        if: inputs.scores_only != true
         run: python audit_pdf_integrity.py
       - name: Generate daily opportunity quality report
+        if: inputs.scores_only != true
         run: python audit_opportunity_quality.py
+      - name: Collect and verify public vocal editions
+        id: scores
+        timeout-minutes: 10
+        continue-on-error: true
+        run: |
+          if ! command -v pdftoppm >/dev/null || ! command -v pdftotext >/dev/null || ! command -v pdfinfo >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+          python collect_vocal_scores.py
+          python -m unittest discover -s tests -p 'test_vocal_scores.py' -v
+      - name: Preserve the last working score library on collection failure
+        if: steps.scores.outcome == 'failure'
+        run: |
+          git restore --source=HEAD -- data/vocal_scores.json .github/audits/vocal-score-harvest.json
+          echo "::warning::Score harvest failed. The previous edition list is retained."
+          if [ "${{ inputs.scores_only }}" = true ]; then exit 1; fi
       - name: Save refreshed source snapshots
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/vocal_scores.json .github/audits/vocal-score-harvest.json
           git add data/sources.json data/sources_extra.json data/source_fetch_policies.json data/conservatori.json
           git add data/pdfs 2>/dev/null || true
           git add .github/audits/opportunity-quality-latest.json .github/audits/opportunity-quality-latest.md .github/audits/pdf-integrity-manifest.json
@@ -76,7 +105,7 @@ jobs:
     needs: build
     permissions:
       contents: write
-    if: always() && (needs.build.result == 'success' || needs.build.result == 'failure')
+    if: always() && inputs.scores_only != true && (needs.build.result == 'success' || needs.build.result == 'failure')
     runs-on: ubuntu-latest
     steps:
       - name: Get project files

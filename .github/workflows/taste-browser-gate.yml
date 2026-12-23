@@ -6,6 +6,9 @@ on:
     paths:
       - "index.html"
       - "data/repertoire.json"
+      - "data/vocal_scores.json"
+      - "data/repertoire_archive.json"
+      - "collect_vocal_scores.py"
       - "data/repertoire-score.schema.json"
       - "data/scores/**"
       - "app.js"
