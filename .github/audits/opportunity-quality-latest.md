@@ -1,6 +1,6 @@
 # Daily opportunity data quality
 
-- Generated: 2026-12-22T15:12:58+01:00 (Europe/Rome)
+- Generated: 2026-12-23T08:55:46+01:00 (Europe/Rome)
 - Records in file: 29
 - Published records in file: 13
 - Currently open and publication-eligible: 13
@@ -15,7 +15,7 @@
 - Missing/invalid verification timestamp: 0
 - Invalid HTTPS URLs: 0
 - Pending/non-official: 5
-- Verification older than 7 days: 4
+- Verification older than 7 days: 10
 - Invalid/non-Europe-Rome offsets: 0
 - Duplicate IDs: 0
 
@@ -53,7 +53,13 @@ No issues.
 
 ## Stale verification
 
+- Agorà Lyric World International Competition 2027 — 2027-01-31
 - Concorso Internazionale per Cantanti Lirici — 31ª edizione — 2027-03-22
 - Concorso internazionale di canto lirico Umberto Borsò — 4ª edizione — 2027-01-09
 - XVI Amigdala International Music Competition — Opera Singing Online 2027 — 2027-03-18
+- Libere audizioni — Teatro Lirico Sperimentale di Spoleto 2027 — 2027-02-01
+- Audizione per Artisti del Coro — Mezzosoprani 2027 — 2027-01-19T23:59:00+01:00
+- Audizione per Artisti del Coro — Tenori 2027 — 2027-01-28T23:59:00+01:00
+- Audizione e concorso Internazionale per Artisti del Coro — Contralti e Soprani 2027 — 2027-01-14T23:59:00+01:00
 - Music Fest Perugia 2027 — Opera Gala Concerts — 2027-05-30
+- 24° Concorso Internazionale di Canto Cameristico Seghizzi — 2027-04-20
