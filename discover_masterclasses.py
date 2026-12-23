@@ -61,7 +61,7 @@ MONTHS = {
 DATE_RE = re.compile(
     r"\b(?:\d{1,2}[./-]\d{1,2}[./-]20\d{2}|"
     r"\d{1,2}\s+[a-zà-ÿ]+\s+20\d{2}|"
-    r"[a-zà-ÿ]+\s+\d{1,2},?\s+20\d{2}|20(?:26|27|28))\b",
+    r"[a-zà-ÿ]+\s+\d{1,2},?\s+20\d{2}|20\d{2})\b",
     re.I,
 )
 MAX_TEXT = 30000
@@ -79,36 +79,37 @@ def clean(value: str) -> str:
 def has_future_date(value: str, today: date | None = None) -> bool:
     # Optional reference date keeps tests deterministic; production uses Rome local date.
     today = today or datetime.now(ZoneInfo("Europe/Rome")).date()
-    # Seasonal pages may expose only a year (e.g. 2027). Check year-only hints separately after stripping full dates,
-    # otherwise an expired date such as "10 Novembre 2026" is misread as a future year signal.
-    year_only_text = value
-    for pattern in (NUMERIC_DATE_RE, WORD_DATE_RE, MONTH_FIRST_DATE_RE):
-        year_only_text = pattern.sub(" ", year_only_text)
-    if any(int(year) >= today.year for year in re.findall(r"\b(20\d{2})\b", year_only_text)):
-        return True
+    # A year in a navigation link or footer cannot refresh an expired course.
+    # Preserve season-only leads when the page gives no concrete date at all.
+    full_dates = []
     for day, month, year in NUMERIC_DATE_RE.findall(value):
+        full_dates.append((day, int(month), year))
+    for day, name, year in WORD_DATE_RE.findall(value):
+        if month := MONTHS.get(name.casefold()):
+            full_dates.append((day, month, year))
+    for name, day, year in MONTH_FIRST_DATE_RE.findall(value):
+        if month := MONTHS.get(name.casefold()):
+            full_dates.append((day, month, year))
+    if not full_dates:
+        return any(int(year) >= today.year for year in re.findall(r"\b(20\d{2})\b", value))
+    for day, month, year in full_dates:
         try:
-            if date(int(year), int(month), int(day)) >= today:
+            if date(int(year), month, int(day)) >= today:
                 return True
         except ValueError:
             continue
-    for day, month_name, year in WORD_DATE_RE.findall(value):
-        month = MONTHS.get(month_name.lower().rstrip("."))
-        if month:
-            try:
-                if date(int(year), month, int(day)) >= today:
-                    return True
-            except ValueError:
-                continue
-    for month_name, day, year in MONTH_FIRST_DATE_RE.findall(value):
-        month = MONTHS.get(month_name.lower().rstrip("."))
-        if month:
-            try:
-                if date(int(year), month, int(day)) >= today:
-                    return True
-            except ValueError:
-                continue
     return False
+
+
+def source_status(origin: str, target: str, status: str) -> str:
+    """An organizer linking to another site does not establish ownership of it."""
+    if status != "official":
+        return status
+    try:
+        hosts = [(urlsplit(u).hostname or "").lower().removeprefix("www.") for u in (origin, target)]
+    except ValueError:
+        return "third_party"
+    return "official" if hosts[0] and hosts[0] == hosts[1] else "third_party"
 
 
 def canonical_url(url: str) -> str:
@@ -199,7 +200,7 @@ def make_candidate(source: dict, url: str, title: str, text: str, checked_at: st
         "title_hint": candidate_title[:240],
         "source_name": source["name"],
         "source_type": source.get("source_type", "organizer"),
-        "publisher_status": source.get("publisher_status", "unknown"),
+        "publisher_status": source_status(source["url"], normalized_url, source.get("publisher_status", "unknown")),
         "source_url": normalized_url,
         "discovered_from": source["url"],
         "checked_at": checked_at,
@@ -213,7 +214,7 @@ def make_candidate(source: dict, url: str, title: str, text: str, checked_at: st
         ],
         "evidence_excerpt": excerpt,
         "verification_note": (
-            "Official page discovery signal. Automatic publication checks organiser provenance, vocal relevance, future dates and retained page evidence; unknown details remain unspecified."
+            "Discovery signal. Automatic publication requires an organiser-owned source, vocal relevance, future dates and retained page evidence."
         ),
     }
 
@@ -314,6 +315,10 @@ def discover() -> dict:
         and not is_generic_candidate_title(item.get("title_hint", ""), item.get("source_name", ""))
         and not is_already_published(item, published_items)
     }
+    for item in old_by_id.values():
+        item["publisher_status"] = source_status(
+            item.get("discovered_from", ""), item.get("source_url", ""), item.get("publisher_status", "unknown")
+        )
     checked_at = now_iso()
     found: dict[str, dict] = {}
     errors: list[dict] = []
@@ -328,7 +333,7 @@ def discover() -> dict:
                 continue
             page_url = access.get("final_url") or source["url"]
             title, text, links = extract_page(response, page_url)
-            candidate = make_candidate(source, source["url"], title, text, checked_at)
+            candidate = make_candidate(source, page_url, title, text, checked_at)
             if candidate and not is_already_published(candidate, published_items):
                 found[candidate["candidate_id"]] = candidate
 

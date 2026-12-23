@@ -58,6 +58,7 @@ class MasterclassDiscoveryTests(unittest.TestCase):
         source = {
             **self.source,
             "id": "accademia-lirica-osimo",
+            "url": "https://accademialiricaosimo.com/",
             "name": "Accademia d'Arte Lirica Osimo",
             "title_hint": "Accademia d'Arte Lirica Osimo 2026–2027 masterclass programme and applications",
         }
@@ -128,6 +129,26 @@ class MasterclassDiscoveryTests(unittest.TestCase):
         self.assertTrue(has_future_date("Vocal programme season 2027", today=reference_day))
         self.assertTrue(has_future_date("Academic year 2026–2027", today=reference_day))
         self.assertFalse(has_future_date("Archive programme season 2025", today=reference_day))
+
+    def test_navigation_year_does_not_revive_past_courses(self):
+        day = date(2026, 12, 23)
+        for text in ("2027 Alida Ferrarini, Venezia masterclass 28 Luglio 2026",
+                     "Masterclass Milano 2026, 27 febbraio 2026",
+                     "2027 signup. April 15, 2026", "2027 18/12/2026",
+                     "2027 31/02/2027"):
+            self.assertFalse(has_future_date(text, day), text)
+        self.assertTrue(has_future_date("Season 2026–2027", day))
+        self.assertTrue(has_future_date("28 Luglio 2026. Next session 9 January 2027", day))
+
+    def test_external_link_cannot_inherit_organizer_status(self):
+        from discover_masterclasses import source_status
+        for url in ["https://example.org.evil.invalid/class", "https://teacher.example.org/",
+                    "https://example.org@external.invalid/class"]:
+            candidate = make_candidate(self.source, url, "Vocal Masterclass",
+                                       "Opera singers, soprano. 22 July 2099.", "2026-12-23")
+            self.assertEqual(candidate["publisher_status"], "third_party")
+        self.assertEqual(source_status("https://example.org", "https://www.example.org/page", "official"), "official")
+        self.assertEqual(source_status("https://example.org", "https://example.org/", "third_party"), "third_party")
 
     def test_canonical_url_removes_fragment(self):
         self.assertEqual(
