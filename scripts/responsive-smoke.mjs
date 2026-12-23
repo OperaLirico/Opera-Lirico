@@ -506,11 +506,27 @@ await interactionCheck(
   }
 );
 
+await interactionCheck(
+  "index.html", "#ol-contact", "accessible feedback dialog and unchanged QR download",
+  async page => {
+    const modal=page.locator("#ol-feedback");
+    await modal.locator("img").evaluate(img=>img.decode());
+    const [download]=await Promise.all([page.waitForEvent("download"),modal.locator("a[download]").click()]);
+    if(!fs.readFileSync(await download.path()).equals(fs.readFileSync("assets/wechat-contact.jpg"))) return false;
+    await page.keyboard.press("Escape");
+    await modal.waitFor({state:"hidden"});
+    if(!await page.evaluate(()=>document.activeElement.id==="ol-contact")) return false;
+    await page.locator("#ol-contact").click();
+    await page.mouse.click(2,2);
+    await modal.waitFor({state:"hidden"});
+    return await page.evaluate(()=>document.documentElement.style.overflow!=="hidden");
+  }
+);
 await browser.close();
 
 for (const error of pageErrors) failures.push(`JavaScript runtime error: ${error}`);
 
-console.log(`Checked ${pages.length} pages at ${viewports.length} viewport widths and exercised 10 key interactions.`);
+console.log(`Checked ${pages.length} pages at ${viewports.length} viewport widths and exercised 11 key interactions.`);
 if (failures.length) {
   console.error(`Responsive smoke test failed with ${failures.length} issue(s):`);
   for (const failure of failures) console.error(`- ${failure}`);

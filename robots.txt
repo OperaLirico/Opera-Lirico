@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /Opera-Lirico/ops-dashboard/
+Disallow: /Opera-Lirico/api/
+Disallow: /Opera-Lirico/assets/wechat-contact.
 
 Sitemap: https://operalirico.github.io/Opera-Lirico/sitemap.xml

@@ -24,3 +24,7 @@ taste-skill/
 *.keystore
 .aws/
 .ssh/
+
+# Local Pages build and IndexNow delivery state
+_site/
+.search-state/

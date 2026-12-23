@@ -1,0 +1,17 @@
+name: Build the OperaLab Pages artifact
+description: Shared static publisher for UI releases, daily snapshots and official event updates
+runs:
+  using: composite
+  steps:
+    - name: Restore last IndexNow receipt and public proof
+      uses: actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb # v5.0.1
+      with:
+        path: .search-state/accepted
+        key: operalab-indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+        restore-keys: operalab-indexnow-v1-
+    - name: Render and validate public pages
+      shell: bash
+      run: |
+        node scripts/build-public.mjs --production
+        node scripts/check-public.mjs
+        python scripts/indexnow.py prepare

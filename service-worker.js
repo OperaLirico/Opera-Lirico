@@ -1,10 +1,10 @@
 /* Only cache the public site's own assets. Never serve a stale call before trying the network. */
-const CACHE='vocal-italia-v51';
+const CACHE='vocal-italia-v52';
 const CATALOG='operalab-catalog-v1';
 const SHELL=['./','./index.html','./styles.css?v=ux20','./taste-home.css?v=1.8',
  './assets/site-system.css?v=edition2','./assets/opportunity-discovery.css?v=edition2',
  './assets/scala-1779.jpg','./assets/reddit-sans.woff2','./assets/teatro.webp','./assets/operalab-sc.woff2','./assets/loggia.svg',
- './app.js?v=edition9','./edition.js?v=6','./deadline-calendar.js?v=2',
+ './app.js?v=edition9','./edition.js?v=7','./deadline-calendar.js?v=2',
  './site-config.js?v=1','./subscribe.js?v=1','./social-submit.js?v=1','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>event.waitUntil(
   caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())
@@ -39,6 +39,8 @@ self.addEventListener('fetch',event=>{
   const request=event.request;
   if(request.method!=='GET'||!request.url.startsWith(self.registration.scope))return;
   const path=new URL(request.url).pathname;
+  // Don't pin a retired QR image or obsolete search index in the offline cache.
+  if (/\/(?:wechat-contact\.(png|jpe?g)|sitemap\.xml|robots\.txt)$/i.test(path)) return;
   if(path.endsWith('/data/opportunities.json')||path.endsWith('/data/masterclasses.json')){
     event.respondWith(fetchCatalog(request));
     return;

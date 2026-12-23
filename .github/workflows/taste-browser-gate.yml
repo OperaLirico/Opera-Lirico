@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths:
       - "index.html"
+      - "assets/contact.*"
+      - "assets/wechat-contact.jpg"
+      - "scripts/build-public.mjs"
+      - "scripts/public-catalog.mjs"
+      - "scripts/check-public.mjs"
       - "data/repertoire.json"
       - "data/vocal_scores.json"
       - "data/repertoire_archive.json"
@@ -54,6 +59,10 @@ jobs:
       - name: Audit page structure and local assets
         run: node scripts/operalab-design-audit.mjs --check
 
+      - name: Test the actual Pages bundle without submitting URLs
+        run: |
+          node scripts/build-public.mjs --production
+          node scripts/check-public.mjs
       - name: Install Playwright and axe-core
         run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1 axe-core@4.14.1
 
@@ -65,7 +74,7 @@ jobs:
 
       - name: Start local website
         run: |
-          python3 -m http.server 4173 --bind 127.0.0.1 > /tmp/operalab-http.log 2>&1 &
+          python3 -m http.server 4173 --directory _site --bind 127.0.0.1 > /tmp/operalab-http.log 2>&1 &
           for attempt in $(seq 1 20); do
             if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then
               exit 0
