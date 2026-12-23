@@ -329,3 +329,15 @@ html body .quick-find input:focus-visible{outline:0!important}
   .music-row .music-feature-item strong{font-size:1.05rem}
   #music-library .music-result{padding:16px}
 }
+.score-sections{display:flex;align-items:center;gap:clamp(16px,3vw,40px);margin-top:16px;border-bottom:1px solid var(--line)}
+.score-sections button{background:none;color:var(--ink-soft);border:0;border-bottom:2px solid transparent;border-radius:0;padding:9px 0;min-height:44px;font-size:.98rem}
+.score-sections button[aria-pressed=true]{color:var(--brand);border-color:currentColor;font-weight:650}
+.score-sections button:hover{color:var(--brand)}
+.music-score .sheet-link{white-space:normal}
+@media(max-width:520px){
+  .score-sections{gap:0;justify-content:space-between;margin-top:8px}
+  .score-sections button{font-size:.87rem}
+  #music-library .section-head{padding-bottom:12px}
+  #music-library .section-head p{display:none}
+  #music-library .music-search{margin-top:13px}
+}

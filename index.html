@@ -41,7 +41,7 @@
   <link rel="icon" href="assets/loggia.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
   <link rel="stylesheet" href="styles.css?v=ux20">
-  <link rel="stylesheet" href="taste-home.css?v=1.7">
+  <link rel="stylesheet" href="taste-home.css?v=1.8">
   <link rel="preload" as="font" type="font/woff2" href="assets/operalab-sc.woff2" crossorigin>
   <link rel="preload" href="assets/teatro.webp" as="image">
   <title>OperaLab.｜欧洲声乐机会、音乐学院招生与曲目资料</title>
@@ -171,8 +171,14 @@
     <section class="shell wrap section music-section panel" id="music-library" hidden>
       <button class="panel-back" type="button" data-back="tiles">返回首页</button>
       <div class="section-head">
-        <div><div class="eyebrow">Vocal Repertoire</div><h2>声乐曲目库</h2><p>查找声乐谱、唱词和中文大意。</p></div>
+        <div><div class="eyebrow">Vocal Repertoire</div><h2>声乐曲目库</h2><p>歌曲、咏叹调与全剧乐谱</p></div>
         <span id="repertoireCount" class="count-pill">读取曲目…</span>
+      </div>
+      <div class="score-sections" role="group" aria-label="乐谱分类">
+        <button type="button" aria-pressed="true" data-music-category="all">全部</button>
+        <button type="button" aria-pressed="false" data-music-category="song">歌曲</button>
+        <button type="button" aria-pressed="false" data-music-category="aria">咏叹调与选段</button>
+        <button type="button" aria-pressed="false" data-music-category="opera">整部歌剧</button>
       </div>
       <form id="musicSearchForm" class="music-search" role="search">
         <label class="music-search-field">
@@ -284,7 +290,7 @@
   <script src="subscribe.js?v=1" defer></script>
   <script src="social-submit.js?v=1" defer></script>
   <script src="deadline-calendar.js?v=2" defer></script>
-  <script src="app.js?v=edition7" defer></script>
+  <script src="app.js?v=edition8" defer></script>
 
   <script src="structured-data.js?v=1" defer></script>
   <script type="module" src="assets/moments/moments.js"></script>

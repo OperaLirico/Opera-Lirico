@@ -1,0 +1,101 @@
+{
+  "failures": {},
+  "queue": {
+    "mutopia-107": {
+      "reason": "title, composer, ID or license mismatch",
+      "last": "2026-12-22",
+      "retry": "2027-02-20"
+    },
+    "mutopia-433": {
+      "reason": "insufficient staff evidence",
+      "last": "2026-12-22",
+      "retry": "2027-02-20"
+    },
+    "mutopia-431": {
+      "reason": "title, composer, ID or license mismatch",
+      "last": "2026-12-22",
+      "retry": "2027-02-20"
+    },
+    "mutopia-495": {
+      "reason": "insufficient staff evidence",
+      "last": "2026-12-22",
+      "retry": "2027-02-20"
+    },
+    "ia-b10007969": {
+      "reason": "no single public file",
+      "last": "2026-12-22",
+      "retry": "2027-02-20"
+    },
+    "ia-b10007970": {
+      "reason": "no single public file",
+      "last": "2026-12-22",
+      "retry": "2027-02-20"
+    },
+    "ia-b10010622": {
+      "reason": "no single public file",
+      "last": "2026-12-22",
+      "retry": "2027-02-20"
+    },
+    "ia-b10208598": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-22",
+      "retry": "2027-02-20"
+    },
+    "ia-31761034097410": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-22",
+      "retry": "2027-02-20"
+    },
+    "ia-31761034176610": {
+      "reason": "undated/recent edition",
+      "last": "2026-12-22",
+      "retry": "2027-02-20"
+    },
+    "ia-LjdomeneoReDiCretaOSiaJliaEJdamenteDramaEroicoInTreAtti": {
+      "reason": "no single public file",
+      "last": "2026-12-22",
+      "retry": "2027-02-20"
+    }
+  },
+  "offsets": {
+    "opera": 0,
+    "orchestra": 0,
+    "aria": 0,
+    "song": 0
+  },
+  "mutopia_start": 60,
+  "held": {},
+  "sources_failed": {},
+  "library_rows": 8958,
+  "added": [
+    "mutopia-435",
+    "mutopia-439",
+    "mutopia-440",
+    "mutopia-432",
+    "mutopia-580",
+    "mutopia-583"
+  ],
+  "archive": {
+    "total": 456,
+    "edition": {
+      "https://www.lieder.net/lieder/get_text.html?TextId=81283": "ia-imslp-fr-die-entfernte-d856-op88-no1-schubert-franz",
+      "https://www.lieder.net/lieder/get_text.html?TextId=2636": "ia-imslp-sydens-kloster-op20-grieg-edvard",
+      "https://www.lieder.net/lieder/get_text.html?TextId=28761": "ia-imslp-duparc-henri",
+      "https://www.lieder.net/lieder/get_text.html?TextId=120355": "ia-imslp-d806-schubert-franz"
+    },
+    "related_opera": {
+      "La traviata · Atto I · Scena I": "ia-31761034914499",
+      "La traviata · Atto I · Scena II": "ia-31761034914499",
+      "La traviata · Atto I · Scena III": "ia-31761034914499",
+      "La traviata · Atto I · Scena IV": "ia-31761034914499",
+      "La traviata · Atto I · Scena V": "ia-31761034914499",
+      "La traviata · Atto II · Scena I": "ia-31761034914499",
+      "La traviata · Atto II · Scena II": "ia-31761034914499",
+      "La traviata · Atto II · Scena III": "ia-31761034914499"
+    },
+    "review": {},
+    "unresolved": 444
+  },
+  "archive_start": 20,
+  "run": "2026-12-22"
+}

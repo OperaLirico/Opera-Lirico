@@ -150,7 +150,8 @@ class SeoAndSharingTests(unittest.TestCase):
         open_panel_start = app.index("function openPanel(")
         back_to_tiles_start = app.index("function backToTiles(", open_panel_start)
         open_panel = app[open_panel_start:back_to_tiles_start]
-        self.assertIn("if(name==='music-library'){ensureArchive();ensureCandidates();}", open_panel)
+        self.assertIn("if(name==='music-library'){ensureLibrary();ensureArchive();ensureCandidates();}", open_panel)
+        self.assertIn("data/vocal_scores.json", app)
 
     def test_404_page_exists_and_returns_home_link(self):
         page = (ROOT / "404.html").read_text(encoding="utf-8")
