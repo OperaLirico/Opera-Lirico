@@ -1,0 +1,128 @@
+// Public facts only. Keep the candidate pools, unverified profiles and raw page extracts out.
+import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import edition from '../edition.js';
+
+export const base = 'https://operalirico.github.io/Opera-Lirico/';
+const { trusted, safeLink, day, auditionText } = edition.Opera;
+const feed = name => JSON.parse(readFileSync('data/'+name+'.json', 'utf8'));
+export const sections = {
+  calls: ['歌剧试镜与国际声乐比赛', '#open-calls', 'Opera Auditions'],
+  courses: ['声乐大师班', 'masterclasses.html', 'Masterclasses'],
+  theatres: ['意大利剧院与招募公告', '#open-calls', 'Teatri'],
+  schools: ['意大利音乐学院招生与考学', '#conservatori', 'Conservatori'],
+  academies: ['歌剧院培训与青年艺术家计划', '#opera-academies', 'Accademie'],
+  music: ['歌剧乐谱、咏叹调与艺术歌曲', '#music-library', 'Opera Scores']
+};
+const types = {opera_role:'歌剧试镜', choir:'合唱团招募', vocal_competition:'国际声乐比赛',
+  concert_performance:'演出', young_artist:'青年艺术家计划', academy:'歌剧学院', theatre_recruitment:'剧院招聘', conservatory_admission:'音乐学院招生'};
+const voices = {soprano:'女高音',mezzo_soprano:'女中音',contralto:'女低音',countertenor:'假声男高音',tenor:'男高音',baritone:'男中音',bass:'男低音',all_voices:'不限声部'};
+const join = (...items) => items.filter(Boolean).join(' · ');
+const digest = s => createHash('sha256').update(s).digest('hex').slice(0,14);
+const slug = id => /^[a-z0-9][a-z0-9-]{0,117}$/.test(String(id)) ? id : digest(String(id));
+const dateLabel = d => d?.includes('T') ? day(d)+' '+new Intl.DateTimeFormat('it-IT',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit'}).format(new Date(d))+'（意大利时间）' : d;
+const fee = i => i.fee_label_zh || (i.fee_eur == null ? null : i.fee_eur===0?'免费':'€'+i.fee_eur);
+
+export function event(i, course=false) {
+  if (!trusted(i) || ['cancelled','withdrawn'].includes(i.registration_status)) return null;
+  const group = course?'courses':'calls';
+  const category = course?'声乐大师班':types[i.opportunity_type]||'声乐机会';
+  const name = auditionText(i.title_zh || i.title);
+  const url = course ? i.source_url : i.announcement_url;
+  if (!safeLink(url).startsWith('https://')) return null;
+  const deadline = i.deadline_conflict ? null : i.application_deadline_at || i.application_deadline_date;
+  const closed = i.registration_status==='closed' || (deadline && (deadline.includes('T')? Date.parse(deadline)<Date.now(): deadline<day()));
+  const preview = i.registration_status==='preview' || Date.parse(i.application_open_at)>Date.now();
+  const field = course ? 'start' : i.audition_start_at ? 'audition_start' : 'performance_start';
+  const start = i[field+'_at'], end = i[field.replace('start','end')+'_at'];
+  const past = (end||start) && day(end||start)<day();
+  const archived = Boolean(past || (!course && (closed || preview)));
+  const dates = start && day(start)+(end && day(end)!==day(start) ? ' 至 '+day(end) : '');
+  const deadlineText = i.deadline_conflict?'简章中的截止日期不一致，请向主办方核实':dateLabel(deadline);
+  const info = auditionText(i.description_zh || i.eligibility_summary || i.focus_zh || '');
+  const title = join(archived?'往期资料':preview?'预告':null, name, course && start && day(start));
+  const schema = start && !archived && i.location && (!end || Date.parse(end)>=Date.parse(start)) ? {
+    '@type':'Event',name,startDate:start,endDate:end || undefined,
+    location:{'@type':'Place',name:i.location}, description:info || name,
+    organizer:i.source_name?{'@type':'Organization',name:i.source_name,url:i.source_url}:undefined
+  } : null;
+  return {group, id:slug(i.id), title, category, archived, schema, deadline:archived||closed||preview?null:deadline,
+    summary:join(category,i.location,i.teacher,dates,deadlineText&&'报名截止 '+deadlineText, info),
+    facts:[['原文', i.title!==name && i.title],['公告来源',i.source_name],['地点',i.location],['导师',i.teacher],
+      ['声部',(i.voice_types||[]).map(v=>voices[v]).filter(Boolean).join('、')],
+      [course?'课程日期':field==='performance_start'?'演出日期':category.includes('比赛')?'比赛日期':'试镜日期',dates],
+      ['时间说明',i.date_label_zh],['报名截止',deadlineText],['报名状态',closed?'已截止':preview?'预告':null],
+      ['费用',fee(i)],['上次核对',day(i.last_verified_at||i.checked_at)]],
+    note:join(info,i.source_warning_zh,'报名前请查看主办方最新简章。'),
+    links:[['主办方公告',url],['官方简章 PDF',i.official_pdf_url],['报名页面',!closed&&!preview&&i.application_url],
+      [course?'查看完整课程与申请清单':'按声部查找机会',course?'masterclasses.html?id='+encodeURIComponent(i.id):'#open-calls']]};
+}
+
+export function music(i) {
+  const s=i.score||{}, file=i.downloadUrl;
+  const local = s.format==='pdf' && s.rights_status==='public_domain_verified' && s.rights_basis &&
+    s.rights_checked_at && s.territories?.length && i.scorePages>0 && /^data\/scores\/[a-z0-9-]+\.pdf$/.test(file)
+    && s.file_url===base+file && existsSync(file);
+  const remote = s.format==='pdf' && s.rights_status==='link_only' &&
+    /^https:\/\/(?:archive\.org\/download\/|www\.mutopiaproject\.org\/ftp\/).+\.pdf(?:#page=\d+)?$/.test(safeLink(s.file_url));
+  if (!i.composer || !i.title || (i.scoreOnly && !local && (!remote || !i.editionId))) return null;
+  const id = i.editionId ? slug(i.editionId) : 'work-'+digest([i.composer,i.title,i.work||''].join('|'));
+  const title = join(i.titleZh || (i.scoreType==='opera' && i.aliases?.[0]),i.title);
+  const category = i.section || i.kind || '声乐曲目';
+  const voice = i.voice!=='待分类' && i.voice;
+  return {group:'music',id,title,category,
+    summary:join(title,i.composer,i.work,voice,category,s.edition_title,s.source_name,i.summary),
+    schema:{'@type':'MusicComposition',name:i.title,alternateName:i.titleZh,composer:{'@type':'Person',name:i.composer}},
+    facts:[['作曲',i.composer],['作品',i.work],['声部',voice],['版本',s.edition_title],['页数',i.scorePages],['馆藏与来源',s.source_name],['出版年',s.publication_year]],
+    note:join(i.summary,local?'本站提供的版本经公版核查，使用前请核对所在地的版权规定。':remote?'此版本由馆藏机构提供。请遵守来源网站的使用条款。':''),
+    links:[['打开乐谱 PDF',local&&file],['查看馆藏 PDF',remote&&s.file_url],['查看版本来源',s.source_url||i.scoreUrl],
+      ['读谱手记 · 偷洒一滴泪',local&&file==='data/scores/una-furtiva-lagrima.pdf'&&'study/lagrima/'],['查唱词与其他版本','#music-library']]};
+}
+
+export function records() {
+  const rows=[];
+  for(const name of ['opportunities','masterclasses']) {
+    for(const i of feed(name).items) {
+      // Retain links for formerly published, verified records. Never advertise archives.
+      const archived=i.publication_status==='archived';
+      const row=event(archived?{...i,publication_status:'published',registration_status:'closed'}:i,name==='masterclasses');
+      if(!row) continue;
+      if(archived) {row.archived=true; row.schema=null; row.deadline=null;}
+      rows.push(row);
+    }
+  }
+  const translations=feed('conservatori_zh').items;
+  const manual=new Map(feed('conservatori_manual').items.map(r=>[String(r.number),r]));
+  for(const i of feed('conservatori').items) {
+    const m=manual.get(String(i.number)), zh=translations[i.number];
+    const academy=(m?.institution_type||i.institution_type)==='opera_academy' || Number(i.number)>=300 && Number(i.number)<400;
+    const url=safeLink(m?.source_url||i.url);
+    if(!i.school || !url || i.number==null) continue;
+    const group=academy?'academies':'schools';
+    const title=join(i.city,i.school);
+    const category=academy?'歌剧院培训':'意大利音乐学院考学';
+    const requirements=(zh?.r||[]).join(' ');
+    rows.push({group,id:slug(i.number),title,category,
+      summary:join(title,category,requirements,'查阅院校官网、招生简章及考试要求。'),
+      facts:[['城市',i.city],['院校',i.school],['招生资料来源',new URL(url).hostname],['入学要求参考',requirements]],
+      note:'历年要求可能调整。请在校方简章中核对学年、专业、语言要求和考试安排。',
+      links:[['查看院校公告',url],['查找招生与考试信息',sections[group][1]]]});
+  }
+  const seen=new Set();
+  for(const i of feed('sources')) {
+    if(!/^(?:Teatro |Maggio Musicale Fiorentino|Fondazione Teatro |Opera di )/i.test(i.source) || !safeLink(i.url).startsWith('https://')) continue;
+    const name=i.source.split(' - ')[0], host=new URL(i.url).hostname.replace(/^www\./,'');
+    if(seen.has(host))continue;
+    seen.add(host);
+    const related=rows.filter(r=>r.group==='calls'&&!r.archived&&new URL(r.links[0][1]).hostname.replace(/^www\./,'')===host);
+    rows.push({group:'theatres',id:host.replaceAll('.','-'),title:name,category:'意大利剧院',
+      summary:join(name,'歌剧院招募与试镜',host,related.map(r=>r.title).join('、')||'从剧院官网核对试镜、合唱团选拔和申请材料。'),
+      facts:[['剧院',name],['官方网站',host]],note:'剧院官网可能同时列出器乐、舞蹈及其他岗位，请核对招募专业、声部和截止日期。',
+      links:[['剧院公告',i.url],...related.map(r=>[r.title,'calls/'+r.id+'/']),['浏览歌剧试镜','#open-calls']]});
+  }
+  // Imported lyrics and candidate schools keep their original in-app visibility, no republication.
+  for(const i of [...feed('repertoire').items,...feed('vocal_scores').items]) {
+    const row=music(i); if(row) rows.push(row);
+  }
+  return rows;
+}

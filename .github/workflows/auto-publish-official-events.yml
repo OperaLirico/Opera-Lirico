@@ -16,6 +16,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: write
   pages: write
   id-token: write
@@ -75,11 +76,18 @@ jobs:
       - name: Configure GitHub Pages
         if: steps.commit.outputs.changed == 'true'
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      - name: Generate the public site
+        if: steps.commit.outputs.changed == 'true'
+        uses: ./.github/actions/build-public
+        env:
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
+          BAIDU_SITE_VERIFICATION: ${{ vars.BAIDU_SITE_VERIFICATION }}
       - name: Upload website
         if: steps.commit.outputs.changed == 'true'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
-          path: .
+          path: _site
       - name: Wait for Pages artifact metadata
         if: steps.commit.outputs.changed == 'true'
         env:
@@ -116,3 +124,7 @@ jobs:
         id: retry_deployment
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+      - name: Notify IndexNow after successful publication
+        if: steps.deployment.outcome == 'success' || steps.retry_deployment.outcome == 'success'
+        continue-on-error: true
+        run: python scripts/indexnow.py send

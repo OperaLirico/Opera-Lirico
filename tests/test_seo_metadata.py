@@ -10,16 +10,16 @@ MASTER = (ROOT / "masterclasses.html").read_text(encoding="utf-8")
 
 class SeoAndSharingTests(unittest.TestCase):
     def test_homepage_has_canonical_and_social_preview_metadata(self):
-        self.assertIn('<title>OperaLab.｜欧洲声乐机会、音乐学院招生与曲目资料</title>', HOME)
-        self.assertIn('property="og:site_name" content="OperaLab."', HOME)
-        self.assertIn('property="og:title" content="OperaLab.｜欧洲声乐机会与申请信息"', HOME)
-        self.assertIn('name="twitter:title" content="OperaLab.｜欧洲声乐机会、音乐学院招生与曲目资料"', HOME)
+        self.assertIn('<title>OperaLab｜声乐学习、歌剧试镜、乐谱与意大利音乐考学平台</title>', HOME)
+        self.assertIn('property="og:site_name" content="OperaLab"', HOME)
+        self.assertIn('property="og:title" content="OperaLab｜声乐学习、歌剧试镜、乐谱与意大利音乐考学平台"', HOME)
+        self.assertIn('name="twitter:title" content="OperaLab｜声乐学习、歌剧试镜、乐谱与意大利音乐考学平台"', HOME)
         self.assertIn('name="page-type" content="software"', HOME)
         self.assertIn('欧洲声乐学习与舞台机会', HOME)
         self.assertIn('招募与比赛', HOME)
         self.assertNotIn('Italia Audizioni', HOME)
         self.assertIn('rel="canonical" href="https://operalirico.github.io/Opera-Lirico/"', HOME)
-        self.assertIn('property="og:image" content="https://operalirico.github.io/Opera-Lirico/og-image.png?v=5"', HOME)
+        self.assertIn('property="og:image" content="https://operalirico.github.io/Opera-Lirico/og-image.png"', HOME)
         self.assertIn('name="twitter:card" content="summary_large_image"', HOME)
         self.assertIn('"@type": "WebSite"', HOME)
 
@@ -83,7 +83,7 @@ class SeoAndSharingTests(unittest.TestCase):
 
     def test_masterclass_page_has_page_specific_share_metadata(self):
         self.assertIn('<title>欧洲声乐大师班与专业进修｜OperaLab.</title>', MASTER)
-        self.assertIn('property="og:site_name" content="OperaLab."', MASTER)
+        self.assertIn('property="og:site_name" content="OperaLab"', MASTER)
         self.assertNotIn('Italia Audizioni', MASTER)
         self.assertIn('rel="canonical" href="https://operalirico.github.io/Opera-Lirico/masterclasses.html"', MASTER)
         self.assertIn('property="og:title" content="欧洲声乐大师班与专业进修｜OperaLab."', MASTER)
@@ -94,14 +94,14 @@ class SeoAndSharingTests(unittest.TestCase):
         page = (ROOT / "voice-anatomy.html").read_text(encoding="utf-8")
         self.assertIn('<title>发声机制实验室｜OperaLab.</title>', page)
         self.assertIn('rel="canonical" href="https://operalirico.github.io/Opera-Lirico/voice-anatomy.html"', page)
-        self.assertIn('property="og:site_name" content="OperaLab."', page)
+        self.assertIn('property="og:site_name" content="OperaLab"', page)
         self.assertIn('name="twitter:card" content="summary_large_image"', page)
 
     def test_larynx_mechanism_page_has_page_specific_share_metadata(self):
         page = (ROOT / "larynx-mechanism.html").read_text(encoding="utf-8")
         self.assertIn('<title>喉部发声机制实验室｜OperaLab.</title>', page)
         self.assertIn('rel="canonical" href="https://operalirico.github.io/Opera-Lirico/larynx-mechanism.html"', page)
-        self.assertIn('property="og:site_name" content="OperaLab."', page)
+        self.assertIn('property="og:site_name" content="OperaLab"', page)
         self.assertIn('name="twitter:card" content="summary_large_image"', page)
 
     def test_source_evidence_is_not_exposed_in_public_footer(self):
@@ -115,13 +115,13 @@ class SeoAndSharingTests(unittest.TestCase):
         self.assertIn("Allow: /", robots)
         self.assertIn("https://operalirico.github.io/Opera-Lirico/sitemap.xml", robots)
 
-    def test_sitemap_contains_only_published_html_pages(self):
+    def test_fallback_sitemap_lists_public_static_routes(self):
         tree = ET.parse(ROOT / "sitemap.xml")
         locs = [node.text for node in tree.findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
         self.assertEqual(locs, [
             "https://operalirico.github.io/Opera-Lirico/",
             "https://operalirico.github.io/Opera-Lirico/masterclasses.html",
-            "https://operalirico.github.io/Opera-Lirico/privacy.html",
+            "https://operalirico.github.io/Opera-Lirico/study/lagrima/",
             "https://operalirico.github.io/Opera-Lirico/voice-anatomy.html",
             "https://operalirico.github.io/Opera-Lirico/larynx-mechanism.html",
             "https://operalirico.github.io/Opera-Lirico/voice-lab.html",

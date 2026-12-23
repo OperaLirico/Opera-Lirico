@@ -16,7 +16,6 @@ on:
       - "data/repertoire_candidates.json"
       - "data/masterclass_candidates.json"
       - "data/source_candidates.json"
-      - "data/sources.json"
       - "data/sources_extra.json"
       - "data/source_fetch_policies.json"
       - "data/conservatori_extra.json"
@@ -100,17 +99,16 @@ jobs:
           PY
       - name: Configure GitHub Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
-      - name: Generate social preview PNG
-        run: |
-          python -m pip install --disable-pip-version-check cairosvg==2.7.1
-          python - <<'PY'
-          import cairosvg
-          cairosvg.svg2png(url="og-image.svg", write_to="og-image.png", output_width=1200, output_height=630)
-          PY
+      - name: Generate the public site
+        uses: ./.github/actions/build-public
+        env:
+          GOOGLE_SITE_VERIFICATION: ${{ vars.GOOGLE_SITE_VERIFICATION }}
+          BING_SITE_VERIFICATION: ${{ vars.BING_SITE_VERIFICATION }}
+          BAIDU_SITE_VERIFICATION: ${{ vars.BAIDU_SITE_VERIFICATION }}
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
-          path: .
+          path: _site
       # The artifact service can take a short time to expose a just-finalized
       # Pages artifact through the REST metadata endpoint. deploy-pages fails
       # immediately if that list is temporarily empty, even when upload succeeded.
@@ -148,3 +146,7 @@ jobs:
         id: retry_deployment
         if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+      - name: Notify IndexNow after successful publication
+        if: steps.deployment.outcome == 'success' || steps.retry_deployment.outcome == 'success'
+        continue-on-error: true
+        run: python scripts/indexnow.py send

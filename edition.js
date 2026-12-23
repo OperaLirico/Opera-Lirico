@@ -1,5 +1,5 @@
 /* Shared, browser-local application list. No personal data in feed requests. */
-window.Opera = (() => {
+(typeof window === 'undefined' ? module.exports : window).Opera = (() => {
   'use strict';
   const $ = sel => document.querySelector(sel);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, c =>
@@ -65,7 +65,7 @@ window.Opera = (() => {
     return results.length;
   }
   const marker = '<svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5.5 4a1.5 1.5 0 0 1 1.5-1.5h10A1.5 1.5 0 0 1 18.5 4v17L12 16.8 5.5 21Z"/></svg>';
-  let memory = false, saved = read(), noticeTimer;
+  let memory = false, saved = typeof document === 'undefined' ? new Map() : read(), noticeTimer;
   function read() {
     try {
       const entries = JSON.parse(localStorage.getItem(key) || '[]');
@@ -172,6 +172,8 @@ window.Opera = (() => {
     if (typeof raw === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
     return raw && Number.isFinite(+new Date(raw)) ? dateFormat.format(new Date(raw)) : '';
   }
+  // The static publisher uses the same source, date and evidence checks as the browser.
+  if (typeof document === 'undefined') return {trusted, day, safeLink, auditionText};
   function showBoardUpdate(stamps) {
     const time=$('#boardUpdated');
     if(!time)return;
