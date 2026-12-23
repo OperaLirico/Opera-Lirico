@@ -19,6 +19,9 @@ class NewsletterVoiceSegmentationTests(unittest.TestCase):
 
     def item(self, **updates):
         value = {
+            "checked_at": "2026-01-01T10:00:00Z",
+            "evidence": [{"url": "https://example.org/call", "excerpt": "Official call",
+                          "checked_at": "2026-01-01T10:00:00Z"}],
             "id": "sample", "title": "Sample <Call>", "opportunity_type": "vocal_competition",
             "source_name": "Official Org", "source_url": "https://example.org",
             "announcement_url": "https://example.org/call", "publisher_status": "official",

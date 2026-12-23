@@ -23,10 +23,12 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
-from zoneinfo import ZoneInfo
+
+from audit_opportunity_quality import (
+    ROME, apply_catalog_holds, deadline_is_within, is_open_call, parse_date, parse_dt as parse_deadline,
+)
 
 ROOT = Path(__file__).resolve().parent
-ROME = ZoneInfo("Europe/Rome")
 API_ROOT = "https://api.buttondown.com/v1"
 SITE_URL = "https://operalirico.github.io/Opera-Lirico/"
 ARCHIVE_URL = "https://buttondown.com/wl19971007/archive"
@@ -75,37 +77,18 @@ def load_items(path: Path) -> list[dict]:
     return items if isinstance(items, list) else []
 
 
-def parse_deadline(value: str | None) -> dt.datetime | None:
-    if not value:
-        return None
-    try:
-        parsed = dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
-    except (TypeError, ValueError):
-        return None
-    if parsed.tzinfo is None:
-        return None
-    return parsed
+def _deadline_order(item):
+    # Sort unknown times after known times on that date, without assigning a clock.
+    exact = parse_deadline(item.get("application_deadline_at"))
+    if exact:
+        return exact.astimezone(ROME).date(), 0, exact.timestamp()
+    return parse_date(item["application_deadline_date"]), 1, 0
 
 
 def eligible_items(items: list[dict], now: dt.datetime) -> list[dict]:
-    if now.tzinfo is None:
+    if now.utcoffset() is None:
         raise ValueError("now must be timezone-aware")
-    selected = []
-    for item in items:
-        if item.get("publisher_status") != "official":
-            continue
-        if item.get("review_status") != "verified":
-            continue
-        if item.get("publication_status") != "published":
-            continue
-        deadline = parse_deadline(item.get("application_deadline_at"))
-        if deadline is None or deadline <= now:
-            continue
-        if not item.get("title") or not item.get("announcement_url"):
-            continue
-        selected.append((deadline, item))
-    selected.sort(key=lambda pair: pair[0])
-    return [item for _, item in selected]
+    return sorted((item for item in items if is_open_call(item, now)), key=_deadline_order)
 
 
 def item_voices(item: dict) -> set[str]:
@@ -128,8 +111,11 @@ def items_for_voice(items: list[dict], now: dt.datetime, voice: str) -> list[dic
     return selected
 
 
-def _date_label(value: str) -> str:
-    parsed = parse_deadline(value)
+def _date_label(item: dict) -> str:
+    day = parse_date(item.get("application_deadline_date"))
+    if day:
+        return day.strftime("%Y年%m月%d日（具体时间未注明，请核对公告）")
+    parsed = parse_deadline(item.get("application_deadline_at"))
     if not parsed:
         return "截止日期待核实"
     return parsed.astimezone(ROME).strftime("%Y年%m月%d日 %H:%M（意大利时间）")
@@ -152,7 +138,7 @@ def render_card(item: dict) -> str:
     voices = html.escape(_voices_text(item))
     summary = html.escape(str(item.get("eligibility_summary", "请查看官方公告确认资格。")))
     url = html.escape(str(item["announcement_url"]), quote=True)
-    deadline = html.escape(_date_label(item.get("application_deadline_at")))
+    deadline = html.escape(_date_label(item))
     return (
         '<article><h3><a href="' + url + '">' + title + '</a></h3>'
         '<p><strong>主办方：</strong>' + source + '　<strong>地点：</strong>' + location + '</p>'
@@ -166,7 +152,7 @@ def render_plain_card(item: dict) -> list[str]:
         f"- {item.get('title', '')}",
         f"  主办方：{item.get('source_name', '官方来源')}；地点：{item.get('location', '以官方公告为准')}",
         f"  声部：{_voices_text(item)}",
-        f"  截止：{_date_label(item.get('application_deadline_at'))}",
+        f"  截止：{_date_label(item)}",
         f"  资格摘要：{item.get('eligibility_summary', '请查看官方公告确认资格。')}",
         f"  官方链接：{item.get('announcement_url', '')}",
         "",
@@ -182,8 +168,7 @@ def _empty_note(label: str) -> str:
 
 def build_digest(items: list[dict], now: dt.datetime) -> tuple[str, str, str]:
     valid = eligible_items(items, now)
-    cutoff = now + dt.timedelta(days=14)
-    urgent = [x for x in valid if parse_deadline(x["application_deadline_at"]) <= cutoff]
+    urgent = [x for x in valid if deadline_is_within(x, now.astimezone(ROME), 14)]
     later = [x for x in valid if x not in urgent]
     week = now.astimezone(ROME).strftime("%Y-%m-%d")
     slug = f"opera-lirico-weekly-{week}"
@@ -257,9 +242,8 @@ def build_personalized_digest(items: list[dict], now: dt.datetime) -> tuple[str,
     valid = eligible_items(items, now)
     week = now.astimezone(ROME).strftime("%Y-%m-%d")
     slug = f"opera-lirico-weekly-{week}-voiced"
-    soon_cutoff = now + dt.timedelta(days=7)
-    soon = [x for x in valid if parse_deadline(x["application_deadline_at"]) <= soon_cutoff][:3]
-    listing = valid[:10]
+    soon = [x for x in valid if deadline_is_within(x, now.astimezone(ROME), 7)][:3]
+    listing = valid
 
     parts = [
         '<!doctype html><html lang="zh-CN"><meta charset="utf-8">',
@@ -298,7 +282,7 @@ def build_personalized_digest(items: list[dict], now: dt.datetime) -> tuple[str,
             parts.append(
                 '<li><a href="' + url + '">' + html.escape(str(item.get("title", ""))) + "</a>　"
                 + html.escape(_voices_text(item)) + "　截止 "
-                + html.escape(_date_label(item.get("application_deadline_at"))) + "</li>"
+                + html.escape(_date_label(item)) + "</li>"
             )
         parts.append("</ol>")
     else:
@@ -342,27 +326,30 @@ def build_personalized_digest(items: list[dict], now: dt.datetime) -> tuple[str,
         lines.append("未来七天没有即将截止的公告。")
     lines.extend(["全部开放机会", ""])
     for item in listing:
-        lines.append(f"- {item.get('title', '')}（{_voices_text(item)}）")
+        lines.append(f"- {item.get('title', '')}（{_voices_text(item)}）截止 {_date_label(item)} {item['announcement_url']}")
     return slug, body, "\n".join(lines)
 
 
-def _api_request(method: str, url: str, api_key: str, payload: dict | None = None) -> dict:
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
+def _api_request(method: str, url: str, api_key: str, payload: dict | None = None, token=None) -> dict:
+    if not url.startswith(API_ROOT + "/"):
+        raise ValueError("Unexpected provider URL")
     data = json.dumps(payload).encode("utf-8") if payload is not None else None
     request = urllib.request.Request(
         url, data=data, method=method,
         headers={"Authorization": f"Token {api_key}", "Content-Type": "application/json"},
     )
     try:
-        with urllib.request.urlopen(request, timeout=30) as response:
+        if token:
+            request.add_header("X-Idempotency-Key", token)
+        with urllib.request.build_opener(NoRedirect()).open(request, timeout=30) as response:
             return json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
-        # Include the HTTP method, endpoint path, and safe response body for diagnosis.
-        # Never include request headers, which contain the API key.
-        detail = exc.read().decode("utf-8", errors="replace")[:500]
-        path = urllib.parse.urlsplit(url).path
-        raise RuntimeError(
-            f"Buttondown {method} {path} returned HTTP {exc.code}: {detail}"
-        ) from exc
+        raise RuntimeError(f"Buttondown {method} returned HTTP {exc.code}") from exc
 
 
 def create_private_draft(slug: str, subject: str, body: str, api_key: str) -> str:
@@ -402,6 +389,7 @@ def main() -> int:
     if now.tzinfo is None:
         parser.error("--now must include a timezone")
     opportunities = load_items(args.root / "data" / "opportunities.json")
+    opportunities = apply_catalog_holds(opportunities, args.root / "data")
     # Conservatory snapshots are loaded for integrity/context only. Their page-scrape
     # status is not equivalent to a verified, currently open application opportunity.
     schools = load_items(args.root / "data" / "conservatori.json")
