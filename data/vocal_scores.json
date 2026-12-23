@@ -61,7 +61,22 @@
         "利戈莱托",
         "威尔第"
       ],
-      "reviewed": true
+      "reviewed": true,
+      "vocalEntries": [
+        {
+          "title": "Questa o quella",
+          "aliases": [
+            "这位小姐，那位太太",
+            "这位小姐那位太太",
+            "这个或那个",
+            "曼图亚公爵",
+            "威尔第"
+          ],
+          "startPage": 16,
+          "voice": "男高音",
+          "editionSha256": "e31bd58501a6dff740ec17208e7741f95531221d975f88db637d9df6368effa8"
+        }
+      ]
     },
     {
       "editionId": "ia-normaopraentro00bell",
@@ -218,7 +233,21 @@
         "托斯卡",
         "普契尼"
       ],
-      "reviewed": true
+      "reviewed": true,
+      "vocalEntries": [
+        {
+          "title": "E lucevan le stelle",
+          "aliases": [
+            "星光灿烂",
+            "今夜星光灿烂",
+            "卡瓦拉多西",
+            "普契尼"
+          ],
+          "startPage": 302,
+          "voice": "男高音",
+          "editionSha256": "97f0c8697607d59a3738546971a76767c0fc936038c256d12f92519878e3c5cc"
+        }
+      ]
     },
     {
       "editionId": "ia-lelisirdamoremel00doni_10",
@@ -280,11 +309,13 @@
       },
       "aliases": [
         "多尼采蒂",
-        "卢克雷齐娅·博尔贾"
+        "卢克雷齐娅·博尔贾",
+        "他的容貌多么美"
       ],
       "reviewed": true,
       "work": "Lucrezia Borgia",
-      "startPage": 3
+      "startPage": 3,
+      "titleZh": "他的容貌多么美"
     },
     {
       "editionId": "ia-asthrostreetquan01pucc",
@@ -320,7 +351,8 @@
       ],
       "reviewed": true,
       "work": "La bohème",
-      "startPage": 3
+      "startPage": 3,
+      "titleZh": "当我独自走在街上"
     },
     {
       "editionId": "ia-gml-us1850s-35-verdi-addio",
@@ -354,7 +386,8 @@
       ],
       "reviewed": true,
       "work": "La traviata",
-      "startPage": 3
+      "startPage": 3,
+      "titleZh": "永别了，过去的美梦"
     },
     {
       "editionId": "ia-imslp-sydens-kloster-op20-grieg-edvard",
@@ -516,7 +549,12 @@
         "file_url": "https://www.mutopiaproject.org/ftp/BrahmsJ/O94/brahms-sapphische-ode/brahms-sapphische-ode-a4.pdf",
         "publication_year": null,
         "attribution": "J. Brahms — Sapphische Ode. Mutopia. https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=580"
-      }
+      },
+      "aliases": [
+        "萨福颂",
+        "勃拉姆斯"
+      ],
+      "titleZh": "萨福颂"
     },
     {
       "editionId": "mutopia-583",
@@ -669,7 +707,12 @@
         "file_url": "https://www.mutopiaproject.org/ftp/FaureG/O39/les_roses_d_ispahan/les_roses_d_ispahan-a4.pdf",
         "publication_year": null,
         "attribution": "G. Fauré — Les roses d’Ispahan. Mutopia. https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1795"
-      }
+      },
+      "aliases": [
+        "伊斯法罕的玫瑰",
+        "福雷"
+      ],
+      "titleZh": "伊斯法罕的玫瑰"
     },
     {
       "editionId": "mutopia-1829",
@@ -695,7 +738,12 @@
         "file_url": "https://www.mutopiaproject.org/ftp/FaureG/O39/aurore/aurore-a4.pdf",
         "publication_year": null,
         "attribution": "G. Fauré — Aurore. Mutopia. https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1829"
-      }
+      },
+      "aliases": [
+        "黎明",
+        "福雷"
+      ],
+      "titleZh": "黎明"
     },
     {
       "editionId": "mutopia-1830",
@@ -721,7 +769,12 @@
         "file_url": "https://www.mutopiaproject.org/ftp/FaureG/O39/fleur_jetee/fleur_jetee-a4.pdf",
         "publication_year": null,
         "attribution": "G. Fauré — Fleur jetée. Mutopia. https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1830"
-      }
+      },
+      "aliases": [
+        "被抛弃的花",
+        "福雷"
+      ],
+      "titleZh": "被抛弃的花"
     },
     {
       "editionId": "mutopia-1831",
@@ -747,7 +800,12 @@
         "file_url": "https://www.mutopiaproject.org/ftp/FaureG/O39/le_pays_des_reves/le_pays_des_reves-a4.pdf",
         "publication_year": null,
         "attribution": "G. Fauré — Le pays des rêves. Mutopia. https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1831"
-      }
+      },
+      "aliases": [
+        "梦之国",
+        "福雷"
+      ],
+      "titleZh": "梦之国"
     },
     {
       "editionId": "mutopia-368",
@@ -773,7 +831,13 @@
         "file_url": "https://www.mutopiaproject.org/ftp/FaureG/O7/apres/apres-a4.pdf",
         "publication_year": null,
         "attribution": "G. Fauré — Après un Rêve. Mutopia. https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=368"
-      }
+      },
+      "aliases": [
+        "梦后",
+        "梦醒之后",
+        "福雷"
+      ],
+      "titleZh": "梦后"
     },
     {
       "editionId": "ia-b1020863x",
@@ -799,7 +863,10 @@
         "file_url": "https://archive.org/download/b1020863x/b1020863x.pdf",
         "publication_year": 1850,
         "attribution": "Gaetano Donizetti — Spirit of light. 圣路易斯华盛顿大学. https://archive.org/details/b1020863x"
-      }
+      },
+      "aliases": [
+        "多尼采蒂"
+      ]
     },
     {
       "editionId": "ia-b10013131",
@@ -825,7 +892,10 @@
         "file_url": "https://archive.org/download/b10013131/b10013131.pdf",
         "publication_year": 1899,
         "attribution": "Charles Gounod — Ring out wild bells. 圣路易斯华盛顿大学. https://archive.org/details/b10013131"
-      }
+      },
+      "aliases": [
+        "古诺"
+      ]
     },
     {
       "editionId": "ia-31761034853705",
@@ -851,7 +921,326 @@
         "file_url": "https://archive.org/download/31761034853705/31761034853705.pdf",
         "publication_year": 1910,
         "attribution": "Richard Wagner — Rienzi, der letzte der Tribunen. 多伦多大学. https://archive.org/details/31761034853705"
-      }
+      },
+      "aliases": [
+        "黎恩济",
+        "里恩齐",
+        "瓦格纳"
+      ]
+    },
+    {
+      "editionId": "ia-aidaoperainfoura00verd_0",
+      "title": "Aida",
+      "composer": "Giuseppe Verdi",
+      "scoreType": "opera",
+      "scoreOnly": true,
+      "kind": "整部歌剧",
+      "section": "整部歌剧",
+      "scorePages": 304,
+      "scoreSha256": "49b5d3293772cef08dc2a346dcfe3a512d2c4bddfac4fa24ebafbcb90c1df718",
+      "checked": "2026-12-23",
+      "score": {
+        "format": "pdf",
+        "access_mode": "external_link",
+        "rights_status": "link_only",
+        "rights_basis": "Historic library print (catalogue date 1880). Title/credit and closing music visually checked on PDF pp. 5 and 298. Public file and transfer digest verified. External link only.",
+        "rights_checked_at": "2026-12-23T00:00:00Z",
+        "territories": [],
+        "edition_title": "全剧钢琴声乐谱 · 意英双语",
+        "source_name": "多伦多大学",
+        "source_url": "https://archive.org/details/aidaoperainfoura00verd_0",
+        "file_url": "https://archive.org/download/aidaoperainfoura00verd_0/aidaoperainfoura00verd_0.pdf",
+        "publication_year": 1880,
+        "attribution": "Giuseppe Verdi — Aida. 多伦多大学. https://archive.org/details/aidaoperainfoura00verd_0"
+      },
+      "aliases": [
+        "阿依达",
+        "阿伊达",
+        "威尔第"
+      ]
+    },
+    {
+      "editionId": "ia-31761104110978",
+      "title": "I Pagliacci",
+      "composer": "Ruggiero Leoncavallo",
+      "scoreType": "opera",
+      "scoreOnly": true,
+      "kind": "整部歌剧",
+      "section": "整部歌剧",
+      "scorePages": 220,
+      "scoreSha256": "62c8b21d5fca2a62de3e6ac841af6387428e68fee797f2c45405064f3ae60571",
+      "checked": "2026-12-23",
+      "score": {
+        "format": "pdf",
+        "access_mode": "external_link",
+        "rights_status": "link_only",
+        "rights_basis": "Historic library print (catalogue date 1892). Title/credit and closing music visually checked on PDF pp. 7 and 214. Public file and transfer digest verified. External link only.",
+        "rights_checked_at": "2026-12-23T00:00:00Z",
+        "territories": [],
+        "edition_title": "全剧钢琴声乐谱 · 意大利语",
+        "source_name": "多伦多大学",
+        "source_url": "https://archive.org/details/31761104110978",
+        "file_url": "https://archive.org/download/31761104110978/31761104110978.pdf",
+        "publication_year": 1892,
+        "attribution": "Ruggiero Leoncavallo — I Pagliacci. 多伦多大学. https://archive.org/details/31761104110978"
+      },
+      "aliases": [
+        "丑角",
+        "Pagliacci",
+        "莱翁卡瓦洛",
+        "列昂卡瓦洛"
+      ]
+    },
+    {
+      "editionId": "ia-laforzadeldestin00verd_8",
+      "title": "La forza del destino",
+      "composer": "Giuseppe Verdi",
+      "scoreType": "opera",
+      "scoreOnly": true,
+      "kind": "整部歌剧",
+      "section": "整部歌剧",
+      "scorePages": 380,
+      "scoreSha256": "38ca6aa036d550f3b75b25c4c6ea8ce13a2e7b1d769ed61a6e988b4e48406fa6",
+      "checked": "2026-12-23",
+      "score": {
+        "format": "pdf",
+        "access_mode": "external_link",
+        "rights_status": "link_only",
+        "rights_basis": "Historic library print (catalogue date 1900). Title/credit and closing music visually checked on PDF pp. 5 and 375. Public file and transfer digest verified. External link only.",
+        "rights_checked_at": "2026-12-23T00:00:00Z",
+        "territories": [],
+        "edition_title": "全剧钢琴声乐谱 · 意大利语",
+        "source_name": "多伦多大学",
+        "source_url": "https://archive.org/details/laforzadeldestin00verd_8",
+        "file_url": "https://archive.org/download/laforzadeldestin00verd_8/laforzadeldestin00verd_8.pdf",
+        "publication_year": null,
+        "attribution": "Giuseppe Verdi — La forza del destino. 多伦多大学. https://archive.org/details/laforzadeldestin00verd_8"
+      },
+      "aliases": [
+        "命运之力",
+        "命运的力量",
+        "威尔第"
+      ]
+    },
+    {
+      "editionId": "ia-lasonnambulaoper00bell_1",
+      "title": "La sonnambula",
+      "composer": "Vincenzo Bellini",
+      "scoreType": "opera",
+      "scoreOnly": true,
+      "kind": "整部歌剧",
+      "section": "整部歌剧",
+      "scorePages": 224,
+      "scoreSha256": "72ebef91d43de5e590a2987fa13576f76e688423014c95db053b2b20c3925aa5",
+      "checked": "2026-12-23",
+      "score": {
+        "format": "pdf",
+        "access_mode": "external_link",
+        "rights_status": "link_only",
+        "rights_basis": "Historic library print (catalogue date 1901). Title/credit and closing music visually checked on PDF pp. 7 and 220. Public file and transfer digest verified. External link only.",
+        "rights_checked_at": "2026-12-23T00:00:00Z",
+        "territories": [],
+        "edition_title": "全剧钢琴声乐谱 · 意英双语",
+        "source_name": "多伦多大学",
+        "source_url": "https://archive.org/details/lasonnambulaoper00bell_1",
+        "file_url": "https://archive.org/download/lasonnambulaoper00bell_1/lasonnambulaoper00bell_1.pdf",
+        "publication_year": 1901,
+        "attribution": "Vincenzo Bellini — La sonnambula. 多伦多大学. https://archive.org/details/lasonnambulaoper00bell_1"
+      },
+      "aliases": [
+        "梦游女",
+        "梦游少女",
+        "贝利尼"
+      ]
+    },
+    {
+      "editionId": "ia-donpasqualeopera00doni_0",
+      "title": "Don Pasquale",
+      "composer": "Gaetano Donizetti",
+      "scoreType": "opera",
+      "scoreOnly": true,
+      "kind": "整部歌剧",
+      "section": "整部歌剧",
+      "scorePages": 236,
+      "scoreSha256": "231c1e24f8804475ab950b7f603754a5a65fd29d032fdd7a6ffc48374efc8e89",
+      "checked": "2026-12-23",
+      "score": {
+        "format": "pdf",
+        "access_mode": "external_link",
+        "rights_status": "link_only",
+        "rights_basis": "Historic library print (catalogue date 1880). Title/credit and closing music visually checked on PDF pp. 5 and 232. Public file and transfer digest verified. External link only.",
+        "rights_checked_at": "2026-12-23T00:00:00Z",
+        "territories": [],
+        "edition_title": "全剧钢琴声乐谱 · 意英双语",
+        "source_name": "多伦多大学",
+        "source_url": "https://archive.org/details/donpasqualeopera00doni_0",
+        "file_url": "https://archive.org/download/donpasqualeopera00doni_0/donpasqualeopera00doni_0.pdf",
+        "publication_year": 1880,
+        "attribution": "Gaetano Donizetti — Don Pasquale. 多伦多大学. https://archive.org/details/donpasqualeopera00doni_0"
+      },
+      "aliases": [
+        "唐帕斯夸莱",
+        "唐·帕斯夸莱",
+        "多尼采蒂"
+      ]
+    },
+    {
+      "editionId": "ia-bohemiansfounded00pucc",
+      "title": "The Bohemians",
+      "composer": "Giacomo Puccini",
+      "scoreType": "opera",
+      "scoreOnly": true,
+      "kind": "整部歌剧",
+      "section": "整部歌剧",
+      "scorePages": 242,
+      "scoreSha256": "f6f3fb2aca0af426bd7feae4666bf431b0bdfc457e40fdb2175f4b879f9876f6",
+      "checked": "2026-12-23",
+      "score": {
+        "format": "pdf",
+        "access_mode": "external_link",
+        "rights_status": "link_only",
+        "rights_basis": "Historic library print (catalogue date 1897). Title/credit and closing music visually checked on PDF pp. 11 and 230. Public file and transfer digest verified. External link only.",
+        "rights_checked_at": "2026-12-23T00:00:00Z",
+        "territories": [],
+        "edition_title": "全剧钢琴声乐谱 · 英语译唱",
+        "source_name": "多伦多大学",
+        "source_url": "https://archive.org/details/bohemiansfounded00pucc",
+        "file_url": "https://archive.org/download/bohemiansfounded00pucc/bohemiansfounded00pucc.pdf",
+        "publication_year": 1897,
+        "attribution": "Giacomo Puccini — The Bohemians. 多伦多大学. https://archive.org/details/bohemiansfounded00pucc"
+      },
+      "aliases": [
+        "波希米亚人",
+        "艺术家的生涯",
+        "绣花女",
+        "普契尼",
+        "La bohème",
+        "La boheme"
+      ],
+      "vocalEntries": [
+        {
+          "title": "Che gelida manina",
+          "aliases": [
+            "冰凉的小手",
+            "你的小手冰凉",
+            "你那冰凉的小手",
+            "鲁道夫",
+            "普契尼"
+          ],
+          "startPage": 66,
+          "voice": "男高音",
+          "editionSha256": "f6f3fb2aca0af426bd7feae4666bf431b0bdfc457e40fdb2175f4b879f9876f6"
+        }
+      ]
+    },
+    {
+      "editionId": "ia-gml-us1850s-33-verdi-caron",
+      "title": "Caro nome",
+      "composer": "Giuseppe Verdi",
+      "scoreType": "aria",
+      "scoreOnly": true,
+      "kind": "歌剧选段",
+      "section": "馆藏歌剧选段",
+      "scorePages": 8,
+      "scoreSha256": "da578bdeb35bda5bbffdb3e3f09e5fbda703beb03dc8f6285bbd10a4c0de9b7d",
+      "checked": "2026-12-23",
+      "score": {
+        "format": "pdf",
+        "access_mode": "external_link",
+        "rights_status": "link_only",
+        "rights_basis": "Historic library print (catalogue date c.a. 1857). Title/credit and closing music visually checked on PDF pp. 2 and 7. Public file and transfer digest verified. External link only.",
+        "rights_checked_at": "2026-12-23T00:00:00Z",
+        "territories": [],
+        "edition_title": "歌剧选段 · 声乐与钢琴 · 意英双语",
+        "source_name": "圣路易斯华盛顿大学",
+        "source_url": "https://archive.org/details/gml-us1850s-33-verdi-caron",
+        "file_url": "https://archive.org/download/gml-us1850s-33-verdi-caron/gml-us1850s-33-verdi-caron.pdf",
+        "publication_year": null,
+        "attribution": "Giuseppe Verdi — Caro nome. 圣路易斯华盛顿大学. https://archive.org/details/gml-us1850s-33-verdi-caron"
+      },
+      "aliases": [
+        "亲爱的名字",
+        "可爱的名字",
+        "吉尔达",
+        "威尔第",
+        "弄臣",
+        "Caro nome che il mio cor"
+      ],
+      "work": "Rigoletto",
+      "voice": "女高音",
+      "titleZh": "亲爱的名字"
+    },
+    {
+      "editionId": "ia-gml-cinci-38-verdi-ernan",
+      "title": "Ernani, fly with me",
+      "composer": "Giuseppe Verdi",
+      "scoreType": "aria",
+      "scoreOnly": true,
+      "kind": "歌剧选段",
+      "section": "馆藏歌剧选段",
+      "scorePages": 12,
+      "scoreSha256": "2fe636419789de80890642061ca16dfba25f362612e57e03df2dd6302bac6d00",
+      "checked": "2026-12-23",
+      "score": {
+        "format": "pdf",
+        "access_mode": "external_link",
+        "rights_status": "link_only",
+        "rights_basis": "Historic library print (catalogue date [between 1861 and 1866]). Title/credit and closing music visually checked on PDF pp. 1 and 11. Public file and transfer digest verified. External link only.",
+        "rights_checked_at": "2026-12-23T00:00:00Z",
+        "territories": [],
+        "edition_title": "歌剧选段 · 声乐与钢琴 · 英意双语",
+        "source_name": "圣路易斯华盛顿大学",
+        "source_url": "https://archive.org/details/gml-cinci-38-verdi-ernan",
+        "file_url": "https://archive.org/download/gml-cinci-38-verdi-ernan/gml-cinci-38-verdi-ernan.pdf",
+        "publication_year": null,
+        "attribution": "Giuseppe Verdi — Ernani, fly with me. 圣路易斯华盛顿大学. https://archive.org/details/gml-cinci-38-verdi-ernan"
+      },
+      "aliases": [
+        "埃尔纳尼，带我逃走吧",
+        "埃尔纳尼",
+        "欧内尼",
+        "威尔第",
+        "Ernani, involami"
+      ],
+      "work": "Ernani",
+      "voice": "女高音",
+      "titleZh": "埃尔纳尼，带我逃走吧"
+    },
+    {
+      "editionId": "ia-gml-us1860-65-40-gouno-parla",
+      "title": "Le parlate d'amor",
+      "composer": "Charles Gounod",
+      "scoreType": "aria",
+      "scoreOnly": true,
+      "kind": "歌剧选段",
+      "section": "馆藏歌剧选段",
+      "scorePages": 8,
+      "scoreSha256": "128bcccd563ace81eaf53256cc5e4c2d801426996b090bf391383a58e9a1dd7c",
+      "checked": "2026-12-23",
+      "score": {
+        "format": "pdf",
+        "access_mode": "external_link",
+        "rights_status": "link_only",
+        "rights_basis": "Historic library print (catalogue date c1865. ). Title/credit and closing music visually checked on PDF pp. 2 and 7. Public file and transfer digest verified. External link only.",
+        "rights_checked_at": "2026-12-23T00:00:00Z",
+        "territories": [],
+        "edition_title": "歌剧选段 · 声乐与钢琴 · 意英双语",
+        "source_name": "圣路易斯华盛顿大学",
+        "source_url": "https://archive.org/details/gml-us1860-65-40-gouno-parla",
+        "file_url": "https://archive.org/download/gml-us1860-65-40-gouno-parla/gml-us1860-65-40-gouno-parla.pdf",
+        "publication_year": null,
+        "attribution": "Charles Gounod — Le parlate d'amor. 圣路易斯华盛顿大学. https://archive.org/details/gml-us1860-65-40-gouno-parla"
+      },
+      "aliases": [
+        "花之歌",
+        "齐贝尔",
+        "浮士德",
+        "古诺",
+        "Faites-lui mes aveux"
+      ],
+      "work": "Faust",
+      "voice": "女中音",
+      "titleZh": "花之歌"
     }
   ]
 }

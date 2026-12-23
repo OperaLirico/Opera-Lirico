@@ -9,6 +9,7 @@ const pages = [
   "voice-anatomy.html",
   "larynx-mechanism.html",
   "voice-lab.html",
+  "study/lagrima/index.html",
 ];
 const viewports = [
   { width: 1440, height: 900 },
@@ -44,7 +45,7 @@ for (const path of pages) {
 
       if ([1440,390].includes(viewport.width) && path !== "masterclasses.html") {
         await page.evaluate(()=>document.fonts.ready);
-        await page.screenshot({path:"artifacts/"+path.split(".")[0]+"-"+viewport.width+".png",animations:"disabled"});
+        await page.screenshot({path:"artifacts/"+path.split(".")[0].replaceAll("/", "-")+"-"+viewport.width+".png",animations:"disabled"});
       }
       const result = await page.evaluate(() => {
         const width = window.innerWidth;
@@ -317,6 +318,42 @@ async function interactionCheck(path, selector, label, verify) {
 await interactionCheck(
   "index.html",
   '.tile[data-open="music-library"]',
+  "locate an aria in a volume and follow a cross-page lyric",
+  async (page) => {
+    await page.locator('[data-suggest="Carmen"]').waitFor();
+    for (const [q, pageNo] of [["星光灿烂",302], ["冰凉的小手",66], ["这位小姐，那位太太",16]]) {
+      await page.fill("#musicSearchInput",q);
+      await page.locator("#musicSearchForm button").click();
+      const card=page.locator(".music-result").first();
+      await card.locator('.sheet-actions a[href$="#page='+pageNo+'"]').waitFor();
+      if(await card.locator("[download]").count()) return false;
+    }
+    await page.fill("#musicSearchInput","偷洒一滴泪");
+    await page.locator("#musicSearchForm button").click();
+    await page.locator('.music-result a[href="study/lagrima/"]').first().click();
+    await page.waitForFunction(()=>document.images.length===5&&[...document.images].every(i=>i.naturalWidth));
+    await page.locator("#magnify").click();
+    if (!await page.locator(".strip").first().evaluate(s=>s.scrollWidth>s.clientWidth)) return false;
+    for (const cue of ["tempo","soft","grow","ease","tear","eyes"]) {
+      const control=page.locator('[data-cue="'+cue+'"]');
+      await control.click();
+      if(await control.getAttribute("aria-pressed")!=="true" ||
+         await page.locator("[data-mark].selected").count()!==(cue==="eyes"?2:1)) return false;
+    }
+    if (!await page.locator(".strip").last().evaluate(s=>s.scrollLeft>0)) return false;
+    await page.keyboard.press("Enter");
+    await page.locator("#magnify").click();
+    if (await page.locator("[data-mark].selected").count()) return false;
+    await page.addScriptTag({content:axe.source});
+    if ((await page.evaluate(async ()=>(await window.axe.run(document)).violations.length))) return false;
+    const [download]=await Promise.all([page.waitForEvent("download"),page.locator("a[download]").click()]);
+    return !await download.failure() && download.suggestedFilename()==="opera-lab-lagrima.pdf";
+  }
+);
+
+await interactionCheck(
+  "index.html",
+  '.tile[data-open="music-library"]',
   "filter vocal scores and download an aria on mobile",
   async (page) => {
     const rows = page.locator("#musicSearchResults .music-row");
@@ -473,7 +510,7 @@ await browser.close();
 
 for (const error of pageErrors) failures.push(`JavaScript runtime error: ${error}`);
 
-console.log(`Checked ${pages.length} pages at ${viewports.length} viewport widths and exercised 9 key interactions.`);
+console.log(`Checked ${pages.length} pages at ${viewports.length} viewport widths and exercised 10 key interactions.`);
 if (failures.length) {
   console.error(`Responsive smoke test failed with ${failures.length} issue(s):`);
   for (const failure of failures) console.error(`- ${failure}`);

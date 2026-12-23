@@ -24,7 +24,7 @@
 ## 这个仓库里有什么
 
 - `METHOD.md`　方法卡（中文）：决策树、CLI 三条命令、守卫条款、经验怎么沉淀
-- `sync.sh`　按固定提交拉全量到 `upstream/`
+- `bash sync.sh` 按固定提交和 SHA-256 核对选定文档与许可证，保存到独立临时目录。仅供阅读，不安装脚本。
 
 没有：`upstream/`（含 references/templates，需要时现拉）、Python 依赖（`pip install "scrapling[fetchers]"` + `scrapling install` 由使用方自行执行）。
 

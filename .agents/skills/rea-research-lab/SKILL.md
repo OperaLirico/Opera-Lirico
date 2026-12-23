@@ -208,3 +208,11 @@ The Research Steward checks the official upstream GitHub release, npm package ve
 - Unverified behavior:
 - Deployment status:
 - Next owner/action:
+
+### OperaLab acceptance checks
+
+Use [the standing edition and source checks](../../../docs/rea-research-lab/edition-review.md)
+when handling new scores, translated lyrics, audition deadlines or external skills.
+Keep scans and downloaded instructions inert until provenance, rights and safety are
+reviewed. Check a printed page and an actual phone-width interaction. Log failures
+without advancing a source verification date. Continue using the existing daily jobs.

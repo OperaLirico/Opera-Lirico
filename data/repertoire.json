@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T19:55:06+00:00",
+  "generated_at": "2026-12-23T08:01:41+00:00",
   "catalogue_source": "Curated core vocal repertoire; LiederNet auto-import archive separated",
   "items": [
     {
@@ -8,7 +8,9 @@
         "今夜无人入睡",
         "今夜无人入眠",
         "Turandot",
-        "图兰朵"
+        "图兰朵",
+        "普契尼",
+        "卡拉夫"
       ],
       "composer": "Giacomo Puccini",
       "work": "Turandot · 第三幕",
@@ -40,7 +42,8 @@
         "access_mode": "external_link",
         "viewer_engine": null,
         "notes": "Three-page excerpt. Follow the source’s local copyright instructions."
-      }
+      },
+      "titleZh": "今夜无人入睡"
     },
     {
       "title": "La donna è mobile",
@@ -48,7 +51,10 @@
         "女人善变",
         "Rigoletto",
         "弄臣",
-        "Duca di Mantova"
+        "Duca di Mantova",
+        "善变的女人",
+        "威尔第",
+        "曼图亚公爵"
       ],
       "composer": "Giuseppe Verdi · 词：Francesco Maria Piave",
       "work": "Rigoletto · 第三幕",
@@ -84,7 +90,8 @@
         "notes": "Source file pages 184–188. Printed pp. 174–178, including the piano introduction and postlude."
       },
       "scorePages": 5,
-      "scoreSha256": "55a0ba4d8ae689e79a7d2834e2a03941a2c37ba4f5b96b12412ec2e1a42b0cb1"
+      "scoreSha256": "55a0ba4d8ae689e79a7d2834e2a03941a2c37ba4f5b96b12412ec2e1a42b0cb1",
+      "titleZh": "女人善变"
     },
     {
       "title": "Casta Diva",
@@ -92,7 +99,10 @@
         "圣洁的女神",
         "圣洁女神",
         "诺尔玛",
-        "Norma"
+        "Norma",
+        "贞洁的女神",
+        "贝利尼",
+        "诺玛"
       ],
       "composer": "Vincenzo Bellini · 词：Felice Romani",
       "work": "Norma · 第一幕",
@@ -128,7 +138,8 @@
         "notes": "Source file pages 3–11. "
       },
       "scorePages": 9,
-      "scoreSha256": "e675abc9759028f6a31d366f3bae2269c990abb28475f5e3fb6976c454f32b1b"
+      "scoreSha256": "e675abc9759028f6a31d366f3bae2269c990abb28475f5e3fb6976c454f32b1b",
+      "titleZh": "圣洁的女神"
     },
     {
       "title": "Libiamo ne’ lieti calici",
@@ -137,7 +148,8 @@
         "祝酒歌",
         "茶花女",
         "La traviata",
-        "Brindisi"
+        "Brindisi",
+        "威尔第"
       ],
       "composer": "Giuseppe Verdi · 词：Francesco Maria Piave",
       "work": "La traviata · 第一幕",
@@ -173,7 +185,8 @@
         "notes": "Source file pages 29–40. Complete Brindisi up to No. 3."
       },
       "scorePages": 12,
-      "scoreSha256": "31dbc6fbad5d8b85055d931c2fed5b674ca3ad1b0e5b03fea478a9e22781b20d"
+      "scoreSha256": "31dbc6fbad5d8b85055d931c2fed5b674ca3ad1b0e5b03fea478a9e22781b20d",
+      "titleZh": "饮酒歌"
     },
     {
       "title": "Voi che sapete",
@@ -181,7 +194,10 @@
         "你们可知道",
         "费加罗的婚礼",
         "Le nozze di Figaro",
-        "Cherubino"
+        "Cherubino",
+        "你们可知道什么是爱情",
+        "凯鲁比诺",
+        "莫扎特"
       ],
       "composer": "Wolfgang Amadeus Mozart",
       "work": "Le nozze di Figaro · 第二幕",
@@ -217,14 +233,27 @@
         "notes": "Source file pages 209–213. Printed pp. 199–203."
       },
       "scorePages": 5,
-      "scoreSha256": "ff1be50a272591e8caae0c1a97888e9c4f5ca0f96e43f2fd28b5d839ba2cad17"
+      "scoreSha256": "ff1be50a272591e8caae0c1a97888e9c4f5ca0f96e43f2fd28b5d839ba2cad17",
+      "titleZh": "你们可知道"
     },
     {
       "title": "Una furtiva lagrima",
       "aliases": [
+        "偷洒一滴泪",
         "一滴隐秘的泪",
         "L'elisir d'amore",
-        "爱的甘醇"
+        "爱的甘醇",
+        "偷洒一滴眼泪",
+        "偷洒的泪珠",
+        "爱之甘醇",
+        "爱情灵药",
+        "爱的妙药",
+        "多尼采蒂",
+        "多尼采第",
+        "内莫里诺",
+        "涅莫里诺",
+        "偷撒一滴泪",
+        "Una furtiva lacrima"
       ],
       "composer": "Gaetano Donizetti · 词：Felice Romani",
       "work": "L'elisir d'amore · 第二幕",
@@ -260,14 +289,19 @@
         "notes": "Source file pages 2–5. Library of Congress item https://www.loc.gov/item/2023821331/. Original scans assembled from the linked archive."
       },
       "scorePages": 4,
-      "scoreSha256": "953e5c0d83b4977175401c4193267a2990ce1cdde6af07a9d72c668031659f73"
+      "scoreSha256": "953e5c0d83b4977175401c4193267a2990ce1cdde6af07a9d72c668031659f73",
+      "titleZh": "偷洒一滴泪"
     },
     {
       "title": "Lascia ch'io pianga",
       "aliases": [
         "让我哭泣",
         "让我哀伤",
-        "Rinaldo"
+        "Rinaldo",
+        "让我痛哭吧",
+        "让我哭泣吧",
+        "里纳尔多",
+        "亨德尔"
       ],
       "composer": "Georg Friedrich Händel · 词：Giacomo Rossi",
       "work": "Rinaldo · 第二幕",
@@ -303,14 +337,19 @@
         "notes": "Source file pages 3–5. Piano accompaniment. D.S. al Fine."
       },
       "scorePages": 3,
-      "scoreSha256": "7cea74498c5e0a70163b57b6784585ddc13217e4369ae881a1f31bce9659b078"
+      "scoreSha256": "7cea74498c5e0a70163b57b6784585ddc13217e4369ae881a1f31bce9659b078",
+      "titleZh": "让我哭泣"
     },
     {
       "title": "O mio babbino caro",
       "aliases": [
         "啊，我亲爱的爸爸",
         "亲爱的爸爸",
-        "Gianni Schicchi"
+        "Gianni Schicchi",
+        "我亲爱的爸爸",
+        "贾尼·斯基基",
+        "劳蕾塔",
+        "普契尼"
       ],
       "composer": "Giacomo Puccini · 词：Giovacchino Forzano",
       "work": "Gianni Schicchi",
@@ -343,7 +382,8 @@
         "access_mode": "external_link",
         "viewer_engine": null,
         "notes": "Library PDF, six scanned pages including cover."
-      }
+      },
+      "titleZh": "啊，我亲爱的爸爸"
     },
     {
       "title": "Amarilli, mia bella",
@@ -351,7 +391,10 @@
         "Amarilli",
         "阿玛莉莉",
         "阿玛莉莉，我的爱人",
-        "Caccini"
+        "Caccini",
+        "阿玛丽莉",
+        "阿玛丽莉，我的爱人",
+        "卡契尼"
       ],
       "composer": "Giulio Caccini",
       "work": "Le nuove musiche（1601）",
@@ -388,7 +431,8 @@
         "notes": "Source file pages 37–39. "
       },
       "scorePages": 3,
-      "scoreSha256": "194f603d04141673adc22e301c174ea4c09da275b8edae28299d62b62abeb7ea"
+      "scoreSha256": "194f603d04141673adc22e301c174ea4c09da275b8edae28299d62b62abeb7ea",
+      "titleZh": "阿玛莉莉，我的爱人"
     },
     {
       "title": "Nina (Tre giorni son che Nina)",
@@ -396,7 +440,9 @@
         "Nina",
         "Tre giorni son che Nina",
         "尼娜",
-        "Pergolesi（传统归属）"
+        "Pergolesi（传统归属）",
+        "尼娜，三天来",
+        "裴高莱西"
       ],
       "composer": "Legrenzio Vincenzo Ciampi（传统上常归于 Pergolesi）",
       "work": "Canzonetta / Aria antica",
@@ -433,14 +479,16 @@
         "notes": "Source file pages 1–2. Printed pp. 2–3. Historical attribution to Pergolesi. No modern transcription."
       },
       "scorePages": 2,
-      "scoreSha256": "113ced25ec198883b553ba127c413ce6c5c8d865553b2b9191ba98beed578bdc"
+      "scoreSha256": "113ced25ec198883b553ba127c413ce6c5c8d865553b2b9191ba98beed578bdc",
+      "titleZh": "尼娜"
     },
     {
       "title": "Ideale",
       "aliases": [
         "理想",
         "Io ti seguii come iride di pace",
-        "托斯蒂"
+        "托斯蒂",
+        "理想佳人"
       ],
       "composer": "Francesco Paolo Tosti · 词：Carmelo Errico",
       "work": "意大利艺术歌曲",
@@ -476,7 +524,8 @@
         "notes": "Source file pages 2–5. "
       },
       "scorePages": 4,
-      "scoreSha256": "4cb845765efc5bf94a76dad1f4db5ef986b6941d64f3042a2b33c29646b853ca"
+      "scoreSha256": "4cb845765efc5bf94a76dad1f4db5ef986b6941d64f3042a2b33c29646b853ca",
+      "titleZh": "理想"
     },
     {
       "title": "Quanto t’amo",
@@ -484,7 +533,8 @@
         "我多么爱你",
         "多么爱你",
         "Matilde mia",
-        "Frontini"
+        "Frontini",
+        "弗龙蒂尼"
       ],
       "composer": "Francesco Paolo Frontini",
       "work": "意大利艺术歌曲",
@@ -520,7 +570,8 @@
         "notes": "Source PDF pages 2–5, including only the first song. Spreads split into individual printed pages 1–6."
       },
       "scorePages": 6,
-      "scoreSha256": "2a7840b6941031d1d6fc78ecd39e23952a3f0a7f32c83080746d9b6fc1ac676b"
+      "scoreSha256": "2a7840b6941031d1d6fc78ecd39e23952a3f0a7f32c83080746d9b6fc1ac676b",
+      "titleZh": "我多么爱你"
     },
     {
       "title": "Ständchen (Schwanengesang, D 957 No. 4)",
@@ -528,7 +579,9 @@
         "小夜曲",
         "Serenade",
         "Schubert Ständchen",
-        "Leise flehen meine Lieder"
+        "Leise flehen meine Lieder",
+        "舒伯特",
+        "天鹅之歌"
       ],
       "composer": "Franz Schubert · 词：Ludwig Rellstab",
       "work": "Schwanengesang, D 957 · 第四首",
@@ -564,7 +617,8 @@
         "notes": "Source file pages 38–41. "
       },
       "scorePages": 4,
-      "scoreSha256": "8c7175e18789ce4b025265ac6653f46fd02cdac2e4dceb30adeeb59a6ee29409"
+      "scoreSha256": "8c7175e18789ce4b025265ac6653f46fd02cdac2e4dceb30adeeb59a6ee29409",
+      "titleZh": "小夜曲"
     },
     {
       "title": "An die Musik, D 547",
@@ -572,7 +626,9 @@
         "致音乐",
         "To Music",
         "Du holde Kunst",
-        "Schubert An die Musik"
+        "Schubert An die Musik",
+        "舒伯特",
+        "献给音乐"
       ],
       "composer": "Franz Schubert · 词：Franz von Schober",
       "work": "D 547 · Op. 88 No. 4",
@@ -608,14 +664,17 @@
         "notes": "Source file pages 1–2. "
       },
       "scorePages": 2,
-      "scoreSha256": "b44d223f62f95cfb1ae82271951219cb6085fb1f31d685f7f73c9d1a961860b6"
+      "scoreSha256": "b44d223f62f95cfb1ae82271951219cb6085fb1f31d685f7f73c9d1a961860b6",
+      "titleZh": "致音乐"
     },
     {
       "title": "Wiegenlied, Op. 49 No. 4",
       "aliases": [
         "摇篮曲",
         "Guten Abend, gut Nacht",
-        "Brahms Lullaby"
+        "Brahms Lullaby",
+        "勃拉姆斯",
+        "布拉姆斯"
       ],
       "composer": "Johannes Brahms · 词：传统民歌文本（Des Knaben Wunderhorn）",
       "work": "Fünf Lieder, Op. 49 · 第四首",
@@ -651,7 +710,8 @@
         "notes": "Source file pages 1–1. "
       },
       "scorePages": 1,
-      "scoreSha256": "38255ca0d683352b5c5aab2abc9a81dd5c24da147ee9fca55a36a55cfe35eae8"
+      "scoreSha256": "38255ca0d683352b5c5aab2abc9a81dd5c24da147ee9fca55a36a55cfe35eae8",
+      "titleZh": "摇篮曲"
     },
     {
       "title": "L'invitation au voyage",
@@ -659,7 +719,9 @@
         "邀游",
         "旅行的邀请",
         "Invitation to the Voyage",
-        "Duparc"
+        "Duparc",
+        "杜帕克",
+        "邀你同游"
       ],
       "composer": "Henri Duparc · 诗：Charles Baudelaire",
       "work": "Mélodies · Baudelaire 诗作选段",
@@ -695,7 +757,8 @@
         "notes": "Source file pages 3–10. Printed pp. 1–8. Library scan 39087012959922score.pdf."
       },
       "scorePages": 8,
-      "scoreSha256": "5e9a7a45999438a18041106ab27f7d9cdc5427e27f4fddfa4e2e8a1ca147b020"
+      "scoreSha256": "5e9a7a45999438a18041106ab27f7d9cdc5427e27f4fddfa4e2e8a1ca147b020",
+      "titleZh": "邀游"
     },
     {
       "title": "Deh vieni, non tardar",
@@ -736,7 +799,8 @@
         "notes": "Source file pages 205–208. Single excerpt. Printed pp. 195–198."
       },
       "scorePages": 4,
-      "scoreSha256": "1fbd23394ce1674d63eae6d2b9db901dd1496407a52295766182564b3d8921c8"
+      "scoreSha256": "1fbd23394ce1674d63eae6d2b9db901dd1496407a52295766182564b3d8921c8",
+      "titleZh": "快来吧，别迟延"
     },
     {
       "title": "Je dis que rien ne m’épouvante",
@@ -776,7 +840,8 @@
         "notes": "Source file pages 38–45. Single excerpt. Printed pp. 28–35."
       },
       "scorePages": 8,
-      "scoreSha256": "ef505cafec31f103532dd56436014b97a4fd799eeefb95d10b5b40b348f2f1ab"
+      "scoreSha256": "ef505cafec31f103532dd56436014b97a4fd799eeefb95d10b5b40b348f2f1ab",
+      "titleZh": "我说什么也不能使我害怕"
     },
     {
       "title": "Pleurez, mes yeux",
@@ -815,7 +880,8 @@
         "notes": "Source file pages 46–51. Single excerpt. Printed pp. 36–41."
       },
       "scorePages": 6,
-      "scoreSha256": "f45761891519237a27c08d9f1e3b77dc06703de9c64a9623e1716b65bf358887"
+      "scoreSha256": "f45761891519237a27c08d9f1e3b77dc06703de9c64a9623e1716b65bf358887",
+      "titleZh": "哭吧，我的眼睛"
     },
     {
       "title": "Non più di fiori",
@@ -854,7 +920,8 @@
         "notes": "Source file pages 57–71. Single excerpt. Printed pp. 47–61."
       },
       "scorePages": 15,
-      "scoreSha256": "33c1a13bd2a06733b1f9ad3775ce86619af1f68d0abe1cb2254a839db066aaa7"
+      "scoreSha256": "33c1a13bd2a06733b1f9ad3775ce86619af1f68d0abe1cb2254a839db066aaa7",
+      "titleZh": "不再有鲜花"
     },
     {
       "title": "O don fatale",
@@ -893,7 +960,8 @@
         "notes": "Source file pages 80–86. Single excerpt. Printed pp. 70–76."
       },
       "scorePages": 7,
-      "scoreSha256": "fcc2e41b431a10f3b238a616bdd0aa3222e15613eafc2c287b8af186a5c25b81"
+      "scoreSha256": "fcc2e41b431a10f3b238a616bdd0aa3222e15613eafc2c287b8af186a5c25b81",
+      "titleZh": "啊，致命的礼物"
     },
     {
       "title": "Abscheulicher! Wo eilst du hin?",
@@ -902,7 +970,8 @@
         "费德里奥",
         "菲岱里奥",
         "贝多芬",
-        "Komm Hoffnung"
+        "Komm Hoffnung",
+        "可恶的人，你往哪里去？"
       ],
       "work": "Fidelio",
       "voice": "女高音",
@@ -933,7 +1002,8 @@
         "notes": "Source file pages 101–110. Single excerpt. Printed pp. 91–100."
       },
       "scorePages": 10,
-      "scoreSha256": "03df1287731b80178efad1520f8e83bb6f9fe97db15f9ef162e9816668ae1832"
+      "scoreSha256": "03df1287731b80178efad1520f8e83bb6f9fe97db15f9ef162e9816668ae1832",
+      "titleZh": "可恶的人，你往哪里去？"
     },
     {
       "title": "Madre, pietosa Vergine",
@@ -972,7 +1042,8 @@
         "notes": "Source file pages 121–128. Single excerpt. Printed pp. 111–118."
       },
       "scorePages": 8,
-      "scoreSha256": "987f0eb1d0e8c92728a1378f63520455237d17dec4aa79ed190ad40afac2244d"
+      "scoreSha256": "987f0eb1d0e8c92728a1378f63520455237d17dec4aa79ed190ad40afac2244d",
+      "titleZh": "仁慈的圣母"
     },
     {
       "title": "Pace, pace, mio Dio",
@@ -1012,7 +1083,8 @@
         "notes": "Source file pages 129–136. Single excerpt. Printed pp. 119–126."
       },
       "scorePages": 8,
-      "scoreSha256": "9bdbb223e435675bcb7c03c3e909bdd7775ad549ffac64c1dfe4ec23d5c69d5f"
+      "scoreSha256": "9bdbb223e435675bcb7c03c3e909bdd7775ad549ffac64c1dfe4ec23d5c69d5f",
+      "titleZh": "安宁，安宁，我的上帝"
     },
     {
       "title": "Il est doux, il est bon",
@@ -1051,7 +1123,8 @@
         "notes": "Source file pages 156–161. Single excerpt. Printed pp. 146–151."
       },
       "scorePages": 6,
-      "scoreSha256": "afa7497a4335eeed1df2112458b9417e98197eaa09d3eac7f62b15332e555bc4"
+      "scoreSha256": "afa7497a4335eeed1df2112458b9417e98197eaa09d3eac7f62b15332e555bc4",
+      "titleZh": "他温柔，他善良"
     },
     {
       "title": "Einsam in trüben Tagen",
@@ -1090,7 +1163,8 @@
         "notes": "Source file pages 183–188. Single excerpt. Printed pp. 173–178."
       },
       "scorePages": 6,
-      "scoreSha256": "a645c97c5faa8588e78b3d1de39e2ca4bdc7424d1741b90d6f5e75205b9f5691"
+      "scoreSha256": "a645c97c5faa8588e78b3d1de39e2ca4bdc7424d1741b90d6f5e75205b9f5691",
+      "titleZh": "艾尔莎之梦"
     },
     {
       "title": "Ave Maria",
@@ -1129,7 +1203,8 @@
         "notes": "Source file pages 234–237. Single excerpt. Printed pp. 224–227."
       },
       "scorePages": 4,
-      "scoreSha256": "8fe5813233c705d7dc91d59fcab65f2b122bc87f5e8a5fd80163d1fb80935831"
+      "scoreSha256": "8fe5813233c705d7dc91d59fcab65f2b122bc87f5e8a5fd80163d1fb80935831",
+      "titleZh": "圣母颂"
     },
     {
       "title": "Me voilà seule dans la nuit",
@@ -1137,7 +1212,8 @@
       "aliases": [
         "采珠人",
         "比才",
-        "Comme autrefois"
+        "Comme autrefois",
+        "我独自在夜里"
       ],
       "work": "Les pêcheurs de perles",
       "voice": "女高音",
@@ -1168,7 +1244,8 @@
         "notes": "Source file pages 238–244. Single excerpt. Printed pp. 228–234."
       },
       "scorePages": 7,
-      "scoreSha256": "e23e6513c3efe7eb76e1770b4f61994b9edbcd2dfb73f4261b5c9ee1d9bbce39"
+      "scoreSha256": "e23e6513c3efe7eb76e1770b4f61994b9edbcd2dfb73f4261b5c9ee1d9bbce39",
+      "titleZh": "我独自在夜里"
     },
     {
       "title": "Dich, teure Halle",
@@ -1207,7 +1284,8 @@
         "notes": "Source file pages 267–273. Single excerpt. Printed pp. 257–263."
       },
       "scorePages": 7,
-      "scoreSha256": "04d62c985971493238e51104cf453aefd3751e43614fd18ccf857242101e4554"
+      "scoreSha256": "04d62c985971493238e51104cf453aefd3751e43614fd18ccf857242101e4554",
+      "titleZh": "亲爱的大厅"
     },
     {
       "title": "Liebesbotschaft",
@@ -1247,7 +1325,8 @@
         "notes": "Source file pages 12–17. Single excerpt. Printed pp. 2–7."
       },
       "scorePages": 6,
-      "scoreSha256": "94f570d42b6142d4d50f8dbe69eeba70e23e6537cb108380884a1b6497e31737"
+      "scoreSha256": "94f570d42b6142d4d50f8dbe69eeba70e23e6537cb108380884a1b6497e31737",
+      "titleZh": "爱的使者"
     },
     {
       "title": "Kriegers Ahnung",
@@ -1287,7 +1366,8 @@
         "notes": "Source file pages 20–25. Single excerpt. Printed pp. 10–15."
       },
       "scorePages": 6,
-      "scoreSha256": "8f944102cd4ab2037d207b9ad0f32a7b4865ab11495b0eac9cc0d1ed94cd8c62"
+      "scoreSha256": "8f944102cd4ab2037d207b9ad0f32a7b4865ab11495b0eac9cc0d1ed94cd8c62",
+      "titleZh": "战士的预感"
     },
     {
       "title": "Frühlingssehnsucht",
@@ -1327,7 +1407,8 @@
         "notes": "Source file pages 28–35. Single excerpt. Printed pp. 18–25."
       },
       "scorePages": 8,
-      "scoreSha256": "4ce0267ffb7e0eb35ad42ee77ba5409310e9951a7ecce110218898b3087d9519"
+      "scoreSha256": "4ce0267ffb7e0eb35ad42ee77ba5409310e9951a7ecce110218898b3087d9519",
+      "titleZh": "春的憧憬"
     },
     {
       "title": "Aufenthalt",
@@ -1367,7 +1448,8 @@
         "notes": "Source file pages 44–47. Single excerpt. Printed pp. 34–37."
       },
       "scorePages": 4,
-      "scoreSha256": "bc668ca01189b06b2075cad8ac763b80442a3650718f6f6833c8a125309e7572"
+      "scoreSha256": "bc668ca01189b06b2075cad8ac763b80442a3650718f6f6833c8a125309e7572",
+      "titleZh": "停留"
     },
     {
       "title": "In der Ferne",
@@ -1407,7 +1489,8 @@
         "notes": "Source file pages 50–54. Single excerpt. Printed pp. 40–44."
       },
       "scorePages": 5,
-      "scoreSha256": "b842e218407f18c96c22f4fd826d139a8382a467346b422a56a326b8d41e079d"
+      "scoreSha256": "b842e218407f18c96c22f4fd826d139a8382a467346b422a56a326b8d41e079d",
+      "titleZh": "在远方"
     }
   ],
   "scan_cursor": 144

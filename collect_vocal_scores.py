@@ -131,7 +131,7 @@ def inspect_pdf(body, kind, expected=None, reviewed=False):
         for ref in re.findall(rb"/OpenAction\s+(\d+) 0 R", syntax):
             if re.search(rb"(?m)^"+ref+rb" 0 obj\s*\[\s*\d+ 0 R\s*/Fit\s*\]\s*endobj", syntax):
                 syntax = re.sub(rb"/OpenAction\s+"+ref+rb" 0 R\b", b"", syntax)
-    require(not re.search(rb"/(?:JavaScript|JS|OpenAction|Launch|EmbeddedFile|RichMedia|AcroForm)\b", syntax), "active content")
+    require(not re.search(rb"/(?:JavaScript|JS|AA|OpenAction|Launch|EmbeddedFile|RichMedia|AcroForm|SubmitForm|ImportData|GoToR)\b", syntax), "active content")
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "edition.pdf"
         path.write_bytes(body)

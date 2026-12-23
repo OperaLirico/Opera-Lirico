@@ -315,7 +315,7 @@ function scoreCategory(item){
   return '';
 }
 function relatedOpera(item){
-  if(!item.work||item.scoreType==='opera')return null;
+  if(!item.work||item.inVolume||item.scoreType==='opera')return null;
   const work=normalizeSearch(item.work.split('·')[0]);
   const author=normalizeSearch(item.composer?.split('·')[0]);
   return libraryScores.find(op=>op.scoreType==='opera'&&normalizeSearch(op.title)===work&&normalizeSearch(op.composer)===author);
@@ -325,6 +325,19 @@ function librarySearch(item){
   const author=cleanName(item.composer||'').split('·')[0].trim().split(/\s+/).pop().replace(/["\\]/g,'');
   const q=`mediatype:texts AND title:"${title}"${author?' AND creator:"'+author+'"':''}`;
   return `<a class="sheet-link" href="https://archive.org/search?query=${encodeURIComponent(q)}" target="_blank" rel="noopener noreferrer">按曲名查馆藏 ↗</a>`;
+}
+// These are page references into one verified volume, never extra editions.
+function vocalEntries(){
+  return libraryScores.flatMap(opera=>{
+    if(opera.scoreType!=='opera'||!Array.isArray(opera.vocalEntries))return [];
+    return opera.vocalEntries.filter(cue=>cue.editionSha256===opera.scoreSha256
+      && Number.isInteger(cue.startPage)&&cue.startPage>0&&cue.startPage<=opera.scorePages
+      && typeof cue.title==='string'&&Array.isArray(cue.aliases)).map(cue=>({
+        title:cue.title,titleZh:cue.aliases[0],aliases:cue.aliases,voice:cue.voice,startPage:cue.startPage,
+        work:opera.title,composer:opera.composer,section:'全剧谱中的唱段',kind:'歌剧选段',
+        scoreOnly:true,inVolume:true,scoreType:'aria',score:opera.score
+      }));
+  });
 }
 function updateLibraryCount(){
   const local=repertoire.filter(localScore).length;
@@ -364,16 +377,16 @@ function scoreLink(item,compact=false){
   const library=externalPDF(item);
   const url=local||(library&&Number.isInteger(item.startPage)?library+'#page='+item.startPage:library)||Opera.safeLink(s?.source_url||item.scoreUrl);
   if(!url)return '';
-  const label=local?'打开 PDF':library?'馆藏 PDF':s?.source_name==='IMSLP'?'IMSLP 取谱':'查看谱源';
+  const label=local?'打开 PDF':library&&item.inVolume?'第 '+item.startPage+' 页':library?'馆藏 PDF':s?.source_name==='IMSLP'?'IMSLP 取谱':'查看谱源';
   const icon='<svg aria-hidden="true" width="17" height="19" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"><path d="M3 1h8l4 4v14H3zM11 1v5h4M6 10h6M6 13h6"/></svg>';
   return `<a class="sheet-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${label} · ${esc(item.title)}（新窗口）">${local?icon:''}${compact&&local?'PDF':label}${local?'':' ↗'}</a>`;
 }
 function musicRow(item){
   const author=cleanName(item.composer||'').split(' · ')[0];
-  const note=item.scoreType==='opera'?item.score.edition_title.split(' · ')[0]:item.scoreOnly?item.work:'';
-  const chinese=item.scoreType==='opera'&&item.aliases?.[0];
+  const note=item.inVolume?item.work+' · '+item.score.edition_title:item.scoreType==='opera'?item.score.edition_title.split(' · ')[0]:item.scoreOnly?item.work:'';
+  const chinese=item.titleZh||(item.scoreType==='opera'&&item.aliases?.[0]);
   return `<div class="music-row">
-    <button type="button" class="music-feature-item" data-suggest="${esc(item.title)}"><strong>${esc(item.title)}${chinese?' · '+esc(chinese):''}</strong><span>${esc([author,note].filter(Boolean).join(' · '))}</span></button>
+    <button type="button" class="music-feature-item" data-suggest="${esc(item.title)}"><strong>${chinese?esc(chinese)+' · ':''}${esc(item.title)}</strong><span>${esc([author,note].filter(Boolean).join(' · '))}</span></button>
     ${scoreLink(item,true)}
   </div>`;
 }
@@ -394,6 +407,7 @@ function musicScore(item){
   if(editions&&s&&editions!==source)credits.push(`<a href="${esc(editions)}" target="_blank" rel="noopener noreferrer">IMSLP 其他版本</a>`);
   return `<div class="music-score">
     <div><strong>${esc(s?.edition_title||'乐谱')}${item.scorePages?' · '+esc(item.scorePages)+' 页':''}</strong>
+      ${item.inVolume?'<p>人声从 PDF 第 '+item.startPage+' 页进入。若打开后停在封面，请手动跳页。</p>':''}
       ${credits.length?`<p>${credits.join('　')}</p>`:''}${related}</div>
     <div class="sheet-actions">${link}${path?`<a class="sheet-save" href="${esc(path)}" download aria-label="下载 PDF · ${esc(item.title)}">下载 PDF</a>`:''}</div>
   </div>`;
@@ -405,7 +419,7 @@ function renderMusicSearch(rawQuery){
   const query=intent?.query||rawQuery.trim();
   const voiceFilter=intent?.voice||selectedVoice;
   const pdfOnly=$('#musicPdfOnly')?.checked;
-  const visibleRepertoire=repertoire.filter(item=>matchesVoiceFilter(item,voiceFilter)
+  const visibleRepertoire=repertoire.concat(vocalEntries()).filter(item=>matchesVoiceFilter(item,voiceFilter)
     &&(musicCategory==='all'||scoreCategory(item)===musicCategory)&&(!pdfOnly||localScore(item)));
   if(query&&!pdfOnly){ensureArchive();ensureCandidates();}
   if(!query){
@@ -468,12 +482,13 @@ function renderMusicSearch(rawQuery){
     const hasMore=(item.text||'').trim().length>110;
     const readLink=plain?googleReadUrl(item):'';
     const summary=summaryOf(item);
-    const tags=[item.kind,item.voice].filter(value=>value&&value!=='待分类');
+    const tags=[item.titleZh||(item.scoreType==='opera'&&item.aliases?.[0]),item.kind,item.voice].filter(value=>value&&value!=='待分类');
     return `<article class="music-result">
    ${tags.length?`<div class="music-result-top">${tags.map(value=>`<span class="music-kind">${esc(value)}</span>`).join('')}</div>`:''}
    <h3>${esc(item.title)}</h3>
    <p class="music-byline">${esc(bylineOf(item))}</p>
    ${musicScore(item)}
+   ${localScore(item)==='data/scores/una-furtiva-lagrima.pdf'?'<p><a class="doc-link" href="study/lagrima/">读谱手记 · 前奏的四处标记与第一句唱词 →</a></p>':''}
    ${item.scoreOnly?'':`
    <div class="music-text"><div class="music-text-label">作品原文 · ${esc(languageLabel(item.language))}</div><p class="lyrics lyrics-preview">${plain?esc(preview)+(hasMore?'…':''):'原文暂未收录，先查看作品信息与来源说明。'}</p>${hasMore?`<div class="lyrics-full" hidden><p class="lyrics">${esc(item.text).replace(/\n/g,'<br>')}</p></div><button type="button" class="lyrics-toggle" data-open="0" >展开完整文本</button>`:''}</div>
    <div class="music-reading"><div><span class="music-text-label">原文发音</span><p>打开 Google 翻译后，点击扬声器即可收听原文发音。</p></div>${readLink?'<a class="reading-link" href="'+esc(readLink)+'" target="_blank" rel="noopener noreferrer" >收听原文发音</a>':'<span class="score-unavailable">'+(plain?'文本较长，无法直接生成朗读':'原文未收录，暂不提供朗读')+'</span>'}</div>
