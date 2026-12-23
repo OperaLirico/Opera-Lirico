@@ -104,17 +104,57 @@ def invalid_urls(records):
     return findings
 
 
+def is_open_call(item, now):
+    """Shared eligibility for the Rome feed's open count and draft digest."""
+    if now.utcoffset() is None:
+        raise ValueError("now must be timezone-aware")
+    now = now.astimezone(ROME)
+    if (item.get("publication_status") != "published"
+            or item.get("review_status") != "verified"
+            or item.get("publisher_status") != "official"
+            or item.get("registration_status") not in (None, "open")
+            or item.get("deadline_conflict")
+            or not item.get("title") or not item.get("announcement_url")
+            or invalid_urls([item])):
+        return False
+    if item.get("application_open_at"):
+        opens = parse_dt(item["application_open_at"])
+        if not opens or opens > now:
+            return False
+    if item.get("application_deadline_date") and item.get("application_deadline_at"):
+        return False
+    verified = parse_dt(item.get("last_verified_at") or item.get("checked_at"))
+    if not item.get("source_url") or not verified or verified > now or item.get("hold"):
+        return False
+    sources = (item["source_url"], item["announcement_url"], item.get("official_pdf_url"))
+    evidence = item.get("evidence")
+    if not isinstance(evidence, list) or not any(
+        isinstance(e, dict) and e.get("url") and e["url"] in sources
+        and isinstance(e.get("excerpt"), str) and e["excerpt"].strip()
+        and (checked := parse_dt(e.get("checked_at"))) and checked <= now
+        for e in evidence
+    ):
+        return False
+    return deadline_is_open(item, now)
+
+
+def apply_catalog_holds(items, directory):
+    """Honor the existing watcher without rewriting source records."""
+    path = directory / "italy_catalog_watch.json"
+    if not path.exists():
+        return items
+    records = json.loads(path.read_text(encoding="utf-8"))["records"]
+    held = {r["id"] for r in records if r.get("hold")}
+    return [dict(row, hold=True) if row.get("id") in held else row for row in items]
+
+
 def main() -> None:
     now = datetime.now(ROME)
     payload = json.loads(DATA.read_text(encoding="utf-8"))
-    items = payload.get("items", [])
+    items = apply_catalog_holds(payload.get("items", []), DATA.parent)
     published = [item for item in items if item.get("publication_status") == "published"]
-    eligible = [
-        item for item in published
-        if item.get("review_status") == "verified"
-        and item.get("publisher_status") == "official"
-        and deadline_is_open(item, now)
-    ]
+    eligible = [item for item in published if is_open_call(item, now)]
+    conflicts = [item for item in published if item.get("deadline_conflict")]
     within_7 = [item for item in eligible if deadline_is_within(item, now, 7)]
     within_30 = [item for item in eligible if deadline_is_within(item, now, 30)]
     expired = [item for item in published if deadline_is_expired(item, now)]
@@ -170,6 +210,7 @@ def main() -> None:
         "total_records": len(items),
         "published_records_in_file": len(published),
         "currently_open_public_records": len(eligible),
+        "deadline_conflicts": compact(conflicts),
         "deadlines_within_7_days": compact(within_7),
         "deadlines_within_30_days": compact(within_30),
         "expired_but_still_published_in_file": compact(expired),
@@ -197,6 +238,7 @@ def main() -> None:
         f"- Generated: {result['generated_at']} (Europe/Rome)",
         f"- Records in file: {len(items)}",
         f"- Published records in file: {len(published)}",
+        f"- Conflicting deadlines (excluded from open count): {len(conflicts)}",
         f"- Currently open and publication-eligible: {len(eligible)}",
         f"- Deadline within 7 days: {len(within_7)}",
         f"- Deadline within 30 days: {len(within_30)}",
@@ -217,6 +259,7 @@ def main() -> None:
         "",
     ]
     for title, key in (
+        ("Conflicting deadlines", "deadline_conflicts"),
         ("Deadlines within 7 days", "deadlines_within_7_days"),
         ("Deadlines within 30 days", "deadlines_within_30_days"),
         ("Expired records still in file", "expired_but_still_published_in_file"),

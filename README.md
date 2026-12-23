@@ -38,3 +38,7 @@ OperaLab. 是一个可添加到手机主屏幕的歌剧与古典声乐专业信�
 ## Design research
 
 - [OperaLab design system research specification](docs/design/operalab-design-system-2026-11-24.md) — REA-led reference study, original design direction, information architecture, and phased implementation plan.
+
+## REA 工程交接
+
+[自主能力评估、OperaLab Bench 与发布门槛](docs/rea-research-lab/quality-plan.md)

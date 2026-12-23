@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "system_health_check.py"
+      - "rea_weekly_check.py"
+      - "weekly_delivery.py"
+      - "weekly_digest.py"
       - "analytics_watchdog.py"
       - "tests/test_workflow_separation.py"
       - ".github/workflows/system-health-check.yml"
@@ -32,16 +35,19 @@ jobs:
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: "3.12"
+      - name: Evaluate REA coverage against current published records
+        run: python rea_weekly_check.py
       - name: Install project dependencies
+        if: always() && !cancelled()
         run: python -m pip install -r requirements.txt
-      # One retry per gate. A single flaky network call used to turn the whole
-      # daily check red, which then had to be triaged by hand every morning.
+      - name: Compare new deadline hints without publishing
+        if: always() && !cancelled()
+        run: PYTHONPATH=. python experiments/pdf-parser/daily_shadow.py
       - name: Run full automated test suite
-        run: |
-          set -o pipefail
-          python -m unittest discover -s tests -v \
-            || (echo "::warning::test suite failed once; retrying in 45s" && sleep 45 && python -m unittest discover -s tests -v)
+        if: always() && !cancelled()
+        run: python -m unittest discover -s tests -v
       - name: Validate local data and deployed public endpoints
+        if: always() && !cancelled()
         run: |
           set -o pipefail
           python system_health_check.py \
@@ -53,6 +59,6 @@ jobs:
             echo "## Opera Lirico system health"
             echo "- Trigger: ${{ github.event_name }}"
             echo "- Commit: ${{ github.sha }}"
-            echo "- Retry policy: each gate is attempted twice before the run is marked failed."
+            echo "- Retry policy: only endpoint health is retried. Regression failures stay visible."
             echo "- This check is read-only; it does not publish candidates or modify data."
           } >> "$GITHUB_STEP_SUMMARY"

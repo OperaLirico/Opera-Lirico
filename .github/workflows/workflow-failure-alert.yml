@@ -25,14 +25,15 @@ jobs:
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         with:
           script: |
-            const since = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-            const { data } = await github.rest.actions.listWorkflowRunsForRepo({
+            const since = new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString();
+            const runs = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
               owner: context.repo.owner,
               repo: context.repo.repo,
+              branch: "main",
               created: `>=${since}`,
               per_page: 100
             });
-            const runs = data.workflow_runs || [];
+
 
             // Production-only alerts. PR quality-gate failures remain visible
             // on their PR and are not emailed as production incidents.
@@ -49,23 +50,49 @@ jobs:
               "System health check",
               "KV backup",
               "Analytics watchdog",
+              "Weekly verified newsletter",
+              "Self-heal failed automations",
             ]);
 
             // One latest completed result per workflow avoids reporting an
             // earlier failed attempt when a later run has already recovered.
             const latestByWorkflow = new Map();
             for (const run of runs
-              .filter(item => item.status === "completed" && item.head_branch === "main" && item.event !== "pull_request")
+              .filter(item => item.status === "completed" && item.head_branch === "main" && item.conclusion !== "skipped" && !item.event.startsWith("pull_request"))
               .sort((a, b) => new Date(a.created_at) - new Date(b.created_at))) {
+              if (run.name === "Weekly verified newsletter" &&
+                  (run.event !== "schedule" || run.run_attempt !== 1)) continue;
               latestByWorkflow.set(run.workflow_id, run);
             }
             const failed = [...latestByWorkflow.values()].filter(run =>
-              run.conclusion === "failure" &&
+              ["failure","timed_out","action_required","startup_failure"].includes(run.conclusion) &&
               CRITICAL.has(run.name) &&
               run.head_branch === "main" &&
-              new Date(run.created_at).getTime() >= Date.now() - 24 * 60 * 60 * 1000
+              new Date(run.created_at).getTime() >= Date.now() - 8 * 24 * 60 * 60 * 1000
             );
 
+            // A missing trigger emits no failure. Allow for GitHub scheduling delays.
+            const expected = new Map([
+              ["Daily source refresh",48], ["Discover masterclasses",48],
+              ["Auto-publish official vocal events",30], ["Italy-wide vocal discovery",30],
+              ["System health check",48], ["Self-heal failed automations",24],
+            ]);
+            // Alert after Monday 12 UTC, allowing four hours for the 08 UTC cron.
+            const due = new Date(Date.now() - 4*3600000);
+            due.setUTCDate(due.getUTCDate() - (due.getUTCDay()+6)%7);
+            due.setUTCHours(8,0,0,0);
+            if (Date.now() >= due.getTime()+4*3600000) {
+              expected.set("Weekly verified newsletter",(Date.now()-due.getTime())/3600000);
+            }
+            const late = [];
+            for (const [name,hours] of expected) {
+              const recent = runs.some(run => run.name === name && run.event === "schedule" &&
+                run.head_branch === "main" && run.conclusion === "success" &&
+                (name !== "Weekly verified newsletter" || run.run_attempt === 1) &&
+                Date.parse(run.created_at) >= (name === "Weekly verified newsletter" ? due.getTime() : Date.now()-hours*3600000));
+              if (!recent && !failed.some(run => run.name === name)) late.push(name);
+            }
+            if (runs.length >= 1000) late.push("Run history may be truncated; verify coverage");
             const title = "Opera Lirico — automation failure log";
             const { data: issues } = await github.rest.issues.listForRepo({
               owner: context.repo.owner,
@@ -77,14 +104,14 @@ jobs:
               !issue.pull_request && issue.title === title
             );
 
-            if (failed.length === 0) {
-              core.info("No unresolved critical production failures in the latest 24-hour window.");
+            if (!failed.length && !late.length) {
+              core.info("No unresolved critical production failures in the latest 8-day window.");
               if (existing) {
                 const body = [
                   "## OperaLab automation status",
                   "",
                   `- Checked: ${new Date().toISOString()}`,
-                  "- Current state: no unresolved critical production workflow failures in the last 24 hours.",
+                  "- Current state: no unresolved critical production workflow failures in the last 8 days.",
                   "- This record is updated in place; no daily comment or repeat email is generated.",
                 ].join("\n");
                 await github.rest.issues.update({
@@ -97,8 +124,8 @@ jobs:
               return;
             }
 
-            const lines = [];
-            for (const run of failed.slice(0, 10)) {
+            const lines = late.map(name => "- No recent scheduled success: " + name);
+            for (const run of failed) {
               let stepLine = "";
               try {
                 const { data: jobs } = await github.rest.actions.listJobsForWorkflowRun({
@@ -127,6 +154,7 @@ jobs:
               `- Checked: ${new Date().toISOString()}`,
               `- Unresolved critical workflows: **${failed.length}**`,
               "",
+              `- Missing or overdue checks: **${late.length}**`,
               ...lines,
               "",
               "Only the latest completed main-branch run per critical workflow is listed.",

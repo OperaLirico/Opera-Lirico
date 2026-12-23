@@ -1,4 +1,4 @@
-name: Weekly email digest (draft only)
+name: Weekly verified newsletter
 
 on:
   schedule:
@@ -29,22 +29,26 @@ jobs:
           python -m py_compile weekly_digest.py
           python -m unittest discover -s tests -p 'test_weekly_digest.py' -v
           python -m unittest discover -s tests -p 'test_newsletter_segments.py' -v
-      - name: Generate local preview and optional private draft
-        env:
-          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          python -m unittest discover -s tests -p 'test_weekly_delivery.py' -v
+      - name: Build preview without provider credentials
         run: python weekly_digest.py --mode segmented
+      - name: Verify the full rendered list
+        run: python rea_weekly_check.py
       - name: Upload private preview artifact
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         with:
           name: opera-lirico-weekly-draft-${{ github.run_id }}
           path: build/email-draft/
           retention-days: 14
-      - name: Summarize draft-only result
-        run: |
-          {
-            echo "## Opera Lirico weekly email"
-            echo "- Mode: SEGMENTED DRAFT ONLY (one draft, per-voice conditional sections)"
-            echo "- No send endpoint is called by this workflow."
-            echo "- Preview artifacts (preview.html/txt and voice-*.html) retained for 14 days."
-            echo "- Review with docs/newsletter-copy-guide.md before sending in Buttondown."
-          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Create a private draft when automatic delivery is off
+        if: github.event_name == 'schedule' && vars.NEWSLETTER_WEEKLY_AUTO != 'true'
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: python weekly_digest.py --mode segmented
+      - name: Deliver approved Monday edition once
+        if: github.event_name == 'schedule' && github.run_attempt == 1 && vars.NEWSLETTER_WEEKLY_AUTO == 'true'
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          NEWSLETTER_SEND_ENABLED: ${{ vars.NEWSLETTER_WEEKLY_AUTO }}
+          NEWSLETTER_MAX_RECIPIENTS: ${{ vars.NEWSLETTER_MAX_RECIPIENTS }}
+        run: python weekly_delivery.py

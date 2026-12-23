@@ -71,3 +71,7 @@ A mismatch opens or refreshes a review issue. It does not blindly copy upstream 
 The repository can maintain the Skill and detect upstream drift. Local MCP/plugin/CLI installation and live tool availability still have to be verified in the user's active coding-agent environment. A connected GitHub account does not expose that local runtime.
 
 - [乐谱版本、中文译意、官方截止日期与第三方技能核查](edition-review.md)
+
+## OperaLab 质量工程
+
+[长期执行规范、实测基线与交接](quality-plan.md) · 处理机会漏报、公告日期、周报和跨项目验收时从这里继续。

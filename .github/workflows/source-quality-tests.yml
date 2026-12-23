@@ -16,6 +16,9 @@ on:
       - "tests/test_europe_institution_discovery.py"
       - "audit_source_coverage.py"
       - "audit_opportunity_quality.py"
+      - "weekly_digest.py"
+      - "rea_weekly_check.py"
+      - "weekly_delivery.py"
       - "audit_pdf_integrity.py"
       - "audit_extraction_pilot.py"
       - "audit_workflow_security.py"
@@ -60,6 +63,9 @@ on:
       - "grow_sources.py"
       - "audit_source_coverage.py"
       - "audit_opportunity_quality.py"
+      - "weekly_digest.py"
+      - "rea_weekly_check.py"
+      - "weekly_delivery.py"
       - "audit_pdf_integrity.py"
       - "audit_extraction_pilot.py"
       - "audit_workflow_security.py"
@@ -94,8 +100,6 @@ jobs:
           cache-dependency-path: requirements.txt
       - name: Install scraping dependencies
         run: python -m pip install -r requirements.txt
-      - name: Run opportunity quality observability tests
-        run: python -m unittest discover -s tests -p 'test_opportunity_quality_observability.py' -v
       - name: Run source quality tests
         run: python -m unittest discover -s tests -v
       - name: Audit GitHub Actions security

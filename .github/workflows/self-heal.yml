@@ -25,7 +25,7 @@ jobs:
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         with:
           script: |
-            const WINDOW_HOURS = 2;
+            const WINDOW_HOURS = 12;
             const MAX_ATTEMPTS = 2; // original run + one retry
             const MAX_RERUNS_PER_SWEEP = 2;
 
@@ -34,6 +34,7 @@ jobs:
             // Test suites and deterministic validation steps are intentionally
             // absent: rerunning them only creates more noise.
             const RETRYABLE_STEPS = {
+              "System health check": new Set(["Install project dependencies"]),
               "Italy-wide vocal discovery": new Set([
                 "Refresh the AIAM member directory",
                 "Discover official websites from AIAM member profiles",
@@ -82,24 +83,26 @@ jobs:
             };
 
             const since = new Date(Date.now() - WINDOW_HOURS * 60 * 60 * 1000).toISOString();
-            const { data } = await github.rest.actions.listWorkflowRunsForRepo({
+            const runs = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
               owner: context.repo.owner,
               repo: context.repo.repo,
+              branch: "main",
               created: `>=${since}`,
               per_page: 100,
             });
 
-            // Inspect only the latest completed run for each workflow. A later
+            if (runs.length >= 1000) throw Error("Incomplete workflow history; no retries");
+            // Inspect only the latest non-skipped run for each workflow. A later
             // success means the workflow has already recovered.
             const latestByWorkflow = new Map();
-            for (const run of (data.workflow_runs || [])
-              .filter(item => item.status === "completed" && item.head_branch === "main" && item.event !== "pull_request")
+            for (const run of runs
+              .filter(item => item.head_branch === "main" && item.conclusion !== "skipped" && ["schedule", "workflow_dispatch", "push"].includes(item.event))
               .sort((a, b) => new Date(a.created_at) - new Date(b.created_at))) {
               latestByWorkflow.set(run.workflow_id, run);
             }
 
             const candidates = [...latestByWorkflow.values()].filter(run =>
-              run.conclusion === "failure" &&
+              run.status === "completed" && run.conclusion === "failure" &&
               run.event === "schedule" &&
               run.head_branch === "main" &&
               RETRYABLE_STEPS[run.name] &&
@@ -107,33 +110,41 @@ jobs:
             );
 
             const lines = [];
-            let rerun = 0;
+            let rerun = 0, requests = 0;
             for (const run of candidates) {
-              if (rerun >= MAX_RERUNS_PER_SWEEP) {
+              if (requests >= MAX_RERUNS_PER_SWEEP) {
                 lines.push(`- skipped **${run.name}** #${run.run_number}: sweep limit reached`);
                 continue;
               }
 
-              const { data: jobs } = await github.rest.actions.listJobsForWorkflowRun({
+              const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
                 owner: context.repo.owner,
                 repo: context.repo.repo,
                 run_id: run.id,
                 per_page: 100,
               });
-              const failedSteps = (jobs.jobs || [])
-                .filter(job => job.conclusion === "failure")
+              if (!jobs.length || jobs.length >= 1000) {
+                core.setFailed("Incomplete job list; skipped retry");
+                continue;
+              }
+              const failures = jobs.filter(job => job.conclusion === "failure");
+              const failedSteps = failures
                 .flatMap(job => (job.steps || [])
                   .filter(step => step.conclusion === "failure")
                   .map(step => step.name));
 
               const allowed = RETRYABLE_STEPS[run.name];
-              const eligible = failedSteps.length > 0 && failedSteps.every(name => allowed.has(name));
+              const eligible = failures.length > 0 && jobs.every(job =>
+                ["success","skipped","failure"].includes(job.conclusion)) &&
+                failures.every(job => (job.steps || []).some(step => step.conclusion === "failure")) &&
+                failedSteps.every(name => allowed.has(name));
               if (!eligible) {
                 lines.push(`- no retry for **${run.name}** #${run.run_number}: failed step is a test, validation, or non-retryable operation (${failedSteps.join(", ") || "no step detail"})`);
                 continue;
               }
 
               try {
+                requests++;
                 await github.rest.actions.reRunWorkflowFailedJobs({
                   owner: context.repo.owner,
                   repo: context.repo.repo,
@@ -142,6 +153,7 @@ jobs:
                 rerun += 1;
                 lines.push(`- retried **${run.name}** #${run.run_number} once after eligible transient step failure`);
               } catch (error) {
+                core.setFailed("Retry request failed; inspect run status before further action.");
                 lines.push(`- retry request failed for **${run.name}** #${run.run_number}: ${String(error.message || error).slice(0, 120)}`);
               }
             }
