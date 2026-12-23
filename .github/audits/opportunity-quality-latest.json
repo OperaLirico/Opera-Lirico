@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T08:55:46+01:00",
+  "generated_at": "2026-12-23T09:07:37+01:00",
   "source_file": "data/opportunities.json",
   "total_records": 29,
   "published_records_in_file": 13,
@@ -13,7 +13,7 @@
       "source_url_missing": false,
       "application_url_missing": false,
       "official_pdf_missing": false,
-      "verification_timestamp": "2026-12-14T20:06:56+01:00"
+      "verification_timestamp": "2026-12-23T09:01:00+01:00"
     },
     {
       "id": "carlofelice-choir-mezzosoprani-2027",
@@ -22,7 +22,7 @@
       "source_url_missing": false,
       "application_url_missing": false,
       "official_pdf_missing": false,
-      "verification_timestamp": "2026-12-15T22:32:57+01:00"
+      "verification_timestamp": "2026-12-23T09:01:00+01:00"
     },
     {
       "id": "carlofelice-choir-soprani-contralti-2027",
@@ -31,7 +31,7 @@
       "source_url_missing": false,
       "application_url_missing": false,
       "official_pdf_missing": false,
-      "verification_timestamp": "2026-12-15T22:32:57+01:00"
+      "verification_timestamp": "2026-12-23T09:01:00+01:00"
     }
   ],
   "expired_but_still_published_in_file": [],
@@ -44,7 +44,7 @@
       "source_url_missing": false,
       "application_url_missing": false,
       "official_pdf_missing": true,
-      "verification_timestamp": "2026-12-14T20:06:56+01:00"
+      "verification_timestamp": "2026-12-23T09:01:00+01:00"
     },
     {
       "id": "music-fest-perugia-opera-gala-2027",
@@ -53,7 +53,7 @@
       "source_url_missing": false,
       "application_url_missing": false,
       "official_pdf_missing": true,
-      "verification_timestamp": "2026-12-14T20:57:32+01:00"
+      "verification_timestamp": "2026-12-23T09:01:00+01:00"
     },
     {
       "id": "operastudio-molise-falstaff-2027",
@@ -62,7 +62,7 @@
       "source_url_missing": false,
       "application_url_missing": false,
       "official_pdf_missing": true,
-      "verification_timestamp": "2026-12-17T12:37:56+01:00"
+      "verification_timestamp": "2026-12-23T09:01:00+01:00"
     },
     {
       "id": "auto-official-opportunity-fc97a824ad718ffc",
@@ -71,7 +71,7 @@
       "source_url_missing": false,
       "application_url_missing": false,
       "official_pdf_missing": true,
-      "verification_timestamp": "2026-12-22T09:33:37+01:00"
+      "verification_timestamp": "2026-12-23T09:01:00+01:00"
     }
   ],
   "published_missing_both_application_and_pdf": [],
@@ -128,15 +128,6 @@
   ],
   "stale_verification_over_7_days": [
     {
-      "id": "agora-lyric-world-competition-2027",
-      "title": "Agorà Lyric World International Competition 2027",
-      "deadline": "2027-01-31",
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": false,
-      "verification_timestamp": "2026-12-15T22:03:00+01:00"
-    },
-    {
       "id": "gaetano-zinetti-opera-singing-competition-2027",
       "title": "Concorso Internazionale per Cantanti Lirici — 31ª edizione",
       "deadline": "2027-03-22",
@@ -146,72 +137,9 @@
       "verification_timestamp": "2026-12-14T20:06:56+01:00"
     },
     {
-      "id": "umberto-borso-international-opera-singing-prize-2027",
-      "title": "Concorso internazionale di canto lirico Umberto Borsò — 4ª edizione",
-      "deadline": "2027-01-09",
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": false,
-      "verification_timestamp": "2026-12-14T20:06:56+01:00"
-    },
-    {
-      "id": "amigdala-xvi-opera-singing-online-2027",
-      "title": "XVI Amigdala International Music Competition — Opera Singing Online 2027",
-      "deadline": "2027-03-18",
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": true,
-      "verification_timestamp": "2026-12-14T20:06:56+01:00"
-    },
-    {
       "id": "spoleto-libere-audizioni-2027",
       "title": "Libere audizioni — Teatro Lirico Sperimentale di Spoleto 2027",
       "deadline": "2027-02-01",
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": false,
-      "verification_timestamp": "2026-12-15T21:52:01+01:00"
-    },
-    {
-      "id": "carlofelice-choir-mezzosoprani-2027",
-      "title": "Audizione per Artisti del Coro — Mezzosoprani 2027",
-      "deadline": "2027-01-19T23:59:00+01:00",
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": false,
-      "verification_timestamp": "2026-12-15T22:32:57+01:00"
-    },
-    {
-      "id": "carlofelice-choir-tenors-2027",
-      "title": "Audizione per Artisti del Coro — Tenori 2027",
-      "deadline": "2027-01-28T23:59:00+01:00",
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": false,
-      "verification_timestamp": "2026-12-15T22:32:57+01:00"
-    },
-    {
-      "id": "carlofelice-choir-soprani-contralti-2027",
-      "title": "Audizione e concorso Internazionale per Artisti del Coro — Contralti e Soprani 2027",
-      "deadline": "2027-01-14T23:59:00+01:00",
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": false,
-      "verification_timestamp": "2026-12-15T22:32:57+01:00"
-    },
-    {
-      "id": "music-fest-perugia-opera-gala-2027",
-      "title": "Music Fest Perugia 2027 — Opera Gala Concerts",
-      "deadline": "2027-05-30",
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": true,
-      "verification_timestamp": "2026-12-14T20:57:32+01:00"
-    },
-    {
-      "id": "seghizzi-24-canto-cameristico-2027",
-      "title": "24° Concorso Internazionale di Canto Cameristico Seghizzi",
-      "deadline": "2027-04-20",
       "source_url_missing": false,
       "application_url_missing": false,
       "official_pdf_missing": false,
