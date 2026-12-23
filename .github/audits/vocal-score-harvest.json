@@ -55,6 +55,41 @@
       "reason": "no single public file",
       "last": "2026-12-22",
       "retry": "2027-02-20"
+    },
+    "ia-b10011778": {
+      "reason": "no single public file",
+      "last": "2026-12-23",
+      "retry": "2027-02-21"
+    },
+    "ia-b10208604": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-23",
+      "retry": "2027-02-21"
+    },
+    "ia-b1020863": {
+      "reason": "no single public file",
+      "last": "2026-12-23",
+      "retry": "2027-02-21"
+    },
+    "ia-b10006746": {
+      "reason": "undated/recent edition",
+      "last": "2026-12-23",
+      "retry": "2027-02-21"
+    },
+    "ia-b10040407": {
+      "reason": "no single public file",
+      "last": "2026-12-23",
+      "retry": "2027-02-21"
+    },
+    "ia-31761041669672": {
+      "reason": "no single public file",
+      "last": "2026-12-23",
+      "retry": "2027-02-21"
+    },
+    "ia-cosifantutteoper00moza_0": {
+      "reason": "no single public file",
+      "last": "2026-12-23",
+      "retry": "2027-02-21"
     }
   },
   "offsets": {
@@ -63,17 +98,19 @@
     "aria": 0,
     "song": 0
   },
-  "mutopia_start": 60,
+  "mutopia_start": 80,
   "held": {},
   "sources_failed": {},
   "library_rows": 8958,
   "added": [
-    "mutopia-435",
-    "mutopia-439",
-    "mutopia-440",
-    "mutopia-432",
-    "mutopia-580",
-    "mutopia-583"
+    "mutopia-1795",
+    "mutopia-1829",
+    "mutopia-1830",
+    "mutopia-1831",
+    "mutopia-368",
+    "ia-b1020863x",
+    "ia-b10013131",
+    "ia-31761034853705"
   ],
   "archive": {
     "total": 456,
@@ -96,6 +133,6 @@
     "review": {},
     "unresolved": 444
   },
-  "archive_start": 20,
-  "run": "2026-12-22"
+  "archive_start": 40,
+  "run": "2026-12-23"
 }
