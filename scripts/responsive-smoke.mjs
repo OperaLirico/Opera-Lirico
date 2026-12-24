@@ -200,6 +200,46 @@ for (const path of pages) {
   }
 }
 
+// Simulate the OS-reserved pixels that a normal desktop viewport cannot reproduce.
+const phone = await browser.newPage({
+  viewport:{width:390,height:844}, isMobile:true, hasTouch:true, serviceWorkers:"block"
+});
+phone.setDefaultTimeout(7000);
+try {
+  const session = await phone.context().newCDPSession(phone);
+  await phone.goto(base+"/index.html");
+  await phone.evaluate(()=>document.fonts.ready);
+  const mast = phone.locator(".mast");
+  const normal = await mast.boundingBox();
+  for (const [width,height,top,side,bottom] of [[390,844,59,0,34],[740,320,0,47,21],[390,844,0,0,0]]) {
+    await phone.setViewportSize({width,height});
+    await session.send("Emulation.setSafeAreaInsetsOverride",{insets:{top,left:side,right:side,bottom}});
+    await phone.evaluate(()=>window.scrollTo(0,320));
+    const row = await mast.boundingBox();
+    if (row.y !== normal.y+top || row.height !== normal.height) failures.push("Incorrect sticky header inset at "+width+" / "+top);
+    for (const selector of [".wordmark",".plan-nav",".menu-switch"]) {
+      const box = await mast.locator(selector).boundingBox();
+      if (box.y<top || box.x<side || box.x+box.width>width-side || box.height<44) {
+        failures.push(selector+" touches an unsafe area or is too small at "+width+" / "+top);
+      }
+    }
+    await phone.locator(".menu-switch").tap();
+    const menu = phone.locator("#primaryNav");
+    await menu.waitFor({state:"visible"});
+    const panel = await menu.boundingBox();
+    if (panel.y<row.y+row.height || panel.y+panel.height>height-bottom) failures.push("Menu outside safe area at "+width);
+    await phone.locator(".menu-switch").tap();
+    await phone.locator(".plan-nav").tap();
+    await phone.locator("#planner").waitFor({state:"visible"});
+    await phone.locator(".wordmark").tap();
+    await phone.locator("#front").waitFor({state:"visible"});
+  }
+} catch (error) {
+  failures.push("Home screen navigation: "+error.message);
+} finally {
+  await phone.close();
+}
+
 // Reader checks use the same local server as the catalogue. Test the public and review views separately.
 for (const viewport of viewports) {
   const page = await browser.newPage({viewport,serviceWorkers:"block"});

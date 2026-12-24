@@ -3,6 +3,11 @@
 @font-face{font-family:OperaSC;src:url(operalab-sc.woff2) format("woff2");font-style:normal;font-weight:600 800;font-display:swap}
 :root{
  color-scheme:light;
+ /* Keep the sticky header's background behind the status bar, but its controls below it. */
+ --ol-safe-top:env(safe-area-inset-top,0px);
+ --ol-safe-left:env(safe-area-inset-left,0px);
+ --ol-safe-right:env(safe-area-inset-right,0px);
+ --ol-nav-space:calc(82px + var(--ol-safe-top));
  --ol-ink:#251d1b;--ol-muted:#635b56;--ol-paper:#fbf9f4;--ol-surface:#fffefa;
  --ol-line:#dad4ca;--ol-brand:#732038;--ol-brand-strong:#501126;--ol-accent:#832738;
  --ol-radius:5px;--ol-shadow:none;--measure:min(86%,1240px);
@@ -12,7 +17,7 @@
  --serif:Georgia,"Times New Roman",OperaSC,"Songti SC","STSong","Noto Serif CJK SC",serif;
  --sans:RedditSans,"Helvetica Neue",Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
 }
-html{scroll-behavior:auto!important;scroll-padding-top:82px}
+html{scroll-behavior:auto!important;scroll-padding-top:var(--ol-nav-space)}
 html body{margin:0;color:var(--ol-ink);background:var(--ol-paper)!important;font-family:var(--sans);line-height:1.65}
 html body::before{display:none!important}
 html body [hidden]{display:none!important}
@@ -25,10 +30,11 @@ button:disabled{opacity:.55;cursor:default}
 html body :focus-visible{outline:2px solid #9c6039!important;outline-offset:3px}
 html body [tabindex="-1"]:focus{outline:none!important}
 html body .skip-link{z-index:500;position:absolute;top:0;left:-100vw;background:var(--ol-brand);color:white;padding:10px 18px}
-html body .skip-link:focus{top:0;left:8px}
+html body .skip-link:focus{top:var(--ol-safe-top);left:calc(8px + var(--ol-safe-left))}
 html body header.topbar.nav{
  display:block!important;position:sticky!important;top:0!important;width:100%!important;max-width:none!important;
- margin:0!important;padding:0!important;border:0!important;border-bottom:1px solid var(--ol-line)!important;
+ box-sizing:border-box;margin:0!important;padding:var(--ol-safe-top) var(--ol-safe-right) 0 var(--ol-safe-left)!important;
+ border:0!important;border-bottom:1px solid var(--ol-line)!important;
  min-height:0!important;height:auto!important;z-index:200;background:var(--ol-paper)!important;box-shadow:none!important;
  transform:none!important;backdrop-filter:none!important
 }
@@ -78,12 +84,17 @@ html body footer.closing a:hover{text-decoration:underline}
  html body .mast{gap:14px}
 }
 @media(max-width:1000px){
- html{scroll-padding-top:70px}
+ :root{--ol-nav-space:calc(70px + var(--ol-safe-top))}
  html body .mast{min-height:66px;gap:14px}
- html body .mast .wordmark{font-size:1.77rem}
+ html body .mast .wordmark{min-height:44px;font-size:1.77rem}
  .mast .wordmark img{width:29px;height:31px;margin-right:8px}
  .mast .plan-nav{margin-left:auto}
- #primaryNav{display:none;position:absolute;inset:100% 0 auto;background:var(--ol-paper);padding:8px 4.5% 22px;box-shadow:0 12px 20px #21100b16;max-height:calc(100dvh - 70px);overflow:auto;border-bottom:1px solid var(--ol-line)}
+ #primaryNav{
+  display:none;position:absolute;inset:100% 0 auto;background:var(--ol-paper);
+  padding:8px max(4.5%,var(--ol-safe-right)) 22px max(4.5%,var(--ol-safe-left));
+  box-sizing:border-box;max-height:calc(100dvh - var(--ol-nav-space) - env(safe-area-inset-bottom,0px));overflow:auto;
+  box-shadow:0 12px 20px #21100b16;border-bottom:1px solid var(--ol-line)
+ }
  #primaryNav.visible{display:grid;grid-template-columns:repeat(2,1fr);gap:0 22px}
  #primaryNav a{border-top:1px solid var(--ol-line);font-size:1rem;min-height:51px}
  #primaryNav a::after{display:none}
