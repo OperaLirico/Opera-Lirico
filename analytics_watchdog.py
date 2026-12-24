@@ -15,6 +15,7 @@ import json
 import os
 import re
 from pathlib import Path
+from scripts.public_site import PUBLIC_BASE
 import sys
 import urllib.error
 import urllib.request
@@ -27,7 +28,7 @@ TOKEN = os.environ.get("CF_ANALYTICS_API_TOKEN", "")
 # The GraphQL siteTag is the Web Analytics site id, not the beacon token.
 SITE_TAG = os.environ.get("CF_WEB_ANALYTICS_SITE_TAG", "e6657aea01794d4295506abb40a09e99")
 
-PUBLIC_HOME = "https://operalirico.github.io/Opera-Lirico/"
+PUBLIC_HOME = PUBLIC_BASE
 BEACON = "https://static.cloudflareinsights.com/beacon.min.js"
 
 QUERY = (

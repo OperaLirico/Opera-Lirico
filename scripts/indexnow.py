@@ -7,10 +7,14 @@ import re
 import secrets
 import sys
 import time
+from urllib.parse import urlsplit
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
-BASE = "https://operalirico.github.io/Opera-Lirico/"
+if __package__:
+    from .public_site import PUBLIC_BASE as BASE, LEGACY_BASE
+else:
+    from public_site import PUBLIC_BASE as BASE, LEGACY_BASE
 ENDPOINT = "https://api.indexnow.org/indexnow"
 STATE = Path(".search-state")
 CACHE = STATE / "accepted"
@@ -56,7 +60,10 @@ def deliver(fetch=request, pause=time.sleep):
     current = load(STATE / "current.json")
     if "" not in current:
         raise ValueError("Missing production URL list")
-    previous = load(CACHE / "hashes.json")
+    # Do not reuse the previous host's acknowledgement on cutover or rollback.
+    receipt = CACHE / "accepted-base.txt"
+    last_base = receipt.read_text().strip() if receipt.exists() else LEGACY_BASE
+    previous = load(CACHE / "hashes.json") if last_base == BASE else {}
     urls = delta(previous, current)
     if not urls:
         return "No changed pages. No notification sent."
@@ -76,7 +83,7 @@ def deliver(fetch=request, pause=time.sleep):
         raise RuntimeError("Published snapshot or verification file not confirmed. No submission.")
     for start in range(0, len(urls), 10000):
         batch = urls[start:start+10000]
-        payload = dict(host="operalirico.github.io", key=key, keyLocation=location, urlList=batch)
+        payload = dict(host=urlsplit(BASE).hostname, key=key, keyLocation=location, urlList=batch)
         status, _ = fetch(ENDPOINT, json.dumps(payload).encode())
         if status not in (200, 202):
             raise RuntimeError("IndexNow submission not accepted")
@@ -89,6 +96,7 @@ def deliver(fetch=request, pause=time.sleep):
             else:
                 previous.pop(path, None)
         (CACHE / "hashes.json").write_text(json.dumps(previous))
+        receipt.write_text(BASE)
     return f"IndexNow notified of {len(urls)} changes. Not an indexing report."
 
 

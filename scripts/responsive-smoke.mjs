@@ -234,6 +234,27 @@ try {
     await phone.locator(".wordmark").tap();
     await phone.locator("#front").waitFor({state:"visible"});
   }
+  // Check that an actual downloaded file can restore progress in empty storage.
+  await phone.locator("[data-bookmark]:visible").first().tap();
+  await phone.locator(".plan-nav").tap();
+  const entry = phone.locator("#planner [data-entry]").first();
+  await entry.locator("[data-stage]").selectOption("准备中");
+  await entry.locator("[data-task]").first().check();
+  const downloading = phone.waitForEvent("download");
+  await phone.locator("#backupPlan").tap();
+  const file = await (await downloading).path();
+  await phone.evaluate(()=>localStorage.removeItem("operalab.applications.v1"));
+  await phone.reload();
+  await phone.locator("#planner").waitFor();
+  if (await entry.count()) failures.push("Expected an empty list before import");
+  await phone.locator("#planFile").setInputFiles(file);
+  await entry.waitFor();
+  if (await entry.locator("[data-stage]").inputValue()!=="准备中"
+      || !await entry.locator("[data-task]").first().isChecked()) failures.push("Application progress lost");
+  await entry.locator("[data-stage]").selectOption("已提交");
+  await phone.locator("#planFile").setInputFiles(file);
+  await phone.locator("#planFeedback").filter({hasText:"保留了本机进度"}).waitFor();
+  if (await entry.locator("[data-stage]").inputValue()!=="已提交") failures.push("Backup overwrote newer progress");
 } catch (error) {
   failures.push("Home screen navigation: "+error.message);
 } finally {

@@ -3,7 +3,10 @@ import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import edition from '../edition.js';
 
-export const base = 'https://operalirico.github.io/Opera-Lirico/';
+// The archived, rights-checked source records retain their original file URLs.
+export const sourceBase = 'https://operalirico.github.io/Opera-Lirico/';
+export const base = readFileSync(new URL('../public-base.txt', import.meta.url), 'utf8').trim();
+if (![sourceBase, 'https://operalab.art/'].includes(base)) throw Error('Unexpected public base URL');
 const { trusted, safeLink, day, auditionText } = edition.Opera;
 const feed = name => JSON.parse(readFileSync('data/'+name+'.json', 'utf8'));
 export const sections = {
@@ -62,7 +65,7 @@ export function music(i) {
   const s=i.score||{}, file=i.downloadUrl;
   const local = s.format==='pdf' && s.rights_status==='public_domain_verified' && s.rights_basis &&
     s.rights_checked_at && s.territories?.length && i.scorePages>0 && /^data\/scores\/[a-z0-9-]+\.pdf$/.test(file)
-    && s.file_url===base+file && existsSync(file);
+    && s.file_url===sourceBase+file && existsSync(file);
   const remote = s.format==='pdf' && s.rights_status==='link_only' &&
     /^https:\/\/(?:archive\.org\/download\/|www\.mutopiaproject\.org\/ftp\/).+\.pdf(?:#page=\d+)?$/.test(safeLink(s.file_url));
   if (!i.composer || !i.title || (i.scoreOnly && !local && (!remote || !i.editionId))) return null;

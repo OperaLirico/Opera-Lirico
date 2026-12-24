@@ -124,3 +124,19 @@ test('sessions use Rome dates and never infer course dates from a deadline or an
   const id=api.add({id:'trial',eventLabel:'试镜日期',event:'2027-02-01T23:30:00Z',eventEnd:'2027-02-02T10:00:00Z'});
   assert.equal(api.catalog.get(id).session,'试镜日期 2027年2月2日');
 });
+
+test('backups round-trip only progress and validate every item before import',()=>{
+  const {parseBackup,backupText}=require('../edition.js').Opera;
+  const item={title:'米兰 · 第 3 期',stage:'准备中',checks:[0,2]};
+  const entries=[['call:opera-1',item],['course:studio',item],['school:102',item]];
+  const json=backupText(new Map(entries));
+  assert.deepEqual([...parseBackup(json)],entries);
+  const pack=items=>JSON.stringify({...JSON.parse(json),items});
+  assert.deepEqual([...parseBackup(pack([['school:102',{...item,url:'https://example.net'}]]))],[entries[2]]);
+  for (const bad of [null,['call:x'],['call:opera-1',item],['javascript:x',item],['call:<x>',item],
+    ['call:x',{...item,stage:'missing'}],['school:x',{...item,checks:[0,4]}],
+    ['call:x',{...item,checks:[1,1]}],['course:x',{...item,checks:['1']}]
+  ]) assert.throws(()=>parseBackup(pack([...entries,bad])));
+  for (const bad of ['{','[]',json.replace('"version":1','"version":2'),json.replace('applications','other')])
+    assert.throws(()=>parseBackup(bad));
+});

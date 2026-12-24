@@ -73,6 +73,30 @@
         && typeof pair[1]?.title === 'string' && Array.isArray(pair[1].checks) && stages.includes(pair[1].stage)));
     } catch { memory = true; return new Map(); }
   }
+  // Treat imports as untrusted data. Only reconstruct local progress, never URLs or markup.
+  function planEntries(items) {
+    if (!Array.isArray(items) || items.length > 2000) throw Error('items');
+    const result = new Map();
+    for (const pair of items) {
+      if (!Array.isArray(pair) || pair.length !== 2) throw Error('entry');
+      const [id, info] = pair;
+      if (typeof id !== 'string' || !/^(?:call|course|school):[a-zA-Z0-9._-]{1,256}$/.test(id)
+        || result.has(id) || typeof info?.title !== 'string' || !info.title.trim()
+        || info.title.length > 1000 || !stages.includes(info.stage) || !Array.isArray(info.checks)
+        || info.checks.length > tasks.length || new Set(info.checks).size !== info.checks.length
+        || !info.checks.every(i=>Number.isInteger(i) && i>=0 && i<tasks.length)) throw Error('fields');
+      result.set(id, {title:info.title,stage:info.stage,checks:[...info.checks]});
+    }
+    return result;
+  }
+  function parseBackup(text) {
+    const file = JSON.parse(text);
+    if (file?.format !== 'operalab.applications' || file.version !== 1) throw Error('format');
+    return planEntries(file.items);
+  }
+  function backupText(list) {
+    return JSON.stringify({format:'operalab.applications',version:1,items:[...planEntries([...list])]});
+  }
   function importBookmarks() {
     if(memory || saved.size) return;
     try {
@@ -173,7 +197,7 @@
     return raw && Number.isFinite(+new Date(raw)) ? dateFormat.format(new Date(raw)) : '';
   }
   // The static publisher uses the same source, date and evidence checks as the browser.
-  if (typeof document === 'undefined') return {trusted, day, safeLink, auditionText};
+  if (typeof document === 'undefined') return {trusted, day, safeLink, auditionText, parseBackup, backupText};
   function showBoardUpdate(stamps) {
     const time=$('#boardUpdated');
     if(!time)return;
@@ -427,6 +451,7 @@
     if(!root) return;
     const filter = $('#planFilter').value;
     $('#exportPlan').disabled = !saved.size;
+    if ($('#backupPlan')) $('#backupPlan').disabled = !saved.size;
     const items = [...saved].filter(([,v])=>!filter||filter===v.stage).sort(([a],[b])=>order(catalog.get(a),catalog.get(b)));
     root.innerHTML = items.map(([id,item])=>{
       const r = catalog.get(id);
@@ -454,15 +479,61 @@
     }
     persist();
   });
+  const backupLimit = 2 * 1024 * 1024;
+  function downloadPlan(blob, suffix) {
+    const link=document.createElement('a');
+    link.download='OperaLab-'+day()+suffix;
+    link.href=URL.createObjectURL(blob);
+    link.click(); setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+  }
+  function feedback(message) {
+    $('#planFeedback').textContent=message;
+  }
+  $('#backupPlan')?.addEventListener('click',()=>{
+    try {
+      const file=new Blob([backupText(saved)],{type:'application/json'});
+      if(file.size>backupLimit) throw Error('size');
+      downloadPlan(file,'-清单备份.json');
+      feedback('请保存好这份 JSON 文件，换网址或设备时可用它恢复清单。');
+    } catch { feedback('暂时无法备份，请先导出文字版保存。'); }
+  });
+  $('#restorePlan')?.addEventListener('click',()=>$('#planFile').click());
+  $('#planFile')?.addEventListener('change',async e=>{
+    const file=e.target.files[0];
+    e.target.value='';
+    if(!file) return;
+    let incoming;
+    try {
+      if(file.size>backupLimit) throw Error('size');
+      incoming=parseBackup(await file.text());
+    } catch { return feedback('无法读取。请选择由“备份清单”保存的 JSON 文件，最大 2 MB。原清单未变。'); }
+    let merged, kept=0;
+    try {
+      if(memory) throw Error('storage');
+      // Reread after file selection so edits in another tab take precedence.
+      merged=planEntries(JSON.parse(localStorage.getItem(key) ?? '[]'));
+      for(const [id,item] of incoming) {
+        if(merged.has(id)) kept++;
+        else merged.set(id,item);
+      }
+      const text=JSON.stringify([...merged]);
+      if(merged.size>2000 || new Blob([text]).size+100>backupLimit) {
+        return feedback('合并后的清单太大。原清单未变，请保留备份文件。');
+      }
+      if(incoming.size>kept) localStorage.setItem(key,text);
+    } catch { return feedback('无法保存到本机，原清单未变。请检查浏览器存储设置和剩余空间。'); }
+    saved=merged;
+    $('#planFilter').value='';
+    sync();
+    renderPlans();
+    feedback('新增 '+(incoming.size-kept)+' 项。'+(kept?'已有的 '+kept+' 项保留了本机进度。':''));
+  });
   $('#exportPlan')?.addEventListener('click',()=>{
     const report = [...saved].map(([id,item])=>{
       const r = catalog.get(id);
       return [r?entryName(r):item.title,item.stage+' · '+statusOf(r),r?.url||'',...tasks.map((t,i)=>(item.checks.includes(i)?'[x] ':'[ ] ')+t)].join('\n');
     }).join('\n\n');
-    const link=document.createElement('a');
-    link.download='OperaLab-'+day()+'.txt';
-    link.href=URL.createObjectURL(new Blob(['OperaLab. 申请清单 · 意大利时间\n\n'+report],{type:'text/plain;charset=utf-8'}));
-    link.click(); setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+    downloadPlan(new Blob(['OperaLab. 申请清单 · 意大利时间\n\n'+report],{type:'text/plain;charset=utf-8'}),'.txt');
   });
   const menu=$('.menu-switch');
   function setMenu(on) {

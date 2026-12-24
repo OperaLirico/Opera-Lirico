@@ -46,11 +46,11 @@
   <link rel="preload" href="assets/teatro.webp" as="image">
   <title>OperaLab｜声乐学习、歌剧试镜、乐谱与意大利音乐考学平台</title>
 
-  <link rel="stylesheet" href="assets/opportunity-discovery.css?v=edition2">
+  <link rel="stylesheet" href="assets/opportunity-discovery.css?v=edition3">
 
 
 <link rel="stylesheet" href="assets/site-system.css?v=edition3">
-<script src="edition.js?v=7" defer></script>
+<script src="edition.js?v=8" defer></script>
 </head>
 <body class="taste-home">
   <header class="topbar nav">
@@ -153,11 +153,17 @@
 <section class="shell wrap section panel" id="planner" hidden>
   <button class="panel-back" type="button" data-back="tiles">返回首页</button>
   <div class="section-head"><div><div class="eyebrow" lang="it">Le mie candidature</div><h2>申请清单</h2>
-    <p>清单保存在这个浏览器里。换设备或清除浏览器数据前，记得先导出。</p>
+    <p>清单只存在当前浏览器里。换网址或设备前，请先备份清单，再到新页面导入。</p>
   </div></div>
   <div class="plan-bar"><label>申请进度<select id="planFilter"><option value="">全部项目</option><option>已收藏</option><option>准备中</option><option>已提交</option><option>已结束</option></select></label>
-    <button type="button" class="plain" id="exportPlan">导出清单</button>
+    <div class="plan-files">
+      <button type="button" class="plain" id="backupPlan">备份清单</button>
+      <button type="button" class="plain" id="restorePlan">导入备份</button>
+      <button type="button" class="plain" id="exportPlan">导出文字版</button>
+      <input id="planFile" type="file" accept=".json,application/json" hidden aria-label="选择清单备份">
+    </div>
   </div>
+  <p class="quiet" id="planFeedback" role="status">导入只补充缺少的项目，已有进度会保留。</p>
   <div id="planList"></div>
 </section>
 <section class="shell wrap section panel" id="open-calls" hidden>

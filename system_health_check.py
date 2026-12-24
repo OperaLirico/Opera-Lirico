@@ -5,13 +5,14 @@ import json
 import sys
 import time
 from pathlib import Path
+from scripts.public_site import PUBLIC_BASE
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
-BASE_URL = "https://operalirico.github.io/Opera-Lirico"
+BASE_URL = PUBLIC_BASE.rstrip("/")
 OPS_URL = "https://opera-lirico-ops.wl19971007.workers.dev"
 JSON_FILES = (
     "data/masterclasses.json",
