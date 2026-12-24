@@ -11,19 +11,21 @@ function run(overrides={}){
     created_at:new Date(Date.now()-4*3600000).toISOString(),...overrides};
 }
 const fail=name=>({conclusion:'failure',steps:[{name,conclusion:'failure'}]});
-async function simulate(fn,runs,jobs=[fail('Install scraping dependencies')]){
-  const requests=[],notes=[],failures=[];
+async function simulate(fn,runs,jobs=[fail('Install scraping dependencies')],fresh=runs,preview=false){
+  const requests=[],notes=[],failures=[],summaries=[];
   const actions={listWorkflowRunsForRepo:'runs',listJobsForWorkflowRun:'jobs',
+    listWorkflowRuns:async ({workflow_id})=>({data:{workflow_runs:fresh.filter(r=>r.workflow_id===workflow_id)
+        .sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at))}}),
     reRunWorkflowFailedJobs:async r=>requests.push(r.run_id),
     listJobsForWorkflowRunDetail:async()=>({data:{jobs}})};
   const issues={listForRepo:async()=>({data:[]}),create:async x=>{notes.push(x.body);return {data:{number:1}}}};
-  const core={info(){},setFailed(x){failures.push(x)},summary:{addRaw(){return this},write(){}}};
+  const core={info(){},setFailed(x){failures.push(x)},summary:{addRaw(text){summaries.push(text);return this},write(){}}};
   if(fn===alert)actions.listJobsForWorkflowRun=actions.listJobsForWorkflowRunDetail;
   await fn({rest:{actions,issues},paginate:async (api,args)=>{
     if(api==='runs') assert.equal(args.branch,'main');
     return api==='runs'?runs:jobs;
-  }},{repo:{owner:'owner',repo:'repo'}},core);
-  return {requests,notes,failures};
+  }},{repo:{owner:'owner',repo:'repo'},eventName:preview?'workflow_dispatch':'schedule',payload:{inputs:{preview:String(preview)}}},core);
+  return {requests,notes,failures,summaries};
 }
 test('delayed sweep still catches a transient failure after a skipped run',async()=>{
   const skipped=run({created_at:new Date().toISOString(),conclusion:'skipped'});
@@ -63,4 +65,23 @@ test('a missed Monday cannot be covered by manual previews',async()=>{
     const {notes}=await simulate(alert,[run({name,conclusion:"success",event:"workflow_dispatch"})]);
     assert.match(notes[0],/No recent scheduled success: Weekly verified newsletter/);
   } finally { Date.now=saved; }
+});
+test('a concurrent recovery, missing attempt or newer run invalidates the retry',async()=>{
+  for (const fresh of [[],[run({run_attempt:2})],[run({id:11})],[run({status:'queued'})],
+    [run({conclusion:'success'})],[run({event:'push'})]]) {
+    const result=await simulate(heal,[run()],undefined,fresh);
+    assert.deepEqual(result.requests,[]);
+    assert.match(result.summaries[0],/unconfirmed/);
+  }
+  assert.deepEqual((await simulate(heal,[run({run_attempt:undefined})])).requests,[]);
+});
+test('preview never reruns a job and later sweeps report second attempt outcomes',async()=>{
+  const preview=await simulate(heal,[run()],undefined,undefined,true);
+  assert.deepEqual(preview.requests,[]);
+  assert.match(preview.summaries[0],/eligible in preview/);
+  for(const conclusion of ['success','failure']){
+    const outcome=await simulate(heal,[run({run_attempt:2,conclusion})]);
+    assert.deepEqual(outcome.requests,[]);
+    assert.ok(outcome.summaries[0].includes('attempt 2: '+conclusion));
+  }
 });
