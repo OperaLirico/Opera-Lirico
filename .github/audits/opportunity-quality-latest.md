@@ -1,6 +1,6 @@
 # Daily opportunity data quality
 
-- Generated: 2026-12-24T15:02:55+01:00 (Europe/Rome)
+- Generated: 2026-12-24T17:38:55+01:00 (Europe/Rome)
 - Records in file: 29
 - Published records in file: 13
 - Conflicting deadlines (excluded from open count): 1
@@ -25,6 +25,10 @@ This is a read-only quality report. It does not change, archive, or publish oppo
 ## Conflicting deadlines
 
 - Libere audizioni — Teatro Lirico Sperimentale di Spoleto 2027 — 2027-02-01
+
+## Evidence or link gaps (held)
+
+No issues.
 
 ## Deadlines within 7 days
 
