@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src data:">
+<title>OperaLab · 声乐谱校阅册</title>
+<style>
+:root{--ink:#271f1e;--ink-soft:#665b55;--brand:#741f39;--paper:#f8f5ef;--paper-2:#fffefa;--line:#d5cbc1}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"PingFang SC","Microsoft Yahei",sans-serif}
+main{width:min(980px,90vw);margin:24px auto 60px}
+header,.bar,.piece{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--brand);justify-content:space-between;color:var(--brand);padding-bottom:14px}
+header strong{font:700 25px Georgia}header span,small{font-size:.87rem;color:var(--ink-soft)}
+h1,h2,h3{font-family:Georgia,"Noto Serif CJK SC",serif;margin:0;line-height:1.35}
+h1{font-size:clamp(28px,4.3vw,46px);margin-top:32px}
+h2{font-size:21px}p{margin:8px 0 16px}
+.bar{margin:24px 0;background:var(--paper-2);border:1px solid var(--line);padding:16px}
+button,input,textarea,select{font:inherit}
+main button,.import,.review-form select{min-height:44px;background:white;border:1px solid var(--brand);border-radius:4px;padding:8px 15px;cursor:pointer;color:var(--brand)}
+.piece button,#save{color:white;background:var(--brand)}
+.piece{border-top:1px solid var(--line);padding:18px 0;justify-content:space-between}
+.piece div{flex:1;min-width:min(100%,210px)}.piece p{font-size:.9rem;margin:6px 0;color:var(--brand)}
+a{color:var(--brand);text-underline-offset:4px}
+#progress{margin-right:auto;font-size:1rem}
+#reply{color:var(--brand);overflow-wrap:anywhere}
+details{border-block:1px solid var(--line);padding:15px 0;margin-top:18px}
+summary{font-size:1.15rem;cursor:pointer;font-weight:bold}
+#dictionary article{padding:18px 0;border-top:1px solid var(--line)}
+#dictionary{margin-top:14px}
+.review-form{display:grid;gap:6px;margin:12px 0;max-width:100%}
+.review-form select,.review-form textarea{width:100%;min-width:0;color:var(--ink);background:white;min-height:44px;border:1px solid var(--line);border-radius:4px;padding:7px}
+.review-form textarea{resize:vertical}
+:focus-visible{outline:2px solid #963a50;outline-offset:3px}
+/* READER_CSS */
+</style>
+<main>
+<header><strong>OperaLab.</strong><span>内部校阅　 /　原谱与中文注释</span></header>
+<h1>声乐谱校阅册</h1>
+<p id="intro"></p>
+<p>打开乐谱，点击「定位原谱」比对标记。请分开检查页码、声部和译义。校阅意见只保存在本次页面中，离开前请导出。任何选择都不会批准发布。</p>
+<div class="bar"><strong id="progress"></strong><button id="save">导出意见</button><button id="restore">载入意见</button><input type="file" id="file" accept=".json" hidden></div>
+<p id="reply" role="status"></p>
+<section id="scores" aria-label="按版本校阅"></section>
+<details><summary id="vocabulary"></summary><div id="dictionary"></div></details>
+<p><small>仅供内部复核，原谱按所列地区与版本依据使用。页面无需联网，打开原始出处时需要网络。译注、词表及定位均为审阅稿。</small></p>
+</main>
+<script>
+"use strict";
+const {book,items,pages,revision}=/* REVIEW_DATA */;
+const $=id=>document.getElementById(id);
+function tag(name,text){const node=document.createElement(name);node.textContent=text;return node;}
+const choices=["待核对","与原谱相符","需更正","有疑问"];
+const valid=new Set(), notes=new Map(), controls=new Map(), progress=[];
+const keys=(e,kind,n)=>e.id+"/"+kind+"/"+n;
+for(const e of book.editions) for(const kind of ["terms","phrases"])
+  e[kind].forEach((_,n)=>valid.add(keys(e,kind,n)));
+const count=valid.size;
+for(const k of Object.keys(book.terms))valid.add("word/"+k);
+function refresh(){
+  $("progress").textContent="已记录 "+notes.size+" / "+valid.size+" 项";
+  for(const [e,node] of progress){
+    const done=[...notes.keys()].filter(k=>k.startsWith(e.id+"/")).length;
+    node.textContent=e.pages.length+" 页　"+e.terms.length+" 处术语　"+e.phrases.length+" 句歌词　已记录 "+done+" 项";
+  }
+}
+function form(block,key){
+  const area=tag("div","");area.className="review-form";
+  const select=tag("select","");select.setAttribute("aria-label","校阅意见");
+  for(const v of choices)select.add(new Option(v,v));
+  const msg=tag("textarea","");msg.rows=2;msg.maxLength=1200;msg.placeholder="修改建议、依据或疑点";msg.setAttribute("aria-label",msg.placeholder);
+  const old=notes.get(key);select.value=old?.choice||choices[0];msg.value=old?.note||"";
+  function change(){
+    if(select.value===choices[0]&&!msg.value.trim())notes.delete(key);
+    else notes.set(key,{choice:select.value,note:msg.value});
+    refresh();
+  }
+  select.onchange=msg.oninput=change;area.append(select,msg);block.append(area);
+  if(key.startsWith("word/"))controls.set(key,[select,msg]);
+}
+function cite(area,url,label){
+  const a=tag("a",label+" ↗");a.href=url;a.rel="noopener noreferrer";a.target="_blank";area.append(a);
+}
+$("intro").textContent=book.editions.length+" 个版本，共 "+count+" 条谱面注释。另有 "+Object.keys(book.terms).length+" 条术语释义可单独校阅。";
+for(const e of book.editions){
+  const row=tag("article","");row.className="piece";
+  const info=tag("div","");const meta=tag("small","");progress.push([e,meta]);
+  info.append(tag("h2",e.title),meta);
+  for(const q of e.questions||[])info.append(tag("p",q));
+  const button=tag("button","打开乐谱");button.setAttribute("aria-label","打开乐谱 "+e.title);
+  button.onclick=()=>window.openScoreStudy(items.find(i=>i.studyId===e.id));
+  row.append(info,button);$("scores").append(row);
+}
+$("vocabulary").textContent="术语释义与依据　"+Object.keys(book.terms).length+" 条";
+for(const [id,t] of Object.entries(book.terms)){
+  const a=tag("article","");
+  a.append(tag("h2",t.original+"　"+t.zh),tag("small",t.lang+" · "+t.category),
+    tag("p",t.explanation),tag("p","辨析　"+t.ambiguity));
+  cite(a,book.references[t.reference],"核对参考资料");form(a,"word/"+id);$("dictionary").append(a);
+}
+$("save").onclick=()=>{
+  const text=JSON.stringify({revision,entries:[...notes]},null,2);
+  const a=tag("a","");a.download="OperaLab-review-"+revision.slice(0,8)+".json";
+  a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+$("restore").onclick=()=>$("file").click();
+$("file").onchange=async()=>{
+  const f=$("file").files[0];$("file").value="";if(!f)return;
+  try{
+    if(f.size>1000000)throw Error();
+    const data=JSON.parse(await f.text());
+    if(data.revision!==revision||!Array.isArray(data.entries))throw Error();
+    const incoming=new Map();
+    for(const [key,value] of data.entries){
+      if(!valid.has(key)||incoming.has(key)||!choices.includes(value.choice)||
+         typeof value.note!=="string"||value.note.length>1200)throw Error();
+      const prior=notes.get(key);
+      if(prior&&(prior.choice!==value.choice||prior.note!==value.note)){
+        $("reply").textContent="本页已有不同意见，未覆盖。请先导出本次记录，再在空白副本中载入。";return;
+      }
+      incoming.set(key,{choice:value.choice,note:value.note});
+    }
+    for(const [key,value] of incoming){
+      notes.set(key,value);
+      if(controls.has(key)){const [s,t]=controls.get(key);s.value=value.choice;t.value=value.note;}
+    }
+    refresh();$("reply").textContent="已载入 "+incoming.size+" 条意见。";
+  }catch{$("reply").textContent="文件格式或版本不一致，未载入。";}
+};
+refresh();
+/* READER_JS */
+</script>
+</html>

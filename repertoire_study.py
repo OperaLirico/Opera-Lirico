@@ -191,14 +191,123 @@ def lyric_fragment(text):
     return "".join(c for c in text.casefold() if c.isalpha())
 
 
-def term_candidates(items, draft, previous, limit=30):
-    """Cache only review hints. Never create an edition or approve a translation here."""
-    # One-letter dynamics are often OCR garbage or lyrics. Prefer the longest
-    # complete phrase on a single line, e.g. 'cresc. poco a poco' before 'cresc.'.
-    vocabulary = {k: t["original"].split() for k, t in draft["terms"].items()
-                  if len(lyric_fragment(t["original"])) >= 3}
-    ordered = sorted(vocabulary.items(), key=lambda pair: -len(pair[1]))
-    version = hashlib.sha256(json.dumps(ordered, ensure_ascii=False).encode()).hexdigest()
+def long_terms(vocabulary, words, pages):
+    """The original longest-phrase matcher, kept as the control."""
+    matches = []
+    skip = 0
+    for i, (page, x, y, token) in enumerate(words):
+        if i < skip or page > pages or not (0 <= x < 1000 and 0 <= y < 1000):
+            continue
+        for term, tokens in vocabulary:
+            if token != tokens[0]:
+                continue
+            span = words[i:i+len(tokens)]
+            if ([w[3] for w in span] == tokens and
+                    all(p == page and abs(v-y) <= 6 and u >= x for p, u, v, _ in span)):
+                matches.append([term, page, x, y])
+                skip = i + len(tokens)
+                break
+    return matches
+
+
+def vocabulary(terms):
+    words = [(k, t["original"].split()) for k, t in terms.items()
+             if len(lyric_fragment(t["original"])) >= 3]
+    short = {t["original"]: k for k, t in terms.items()
+             if t["category"] == "力度" and re.fullmatch(r"[fpm]{1,2}", t["original"])}
+    return sorted(words, key=lambda pair: -len(pair[1])), short
+
+
+MUSIC_FONT = re.compile(r"(?:[A-Z]{6}\+)?(?:Emmentaler-\d+|feta-alphabet\d+)")
+
+
+def music_glyphs(path):
+    """Second extraction from the same PDF. Do not follow links or save images."""
+    # Scans often contain an invisible OCR font. Avoid decoding page images
+    # when the document cannot possibly contain any supported music glyphs.
+    fonts = subprocess.run(["pdffonts", str(ROOT / path)], capture_output=True,
+                           timeout=4, check=True).stdout.decode(errors="replace")
+    if not any(MUSIC_FONT.fullmatch(line.split()[0]) for line in fonts.splitlines() if line.strip()):
+        return []
+    result = subprocess.run(["pdftohtml", "-xml", "-i", "-stdout", str(ROOT / path)],
+                            capture_output=True, timeout=5, check=True)
+    # Poppler can emit non-XML control characters for music glyphs. Read only
+    # its numeric layout attributes, allowlisted font names and literal symbols.
+    doc = result.stdout.decode("utf-8")
+    fonts = {number for number, family in re.findall(
+        r'<fontspec id="(\d+)" [^>]*family="([^"]+)"', doc)
+        if MUSIC_FONT.fullmatch(family)}
+    glyphs = []
+    for block in doc.split("<page ")[1:]:
+        header = re.match(r'number="(\d+)" [^>]*height="(\d+)" width="(\d+)"', block)
+        require(header, "Unsupported music font geometry")
+        page, height, width = map(int, header.groups())
+        require(height and width, "Invalid PDF page geometry")
+        for y, x, font, token in re.findall(
+                r'<text top="(\d+)" left="(\d+)" [^>]*font="(\d+)">([fpm]{1,2})</text>', block):
+            if font in fonts:
+                glyphs.append((page, round(int(x)*1000/width), round(int(y)*1000/height), token))
+    return glyphs
+
+
+def dynamics(words, glyphs, short, pages):
+    """Keep the text anchor only when the music font independently locates it."""
+    hits, collisions = [], []
+    for p, x, y, token in words:
+        if token not in short or not (1 <= p <= pages and 0 <= x < 1000 and 0 <= y < 1000):
+            continue
+        # The two Poppler tools use different vertical font metrics.
+        if sum(q == p and t == token and abs(u-x) <= 2 and abs(v-y) <= 20
+               for q, u, v, t in glyphs) != 1:
+            continue
+        row = [short[token], p, x, y]
+        if sum(q == p and abs(u-x) <= 2 and abs(v-y) <= 2 for q, u, v, _ in words) != 1:
+            collisions.append(row)
+        else:
+            hits.append(row)
+    return hits, collisions
+
+
+def term_trial(draft):
+    """Compare on pinned reading editions. Only the internal hint cache can opt in."""
+    from research.paired import compare
+    ordered, short = vocabulary(draft["terms"])
+    samples, differences = [], []
+    for e in draft["editions"]:
+        split = "dev" if e["id"] in {"mutopia-1001", "mutopia-1037", "mutopia-2247"} else "acceptance"
+        require(digest(e["file"]) == e["sha256"], "Reference edition changed")
+        words = positions(e["file"])
+        pages = len(e["pages"])
+        control = long_terms(ordered, words, pages)
+        hints, collisions = dynamics(words, music_glyphs(e["file"]), short, pages)
+        old = set(map(tuple, control))
+        new = old | set(map(tuple, hints))
+        labels = {(m["term"], *m["at"]) for m in e["terms"]}
+        samples.append((e["sha256"], split, labels, old, new))
+        if new != labels or collisions:
+            differences.append(dict(edition=e["id"], extra=sorted(new-labels),
+                                    missed=sorted(labels-new), ambiguous=collisions))
+    result = compare(samples)
+    result.update(differences=differences, method="music-font-v1",
+                  reference=digest(".github/study/annotations.json"))
+    return result
+
+
+def evaluate_hints(items, draft, previous):
+    """Run the experiment before enabling the extra internal matcher. Fail closed."""
+    try:
+        trial = term_trial(draft)
+    except (OSError, ValueError, UnicodeError, subprocess.SubprocessError) as error:
+        trial = dict(decision="BLOCKED", reason=type(error).__name__)
+    hints = term_candidates(items, draft, previous, enable_short=trial["decision"] == "PASS")
+    return trial, hints
+
+
+def term_candidates(items, draft, previous, limit=30, *, enable_short=False):
+    """Never use an experimental method before its reference comparison passes."""
+    ordered, short = vocabulary(draft["terms"])
+    version = hashlib.sha256(json.dumps([ordered, short if enable_short else {}, "music-font-v1"],
+                                        ensure_ascii=False).encode()).hexdigest()
     cache = previous.get("termCandidates", {})
     old = cache.get("files", {}) if cache.get("vocabulary") == version else {}
     files = {}
@@ -211,7 +320,7 @@ def term_candidates(items, draft, previous, limit=30):
         record = {"sha256": sha}
         files[path] = record
         found = old.get(path, {})
-        if found.get("sha256") == sha and found.get("status") in ("suggested", "no_match", "no_text"):
+        if not found.get("fallback") and found.get("sha256") == sha and found.get("status") in ("suggested", "no_match", "no_text"):
             files[path] = found
             continue
         if limit <= 0 or time.monotonic() >= deadline:
@@ -223,20 +332,17 @@ def term_candidates(items, draft, previous, limit=30):
         except (OSError, ValueError, subprocess.SubprocessError) as error:
             record.update(status="error", reason=type(error).__name__)
             continue
-        matches = []
-        skip = 0
-        for i, (page, x, y, token) in enumerate(words):
-            if i < skip or page > item["scorePages"] or not (0 <= x < 1000 and 0 <= y < 1000):
-                continue
-            for term, tokens in ordered:
-                if token != tokens[0]:
-                    continue
-                span = words[i:i+len(tokens)]
-                if ([w[3] for w in span] == tokens and
-                        all(p == page and abs(v-y) <= 6 and u >= x for p, u, v, _ in span)):
-                    matches.append([term, page, x, y])
-                    skip = i + len(tokens)
-                    break
+        matches = long_terms(ordered, words, item["scorePages"])
+        if enable_short and any(token in short for _, _, _, token in words):
+            try:
+                extra, collisions = dynamics(words, music_glyphs(path), short, item["scorePages"])
+                if extra:
+                    record.update(dynamics=len(extra), dynamicsSample=extra[:3])
+                if collisions:
+                    record.update(ambiguous=len(collisions))
+                matches.extend(extra)
+            except (OSError, ValueError, subprocess.SubprocessError) as error:
+                record.update(fallback=type(error).__name__)
         if matches:
             record.update(status="suggested", count=len(matches), sample=matches[:3])
         else:
@@ -359,22 +465,68 @@ def daily_state(items, public, draft, editions, previous):
                 needsStudy=[t["title"] for t in items if t.get("downloadUrl") and not t.get("studyId")])
 
 
+def export_review(target, index, items):
+    """Reuse the site reader in an offline workbook. It cannot change review decisions."""
+    import base64
+    import copy
+
+    require(not target.resolve().is_relative_to(ROOT.resolve()), "Write private workbooks outside the checkout")
+    book = copy.deepcopy(index)
+    for e in book["editions"]:
+        e.pop("review", None)
+        if e["file"] in index.get("editionQuestions", {}):
+            e.setdefault("questions", []).append(index["editionQuestions"][e["file"]]["question"])
+    rows = [{k: item[k] for k in ("studyId", "title", "scoreSha256", "scorePages", "downloadUrl", "score")}
+            for item in items if item.get("studyId")]
+    pages = {p["image"]: base64.b64encode((ROOT/p["image"]).read_bytes()).decode("ascii")
+             for e in book["editions"] for p in e["pages"]}
+    revision = digest(".github/study/annotations.json")
+    payload = json.dumps(dict(book=book, items=rows, pages=pages, revision=revision),
+                         ensure_ascii=False).replace("<", r"\u003c")
+    html = (ROOT / "research/score-review.html").read_text(encoding="utf-8")
+    css = (ROOT / "taste-home.css").read_text(encoding="utf-8").split(
+        "/* The score and the notes never share the same drawing surface. */", 1)[1]
+    reader = (ROOT / "score-study.js").read_text(encoding="utf-8")
+    # Only this local copy uses the embedded index. The remote reader is unchanged.
+    reader = reader[:reader.index("  const preview")] + "  const preview = true;\n" + reader[reader.index("  const make"):]
+    reader = reader[:reader.index("  async function get")] + """
+  async function get(path) {
+    if (path === ".github/study/annotations.json") return {json:async()=>book};
+    if (!Object.hasOwn(pages,path)) throw Error("Outside workbook");
+    return {blob:async()=>new Blob([Uint8Array.from(atob(pages[path]),c=>c.charCodeAt(0))],{type:"image/png"})};
+  }
+""" + reader[reader.index("  window.openScoreStudy"):]
+    for anchor, hook in [('termNotes.append(block);', 'form(block,keys(e,"terms",e.terms.indexOf(mark)));'),
+                         ('notes.append(block);', 'form(block,keys(e,"phrases",e.phrases.indexOf(row)));')]:
+        require(reader.count(anchor) == 1, "Reader layout changed. Recheck review controls.")
+        reader = reader.replace(anchor, hook + anchor)
+    html = html.replace("/* READER_CSS */", css).replace("/* READER_JS */", reader)
+    with target.open("x", encoding="utf-8") as file:
+        file.write(html.replace("/* REVIEW_DATA */", payload))
+
+
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument("--review-html", type=Path, help="create an offline worksheet outside this repository")
+    parser.add_argument("--experiment", action="store_true", help="compare internal hints offline without writing")
     parser.add_argument("--daily", action="store_true", help="attach metrics to the existing harvest, once per run")
     parser.add_argument("--positions", action="store_true", help="require Poppler pdftotext")
     parser.add_argument("--export", action="store_true", help="regenerate the public, reviewed subset")
     parser.add_argument("--links", action="store_true", help="check study sources online")
     args = parser.parse_args()
+    if (args.experiment or args.review_html) and (args.daily or args.links or args.export):
+        parser.error("Run the experiment or review pack separately from daily collection, links and public export")
     items = load("data/repertoire.json")["items"]
     index = load(".github/study/annotations.json")
     verify(items, index)
-    anchors = check_positions(index) if args.export or args.positions or shutil.which("pdftotext") else None
+    anchors = check_positions(index) if args.export or args.positions or args.review_html or shutil.which("pdftotext") else None
     public = release(index)
     if args.export:
         (ROOT / "data/study/index.json").write_text(json.dumps(public, ensure_ascii=False, indent=2)+"\n",
                                                    encoding="utf-8")
     require(public == load("data/study/index.json"), "Regenerate and review public index with --export")
+    if args.review_html:
+        export_review(args.review_html, index, items)
     audit = load(AUDIT)
     previous = audit.get("study", {})
     report = daily_state(items, public, index, load("data/vocal_scores.json")["items"], previous)
@@ -391,10 +543,21 @@ def main():
             require(not unavailable, "Review source mismatch")
         if unavailable:
             print(f"::warning::{unavailable} study source(s) need review")
+    if args.daily or args.experiment:
+        start = time.monotonic()
+        trial, hints = evaluate_hints(items, index, previous)
+        report.update(termTrial=trial, termCandidates=hints)
+        if args.experiment:
+            report["elapsedSeconds"] = round(time.monotonic() - start, 3)
+        else:
+            print("Term experiment", trial["decision"], "elapsed seconds", round(time.monotonic() - start, 3))
+            if trial["decision"] != "PASS":
+                print("::warning::Using only the previous long-term matcher")
+            if any(row.get("fallback") for row in hints["files"].values()):
+                print("::warning::Some editions reverted to text matching and will retry")
     if args.daily:
         from collect_vocal_scores import save
         require(audit["run"] == datetime.now(timezone.utc).date().isoformat(), "Stale harvest")
-        report["termCandidates"] = term_candidates(items, index, previous)
         report["editionQuestions"] = sorted(index.get("editionQuestions", {}))
         statuses = [v["status"] for v in report["termCandidates"]["files"].values()]
         if "error" in statuses:
@@ -409,6 +572,10 @@ def main():
                 for key, label in (("pdfWorks", "本站 PDF"), ("terms", "中文术语"), ("lyrics", "中文歌词")):
                     n, total = report["curatedCoverage"][key]
                     print(f"- {label}　{n}/{total}", file=out)
+                print("- 力度记号定位对照（仅审阅提示）", trial["decision"], file=out)
+                for split, counts in trial.get("splits", {}).items():
+                    print(f"  - {split}　{counts['baseline']} → {counts['candidate']} / {counts['labels']}，"
+                          f"未收录位置 {counts['extra']}，退化 {counts['lost']}", file=out)
                 print(f"- 待复核版本　{len(report['holds'])}，来源异常　{unavailable}", file=out)
                 print(f"- 馆藏与本站重合　{len(report['localAndLibrary'])}，仅馆藏　{report['libraryOnly']}", file=out)
                 print(f"- 有术语候选　{statuses.count('suggested')}，无文字　{statuses.count('no_text')}，"

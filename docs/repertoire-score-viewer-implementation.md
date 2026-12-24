@@ -1,5 +1,16 @@
 # OperaLab 每日曲库增长与智能中文乐谱建设规范
 
+## V1.3 · 2026-12-24 · 内部校阅
+
+仍通过原有日更处理。6 个读谱版，10 页，39 处术语和 46 个乐句均为草稿。词表从 13 增至 32 条。新增词义参考 [Musicca](https://www.musicca.com/musical-terms)、[Vanderbilt 音乐术语表](https://cdn-dev.vanderbilt.edu/t2-my-dev/wp-content/uploads/sites/290/2012/11/MusicalTerms-Italian.pdf) 和 [Aural Room](https://auralroom.com/abrsm-theory/grade-5/musical-terms)，释义与应用说明须经专业复核。公开索引仍不收录这 6 版的译注。
+
+1. 运行 `python repertoire_study.py --experiment`。使用本地已核对的文件与 Poppler，既不联网也不改数据。参考对照独立于正式内容审批。开发组与另一组都要有收益，且无原有位置退化、无未解释的新增位置才可用于内部提示。首次发现疑点先看对应版本，保留首轮结果，勿以修改答案消除失败。
+2. 运行 `python repertoire_study.py --review-html ../OperaLab-review.html`，输出到仓库外新文件。使用原读谱组件，在独立学习面板对照原文、译文与页码。点击「定位原谱」或「接续」。第 435 号作品第 1 页左上角的 p 与 Andante 共享文字坐标，未自动标记。请分开关注演唱与钢琴力度。
+3. 每次离开页面前导出 JSON。另一次校阅可载入同版记录，文件摘要不符或已有不同意见时拒绝覆盖。意见文件不提供自动审批，独立审核者仍需复核版本、权利、语义、坐标与引用依据。记录真实审核者和证据并绑定 `review_hash`，再依原流程导出与核验。不要把校阅册或反馈放入站点目录。
+4. 安装了项目既有 Playwright 的环境可用 `node tests/score_review.mjs ../OperaLab-review.html` 回放校阅交互。需要指定已有浏览器时设置 `CHROMIUM_PATH`。测试将 HTML 作为离线响应加载，覆盖 320、390 与 1280 像素视口。
+
+## V1.2 历史记录
+
 V1.2 · 2026-12-24 · [REA 交接入口](rea-research-lab/quality.md) · 合入上游 `88bc496` 后，本站 36 份和馆藏 44 份重合 3 份，合计 77 个版本。6 个读谱版只公开原谱，译注仍在审阅。新接手者先看 Git 分支、未合并更改和最近的 `.github/audits/vocal-score-harvest.json`。下列实验记录中的数量对应合并上游 `40ca9cc` 后的实验分支，线上状态另查 Pages 发布记录。
 
 ## 当前可复验成果

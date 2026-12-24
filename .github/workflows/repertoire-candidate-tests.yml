@@ -8,6 +8,7 @@ on:
       - "tests/test_repertoire*.py"
       - "repertoire_study.py"
       - "research/learning_segments.py"
+      - "research/paired.py"
       - "data/repertoire.json"
       - "data/scores/**"
       - "data/study/**"

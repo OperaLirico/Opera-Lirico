@@ -70,13 +70,26 @@ def timestamp(text):
 
 
 def subtitles(text, duration_ms):
+    """Read plain, two-line bilingual SRT or WebVTT, preserving millisecond precision."""
+    if type(duration_ms) is not int or duration_ms <= 0:
+        raise ValueError("Provide a positive measured duration in milliseconds")
     rows = []
-    for block in re.split(r"\n\s*\n", text.strip()):
-        number, times, source, answer = block.splitlines()
-        if int(number) != len(rows) + 1:
-            raise ValueError("SRT index gap")
+    blocks = re.split(r"\n\s*\n", text.lstrip("\ufeff").strip())
+    vtt = blocks[0].strip() == "WEBVTT"
+    for block in (blocks[1:] if vtt else blocks):
+        if vtt:
+            times, source, answer = block.splitlines()
+            if not re.fullmatch(r"\d{2}:\d{2}:\d{2}\.\d{3} --> \d{2}:\d{2}:\d{2}\.\d{3}", times):
+                raise ValueError("Unsupported WebVTT timing or cue settings")
+            if any(c in source + answer for c in "<>"):
+                raise ValueError("Only plain bilingual WebVTT is supported")
+            times = times.replace(".", ",")
+        else:
+            number, times, source, answer = block.splitlines()
+            if int(number) != len(rows) + 1:
+                raise ValueError("SRT index gap")
         rows.append(dict(span=list(map(timestamp, times.split(" --> "))),
-                         source=source, translation=answer, role="跟读"))
+                         source=source, translation=answer, role="双语字幕" if vtt else "跟读"))
     return validate(rows, duration_ms=duration_ms)
 
 
@@ -94,7 +107,7 @@ def main():
     parser.add_argument("--duration-ms", type=int)
     args = parser.parse_args()
     cards = []
-    if args.input.suffix == ".srt":
+    if args.input.suffix.lower() in (".srt", ".vtt"):
         rows = subtitles(args.input.read_text(encoding="utf-8-sig"), args.duration_ms)
         cards.extend(practice(args.input.stem, rows))
     else:
