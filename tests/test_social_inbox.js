@@ -136,3 +136,18 @@ test('a later official check can supersede an earlier generated timestamp only',
     assert.equal(stored.caption,id==='earlier'?upgraded.caption:record.caption);
   }
 });
+
+test('public CORS accepts both production hosts but not impostors or private reads',async()=>{
+  const {call}=await sandbox();
+  for(const path of [post,'/api/subscribe']){
+    for(const from of [site,'https://operalab.art']){
+      const res=await call(path,'OPTIONS',null,from);
+      assert.equal(res.status,204);
+      assert.equal(res.headers.get('access-control-allow-origin'),from);
+      assert.equal((await call(inbox,'GET',null,from)).status,401);
+    }
+    for(const from of ['http://operalab.art','https://operalab.art.example.net','https://extra.operalab.art']){
+      assert.equal((await call(path,'OPTIONS',null,from)).status,403);
+    }
+  }
+});

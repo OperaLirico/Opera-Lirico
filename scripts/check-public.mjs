@@ -15,6 +15,12 @@ for (const item of core.filter(i=>i.studyId)) {
   assert(edition.pages.every(p=>existsSync(join(dir,p.image))),item.title);
   assert(!('review' in edition || 'questions' in edition || 'rights' in edition),item.title);
 }
+for (const item of core.filter(i=>i.downloadUrl)) {
+  assert.equal(item.score.file_url,base+item.downloadUrl,item.title);
+  assert(existsSync(join(dir,item.downloadUrl)),item.title);
+}
+assert(read('404.html').includes('<base href="'+base+'">'));
+assert(read('robots.txt').includes('Disallow: '+new URL(base).pathname+'api/'));
 const xml=read('sitemap.xml');
 const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 const published=new Set(urls);

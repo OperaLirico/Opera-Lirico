@@ -23,6 +23,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from scripts.public_site import PUBLIC_BASE
 
 from audit_opportunity_quality import (
     ROME, apply_catalog_holds, deadline_is_within, is_open_call, parse_date, parse_dt as parse_deadline,
@@ -30,7 +31,7 @@ from audit_opportunity_quality import (
 
 ROOT = Path(__file__).resolve().parent
 API_ROOT = "https://api.buttondown.com/v1"
-SITE_URL = "https://operalirico.github.io/Opera-Lirico/"
+SITE_URL = PUBLIC_BASE
 ARCHIVE_URL = "https://buttondown.com/wl19971007/archive"
 
 VOICE_ORDER = (

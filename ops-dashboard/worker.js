@@ -1,7 +1,11 @@
 const SESSION_COOKIE = "__Host-opera_ops";
 // Public newsletter signup. Keep this list in sync with the deployed site origin.
+const PUBLIC_SITES = new Map([
+  ["https://operalirico.github.io", "https://operalirico.github.io/Opera-Lirico/"],
+  ["https://operalab.art", "https://operalab.art/"],
+]);
 const SUBSCRIBE_ORIGINS = new Set([
-  "https://operalirico.github.io",
+  ...PUBLIC_SITES.keys(),
   "https://www.operalirico.github.io",
   "http://localhost:8080",
   "http://127.0.0.1:8080",
@@ -474,7 +478,7 @@ function allowedOrigin(request) {
 function corsJson(data, status, origin) {
   return json(data, status, origin ? corsHeaders(origin) : {});
 }
-async function createSubscriber(env, { email, voice, ip }) {
+async function createSubscriber(env, { email, voice, ip, origin }) {
   const payload = {
     email_address: email,
     type: "unactivated",
@@ -487,7 +491,7 @@ async function createSubscriber(env, { email, voice, ip }) {
       locale: "zh-CN",
     },
     notes: "通过网站订阅表单提交，含声部与同意记录",
-    referrer_url: "https://operalirico.github.io/Opera-Lirico/",
+    referrer_url: PUBLIC_SITES.get(origin) || PUBLIC_SITES.get("https://operalirico.github.io"),
   };
   if (ip) payload.ip_address = ip;
   const response = await fetch("https://api.buttondown.com/v1/subscribers", {
@@ -667,7 +671,7 @@ function postUrl(raw) {
 
 async function submitTip(request, kv) {
   const origin = allowedOrigin(request);
-  if (!origin || origin !== "https://operalirico.github.io") return json({error:"forbidden"},403);
+  if (!PUBLIC_SITES.has(origin)) return json({error:"forbidden"},403);
   if (request.method === "OPTIONS") return new Response(null,{status:204,headers:corsHeaders(origin)});
   const reply = (status, error) => corsJson(error ? {error} : {ok:true}, status, origin);
   if (request.method !== "POST") return reply(405,"method_not_allowed");
@@ -839,7 +843,7 @@ export default {
       subscribeAttempts.set(ip, attempt);
       let status;
       try {
-        status = await createSubscriber(env, { email, voice, ip: ip === "unknown" ? "" : ip });
+        status = await createSubscriber(env, { email, voice, origin, ip: ip === "unknown" ? "" : ip });
       } catch (error) {
         return corsJson({ error: "upstream_unreachable" }, 502, origin);
       }

@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, cpSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
-import { base, records, sections } from './public-catalog.mjs';
+import { base, sourceBase, records, sections } from './public-catalog.mjs';
 
 import { isGoogleProof } from './site-verification.mjs';
 
@@ -36,8 +36,21 @@ for (const edition of JSON.parse(read('data/study/index.json')).editions) {
     copy(image);
   }
 }
-put('robots.txt',production?read('robots.txt'):'User-agent: *\nDisallow: /\n');
-put('404.html',read('404.html'));
+// Keep data, the strict local-PDF check and the error page in the same release.
+const rebase = text => text.replaceAll(sourceBase,base);
+if (base !== sourceBase) {
+  put('app.js',rebase(read('app.js')));
+  const repertoire=JSON.parse(read('data/repertoire.json'));
+  for (const item of repertoire.items) {
+    if (item.downloadUrl && item.score?.file_url === sourceBase+item.downloadUrl) {
+      item.score.file_url=base+item.downloadUrl;
+    }
+  }
+  put('data/repertoire.json',JSON.stringify(repertoire));
+}
+const robots=rebase(read('robots.txt')).replaceAll('Disallow: '+new URL(sourceBase).pathname,'Disallow: '+new URL(base).pathname);
+put('robots.txt',production?robots:'User-agent: *\nDisallow: /\n');
+put('404.html',rebase(read('404.html')));
 
 // Only public site-verification values, never OAuth credentials, DNS secrets or API keys.
 let verification='';

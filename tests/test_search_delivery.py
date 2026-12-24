@@ -44,3 +44,13 @@ class IndexNowDelivery(TestCase):
                 ix.prepare()
                 ix.deliver(fake)
                 self.assertEqual(posts[1]["urlList"],[ix.BASE])
+                alternate = "https://operalab.art/" if ix.BASE == ix.LEGACY_BASE else ix.LEGACY_BASE
+                with patch.object(ix, "BASE", alternate):
+                    ix.deliver(fake)
+                    ix.deliver(fake)
+                    self.assertEqual(len(posts), 3)
+                    self.assertEqual(posts[2]["host"], alternate.split("/")[2])
+                    self.assertEqual(posts[2]["urlList"], [alternate, alternate + "schools/"])
+                    self.assertTrue(posts[2]["keyLocation"].startswith(alternate))
+                ix.deliver(fake)
+                self.assertEqual(posts[3]["urlList"], [ix.BASE, ix.BASE + "schools/"])

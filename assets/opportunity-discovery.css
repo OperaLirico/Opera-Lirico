@@ -13,7 +13,12 @@
 .discovery input,.discovery select{width:100%}
 .plan-bar{justify-content:space-between;align-items:center}
 .plan-bar select{margin-left:12px}
-.plan-bar button{font-weight:600}
+#planner :is(#planFilter,[data-stage]){padding-right:36px;min-width:7.75rem}
+.plan-bar button{font-weight:600;min-height:44px}
+.plan-files{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+.plan-files #exportPlan{font-weight:400;color:var(--ink-soft)}
+.plan-files button:disabled{opacity:.55;cursor:default}
+#planFeedback{margin:0 0 16px;line-height:1.55}
 .application{display:grid;grid-template-columns:1.4fr 1fr;gap:30px;border-top:1px solid var(--line);padding:28px 0}
 .application h3{font-size:1.4rem;line-height:1.5}
 .application h3 a,.app-actions a,.action-row a,.admission-links a{text-decoration:none}
