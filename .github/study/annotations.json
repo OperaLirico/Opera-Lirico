@@ -2,7 +2,10 @@
   "version": 1,
   "references": {
     "glossary": "https://en.wikipedia.org/wiki/Glossary_of_musical_terminology",
-    "dynamics": "https://en.wikipedia.org/wiki/Dynamics_(music)"
+    "dynamics": "https://en.wikipedia.org/wiki/Dynamics_(music)",
+    "musicca": "https://www.musicca.com/musical-terms",
+    "theory": "https://auralroom.com/abrsm-theory/grade-5/musical-terms",
+    "vanderbilt": "https://cdn-dev.vanderbilt.edu/t2-my-dev/wp-content/uploads/sites/290/2012/11/MusicalTerms-Italian.pdf"
   },
   "terms": {
     "maessig": {
@@ -121,6 +124,177 @@
       "explanation": "forte 的缩写。声音清晰、有分量，力度关系由上下文决定。",
       "ambiguity": "保持元音通畅，避免用突然的重音代替整段力度。",
       "reference": "dynamics"
+    },
+    "allegretto": {
+      "original": "Allegretto.",
+      "lang": "it",
+      "category": "速度",
+      "zh": "小快板",
+      "explanation": "比快板稍从容，保持轻快的律动。",
+      "ambiguity": "具体速度还要看拍号和乐句。",
+      "reference": "musicca"
+    },
+    "allegro": {
+      "original": "Allegro",
+      "lang": "it",
+      "category": "速度",
+      "zh": "快板",
+      "explanation": "保持较快的基本拍，给辅音留出清楚的起点。",
+      "ambiguity": "遇到 moderato 等修饰词要连读。",
+      "reference": "musicca"
+    },
+    "adagio": {
+      "original": "Adagio.",
+      "lang": "it",
+      "category": "速度",
+      "zh": "柔板",
+      "explanation": "速度舒缓，长线条里保持拍感。",
+      "ambiguity": "不能单凭速度决定力度。",
+      "reference": "musicca"
+    },
+    "larghetto": {
+      "original": "Larghetto.",
+      "lang": "it",
+      "category": "速度",
+      "zh": "小广板",
+      "explanation": "宽缓地走拍，通常比 largo 略快。",
+      "ambiguity": "历史时期与拍号会影响实际速度。",
+      "reference": "musicca"
+    },
+    "lento": {
+      "original": "Lento.",
+      "lang": "it",
+      "category": "速度",
+      "zh": "慢板",
+      "explanation": "以缓慢的基本拍展开。",
+      "ambiguity": "单词也可能出现在意大利语唱词中。",
+      "reference": "musicca"
+    },
+    "vivace": {
+      "original": "vivace",
+      "lang": "it",
+      "category": "表情与速度",
+      "zh": "活泼地",
+      "explanation": "强调生动、敏捷的律动。",
+      "ambiguity": "与速度词并列时一并理解。",
+      "reference": "musicca"
+    },
+    "presto": {
+      "original": "presto.",
+      "lang": "it",
+      "category": "速度",
+      "zh": "急板",
+      "explanation": "按很快的速度组织节拍和呼吸。",
+      "ambiguity": "在歌词中也可表示很快或很早。",
+      "reference": "musicca"
+    },
+    "legato": {
+      "original": "legato",
+      "lang": "it",
+      "category": "演唱法",
+      "zh": "连贯地",
+      "explanation": "相邻音之间保持连线感，协调元音转换。",
+      "ambiguity": "连贯不等于给每个音都加滑音。",
+      "reference": "musicca"
+    },
+    "marcato": {
+      "original": "marcato.",
+      "lang": "it",
+      "category": "演奏法",
+      "zh": "强调地",
+      "explanation": "让标明的音或音组轮廓鲜明。",
+      "ambiguity": "不必把整段唱得更响。",
+      "reference": "musicca"
+    },
+    "dim": {
+      "original": "dim.",
+      "lang": "it",
+      "category": "力度",
+      "zh": "渐弱",
+      "explanation": "diminuendo 的缩写，逐步收小音量。",
+      "ambiguity": "留意发夹线的范围，勿自行减速。",
+      "reference": "musicca"
+    },
+    "smorz": {
+      "original": "smorz.",
+      "lang": "it",
+      "category": "表情与力度",
+      "zh": "渐弱渐慢，逐渐消逝",
+      "explanation": "smorzando 的缩写，结合乐句让声音与动势逐渐收束。",
+      "ambiguity": "速度变化的幅度应结合上下文判断。",
+      "reference": "theory"
+    },
+    "smorzando": {
+      "original": "smorzando",
+      "lang": "it",
+      "category": "表情与力度",
+      "zh": "逐渐消逝",
+      "explanation": "让声音与乐句的动势一起逐渐收束。",
+      "ambiguity": "不能直接等同于突然休止。",
+      "reference": "vanderbilt"
+    },
+    "morendo": {
+      "original": "morendo",
+      "lang": "it",
+      "category": "表情与力度",
+      "zh": "逐渐消逝",
+      "explanation": "常见于乐句末尾，让声音逐渐远去。",
+      "ambiguity": "是否同时渐慢需对照伴奏和速度标记。",
+      "reference": "theory"
+    },
+    "espress": {
+      "original": "espress.",
+      "lang": "it",
+      "category": "表情",
+      "zh": "富于表情地",
+      "explanation": "espressivo 的缩写，结合词义突出旋律走向。",
+      "ambiguity": "不单指音量变化。",
+      "reference": "theory"
+    },
+    "cantabile": {
+      "original": "cantabile",
+      "lang": "it",
+      "category": "表情",
+      "zh": "如歌地",
+      "explanation": "突出乐句的歌唱性和自然呼吸。",
+      "ambiguity": "可用于器乐声部，也可能是段落名称。",
+      "reference": "musicca"
+    },
+    "tranquillo": {
+      "original": "tranquillo",
+      "lang": "it",
+      "category": "表情",
+      "zh": "平静地",
+      "explanation": "保持安定的语气与律动。",
+      "ambiguity": "意大利语唱词中也可能出现，须看声部。",
+      "reference": "musicca"
+    },
+    "agitato": {
+      "original": "agitato.",
+      "lang": "it",
+      "category": "表情",
+      "zh": "激动不安地",
+      "explanation": "用节奏冲力表现不安情绪。",
+      "ambiguity": "需要排除歌词用法，不能自动加速。",
+      "reference": "musicca"
+    },
+    "ritard": {
+      "original": "ritard.",
+      "lang": "it",
+      "category": "速度",
+      "zh": "渐慢",
+      "explanation": "ritardando 的缩写，逐步放慢基本拍。",
+      "ambiguity": "单独的 rit. 也可能指 ritenuto，暂不自动套用。",
+      "reference": "musicca"
+    },
+    "sotto-voce": {
+      "original": "sotto voce",
+      "lang": "it",
+      "category": "声乐",
+      "zh": "低声地",
+      "explanation": "以收敛、含蓄的声音表达。",
+      "ambiguity": "与声区、耳语或气声没有固定对应。",
+      "reference": "theory"
     }
   },
   "volumes": {
@@ -1048,6 +1222,16 @@
             649
           ],
           "part": "声乐"
+        },
+        {
+          "term": "mf",
+          "at": [
+            1,
+            308,
+            817
+          ],
+          "part": "钢琴",
+          "context": "第 8 小节起的这一行，钢琴与声乐都标有 mf。比较两个声部从弱到中强的变化。"
         },
         {
           "term": "f",

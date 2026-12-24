@@ -409,7 +409,7 @@
       "lyrics": 0,
       "sourceHosts": 4
     },
-    "draftTerms": 13,
+    "draftTerms": 32,
     "draftCoverage": {
       "terms": 6,
       "lyrics": 5
@@ -431,27 +431,27 @@
     "holds": [
       {
         "id": "mutopia-1001",
-        "reviewHash": "e058bd81cc3dd8b332a786f7fb089670fd0f24324e7a5feb16a6207600b97141"
+        "reviewHash": "22cfb0842eb6f6ef8b4b479adfe264715477e99df7a1277fb25b2af0b3639199"
       },
       {
         "id": "mutopia-1037",
-        "reviewHash": "54a75175eebfd8ed5d0990b1dfbd4d43b7fd2989874d107cab8ae2010a996fbe"
+        "reviewHash": "f2cff4a5af8987dd732755e43c53967c32e95f8e66f91e89b56f983bd319fede"
       },
       {
         "id": "mutopia-2247",
-        "reviewHash": "2738f0849b90e876f2ab02dbea0a45323f53f21618d3ed16861965165eadc5ad"
+        "reviewHash": "c8d37d5fefc053ba05893ec42e8d726cf0aedde4d933766d6b2c1f591674c6ee"
       },
       {
         "id": "mutopia-368",
-        "reviewHash": "f441cfc3d2a4fdf8666d7afab7392c48b006d17fb6bf3a6a6e4e2bd71db305b4"
+        "reviewHash": "909a127bae39105ba6fc3b588941d8dc60d6c391518a761940de867e260e9dc0"
       },
       {
         "id": "mutopia-435",
-        "reviewHash": "d2c1f1651590a9e83b40388e6aa82359b46f9da3d23a18f93f56064a742932c9"
+        "reviewHash": "035e22f8b3f3fb227cf66a790fbc72d7edd4a7a28cbbef3f521c9a6855010c81"
       },
       {
         "id": "mutopia-580",
-        "reviewHash": "4f5a91aacf84588b018306c06e320531c55027cf322104966bfe79a45056dc92"
+        "reviewHash": "82477db02335cef37187d8bc44cf353ba9560de2357b22e66b11ec97bb8dc610"
       }
     ],
     "inactiveVolumes": [],
@@ -510,7 +510,7 @@
         "lyrics": 18
       },
       "mutopia-435": {
-        "terms": 12,
+        "terms": 13,
         "lyrics": 28
       },
       "mutopia-580": {
@@ -528,12 +528,65 @@
       "https://archive.org/details/rigolettooperain00verd_1": "matched",
       "https://archive.org/details/31761034914499": "matched"
     },
+    "termTrial": {
+      "decision": "PASS",
+      "splits": {
+        "dev": {
+          "cases": 3,
+          "labels": 11,
+          "baseline": 4,
+          "candidate": 11,
+          "lost": 0,
+          "extra": 0
+        },
+        "acceptance": {
+          "cases": 3,
+          "labels": 28,
+          "baseline": 6,
+          "candidate": 28,
+          "lost": 0,
+          "extra": 0
+        }
+      },
+      "differences": [
+        {
+          "edition": "mutopia-435",
+          "extra": [],
+          "missed": [],
+          "ambiguous": [
+            [
+              "p",
+              1,
+              203,
+              127
+            ]
+          ]
+        }
+      ],
+      "method": "music-font-v1",
+      "reference": "cba474d8b64b9013794359f22d2b3436415ecf3a153cf7d8ac9121f7b93c29b9"
+    },
     "termCandidates": {
-      "vocabulary": "edd43f4fc5f1e1c3c633aaed511ad12ae5e19372717f42713950dd856cf6c1cf",
+      "vocabulary": "645717a22d12c220ac66910b19f18f04238ee1197fed1fb71ed460994945776d",
       "files": {
         "data/scores/la-donna-e-mobile.pdf": {
           "sha256": "55a0ba4d8ae689e79a7d2834e2a03941a2c37ba4f5b96b12412ec2e1a42b0cb1",
-          "status": "no_match"
+          "status": "suggested",
+          "count": 2,
+          "sample": [
+            [
+              "allegretto",
+              1,
+              799,
+              691
+            ],
+            [
+              "marcato",
+              3,
+              312,
+              358
+            ]
+          ]
         },
         "data/scores/casta-diva.pdf": {
           "sha256": "e675abc9759028f6a31d366f3bae2269c990abb28475f5e3fb6976c454f32b1b",
@@ -588,8 +641,14 @@
         "data/scores/amarilli-mia-bella.pdf": {
           "sha256": "194f603d04141673adc22e301c174ea4c09da275b8edae28299d62b62abeb7ea",
           "status": "suggested",
-          "count": 5,
+          "count": 8,
           "sample": [
+            [
+              "legato",
+              1,
+              397,
+              279
+            ],
             [
               "dolce",
               1,
@@ -601,12 +660,6 @@
               2,
               831,
               284
-            ],
-            [
-              "dolce",
-              2,
-              602,
-              896
             ]
           ]
         },
@@ -633,20 +686,32 @@
         "data/scores/deh-vieni.pdf": {
           "sha256": "1fbd23394ce1674d63eae6d2b9db901dd1496407a52295766182564b3d8921c8",
           "status": "suggested",
-          "count": 1,
+          "count": 4,
           "sample": [
             [
-              "dolce",
-              4,
-              657,
-              141
+              "allegro",
+              1,
+              145,
+              105
+            ],
+            [
+              "vivace",
+              1,
+              235,
+              102
+            ],
+            [
+              "tranquillo",
+              1,
+              202,
+              233
             ]
           ]
         },
         "data/scores/je-dis.pdf": {
           "sha256": "ef505cafec31f103532dd56436014b97a4fd799eeefb95d10b5b40b348f2f1ab",
           "status": "suggested",
-          "count": 7,
+          "count": 11,
           "sample": [
             [
               "dolce",
@@ -671,21 +736,39 @@
         "data/scores/pleurez-mes-yeux.pdf": {
           "sha256": "f45761891519237a27c08d9f1e3b77dc06703de9c64a9623e1716b65bf358887",
           "status": "suggested",
-          "count": 1,
+          "count": 6,
           "sample": [
             [
               "dolce",
               1,
               782,
               149
+            ],
+            [
+              "dim",
+              1,
+              492,
+              762
+            ],
+            [
+              "dim",
+              5,
+              207,
+              42
             ]
           ]
         },
         "data/scores/non-piu-di-fiori.pdf": {
           "sha256": "33c1a13bd2a06733b1f9ad3775ce86619af1f68d0abe1cb2254a839db066aaa7",
           "status": "suggested",
-          "count": 11,
+          "count": 14,
           "sample": [
+            [
+              "larghetto",
+              4,
+              120,
+              284
+            ],
             [
               "dolce",
               4,
@@ -693,69 +776,111 @@
               502
             ],
             [
-              "cresc",
-              10,
-              137,
-              745
-            ],
-            [
-              "dolce",
-              10,
-              588,
-              868
+              "espress",
+              7,
+              551,
+              345
             ]
           ]
         },
         "data/scores/o-don-fatale.pdf": {
           "sha256": "fcc2e41b431a10f3b238a616bdd0aa3222e15613eafc2c287b8af186a5c25b81",
           "status": "suggested",
-          "count": 1,
+          "count": 4,
           "sample": [
             [
-              "cresc",
-              7,
-              546,
-              416
+              "cantabile",
+              3,
+              766,
+              509
+            ],
+            [
+              "allegro",
+              5,
+              667,
+              600
+            ],
+            [
+              "agitato",
+              5,
+              757,
+              600
             ]
           ]
         },
         "data/scores/abscheulicher.pdf": {
           "sha256": "03df1287731b80178efad1520f8e83bb6f9fe97db15f9ef162e9816668ae1832",
           "status": "suggested",
-          "count": 11,
+          "count": 17,
           "sample": [
             [
-              "cresc",
-              3,
-              257,
-              909
+              "allegro",
+              1,
+              175,
+              149
             ],
             [
-              "dolce",
-              5,
-              292,
-              36
+              "adagio",
+              2,
+              785,
+              511
             ],
             [
-              "cresc",
-              5,
-              296,
-              743
+              "espress",
+              2,
+              173,
+              749
             ]
           ]
         },
         "data/scores/madre-pietosa.pdf": {
           "sha256": "987f0eb1d0e8c92728a1378f63520455237d17dec4aa79ed190ad40afac2244d",
-          "status": "no_match"
+          "status": "suggested",
+          "count": 5,
+          "sample": [
+            [
+              "allegro",
+              1,
+              168,
+              176
+            ],
+            [
+              "presto",
+              1,
+              370,
+              177
+            ],
+            [
+              "allegro",
+              2,
+              157,
+              45
+            ]
+          ]
         },
         "data/scores/pace-pace.pdf": {
           "sha256": "9bdbb223e435675bcb7c03c3e909bdd7775ad549ffac64c1dfe4ec23d5c69d5f",
-          "status": "no_match"
+          "status": "suggested",
+          "count": 2,
+          "sample": [
+            [
+              "allegro",
+              1,
+              180,
+              212
+            ],
+            [
+              "agitato",
+              1,
+              271,
+              213
+            ]
+          ]
         },
         "data/scores/il-est-doux.pdf": {
           "sha256": "afa7497a4335eeed1df2112458b9417e98197eaa09d3eac7f62b15332e555bc4",
           "status": "suggested",
-          "count": 2,
+          "count": 4,
           "sample": [
             [
               "andante",
@@ -764,58 +889,91 @@
               725
             ],
             [
-              "dolce",
+              "dim",
+              3,
+              784,
+              127
+            ],
+            [
+              "espress",
               4,
-              359,
-              743
+              176,
+              532
             ]
           ]
         },
         "data/scores/einsam.pdf": {
           "sha256": "a645c97c5faa8588e78b3d1de39e2ca4bdc7424d1741b90d6f5e75205b9f5691",
-          "status": "no_match"
+          "status": "suggested",
+          "count": 4,
+          "sample": [
+            [
+              "dim",
+              2,
+              901,
+              426
+            ],
+            [
+              "ritard",
+              2,
+              258,
+              429
+            ],
+            [
+              "lento",
+              2,
+              796,
+              622
+            ]
+          ]
         },
         "data/scores/ave-maria-otello.pdf": {
           "sha256": "8fe5813233c705d7dc91d59fcab65f2b122bc87f5e8a5fd80163d1fb80935831",
           "status": "suggested",
-          "count": 3,
+          "count": 7,
           "sample": [
+            [
+              "adagio",
+              1,
+              218,
+              171
+            ],
+            [
+              "sotto-voce",
+              1,
+              224,
+              306
+            ],
             [
               "dolce",
               2,
               150,
               270
-            ],
-            [
-              "dolce",
-              3,
-              725,
-              416
-            ],
-            [
-              "cresc",
-              3,
-              582,
-              878
             ]
           ]
         },
         "data/scores/me-voila-seule.pdf": {
           "sha256": "e23e6513c3efe7eb76e1770b4f61994b9edbcd2dfb73f4261b5c9ee1d9bbce39",
           "status": "suggested",
-          "count": 2,
+          "count": 7,
           "sample": [
             [
-              "cresc",
-              6,
-              122,
-              497
+              "allegro",
+              1,
+              166,
+              165
             ],
             [
-              "dolce",
-              6,
-              608,
-              51
+              "agitato",
+              1,
+              261,
+              165
+            ],
+            [
+              "legato",
+              3,
+              489,
+              95
             ]
           ]
         },
@@ -858,7 +1016,16 @@
         },
         "data/scores/schwanengesang-5.pdf": {
           "sha256": "bc668ca01189b06b2075cad8ac763b80442a3650718f6f6833c8a125309e7572",
-          "status": "no_match"
+          "status": "suggested",
+          "count": 1,
+          "sample": [
+            [
+              "marcato",
+              3,
+              177,
+              310
+            ]
+          ]
         },
         "data/scores/schwanengesang-6.pdf": {
           "sha256": "b842e218407f18c96c22f4fd826d139a8382a467346b422a56a326b8d41e079d",
