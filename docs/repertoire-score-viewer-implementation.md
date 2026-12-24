@@ -1,6 +1,6 @@
 # OperaLab 每日曲库增长与智能中文乐谱建设规范
 
-V1.2 · 2026-12-23 · [REA 交接入口](rea-research-lab/quality.md) · 当前处于本地验收阶段。新接手者先看 Git 分支、未合并更改和最近的 `.github/audits/vocal-score-harvest.json`。下列数量对应合并上游 `40ca9cc` 后的实验分支，线上状态另查 Pages 发布记录。
+V1.2 · 2026-12-24 · [REA 交接入口](rea-research-lab/quality.md) · 合入上游 `88bc496` 后，本站 36 份和馆藏 44 份重合 3 份，合计 77 个版本。6 个读谱版只公开原谱，译注仍在审阅。新接手者先看 Git 分支、未合并更改和最近的 `.github/audits/vocal-score-harvest.json`。下列实验记录中的数量对应合并上游 `40ca9cc` 后的实验分支，线上状态另查 Pages 发布记录。
 
 ## 当前可复验成果
 

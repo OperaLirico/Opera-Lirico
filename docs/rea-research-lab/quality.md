@@ -1,6 +1,6 @@
 # REA 自主能力评估与 OperaLab 质量工程升级计划
 
-V1.2 · 2026-12-23 · 本地验收 **PARTIAL**。上游 `40ca9cc`，候选实现 `d387cb9`。尚未推送与部署。执行入口见[每日曲库规范](../repertoire-score-viewer-implementation.md)。保留主分支的公告、院校和曲库候选快照。没有新增工作流、依赖、付费 API 或订阅。
+V1.2 · 2026-12-24 · [发布记录 #282](https://github.com/OperaLirico/Opera-Lirico/pull/282) · 综合验收 **PARTIAL**。线上版本以 Pages 成功记录和实际 URL 为准。下方保留 12 月 23 日的实验基线（上游 `40ca9cc`，候选实现 `d387cb9`）。执行入口见[每日曲库规范](../repertoire-score-viewer-implementation.md)。保留主分支的公告、院校和曲库候选快照。没有新增工作流、依赖、付费 API 或订阅。
 
 ## 本轮实验
 

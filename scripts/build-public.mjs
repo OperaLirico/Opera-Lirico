@@ -4,6 +4,8 @@ import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { base, records, sections } from './public-catalog.mjs';
 
+import { isGoogleProof } from './site-verification.mjs';
+
 const production=process.argv.includes('--production');
 const out=process.env.PUBLIC_DIR || '_site';
 mkdirSync(out);
@@ -47,7 +49,7 @@ if(production){
     verification+=`<meta name="${name}" content="${value}">\n`;
   }
   for(const f of readdirSync('.')){
-    if(/^(google[a-f0-9]{12,32}\.html|BingSiteAuth\.xml|baidu_verify_[a-zA-Z0-9_-]+\.html)$/.test(f)){
+    if(isGoogleProof(f)||/^(BingSiteAuth\.xml|baidu_verify_[a-zA-Z0-9_-]+\.html)$/.test(f)){
       if(read(f).length>4096||/<(?:script|iframe|img|object|body)\b/i.test(read(f))) throw Error('Unexpected verification document');
       copy(f);
     }
