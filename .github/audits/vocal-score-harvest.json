@@ -90,6 +90,51 @@
       "reason": "no single public file",
       "last": "2026-12-23",
       "retry": "2027-02-21"
+    },
+    "mutopia-22": {
+      "reason": "insufficient staff evidence",
+      "last": "2026-12-24",
+      "retry": "2027-02-22"
+    },
+    "ia-b10208641": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-24",
+      "retry": "2027-02-22"
+    },
+    "ia-b10208665": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-24",
+      "retry": "2027-02-22"
+    },
+    "ia-b10208689": {
+      "reason": "duplicate edition",
+      "last": "2026-12-24",
+      "retry": "2027-02-22"
+    },
+    "ia-b10142435": {
+      "reason": "no single public file",
+      "last": "2026-12-24",
+      "retry": "2027-02-22"
+    },
+    "ia-b10145564": {
+      "reason": "no single public file",
+      "last": "2026-12-24",
+      "retry": "2027-02-22"
+    },
+    "ia-b1020006x": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-24",
+      "retry": "2027-02-22"
+    },
+    "ia-31761081871105": {
+      "reason": "duplicate edition",
+      "last": "2026-12-24",
+      "retry": "2027-02-22"
+    },
+    "ia-dongiovannidramm00moza_0": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-24",
+      "retry": "2027-02-22"
     }
   },
   "offsets": {
@@ -98,19 +143,17 @@
     "aria": 0,
     "song": 0
   },
-  "mutopia_start": 80,
+  "mutopia_start": 100,
   "held": {},
   "sources_failed": {},
   "library_rows": 8958,
   "added": [
-    "mutopia-1795",
-    "mutopia-1829",
-    "mutopia-1830",
-    "mutopia-1831",
-    "mutopia-368",
-    "ia-b1020863x",
-    "ia-b10013131",
-    "ia-31761034853705"
+    "mutopia-1367",
+    "mutopia-370",
+    "mutopia-437",
+    "mutopia-585",
+    "ia-b10208677",
+    "ia-31761048791990"
   ],
   "archive": {
     "total": 456,
@@ -133,6 +176,6 @@
     "review": {},
     "unresolved": 444
   },
-  "archive_start": 40,
-  "run": "2026-12-23"
+  "archive_start": 60,
+  "run": "2026-12-24"
 }
