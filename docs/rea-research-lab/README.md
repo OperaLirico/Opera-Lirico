@@ -1,5 +1,7 @@
 # REA Research Lab
 
+[OperaLab 能力登记、测试命令、验收结果与当前任务](quality.md)
+
 A reusable, evidence-led research and engineering operating system built around the official [REA](https://github.com/morluto/rea) toolchain.
 
 This Lab is deliberately separate from any single product. The same method can be attached to OperaLab or another authorized repository without copying project-specific rules into the core methodology.
@@ -63,7 +65,7 @@ A mismatch opens or refreshes a review issue. It does not blindly copy upstream 
 
 - [Research brief](templates/research-brief.md)
 - [Evidence ledger](templates/evidence-ledger.md)
-- [Implementation specification](templates/implementation-spec.md)
+- [Implementation specification](templates/implementation-specification.md)
 - [Verification report](templates/verification-report.md)
 
 ## Current limitation

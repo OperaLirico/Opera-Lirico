@@ -71,6 +71,30 @@ class AutoPublishTests(unittest.TestCase):
         )
         self.assertEqual(p.classify_type(blob), "opera_role")
 
+    def test_professional_training_requires_the_vocal_programme(self):
+        programme = "Opera Academy for advanced training and professional placement of opera singers"
+        self.assertEqual(p.classify_type(programme), "young_artist")
+        self.assertEqual(p.classify_type(programme.replace("opera singers", "pianists")), "academy")
+        self.assertEqual(p.classify_type("Conservatorio ammissioni " + programme), "conservatory_admission")
+        self.assertEqual(p.classify_type("Competition at " + programme), "vocal_competition")
+        self.assertEqual(p.classify_type("Casting roles at " + programme), "opera_role")
+
+    def test_residency_requires_a_call_and_performances(self):
+        notice = "Opera Studio — bando per la residenza estiva con tre recite"
+        self.assertEqual(p.classify_type(notice), "opera_role")
+        for token in ("bando", "residenza", "recite", "Opera Studio"):
+            self.assertEqual(p.classify_type(notice.replace(token,"")), "other_vocal")
+        self.assertEqual(p.classify_type(notice+" per pianisti"), "other_vocal")
+        self.assertEqual(p.classify_type(notice+" per il coro"), "choir")
+        self.assertEqual(p.classify_type(notice+" ammissioni al conservatorio"), "conservatory_admission")
+
+    def test_solo_cast_with_optional_chorus_participation(self):
+        notice = ("Ruoli a bando · due cast. Nannetta soprano, Fenton tenore. "
+                  "Altre opzioni: lezioni e coro del III atto.")
+        self.assertEqual(p.classify_type(notice), "opera_role")
+        self.assertEqual(p.classify_type("Audizione per artisti del coro. "+notice), "choir")
+        self.assertEqual(p.classify_type("Ruoli a bando, coro del primo atto."), "choir")
+
     def test_explicit_admission_notice_is_classified_as_conservatory_admission(self):
         blob = "Conservatorio Example: Bando di ammissione ai corsi accademici 2027."
         self.assertEqual(p.classify_type(blob), "conservatory_admission")

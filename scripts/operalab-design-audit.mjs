@@ -8,9 +8,12 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { isGoogleProof } from "./site-verification.mjs";
+
 const root = process.cwd();
-const pages = fs.readdirSync(root).filter((name) => name.endsWith(".html")).sort();
-const knownHtml = new Set(pages);
+const htmlFiles = fs.readdirSync(root).filter((name) => name.endsWith(".html")).sort();
+const pages = htmlFiles.filter((name) => !isGoogleProof(name));
+const knownHtml = new Set(htmlFiles);
 const results = [];
 const issues = [];
 
@@ -93,6 +96,7 @@ const report = {
   pages: results,
   summary: {
     htmlPages: results.length,
+    verificationFiles: htmlFiles.length - pages.length,
     cssFiles: cssFiles.length,
     stylesheetLoads: results.reduce((sum, page) => sum + page.stylesheetCount, 0),
     pagesMissingViewport: results.filter((page) => !page.hasViewport).map((page) => page.page),

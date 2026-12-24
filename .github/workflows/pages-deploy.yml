@@ -97,6 +97,10 @@ jobs:
           archived = sum(item.get("publication_status") == "archived" for item in items)
           print(f"Validated {published} published and {archived} archived masterclass records.")
           PY
+      - name: Verify the reviewed public score subset and PDF integrity
+        run: |
+          python repertoire_study.py
+          python -m unittest discover -s tests -p 'test_repertoire_scores.py'
       - name: Configure GitHub Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
       - name: Generate the public site

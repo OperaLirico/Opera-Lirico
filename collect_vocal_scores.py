@@ -17,6 +17,8 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from lxml import html
 
+from robots_policy import check_url
+
 ROOT = Path(__file__).resolve().parent
 CATALOG = ROOT / "data/vocal_scores.json"
 AUDIT = ROOT / ".github/audits/vocal-score-harvest.json"
@@ -89,7 +91,10 @@ class Fetch:
 
     def __call__(self, url, limit=3 * MB):
         require(permitted(url), "unapproved host")
-        require(self.used < 200 * MB, "daily byte budget")
+        policy = check_url(url)
+        require(policy["allowed"], policy["status"])
+        limit = min(limit, 200 * MB - self.used)
+        require(limit > 0, "daily byte budget")
         time.sleep(0.65)
         with self.open(Request(url, headers={"User-Agent": "OperaLab-Catalog-Review/1.0 (https://operalirico.github.io/Opera-Lirico/)"}), timeout=28) as response:
             require(response.status == 200, "partial response")
@@ -332,7 +337,19 @@ def targeted_url(batch):
         "fl[]":"identifier,title,creator,year,subject,language,collection", "rows":200, "output":"json"})
 
 
-def discover(fetch, state, archive):
+def score_subject(row):
+    # A title can also identify a paper, a recording or a libretto.
+    subject = norm(text(row.get("subject")))
+    if "operas excerpts" in subject:
+        return "aria"
+    if "songs with piano" in subject:
+        return "song"
+    if re.search(r"\b(?:scores?|operas?|songs?|lieder|arias?|sheet music)\b", subject):
+        return "index"
+    return None
+
+
+def discover(fetch, state, archive, core=()):
     index, errors, music = [], {}, []
     for kind in QUERIES:
         try:
@@ -356,16 +373,20 @@ def discover(fetch, state, archive):
         errors["index"] = type(exc).__name__
     start = state.get("archive_start", 0) % max(1, len(archive))
     batch = archive[start:start+20]
-    extra_url = targeted_url(batch)
+    # Add missing curated titles to the same search. Never infer redistribution
+    # rights, replace a curated record or publish an unconfirmed match.
+    missing = [{"title": item["title"], "composer": item.get("composer", "").split("·")[0]}
+               for item in core if not item.get("downloadUrl")][:5]
+    extra_url = targeted_url(missing + batch)
     try:
         if extra_url:
             rows = json.loads(fetch(extra_url))["response"]["docs"]
             for row in rows:
                 if not isinstance(row, dict) or not row.get("title") or not row.get("identifier"):
                     continue
-                subject = norm(text(row.get("subject")))
-                kind = "aria" if "operas excerpts" in subject else "song" if "songs with piano" in subject else "index"
-                index.append((kind, row))
+                kind = score_subject(row)
+                if kind:
+                    index.append((kind, row))
         state["archive_start"] = (start+len(batch)) % max(1, len(archive))
     except (ValueError, KeyError, TypeError, OSError, HTTPException) as exc:
         errors["targeted"] = type(exc).__name__
@@ -473,7 +494,7 @@ def daily(core, raw, editions, state, fetch, today):
     archive = list(archive_items(core, raw))
     state.setdefault("failures", {})
     state.setdefault("queue", {})
-    index, music, errors = discover(fetch, state, archive)
+    index, music, errors = discover(fetch, state, archive, core)
     require(index or music, "all catalogues unavailable, retaining prior snapshot")
     audit_existing(editions, fetch, today, state)
     known = {identity(i) for i in core+editions}
@@ -503,6 +524,12 @@ def daily(core, raw, editions, state, fetch, today):
             cooldown = 7 if isinstance(exc, OSError) else 60
             state["queue"][key] = {"reason": reason[:96], "last": today,
                                    "retry": (date.fromisoformat(today)+timedelta(days=cooldown)).isoformat()}
+    unresolved = [item for item in core if not item.get("downloadUrl")]
+    # Use the same exact title/composer test as the archive. Keep proposals internal.
+    state["curated_review"] = coverage(
+        [dict(i, textSource=i["title"], composer=i.get("composer", "").split("·")[0]) for i in unresolved],
+        index, [],
+    )["review"]
     audit = coverage(archive, index, editions)
     for src, ids in state.get("archive", {}).get("review", {}).items():
         if src not in audit["edition"] and src not in audit["review"] and any(i["textSource"] == src for i in archive):

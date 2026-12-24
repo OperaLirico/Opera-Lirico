@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from weekly_digest import build_digest, eligible_items, parse_deadline
+from weekly_digest import build_digest, build_personalized_digest, eligible_items, parse_deadline
 
 
 class WeeklyDigestTests(unittest.TestCase):
@@ -36,6 +36,53 @@ class WeeklyDigestTests(unittest.TestCase):
             self.item(id="bad-date", application_deadline_at="not-a-date"),
         ]
         self.assertEqual([x["id"] for x in eligible_items(records, self.now)], ["sample"])
+
+    def test_date_only_in_both_complete_lists_and_no_synthetic_time(self):
+        rows = [self.item(id=str(i), title=f"Notice [{i}]", application_deadline_at=None,
+                          application_deadline_date=f"2026-11-{i:02}") for i in range(10, 23)]
+        rows.append(self.item(id="exact", application_deadline_at="2026-11-10T14:00:00+01:00"))
+        self.assertEqual(eligible_items(rows, self.now)[0]["id"], "exact")
+        for build in (build_digest, build_personalized_digest):
+            _, body, plain = build(rows, self.now)
+            for output in (body, plain):
+                self.assertIn("Notice [22]", output)
+                self.assertIn("2026年11月22日（具体时间未注明，请核对公告）", output)
+                self.assertNotIn("23:59", output)
+                self.assertIn("14:00", output)
+        self.assertIn("Notice [10]", build_personalized_digest(rows, self.now)[1]
+                      .split("一周内截止")[1].split("全部开放机会")[0])
+
+    def test_do_not_promote_ambiguous_dates_or_missing_evidence(self):
+        cases = [
+            dict(deadline_conflict=True), dict(application_open_at="2026-11-11T00:00:00+01:00"),
+            dict(application_open_at="unknown"), dict(application_deadline_date="2026-11-10"),
+            dict(application_deadline_at=None, application_deadline_date="2026-11-31"),
+            dict(application_deadline_at="invalid", application_deadline_date="2026-11-20"),
+            dict(announcement_url="https://example.org:99999/"),
+            dict(announcement_url="https://example.org/\nbad"),
+            dict(application_deadline_at="2026-11-20T18:00:00+01:88"),
+            dict(evidence=[]), dict(evidence=[None]), dict(checked_at="2027-01-01T10:00:00Z"),
+            dict(source_url=""), dict(announcement_url="javascript:void(0)"),
+            dict(evidence=[dict(url="https://other.example/", checked_at="2026-11-09T12:00:00Z",
+                                excerpt="not the organizer")]),
+        ] + [dict(registration_status=s) for s in ("closed", "preview", "withdrawn", "cancelled")]
+        for case in cases:
+            with self.subTest(case=case):
+                self.assertEqual(eligible_items([self.item(**case)], self.now), [])
+
+    def test_each_local_day_through_dst_and_year_boundaries(self):
+        from zoneinfo import ZoneInfo
+        rome = ZoneInfo("Europe/Rome")
+        for offset in range(370):
+            day = dt.date(2026, 1, 1) + dt.timedelta(days=offset)
+            end = dt.datetime.combine(day + dt.timedelta(days=1), dt.time(), rome)
+            end = end.astimezone(dt.timezone.utc)
+            record = self.item(application_deadline_at=None, application_deadline_date=str(day),
+                               checked_at="2025-12-01T00:00:00Z")
+            record["evidence"][0]["checked_at"] = record["checked_at"]
+            with self.subTest(day=day):
+                self.assertEqual(eligible_items([record], end - dt.timedelta(seconds=1)), [record])
+                self.assertEqual(eligible_items([record], end), [])
 
     def test_sorts_by_deadline(self):
         records = [

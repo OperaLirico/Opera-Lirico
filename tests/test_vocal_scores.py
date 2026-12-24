@@ -132,6 +132,35 @@ class VocalScoreTests(unittest.TestCase):
         self.assertFalse(active)
         self.assertEqual(state["held"][item["editionId"]]["reason"], "changed")
 
+    def test_priority_titles_share_one_archive_query(self):
+        from urllib.parse import parse_qs, urlsplit
+        seen = []
+        def empty(url,*args):
+            if "advancedsearch" in url:
+                seen.append(parse_qs(urlsplit(url).query)["q"][0])
+                return b'{"response":{"docs":[],"numFound":0}}'
+            raise OSError()
+        scores.discover(empty,{},[{"title":"Another Song","composer":"Other Author"}],CORE)
+        together = [query for query in seen if "nessun dorma" in query]
+        self.assertEqual(len(together),1)
+        self.assertIn('creator:"puccini"',together[0])
+        self.assertIn('title:"another song"',together[0])
+        self.assertNotIn('la donna',together[0])
+
+    def test_title_match_requires_a_musical_subject(self):
+        paper = dict(title="Nessun Dorma", identifier="pubmed-PMC3010078", subject="Research article")
+        self.assertIsNone(scores.score_subject(paper))
+        self.assertEqual(scores.score_subject(dict(paper,subject="Songs with piano")), "song")
+        self.assertEqual(scores.score_subject(dict(paper,subject="Operas -- Excerpts -- Vocal scores")), "aria")
+
+    def test_restricted_score_never_requested(self):
+        fetch = scores.Fetch()
+        with patch.object(scores, "check_url", return_value={"allowed":False, "status":"robots_disallowed"}), \
+                patch.object(fetch, "open") as opener:
+            with self.assertRaisesRegex(ValueError, "robots_disallowed"):
+                fetch("https://archive.org/details/example")
+            opener.assert_not_called()
+
     def test_two_days_duplicate_and_outage(self):
         state, current = {}, []
         song = copy.deepcopy(next(i for i in EDITIONS if i["editionId"].startswith("mutopia-")))

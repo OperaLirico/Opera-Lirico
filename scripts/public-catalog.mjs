@@ -121,8 +121,20 @@ export function records() {
       links:[['剧院公告',i.url],...related.map(r=>[r.title,'calls/'+r.id+'/']),['浏览歌剧试镜','#open-calls']]});
   }
   // Imported lyrics and candidate schools keep their original in-app visibility, no republication.
-  for(const i of [...feed('repertoire').items,...feed('vocal_scores').items]) {
-    const row=music(i); if(row) rows.push(row);
+  const curated=feed('repertoire').items;
+  const local=new Map(curated.filter(i=>i.editionId).map(i=>[i.editionId,i]));
+  for (const item of curated) {
+    const row=music(item); if(row) rows.push(row);
+  }
+  for (const item of feed('vocal_scores').items) {
+    const same=local.get(item.editionId);
+    if (same) {
+      if (same.sourceSha256!==item.scoreSha256 || same.title!==item.title ||
+          same.score.source_url!==item.score.source_url || same.scorePages!==item.scorePages)
+        throw Error('Conflicting library edition: '+item.editionId);
+      continue;
+    }
+    const row=music(item); if(row) rows.push(row);
   }
   return rows;
 }

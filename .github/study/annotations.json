@@ -1,0 +1,1635 @@
+{
+  "version": 1,
+  "references": {
+    "glossary": "https://en.wikipedia.org/wiki/Glossary_of_musical_terminology",
+    "dynamics": "https://en.wikipedia.org/wiki/Dynamics_(music)"
+  },
+  "terms": {
+    "maessig": {
+      "original": "Mäßig.",
+      "lang": "de",
+      "category": "速度",
+      "zh": "中速",
+      "explanation": "开头保持平稳的四拍律动，给唱词留出清晰的空间。",
+      "ambiguity": "谱上没有指定每分钟拍数。",
+      "reference": "glossary"
+    },
+    "p": {
+      "original": "p",
+      "lang": "it",
+      "category": "力度",
+      "zh": "弱",
+      "explanation": "piano 的缩写。减小音量，仍保持声音的连贯。",
+      "ambiguity": "这里是力度记号，不能解释为乐器名称。",
+      "reference": "dynamics"
+    },
+    "pp": {
+      "original": "pp",
+      "lang": "it",
+      "category": "力度",
+      "zh": "很弱",
+      "explanation": "pianissimo 的缩写。比 p 更轻，保持音色与线条的连续。",
+      "ambiguity": "相对前后力度判断，仍要听清音头。",
+      "reference": "dynamics"
+    },
+    "cresc": {
+      "original": "cresc.",
+      "lang": "it",
+      "category": "力度",
+      "zh": "渐强",
+      "explanation": "crescendo 的缩写。让声音在一段时间里逐步增强。",
+      "ambiguity": "速度与力度分开处理，避免不自觉地加快。",
+      "reference": "glossary"
+    },
+    "fp": {
+      "original": "fp",
+      "lang": "it",
+      "category": "力度",
+      "zh": "强后即弱",
+      "explanation": "forte piano 连用。强音发出后立即转弱，听清两层力度。",
+      "ambiguity": "勿与渐弱、重音或古钢琴的名称混淆。",
+      "reference": "dynamics"
+    },
+    "zart": {
+      "original": "Zart bewegt",
+      "lang": "de",
+      "category": "表情与速度",
+      "zh": "轻柔而流动",
+      "explanation": "zart 提示柔和的音色，bewegt 提示三拍子的流动感。",
+      "ambiguity": "没有固定的节拍器数值。",
+      "reference": "glossary"
+    },
+    "moderato": {
+      "original": "Moderato",
+      "lang": "it",
+      "category": "速度",
+      "zh": "中板",
+      "explanation": "用从容的中速唱出长音，注意内在拍点。",
+      "ambiguity": "速度术语不能决定音量。",
+      "reference": "glossary"
+    },
+    "andantino": {
+      "original": "Andantino",
+      "lang": "it",
+      "category": "速度",
+      "zh": "小行板",
+      "explanation": "在行板附近保持流动感。先找到长乐句的呼吸，再确定脉搏。",
+      "ambiguity": "不同年代对它比行板稍快还是稍慢的理解并不一致，须结合上下文。",
+      "reference": "glossary"
+    },
+    "andante": {
+      "original": "Andante",
+      "lang": "it",
+      "category": "速度",
+      "zh": "行板",
+      "explanation": "像自然步行那样，拍与拍之间均匀向前。",
+      "ambiguity": "不要把每一拍都唱成重音。",
+      "reference": "glossary"
+    },
+    "dolce": {
+      "original": "dolce",
+      "lang": "it",
+      "category": "表情",
+      "zh": "柔美地",
+      "explanation": "让发音与音色柔和，元音之间平顺衔接。",
+      "ambiguity": "音色与音量是两件事，不能直接把 dolce 换成 p。",
+      "reference": "glossary"
+    },
+    "gradual": {
+      "original": "cresc. poco a poco",
+      "lang": "it",
+      "category": "力度",
+      "zh": "一点一点地渐强",
+      "explanation": "poco a poco 修饰渐强的过程，给声音留出逐渐展开的空间。",
+      "ambiguity": "保持拍速，避免过早达到最强点。",
+      "reference": "glossary"
+    },
+    "mf": {
+      "original": "mf",
+      "lang": "it",
+      "category": "力度",
+      "zh": "中强",
+      "explanation": "mezzo forte 的缩写。力度在 mp 和 f 之间，具有一定分量。",
+      "ambiguity": "相对前后力度判断，不等于最大音量的一半。",
+      "reference": "dynamics"
+    },
+    "f": {
+      "original": "f",
+      "lang": "it",
+      "category": "力度",
+      "zh": "强",
+      "explanation": "forte 的缩写。声音清晰、有分量，力度关系由上下文决定。",
+      "ambiguity": "保持元音通畅，避免用突然的重音代替整段力度。",
+      "reference": "dynamics"
+    }
+  },
+  "volumes": {
+    "ia-rigolettooperain00verd_1": {
+      "work": "Rigoletto",
+      "composer": "Giuseppe Verdi",
+      "kind": "声乐钢琴缩谱",
+      "publisher": "Boosey",
+      "source": "https://archive.org/details/rigolettooperain00verd_1",
+      "catalogueExtent": 235,
+      "access": "link_only"
+    },
+    "ia-31761034914499": {
+      "work": "La traviata",
+      "composer": "Giuseppe Verdi",
+      "kind": "声乐钢琴缩谱",
+      "publisher": "L. Escudier",
+      "source": "https://archive.org/details/31761034914499",
+      "catalogueExtent": 276,
+      "access": "link_only"
+    }
+  },
+  "editions": [
+    {
+      "id": "mutopia-1001",
+      "title": "An die Musik, D 547",
+      "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1001",
+      "file": "data/scores/an-die-musik.pdf",
+      "sha256": "b44d223f62f95cfb1ae82271951219cb6085fb1f31d685f7f73c9d1a961860b6",
+      "credit": "An die Musik, D 547. Ph. Raynaud, Mutopia-2007/09/07-1001.",
+      "rights": {
+        "composition": "Franz Schubert · 19 世纪作品，美国公版",
+        "edition": "Mutopia #1001 · 谱尾及作品页均声明公版",
+        "arrangement": "独唱与钢琴 · 德语 · 沿用该版，无新增改编",
+        "lyrics": "Franz von Schober (1798–1882) · 19 世纪诗，美国公版",
+        "translation": "据本版原文独立撰写中文学习注释，无第三方译文",
+        "digital": "https://www.mutopiaproject.org/legal.html#publicdomain",
+        "territories": [
+          "US"
+        ],
+        "checked": "2026-12-22T20:16:11+00:00"
+      },
+      "pages": [
+        {
+          "image": "data/study/an-die-musik-1.png",
+          "sha256": "b7cbbeb538e86170ebefe1f023b4e3d4424e337a1b2dff9a3485c7a1bd3813c1"
+        },
+        {
+          "image": "data/study/an-die-musik-2.png",
+          "sha256": "e7a002794a19b6587f038d4497e3ae8adb867b768c157de9866132b89a676671"
+        }
+      ],
+      "roles": [
+        "向音乐致谢的歌者"
+      ],
+      "intro": "诗人把音乐当作可以对话的朋友。两段共用旋律。先听第一段从困顿转向温暖，再把第二段的感谢唱给一个具体的「你」。",
+      "terms": [
+        {
+          "term": "maessig",
+          "at": [
+            1,
+            218,
+            196
+          ],
+          "part": "全曲"
+        },
+        {
+          "term": "p",
+          "at": [
+            1,
+            232,
+            346
+          ],
+          "part": "钢琴"
+        },
+        {
+          "term": "pp",
+          "at": [
+            1,
+            600,
+            346
+          ],
+          "part": "钢琴",
+          "context": "舒伯特在歌声进入时收轻伴奏。比较前奏的 p，听两层音量如何交接。"
+        },
+        {
+          "term": "cresc",
+          "at": [
+            2,
+            688,
+            209
+          ],
+          "part": "钢琴"
+        },
+        {
+          "term": "p",
+          "at": [
+            2,
+            455,
+            440
+          ],
+          "part": "钢琴"
+        },
+        {
+          "term": "fp",
+          "at": [
+            2,
+            148,
+            580
+          ],
+          "part": "钢琴"
+        },
+        {
+          "term": "fp",
+          "at": [
+            2,
+            340,
+            580
+          ],
+          "part": "钢琴"
+        }
+      ],
+      "phrases": [
+        {
+          "verse": 1,
+          "role": "向音乐致谢的歌者",
+          "at": [
+            [
+              1,
+              631,
+              250
+            ],
+            [
+              1,
+              139,
+              523
+            ]
+          ],
+          "source": "Du holde Kunst, in wie viel grauen Stunden,",
+          "literal": "你，可爱的艺术，在多少灰暗的时刻，",
+          "translation": "亲爱的音乐，多少次在黯淡的时光里，",
+          "note": "holde 是阴性形容词，修饰被直接呼唤的 Kunst。唱完 Kunst 后仍要把气息送向下句。"
+        },
+        {
+          "verse": 1,
+          "role": "向音乐致谢的歌者",
+          "at": [
+            [
+              1,
+              555,
+              523
+            ],
+            [
+              1,
+              147,
+              777
+            ]
+          ],
+          "source": "Wo mich des Lebens wilder Kreis umstrickt,",
+          "literal": "当生活狂乱的循环缠住我的时候，",
+          "translation": "当我深陷纷乱的生活，",
+          "note": "des Lebens 是前置的第二格，说明 wilder Kreis 属于什么。mich 是被困住的人。"
+        },
+        {
+          "verse": 1,
+          "role": "向音乐致谢的歌者",
+          "at": [
+            [
+              1,
+              565,
+              777
+            ],
+            [
+              2,
+              135,
+              127
+            ]
+          ],
+          "source": "Hast du mein Herz zu warmer Lieb entzunden,",
+          "literal": "你使我的心燃起温暖的爱，",
+          "translation": "你让我的心重新燃起温情，",
+          "note": "Lieb 省去了 Liebe 的词尾。翻页后才唱到过去分词 entzunden，连着 hast 理解。"
+        },
+        {
+          "verse": 1,
+          "role": "向音乐致谢的歌者",
+          "at": [
+            [
+              2,
+              585,
+              127
+            ],
+            [
+              2,
+              136,
+              349
+            ],
+            [
+              2,
+              458,
+              349
+            ]
+          ],
+          "source": "Hast mich in eine beßre Welt entrückt, in eine beßre Welt entrückt.",
+          "literal": "把我带到一个更好的世界，带到一个更好的世界。",
+          "translation": "你引我远离纷扰，走进更美好的天地。",
+          "note": "beßre 即 bessere。重复时留意伴奏转弱，让最后一个 entrückt 安定下来。"
+        },
+        {
+          "verse": 2,
+          "role": "向音乐致谢的歌者",
+          "at": [
+            [
+              1,
+              630,
+              269
+            ],
+            [
+              1,
+              141,
+              542
+            ]
+          ],
+          "source": "Oft hat ein Seufzer, deiner Harf entflossen,",
+          "literal": "常常，一声从你的竖琴里流出的叹息，",
+          "translation": "常有一缕叹息从你的琴弦间流出，",
+          "note": "Harf 省略 Harfe 的词尾。deiner Harf 表示叹息的来源。"
+        },
+        {
+          "verse": 2,
+          "role": "向音乐致谢的歌者",
+          "at": [
+            [
+              1,
+              553,
+              542
+            ],
+            [
+              1,
+              147,
+              797
+            ]
+          ],
+          "source": "Ein süßer, heiliger Akkord von dir,",
+          "literal": "来自你的一个甜美、神圣的和弦，",
+          "translation": "化作你那甜美而神圣的和弦，",
+          "note": "Akkord 与前句的 Seufzer 相呼应。Ak-kord 分跨两行，勿在词中换气。"
+        },
+        {
+          "verse": 2,
+          "role": "向音乐致谢的歌者",
+          "at": [
+            [
+              1,
+              569,
+              797
+            ],
+            [
+              2,
+              138,
+              146
+            ]
+          ],
+          "source": "Den Himmel beßrer Zeiten mir erschlossen,",
+          "literal": "为我打开了更好时光的天空，",
+          "translation": "让我望见美好时光的晴空。",
+          "note": "hat 与 erschlossen 构成完成时。mir 是受益者，宾语是 den Himmel。"
+        },
+        {
+          "verse": 2,
+          "role": "向音乐致谢的歌者",
+          "at": [
+            [
+              2,
+              593,
+              146
+            ],
+            [
+              2,
+              135,
+              368
+            ],
+            [
+              2,
+              453,
+              368
+            ]
+          ],
+          "source": "Du holde Kunst, ich danke dir dafür, Du holde Kunst, ich danke dir!",
+          "literal": "你，可爱的艺术，我为此感谢你。你，可爱的艺术，我感谢你！",
+          "translation": "亲爱的音乐，为这一切谢谢你。音乐啊，谢谢你！",
+          "note": "danken 后接第三格 dir。第二次呼唤省去 dafür，把落点放在 dir。"
+        }
+      ]
+    },
+    {
+      "id": "mutopia-1037",
+      "title": "Wiegenlied, Op. 49 No. 4",
+      "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1037",
+      "file": "data/scores/wiegenlied-op49-4.pdf",
+      "sha256": "38255ca0d683352b5c5aab2abc9a81dd5c24da147ee9fca55a36a55cfe35eae8",
+      "credit": "Brahms, Wiegenlied, Op. 49 No. 4. 森 章吾, Mutopia-2007/11/04-1037.",
+      "rights": {
+        "composition": "Johannes Brahms · 19 世纪作品，美国公版",
+        "edition": "Mutopia #1037 · 谱尾及作品页均声明公版",
+        "arrangement": "独唱与钢琴 · 德语 · 沿用该版，无新增改编",
+        "lyrics": "Des Knaben Wunderhorn 传统歌谣与 Georg Scherer (1849) 的诗 · 19 世纪德语原词，美国公版",
+        "translation": "据本版原文独立撰写中文学习注释，无第三方译文",
+        "digital": "https://www.mutopiaproject.org/legal.html#publicdomain",
+        "territories": [
+          "US"
+        ],
+        "checked": "2026-12-22T20:16:11+00:00"
+      },
+      "pages": [
+        {
+          "image": "data/study/wiegenlied-op49-4-1.png",
+          "sha256": "6b68fc604c40e27eaf8b9f674d4a6a5e061d1e5c05148bce1fd3b63b2b6d7f65"
+        }
+      ],
+      "roles": [
+        "哄孩子入睡的人"
+      ],
+      "intro": "两段唱词写在同一行旋律下。第一段是床边的晚安，第二段把视线带进梦里。钢琴的切分与声乐的三拍彼此错开。",
+      "terms": [
+        {
+          "term": "zart",
+          "at": [
+            1,
+            208,
+            137
+          ],
+          "part": "声乐"
+        }
+      ],
+      "phrases": [
+        {
+          "verse": 1,
+          "role": "哄孩子入睡的人",
+          "at": [
+            [
+              1,
+              403,
+              186
+            ],
+            [
+              1,
+              102,
+              423
+            ]
+          ],
+          "source": "Guten Abend, gut' Nacht, mit Rosen bedacht, mit Näg'lein besteckt, schlupf' unter die Deck':",
+          "literal": "晚上好，晚安，盖着玫瑰，缀着小花，钻到被子下面去。",
+          "translation": "晚安呀，玫瑰与小花簇拥着你，快钻进温暖的被窝。",
+          "note": "Näg’lein 是旧词，所指植物有不同解释，此处保留花的意象。schlupf’ 是对一个人说的命令式。"
+        },
+        {
+          "verse": 1,
+          "role": "哄孩子入睡的人",
+          "at": [
+            [
+              1,
+              584,
+              423
+            ],
+            [
+              1,
+              107,
+              654
+            ],
+            [
+              1,
+              302,
+              654
+            ]
+          ],
+          "source": "Morgen früh, wenn Gott will, wirst du wieder geweckt.",
+          "literal": "明早，如果上帝愿意，你会再次被唤醒。",
+          "translation": "愿上帝守护你，明早再唤你醒来。",
+          "note": "wirst … geweckt 是被动式。整句在末行再唱一次，wenn Gott will 是插入的条件从句。",
+          "repeatAt": [
+            3
+          ]
+        },
+        {
+          "verse": 2,
+          "role": "哄孩子入睡的人",
+          "at": [
+            [
+              1,
+              403,
+              206
+            ],
+            [
+              1,
+              110,
+              442
+            ]
+          ],
+          "source": "Guten Abend, gut' Nacht, von Eng'lein bewacht, die zeigen im Traum dir Christkindleins Baum:",
+          "literal": "晚上好，晚安，小天使们守着你，在梦里给你看圣婴的树。",
+          "translation": "晚安，在小天使的守护下，梦中会亮起圣诞树。",
+          "note": "die 指前面的天使们。Eng’lein 是 Engel 的小称，Christkindleins 是第二格。"
+        },
+        {
+          "verse": 2,
+          "role": "哄孩子入睡的人",
+          "at": [
+            [
+              1,
+              577,
+              442
+            ],
+            [
+              1,
+              95,
+              674
+            ],
+            [
+              1,
+              295,
+              674
+            ]
+          ],
+          "source": "Schlaf nun selig und süss, schau' im Traum 's Paradies.",
+          "literal": "现在幸福而香甜地睡吧，在梦里看见天堂。",
+          "translation": "安睡吧，愿你的梦甜美如天堂。",
+          "note": "保留此版 süss 的拼写。’s 是 das 的省略。注意末行重复这句，轻轻收束。",
+          "repeatAt": [
+            3
+          ]
+        }
+      ],
+      "questions": [
+        "谱面印作 Teneramante，需核对意大利语原词。未将该处自动注释。"
+      ]
+    },
+    {
+      "id": "mutopia-2247",
+      "title": "Vocalise № 1",
+      "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=2247",
+      "file": "data/scores/abt-vocalise-1.pdf",
+      "sha256": "f05c5b0994edd43eef284e9bb12c3dce112060f449185ef3de2704f3b5367ba0",
+      "credit": "Franz Abt, Vocalise № 1. Practical Singing Tutor for All Voices, G. Schirmer, 1892, ed. Max Spicker. Typeset by Anonymous, Mutopia-2019/07/24-2247.",
+      "rights": {
+        "composition": "Franz Abt · 19 世纪作品，美国公版",
+        "edition": "Mutopia #2247 · 谱尾及作品页均声明公版",
+        "arrangement": "声乐与钢琴 · 唱名练习 · 沿用该版，无新增改编",
+        "lyrics": "仅有唱名，无文学歌词",
+        "translation": "据本版原文独立撰写中文学习注释，无第三方译文",
+        "digital": "https://www.mutopiaproject.org/legal.html#publicdomain",
+        "territories": [
+          "US"
+        ],
+        "checked": "2026-12-22T20:16:11+00:00"
+      },
+      "pages": [
+        {
+          "image": "data/study/abt-vocalise-1-1.png",
+          "sha256": "f47dac5b3a0640e6ba44dac3c5dbde680ca312b2120744ba2c138918bb96e285"
+        }
+      ],
+      "roles": [
+        "练习者"
+      ],
+      "intro": "前两行谱表分别给出高低两个八度的唱名旋律。选择舒适的音区，先读唱名，再用一个元音连唱。注意长音上力度的起伏。",
+      "terms": [
+        {
+          "term": "moderato",
+          "at": [
+            1,
+            161,
+            66
+          ],
+          "part": "全曲"
+        },
+        {
+          "term": "p",
+          "at": [
+            1,
+            809,
+            43
+          ],
+          "part": "上方旋律"
+        },
+        {
+          "term": "p",
+          "at": [
+            1,
+            809,
+            126
+          ],
+          "part": "下方旋律"
+        }
+      ],
+      "phrases": []
+    },
+    {
+      "id": "mutopia-368",
+      "title": "Après un Rêve",
+      "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=368",
+      "file": "data/scores/apres-un-reve.pdf",
+      "sha256": "31d8d6fa08c09fb65d33213086285557ebd64b924b2265208798c20e77c4652e",
+      "credit": "Gabriel Fauré, Après un Rêve. Text: Romain Bussine. Typeset by Tak-Shing Chan, Mutopia-2014/02/24-368.",
+      "rights": {
+        "composition": "Gabriel Fauré (1845–1924), Choudens 1880",
+        "edition": "Mutopia #368 · 目录及谱尾公版声明",
+        "arrangement": "沿用该版本独唱与钢琴排印，未另改编",
+        "lyrics": "Romain Bussine (1830–1899), French text published in the 19th century",
+        "translation": "据本版原文独立撰写中文学习注释，无第三方译文",
+        "digital": "https://www.mutopiaproject.org/legal.html#publicdomain",
+        "territories": [
+          "US"
+        ],
+        "checked": "2026-12-23T07:50:28+00:00"
+      },
+      "pages": [
+        {
+          "image": "data/study/apres-un-reve-1.png",
+          "sha256": "c7a017a9ff5022e4123b4cdfe03a6799571b275778b84a8a275b5871f2ca6d3b"
+        },
+        {
+          "image": "data/study/apres-un-reve-2.png",
+          "sha256": "630ebedb71d2769be10d18aab9ca8c64d51f3f39d99270cb168d352cf0317af2"
+        }
+      ],
+      "roles": [
+        "从梦中惊醒的人"
+      ],
+      "intro": "钢琴反复的和弦托住绵长的法语句子。先唱梦里的光，到了两声 Hélas 才让醒来的痛苦打断回忆。",
+      "terms": [
+        {
+          "term": "andantino",
+          "at": [
+            1,
+            174,
+            135
+          ],
+          "part": "全曲",
+          "context": "三拍子的和弦持续向前，声乐可在上方舒展。"
+        },
+        {
+          "term": "dolce",
+          "at": [
+            1,
+            318,
+            131
+          ],
+          "part": "声乐",
+          "context": "由 Dans un sommeil 轻轻入句，保持辅音清晰。"
+        },
+        {
+          "term": "pp",
+          "at": [
+            1,
+            193,
+            218
+          ],
+          "part": "钢琴",
+          "context": "第一小节便开始，给独唱留出音色空间。"
+        },
+        {
+          "term": "gradual",
+          "at": [
+            2,
+            710,
+            76
+          ],
+          "part": "声乐",
+          "context": "从 splendeurs 向下一个乐句逐步积累。"
+        },
+        {
+          "term": "f",
+          "at": [
+            2,
+            371,
+            281
+          ],
+          "part": "声乐",
+          "context": "第一次 Hélas 的后半音节到达强音。"
+        },
+        {
+          "term": "cresc",
+          "at": [
+            2,
+            693,
+            529
+          ],
+          "part": "声乐",
+          "context": "让连续的 Reviens 逐步展开。"
+        },
+        {
+          "term": "f",
+          "at": [
+            2,
+            112,
+            726
+          ],
+          "part": "声乐",
+          "context": "跨行的 radieuse 在这里到达强音。"
+        },
+        {
+          "term": "p",
+          "at": [
+            2,
+            342,
+            727
+          ],
+          "part": "声乐",
+          "context": "最后一次 Reviens 立即收回。"
+        },
+        {
+          "term": "pp",
+          "at": [
+            2,
+            552,
+            724
+          ],
+          "part": "声乐",
+          "context": "在 mystérieuse 的长线条里继续收轻。"
+        },
+        {
+          "term": "p",
+          "at": [
+            2,
+            342,
+            835
+          ],
+          "part": "钢琴",
+          "context": "与独唱一同减弱。"
+        },
+        {
+          "term": "pp",
+          "at": [
+            2,
+            554,
+            835
+          ],
+          "part": "钢琴",
+          "context": "把最后的和弦留在极轻的层次。"
+        }
+      ],
+      "phrases": [
+        {
+          "verse": 1,
+          "role": "从梦中惊醒的人",
+          "at": [
+            [
+              1,
+              303,
+              174
+            ]
+          ],
+          "source": "Dans un sommeil que charmait ton image",
+          "literal": "在一场因你的身影而迷人的睡梦里，",
+          "translation": "梦中，你的身影令我沉醉。",
+          "note": "关系词 que 指 sommeil，是 charmait 的宾语。倒装后的 ton image 才是主语。"
+        },
+        {
+          "verse": 1,
+          "role": "从梦中惊醒的人",
+          "at": [
+            [
+              1,
+              816,
+              174
+            ],
+            [
+              1,
+              97,
+              380
+            ]
+          ],
+          "source": "Je rêvais le bonheur, ardent mirage,",
+          "literal": "我梦见幸福，那炽热的幻景，",
+          "translation": "我梦见炽烈的幸福，仿佛海市蜃楼。",
+          "note": "rêvais 用未完成过去时，描写持续的梦境。跨行的 bonheur 连成一个词。"
+        },
+        {
+          "verse": 1,
+          "role": "从梦中惊醒的人",
+          "at": [
+            [
+              1,
+              574,
+              380
+            ],
+            [
+              1,
+              109,
+              589
+            ]
+          ],
+          "source": "Tes yeux étaint plus doux, ta voix pure et sonore,",
+          "literal": "你的眼睛更温柔，你的声音纯净而响亮，",
+          "translation": "你目光愈发温柔，声音清澈动人。",
+          "note": "此版印作 étaint，按 étaient 理解。后半句省略了系动词。"
+        },
+        {
+          "verse": 1,
+          "role": "从梦中惊醒的人",
+          "at": [
+            [
+              1,
+              234,
+              589
+            ]
+          ],
+          "source": "Tu rayonnais comme un ciel éclairé par l'aurore;",
+          "literal": "你像被曙光照亮的天空一样发光。",
+          "translation": "你如晨曦里的天空，满身光芒。",
+          "note": "éclairé 修饰 ciel，par 引出光的来源。让声音从 rayonnais 延伸到 aurore。"
+        },
+        {
+          "verse": 2,
+          "role": "从梦中惊醒的人",
+          "at": [
+            [
+              1,
+              107,
+              794
+            ]
+          ],
+          "source": "Tu m'appelais et je quittais la terre",
+          "literal": "你在呼唤我，我离开大地，",
+          "translation": "你一唤我，我便告别人间，",
+          "note": "两个未完成过去时把应答写成连续的画面。"
+        },
+        {
+          "verse": 2,
+          "role": "从梦中惊醒的人",
+          "at": [
+            [
+              1,
+              527,
+              794
+            ],
+            [
+              2,
+              107,
+              126
+            ]
+          ],
+          "source": "Pour m'enfuir avec toi vers la lumière,",
+          "literal": "为与你一起逃向光明，",
+          "translation": "随你飞向光明。",
+          "note": "pour 加不定式表示目的。lumière 跨页，翻页时不要另起一个词。"
+        },
+        {
+          "verse": 2,
+          "role": "从梦中惊醒的人",
+          "at": [
+            [
+              2,
+              239,
+              126
+            ]
+          ],
+          "source": "Les cieux pour nous entr'ouvraient leurs nues,",
+          "literal": "诸天为我们微微打开它们的云层，",
+          "translation": "天空为我们拨开了云幕。",
+          "note": "nues 是诗语中的云。entr’ouvrir 表示略微打开。"
+        },
+        {
+          "verse": 2,
+          "role": "从梦中惊醒的人",
+          "at": [
+            [
+              2,
+              638,
+              126
+            ],
+            [
+              2,
+              101,
+              350
+            ]
+          ],
+          "source": "Splendeurs inconnues, lueurs divines entrevues,",
+          "literal": "未知的辉煌，隐约瞥见的神圣微光，",
+          "translation": "奇异的光华里，神圣的光只闪现了一瞬。",
+          "note": "两个名词短语相继出现。entrevues 与阴性复数 lueurs 呼应。"
+        },
+        {
+          "verse": 3,
+          "role": "从梦中惊醒的人",
+          "at": [
+            [
+              2,
+              318,
+              350
+            ]
+          ],
+          "source": "Hélas! Hélas, triste réveil des songes",
+          "literal": "唉！唉，从梦境中醒来多么悲伤，",
+          "translation": "唉，梦醒竟如此悲凉！",
+          "note": "两个感叹词中断前面连续的画面。第二次呼喊后保留走向 réveil 的动力。"
+        },
+        {
+          "verse": 3,
+          "role": "从梦中惊醒的人",
+          "at": [
+            [
+              2,
+              876,
+              350
+            ],
+            [
+              2,
+              96,
+              570
+            ]
+          ],
+          "source": "Je t'appelle, ô nuit, rends moi tes mensonges,",
+          "literal": "我呼唤你，夜啊，把你的谎言还给我，",
+          "translation": "夜啊，请听我的呼唤，把那美妙的幻梦还给我。",
+          "note": "t’ 指被人格化的夜。rends 是命令式，现代排写常见 rends-moi。"
+        },
+        {
+          "verse": 3,
+          "role": "从梦中惊醒的人",
+          "at": [
+            [
+              2,
+              642,
+              570
+            ],
+            [
+              2,
+              108,
+              786
+            ]
+          ],
+          "source": "Reviens, reviens radieuse,",
+          "literal": "回来吧，光辉灿烂的你，回来吧，",
+          "translation": "带着光辉回来吧，再回来吧！",
+          "note": "radieuse 用阴性，承接前面的 nuit。第二次 reviens 比第一次更迫切。"
+        },
+        {
+          "verse": 3,
+          "role": "从梦中惊醒的人",
+          "at": [
+            [
+              2,
+              297,
+              786
+            ]
+          ],
+          "source": "Reviens, ô nuit mystérieuse!",
+          "literal": "回来吧，神秘的夜！",
+          "translation": "回来吧，那神秘的夜啊！",
+          "note": "最后一次呼唤转弱。优先听声乐与钢琴如何一起收束。"
+        }
+      ],
+      "questions": [
+        "第 1 页谱下印作 étaint，现代法语通常写 étaient。保留印本，需对照原版核验。"
+      ]
+    },
+    {
+      "id": "mutopia-435",
+      "title": "Home, Sweet Home",
+      "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=435",
+      "file": "data/scores/home-sweet-home.pdf",
+      "sha256": "6b2944c549f889849979e1e2b02431797cbc2bc7881ed07ca05a7641262bf9a2",
+      "credit": "Henry Rowley Bishop, Home, Sweet Home. Text: John Howard Payne. Typeset by Stan Sanderson, Mutopia-2014/09/07-435.",
+      "rights": {
+        "composition": "Henry Rowley Bishop (1786–1855), 19th-century song",
+        "edition": "Mutopia #435 · 目录及谱尾公版声明",
+        "arrangement": "沿用该版本独唱与钢琴排印，未另改编",
+        "lyrics": "John Howard Payne (1792–1852), 19th-century English lyrics",
+        "translation": "据本版原文独立撰写中文学习注释，无第三方译文",
+        "digital": "https://www.mutopiaproject.org/legal.html#publicdomain",
+        "territories": [
+          "US"
+        ],
+        "checked": "2026-12-23T07:50:28+00:00"
+      },
+      "pages": [
+        {
+          "image": "data/study/home-sweet-home-1.png",
+          "sha256": "f51d0698cb0b9cf214c5b321623dced1cafb0c6f9e999e8c4f75cc3a7b1b1ce8"
+        },
+        {
+          "image": "data/study/home-sweet-home-2.png",
+          "sha256": "4c4e8747c4df4d17b21d95eeb07052a976bcda1afe3a9d54521a9341f6615cef"
+        }
+      ],
+      "roles": [
+        "远离家乡的歌者"
+      ],
+      "intro": "三段歌词共用一条旋律，副歌写在第 2 页。第一段对比宫殿和家，第二段望月思亲，第三段想起故园的茅屋与鸟鸣。",
+      "terms": [
+        {
+          "term": "andante",
+          "at": [
+            1,
+            203,
+            127
+          ],
+          "part": "声乐"
+        },
+        {
+          "term": "andante",
+          "at": [
+            1,
+            203,
+            248
+          ],
+          "part": "钢琴"
+        },
+        {
+          "term": "p",
+          "at": [
+            1,
+            203,
+            278
+          ],
+          "part": "钢琴"
+        },
+        {
+          "term": "mf",
+          "at": [
+            1,
+            305,
+            649
+          ],
+          "part": "声乐"
+        },
+        {
+          "term": "f",
+          "at": [
+            2,
+            341,
+            22
+          ],
+          "part": "声乐"
+        },
+        {
+          "term": "f",
+          "at": [
+            2,
+            344,
+            183
+          ],
+          "part": "钢琴"
+        },
+        {
+          "term": "p",
+          "at": [
+            2,
+            284,
+            307
+          ],
+          "part": "声乐"
+        },
+        {
+          "term": "mf",
+          "at": [
+            2,
+            818,
+            301
+          ],
+          "part": "声乐"
+        },
+        {
+          "term": "p",
+          "at": [
+            2,
+            284,
+            429
+          ],
+          "part": "钢琴"
+        },
+        {
+          "term": "mf",
+          "at": [
+            2,
+            818,
+            438
+          ],
+          "part": "钢琴"
+        },
+        {
+          "term": "f",
+          "at": [
+            2,
+            112,
+            550
+          ],
+          "part": "声乐"
+        },
+        {
+          "term": "f",
+          "at": [
+            2,
+            112,
+            681
+          ],
+          "part": "钢琴"
+        }
+      ],
+      "phrases": [
+        {
+          "verse": 1,
+          "role": "远离家乡的歌者",
+          "at": [
+            [
+              1,
+              209,
+              195
+            ],
+            [
+              1,
+              91,
+              465
+            ]
+          ],
+          "source": "'Mid pleasures and palaces though we may roam,",
+          "literal": "纵使我们徜徉于欢乐与宫殿之间，",
+          "translation": "任凭在外享尽荣华，",
+          "note": "’Mid 是 amid 的诗体缩写。though 表示让步，整句意思要等下一行才完整。"
+        },
+        {
+          "verse": 1,
+          "role": "远离家乡的歌者",
+          "at": [
+            [
+              1,
+              252,
+              465
+            ],
+            [
+              1,
+              89,
+              730
+            ]
+          ],
+          "source": "Be it ever so humble there's no place like home.",
+          "literal": "无论家多么简陋，没有地方像家一样。",
+          "translation": "哪怕家再简陋，也没有哪里比得上家。",
+          "note": "Be it ever so humble 是让步倒装。there’s 等于 there is，like 在这里表示「像」。"
+        },
+        {
+          "verse": 1,
+          "role": "远离家乡的歌者",
+          "at": [
+            [
+              1,
+              241,
+              730
+            ],
+            [
+              2,
+              90,
+              99
+            ]
+          ],
+          "source": "A charm from the skies seems to hallow us there,",
+          "literal": "一种来自天上的魅力仿佛在那里使我们蒙受祝福，",
+          "translation": "回到家，仿佛就有上天的祝福。",
+          "note": "hallow 在这里带有使之神圣的意思。there 指前句的家。"
+        },
+        {
+          "verse": 1,
+          "role": "远离家乡的歌者",
+          "at": [
+            [
+              2,
+              250,
+              99
+            ],
+            [
+              2,
+              86,
+              369
+            ]
+          ],
+          "source": "Which, seek thro' the world is ne'er met with elsewhere.",
+          "literal": "那份魅力，即使找遍世界，也从未在别处遇见。",
+          "translation": "这份温暖，走遍世界也寻不到。",
+          "note": "Which 回指 charm。thro’ 和 ne’er 分别是 through 与 never 的诗体缩写。"
+        },
+        {
+          "verse": 2,
+          "role": "远离家乡的歌者",
+          "at": [
+            [
+              1,
+              203,
+              211
+            ],
+            [
+              1,
+              95,
+              482
+            ]
+          ],
+          "source": "I gaze on the moon as I tread the drear wild,",
+          "literal": "我走过荒凉的旷野，凝望月亮，",
+          "translation": "我独行在荒野，抬头望月。",
+          "note": "gaze on 表示久久凝视，as 在此表示两个动作同时发生。"
+        },
+        {
+          "verse": 2,
+          "role": "远离家乡的歌者",
+          "at": [
+            [
+              1,
+              259,
+              482
+            ],
+            [
+              1,
+              92,
+              746
+            ]
+          ],
+          "source": "And feel that my mother now thinks of her child.",
+          "literal": "我感到母亲此刻正在想她的孩子。",
+          "translation": "我知道，这一刻母亲也在想我。",
+          "note": "her child 指歌者自己。第二段在同一旋律里把「家」具体化为母亲。"
+        },
+        {
+          "verse": 2,
+          "role": "远离家乡的歌者",
+          "at": [
+            [
+              1,
+              235,
+              746
+            ],
+            [
+              2,
+              95,
+              115
+            ]
+          ],
+          "source": "As she looks on that moon from our own cottage door,",
+          "literal": "当她从我们小屋的门口望着那轮月亮，",
+          "translation": "她也站在家门口，望着同一轮月亮。",
+          "note": "that moon 把相隔两地的母子连在同一幅画面里。"
+        },
+        {
+          "verse": 2,
+          "role": "远离家乡的歌者",
+          "at": [
+            [
+              2,
+              231,
+              115
+            ],
+            [
+              2,
+              91,
+              386
+            ]
+          ],
+          "source": "Thro' the woodbine whose fragrance shall cheer me no more.",
+          "literal": "透过那芬芳将不再使我欢欣的忍冬藤。",
+          "translation": "门前忍冬依然芬芳，我却再也闻不到了。",
+          "note": "whose fragrance 指藤蔓的香气。把 Thro’ 接到上句 looks on 的视线上。"
+        },
+        {
+          "verse": 3,
+          "role": "远离家乡的歌者",
+          "at": [
+            [
+              1,
+              203,
+              228
+            ],
+            [
+              1,
+              94,
+              498
+            ]
+          ],
+          "source": "An exile from home, splendor dazzles in vain,",
+          "literal": "离家漂泊，辉煌的事物也只是徒然耀眼，",
+          "translation": "身在异乡，再耀眼的繁华也打动不了我。",
+          "note": "in vain 指「徒然」。An exile from home 点明歌者的处境。"
+        },
+        {
+          "verse": 3,
+          "role": "远离家乡的歌者",
+          "at": [
+            [
+              1,
+              259,
+              498
+            ],
+            [
+              1,
+              94,
+              763
+            ]
+          ],
+          "source": "Oh give me my lowly thatch'd cottage again.",
+          "literal": "啊，把我简陋的茅草屋还给我吧。",
+          "translation": "啊，让我再回那间小茅屋吧。",
+          "note": "thatch’d 即 thatched，指屋顶覆着茅草。again 在谱中跨行。"
+        },
+        {
+          "verse": 3,
+          "role": "远离家乡的歌者",
+          "at": [
+            [
+              1,
+              241,
+              763
+            ],
+            [
+              2,
+              98,
+              132
+            ]
+          ],
+          "source": "The birds singing gaily that came at my call,",
+          "literal": "那些听到我的呼唤就飞来、快乐歌唱的鸟儿，",
+          "translation": "还有那群鸟儿，我一唤就飞来欢唱。",
+          "note": "that came at my call 修饰 birds。先保留悬念，下一句用 them 接住。"
+        },
+        {
+          "verse": 3,
+          "role": "远离家乡的歌者",
+          "at": [
+            [
+              2,
+              234,
+              132
+            ],
+            [
+              2,
+              103,
+              402
+            ]
+          ],
+          "source": "Give me them and that peace of mind dearer than all.",
+          "literal": "把它们和比一切都珍贵的内心安宁还给我。",
+          "translation": "我只想要它们，要那无可替代的安心。",
+          "note": "peace of mind 表示内心安宁，dearer than all 修饰这份安宁。"
+        },
+        {
+          "verse": 4,
+          "role": "远离家乡的歌者",
+          "at": [
+            [
+              2,
+              259,
+              386
+            ]
+          ],
+          "source": "Home, Home, Home sweet home.",
+          "literal": "家，家，甜蜜的家。",
+          "translation": "家啊，家啊，温暖的家。",
+          "note": "三段共用的副歌。soft 与 sweet 的意义不同，此处 sweet 指亲切可爱。",
+          "section": "副歌"
+        },
+        {
+          "verse": 4,
+          "role": "远离家乡的歌者",
+          "at": [
+            [
+              2,
+              878,
+              386
+            ],
+            [
+              2,
+              112,
+              626
+            ],
+            [
+              2,
+              444,
+              626
+            ]
+          ],
+          "source": "There's no place like home, Oh, there's no place like home.",
+          "literal": "没有地方像家一样，啊，没有地方像家一样。",
+          "translation": "哪里都比不上家。啊，还是家最好！",
+          "note": "副歌重复核心句。口语练习先慢读 no place，再把 like home 连起来。",
+          "section": "副歌"
+        }
+      ]
+    },
+    {
+      "id": "mutopia-580",
+      "title": "Sapphische Ode",
+      "source": "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=580",
+      "file": "data/scores/sapphische-ode.pdf",
+      "sha256": "4eef9d57c24853a56b8f220795a1cf86c9f3267e34eb6c8d3a53d65b1d6caa88",
+      "credit": "Johannes Brahms, Sapphische Ode. Text: Hans von Schmidt. Typeset by Daniel Johnson, Mutopia-2006/12/18-580.",
+      "rights": {
+        "composition": "Johannes Brahms (1833–1897), The University Society 1904",
+        "edition": "Mutopia #580 · 目录及谱尾公版声明",
+        "arrangement": "沿用该版本独唱与钢琴排印，未另改编",
+        "lyrics": "Hans von Schmidt (1856–1923), German poem in 1904 edition",
+        "translation": "据本版原文独立撰写中文学习注释，无第三方译文",
+        "digital": "https://www.mutopiaproject.org/legal.html#publicdomain",
+        "territories": [
+          "US"
+        ],
+        "checked": "2026-12-23T07:50:28+00:00"
+      },
+      "pages": [
+        {
+          "image": "data/study/sapphische-ode-1.png",
+          "sha256": "842232518500a2dcba3c88ee059a47e9926a85e4053799109681dbc9392db56a"
+        },
+        {
+          "image": "data/study/sapphische-ode-2.png",
+          "sha256": "a8fd95e911dbe1c4b2da663103bc4d442ea825747cbc9122d2234991349c7321"
+        }
+      ],
+      "roles": [
+        "追忆夜晚的歌者"
+      ],
+      "intro": "两节诗彼此映照。先听花香、摇动的树枝与露水，再听亲吻、心绪与眼泪。钢琴的力度变化连接了两幅画面。",
+      "terms": [
+        {
+          "term": "p",
+          "at": [
+            1,
+            189,
+            243
+          ],
+          "part": "钢琴"
+        },
+        {
+          "term": "pp",
+          "at": [
+            1,
+            448,
+            447
+          ],
+          "part": "钢琴"
+        },
+        {
+          "term": "pp",
+          "at": [
+            2,
+            466,
+            165
+          ],
+          "part": "钢琴"
+        },
+        {
+          "term": "pp",
+          "at": [
+            2,
+            888,
+            385
+          ],
+          "part": "钢琴"
+        }
+      ],
+      "phrases": [
+        {
+          "verse": 1,
+          "role": "追忆夜晚的歌者",
+          "at": [
+            [
+              1,
+              311,
+              178
+            ]
+          ],
+          "source": "Rosen brach ich nachts mir am dunklen Hage;",
+          "literal": "夜里我在幽暗的树篱边为自己折下玫瑰。",
+          "translation": "深夜，我从暗处的树篱折下玫瑰。",
+          "note": "Rosen 是前置宾语。brach 来自 brechen，Hage 保留旧式第三格词尾。"
+        },
+        {
+          "verse": 1,
+          "role": "追忆夜晚的歌者",
+          "at": [
+            [
+              1,
+              795,
+              178
+            ],
+            [
+              1,
+              91,
+              380
+            ]
+          ],
+          "source": "süßer hauchten Duft sie als je am Tage,",
+          "literal": "它们吐露的香气比白天任何时候都甜，",
+          "translation": "夜里的花香，竟比白日更甜。",
+          "note": "sie 指 Rosen。比较结构 süßer … als 把分散在句中的词连起来。"
+        },
+        {
+          "verse": 1,
+          "role": "追忆夜晚的歌者",
+          "at": [
+            [
+              1,
+              537,
+              380
+            ],
+            [
+              1,
+              122,
+              586
+            ]
+          ],
+          "source": "doch verstreuten reich die bewegten Äste",
+          "literal": "可是摇动的枝条纷纷洒下，",
+          "translation": "谁知枝头轻颤，抖落了满枝的",
+          "note": "主语 die bewegten Äste 在动词之后。跨行时保持 Äste 的两个音节连贯。"
+        },
+        {
+          "verse": 1,
+          "role": "追忆夜晚的歌者",
+          "at": [
+            [
+              1,
+              302,
+              586
+            ]
+          ],
+          "source": "Tau, der mich näßte.",
+          "literal": "露水，它打湿了我。",
+          "translation": "露珠，沾湿了我的衣裳。",
+          "note": "Tau 是上句迟来的宾语。näßte 保留本版旧拼写。"
+        },
+        {
+          "verse": 2,
+          "role": "追忆夜晚的歌者",
+          "at": [
+            [
+              1,
+              350,
+              788
+            ]
+          ],
+          "source": "Auch der Küsse Duft mich wie nie berückte,",
+          "literal": "亲吻的香气也使我前所未有地着迷，",
+          "translation": "那亲吻的芬芳，也让我从未如此沉醉。",
+          "note": "der Küsse 是第二格复数，修饰 Duft。这里用香气呼应第一节的玫瑰。"
+        },
+        {
+          "verse": 2,
+          "role": "追忆夜晚的歌者",
+          "at": [
+            [
+              1,
+              791,
+              788
+            ],
+            [
+              2,
+              77,
+              98
+            ]
+          ],
+          "source": "die ich nachts vom Strauch deiner Lippen pflückte:",
+          "literal": "这些吻是我夜里从你双唇的枝头采下的。",
+          "translation": "那一夜，我从你的唇边采下繁花般的吻。",
+          "note": "die 回指 Küsse。pflückte 与第一节的 brach 都有采摘之意。"
+        },
+        {
+          "verse": 2,
+          "role": "追忆夜晚的歌者",
+          "at": [
+            [
+              2,
+              548,
+              98
+            ],
+            [
+              2,
+              121,
+              316
+            ]
+          ],
+          "source": "doch auch dir, bewegt im Gemüt gleich jenen,",
+          "literal": "可是你也像那些枝条一样，心中颤动，",
+          "translation": "而你也如那夜的枝头，心绪轻颤，",
+          "note": "gleich jenen 呼应第一节的树枝。dir 和下句的眼泪一起理解。"
+        },
+        {
+          "verse": 2,
+          "role": "追忆夜晚的歌者",
+          "at": [
+            [
+              2,
+              266,
+              316
+            ]
+          ],
+          "source": "tauten die Tränen.",
+          "literal": "泪水如露珠般落下。",
+          "translation": "泪珠悄悄落了下来。",
+          "note": "tauten 与第一节的 Tau 形成声音和意象的呼应。主语 die Tränen 直到结尾才出现。"
+        }
+      ],
+      "questions": [
+        "第 1 页速度用字印作 Zeimlich，另有 mezzo voce.。两处原样保留，不自动套用近似术语。"
+      ]
+    }
+  ],
+  "editionQuestions": {
+    "data/scores/lascia-chio-pianga.pdf": {
+      "sha256": "7cea74498c5e0a70163b57b6784585ddc13217e4369ae881a1f31bce9659b078",
+      "source": "https://archive.org/details/rinaldo1711lasci00hand",
+      "question": "2026-12-23 核对 1911 年 Schirmer 版，馆藏 description 写 Version for soprano in C major。本站 PDF 第 2 页（印刷第 4 页）Aria 开头有一个降号。复核调性、版本和原调标识后再放行相关注释。"
+    }
+  }
+}

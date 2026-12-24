@@ -13,7 +13,6 @@ on:
       - "scrape_sources.py"
       - "grow_sources.py"
       - "discover_europe_institutions.py"
-      - "tests/test_europe_institution_discovery.py"
       - "audit_source_coverage.py"
       - "audit_opportunity_quality.py"
       - "weekly_digest.py"
@@ -27,11 +26,9 @@ on:
       - "data/masterclass_sources.json"
       - "data/masterclass_candidates.json"
       - "ops-dashboard/**"
-      - ".github/workflows/weekly-source-coverage.yml"
       - "tests/**"
       - "data/opportunity.schema.json"
       - "data/source_fetch_policies.json"
-      - ".github/workflows/source-quality-tests.yml"
   pull_request:
     branches: [main]
     paths:
@@ -70,13 +67,9 @@ on:
       - "audit_extraction_pilot.py"
       - "audit_workflow_security.py"
       - ".github/workflows/**"
-      - ".github/workflows/weekly-source-coverage.yml"
       - "tests/**"
       - "data/opportunity.schema.json"
       - "data/source_fetch_policies.json"
-      - ".github/workflows/source-quality-tests.yml"
-      - ".github/workflows/p2-p4-extraction-pilot.yml"
-      - ".github/workflows/**"
   workflow_dispatch:
 
 concurrency:
