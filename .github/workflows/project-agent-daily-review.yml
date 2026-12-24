@@ -5,6 +5,11 @@ on:
     # Run after the daily source refresh, masterclass discovery, and health check.
     - cron: "30 10 * * *"
   workflow_dispatch:
+    inputs:
+      preview:
+        description: Render the review without writing to the task queue
+        type: boolean
+        default: false
 
 permissions:
   actions: read
@@ -27,8 +32,9 @@ jobs:
         with:
           script: |
             const { owner, repo } = context.repo;
-            const now = Date.now();
-            const since = now - 24 * 60 * 60 * 1000;
+            const now = new Date(Date.now());
+            const preview = context.eventName === "workflow_dispatch" && context.payload.inputs?.preview === "true";
+            const since = now.getTime() - 24 * 60 * 60 * 1000;
             const [runsResponse, prsResponse, issuesResponse] = await Promise.all([
               github.rest.actions.listWorkflowRunsForRepo({
                 owner, repo, per_page: 100, created: `>=${new Date(since).toISOString()}`
@@ -39,10 +45,16 @@ jobs:
 
             const runs = runsResponse.data.workflow_runs || [];
             const latestCompletedByWorkflow = new Map();
+            // Production and PRs have separate incident histories. Preview runs
+            // of this workflow are useful evidence but do not replace a schedule.
             for (const run of runs
-              .filter(item => item.status === "completed")
+              .filter(item => item.status === "completed" && item.conclusion !== "skipped" &&
+                !(item.event === "workflow_dispatch" && item.name === context.workflow))
               .sort((a, b) => new Date(a.created_at) - new Date(b.created_at))) {
-              latestCompletedByWorkflow.set(run.workflow_id, run);
+              const scope = (run.event || "").startsWith("pull_request")
+                ? "pr:" + (run.pull_requests?.[0]?.number || run.head_branch || run.id)
+                : "branch:" + run.head_branch;
+              latestCompletedByWorkflow.set(run.workflow_id + "/" + scope, run);
             }
             // A failure is actionable only if it is still the latest completed run
             // for that workflow. A later successful run means the incident recovered.
@@ -63,7 +75,7 @@ jobs:
               return { run, failedJobs, failedSteps };
             }));
             const stalePrs = prsResponse.data.filter(pr =>
-              !pr.draft && new Date(pr.updated_at).getTime() < now - 7 * 24 * 60 * 60 * 1000
+              !pr.draft && new Date(pr.updated_at).getTime() < now.getTime() - 7 * 24 * 60 * 60 * 1000
             );
             const queueTitle = "OperaLab. — project agent task queue";
             const existing = issuesResponse.data.find(issue =>
@@ -73,7 +85,7 @@ jobs:
             const lines = [
               "## OperaLab. daily project review",
               "",
-              `- Generated: ${new Date(now).toISOString()}`,
+              `- Generated: ${now.toISOString()}`,
               "- Mode: read-only monitoring and deterministic task prioritization",
               "- Safety: this agent does not edit source code, merge PRs, publish records, or send messages.",
               "",
@@ -109,7 +121,9 @@ jobs:
             );
             const body = lines.join("\n");
 
-            if (tasks.length) {
+            if (preview) {
+              core.info("Preview only. No task queue writes.");
+            } else if (tasks.length) {
               if (existing) {
                 await github.rest.issues.update({ owner, repo, issue_number: existing.number, body });
                 core.info(`Updated project task queue issue #${existing.number}`);
@@ -125,7 +139,7 @@ jobs:
               core.info("No actionable findings; no issue created.");
             }
 
-            // Summarize the existing API sample only. Do not generate extra issues.
+            // Keep the sample explicit, including failures superseded by later successes.
             const measured = runs.filter(r => ['success', 'failure'].includes(r.conclusion));
             const passed = measured.filter(r => r.conclusion === 'success').length;
             const elapsed = measured.map(r => (Date.parse(r.updated_at) - Date.parse(r.run_started_at)) / 1000)

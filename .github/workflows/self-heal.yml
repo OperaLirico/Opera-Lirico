@@ -7,6 +7,11 @@ on:
   schedule:
     - cron: "17 */2 * * *"
   workflow_dispatch:
+    inputs:
+      preview:
+        description: Inspect retry decisions without starting any retries
+        type: boolean
+        default: false
 
 permissions:
   actions: write
@@ -25,6 +30,7 @@ jobs:
         uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd # v8
         with:
           script: |
+            const preview = context.eventName === "workflow_dispatch" && context.payload.inputs?.preview === "true";
             const WINDOW_HOURS = 12;
             const MAX_ATTEMPTS = 2; // original run + one retry
             const MAX_RERUNS_PER_SWEEP = 2;
@@ -105,11 +111,17 @@ jobs:
               run.status === "completed" && run.conclusion === "failure" &&
               run.event === "schedule" &&
               run.head_branch === "main" &&
-              RETRYABLE_STEPS[run.name] &&
-              (run.run_attempt || 1) < MAX_ATTEMPTS
+              Object.hasOwn(RETRYABLE_STEPS, run.name) &&
+              Number.isInteger(run.run_attempt) && run.run_attempt > 0 && run.run_attempt < MAX_ATTEMPTS
             );
 
             const lines = [];
+            // These are observed outcomes, not claims about who initiated the retry.
+            const repeated = runs.filter(r => r.event === "schedule" && r.head_branch === "main" &&
+              r.run_attempt > 1 && Object.hasOwn(RETRYABLE_STEPS, r.name));
+            for (const r of repeated) {
+              lines.push(`- **${r.name}** #${r.run_number} attempt ${r.run_attempt}: ${r.conclusion || r.status}`);
+            }
             let rerun = 0, requests = 0;
             for (const run of candidates) {
               if (requests >= MAX_RERUNS_PER_SWEEP) {
@@ -143,6 +155,24 @@ jobs:
                 continue;
               }
 
+              // Re-read immediately before the write. A manual retry, new run or
+              // incomplete response invalidates the previously observed failure.
+              const response = await github.rest.actions.listWorkflowRuns({
+                ...context.repo, workflow_id: run.workflow_id, branch: "main", per_page: 20,
+              });
+              const latest = response.data.workflow_runs.find(r => r.conclusion !== "skipped" &&
+                ["schedule", "workflow_dispatch", "push"].includes(r.event));
+              if (!latest || latest.id !== run.id || latest.run_attempt !== run.run_attempt ||
+                  latest.status !== "completed" || latest.conclusion !== "failure" ||
+                  latest.head_branch !== "main" || latest.event !== "schedule") {
+                lines.push(`- no retry for **${run.name}** #${run.run_number}: latest state changed or unconfirmed`);
+                continue;
+              }
+              if (preview) {
+                lines.push(`- eligible in preview **${run.name}** #${run.run_number}`);
+                requests++;
+                continue;
+              }
               try {
                 requests++;
                 await github.rest.actions.reRunWorkflowFailedJobs({
@@ -151,7 +181,7 @@ jobs:
                   run_id: run.id,
                 });
                 rerun += 1;
-                lines.push(`- retried **${run.name}** #${run.run_number} once after eligible transient step failure`);
+                lines.push(`- retried **${run.name}** #${run.run_number} once after an eligible step failure`);
               } catch (error) {
                 core.setFailed("Retry request failed; inspect run status before further action.");
                 lines.push(`- retry request failed for **${run.name}** #${run.run_number}: ${String(error.message || error).slice(0, 120)}`);
@@ -159,7 +189,7 @@ jobs:
             }
 
             const summary = [
-              "## Self-heal sweep",
+              preview ? "## Self-heal preview (no writes)" : "## Self-heal sweep",
               `- Lookback: ${WINDOW_HOURS} hours`,
               `- Eligible retries started: **${rerun}**`,
               lines.length ? lines.join("\n") : "- No eligible transient failures.",
