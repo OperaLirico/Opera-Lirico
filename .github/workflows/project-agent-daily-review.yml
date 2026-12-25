@@ -35,41 +35,45 @@ jobs:
             const now = new Date(Date.now());
             const preview = context.eventName === "workflow_dispatch" && context.payload.inputs?.preview === "true";
             const since = now.getTime() - 24 * 60 * 60 * 1000;
-            const [runsResponse, prsResponse, issuesResponse] = await Promise.all([
-              github.rest.actions.listWorkflowRunsForRepo({
+            const [runs, prsResponse, issuesResponse] = await Promise.all([
+              github.paginate(github.rest.actions.listWorkflowRunsForRepo, {
                 owner, repo, per_page: 100, created: `>=${new Date(since).toISOString()}`
               }),
               github.rest.pulls.list({ owner, repo, state: "open", per_page: 100, sort: "updated", direction: "asc" }),
               github.rest.issues.listForRepo({ owner, repo, state: "open", per_page: 100 })
             ]);
 
-            const runs = runsResponse.data.workflow_runs || [];
+            // GitHub caps filtered searches at 1,000. Never announce a clean day on a partial window.
+            const incomplete = runs.length >= 1000;
+            const failures = new Set(["failure", "timed_out", "action_required", "startup_failure"]);
             const latestCompletedByWorkflow = new Map();
             // Production and PRs have separate incident histories. Preview runs
             // of this workflow are useful evidence but do not replace a schedule.
             for (const run of runs
-              .filter(item => item.status === "completed" && item.conclusion !== "skipped" &&
+              .filter(item => item.status === "completed" && (item.conclusion === "success" || failures.has(item.conclusion)) &&
                 !(item.event === "workflow_dispatch" && item.name === context.workflow))
               .sort((a, b) => new Date(a.created_at) - new Date(b.created_at))) {
               const scope = (run.event || "").startsWith("pull_request")
                 ? "pr:" + (run.pull_requests?.[0]?.number || run.head_branch || run.id)
-                : "branch:" + run.head_branch;
+                : run.event + ":" + run.head_branch;
               latestCompletedByWorkflow.set(run.workflow_id + "/" + scope, run);
             }
             // A failure is actionable only if it is still the latest completed run
             // for that workflow. A later successful run means the incident recovered.
             const failedRuns = [...latestCompletedByWorkflow.values()].filter(run =>
-              run.conclusion === "failure" &&
+              failures.has(run.conclusion) &&
               new Date(run.created_at).getTime() >= since
             );
-            const failedRunDetails = await Promise.all(failedRuns.map(async run => {
+            // Bound job-detail requests. Every incident still gets its own run link.
+            const failedRunDetails = await Promise.all(failedRuns.map(async (run, i) => {
+              if (i >= 20) return {run, failedJobs: [], failedSteps: []};
               const response = await github.rest.actions.listJobsForWorkflowRun({
                 owner, repo, run_id: run.id, per_page: 100
               });
-              const failedJobs = (response.data.jobs || []).filter(job => job.conclusion === "failure");
+              const failedJobs = (response.data.jobs || []).filter(job => failures.has(job.conclusion));
               const failedSteps = failedJobs.flatMap(job =>
                 (job.steps || [])
-                  .filter(step => step.conclusion === "failure")
+                  .filter(step => failures.has(step.conclusion))
                   .map(step => `${job.name} / ${step.name}`)
               );
               return { run, failedJobs, failedSteps };
@@ -93,6 +97,8 @@ jobs:
               ""
             ];
             const tasks = [];
+            if (incomplete) tasks.push("- **P1** — Workflow history may be truncated at 1,000. Verify the 24-hour window.");
+            if (failedRuns.length > 20) tasks.push("- Job details limited to 20 runs. Check remaining run links.");
             for (const detail of failedRunDetails) {
               const { run, failedJobs, failedSteps } = detail;
               const task = `- **P1 — Investigate failed workflow:** [${run.name} #${run.run_number}](${run.html_url}) (branch: ${run.head_branch || "unknown"}; conclusion: ${run.conclusion})`;
@@ -144,10 +150,24 @@ jobs:
             const passed = measured.filter(r => r.conclusion === 'success').length;
             const elapsed = measured.map(r => (Date.parse(r.updated_at) - Date.parse(r.run_started_at)) / 1000)
               .filter(seconds => Number.isFinite(seconds) && seconds >= 0);
-            const attemptsKnown = measured.length && measured.every(r => Number.isInteger(r.run_attempt));
+            const attemptsKnown = measured.length && measured.every(r => Number.isInteger(r.run_attempt) && r.run_attempt >= 1);
             const retries = attemptsKnown ? measured.reduce((n, r) => n + r.run_attempt - 1, 0) : 'unmeasured';
+            // Only count the current outcome of each repeated run. GitHub does not
+            // identify the initiator in this sample, so do not claim auto-recovery.
+            const scheduled = runs.filter(r => r.event === "schedule" && r.head_branch === "main");
+            const settled = scheduled.filter(r => r.conclusion === "success" || failures.has(r.conclusion));
+            const passedSchedule = settled.filter(r => r.conclusion === "success").length;
+            const repeated = scheduled.filter(r => Number.isInteger(r.run_attempt) && r.run_attempt > 1);
+            const succeeded = repeated.filter(r => r.conclusion === "success").length;
+            const failed = repeated.filter(r => failures.has(r.conclusion)).length;
+            const unknown = scheduled.filter(r => !Number.isInteger(r.run_attempt) || r.run_attempt < 1).length;
             const metrics = [
-              '### REA · 24h sample (most recent 100 runs at most)',
+              '### REA · 24h sample' + (incomplete ? ' (partial)' : ''),
+              'Scheduled on main, success among settled outcomes: ' + (settled.length
+                ? passedSchedule + '/' + settled.length : 'unmeasured'),
+              'Scheduled repeat attempts (latest outcome per run, initiator unknown): ' +
+                succeeded + ' succeeded, ' + failed + ' failed, ' + (repeated.length-succeeded-failed) +
+                ' pending or other. Missing attempt counters: ' + unknown,
               'Success among successes and failures: ' + (measured.length
                 ? passed + '/' + measured.length + ' (' + (100 * passed / measured.length).toFixed(1) + '%)' : 'unmeasured'),
               'Excluded outcomes or pending: ' + (runs.length - measured.length),
