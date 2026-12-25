@@ -26,6 +26,8 @@ try{
       for(let pos=1;pos<=e.pages.length;pos++){
         if(pos>1)await dlg.locator('[aria-label="下一页"]').click();
         await dlg.locator('img[alt*="第 '+pos+' 页"]').waitFor();
+        const colors=await dlg.locator(".study-heading small").evaluate(n=>[getComputedStyle(n).color,getComputedStyle(n.parentElement).color]);
+        assert.equal(colors[0],colors[1],"Review status should inherit the light heading color");
         const forms=dlg.locator(".review-form");
         const expected=e.terms.filter(m=>m.at[0]===pos).length+
           e.phrases.filter(r=>r.at.some(a=>a[0]===pos)).length;
@@ -61,11 +63,33 @@ try{
     await page.getByText(/版本不一致/).waitFor();
     await upload(raw);
     await page.getByText(/已载入 1 条/).waitFor();
+    const compare=buffer=>page.locator("#peer").setInputFiles({name:"peer.json",mimeType:"application/json",buffer});
+    const note=(choice,text)=>({choice,note:text});
+    const key=data.entries[0][0], word="word/"+Object.keys(source.terms)[0];
+    const other=entries=>Buffer.from(JSON.stringify({revision:data.revision,entries}));
+    await compare(raw);
+    const report=page.locator("#comparison");
+    await report.getByText(/记录完全相同/).waitFor();
+    await compare(other([[key,note("需更正","<img src=x>")],[word,note("有疑问","参考资料")]]));
+    await report.getByText(/意见不同 1 项/).waitFor();
+    const output=await report.innerText();
+    for(const text of ["仅一份记录 1 项", "第 1 页", "<img src=x>", "参考资料"])assert(output.includes(text));
+    assert.equal(await report.locator("img").count(),0);
+    assert(await fits());
+    for(const bad of [raw.toString().replace(data.revision,"stale"),other([data.entries[0],data.entries[0]]),
+        other([[key,note("PASS","")]]),other([[word,note("待核对"," ")]]),other([[word,note("有疑问","注"),"extra"]])]){
+      await compare(Buffer.from(bad));
+      await page.getByText(/无法对照/).waitFor();
+      assert.equal(await report.innerText(),"");
+    }
+    const original=page.waitForEvent("download");
+    await page.locator("#save").click();
+    assert.deepEqual(readFileSync(await (await original).path()),raw);
     await pieces.first().click();
     await page.locator("dialog textarea").first().waitFor();
     assert.equal(await page.locator("dialog textarea").first().inputValue(),"仅测试，不作审批");
     assert.deepEqual(errors,[]);
-    console.log(width+"px",source.editions.length+" editions",count+" visible controls including repeated pages. Offline, export, stale rejection and reload passed.");
+    console.log(width+"px",source.editions.length+" editions",count+" visible controls including repeated pages. Offline, export, comparison, stale rejection and reload passed.");
     await page.close();
   }
 }finally{await browser.close()}

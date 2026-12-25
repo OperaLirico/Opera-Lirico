@@ -1,5 +1,13 @@
 # REA 自主能力评估与 OperaLab 质量工程升级计划
 
+## V1.4 · 2026-12-25 · 局部通过，整体 L6 待验收
+
+接手时先读本节和[校阅步骤](../repertoire-score-viewer-implementation.md)。保留主分支新采集记录和 #285、#286 的站点改动。下方版本数据按实验时间保留。
+
+- **E20 日报与故障恢复**　实际定时巡检 [第一轮](https://github.com/OperaLirico/Opera-Lirico/actions/runs/51657080076)、[第二轮](https://github.com/OperaLirico/Opera-Lirico/actions/runs/51691713591)、[第三轮](https://github.com/OperaLirico/Opera-Lirico/actions/runs/51735050812) 都成功，符合重试条件的任务均为 0。无法计算真实恢复率。合成回放把超时放在第 101 条，用成功的手动预览、推送和取消覆盖失败，另测重试统计和历史上限。原实现 11/14，改后 14/14。复跑 `node --test tests/test_rea_summary.js tests/test_recovery.js`。按触发类型和分支判断，日报分页读取，满 1,000 条提示不完整，最多读取 20 个故障的步骤。重复运行只按最新状态计数，不推断操作者。恢复白名单、重试上限和写权限保持不变。
+- **E21 独立校阅**　原校阅页的“待专业复核”在深红背景上呈深灰色，现继承白色。两份同版本反馈可在本地只读对照。3 种宽度、6 版、10 页逐页回放，测试分歧、空白、同一份记录、重复键、不同版本和导出前后一致性。原有浏览器检查复用临时目录，未上传校阅册。测试意见均为模拟记录，不能替代专业复核。
+- **回退与下一步**　有误时撤销此次日报与校阅改动，保留真实采集记录、原谱和校阅者已导出的 JSON。先检查自然触发的日报、曲库日更与恢复记录，再用未参与开发的版本和独立校阅意见验收。维护成本增加一段离线回放和按需分页，账单增量未测量。无新增依赖、工作流或付费服务。
+
 ## V1.3 · 2026-12-24 · 审核结论 PARTIAL
 
 **当前入口**　[读谱核查与校阅册](../repertoire-score-viewer-implementation.md)。线上读谱首版见 [#282](https://github.com/OperaLirico/Opera-Lirico/pull/282)，日报故障修复见 [#283](https://github.com/OperaLirico/Opera-Lirico/pull/283)。以下为本次实验，旧记录中的提交与数量仅对应当时版本。每次接手先核对主分支和最新日更结果，不要按旧记录回退。

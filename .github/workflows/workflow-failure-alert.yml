@@ -62,6 +62,8 @@ jobs:
               .sort((a, b) => new Date(a.created_at) - new Date(b.created_at))) {
               if (run.name === "Weekly verified newsletter" &&
                   (run.event !== "schedule" || run.run_attempt !== 1)) continue;
+              // A manual self-heal can be a read-only preview. It never proves a scheduled recovery.
+              if (run.name === "Self-heal failed automations" && run.event !== "schedule") continue;
               latestByWorkflow.set(run.workflow_id, run);
             }
             const failed = [...latestByWorkflow.values()].filter(run =>

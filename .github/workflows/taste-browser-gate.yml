@@ -17,6 +17,9 @@ on:
       - "data/repertoire-score.schema.json"
       - "data/scores/**"
       - "score-study.js"
+      - "research/score-review.html"
+      - "repertoire_study.py"
+      - "tests/score_review.mjs"
       - "data/study/**"
       - ".github/study/annotations.json"
       - "study/**"
@@ -71,6 +74,20 @@ jobs:
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+
+      - name: Test offline review controls outside the Pages artifact
+        run: |
+          # Test only the UI here. The daily score job checks actual PDF positions with Poppler.
+          python3 - <<'PY'
+          from pathlib import Path
+          import os
+          import repertoire_study as study
+          items = study.load("data/repertoire.json")["items"]
+          book = study.load(".github/study/annotations.json")
+          study.verify(items, book)
+          study.export_review(Path(os.environ["RUNNER_TEMP"]) / "workbook.html", book, items)
+          PY
+          node tests/score_review.mjs "$RUNNER_TEMP/workbook.html"
 
       - name: Verify catalog recovery after an outage
         run: node scripts/catalog-recovery.mjs
