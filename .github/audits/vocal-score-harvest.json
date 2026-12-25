@@ -135,6 +135,61 @@
       "reason": "print attribution mismatch",
       "last": "2026-12-24",
       "retry": "2027-02-22"
+    },
+    "mutopia-2242": {
+      "reason": "title, composer, ID or license mismatch",
+      "last": "2026-12-25",
+      "retry": "2027-02-23"
+    },
+    "ia-b10208719": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-25",
+      "retry": "2027-02-23"
+    },
+    "ia-b10208732": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-25",
+      "retry": "2027-02-23"
+    },
+    "ia-b1020877x": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-25",
+      "retry": "2027-02-23"
+    },
+    "ia-b10208793": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-25",
+      "retry": "2027-02-23"
+    },
+    "ia-b10208586": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-25",
+      "retry": "2027-02-23"
+    },
+    "ia-b10220847": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-25",
+      "retry": "2027-02-23"
+    },
+    "ia-b10220859": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-25",
+      "retry": "2027-02-23"
+    },
+    "ia-31761081871139": {
+      "reason": "no ending evidence",
+      "last": "2026-12-25",
+      "retry": "2027-02-23"
+    },
+    "ia-31761115726473": {
+      "reason": "no ending evidence",
+      "last": "2026-12-25",
+      "retry": "2027-02-23"
+    },
+    "ia-laclemenzaditito00moza_5": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-25",
+      "retry": "2027-02-23"
     }
   },
   "offsets": {
@@ -143,17 +198,15 @@
     "aria": 0,
     "song": 0
   },
-  "mutopia_start": 100,
+  "mutopia_start": 150,
   "held": {},
   "sources_failed": {},
   "library_rows": 8958,
   "added": [
-    "mutopia-1367",
-    "mutopia-370",
-    "mutopia-437",
-    "mutopia-585",
-    "ia-b10208677",
-    "ia-31761048791990"
+    "mutopia-429",
+    "mutopia-436",
+    "mutopia-607",
+    "mutopia-886"
   ],
   "archive": {
     "total": 456,
@@ -176,8 +229,8 @@
     "review": {},
     "unresolved": 444
   },
-  "archive_start": 60,
-  "run": "2026-12-24",
+  "archive_start": 80,
+  "run": "2026-12-25",
   "study": {
     "inventory": {
       "works": [
@@ -195,8 +248,10 @@
         "36bbc22bc5d28414befd",
         "3a7327d7e3e94f635c8a",
         "463438301d0463082e53",
+        "4727ff0df65f947ce7c9",
         "4fcd0f08738e300f5172",
         "504bafc50a4d223fe35e",
+        "51f7b3b252bec816e1d3",
         "5483aecafc162f428ea9",
         "5621523806d20757929e",
         "57462c273be6ed0898ca",
@@ -213,6 +268,7 @@
         "7691f4970fccf145e618",
         "774ec16f69f17c4955b7",
         "7b09843d0b7f0fbdb274",
+        "7c7ffb6ee0d6bce22c18",
         "7e9924c301750ad1df30",
         "8ec4207bbd3d9ede9e1a",
         "8fc1561d5115fa0dcd27",
@@ -228,6 +284,7 @@
         "be6af6b2986fd2318920",
         "bfc8aaf9169a4272de2b",
         "c00d88ef87c49c183691",
+        "c0c4f410a8ed167746f8",
         "c59004ddd151743217a0",
         "ce99e8f7ce6a0b8ecf29",
         "d1ecad09eb6e19a652f5",
@@ -312,6 +369,7 @@
         "4d32fecb07d921f3238e",
         "4db1a002d11fc600a6a4",
         "4f8b069c836d68215876",
+        "53e338583fe5e6a70410",
         "641abbfbfb304a851bdb",
         "701227e0086ac450d28c",
         "71b3c52d633f06ef7a2c",
@@ -320,6 +378,7 @@
         "808cef58c13d287a97ad",
         "81d4f4a1f0388b01788c",
         "853734db866bb8bd6016",
+        "85d18ad229d8aebcfc87",
         "8b68dfd37a55c259ef3b",
         "8db3f993404d241c9389",
         "8f58dc4f276ff58ae0b1",
@@ -340,6 +399,7 @@
         "c090b7590dafe959e5ec",
         "c24e125e5d54db9af942",
         "c2cbcbf72b7dd7c112a5",
+        "c5f59f3776099ace8bc6",
         "ced92985a8383eebf574",
         "d14c9580d2f18b76f764",
         "d28feb010fd9ceba0f3c",
@@ -356,7 +416,8 @@
         "f81fb30a1c108ee1ae6f",
         "f9ca76b7a24177593c26",
         "f9dc1d974028572ea606",
-        "fbad2ca2dcdde8c1f659"
+        "fbad2ca2dcdde8c1f659",
+        "fd7469e5205a078d923b"
       ],
       "volumes": [
         "3d69634e40cb912afe6c",
@@ -386,24 +447,24 @@
       ]
     },
     "additions": {
-      "works": 5,
+      "works": 4,
       "pdfWorks": 0,
-      "scores": 6,
-      "volumes": 1,
+      "scores": 4,
+      "volumes": 0,
       "terms": 0,
       "lyrics": 0,
       "sourceHosts": 0
     },
-    "libraryOnly": 41,
+    "libraryOnly": 45,
     "localAndLibrary": [
       "mutopia-368",
       "mutopia-435",
       "mutopia-580"
     ],
     "totals": {
-      "works": 59,
+      "works": 63,
       "pdfWorks": 36,
-      "scores": 77,
+      "scores": 81,
       "volumes": 16,
       "terms": 0,
       "lyrics": 0,
@@ -491,7 +552,7 @@
       "Aufenthalt",
       "In der Ferne"
     ],
-    "run": "2026-12-24",
+    "run": "2026-12-25",
     "anchors": {
       "mutopia-1001": {
         "terms": 7,
@@ -1036,5 +1097,6 @@
     "editionQuestions": [
       "data/scores/lascia-chio-pianga.pdf"
     ]
-  }
+  },
+  "curated_review": {}
 }
