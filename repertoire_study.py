@@ -483,6 +483,19 @@ def daily_state(items, public, draft, editions, previous):
                 needsStudy=[t["title"] for t in items if t.get("downloadUrl") and not t.get("studyId")])
 
 
+def annotation_revision(index):
+    """Match legacy feedback only if removing reference-only facsimiles reconstructs its entire book."""
+    annotated = []
+    for edition in index["editions"]:
+        if edition.get("originalOnly") and not edition.get("questions"):
+            require(not (edition["terms"] or edition["phrases"] or edition["intro"] or edition.get("review")),
+                    "Facsimile cannot carry annotation feedback")
+            continue
+        annotated.append(edition)
+    data = json.dumps(dict(index, editions=annotated), ensure_ascii=False, indent=2) + "\n"
+    return hashlib.sha256(data.encode("utf-8")).hexdigest()
+
+
 def export_review(target, index, items):
     """Reuse the site reader in an offline workbook. It cannot change review decisions."""
     import base64
@@ -499,7 +512,8 @@ def export_review(target, index, items):
     pages = {p["image"]: base64.b64encode((ROOT/p["image"]).read_bytes()).decode("ascii")
              for e in book["editions"] for p in e["pages"]}
     revision = digest(".github/study/annotations.json")
-    payload = json.dumps(dict(book=book, items=rows, pages=pages, revision=revision),
+    payload = json.dumps(dict(book=book, items=rows, pages=pages, revision=revision,
+                              legacyRevision=annotation_revision(index)),
                          ensure_ascii=False).replace("<", r"\u003c")
     html = (ROOT / "research/score-review.html").read_text(encoding="utf-8")
     css = (ROOT / "taste-home.css").read_text(encoding="utf-8").split(

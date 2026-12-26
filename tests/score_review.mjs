@@ -2,6 +2,7 @@
 import {chromium} from "playwright";
 import {strict as assert} from "node:assert";
 import {readFileSync} from "node:fs";
+import {createHash} from "node:crypto";
 const url="https://localhost/score-review";
 const workbook=readFileSync(process.argv[2]);
 const source=JSON.parse(readFileSync(".github/study/annotations.json"));
@@ -46,7 +47,7 @@ try{
       await page.keyboard.press("Escape");
       await dlg.waitFor({state:"detached"});
     }
-    await page.locator("summary").click();
+    await page.locator("#vocabulary").click();
     assert.equal(await page.locator("#dictionary .review-form").count(),Object.keys(source.terms).length);
     assert(await fits());
     const download=page.waitForEvent("download");
@@ -61,6 +62,10 @@ try{
     const upload=buffer=>file.setInputFiles({name:"notes.json",mimeType:"application/json",buffer});
     await upload(Buffer.from(JSON.stringify({...data,revision:"different"})));
     await page.getByText(/版本不一致/).waitFor();
+    const oldBook={...source,editions:source.editions.filter(e=>!e.originalOnly||e.questions?.length)};
+    const legacy=createHash("sha256").update(JSON.stringify(oldBook,null,2)+"\n").digest("hex");
+    await upload(Buffer.from(JSON.stringify({...data,revision:legacy})));
+    await page.getByText(/已载入 1 条/).waitFor();
     await upload(raw);
     await page.getByText(/已载入 1 条/).waitFor();
     const compare=buffer=>page.locator("#peer").setInputFiles({name:"peer.json",mimeType:"application/json",buffer});
@@ -88,6 +93,34 @@ try{
     await pieces.first().click();
     await page.locator("dialog textarea").first().waitFor();
     assert.equal(await page.locator("dialog textarea").first().inputValue(),"仅测试，不作审批");
+    await page.keyboard.press("Escape");
+    await page.locator("dialog").waitFor({state:"detached"});
+    await page.locator("#issue-count").click();
+    const flags=page.locator("#questions .review-form");
+    assert.equal(await flags.count(),source.editions.reduce((n,e)=>n+(e.questions||[]).length,0)
+      +Object.keys(source.editionQuestions).length);
+    const first=flags.first();
+    await first.locator("select").selectOption("提供依据");
+    await page.locator("#save").click();
+    await page.getByText(/请补充版本或印本依据/).waitFor();
+    await first.locator("textarea").fill("校阅测试，仅验证保存流程");
+    const saved=page.waitForEvent("download");
+    await page.locator("#save").click();
+    const pending=readFileSync(await (await saved).path());
+    const rows=JSON.parse(pending).entries;
+    assert.equal(rows.length,2);
+    assert.match(rows[1][0],/^issue\/[a-f0-9]{64}\/0$/);
+    await page.reload();
+    await upload(Buffer.from(JSON.stringify({revision:legacy,entries:rows})));
+    await page.getByText(/版本不一致/).waitFor();
+    await upload(pending);
+    await page.getByText(/已载入 2 条/).waitFor();
+    await page.locator("#issue-count").click();
+    assert.equal(await first.locator("textarea").inputValue(),"校阅测试，仅验证保存流程");
+    await compare(raw);
+    await report.getByText(/仅一份记录 1 项/).waitFor();
+    assert((await report.innerText()).includes("校阅测试"));
+    assert(await fits());
     assert.deepEqual(errors,[]);
     console.log(width+"px",source.editions.length+" editions",count+" visible controls including repeated pages. Offline, export, comparison, stale rejection and reload passed.");
     await page.close();
