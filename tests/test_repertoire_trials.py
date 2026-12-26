@@ -32,10 +32,35 @@ class PairedTests(unittest.TestCase):
                 subtitles(bad, 1501)
 
 
+    def test_voice_scope_and_timing(self):
+        first = "WEBVTT\n\n00:00:00.001 --> 00:00:01.005\n<v Mia>Hi!\n你好！</v>"
+        second = "\n\n00:00:01.010 --> 00:00:02.201\n<v Ben>OK.\n好的。</v>"
+        rows = subtitles(first+second, 2201)
+        self.assertEqual([r["role"] for r in rows], ["说话人/Mia", "说话人/Ben"])
+        self.assertEqual(rows[1]["span"], [1010, 2201])
+        self.assertEqual(rows[0]["translation"], "你好！")
+        for bad in (first[:-4], first + second.replace("<v Ben>", "")[:-4],
+                    first.replace("Mia", "Mia/Ben"), first.replace("Hi", "<v Ben>Hi")):
+            with self.assertRaises(ValueError):
+                subtitles(bad, 2201)
+
+
 class ScoreTrialTests(unittest.TestCase):
     def setUp(self):
         self.items = study.load("data/repertoire.json")["items"]
         self.draft = study.load(".github/study/annotations.json")
+
+    def test_facsimile_is_bound_to_book_and_has_no_unreviewed_layers(self):
+        item = next(i for i in self.items if i.get("studyId") == "ia-31761034914499-brindisi")
+        edition = next(e for e in self.draft["editions"] if e["id"] == item["studyId"])
+        self.assertEqual(len(edition["pages"]), 12)
+        self.assertEqual(item["volume"]["sourcePages"], [29, 40])
+        self.assertEqual(item["volume"]["printedPages"], [21, 32])
+        study.verify(self.items, self.draft)
+        for obj, key, wrong in ((edition, "volume", "other"), (edition, "terms", [{"term":"p"}]),
+                                (item, "textRoles", ["Alfredo", "Absent"])):
+            with self.subTest(key=key), patch.dict(obj, {key:wrong}), self.assertRaises(ValueError):
+                study.verify(self.items, self.draft)
 
     def test_plain_letters_other_page_and_collisions_are_not_hints(self):
         token = (1, 200, 200, "p")

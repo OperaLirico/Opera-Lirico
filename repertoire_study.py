@@ -110,6 +110,20 @@ def verify(items, data):
                 and item["scoreSha256"] == e["sha256"] and e["credit"] == item["score"]["attribution"]
                 and item["score"]["source_url"] == e["source"] and item["scorePages"] == len(e["pages"]),
                 e["id"] + " edition mismatch")
+        if e.get("originalOnly") or e.get("volume") or item.get("volume"):
+            volume = item.get("volume", {})
+            require(e.get("originalOnly") is True and e.get("volume") in data["volumes"]
+                    and volume.get("id") == e["volume"] and e["roles"] == volume["roles"]
+                    and not (e["terms"] or e["phrases"] or e["intro"] or e.get("review")),
+                    "Facsimile must be a linked, original-only edition")
+        if "textRoles" in item:
+            names = item["textRoles"]
+            lines = item["text"].splitlines()
+            require(item["textSource"].startswith("https://") and len(set(names)) == len(names) >= 2
+                    and lines[0] in names and set(lines).issuperset(names)
+                    and all(line.strip() and (line not in names or
+                            (i+1 < len(lines) and lines[i+1] not in names)) for i,line in enumerate(lines)),
+                    "Missing text, role headings or dialogue provenance")
         rights = e["rights"]
         require(all(rights.get(k) for k in ("composition", "edition", "arrangement", "lyrics",
                                             "translation", "digital", "checked"))
@@ -274,6 +288,9 @@ def term_trial(draft):
     ordered, short = vocabulary(draft["terms"])
     samples, differences = [], []
     for e in draft["editions"]:
+        if e.get("originalOnly"):
+            require(not (e["phrases"] or e["terms"]), "Cannot exclude annotated reference")
+            continue
         split = "dev" if e["id"] in {"mutopia-1001", "mutopia-1037", "mutopia-2247"} else "acceptance"
         require(digest(e["file"]) == e["sha256"], "Reference edition changed")
         words = positions(e["file"])
@@ -383,9 +400,10 @@ def check_positions(index):
 
 
 def links(index):
-    """Fixed origin and identifier grammar. Check the five linked study sources, not their PDFs."""
+    """Fixed origin and identifier grammar. Check the linked study sources, not their PDFs."""
     results = {}
-    for entry in list(index["editions"]) + list(index["volumes"].values()):
+    # A linked excerpt shares its source with the complete volume, checked once below.
+    for entry in [e for e in index["editions"] if not e.get("volume")] + list(index["volumes"].values()):
         source = entry["source"]
         try:
             if source.startswith(MUTOPIA) and re.fullmatch(r"piece-info[.]cgi[?]id=\d+", source[len(MUTOPIA):]):
@@ -459,7 +477,7 @@ def daily_state(items, public, draft, editions, previous):
                 curatedCoverage={k: [len(staged[k] if k == "pdfWorks" else current[k]), len(items)]
                                  for k in ("pdfWorks", "terms", "lyrics")},
                 holds=[dict(id=e["id"], reviewHash=review_hash(e, draft)) for e in draft["editions"]
-                       if e.get("review", {}).get("result") != "PASS"],
+                       if not e.get("originalOnly") and e.get("review", {}).get("result") != "PASS"],
                 inactiveVolumes=[key for key in draft["volumes"] if key not in active],
                 linkOnly=[t["title"] for t in items if not t.get("downloadUrl")],
                 needsStudy=[t["title"] for t in items if t.get("downloadUrl") and not t.get("studyId")])
@@ -572,6 +590,8 @@ def main():
                 for key, label in (("pdfWorks", "本站 PDF"), ("terms", "中文术语"), ("lyrics", "中文歌词")):
                     n, total = report["curatedCoverage"][key]
                     print(f"- {label}　{n}/{total}", file=out)
+                print(f"- 在线读谱　{len(public['editions'])} 版，"
+                      f"{sum(len(e['pages']) for e in public['editions'])} 页", file=out)
                 print("- 力度记号定位对照（仅审阅提示）", trial["decision"], file=out)
                 for split, counts in trial.get("splits", {}).items():
                     print(f"  - {split}　{counts['baseline']} → {counts['candidate']} / {counts['labels']}，"
