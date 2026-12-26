@@ -530,6 +530,33 @@ function renderMusicSearch(rawQuery){
   const extraBlock=(main.length&&extra.length)?`<details class="music-extra"><summary>歌词中也有匹配：${extra.length} 首（展开查看对应句子）</summary><div class="music-extra-body">${extra.slice(0,12).map(entry=>{const item=entry.item;const line=entry.text?entry.text.line:'';return `<div class="music-extra-row"><strong>${esc(item.title)}</strong><span class="music-byline">${esc(bylineOf(item))}</span><p class="music-match-line">${esc(line)}</p><button type="button" class="search-chip" data-suggest="${esc(item.title)}" >查看完整文本</button></div>`;}).join('')}${extra.length>12?`<p class="music-match-line">另有 ${extra.length-12} 首未显示。可增加关键词缩小范围。</p>`:''}</div></details>`:'';
   const candidateBlock=candidateMatches.length?'<section class="music-extra"><h3>相关作品线索（'+candidateMatches.length+'条）</h3><p class="music-match-line">这些名称也可能是整部作品或剧本的标题，暂未列入曲库。</p>'+candidateMatches.map(item=>'<article class="music-extra-row"><strong>'+esc(item.title||item.work||'未命名候选')+'</strong><span class="music-byline">'+esc([cleanName(item.composer),cleanName(item.work)].filter(Boolean).join(' · '))+'</span><p class="music-match-line">'+esc(item.kind||'声乐曲目候选')+' · '+esc(item.review_status||'pending')+'</p>'+(item.candidate_reason?'<p class="music-match-line">'+esc(item.candidate_reason)+'</p>':'')+(item.textSource?'<a class="reading-link" href="'+esc(item.textSource)+'" target="_blank" rel="noopener noreferrer">查看原始来源</a>':'')+'</article>').join('')+'</section>':'';
   target.innerHTML=head+cards+extraBlock+candidateBlock;
+  if (window.mountRolePractice) target.querySelectorAll("article.music-result").forEach((card,i)=>{
+    const item=shown[i]?.item;
+    if (!item?.textRoles || !item.text || !item.textSource || !Array.isArray(item.textRoles)) return;
+    const rows=[];
+    let speaker;
+    for(const line of item.text.split("\n")){
+      if (item.textRoles.includes(line)) speaker=line;
+      else if (line.trim() && speaker) rows.push({speaker,text:line});
+      else return;
+    }
+    const panel=document.createElement("details");
+    panel.className="music-text";
+    const summary=document.createElement("summary");
+    summary.textContent="分角色背词";
+    summary.style.cssText="cursor:pointer;min-height:44px;line-height:44px;font-weight:600";
+    const exercise=document.createElement("div");
+    if (!window.mountRolePractice(exercise,rows)) return;
+    const link=document.createElement("a");
+    link.className="reading-link";
+    link.href=Opera.safeLink(item.textSource);
+    link.target="_blank";link.rel="noopener noreferrer";
+    link.textContent="核对剧本原文 ↗";
+    const help=document.createElement("p");
+    help.textContent="按剧本选段练习。谱面上的重复和分声部请以所读版本为准。";
+    panel.append(summary,exercise,help,link);
+    card.querySelector(".music-text")?.before(panel);
+  });
 }
 async function loadRepertoire(){
   try{

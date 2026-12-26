@@ -70,26 +70,33 @@ def timestamp(text):
 
 
 def subtitles(text, duration_ms):
-    """Read plain, two-line bilingual SRT or WebVTT, preserving millisecond precision."""
+    """Read two-line bilingual SRT or plain/single-voice WebVTT, preserving millisecond precision."""
     if type(duration_ms) is not int or duration_ms <= 0:
         raise ValueError("Provide a positive measured duration in milliseconds")
     rows = []
     blocks = re.split(r"\n\s*\n", text.lstrip("\ufeff").strip())
     vtt = blocks[0].strip() == "WEBVTT"
     for block in (blocks[1:] if vtt else blocks):
+        role = "双语字幕" if vtt else "跟读"
         if vtt:
             times, source, answer = block.splitlines()
             if not re.fullmatch(r"\d{2}:\d{2}:\d{2}\.\d{3} --> \d{2}:\d{2}:\d{2}\.\d{3}", times):
                 raise ValueError("Unsupported WebVTT timing or cue settings")
+            # A single voice must cover both lines. Do not infer identity from cue order.
+            voice = re.fullmatch(r"<v ([^<>]+)>([^<>]+)", source)
+            if voice and answer.endswith("</v>") and re.fullmatch(r"[^\W_][\w -]{0,39}",voice[1]) and voice[1].strip()==voice[1]:
+                role, source, answer = "说话人/" + voice[1], voice[2], answer[:-4]
             if any(c in source + answer for c in "<>"):
-                raise ValueError("Only plain bilingual WebVTT is supported")
+                raise ValueError("Expected plain text or one complete bilingual voice")
             times = times.replace(".", ",")
         else:
             number, times, source, answer = block.splitlines()
             if int(number) != len(rows) + 1:
                 raise ValueError("SRT index gap")
         rows.append(dict(span=list(map(timestamp, times.split(" --> "))),
-                         source=source, translation=answer, role="双语字幕" if vtt else "跟读"))
+                         source=source, translation=answer, role=role))
+    if vtt and len({row["role"].startswith("说话人/") for row in rows}) > 1:
+        raise ValueError("Incomplete speaker labels")
     return validate(rows, duration_ms=duration_ms)
 
 

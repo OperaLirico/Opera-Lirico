@@ -345,6 +345,21 @@ for (const viewport of viewports) {
       await page.unroute("**/.github/study/annotations.json");
       await page.goto(base+"/index.html");
       await page.locator('.tile[data-open="music-library"]').click();
+      let requests=0;
+      const excerpt="**/data/study/libiamo-1.png";
+      await page.route(excerpt,route=>++requests===1 ? route.fulfill({status:503,body:"Unavailable"}) : route.continue());
+      await page.fill("#musicSearchInput","Libiamo");
+      await page.locator(".music-result summary").filter({hasText:"分角色背词"}).click();
+      await page.getByLabel("选择练习角色").selectOption("Violetta");
+      await page.getByRole("button",{name:"看原文",exact:true}).click();
+      await page.locator(".music-result strong").filter({hasText:"Tra voi, saprò dividere"}).waitFor();
+      await page.locator('.music-result .study-launch[data-study="ia-31761034914499-brindisi"]').click();
+      await dialog.locator("img").waitFor();
+      if (requests!==2 || await dialog.locator(".study-layers").isVisible())
+        failures.push("Facsimile recovery or original-only rendering failed");
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({state:"detached"});
+      await page.unroute(excerpt);
       await page.route("**/data/study/an-die-musik-1.png",route=>route.fulfill({body:"damaged",contentType:"image/png"}));
       await launch("An die Musik",1001);
       await dialog.getByText("重试",{exact:true}).waitFor();

@@ -1,5 +1,14 @@
 # REA 自主能力评估与 OperaLab 质量工程升级计划
 
+## V1.5 · 2026-12-26 · 跨项目角色练习与读谱恢复
+
+从 `9afd731` 接手。[日报](https://github.com/OperaLirico/Opera-Lirico/actions/runs/51820711830)、[前次日更](https://github.com/OperaLirico/Opera-Lirico/actions/runs/51795551474)和[本次日更](https://github.com/OperaLirico/Opera-Lirico/actions/runs/51952766853)均由定时任务正常执行。抽查至 14:18 UTC 的 30 次定时运行均首次成功，含 5 次故障巡检。未观察到自然故障恢复。对比 `491b7c6 → d9683d3 → 659e94c` 的曲库审计，版本 77 → 81 → 84，作品 59 → 63 → 66，整卷 16、本站 PDF 36 均不变。新增条目为馆藏链接。
+
+- **E22 自动恢复，受控测试 PASS**　同一台 390px Chromium、同一份《饮酒歌》首图，注入一次 503 后旧版中断，新版等待 350 毫秒后第二次成功，能翻到 12 页并放大。持续 503 只发两次，404、429、服务端指定等待、校验失败、关闭读谱均只发一次。使用已有 `node scripts/responsive-smoke.mjs` 与生产构建的本地服务复测。只吸收对 502、503、504 的一次重试，无后台常驻进程。
+- **E23 角色练习，跨域验收按产品分开**　剧本按署名分组，语言课按带单一说话人的 WebVTT 分组。两者向 `assets/role-practice.js` 传递有序的 `speaker, text, translation?` 行，播放由宿主控制。以前读取带角色标记的样本即中断，现有导出器保留全部 6 个时间段及说话人，缺失标记或混合模式会拒绝。复测用 `python research/learning_segments.py input.vtt cards.csv --duration-ms 36000` 和目标产品的独立原稿与时间轴。单项技术迁移不等于课程已验收、全系统自主修复或商业收益。
+- **复测与保留项**　`python -m unittest discover -s tests` 432 项、`node --test tests/test_*.js` 41 项、离线基准 50 项通过，pypdf 的 6 条偏移警告保留。生产构建核对 197 个页面。按[读谱核查](../repertoire-score-viewer-implementation.md)重放 `python repertoire_study.py --experiment`，6 版标注开发组 4 → 11/11、验收组 6 → 28/28，重叠位置仍隔离。扫描谱没有独立中文真值，不计入分母。盲审、译注上线和自然故障观测仍待完成。
+- **回退**　撤回本次变更并刷新前端缓存版本，保留日更数据和原 PDF。未增加工作流、付费调用或外部运行依赖。新增页图按需加载，实际流量与运行成本未测量。
+
 ## V1.4 · 2026-12-25 · 局部通过，整体 L6 待验收
 
 接手时先读本节和[校阅步骤](../repertoire-score-viewer-implementation.md)。保留主分支新采集记录和 #285、#286 的站点改动。下方版本数据按实验时间保留。
