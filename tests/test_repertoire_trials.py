@@ -62,6 +62,19 @@ class ScoreTrialTests(unittest.TestCase):
             with self.subTest(key=key), patch.dict(obj, {key:wrong}), self.assertRaises(ValueError):
                 study.verify(self.items, self.draft)
 
+    def test_feedback_survives_only_untouched_annotation_content(self):
+        previous = study.annotation_revision(self.draft)
+        sample = next(e for e in self.draft["editions"] if e.get("originalOnly"))
+        clone = copy.deepcopy(self.draft)
+        clone["editions"].remove(sample)
+        self.assertEqual(study.annotation_revision(clone), previous)
+        with patch.dict(sample, {"terms": [{"term": "f"}]}), self.assertRaises(ValueError):
+            study.annotation_revision(self.draft)
+        for obj, key in [(clone["editions"][0], "sha256"), (clone["editions"][0], "questions"),
+                         (clone["editions"][0], "phrases"), (clone, "terms"), (clone, "references")]:
+            with self.subTest(field=key), patch.dict(obj, {key:"changed"}):
+                self.assertNotEqual(study.annotation_revision(clone), previous)
+
     def test_plain_letters_other_page_and_collisions_are_not_hints(self):
         token = (1, 200, 200, "p")
         for glyphs in ([], [(2, 200, 200, "p")], [(1, 200, 200, "f")], [token, token]):
