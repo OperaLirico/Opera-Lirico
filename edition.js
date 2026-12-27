@@ -237,9 +237,16 @@
       return;
     }
     const latest=new Date(Math.max(...stamps.map(Date.parse)));
+    const {scoreDay, reviewed}=time.dataset;
+    const hasScores=validDate(scoreDay) && scoreDay<=day(now) && scoreDay>day(latest);
+    const reviewOnly=exact(reviewed) && Date.parse(reviewed)<=now &&
+      day(reviewed)>(hasScores ? scoreDay : day(latest));
     const format=new Intl.DateTimeFormat('zh-CN',{timeZone:'Europe/Rome',dateStyle:'long',timeStyle:'short',hourCycle:'h23'});
-    time.dateTime=latest.toISOString();
-    time.textContent='更新于 '+format.format(latest)+' · 意大利时间';
+    const stamp=reviewOnly ? new Date(reviewed) : latest;
+    const dateOnly=hasScores && !reviewOnly;
+    time.dateTime=dateOnly ? scoreDay : stamp.toISOString();
+    const dateText=dateOnly ? label(scoreDay).replaceAll(' ','') : format.format(stamp);
+    time.textContent=(reviewOnly?'最近检查 ':'更新于 ')+dateText+' · 意大利时间';
     time.hidden=false;
   }
   function upcoming(raw) {

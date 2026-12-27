@@ -122,6 +122,20 @@ for(const path of templatePaths){
   const desc=html.match(/<meta name="description" content="([^"]+)"/)[1];
   let schema=null;
   if(!path){
+    // Export dates only. A score recheck or a new Pages build is not a new edition.
+    const audit = name => {
+      const file = '.github/audits/'+name+'.json';
+      return existsSync(file) ? JSON.parse(read(file)) : {};
+    };
+    const harvest = audit('vocal-score-harvest');
+    const checked = audit('opportunity-quality-latest').generated_at;
+    const additions = new Set(harvest.added || []);
+    const published = JSON.parse(read('data/vocal_scores.json')).items.some(
+      item => additions.has(item.editionId) && item.checked === harvest.run && item.score?.file_url
+    );
+    const dates = (published ? ' data-score-day="'+esc(harvest.run)+'"' : '') +
+      (checked ? ' data-reviewed="'+esc(checked)+'"' : '');
+    html=html.replace('id="boardUpdated"', 'id="boardUpdated"'+dates);
     const upcoming=rows.filter(r=>r.deadline).sort((a,b)=>a.deadline.localeCompare(b.deadline)).slice(0,5);
     const agenda=upcoming.map(r=>{
       const [y,m,d]=r.deadline.slice(0,10).split('-');

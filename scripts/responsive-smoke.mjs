@@ -119,6 +119,19 @@ for (const path of pages) {
             rect.left>=0 && rect.right<=innerWidth && t.getClientRects().length===1;
         });
         if(!positioned) failures.push("Homepage update time wraps or overlaps at "+viewport.width);
+        const scenes=page.locator('.stage-pick:visible');
+        await scenes.nth(2).waitFor();
+        const search=page.locator('#boardSearch');
+        const original=await search.boundingBox();
+        await scenes.nth(1).click();
+        await page.keyboard.press('ArrowRight');
+        if (await scenes.nth(2).getAttribute('aria-pressed')!=='true' ||
+            await page.locator('.opening .stage.is-current').count()!==1 ||
+            !await page.locator('.stage-toggle.paused').isVisible() ||
+            JSON.stringify(original)!==JSON.stringify(await search.boundingBox())) {
+          failures.push('Cover switch, keyboard navigation or fixed search failed at '+viewport.width);
+        }
+        await scenes.first().click();
         // Exercise the current catalog without hard-coding a particular season.
         const target = await page.evaluate(() => {
           const {catalog,day,upcoming}=window.Opera;

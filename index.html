@@ -41,7 +41,7 @@
   <link rel="icon" href="assets/loggia.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon.svg">
   <link rel="stylesheet" href="styles.css?v=ux20">
-  <link rel="stylesheet" href="taste-home.css?v=1.11">
+  <link rel="stylesheet" href="taste-home.css?v=1.12">
   <link rel="preload" as="font" type="font/woff2" href="assets/operalab-sc.woff2" crossorigin>
   <link rel="preload" href="assets/teatro.webp" as="image">
   <title>OperaLab｜声乐学习、歌剧试镜、乐谱与意大利音乐考学平台</title>
@@ -50,7 +50,8 @@
 
 
 <link rel="stylesheet" href="assets/site-system.css?v=edition3">
-<script src="edition.js?v=9" defer></script>
+<script src="edition.js?v=10" defer></script>
+<script src="assets/home-stage.js?v=1" defer></script>
 </head>
 <body class="taste-home">
   <header class="topbar nav">
@@ -78,7 +79,7 @@
   <main id="main-content">
     <div id="front">
   <section id="top" class="opening" data-enter aria-labelledby="home-title">
-    <img class="stage" src="assets/teatro.webp" alt="" width="2172" height="724" fetchpriority="high">
+    <img class="stage is-current" src="assets/teatro.webp" alt="" width="2172" height="724" fetchpriority="high">
     <div class="measure cover">
       <div class="issue-date"><time id="boardUpdated" hidden></time></div>
       <h1 id="home-title">意大利声乐机会</h1>
@@ -88,6 +89,14 @@
         <input id="query" type="search" aria-label="搜索机会和院校" placeholder="搜索试镜、声部、城市或院校" autocomplete="off" enterkeyhint="search">
         <button type="submit" aria-label="查看搜索结果"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 11h20m-7-7 7 7-7 7"/></svg></button>
       </form>
+      <div class="stage-tools" hidden>
+        <a class="stage-partner" rel="sponsored nofollow noopener noreferrer" target="_blank" hidden>
+          <span>广告</span><strong></strong><span aria-hidden="true">↗</span>
+        </a>
+        <div class="stage-switch" role="group" aria-label="首页背景轮播">
+          <button type="button" class="stage-toggle" aria-label="暂停轮播"></button>
+        </div>
+      </div>
     </div>
   </section>
   <div class="measure diary" id="diary">
