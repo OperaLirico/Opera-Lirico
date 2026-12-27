@@ -63,7 +63,26 @@ class PublishedLibrary(unittest.TestCase):
 
     def read(self, url):
         self.assertTrue(url.startswith(self.url + "/"))
-        return (health.ROOT / url.removeprefix(self.url + "/")).read_bytes()
+        path = url.removeprefix(self.url + "/")
+        data = (health.ROOT / path).read_bytes()
+        if path == "data/repertoire.json":
+            # The publisher rebases local PDF links, while source records keep their audited URLs.
+            return data.replace((health.LEGACY_BASE + "data/scores/").encode(),
+                                (health.PUBLIC_BASE + "data/scores/").encode())
+        return data
+
+    def test_domain_switch_requires_the_published_score_urls(self):
+        raw = (health.ROOT / "data/repertoire.json").read_bytes()
+        with patch.object(health, "PUBLIC_BASE", "https://operalab.art/"):
+            with patch.object(health, "fetch_url", side_effect=self.read):
+                self.assertIn("/data/repertoire.json", health.check_library(self.url, self.day))
+
+            def stale(url):
+                return raw if url.endswith("/data/repertoire.json") else self.read(url)
+
+            with patch.object(health, "fetch_url", side_effect=stale), \
+                    self.assertRaisesRegex(RuntimeError, "data/repertoire.json"):
+                health.check_library(self.url, self.day)
 
     def test_rotation_covers_the_entire_catalogue_and_is_bounded(self):
         index = health.load_json(health.ROOT / "data/study/index.json")
@@ -77,7 +96,7 @@ class PublishedLibrary(unittest.TestCase):
         self.assertEqual(seen, pages)
 
     def test_stale_catalogue_unreleased_notes_or_corrupt_page_stop_the_check(self):
-        for suffix in ("vocal_scores.json", "study/index.json", "role-practice.js", ".png"):
+        for suffix in ("vocal_scores.json", "repertoire.json", "study/index.json", "role-practice.js", ".png"):
             def serve(url):
                 content = self.read(url)
                 if not url.endswith(suffix):
