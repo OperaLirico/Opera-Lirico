@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 """Read-only system health checks for Opera Lirico."""
 from __future__ import annotations
+import hashlib
 import json
+import os
+import re
+import ssl
+from http.client import IncompleteRead, RemoteDisconnected
+from urllib.parse import urlsplit
 import sys
 import time
 from pathlib import Path
-from scripts.public_site import PUBLIC_BASE
+from scripts.public_site import LEGACY_BASE, PUBLIC_BASE
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from datetime import datetime, timedelta, timezone
@@ -129,8 +135,32 @@ def check_local_data():
     checked.extend(["masterclass publication gate and evidence", "masterclass candidate queue isolation"])
     return checked
 
+def retryable(error):
+    # A server-selected retry time belongs to a later sweep, never a tight local loop.
+    if isinstance(error, HTTPError):
+        return error.code in {408, 500, 502, 503, 504} and (error.headers or {}).get("Retry-After") is None
+    cause = error.reason if isinstance(error, URLError) else error
+    if isinstance(cause, ssl.SSLError):
+        return False
+    return isinstance(cause, (TimeoutError, ConnectionError, IncompleteRead, RemoteDisconnected)) or (
+        isinstance(error, URLError) and isinstance(cause, OSError))
+
+
+def report_retry(url, failures, outcome):
+    if not failures:
+        return
+    path = urlsplit(url).path or "/"
+    # Report transport separately. A later content check can still reject the response.
+    label = re.sub(r"[^a-zA-Z0-9._/-]", "_", path)[:180]
+    row = f"- GET `{label}` · {', '.join(failures)} · {outcome}"
+    print(row, file=sys.stderr)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as file:
+            print(row, file=file)
+
+
 def fetch_url(url, attempts=3):
-    last_error = None
+    failures = []
     for attempt in range(attempts):
         try:
             request = Request(url, headers={"User-Agent": "OperaLirico-SystemHealth/1.0", "Accept": "*/*"})
@@ -140,12 +170,54 @@ def fetch_url(url, attempts=3):
                 body = response.read()
                 if not body:
                     raise RuntimeError(f"{url}: empty response")
-                return body
-        except (HTTPError, URLError, TimeoutError, RuntimeError) as exc:
-            last_error = exc
-            if attempt + 1 < attempts:
-                time.sleep(2 ** attempt)
-    raise RuntimeError(f"Public endpoint unavailable after {attempts} attempts: {url}: {last_error}")
+        except (HTTPError, URLError, TimeoutError, ConnectionError, IncompleteRead, RuntimeError) as exc:
+            failures.append(f"HTTP {exc.code}" if isinstance(exc, HTTPError) else type(exc).__name__)
+            if attempt + 1 >= attempts or not retryable(exc):
+                report_retry(url, failures, f"stopped after {attempt+1} request(s)")
+                raise RuntimeError(f"Public endpoint unavailable after {attempt+1} attempts: {url}: {exc}") from exc
+            time.sleep(2 ** attempt)
+            continue
+        report_retry(url, failures, f"HTTP 200 on request {attempt+1}, content checked separately")
+        return body
+    raise ValueError("A positive request budget is required")
+
+
+def check_library(base_url, day):
+    """Use only the checked-out release as a source of page paths. Never follow URLs from live JSON."""
+    checked = []
+    for path in ("data/vocal_scores.json", "data/repertoire.json", "data/study/index.json",
+                 "assets/role-practice.js"):
+        live = fetch_url(base_url.rstrip("/") + "/" + path)
+        expected = (ROOT / path).read_bytes()
+        if path == "data/repertoire.json" and PUBLIC_BASE != LEGACY_BASE:
+            # Mirror the file URL rewrite performed by scripts/build-public.mjs.
+            catalogue = json.loads(expected)
+            for item in catalogue["items"]:
+                file = item.get("downloadUrl")
+                if file and item["score"].get("file_url") == LEGACY_BASE + file:
+                    item["score"]["file_url"] = PUBLIC_BASE + file
+            matches = json.loads(live) == catalogue
+        else:
+            matches = live == expected
+        if not matches:
+            raise RuntimeError(f"Published library differs from checkout at {path}. Check the deployed revision.")
+        checked.append("/" + path)
+    # Rotate through the full list at bounded cost, even as the catalogue grows.
+    pages = [page for e in load_json(ROOT / "data/study/index.json")["editions"] for page in e["pages"]]
+    if not pages:
+        raise RuntimeError("Missing study pages")
+    batch = min(7, len(pages))
+    for index in range(batch):
+        page = pages[(day.toordinal() * batch + index) % len(pages)]
+        path = page["image"]
+        if not re.fullmatch(r"data/study/[a-z0-9-]+[.]png", path):
+            raise RuntimeError("Unexpected local study path")
+        body = fetch_url(base_url.rstrip("/") + "/" + path)
+        if hashlib.sha256(body).hexdigest() != page["sha256"]:
+            raise RuntimeError(f"Published page failed integrity check at {path}")
+        checked.append("/" + path)
+    return checked
+
 
 def check_public_site(base_url):
     checked = []
@@ -164,6 +236,9 @@ def check_public_site(base_url):
         elif path == "/masterclasses.html" and b"Opera Lirico" not in body and b"masterclass" not in body.lower():
             raise RuntimeError(f"{url}: masterclass page does not contain expected content")
         checked.append(path)
+    # A push can start before its matching Pages deployment. Compare on the scheduled or manual sweep.
+    if os.environ.get("GITHUB_EVENT_NAME") != "push":
+        checked.extend(check_library(base_url, datetime.now(timezone.utc).date()))
     return checked
 
 def check_ops_dashboard(base_url):
