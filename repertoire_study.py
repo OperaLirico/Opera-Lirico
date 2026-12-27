@@ -6,6 +6,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import time
 from datetime import datetime, timezone
 from html import unescape
@@ -110,6 +111,20 @@ def verify(items, data):
                 and item["scoreSha256"] == e["sha256"] and e["credit"] == item["score"]["attribution"]
                 and item["score"]["source_url"] == e["source"] and item["scorePages"] == len(e["pages"]),
                 e["id"] + " edition mismatch")
+        if e.get("originalOnly") or e.get("volume") or item.get("volume"):
+            volume = item.get("volume", {})
+            require(e.get("originalOnly") is True and e.get("volume") in data["volumes"]
+                    and volume.get("id") == e["volume"] and e["roles"] == volume["roles"]
+                    and not (e["terms"] or e["phrases"] or e["intro"] or e.get("review")),
+                    "Facsimile must be a linked, original-only edition")
+        if "textRoles" in item:
+            names = item["textRoles"]
+            lines = item["text"].splitlines()
+            require(item["textSource"].startswith("https://") and len(set(names)) == len(names) >= 2
+                    and lines[0] in names and set(lines).issuperset(names)
+                    and all(line.strip() and (line not in names or
+                            (i+1 < len(lines) and lines[i+1] not in names)) for i,line in enumerate(lines)),
+                    "Missing text, role headings or dialogue provenance")
         rights = e["rights"]
         require(all(rights.get(k) for k in ("composition", "edition", "arrangement", "lyrics",
                                             "translation", "digital", "checked"))
@@ -274,6 +289,9 @@ def term_trial(draft):
     ordered, short = vocabulary(draft["terms"])
     samples, differences = [], []
     for e in draft["editions"]:
+        if e.get("originalOnly"):
+            require(not (e["phrases"] or e["terms"]), "Cannot exclude annotated reference")
+            continue
         split = "dev" if e["id"] in {"mutopia-1001", "mutopia-1037", "mutopia-2247"} else "acceptance"
         require(digest(e["file"]) == e["sha256"], "Reference edition changed")
         words = positions(e["file"])
@@ -383,9 +401,10 @@ def check_positions(index):
 
 
 def links(index):
-    """Fixed origin and identifier grammar. Check the five linked study sources, not their PDFs."""
+    """Fixed origin and identifier grammar. Check the linked study sources, not their PDFs."""
     results = {}
-    for entry in list(index["editions"]) + list(index["volumes"].values()):
+    # A linked excerpt shares its source with the complete volume, checked once below.
+    for entry in [e for e in index["editions"] if not e.get("volume")] + list(index["volumes"].values()):
         source = entry["source"]
         try:
             if source.startswith(MUTOPIA) and re.fullmatch(r"piece-info[.]cgi[?]id=\d+", source[len(MUTOPIA):]):
@@ -459,13 +478,102 @@ def daily_state(items, public, draft, editions, previous):
                 curatedCoverage={k: [len(staged[k] if k == "pdfWorks" else current[k]), len(items)]
                                  for k in ("pdfWorks", "terms", "lyrics")},
                 holds=[dict(id=e["id"], reviewHash=review_hash(e, draft)) for e in draft["editions"]
-                       if e.get("review", {}).get("result") != "PASS"],
+                       if not e.get("originalOnly") and e.get("review", {}).get("result") != "PASS"],
                 inactiveVolumes=[key for key in draft["volumes"] if key not in active],
                 linkOnly=[t["title"] for t in items if not t.get("downloadUrl")],
                 needsStudy=[t["title"] for t in items if t.get("downloadUrl") and not t.get("studyId")])
 
 
-def export_review(target, index, items):
+def annotation_revision(index):
+    """Match legacy feedback only if removing reference-only facsimiles reconstructs its entire book."""
+    annotated = []
+    for edition in index["editions"]:
+        if edition.get("originalOnly") and not edition.get("questions"):
+            require(not (edition["terms"] or edition["phrases"] or edition["intro"] or edition.get("review")),
+                    "Facsimile cannot carry annotation feedback")
+            continue
+        annotated.append(edition)
+    data = json.dumps(dict(index, editions=annotated), ensure_ascii=False, indent=2) + "\n"
+    return hashlib.sha256(data.encode("utf-8")).hexdigest()
+
+
+def sample_image(path, page, x, y):
+    """Render a margin around the printed word without modifying the source or drawing on it."""
+    import base64
+
+    args = ["-f", str(page), "-l", str(page)]
+    info = subprocess.run(["pdfinfo", *args, "-box", str(ROOT / path)], capture_output=True,
+                          env={**os.environ, "LC_ALL": "C"}, check=True, timeout=5).stdout.decode(errors="replace")
+    size = re.search(r"Page\s+\d+ size:\s+([\d.]+) x ([\d.]+) pts", info)
+    boxes = re.findall(r"(?:Media|Crop)Box:\s*([^\n]+)", info)
+    require(size and len(boxes) == 2 and boxes[0].split() == boxes[1].split()
+            and re.search(r"Page\s+\d+ rot:\s+0\b", info), "Cannot align source page " + path)
+    width = 2100
+    height = round(width*float(size[2])/float(size[1]))
+    require(700 <= height <= 5400, "Unexpected page aspect ratio")
+    left = max(0, min(round(x*width/1000)-185, width-920))
+    top = max(0, min(round(y*height/1000)-92, height-230))
+    image = subprocess.run(["pdftocairo", *args, "-singlefile", "-scale-to-x", str(width),
+                            "-scale-to-y", "-1", "-gray", "-png", "-x", str(left), "-y", str(top),
+                            "-W", "920", "-H", "230", str(ROOT / path), "-"],
+                           capture_output=True, timeout=10, check=True).stdout
+    require(image.startswith(b"\x89PNG\r\n\x1a\n") and len(image) < 400000, "Invalid source image")
+    return base64.b64encode(image).decode("ascii")
+
+
+def review_samples(items, index, state, limit=48):
+    """Use daily suggestions only as pointers. Re-read the same local edition before showing a prompt."""
+    ordered, _ = vocabulary(index["terms"])
+    records = state.get("termCandidates", {}).get("files", {})
+    rows = []
+    for item in items:
+        path = item.get("downloadUrl")
+        found = records.get(path, {})
+        score = item.get("score", {})
+        year = score.get("publication_year")
+        if (not path or item.get("studyId") or found.get("status") != "suggested"
+                or found.get("fallback") or found.get("ambiguous") or path in index.get("editionQuestions", {})
+                or score.get("rights_status") != "public_domain_verified" or "US" not in score.get("territories", [])
+                or type(year) is not int or not 0 < year < datetime.now(timezone.utc).year - 95):
+            continue
+        require(re.fullmatch(r"data/scores/[a-z0-9-]+[.]pdf", path) and score["source_url"].startswith("https://")
+                and score["attribution"] and score["rights_basis"], "Invalid sample source")
+        if found.get("sha256") != item["scoreSha256"] or digest(path) != found["sha256"]:
+            continue
+        current = long_terms(ordered, positions(path), item["scorePages"])
+        for group in sample_groups(found.get("sample", []), current):
+            _, page, x, y = group[0]
+            row = dict(title=item["title"], source=score["source_url"], credit=score["attribution"],
+                       year=year, sha256=item["scoreSha256"], marks=group, page=page,
+                       image=sample_image(path, page, x, y))
+            row["id"] = hashlib.sha256(json.dumps(row, sort_keys=True).encode()).hexdigest()
+            rows.append(row)
+            if len(rows) >= limit:
+                return rows
+    return rows
+
+
+def sample_groups(candidates, current):
+    """Nearby pointers can share one image. They do not determine the translation of a phrase."""
+    kept, seen = [], set()
+    for mark in candidates[:3]:
+        if mark in current and all(type(v) is int for v in mark[1:]) and mark[0] not in seen:
+            kept.append(mark)
+            seen.add(mark[0])
+    groups = []
+    for mark in sorted(kept, key=lambda row: (row[1], row[2])):
+        _, page, x, y = mark
+        for group in groups:
+            _, first, left, top = group[0]
+            if first == page and x-left <= 205 and abs(y-top) <= 5:
+                group.append(mark)
+                break
+        else:
+            groups.append([mark])
+    return sorted(groups, key=lambda group: (group[0][1], group[0][3]))
+
+
+def export_review(target, index, items, *, samples=()):
     """Reuse the site reader in an offline workbook. It cannot change review decisions."""
     import base64
     import copy
@@ -481,7 +589,8 @@ def export_review(target, index, items):
     pages = {p["image"]: base64.b64encode((ROOT/p["image"]).read_bytes()).decode("ascii")
              for e in book["editions"] for p in e["pages"]}
     revision = digest(".github/study/annotations.json")
-    payload = json.dumps(dict(book=book, items=rows, pages=pages, revision=revision),
+    payload = json.dumps(dict(book=book, items=rows, pages=pages, revision=revision,
+                              legacyRevision=annotation_revision(index), samples=samples),
                          ensure_ascii=False).replace("<", r"\u003c")
     html = (ROOT / "research/score-review.html").read_text(encoding="utf-8")
     css = (ROOT / "taste-home.css").read_text(encoding="utf-8").split(
@@ -508,12 +617,15 @@ def export_review(target, index, items):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--review-html", type=Path, help="create an offline worksheet outside this repository")
+    parser.add_argument("--term-samples", action="store_true", help="add offline crops of rechecked daily hints")
     parser.add_argument("--experiment", action="store_true", help="compare internal hints offline without writing")
     parser.add_argument("--daily", action="store_true", help="attach metrics to the existing harvest, once per run")
     parser.add_argument("--positions", action="store_true", help="require Poppler pdftotext")
     parser.add_argument("--export", action="store_true", help="regenerate the public, reviewed subset")
     parser.add_argument("--links", action="store_true", help="check study sources online")
     args = parser.parse_args()
+    if args.term_samples and not args.review_html:
+        parser.error("--term-samples requires --review-html")
     if (args.experiment or args.review_html) and (args.daily or args.links or args.export):
         parser.error("Run the experiment or review pack separately from daily collection, links and public export")
     items = load("data/repertoire.json")["items"]
@@ -525,10 +637,14 @@ def main():
         (ROOT / "data/study/index.json").write_text(json.dumps(public, ensure_ascii=False, indent=2)+"\n",
                                                    encoding="utf-8")
     require(public == load("data/study/index.json"), "Regenerate and review public index with --export")
-    if args.review_html:
-        export_review(args.review_html, index, items)
     audit = load(AUDIT)
     previous = audit.get("study", {})
+    if args.review_html:
+        samples = review_samples(items, index, previous) if args.term_samples else []
+        export_review(args.review_html, index, items, samples=samples)
+        if args.term_samples:
+            print(f"{len(samples)} review images from {len({s['sha256'] for s in samples})} editions",
+                  file=sys.stderr)
     report = daily_state(items, public, index, load("data/vocal_scores.json")["items"], previous)
     report.update(run=audit["run"], anchors=anchors)
     if args.daily or args.links:
@@ -572,6 +688,8 @@ def main():
                 for key, label in (("pdfWorks", "本站 PDF"), ("terms", "中文术语"), ("lyrics", "中文歌词")):
                     n, total = report["curatedCoverage"][key]
                     print(f"- {label}　{n}/{total}", file=out)
+                print(f"- 在线读谱　{len(public['editions'])} 版，"
+                      f"{sum(len(e['pages']) for e in public['editions'])} 页", file=out)
                 print("- 力度记号定位对照（仅审阅提示）", trial["decision"], file=out)
                 for split, counts in trial.get("splits", {}).items():
                     print(f"  - {split}　{counts['baseline']} → {counts['candidate']} / {counts['labels']}，"

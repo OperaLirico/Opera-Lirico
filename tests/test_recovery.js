@@ -85,3 +85,9 @@ test('preview never reruns a job and later sweeps report second attempt outcomes
     assert.ok(outcome.summaries[0].includes('attempt 2: '+conclusion));
   }
 });
+test('a successful manual self-heal preview cannot clear a scheduled incident',async()=>{
+  const name='Self-heal failed automations';
+  const {notes}=await simulate(alert,[run({name}),run({name,event:'workflow_dispatch',
+    conclusion:'success',created_at:new Date().toISOString()})]);
+  assert.match(notes[0],/Unresolved critical workflows: \*\*1/);
+});

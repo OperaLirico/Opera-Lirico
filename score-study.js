@@ -15,8 +15,15 @@
     b.addEventListener("click", action);
     return b;
   }
-  async function get(path) {
-    const response = await fetch(path, {cache:"no-store"});
+  async function get(path, current) {
+    const read = () => fetch(path, {cache:"no-store",redirect:"error"});
+    let response = await read();
+    // Only retry a transient gateway failure once. Never override server pacing or integrity errors.
+    if ([502,503,504].includes(response.status) && !response.redirected && !response.headers.has("Retry-After")) {
+      await new Promise(resolve => setTimeout(resolve,350));
+      if (!current()) throw Error("Reader closed or page changed");
+      response = await read();
+    }
     if (!response.ok || response.redirected) throw Error("Source unavailable");
     return response;
   }
@@ -50,7 +57,7 @@
       dialog.remove();
     });
     try {
-      const index = await (await get(preview ? ".github/study/annotations.json" : "data/study/index.json")).json();
+      const index = await (await get(preview ? ".github/study/annotations.json" : "data/study/index.json", () => dialog.open)).json();
       if (!dialog.open) return;
       const e = index.editions.find(s => s.id === item.studyId);
       if (index.version !== 1 || !e || e.file !== item.downloadUrl || e.source !== item.score.source_url
@@ -234,7 +241,7 @@
         try {
           const info = e.pages[n-1];
           if (!/^data\/study\/[a-z0-9-]+\.png$/.test(info.image)) throw Error("Invalid page");
-          const blob = await (await get(info.image)).blob();
+          const blob = await (await get(info.image, () => dialog.open && revision === token)).blob();
           const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256",await blob.arrayBuffer()));
           if (Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("") !== info.sha256) throw Error("Image mismatch");
           if (revision !== token) return;
