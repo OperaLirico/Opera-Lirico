@@ -206,10 +206,15 @@ html body #front #agendaTabs button{font-weight:500;white-space:nowrap}
 .stage-switch .stage-pick::before{width:34px;height:2px;background:currentColor;opacity:.5}
 .stage-switch .stage-pick[aria-pressed=true]::before,.stage-switch .stage-pick:hover::before{opacity:1;height:4px}
 .stage-tools :focus-visible{outline:2px solid white!important;outline-offset:-3px!important}
-.stage-partner{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 12px;color:#fff9ed;background:#120a0bd9;font-size:.94rem;text-decoration:none}
-.stage-partner strong{font-weight:500;overflow-wrap:anywhere}
+.stage-partner{display:flex;align-items:center;gap:9px;min-height:44px;max-width:100%;padding:0 12px;color:#fff9ed;background:#120a0bd9;font-size:15px;text-decoration:none}
+.stage-partner strong{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .stage-partner span:first-child{border:1px solid #fff9ed99;font-size:.75rem;line-height:1.35;padding:0 3px;white-space:nowrap}
 .stage-partner:hover strong{text-decoration:underline}
+@media(min-width:621px) and (max-width:760px){
+ .opening.has-partner .cover{padding-bottom:8px}
+ .opening.has-partner .stage-tools{position:static;flex-direction:row;justify-content:flex-end;margin-top:8px}
+ .opening.has-partner .stage-partner{margin-right:auto}
+}
 .issue-date{color:#f7e7d4;font:500 .875rem/1.5 var(--sans);font-variant-numeric:tabular-nums;word-spacing:.11em;text-shadow:0 1px 3px #160409;min-height:1.5em;margin:0 0 10px}
 .issue-date time::before{content:"";display:inline-block;width:25px;height:1px;background:#d1a878;margin-right:10px;vertical-align:middle}
 html body #home-title{font:700 clamp(2.6rem,4.05vw,4.6rem)/1.3 var(--serif);letter-spacing:.022em;color:inherit;margin:0}

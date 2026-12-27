@@ -130,6 +130,15 @@
     touch = event.touches.length === 1 && !event.target.closest('form,button,a') ? event.touches[0] : null;
     if (touch) clearTimeout(timer);
   }, {passive:true});
+  // Cancel only horizontal motion. Otherwise the browser can consume the
+  // next tap as a request to stop inertial scrolling, even on a fixed cover.
+  cover.addEventListener('touchmove', event => {
+    if (!touch || !event.cancelable || event.touches.length !== 1) return;
+    const point = event.touches[0];
+    if (Math.abs(point.clientX-touch.clientX) > Math.max(8, Math.abs(point.clientY-touch.clientY)*1.5)) {
+      event.preventDefault();
+    }
+  }, {passive:false});
   cover.addEventListener('touchend', event => {
     if (!touch) return;
     const end = event.changedTouches[0];
