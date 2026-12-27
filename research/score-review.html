@@ -30,7 +30,11 @@ a{color:var(--brand);text-underline-offset:4px}
 #reply{color:var(--brand);overflow-wrap:anywhere}
 details{border-block:1px solid var(--line);padding:15px 0;margin-top:18px}
 summary{font-size:1.15rem;cursor:pointer;font-weight:bold}
-#dictionary article,#questions article{padding:18px 0;border-top:1px solid var(--line)}
+#samples img{display:block;width:100%;max-width:920px;height:auto;margin:12px 0}
+#samples article{overflow-wrap:anywhere}
+#samples article>p{margin-top:8px}
+#samples a{display:inline-block;margin-left:12px}
+#dictionary article,#questions article,#samples article{padding:18px 0;border-top:1px solid var(--line)}
 #dictionary{margin-top:14px}
 .review-form{display:grid;gap:6px;margin:12px 0;max-width:100%}
 .review-form select,.review-form textarea{width:100%;min-width:0;color:var(--ink);background:white;min-height:44px;border:1px solid var(--line);border-radius:4px;padding:7px}
@@ -48,13 +52,16 @@ summary{font-size:1.15rem;cursor:pointer;font-weight:bold}
 <section id="comparison" aria-label="两份意见的差异"></section>
 <details id="issues"><summary id="issue-count">印本与版本疑点</summary>
 <p>逐项核对印本文字、版本或调性，记录判断和依据。记录不会解除发布限制。</p><div id="questions"></div></details>
+<details id="sample-section" hidden><summary id="sample-count">术语原谱抽查</summary>
+<p>先读原谱，注意相邻修饰词和表情记号，再展开中文候选。摘图片段来自相应版本的本站 PDF。页码按选段文件计。相邻标记可共用一张摘图，词义仅供参考。确认读法、上下文和依据后再填写意见。</p>
+<div id="samples"></div></details>
 <section id="scores" aria-label="按版本校阅"></section>
 <details><summary id="vocabulary"></summary><div id="dictionary"></div></details>
 <p><small>仅供内部复核，原谱按所列地区与版本依据使用。页面无需联网，打开原始出处时需要网络。译注、词表及定位均为审阅稿。</small></p>
 </main>
 <script>
 "use strict";
-const {book,items,pages,revision,legacyRevision}=/* REVIEW_DATA */;
+const {book,items,pages,revision,legacyRevision,samples}=/* REVIEW_DATA */;
 const $=id=>document.getElementById(id);
 function tag(name,text){const node=document.createElement(name);node.textContent=text;return node;}
 const choices=["待核对","与原谱相符","需更正","有疑问"];
@@ -64,9 +71,10 @@ for(const e of book.editions) for(const kind of ["terms","phrases"])
   e[kind].forEach((_,n)=>valid.add(keys(e,kind,n)));
 const count=valid.size;
 for(const k of Object.keys(book.terms))valid.add("word/"+k);
-const issues=new Map();
+const issues=new Map(), clues=new Map();
 const issueChoices=["待核对","提供依据","需更正","有疑问"];
-const options=key=>issues.has(key)?issueChoices:choices;
+const needsSource=key=>issues.has(key)||clues.has(key);
+const options=key=>needsSource(key)?issueChoices:choices;
 function issue(sha,n,title,question,url){
   const key="issue/"+sha+"/"+n;
   const label=title+" · "+question;
@@ -80,6 +88,7 @@ function issue(sha,n,title,question,url){
 }
 function refresh(){
   $("issue-count").textContent="印本与版本疑点　已记录 "+[...issues.keys()].filter(k=>notes.has(k)).length+" / "+issues.size+" 项";
+  $("sample-count").textContent="术语原谱抽查　已记录 "+[...clues.keys()].filter(k=>notes.has(k)).length+" / "+clues.size+" 组";
   $("comparison").replaceChildren();
   $("reply").textContent="";
   $("progress").textContent="已记录 "+notes.size+" / "+valid.size+" 项";
@@ -100,7 +109,7 @@ function form(block,key){
     refresh();
   }
   select.onchange=msg.oninput=change;area.append(select,msg);block.append(area);
-  if(key.startsWith("word/")||issues.has(key))controls.set(key,[select,msg]);
+  if(key.startsWith("word/")||needsSource(key))controls.set(key,[select,msg]);
 }
 function cite(area,url,label){
   const a=tag("a",label+" ↗");a.href=url;a.rel="noopener noreferrer";a.target="_blank";area.append(a);
@@ -122,6 +131,37 @@ for(const [file,row] of Object.entries(book.editionQuestions||{})){
   if(!book.editions.some(e=>e.file===file))issue(row.sha256,0,"另版待核实 · "+file.split("/").pop(),row.question,row.source);
 }
 $("issues").hidden=!issues.size;
+for(const row of samples){
+  const key="sample/"+row.id, terms=row.marks.map(m=>book.terms[m[0]]);
+  const title=row.title+" · 第 "+row.page+" 页";
+  clues.set(key,title+" · "+terms.map(t=>t.original).join(" / "));
+  valid.add(key);
+  const a=tag("article","");
+  const image=tag("img","");
+  image.alt=title+"，术语位置原谱摘图";
+  image.src="data:image/png;base64,"+row.image;
+  const toggle=tag("button","查看候选"), box=tag("div","");
+  toggle.type="button";
+  toggle.setAttribute("aria-expanded","false");
+  box.hidden=true;
+  toggle.onclick=()=>{
+    box.hidden=!box.hidden;
+    toggle.textContent=box.hidden?"查看候选":"收起候选";
+    toggle.setAttribute("aria-expanded",String(!box.hidden));
+  };
+  for(const t of terms){
+    const line=tag("p","");
+    line.append(tag("strong",t.original+"　"+t.zh),tag("br",""),tag("span",t.ambiguity));
+    cite(line,book.references[t.reference],"核对释义");
+    box.append(line);
+  }
+  a.append(tag("h2",title),tag("small",row.year+" · "+row.credit+" · 美国公版依据"),image,toggle);
+  cite(a,row.source,"核对谱源");
+  a.append(box);
+  form(a,key);
+  $("samples").append(a);
+}
+$("sample-section").hidden=!clues.size;
 $("vocabulary").textContent="术语释义与依据　"+Object.keys(book.terms).length+" 条";
 for(const [id,t] of Object.entries(book.terms)){
   const a=tag("article","");
@@ -130,19 +170,20 @@ for(const [id,t] of Object.entries(book.terms)){
   cite(a,book.references[t.reference],"核对参考资料");form(a,"word/"+id);$("dictionary").append(a);
 }
 function needsEvidence(key,value){
-  return issues.has(key)&&value.choice===issueChoices[1]&&!value.note.trim();
+  return needsSource(key)&&value.choice===issueChoices[1]&&!value.note.trim();
 }
 $("save").onclick=()=>{
   for(const [key,value] of notes){
     if(needsEvidence(key,value)){
-      $("issues").open=true;
+      $(issues.has(key)?"issues":"sample-section").open=true;
       $("reply").textContent="请补充版本或印本依据，或将该项改为有疑问。";
+      controls.get(key)[1].placeholder="请填写核对依据后再导出";
       controls.get(key)[1].focus();
       return;
     }
   }
   const text=JSON.stringify({revision,entries:[...notes]},null,2);
-  const a=tag("a","");a.download="OperaLab-review-"+revision.slice(0,8)+".json";
+  const a=tag("a","");a.download="OperaLab-review-"+revision.slice(0,8)+(clues.size?"-samples":"")+".json";
   a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 };
@@ -157,7 +198,7 @@ async function readNotes(input){
     if(!Array.isArray(entry)||entry.length!==2)throw Error();
     const [key,value]=entry;
     if(!valid.has(key)||incoming.has(key)||!options(key).includes(value.choice)||
-       (legacy&&issues.has(key))||
+       (legacy&&needsSource(key))||
        typeof value.note!=="string"||value.note.length>1200||needsEvidence(key,value)||
        (value.choice===choices[0]&&!value.note.trim()))throw Error();
     incoming.set(key,{choice:value.choice,note:value.note});
@@ -167,6 +208,7 @@ async function readNotes(input){
 const same=(a,b)=>a.choice===b.choice&&a.note===b.note;
 function describe(key){
   if(issues.has(key))return issues.get(key);
+  if(clues.has(key))return clues.get(key);
   const [id,kind,index]=key.split("/");
   if(id==="word")return "词表 · "+book.terms[kind].original;
   const e=book.editions.find(row=>row.id===id);
