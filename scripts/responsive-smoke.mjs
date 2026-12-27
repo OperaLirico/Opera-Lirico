@@ -222,6 +222,20 @@ try {
   const session = await phone.context().newCDPSession(phone);
   await phone.goto(base+"/index.html");
   await phone.evaluate(()=>document.fonts.ready);
+  // Real horizontal gestures must change only the backdrop, not browser history.
+  const picks=phone.locator('.stage-pick:visible');
+  await picks.nth(2).waitFor();
+  await picks.first().tap();
+  const titleBox=await phone.locator('#home-title').boundingBox();
+  for (const [from,to,index] of [[320,80,1],[80,320,0]]) {
+    const send=(type,x)=>session.send('Input.dispatchTouchEvent',{
+      type,touchPoints:x===null ? [] : [{x,y:titleBox.y+titleBox.height/2}]
+    });
+    await send('touchStart',from);
+    for(let i=1;i<=6;i++)await send('touchMove',from+(to-from)*i/6);
+    await send('touchEnd',null);
+    await phone.waitForFunction(i=>document.querySelectorAll('.stage-pick:not([hidden])')[i]?.getAttribute('aria-pressed')==='true',index);
+  }
   const mast = phone.locator(".mast");
   const normal = await mast.boundingBox();
   for (const [width,height,top,side,bottom] of [[390,844,59,0,34],[740,320,0,47,21],[390,844,0,0,0]]) {
