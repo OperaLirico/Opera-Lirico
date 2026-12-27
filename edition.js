@@ -173,20 +173,47 @@
     if(r.start_at&&r.end_at&&Date.parse(r.start_at)>Date.parse(r.end_at))return false;
     return true;
   }
+  // A page number only identifies a passage together with the exact source PDF.
+  function studyLink(item, page=1) {
+    if (!/^[a-z0-9-]+$/.test(item.studyId||'') || !/^[a-f0-9]{64}$/.test(item.scoreSha256||'') ||
+        !Number.isSafeInteger(item.scorePages) || !Number.isSafeInteger(page) || page<1 || page>item.scorePages) return '';
+    return '#music-library/'+item.studyId+'/'+page+'/'+item.scoreSha256;
+  }
+  // Limit retries to these read-only assets. Bound the body read as well as the headers.
+  async function readStudy(path, decode, current=()=>true) {
+    for (let attempt=0; attempt<2; attempt++) {
+      if (attempt) await new Promise(resolve=>setTimeout(resolve,350));
+      if (!current()) throw Error('Reader closed or page changed');
+      const ctl=new AbortController();
+      const timer=setTimeout(()=>ctl.abort(),15000);
+      try {
+        const response=await fetch(path,{cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:ctl.signal});
+        if (!attempt && [502,503,504].includes(response.status) && !response.redirected && !response.headers.has('Retry-After')) continue;
+        if (!response.ok || response.redirected) throw Error('HTTP '+response.status);
+        return await decode(response);
+      } catch (error) {
+        if (attempt || !ctl.signal.aborted || error.name!=='AbortError') throw error;
+      } finally { clearTimeout(timer); }
+    }
+  }
   async function get(file) {
     const url = new URL(file,location.href);
     if(url.origin !== location.origin || !url.pathname.includes('/data/')) throw Error('Invalid collection');
     const name = url.pathname.split('/').pop();
+    async function decode(response) {
+      const data = await response.json();
+      if (!data.items || (name !== 'conservatori_zh.json' && !Array.isArray(data.items))) throw Error('Invalid collection');
+      if(response.headers?.get('X-OperaLab-Cache')==='offline')data.offline=true;
+      return data;
+    }
+    if (file==='data/repertoire.json') return readStudy(url,decode);
     async function readJSON(target) {
       const ctl = new AbortController();
       const timeout = setTimeout(() => ctl.abort(),15000);
       try {
         const response = await fetch(target,{cache:'no-store',signal:ctl.signal,credentials:'same-origin',referrerPolicy:'no-referrer'});
         if(!response.ok) throw Error('HTTP '+response.status);
-        const data = await response.json();
-        if (!data.items || (name !== 'conservatori_zh.json' && !Array.isArray(data.items))) throw Error('Invalid collection');
-        if(response.headers?.get('X-OperaLab-Cache')==='offline')data.offline=true;
-        return data;
+        return await decode(response);
       } finally { clearTimeout(timeout); }
     }
     return readJSON(url);
@@ -197,7 +224,7 @@
     return raw && Number.isFinite(+new Date(raw)) ? dateFormat.format(new Date(raw)) : '';
   }
   // The static publisher uses the same source, date and evidence checks as the browser.
-  if (typeof document === 'undefined') return {trusted, day, safeLink, auditionText, parseBackup, backupText};
+  if (typeof document === 'undefined') return {trusted, day, safeLink, auditionText, parseBackup, backupText, studyLink, readStudy};
   function showBoardUpdate(stamps) {
     const time=$('#boardUpdated');
     if(!time)return;
@@ -561,5 +588,5 @@
   window.addEventListener('storage',e=>{if(!memory&&(e.key===key||!e.key)){saved=read();sync();renderPlans();}});
   window.addEventListener('pageshow',()=>{if(!memory)saved=read();sync();renderPlans();});
   sync();
-  return {setDirectory,termsFor,cityNames,canon,trusted,validDate,auditionText,add,course,courseDates,saveButton,day,upcoming,label,showBoardUpdate,diary,renderPlans,safeLink,get,catalog,importBookmarks,translated};
+  return {setDirectory,termsFor,cityNames,canon,trusted,validDate,auditionText,add,course,courseDates,saveButton,day,upcoming,label,showBoardUpdate,diary,renderPlans,safeLink,get,catalog,importBookmarks,translated,studyLink,readStudy};
 })();

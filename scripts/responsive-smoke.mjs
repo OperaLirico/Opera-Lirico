@@ -386,6 +386,53 @@ for (const viewport of viewports) {
   } finally { await page.close(); }
 }
 
+// Start at a static record, not a loaded app. The link pins both the edition and the page.
+for (const width of [320,390,1440]) {
+  const page=await browser.newPage({viewport:{width,height:800},serviceWorkers:"block"});
+  page.setDefaultTimeout(7500);
+  page.on("pageerror",error=>pageErrors.push("score link: "+error.message));
+  try {
+    let calls=0;
+    await page.route("**/data/repertoire.json",route=>++calls===1
+      ? route.fulfill({status:503,body:"Unavailable"}) : route.continue());
+    await page.addInitScript(()=>Object.defineProperty(navigator,"clipboard",{value:undefined}));
+    await page.goto(base+"/music/mutopia-435/");
+    await page.getByRole("link",{name:"在线读谱",exact:true}).click();
+    const reader=page.locator(".study-reader[open]");
+    await reader.locator('img[alt*="第 1 页"]').waitFor();
+    if (calls!==2) throw Error("Expected one catalogue retry");
+    await reader.getByLabel("下一页").click();
+    await reader.locator('img[alt*="第 2 页"]').waitFor();
+    await reader.getByLabel("复制本页链接").click();
+    const url=await reader.getByLabel("手动复制本页链接").inputValue();
+    if (url!==page.url() || !/#music-library\/mutopia-435\/2\/[a-f0-9]{64}$/.test(url)) throw Error("Wrong page URL");
+    if (await reader.evaluate(d=>d.scrollWidth>d.clientWidth+1)) throw Error("Link field overflow");
+    await page.keyboard.press("Escape");
+    await reader.waitFor({state:"detached"});
+    await page.waitForURL(base+"/#music-library");
+    let requests=0;
+    await page.route("**/data/study/index.json",route=>++requests===1
+      ? route.fulfill({status:503,headers:{"Retry-After":"60"},body:"Busy"}) : route.continue());
+    await page.goto(url);
+    await reader.getByLabel("重试载入版本资料").click();
+    await reader.locator('img[alt*="第 2 页"]').waitFor();
+    if (requests!==2) throw Error("Unexpected index retries");
+    await page.goBack();
+    await reader.waitFor({state:"detached"});
+    await page.goForward();
+    await reader.locator('img[alt*="第 2 页"]').waitFor();
+    for (const bad of [url.replace("/2/","/3/"),url.slice(0,-64)+"0".repeat(64),url+"/extra"]) {
+      await page.goto(bad);
+      await page.locator("#studyLinkStatus").waitFor();
+      if (await reader.count()) throw Error("Stale link displayed");
+    }
+    if (requests!==3) throw Error("Invalid link requested an index");
+    console.log(width,"static detail, bounded retry, exact page, copy fallback, history and stale link checks passed");
+  } catch (error) {
+    failures.push("Score link ["+width+"]: "+error.message);
+  } finally { await page.close(); }
+}
+
 async function captureOpportunitySamples() {
   fs.mkdirSync("artifacts", { recursive: true });
   for (const viewport of [{ width: 1440, height: 1100 }, { width: 390, height: 844 }]) {

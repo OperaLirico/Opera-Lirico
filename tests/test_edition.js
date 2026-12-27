@@ -140,3 +140,38 @@ test('backups round-trip only progress and validate every item before import',()
   for (const bad of ['{','[]',json.replace('"version":1','"version":2'),json.replace('applications','other')])
     assert.throws(()=>parseBackup(bad));
 });
+
+test('study links require a valid edition digest and a real page in that edition',()=>{
+  const {studyLink}=require('../edition.js').Opera;
+  const item={studyId:'mutopia-435',scorePages:2,scoreSha256:'c'.repeat(64)};
+  assert.equal(studyLink(item,2),'#music-library/mutopia-435/2/'+item.scoreSha256);
+  for (const n of [0,-1,'1',1.5,NaN,3]) assert.equal(studyLink(item,n),'');
+  assert.equal(studyLink({...item,studyId:'bad/id'}),'');
+  assert.equal(studyLink({...item,scoreSha256:'abc'}),'');
+});
+
+test('one bounded score read retry, including a stalled body, never on a corrupt response or a retired request',async()=>{
+  async function run(first, second, current=()=>true) {
+    const responses=[first,second], context={module:{exports:{}},Intl,URL,AbortController,clearTimeout(){}};
+    let timeout;
+    context.setTimeout=(fn,ms)=>{if(ms===15000) timeout=fn;else fn()};
+    context.fetch=async (path,options)=>{
+      assert.equal(options.redirect,'error');
+      const status=responses.shift();
+      if(status==='stalled') return {ok:true,json(){
+        timeout();
+        throw options.signal.reason;
+      }};
+      return new Response(status===200?'{"ready":true}':'invalid',{status});
+    };
+    vm.runInNewContext(fs.readFileSync('edition.js','utf8'),context);
+    return context.module.exports.Opera.readStudy('data/study/index.json',res=>res.json(),current);
+  }
+  for(const status of [502,503,504,'stalled'])assert.deepEqual(await run(status,200),{ready:true});
+  await assert.rejects(run(503,503),/HTTP 503/);
+  await assert.rejects(run('stalled','stalled'),{name:'AbortError'});
+  for(const status of [404,429,500]) await assert.rejects(run(status,200),new RegExp('HTTP '+status));
+  await assert.rejects(run(201,200),SyntaxError);
+  let live=true;
+  await assert.rejects(run(503,200,()=>{const was=live;live=false;return was}),/Reader closed/);
+});

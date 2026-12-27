@@ -15,22 +15,10 @@
     b.addEventListener("click", action);
     return b;
   }
-  async function get(path, current) {
-    const read = () => fetch(path, {cache:"no-store",redirect:"error"});
-    let response = await read();
-    // Only retry a transient gateway failure once. Never override server pacing or integrity errors.
-    if ([502,503,504].includes(response.status) && !response.redirected && !response.headers.has("Retry-After")) {
-      await new Promise(resolve => setTimeout(resolve,350));
-      if (!current()) throw Error("Reader closed or page changed");
-      response = await read();
-    }
-    if (!response.ok || response.redirected) throw Error("Source unavailable");
-    return response;
-  }
-
-  window.openScoreStudy = async (item, excerpt) => {
-    if (document.querySelector(".study-reader")) return;
+  window.openScoreStudy = async (item, excerpt, link={}) => {
+    if (document.querySelector(".study-reader[open]")) return;
     const dialog = make("dialog", "", "study-reader");
+    dialog.dataset.route = link.hash || location.hash;
     dialog.setAttribute("aria-labelledby","study-title");
     const header = make("div", "", "study-heading");
     const title = make("h2",item.title);
@@ -55,15 +43,63 @@
       revision++;
       if (objectURL) URL.revokeObjectURL(objectURL);
       dialog.remove();
+      if (link.hash && location.hash === dialog.dataset.route && !document.querySelector(".study-reader[open]")) {
+        history.replaceState(null,"","#music-library");
+        const library = document.getElementById("music-library");
+        library.tabIndex = -1;
+        library.focus();
+        library.scrollIntoView({block:"start"});
+      }
     });
+    async function readIndex() {
+      while (dialog.open) {
+        status.textContent = "正在载入乐谱…";
+        try {
+          return await Opera.readStudy(preview ? ".github/study/annotations.json" : "data/study/index.json",
+            response => response.json(), () => dialog.open);
+        } catch {
+          if (!dialog.open) return;
+          status.textContent = "暂时无法载入版本资料，请查看谱源或";
+          await new Promise(resolve => {
+            const retry = button("重试","重试载入版本资料",()=>{
+              dialog.removeEventListener("close",resolve);
+              resolve();
+            });
+            status.append(retry);
+            dialog.addEventListener("close",resolve,{once:true});
+          });
+        }
+      }
+    }
     try {
-      const index = await (await get(preview ? ".github/study/annotations.json" : "data/study/index.json", () => dialog.open)).json();
+      const index = await readIndex();
       if (!dialog.open) return;
       const e = index.editions.find(s => s.id === item.studyId);
       if (index.version !== 1 || !e || e.file !== item.downloadUrl || e.source !== item.score.source_url
           || e.title !== item.title || e.sha256 !== item.scoreSha256 || e.pages.length !== item.scorePages
           || item.score.rights_status !== "public_domain_verified") throw Error("Different edition");
       let page = 1, zoom = 100;
+      const share = button("复制本页链接","复制本页链接",async () => {
+        const token = revision;
+        const url = new URL(Opera.studyLink(item,page),new URL("./",location.href)).href;
+        try {
+          await navigator.clipboard.writeText(url);
+          if (revision === token) share.textContent = "已复制";
+        } catch {
+          if (revision !== token || !dialog.open) return;
+          const field = make("input");
+          field.readOnly = true;
+          field.value = url;
+          field.setAttribute("aria-label","手动复制本页链接");
+          status.textContent = "请手动复制链接 ";
+          status.append(field);
+          field.focus();
+          field.select();
+        }
+      });
+      share.setAttribute("aria-live","polite");
+      share.hidden = true;
+      if (!preview) credit.prepend(share);
       const controls = make("div","","study-controls");
       const layers = make("div","","study-layers");
       const body = make("div","","study-body");
@@ -230,6 +266,8 @@
       async function load(n) {
         const token = ++revision;
         page = n;
+        share.hidden = true;
+        share.textContent = "复制本页链接";
         prev.disabled = page === 1;
         next.disabled = page === e.pages.length;
         number.textContent = page+" / "+e.pages.length;
@@ -241,7 +279,7 @@
         try {
           const info = e.pages[n-1];
           if (!/^data\/study\/[a-z0-9-]+\.png$/.test(info.image)) throw Error("Invalid page");
-          const blob = await (await get(info.image, () => dialog.open && revision === token)).blob();
+          const blob = await Opera.readStudy(info.image, response => response.blob(), () => dialog.open && revision === token);
           const bytes = new Uint8Array(await crypto.subtle.digest("SHA-256",await blob.arrayBuffer()));
           if (Array.from(bytes,b=>b.toString(16).padStart(2,"0")).join("") !== info.sha256) throw Error("Image mismatch");
           if (revision !== token) return;
@@ -253,6 +291,12 @@
           status.textContent = "";
           render();
           body.hidden = false;
+          const hash = Opera.studyLink(item,n);
+          share.hidden = !hash;
+          if (link.hash && hash && dialog.open && location.hash === dialog.dataset.route) {
+            history.replaceState(null,"",hash);
+            dialog.dataset.route = hash;
+          }
           viewport.scrollTo(0,0);
         } catch {
           if (revision === token) {
@@ -265,7 +309,7 @@
       const start = preview && excerpt && e.phrases.find(row =>
         row.verse === excerpt.verse && row.role === excerpt.role && row.source === excerpt.source);
       if (start) verse.value = String(start.verse);
-      await load(start ? start.at[0][0] : 1);
+      await load(start ? start.at[0][0] : link.page || 1);
       if (start && dialog.open && !body.hidden) {
         const block = Array.from(notes.querySelectorAll("section")).find(s =>
           s.querySelector("h3")?.textContent === start.source);
