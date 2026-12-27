@@ -235,6 +235,51 @@
       "reason": "print attribution mismatch",
       "last": "2026-12-26",
       "retry": "2027-02-24"
+    },
+    "mutopia-2179": {
+      "reason": "title, composer, ID or license mismatch",
+      "last": "2026-12-27",
+      "retry": "2027-02-25"
+    },
+    "ia-b10255904": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-27",
+      "retry": "2027-02-25"
+    },
+    "ia-b10264450": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-27",
+      "retry": "2027-02-25"
+    },
+    "ia-b1026453x": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-27",
+      "retry": "2027-02-25"
+    },
+    "ia-b1029918x": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-27",
+      "retry": "2027-02-25"
+    },
+    "ia-b10297595": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-27",
+      "retry": "2027-02-25"
+    },
+    "ia-B25335315": {
+      "reason": "no single public file",
+      "last": "2026-12-27",
+      "retry": "2027-02-25"
+    },
+    "ia-B25645432": {
+      "reason": "no single public file",
+      "last": "2026-12-27",
+      "retry": "2027-02-25"
+    },
+    "ia-lanavarraiseepis00mass": {
+      "reason": "orchestration not confirmed",
+      "last": "2026-12-27",
+      "retry": "2027-02-25"
     }
   },
   "offsets": {
@@ -243,14 +288,17 @@
     "aria": 0,
     "song": 0
   },
-  "mutopia_start": 210,
+  "mutopia_start": 240,
   "held": {},
   "sources_failed": {},
-  "library_rows": 8958,
+  "library_rows": 8960,
   "added": [
-    "mutopia-587",
-    "mutopia-664",
-    "ia-b10275629"
+    "mutopia-311",
+    "mutopia-343",
+    "mutopia-430",
+    "mutopia-434",
+    "ia-b10283274",
+    "ia-b10285519"
   ],
   "archive": {
     "total": 456,
@@ -270,11 +318,16 @@
       "La traviata · Atto II · Scena II": "ia-31761034914499",
       "La traviata · Atto II · Scena III": "ia-31761034914499"
     },
-    "review": {},
-    "unresolved": 444
+    "review": {
+      "https://www.lieder.net/lieder/get_text.html?TextId=14073": [
+        "kleinerhaushaltf00loew",
+        "imslp-haushalt-op71-loewe-carl"
+      ]
+    },
+    "unresolved": 443
   },
-  "archive_start": 100,
-  "run": "2026-12-26",
+  "archive_start": 120,
+  "run": "2026-12-27",
   "study": {
     "inventory": {
       "works": [
@@ -284,6 +337,7 @@
         "0dcc706a60e53f09a1f1",
         "103af39c1d73afb9df48",
         "127e321b77be41918a5b",
+        "146e123dfa9f5219dd4b",
         "18f34ae8d134d70656ab",
         "1b509b7ee1e380138921",
         "27a767b3f4f032d529a2",
@@ -315,6 +369,7 @@
         "7b09843d0b7f0fbdb274",
         "7c7ffb6ee0d6bce22c18",
         "7e9924c301750ad1df30",
+        "84684668c8484448bcff",
         "8ec4207bbd3d9ede9e1a",
         "8fc1561d5115fa0dcd27",
         "91e0746a15d750b92ae4",
@@ -327,14 +382,17 @@
         "b5f960d831f4cdec9f23",
         "b740389c846505114546",
         "bc08fec4212de9ae3894",
+        "bc21107557447be06800",
         "be6af6b2986fd2318920",
         "bfc8aaf9169a4272de2b",
         "bfd6e2fc65750afa932b",
         "c00d88ef87c49c183691",
         "c0c4f410a8ed167746f8",
         "c59004ddd151743217a0",
+        "c786db581e5ffff7b7fe",
         "ce99e8f7ce6a0b8ecf29",
         "d1ecad09eb6e19a652f5",
+        "d695caadf9d2c2cf938d",
         "d6a2b3fb04edfd94662d",
         "da987f7ea6eb58f549e0",
         "dc332ac0ac7d2d47a896",
@@ -342,6 +400,7 @@
         "e9bda5661d78eda17b1e",
         "ea7bf297621a186e8e41",
         "eb38dc0b908b7c8f9394",
+        "efe692f54fa94ec9d183",
         "f04b2de86cd394347e66",
         "f9555630ba9181fe364d"
       ],
@@ -406,6 +465,7 @@
         "2aa037698416a162d6e4",
         "307ace149deeb3ca87f4",
         "332e80d5bb4289e64128",
+        "336dc800743136aad35d",
         "3807376a5575a937fa5a",
         "381acd611fcac404b900",
         "3c3ee39744f0ff22bb1c",
@@ -430,14 +490,17 @@
         "8b68dfd37a55c259ef3b",
         "8db3f993404d241c9389",
         "8f58dc4f276ff58ae0b1",
+        "947d27484abf5395d336",
         "9481293e0b97386482d5",
         "9573cd95033d3221e8f7",
+        "9b2e4073398bae017070",
         "9bd86a3458748985721e",
         "a10e13dde79a2548d8ce",
         "a1715c0fb1a2cdcfbe7a",
         "a3f7e60a3c781e4105db",
         "a62915021276f5a27365",
         "aad9d95b2a4f2b82edd2",
+        "ad04be833606b1b136bc",
         "ad7fa2a19443afb887ad",
         "af6e1f499afb8456c6fb",
         "b03c545d5f451349f882",
@@ -455,10 +518,12 @@
         "d28feb010fd9ceba0f3c",
         "da893fb3876da7149767",
         "dad6ac47eb6d605e8faf",
+        "dcef232aed3283d471c6",
         "ddf117686e96debbd48e",
         "de2800be1979ae6c5211",
         "dfe4ba39e6006c5ae877",
         "e20a90edd939e8481377",
+        "e83407ac0f8b6ff83eb8",
         "eb23a55ea5ab50b7cc91",
         "ec432cc5f91a03a78e01",
         "f0620eaf13538ce9d174",
@@ -497,24 +562,24 @@
       ]
     },
     "additions": {
-      "works": 3,
+      "works": 6,
       "pdfWorks": 0,
-      "scores": 3,
+      "scores": 6,
       "volumes": 0,
       "terms": 0,
       "lyrics": 0,
       "sourceHosts": 0
     },
-    "libraryOnly": 48,
+    "libraryOnly": 54,
     "localAndLibrary": [
       "mutopia-368",
       "mutopia-435",
       "mutopia-580"
     ],
     "totals": {
-      "works": 66,
+      "works": 72,
       "pdfWorks": 36,
-      "scores": 84,
+      "scores": 90,
       "volumes": 16,
       "terms": 0,
       "lyrics": 0,
@@ -573,7 +638,6 @@
     "needsStudy": [
       "La donna è mobile",
       "Casta Diva",
-      "Libiamo ne’ lieti calici",
       "Voi che sapete",
       "Una furtiva lagrima",
       "Lascia ch'io pianga",
@@ -602,7 +666,7 @@
       "Aufenthalt",
       "In der Ferne"
     ],
-    "run": "2026-12-26",
+    "run": "2026-12-27",
     "anchors": {
       "mutopia-1001": {
         "terms": 7,
@@ -627,6 +691,10 @@
       "mutopia-580": {
         "terms": 4,
         "lyrics": 12
+      },
+      "ia-31761034914499-brindisi": {
+        "terms": 0,
+        "lyrics": 0
       }
     },
     "links": {
@@ -675,7 +743,7 @@
         }
       ],
       "method": "music-font-v1",
-      "reference": "cba474d8b64b9013794359f22d2b3436415ecf3a153cf7d8ac9121f7b93c29b9"
+      "reference": "4915bafea7b4d73720ef4bec02f92526630b7f63e2acb67e063cc9c7f5645acf"
     },
     "termCandidates": {
       "vocabulary": "645717a22d12c220ac66910b19f18f04238ee1197fed1fb71ed460994945776d",
@@ -701,10 +769,6 @@
         },
         "data/scores/casta-diva.pdf": {
           "sha256": "e675abc9759028f6a31d366f3bae2269c990abb28475f5e3fb6976c454f32b1b",
-          "status": "no_match"
-        },
-        "data/scores/libiamo.pdf": {
-          "sha256": "31dbc6fbad5d8b85055d931c2fed5b674ca3ad1b0e5b03fea478a9e22781b20d",
           "status": "no_match"
         },
         "data/scores/voi-che-sapete.pdf": {
