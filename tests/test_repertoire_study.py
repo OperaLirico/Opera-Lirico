@@ -3,6 +3,8 @@ import copy
 import re
 import shutil
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 import repertoire_study as study
@@ -14,6 +16,17 @@ class StudyTests(unittest.TestCase):
         self.items = study.load("data/repertoire.json")["items"]
         self.data = study.load(".github/study/annotations.json")
         self.edition = self.data["editions"][0]
+
+    def test_offline_review_uses_only_embedded_assets(self):
+        with TemporaryDirectory() as folder:
+            out = Path(folder) / "review.html"
+            study.export_review(out, self.data, self.items)
+            html = out.read_text(encoding="utf-8")
+            self.assertEqual(html.count("function compareReviews("), 1)
+            self.assertIn("Object.hasOwn(pages,path)", html)
+            self.assertIn("const preview = true;", html)
+            self.assertNotIn("fetch(", html)
+            self.assertNotIn("/* REVIEW_", html)
 
     def test_published_subset_is_reproducible(self):
         study.verify(self.items, self.data)

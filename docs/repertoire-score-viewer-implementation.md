@@ -125,3 +125,11 @@ digest is held for review immediately. Check the replacement score and
 its source before moving such an item back. Unavailable sources leave the
 last working catalogue intact. Verified local PDF excerpts remain in
 `data/repertoire.json` and `data/scores/` with independent file tests.
+
+## 版本直达和异议复查 · 2026-12-27
+
+从曲目详情打开「在线读谱」，在核验过的页面点「复制本页链接」。不包含查询参数、内部草稿或校阅意见。遇到换版或页码越界时回曲库选谱，不能自动换用另一本。原 PDF、谱源及下载入口仍独立可用。
+
+内审册对照两份意见后，优先列意见不同，再列相同但尚需依据或有疑问的项，最后列仅一份意见的项。点击「定位原谱」按版本、类型和记录编号打开该项在文件中的第一页，放大并定位对应标记。点「返回原条目」回到词表、版本疑点或原谱摘图。修改后重新对照。重复导入同一文件、记录相同、共同存疑都不能证明独立签核。离线校阅册只读嵌入内容。
+
+通用比较函数在 `research/review-pairs.js`，只比较两组已经过项目校验的记录。其他应用可按文件摘要固定该版本，在适配层自行判定资料版本、完整性、等价关系与待核条件。复验用 `node tests/score_review.mjs "$OUT/book.html"`，不提交生成的校阅册。回退时一起恢复读取器及 `repertoire_study.py` 中的离线适配，保留已导出的原始意见。
