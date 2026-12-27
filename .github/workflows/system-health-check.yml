@@ -48,10 +48,7 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Validate local data and deployed public endpoints
         if: always() && !cancelled()
-        run: |
-          set -o pipefail
-          python system_health_check.py \
-            || (echo "::warning::health check failed once; retrying in 45s" && sleep 45 && python system_health_check.py)
+        run: python system_health_check.py
       - name: Publish health report
         if: always()
         run: |
@@ -59,6 +56,6 @@ jobs:
             echo "## Opera Lirico system health"
             echo "- Trigger: ${{ github.event_name }}"
             echo "- Commit: ${{ github.sha }}"
-            echo "- Retry policy: only endpoint health is retried. Regression failures stay visible."
+            echo "- Retry policy: at most three requests per transient GET. Never rerun local checks or retry a content mismatch."
             echo "- This check is read-only; it does not publish candidates or modify data."
           } >> "$GITHUB_STEP_SUMMARY"
