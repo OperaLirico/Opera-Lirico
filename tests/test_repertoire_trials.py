@@ -75,6 +75,35 @@ class ScoreTrialTests(unittest.TestCase):
             with self.subTest(field=key), patch.dict(obj, {key:"changed"}):
                 self.assertNotEqual(study.annotation_revision(clone), previous)
 
+    def test_live_pointers_group_once_per_term_and_never_cross_a_page(self):
+        rows = [["vivace", 1, 235, 102], ["allegro", 1, 145, 105], ["dolce", 2, 145, 105]]
+        self.assertEqual(study.sample_groups(rows, rows), [[rows[1], rows[0]], [rows[2]]])
+        self.assertEqual(study.sample_groups([rows[0], rows[0], ["dolce", 4, 145, 104]], rows), [[rows[0]]])
+        self.assertEqual(study.sample_groups([["vivace", 1.0, 235, 102]], rows), [])
+
+    def test_sample_snapshot_requires_current_edition_and_legal_clearance(self):
+        item = next(i for i in self.items if i.get("downloadUrl") == "data/scores/voi-che-sapete.pdf")
+        path = item["downloadUrl"]
+        mark = ["dolce", 1, 342, 379]
+        hint = dict(sha256=item["scoreSha256"], status="suggested", sample=[mark])
+        state = {"termCandidates":{"files":{path:hint}}}
+        def sample():
+            return study.review_samples([item], self.draft, state)
+        with patch.object(study, "positions", return_value=[(1,342,379,"dolce")]), \
+                patch.object(study, "sample_image", return_value="image"):
+            original = sample()[0]
+            self.assertEqual(original["marks"], [mark])
+            with patch.object(study, "sample_image", return_value="changed"):
+                self.assertNotEqual(original["id"], sample()[0]["id"])
+            cases = [(hint, "sha256", "0"*64), (hint, "sample", [["dolce", 2, 342, 379]]),
+                     (hint, "fallback", "Timeout"), (hint, "ambiguous", 1),
+                     (item["score"], "publication_year", None), (item["score"], "publication_year", 2021),
+                     (item["score"], "rights_status", "link_only"), (item["score"], "territories", []),
+                     (self.draft, "editionQuestions", {path:{"question":"Hold"}})]
+            for d, key, value in cases:
+                with self.subTest(key=key), patch.dict(d, {key:value}):
+                    self.assertEqual(sample(), [])
+
     def test_plain_letters_other_page_and_collisions_are_not_hints(self):
         token = (1, 200, 200, "p")
         for glyphs in ([], [(2, 200, 200, "p")], [(1, 200, 200, "f")], [token, token]):

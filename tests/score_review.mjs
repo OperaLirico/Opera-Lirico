@@ -121,6 +121,41 @@ try{
     await report.getByText(/仅一份记录 1 项/).waitFor();
     assert((await report.innerText()).includes("校阅测试"));
     assert(await fits());
+    const crops=page.locator("#samples article");
+    const groups=await crops.count();
+    if(groups){
+      await page.locator("#sample-count").click();
+      assert(await crops.locator("img").evaluateAll(nodes=>nodes.every(n=>n.naturalWidth===920&&n.naturalHeight===230)));
+      const card=crops.first();
+      const reveal=card.locator("button");
+      assert.equal(await reveal.getAttribute("aria-expanded"),"false");
+      await reveal.click();
+      assert.equal(await reveal.getAttribute("aria-expanded"),"true");
+      assert(await card.locator("strong").first().isVisible());
+      if(process.env.SAMPLE_CAPTURE&&width===390)
+        await card.screenshot({path:process.env.SAMPLE_CAPTURE});
+      await card.locator("select").selectOption("提供依据");
+      await page.locator("#save").click();
+      await page.getByText(/请补充版本或印本依据/).waitFor();
+      await card.locator("textarea").fill("仅测试版次绑定");
+      const downloadSample=page.waitForEvent("download");
+      await page.locator("#save").click();
+      const withSample=readFileSync(await (await downloadSample).path());
+      const sample=JSON.parse(withSample);
+      const pointer=sample.entries[2];
+      assert.match(pointer[0],/^sample\/[0-9a-f]{64}$/);
+      await page.reload();
+      pointer[0]="sample/"+"0".repeat(64);
+      await upload(Buffer.from(JSON.stringify(sample)));
+      await page.getByText(/版本不一致/).waitFor();
+      await upload(withSample);
+      await page.getByText(/已载入 3 条/).waitFor();
+      await compare(pending);
+      await report.getByText(/仅一份记录 1 项/).waitFor();
+      assert((await report.innerText()).includes("仅测试版次绑定"));
+      assert(await fits());
+      console.log(width+"px",groups+" source crops, concealed answers, bound export, reload and comparison passed");
+    }
     assert.deepEqual(errors,[]);
     console.log(width+"px",source.editions.length+" editions",count+" visible controls including repeated pages. Offline, export, comparison, stale rejection and reload passed.");
     await page.close();
