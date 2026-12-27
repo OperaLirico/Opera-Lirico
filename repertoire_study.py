@@ -598,13 +598,10 @@ def export_review(target, index, items, *, samples=()):
     reader = (ROOT / "score-study.js").read_text(encoding="utf-8")
     # Only this local copy uses the embedded index. The remote reader is unchanged.
     reader = reader[:reader.index("  const preview")] + "  const preview = true;\n" + reader[reader.index("  const make"):]
-    reader = reader[:reader.index("  async function get")] + """
-  async function get(path) {
-    if (path === ".github/study/annotations.json") return {json:async()=>book};
-    if (!Object.hasOwn(pages,path)) throw Error("Outside workbook");
-    return {blob:async()=>new Blob([Uint8Array.from(atob(pages[path]),c=>c.charCodeAt(0))],{type:"image/png"})};
-  }
-""" + reader[reader.index("  window.openScoreStudy"):]
+    # Offline I/O is supplied by the workbook, never by the public application or network.
+    require(reader.count("Opera.readStudy(") == 2, "Recheck the offline reader adapter")
+    pairs = (ROOT / "research/review-pairs.js").read_text(encoding="utf-8")
+    html = html.replace("/* REVIEW_PAIRS */", pairs)
     for anchor, hook in [('termNotes.append(block);', 'form(block,keys(e,"terms",e.terms.indexOf(mark)));'),
                          ('notes.append(block);', 'form(block,keys(e,"phrases",e.phrases.indexOf(row)));')]:
         require(reader.count(anchor) == 1, "Reader layout changed. Recheck review controls.")

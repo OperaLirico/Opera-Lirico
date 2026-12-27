@@ -567,10 +567,15 @@ async function loadRepertoire(){
     if(!$('#music-library').hidden){ensureLibrary();ensureArchive();}
     renderTiles();
     renderMusicSearch($('#musicSearchInput').value);
+    if(location.hash.startsWith('#music-library/'))openLinkedStudy();
   }catch(error){
     repertoireLoaded=false;
     console.warn('[repertoire] load failed',error);
-    $('#musicSearchResults').innerHTML='<div class="music-empty">暂时无法载入曲目资料，请稍后重新载入。</div>';
+    $('#musicSearchResults').innerHTML='<div class="music-empty">暂时无法载入曲目资料。<button type="button">重新载入</button></div>';
+    $('#musicSearchResults button').onclick=event=>{
+      event.currentTarget.disabled=true;
+      loadRepertoire();
+    };
   }
 }
 /* 归档曲目在进入曲库板块时自动载入；首页首屏仍保持轻量，完整曲库按需展示。 */
@@ -657,7 +662,26 @@ function focusSection(target){
   target.focus({preventScroll:true});
   target.scrollIntoView({block:'start',behavior:'instant'});
 }
+function openLinkedStudy(){
+  if(!repertoireLoaded||$('.study-reader[open]'))return;
+  const hash=location.hash;
+  const [,id,raw]=hash.split('/');
+  const page=Number(raw);
+  const item=repertoire.find(i=>i.studyId===id && hasReader(i) && Opera.safeLink(i.score.source_url)
+    && Opera.studyLink(i,page)===hash);
+  if(!item){
+    const note=$('#studyLinkStatus');
+    note.textContent='无法核对这个乐谱版本或页码，请在曲库中重新选择。';
+    note.hidden=false;
+    focusSection($('#music-library'));
+    return;
+  }
+  window.openScoreStudy(item,null,{page,hash});
+}
 function route(){
+  const reader=$('.study-reader[open]');
+  if(reader && reader.dataset.route!==location.hash)reader.close();
+  $('#studyLinkStatus').hidden=true;
   const [name,encoded]=location.hash.slice(1).split('/');
   if(!name||name==='top'){backToTiles();return;}
   if(name==='share-call'){backToTiles();$('#share-call').open=true;focusSection($('#share-call'));return;}
@@ -671,6 +695,7 @@ function route(){
   }
   openPanel(name,{scroll:!encoded});
   if(!encoded)return;
+  if(name==='music-library'){openLinkedStudy();return;}
   if(name==='conservatori'&&encoded.startsWith('europe:')){
     const item=europeInstitutions.find(x=>'europe:'+x.id===encoded);
     if(!item)return;
@@ -1259,7 +1284,7 @@ async function loadConservatori(){
   renderConservatori();
   renderAcademies();
   if(schoolsFailed)$('#updatedAt').textContent='部分院校资料未能更新，请稍后重试。';
-  if(location.hash.includes('/'))route();
+  if(location.hash.includes('/')&&!location.hash.startsWith('#music-library/'))route();
   return schoolsFailed ? null : updates;
 }
 

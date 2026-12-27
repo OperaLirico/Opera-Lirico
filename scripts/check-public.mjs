@@ -2,15 +2,21 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
-import { base } from './public-catalog.mjs';
+import { base, music } from './public-catalog.mjs';
 const dir=process.env.PUBLIC_DIR||'_site';
 const read=p=>readFileSync(join(dir,p),'utf8');
 assert(!existsSync(join(dir,'.github')), 'Review data must remain outside the public directory');
 assert(read('index.html').includes('score-study.js') && read('score-study.js').includes('openScoreStudy'));
 const study=JSON.parse(read('data/study/index.json'));
 const core=JSON.parse(read('data/repertoire.json')).items;
+const source=JSON.parse(readFileSync('data/repertoire.json','utf8')).items;
+const readerLinks=new Map();
 for (const item of core.filter(i=>i.studyId)) {
   const edition=study.editions.find(e=>e.id===item.studyId);
+  const row=music(source.find(s=>s.studyId===item.studyId));
+  const detail=base+'music/'+row.id+'/';
+  assert(!readerLinks.has(detail) && item.score.rights_status==='public_domain_verified',item.title);
+  readerLinks.set(detail,'#music-library/'+item.studyId+'/1/'+item.scoreSha256);
   assert(edition && edition.sha256===item.scoreSha256 && edition.pages.length===item.scorePages,item.title);
   assert(edition.pages.every(p=>existsSync(join(dir,p.image))),item.title);
   assert(!('review' in edition || 'questions' in edition || 'rights' in edition),item.title);
@@ -46,16 +52,21 @@ for(const url of urls){
     if(n['@type']==='Event')assert(n.location.name && Number.isFinite(Date.parse(n.startDate)) && n.url===url);
   }
   const internal=[];
+  const readers=[];
   for(const [,value] of html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g,'').matchAll(/\s(?:src|href)="([^"]+)"/g)){
     const ref=new URL(value.replaceAll('&amp;','&'),url);
+    if (ref.hash.startsWith('#music-library/')) readers.push(ref.href);
     ref.search='';ref.hash='';
     if(!ref.href.startsWith(base))continue;
     const file=ref.href.slice(base.length);
     assert(existsSync(join(dir,file,ref.href.endsWith('/')?'index.html':'')),url+' missing '+ref.href);
     if(published.has(ref.href))internal.push(ref.href);
   }
+  assert.deepEqual(readers,readerLinks.has(url)?[base+readerLinks.get(url)]:[],url+' reader edition');
+  readerLinks.delete(url);
   links.set(url,internal);
 }
+assert.equal(readerLinks.size,0,'Missing music detail pages');
 const reached=new Set([base]);
 for(const page of reached)for(const ref of links.get(page))reached.add(ref);
 assert.deepEqual([...published].filter(u=>!reached.has(u)),[],'No orphan pages');

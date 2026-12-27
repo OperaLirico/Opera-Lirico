@@ -385,7 +385,11 @@ html:has(.study-reader[open]){overflow:hidden}
 .study-locations button{font-size:.9rem;text-decoration:underline;text-underline-offset:5px;padding:4px 10px 4px 0}
 .study-locations [aria-current]{background:var(--paper);font-weight:700}
 .study-credit{border-top:1px solid var(--line);gap:4px 14px;font-size:.85rem;line-height:1.45;color:var(--ink-soft)}
-.study-credit span{flex:1;min-width:0;overflow-wrap:anywhere}
+.study-credit span{flex:1 1 270px;min-width:0;overflow-wrap:anywhere}
+.study-credit button{font-size:.92rem;padding:0}
+.study-credit a{display:inline-flex;align-items:center;min-height:44px}
+.study-status input{max-width:100%;font:inherit}
+#studyLinkStatus{color:var(--brand);font-weight:600}
 @media(max-width:760px){
   .study-reader{width:100%;height:100dvh;border-radius:0}
   .study-heading,.study-credit{padding:8px 14px}

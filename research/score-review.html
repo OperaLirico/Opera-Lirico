@@ -62,6 +62,15 @@ summary{font-size:1.15rem;cursor:pointer;font-weight:bold}
 <script>
 "use strict";
 const {book,items,pages,revision,legacyRevision,samples}=/* REVIEW_DATA */;
+/* REVIEW_PAIRS */
+const Opera={
+  studyLink:()=>"",
+  async readStudy(path,decode){
+    if(path===".github/study/annotations.json")return decode({json:async()=>book});
+    if(!Object.hasOwn(pages,path))throw Error("Outside workbook");
+    return decode({blob:async()=>new Blob([Uint8Array.from(atob(pages[path]),c=>c.charCodeAt(0))],{type:"image/png"})});
+  }
+};
 const $=id=>document.getElementById(id);
 function tag(name,text){const node=document.createElement(name);node.textContent=text;return node;}
 const choices=["待核对","与原谱相符","需更正","有疑问"];
@@ -98,7 +107,7 @@ function refresh(){
   }
 }
 function form(block,key){
-  const area=tag("div","");area.className="review-form";
+  const area=tag("div","");area.className="review-form";area.dataset.key=key;
   const select=tag("select","");select.setAttribute("aria-label","校阅意见");
   for(const v of options(key))select.add(new Option(v,v));
   const msg=tag("textarea","");msg.rows=2;msg.maxLength=1200;msg.placeholder="修改建议、依据或疑点";msg.setAttribute("aria-label",msg.placeholder);
@@ -216,6 +225,25 @@ function describe(key){
   const page=term?mark.at[0]:mark.at[0][0];
   return e.title+" · 第 "+page+" 页 · "+(term?mark.part+" · "+book.terms[mark.term].original:mark.role+" · "+mark.source);
 }
+async function locate(key){
+  if(controls.has(key)){
+    const [field]=controls.get(key);
+    field.closest("details").open=true;
+    field.focus({preventScroll:true});
+    field.closest("article").scrollIntoView({block:"center"});
+    return;
+  }
+  const [id,kind,index]=key.split("/");
+  const mark=book.editions.find(e=>e.id===id)[kind][index];
+  const page=kind==="terms"?mark.at[0]:mark.at[0][0];
+  await window.openScoreStudy(items.find(i=>i.studyId===id),null,{page});
+  const field=[...document.querySelectorAll("dialog[open] .review-form")].find(node=>node.dataset.key===key);
+  if(!field)return;
+  const block=field.closest("section");
+  block.querySelector(".study-locations button")?.click();
+  field.querySelector("select").focus({preventScroll:true});
+  block.scrollIntoView({block:"start"});
+}
 $("compare").onclick=()=>$("peer").click();
 $("peer").onchange=async()=>{
   const area=$("comparison");
@@ -223,27 +251,21 @@ $("peer").onchange=async()=>{
   $("reply").textContent="";
   try{
     const peer=await readNotes($("peer"));
-    const rows=[];
-    let differences=0,single=0,shared=0;
+    const {rows,counts,shared,identical}=compareReviews(valid,notes,peer,same,(_,a)=>a.choice!==choices[1]);
     const label=v=>v?v.choice+(v.note?"　"+v.note:""):"未记录";
-    for(const key of valid){
-      const a=notes.get(key),b=peer.get(key);
-      if(!a&&!b)continue;
-      if(!a||!b)single++;
-      else if(!same(a,b))differences++;
-      else{
-        shared++;
-        if(a.choice===choices[1])continue;
-      }
+    const heading=tag("strong","意见不同 "+counts.different+" 项，仅一份记录 "+counts.single+" 项，记录相同 "+shared+
+      " 项，双方未记录 "+counts.missing+" 项。");
+    const help=(identical?"记录完全相同，无法确认是否独立校阅。":"")+
+      "先看分歧，再看共同待核项和单方意见。对照不会改动本页记录，也不会批准发布。编辑后请重新对照。";
+    area.append(heading,tag("p",help));
+    const captions={different:"意见不同",concern:"共同待核",single:"仅一份记录"};
+    for(const {key,a,b,state} of rows){
       const row=tag("article","");
-      row.append(tag("strong",describe(key)),tag("p","本页　"+label(a)),tag("p","对照　"+label(b)));
-      rows.push(row);
+      const go=tag("button",controls.has(key)?"返回原条目":"定位原谱");
+      go.onclick=()=>locate(key);
+      row.append(tag("small",captions[state]+"　"),tag("strong",describe(key)),tag("p","本页　"+label(a)),tag("p","对照　"+label(b)),go);
+      area.append(row);
     }
-    const heading=tag("strong","意见不同 "+differences+" 项，仅一份记录 "+single+" 项，记录相同 "+shared+
-      " 项，双方未记录 "+(valid.size-differences-single-shared)+" 项。");
-    const help=(!differences&&!single&&shared?"记录完全相同，无法确认是否独立校阅。":"")+
-      "下方列出差异、单方意见和共同存疑项。对照不会改动本页记录，也不会批准发布。";
-    area.append(heading,tag("p",help),...rows);
   }catch{$("reply").textContent="无法对照，请检查文件格式和校阅册版本。";}
 };
 $("restore").onclick=()=>$("file").click();

@@ -78,7 +78,7 @@ export function music(i) {
     schema:{'@type':'MusicComposition',name:i.title,alternateName:i.titleZh,composer:{'@type':'Person',name:i.composer}},
     facts:[['作曲',i.composer],['作品',i.work],['声部',voice],['版本',s.edition_title],['页数',i.scorePages],['馆藏与来源',s.source_name],['出版年',s.publication_year]],
     note:join(i.summary,local?'本站提供的版本经公版核查，使用前请核对所在地的版权规定。':remote?'此版本由馆藏机构提供。请遵守来源网站的使用条款。':''),
-    links:[['打开乐谱 PDF',local&&file],['查看馆藏 PDF',remote&&s.file_url],['查看版本来源',s.source_url||i.scoreUrl],
+    links:[['在线读谱',local&&edition.Opera.studyLink(i)],['打开乐谱 PDF',local&&file],['查看馆藏 PDF',remote&&s.file_url],['查看版本来源',s.source_url||i.scoreUrl],
       ['读谱手记 · 偷洒一滴泪',local&&file==='data/scores/una-furtiva-lagrima.pdf'&&'study/lagrima/'],['查唱词与其他版本','#music-library']]};
 }
 

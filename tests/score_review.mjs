@@ -81,6 +81,27 @@ try{
     for(const text of ["仅一份记录 1 项", "第 1 页", "<img src=x>", "参考资料"])assert(output.includes(text));
     assert.equal(await report.locator("img").count(),0);
     assert(await fits());
+    await report.getByText("定位原谱",{exact:true}).click();
+    const focused=page.locator("dialog .review-form:has(select:focus)");
+    await focused.waitFor();
+    assert.equal(await focused.getAttribute("data-key"),key);
+    assert.equal(await page.locator("dialog .study-locations button[aria-current]").count(),1);
+    assert.equal(await page.locator("dialog .study-credit button").count(),0);
+    await page.keyboard.press("Escape");
+    await page.locator("dialog").waitFor({state:"detached"});
+    await report.getByText("返回原条目").click();
+    assert.equal(await page.locator("#dictionary .review-form:has(select:focus)").getAttribute("data-key"),word);
+    const later=source.editions.find(e=>e.phrases.some(p=>p.at[0][0]>1));
+    const offset=later.phrases.findIndex(p=>p.at[0][0]>1);
+    const laterKey=later.id+"/phrases/"+offset;
+    await compare(other([[laterKey,note("有疑问","定位测试")]]));
+    await report.getByText("定位原谱",{exact:true}).last().click();
+    await focused.waitFor();
+    assert.equal(await focused.getAttribute("data-key"),laterKey);
+    await page.locator('dialog img[alt*="第 '+later.phrases[offset].at[0][0]+' 页"]').waitFor();
+    await page.keyboard.press("Escape");
+    await page.locator("dialog").waitFor({state:"detached"});
+    console.log(width+"px targeted term, dictionary and later-page phrase passed");
     for(const bad of [raw.toString().replace(data.revision,"stale"),other([data.entries[0],data.entries[0]]),
         other([[key,note("PASS","")]]),other([[word,note("待核对"," ")]]),other([[word,note("有疑问","注"),"extra"]])]){
       await compare(Buffer.from(bad));
@@ -154,6 +175,8 @@ try{
       await report.getByText(/仅一份记录 1 项/).waitFor();
       assert((await report.innerText()).includes("仅测试版次绑定"));
       assert(await fits());
+      await report.locator("article").filter({hasText:"仅测试版次绑定"}).getByText("返回原条目").click();
+      assert.equal(await card.locator("select:focus").count(),1);
       console.log(width+"px",groups+" source crops, concealed answers, bound export, reload and comparison passed");
     }
     assert.deepEqual(errors,[]);
