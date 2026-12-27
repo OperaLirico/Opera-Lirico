@@ -96,6 +96,18 @@ try{
   stamps[schools]='2024-11-18T02:11:44+01:00';
   await refresh();
   assert.match(await updated.innerText(),/2024年11月18日 02:11/);
+  // The publisher only has a day for score additions. Do not invent a time,
+  // or label a later quality check as an editorial change.
+  await updated.evaluate(t=>{ t.dataset.scoreDay='2024-11-20'; t.dataset.reviewed='2024-11-20T14:00:00+01:00'; });
+  await refresh();
+  assert.equal(await updated.getAttribute('datetime'),'2024-11-20');
+  assert.match(await updated.innerText(),/^更新于 2024年11月20日 · 意大利时间$/);
+  await updated.evaluate(t=>{ t.dataset.reviewed='2024-11-20T23:12:00Z'; });
+  await refresh();
+  assert.match(await updated.innerText(),/^最近检查 2024年11月21日 00:12/);
+  await updated.evaluate(t=>{ t.dataset.scoreDay='2999-01-01'; t.dataset.reviewed='2999-01-01T10:00:00Z'; });
+  await refresh();
+  assert.match(await updated.innerText(),/2024年11月18日 02:11/);
   console.log('Catalog recovery and update time passed',count,courses);
 }finally{
   await browser.close();

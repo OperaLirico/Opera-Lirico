@@ -119,6 +119,19 @@ for (const path of pages) {
             rect.left>=0 && rect.right<=innerWidth && t.getClientRects().length===1;
         });
         if(!positioned) failures.push("Homepage update time wraps or overlaps at "+viewport.width);
+        const scenes=page.locator('.stage-pick:visible');
+        await scenes.nth(2).waitFor();
+        const search=page.locator('#boardSearch');
+        const original=await search.boundingBox();
+        await scenes.nth(1).click();
+        await page.keyboard.press('ArrowRight');
+        if (await scenes.nth(2).getAttribute('aria-pressed')!=='true' ||
+            await page.locator('.opening .stage.is-current').count()!==1 ||
+            !await page.locator('.stage-toggle.paused').isVisible() ||
+            JSON.stringify(original)!==JSON.stringify(await search.boundingBox())) {
+          failures.push('Cover switch, keyboard navigation or fixed search failed at '+viewport.width);
+        }
+        await scenes.first().click();
         // Exercise the current catalog without hard-coding a particular season.
         const target = await page.evaluate(() => {
           const {catalog,day,upcoming}=window.Opera;
@@ -198,6 +211,65 @@ for (const path of pages) {
       await page.close();
     }
   }
+}
+
+// Inject a mock promotion only in this browser. Never publish or follow its URL.
+const promo = await browser.newPage({serviceWorkers:'block',reducedMotion:'reduce'});
+promo.setDefaultTimeout(7500);
+try {
+  const ad={file:'piano.webp',name:'测试合作院校声乐大师班',ad:{url:'https://example.org/program',until:'2099-01-01T00:00:00Z'}};
+  await promo.route('**/assets/home-stage.js*',async route=>{
+    const response=await route.fetch();
+    const body=(await response.text()).replace('const program = [','const program = ['+JSON.stringify(ad)+',');
+    await route.fulfill({response,body});
+  });
+  await promo.goto(base+'/');
+  await promo.locator('button[aria-label*="测试合作院校声乐大师班"]').click();
+  const link=promo.locator('.stage-partner');
+  if(!(await link.innerText()).includes('广告') || await link.getAttribute('href')!==ad.ad.url ||
+     !(await link.getAttribute('rel')).includes('sponsored')) failures.push('Missing placement disclosure');
+  for(const width of [320,390,621,700,768,1440]){
+    await promo.setViewportSize({width,height:800});
+    const box=await promo.locator('#boardSearch').boundingBox();
+    for (const selector of ['.stage-partner','.stage-switch']){
+      const rect=await promo.locator(selector).boundingBox();
+      if(rect.x<box.x+box.width && rect.y<box.y+box.height && rect.y+rect.height>box.y)
+        failures.push(selector+' overlaps search at '+width);
+    }
+  }
+  await promo.locator('.stage-pick').first().click();
+  if(await link.isVisible() || await link.getAttribute('href')) failures.push('Inactive placement still linked');
+} catch (error) {
+  failures.push('Cover placement: '+error.message);
+} finally {
+  await promo.close();
+}
+
+// Keep browser-history gestures separate from safe-area changes and page scrolling.
+const gesture = await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+gesture.setDefaultTimeout(7500);
+try {
+  const session=await gesture.context().newCDPSession(gesture);
+  await gesture.goto(base+'/');
+  const picks=gesture.locator('.stage-pick:visible');
+  await picks.nth(2).waitFor();
+  await picks.first().tap();
+  const titleBox=await gesture.locator('#home-title').boundingBox();
+  for (const [from,to,index] of [[320,80,1],[80,320,0]]) {
+    const send=(type,x)=>session.send('Input.dispatchTouchEvent',{
+      type,touchPoints:x===null ? [] : [{x,y:titleBox.y+titleBox.height/2}]
+    });
+    await send('touchStart',from);
+    for(let i=1;i<=6;i++)await send('touchMove',from+(to-from)*i/6);
+    await send('touchEnd',null);
+    await gesture.waitForFunction(i=>document.querySelectorAll('.stage-pick:not([hidden])')[i]?.getAttribute('aria-pressed')==='true',index);
+  }
+  await gesture.locator('.menu-switch').tap();
+  await gesture.locator('#primaryNav').waitFor({state:'visible'});
+} catch (error) {
+  failures.push('Swipe or navigation after swipe: '+error.message);
+} finally {
+  await gesture.close();
 }
 
 // Simulate the OS-reserved pixels that a normal desktop viewport cannot reproduce.

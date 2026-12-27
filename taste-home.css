@@ -189,9 +189,32 @@ html body #front #agendaTabs button{font-weight:500;white-space:nowrap}
 
 /* The theatre, the issue date and the repertory index */
 .opening{position:relative;display:grid;align-items:center;background:#200c0c;isolation:isolate;overflow:hidden;color:#fff9ed}
-.opening .stage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 52%;z-index:-2}
-.opening:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(17,5,9,.48),rgba(22,4,8,.27) 36%,transparent 65%)}
-.cover{padding:clamp(26px,calc(4.4vw - 20px),54px) 0 clamp(36px,3.8vw,60px)}
+.opening.has-stages{touch-action:pan-y pinch-zoom}
+.opening .stage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 52%;z-index:-2;opacity:0;pointer-events:none}
+.opening .stage.is-current{opacity:1}
+@media(prefers-reduced-motion:no-preference){
+ .opening .stage{transition:opacity .85s ease-in-out}
+}
+.opening:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(17,5,9,.48),rgba(22,4,8,.27) 36%,transparent 65%),linear-gradient(0deg,#10080aa8,transparent 37%)}
+.cover{position:relative;padding:clamp(26px,calc(4.4vw - 20px),54px) 0 clamp(36px,3.8vw,60px)}
+.stage-tools{position:absolute;bottom:16px;right:0;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.stage-switch{display:flex;align-items:center;margin-right:-10px;color:#fff9ed}
+.stage-switch button{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent;color:inherit;cursor:pointer}
+.stage-switch button::before{content:"";filter:drop-shadow(0 1px 3px #160409)}
+.stage-switch .stage-toggle::before{box-sizing:border-box;width:10px;height:13px;border-inline:3px solid currentColor}
+.stage-switch .stage-toggle.paused::before{border:6px solid transparent;border-left:10px solid currentColor;width:0;height:0;margin-left:7px}
+.stage-switch .stage-pick::before{width:34px;height:2px;background:currentColor;opacity:.5}
+.stage-switch .stage-pick[aria-pressed=true]::before,.stage-switch .stage-pick:hover::before{opacity:1;height:4px}
+.stage-tools :focus-visible{outline:2px solid white!important;outline-offset:-3px!important}
+.stage-partner{display:flex;align-items:center;gap:9px;min-height:44px;max-width:100%;padding:0 12px;color:#fff9ed;background:#120a0bd9;font-size:15px;text-decoration:none}
+.stage-partner strong{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.stage-partner span:first-child{border:1px solid #fff9ed99;font-size:.75rem;line-height:1.35;padding:0 3px;white-space:nowrap}
+.stage-partner:hover strong{text-decoration:underline}
+@media(min-width:621px) and (max-width:760px){
+ .opening.has-partner .cover{padding-bottom:8px}
+ .opening.has-partner .stage-tools{position:static;flex-direction:row;justify-content:flex-end;margin-top:8px}
+ .opening.has-partner .stage-partner{margin-right:auto}
+}
 .issue-date{color:#f7e7d4;font:500 .875rem/1.5 var(--sans);font-variant-numeric:tabular-nums;word-spacing:.11em;text-shadow:0 1px 3px #160409;min-height:1.5em;margin:0 0 10px}
 .issue-date time::before{content:"";display:inline-block;width:25px;height:1px;background:#d1a878;margin-right:10px;vertical-align:middle}
 html body #home-title{font:700 clamp(2.6rem,4.05vw,4.6rem)/1.3 var(--serif);letter-spacing:.022em;color:inherit;margin:0}
@@ -234,14 +257,21 @@ html body .quick-find input:focus-visible{outline:0!important}
  .cover{padding:24px 0 32px}
  .opening .stage{object-position:64% 52%}
  .quick-find{width:min(380px,65%)}
- .opening:before{background:linear-gradient(90deg,#160409aa,transparent 90%)}
+ .opening:before{background:linear-gradient(90deg,#160409aa,transparent 90%),linear-gradient(0deg,#10080aa8,transparent 37%)}
 }
 @media(max-width:620px){
  .cover{padding:44px 0 26px}
+ .opening.has-stages .cover{padding:36px 0 2px}
+ .opening.has-stages .stage:not(:first-child){top:-17%;mask-image:linear-gradient(black 80%,transparent)}
+ .opening.has-stages .stage[src$="/piano.webp"]{top:-22%;object-position:67% center}
+ .stage-tools{position:static;align-items:center;gap:0;margin-top:3px}
+ .stage-switch{margin:0}
+ .stage-partner{position:absolute;top:3px;right:0}
+ .opening.has-partner .cover{padding-top:55px}
  .issue-date{font-size:.8125rem;margin-bottom:8px}
  .issue-date time::before{width:18px;margin-right:8px}
  .opening .stage{object-position:77% center}
- .opening:before{background:linear-gradient(0deg,#18070cec,rgba(20,5,9,.64) 56%,rgba(20,5,9,.12)),linear-gradient(90deg,#17040777,transparent 85%)}
+ .opening:before{background:linear-gradient(0deg,#18070cf0,rgba(20,5,9,.25) 55%,rgba(20,5,9,.09)),linear-gradient(90deg,#170407bd,#17040794 56%,transparent 90%)}
  html body #home-title{font-size:clamp(1.95rem,8.35vw,2.85rem)}
  #issueSummary{font-size:.95rem;margin:10px 0 17px}
  .quick-find{width:100%;max-width:418px;padding-left:13px;gap:9px}
