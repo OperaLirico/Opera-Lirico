@@ -109,7 +109,8 @@
         ],
         "excerptSha256": "55a0ba4d8ae689e79a7d2834e2a03941a2c37ba4f5b96b12412ec2e1a42b0cb1",
         "volumeSha256": "e31bd58501a6dff740ec17208e7741f95531221d975f88db637d9df6368effa8"
-      }
+      },
+      "studyId": "ia-rigoletto-la-donna"
     },
     {
       "title": "Casta Diva",
@@ -334,7 +335,8 @@
       },
       "scorePages": 4,
       "scoreSha256": "953e5c0d83b4977175401c4193267a2990ce1cdde6af07a9d72c668031659f73",
-      "titleZh": "偷洒一滴泪"
+      "titleZh": "偷洒一滴泪",
+      "studyId": "loc-2023821331-millard"
     },
     {
       "title": "Lascia ch'io pianga",
@@ -1735,6 +1737,49 @@
         "notes": "A4, pages 1–2. Link annotations stripped. https://www.mutopiaproject.org/ftp/BrahmsJ/O94/brahms-sapphische-ode/brahms-sapphische-ode-a4.pdf SHA256 c2bdd228ecea89ad961f4a8c22134e661c009f003ba8ddcfadcdba2bed7ee650"
       },
       "titleZh": "萨福颂"
+    },
+    {
+      "title": "Bravons la mitraille",
+      "titleZh": "洛雷当的咏叹调",
+      "composer": "Daniel-François-Esprit Auber",
+      "aliases": [
+        "Haydée",
+        "Haydée ou Le secret",
+        "奥贝尔",
+        "Lorédan",
+        "Auber",
+        "Bravons la mitraille, les flots en fureur"
+      ],
+      "work": "Haydée ou Le secret · N° 8, Air",
+      "voice": "男高音",
+      "language": "fr",
+      "kind": "咏叹调",
+      "section": "歌剧咏叹调",
+      "priority": 80,
+      "scoreOnly": true,
+      "downloadUrl": "data/scores/haydee-air-8.pdf",
+      "scorePages": 5,
+      "scoreSha256": "254fc242e5c97737d5b10d323edf8bde0465b3d7895cebfa4175ae053f79dc34",
+      "score": {
+        "format": "pdf",
+        "source_url": "https://www.digitale-sammlungen.de/en/view/bsb00148461?page=4",
+        "file_url": "https://operalirico.github.io/Opera-Lirico/data/scores/haydee-air-8.pdf",
+        "edition_title": "洛雷当独唱与钢琴 · 法德双语 · Schott 9614",
+        "publisher": "B. Schott",
+        "editor": null,
+        "publication_year": null,
+        "source_name": "巴伐利亚州立图书馆",
+        "attribution": "D. F. E. Auber, paroles de E. Scribe. München, Bayerische Staatsbibliothek, Mus.Schott.Ha 10162-1, bsb00148461. Schott 9614. Public Domain Mark 1.0.",
+        "rights_status": "public_domain_verified",
+        "rights_basis": "Nineteenth-century Schott 9614 print. Auber (1871), Scribe (1861). BSB marks this digitization Public Domain Mark 1.0 in https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00148461/manifest. PDF contains original image bytes with a separate credit margin.",
+        "territories": [
+          "US"
+        ],
+        "rights_checked_at": "2026-12-28T10:00:52+00:00",
+        "access_mode": "external_link",
+        "viewer_engine": null,
+        "notes": "IIIF canvases 4–8 of 10, printed pages 1–5. Full No. 8 only. Catalogue date is bracketed and not asserted as exact."
+      }
     }
   ],
   "scan_cursor": 144

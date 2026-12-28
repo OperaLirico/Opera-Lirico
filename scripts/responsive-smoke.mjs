@@ -635,6 +635,21 @@ await interactionCheck(
   "locate an aria in a volume and follow a cross-page lyric",
   async (page) => {
     await page.locator('[data-suggest="Carmen"]').waitFor();
+    await page.locator(".score-invite a").first().click();
+    const sample=page.locator("dialog.study-reader");
+    await sample.locator(".study-sheet img").waitFor();
+    if (await sample.locator(".study-notes section").count()!==6) throw Error("Handout content");
+    await sample.locator('[name="terms"]').uncheck();
+    if (await sample.locator(".study-notes section").count()!==2) throw Error("Independent lyric layer");
+    await sample.locator(".study-locations button").last().click();
+    if (!await sample.locator(".study-frame i").isVisible()) throw Error("Missing pointer");
+    await sample.locator('[aria-label="下一页"]').click();
+    await sample.locator(".study-notes h3").filter({hasText:"spuntò"}).waitFor();
+    await sample.locator('[name="lyrics"]').uncheck();
+    if (await sample.locator(".study-notes").isVisible()) throw Error("Lyrics still visible");
+    await page.keyboard.press("Escape");
+    await sample.waitFor({state:"detached"});
+    await page.locator('[data-suggest="Carmen"]').waitFor();
     for (const [q, pageNo] of [["星光灿烂",302], ["冰凉的小手",66], ["这位小姐，那位太太",16]]) {
       await page.fill("#musicSearchInput",q);
       await page.locator("#musicSearchForm button").click();
