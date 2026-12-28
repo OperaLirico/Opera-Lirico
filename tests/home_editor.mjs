@@ -104,5 +104,8 @@ export async function checkHomeEditor(browser, base) {
     await home.locator('.stage-pick:visible').nth(2).waitFor();
     assert.equal(await home.innerText('#home-title'),'意大利声乐机会');
     assert.deepEqual(errors,[]);
-  } finally {await context.close();}
+  } finally {
+    // Finish local response handlers before disposing their request context.
+    try { await context.unrouteAll({behavior:"wait"}); } finally { await context.close(); }
+  }
 }

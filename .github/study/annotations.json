@@ -295,6 +295,24 @@
       "explanation": "以收敛、含蓄的声音表达。",
       "ambiguity": "与声区、耳语或气声没有固定对应。",
       "reference": "theory"
+    },
+    "calando": {
+      "original": "calando.",
+      "lang": "it",
+      "category": "表情",
+      "zh": "渐弱、渐慢",
+      "explanation": "声音渐渐收束，行进也随之放缓。",
+      "ambiguity": "具体的减速幅度须结合上下文，不能直接换算成固定拍速。",
+      "reference": "glossary"
+    },
+    "maggiore": {
+      "original": "Maggiore.",
+      "lang": "it",
+      "category": "调式",
+      "zh": "转入大调",
+      "explanation": "在此提示由小调转到同主音大调。",
+      "ambiguity": "maggiore 也用于音程名称，此处要与新调号一起读。",
+      "reference": "glossary"
     }
   },
   "volumes": {
@@ -1887,6 +1905,682 @@
       "intro": "",
       "terms": [],
       "phrases": []
+    },
+    {
+      "id": "ia-rigoletto-la-donna",
+      "title": "La donna è mobile",
+      "source": "https://archive.org/details/rigolettooperain00verd_1",
+      "credit": "Rigoletto, The Royal Edition, Boosey, London. English version by John Oxenford. University of Toronto Music Library.",
+      "file": "data/scores/la-donna-e-mobile.pdf",
+      "sha256": "55a0ba4d8ae689e79a7d2834e2a03941a2c37ba4f5b96b12412ec2e1a42b0cb1",
+      "rights": {
+        "composition": "Giuseppe Verdi (1813–1901) · 美国公版",
+        "edition": "Boosey, The Royal Edition，19 世纪，原文件 184–188，印刷 174–178。首尾含相邻剧情。",
+        "arrangement": "沿用 Arthur Sullivan 与 J. Pittman 编订的声乐与钢琴版",
+        "lyrics": "Francesco Maria Piave (1810–1876)，英译 John Oxenford (1812–1877)",
+        "translation": "仅原谱，无新增译注",
+        "digital": "https://archive.org/details/rigolettooperain00verd_1",
+        "territories": [
+          "US"
+        ],
+        "checked": "2026-12-22T19:33:53Z"
+      },
+      "pages": [
+        {
+          "image": "data/study/la-donna-e-mobile-1.png",
+          "sha256": "53d3005bea6d2e220577cbfe59bf1d016349d8a70bd4a575e925006ae5e307d2"
+        },
+        {
+          "image": "data/study/la-donna-e-mobile-2.png",
+          "sha256": "849b21c0734093ef817db7042d98392694f8807bdd2fb2bbaff056a660e6bc88"
+        },
+        {
+          "image": "data/study/la-donna-e-mobile-3.png",
+          "sha256": "fc84fba419b275c9a04d6cfdc03ce6f97218098fd26835374ee35f83a0ca6947"
+        },
+        {
+          "image": "data/study/la-donna-e-mobile-4.png",
+          "sha256": "a7374ec7952341978c503f6c5c214f47bba3b5037e941c7c6e3b657a5b707112"
+        },
+        {
+          "image": "data/study/la-donna-e-mobile-5.png",
+          "sha256": "a6686e3d30e5cdb18c7b36bca75343dc936e69fe29aec21cb86d24fc4f88887f"
+        }
+      ],
+      "roles": [
+        "曼图亚公爵"
+      ],
+      "intro": "",
+      "terms": [],
+      "phrases": [],
+      "originalOnly": true,
+      "volume": "ia-rigolettooperain00verd_1"
+    },
+    {
+      "id": "loc-2023821331-millard",
+      "title": "Una furtiva lagrima",
+      "source": "https://archive.org/details/loc-american-sheet-mus-2023821331-furtiva-lagrima-una-one-furtive-tear",
+      "credit": "Music Division, Library of Congress. One Furtive Tear, arranged by H. Millard.",
+      "file": "data/scores/una-furtiva-lagrima.pdf",
+      "sha256": "953e5c0d83b4977175401c4193267a2990ce1cdde6af07a9d72c668031659f73",
+      "rights": {
+        "composition": "Gaetano Donizetti (1797–1848) · 美国公版",
+        "edition": "Music Division, Library of Congress · 2023821331 · 1874 年版，印刷页 2–5",
+        "arrangement": "Harrison Millard 编配版本。沿用原扫描，未调整音乐。",
+        "lyrics": "Felice Romani (1788–1865) · 仅据此印本的第一行意大利语，英、德译文保留在原图内。",
+        "translation": "OperaLab 据意大利语独立撰写，供审校。",
+        "digital": "https://archive.org/details/loc-american-sheet-mus-2023821331-furtiva-lagrima-una-one-furtive-tear",
+        "territories": [
+          "US"
+        ],
+        "checked": "2026-12-22T19:37:23Z"
+      },
+      "pages": [
+        {
+          "image": "data/study/una-furtiva-lagrima-1.png",
+          "sha256": "d08549473ec695dd4b24530d85f3b11465a307cbc2dfcc21673472a867001da0"
+        },
+        {
+          "image": "data/study/una-furtiva-lagrima-2.png",
+          "sha256": "b8c3cc16c589096dbfa6fb17cbebc2309d304aca9e32f834d6d06035ce1caff6"
+        },
+        {
+          "image": "data/study/una-furtiva-lagrima-3.png",
+          "sha256": "09e2fdfc2d468990498ae4416433402dcb0df0ef37a595a90f9087404caa3f65"
+        },
+        {
+          "image": "data/study/una-furtiva-lagrima-4.png",
+          "sha256": "18eb074ed18855a259c9f12cd321c9b7bd205e073bbb60b13dcc47b32de6e017"
+        }
+      ],
+      "roles": [
+        "内莫里诺"
+      ],
+      "intro": "内莫里诺刚看见阿迪娜落泪。他先揣测她是否在意那些围着他的姑娘，随后确信她爱自己。唱词依这份印本第一行，反复和结尾与其他版本有别。",
+      "terms": [
+        {
+          "term": "larghetto",
+          "at": [
+            1,
+            304,
+            277
+          ],
+          "part": "钢琴前奏",
+          "context": "六八拍每小节两大拍，先看低声部的分解和弦。"
+        },
+        {
+          "term": "p",
+          "at": [
+            1,
+            315,
+            324
+          ],
+          "part": "钢琴前奏",
+          "context": "标在钢琴两行之间，人声尚未进入。"
+        },
+        {
+          "term": "cresc",
+          "at": [
+            1,
+            670,
+            450
+          ],
+          "part": "钢琴前奏",
+          "context": "位于第六小节，注意旋律上方后续的重音。"
+        },
+        {
+          "term": "calando",
+          "at": [
+            1,
+            250,
+            564
+          ],
+          "part": "钢琴前奏",
+          "context": "第七小节收束前一小节推起的力度。"
+        },
+        {
+          "term": "p",
+          "at": [
+            2,
+            517,
+            313
+          ],
+          "part": "人声",
+          "context": "从探问开始，力度与后面的确认形成对照。"
+        },
+        {
+          "term": "f",
+          "at": [
+            2,
+            644,
+            493
+          ],
+          "part": "人声",
+          "context": "在第一次唱出 m’ama 时出现。"
+        },
+        {
+          "term": "p",
+          "at": [
+            3,
+            432,
+            131
+          ],
+          "part": "人声",
+          "context": "新一句 Un solo istante 的起点。"
+        },
+        {
+          "term": "pp",
+          "at": [
+            3,
+            363,
+            484
+          ],
+          "part": "人声",
+          "context": "在 per poco 前，随后还有 smorz. 的提示。"
+        },
+        {
+          "term": "smorz",
+          "at": [
+            3,
+            403,
+            485
+          ],
+          "part": "人声",
+          "context": "在已很弱的力度上渐渐收住。"
+        },
+        {
+          "term": "maggiore",
+          "at": [
+            4,
+            274,
+            140
+          ],
+          "part": "调式变化",
+          "context": "对照三枚升号的新调号，注意钢琴也出现同一提示。"
+        },
+        {
+          "term": "f",
+          "at": [
+            4,
+            235,
+            152
+          ],
+          "part": "人声",
+          "context": "在 cielo 一词前，与后面的弱声应答对照。"
+        },
+        {
+          "term": "p",
+          "at": [
+            4,
+            536,
+            157
+          ],
+          "part": "人声",
+          "context": "转入 di più non chiedo 时收轻。"
+        }
+      ],
+      "phrases": [
+        {
+          "verse": 1,
+          "section": "看见泪水",
+          "role": "内莫里诺",
+          "source": "Una furtiva lagrima negli occhi suoi spuntò.",
+          "literal": "一滴悄悄的泪在她眼里涌了出来。",
+          "translation": "她眼中悄然泛起了一滴泪。",
+          "note": "lagrima 是 lacrima 的异形。主语先出现，到下一页的 spuntò 才说完动作，重音在末音节。",
+          "at": [
+            [
+              1,
+              218,
+              693
+            ],
+            [
+              1,
+              642,
+              696
+            ],
+            [
+              2,
+              217,
+              178
+            ]
+          ]
+        },
+        {
+          "verse": 1,
+          "section": "看见泪水",
+          "role": "内莫里诺",
+          "source": "Quelle festose giovani invidiar sembrò.",
+          "literal": "她似乎羡慕那些欢快的姑娘。",
+          "translation": "她像是在吃那些姑娘的醋。",
+          "note": "quelle festose giovani 是提前的宾语。invidiar 是 invidiare 省去词尾，主语依情境理解为阿迪娜。",
+          "at": [
+            [
+              2,
+              398,
+              179
+            ],
+            [
+              2,
+              758,
+              183
+            ],
+            [
+              2,
+              217,
+              350
+            ]
+          ]
+        },
+        {
+          "verse": 1,
+          "section": "看见泪水",
+          "role": "内莫里诺",
+          "source": "Che più cercando io vò, che più cercando io vò?",
+          "literal": "我还在寻找什么，我还在寻找什么？",
+          "translation": "我还要找什么证据呢？还要什么呢？",
+          "note": "按印本保留 vò。理解时把 io vò cercando 连在一起，反复的问句接着引出答案。",
+          "at": [
+            [
+              2,
+              527,
+              354
+            ],
+            [
+              2,
+              225,
+              535
+            ]
+          ]
+        },
+        {
+          "verse": 1,
+          "section": "看见泪水",
+          "role": "内莫里诺",
+          "source": "M’ama, sì, m’ama, lo vedo, lo vedo.",
+          "literal": "她爱我，是的，她爱我，我看得出来，我看得出来。",
+          "translation": "她爱我！是的，她爱我，我看出来了，真的看出来了。",
+          "note": "m’ 是 mi 的省音。lo 回指「她爱我」这件事，第二次 m’ama 跨到下一行。",
+          "at": [
+            [
+              2,
+              648,
+              540
+            ],
+            [
+              2,
+              800,
+              540
+            ],
+            [
+              2,
+              226,
+              715
+            ]
+          ]
+        },
+        {
+          "verse": 2,
+          "section": "渴望靠近",
+          "role": "内莫里诺",
+          "source": "Un solo istante i palpiti del suo bel cor sentir,",
+          "literal": "哪怕只一瞬，感受她那颗美好的心的跳动，",
+          "translation": "哪怕只有一瞬，让我听见她的心跳，",
+          "note": "sentir 是 sentire 的截短形式。宾语 i palpiti 在动词之前，cor 指 cuore。",
+          "at": [
+            [
+              3,
+              434,
+              177
+            ],
+            [
+              3,
+              246,
+              347
+            ]
+          ]
+        },
+        {
+          "verse": 2,
+          "section": "渴望靠近",
+          "role": "内莫里诺",
+          "source": "I miei sospir confondere per poco a’ suoi sospir,",
+          "literal": "让我的叹息同她的叹息短暂交融，",
+          "translation": "让我们的叹息哪怕只交织片刻，",
+          "note": "sospir 是 sospiri 的截短形式。a’ 相当于 ai，confondere 在这里是把两者融在一起。",
+          "at": [
+            [
+              3,
+              646,
+              354
+            ],
+            [
+              3,
+              251,
+              526
+            ]
+          ]
+        },
+        {
+          "verse": 2,
+          "section": "渴望靠近",
+          "role": "内莫里诺",
+          "source": "I palpiti, i palpiti sentir,",
+          "literal": "感受心跳，感受心跳，",
+          "translation": "让我听一听，听一听她的心跳，",
+          "note": "印本将 sentir 跨行分为 sen 和 tir，换行时语义未完。",
+          "at": [
+            [
+              3,
+              645,
+              530
+            ],
+            [
+              3,
+              245,
+              709
+            ]
+          ]
+        },
+        {
+          "verse": 2,
+          "section": "渴望靠近",
+          "role": "内莫里诺",
+          "source": "Confondere i miei co’ suoi sospir.",
+          "literal": "让我的叹息与她的交融。",
+          "translation": "让我的叹息和她的融在一起。",
+          "note": "co’ 相当于 con i。i miei 后面省去前文已出现的 sospiri。",
+          "at": [
+            [
+              3,
+              387,
+              712
+            ]
+          ]
+        },
+        {
+          "verse": 3,
+          "section": "心愿已足",
+          "role": "内莫里诺",
+          "source": "Cielo, si può morir, di più non chiedo, non chiedo, ah!",
+          "literal": "天啊，可以死了，我不再求更多，不再求了，啊！",
+          "translation": "天啊，此刻死去也甘愿，我再无所求，啊！",
+          "note": "si può 是无人称表达。「可以死了」是心愿已足的夸张感叹。第二个 chiedo 横跨两行。",
+          "at": [
+            [
+              4,
+              242,
+              196
+            ],
+            [
+              4,
+              545,
+              202
+            ],
+            [
+              4,
+              240,
+              421
+            ]
+          ]
+        },
+        {
+          "verse": 3,
+          "section": "心愿已足",
+          "role": "内莫里诺",
+          "source": "Cielo, si può, sì, può morir, di più non chiedo, non chiedo, ah! no.",
+          "literal": "天啊，可以，是的，可以死了，我不再求更多，不再求了，啊！不。",
+          "translation": "天啊，是的，此刻死去也甘愿。我再也不求什么了，真的不求了。",
+          "note": "结尾按这份印本保留 no，承接 non chiedo。长花腔仍在 chiedo 一词内。",
+          "at": [
+            [
+              4,
+              428,
+              424
+            ],
+            [
+              4,
+              738,
+              430
+            ],
+            [
+              4,
+              243,
+              652
+            ]
+          ]
+        }
+      ],
+      "questions": [
+        "请据第 4 张谱页核对末段重复、省略与终止处的 no，勿套用其他演唱版本的结尾。"
+      ],
+      "scanAnchors": {
+        "method": "visual",
+        "sourcePages": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "tokens": [
+          [
+            1,
+            304,
+            277,
+            "Larghetto."
+          ],
+          [
+            1,
+            315,
+            324,
+            "p"
+          ],
+          [
+            1,
+            670,
+            450,
+            "cresc."
+          ],
+          [
+            1,
+            250,
+            564,
+            "calando."
+          ],
+          [
+            1,
+            218,
+            693,
+            "U"
+          ],
+          [
+            1,
+            642,
+            696,
+            "negli"
+          ],
+          [
+            2,
+            217,
+            178,
+            "tò"
+          ],
+          [
+            2,
+            398,
+            179,
+            "quel"
+          ],
+          [
+            2,
+            758,
+            183,
+            "in"
+          ],
+          [
+            2,
+            217,
+            350,
+            "vi"
+          ],
+          [
+            2,
+            517,
+            313,
+            "p"
+          ],
+          [
+            2,
+            527,
+            354,
+            "che"
+          ],
+          [
+            2,
+            225,
+            535,
+            "che"
+          ],
+          [
+            2,
+            644,
+            493,
+            "f"
+          ],
+          [
+            2,
+            648,
+            540,
+            "m’a"
+          ],
+          [
+            2,
+            800,
+            540,
+            "sì"
+          ],
+          [
+            2,
+            226,
+            715,
+            "m’a"
+          ],
+          [
+            3,
+            432,
+            131,
+            "p"
+          ],
+          [
+            3,
+            434,
+            177,
+            "Un"
+          ],
+          [
+            3,
+            246,
+            347,
+            "del"
+          ],
+          [
+            3,
+            646,
+            354,
+            "i"
+          ],
+          [
+            3,
+            251,
+            526,
+            "fon"
+          ],
+          [
+            3,
+            363,
+            484,
+            "pp"
+          ],
+          [
+            3,
+            403,
+            485,
+            "smorz."
+          ],
+          [
+            3,
+            645,
+            530,
+            "i"
+          ],
+          [
+            3,
+            245,
+            709,
+            "tir"
+          ],
+          [
+            3,
+            387,
+            712,
+            "con"
+          ],
+          [
+            4,
+            274,
+            140,
+            "Maggiore."
+          ],
+          [
+            4,
+            235,
+            152,
+            "f"
+          ],
+          [
+            4,
+            242,
+            196,
+            "cie"
+          ],
+          [
+            4,
+            536,
+            157,
+            "p"
+          ],
+          [
+            4,
+            545,
+            202,
+            "di"
+          ],
+          [
+            4,
+            240,
+            421,
+            "do"
+          ],
+          [
+            4,
+            428,
+            424,
+            "cie"
+          ],
+          [
+            4,
+            738,
+            430,
+            "di"
+          ],
+          [
+            4,
+            243,
+            652,
+            "chie"
+          ]
+        ]
+      }
     }
   ],
   "editionQuestions": {

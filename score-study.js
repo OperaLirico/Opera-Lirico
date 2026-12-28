@@ -79,6 +79,15 @@
           || e.title !== item.title || e.sha256 !== item.scoreSha256 || e.pages.length !== item.scorePages
           || item.score.rights_status !== "public_domain_verified") throw Error("Different edition");
       let page = 1, zoom = 100;
+      const handout = !preview && e.handout?.length ? e.handout : [];
+      if (handout.length) {
+        caption.firstChild.textContent = "读谱手记　·　前奏与第一句";
+        const pageLink = make("a","分行细读 ↗");
+        pageLink.href = "study/lagrima/";
+        pageLink.target = "_blank";
+        pageLink.rel = "noopener noreferrer";
+        credit.prepend(pageLink);
+      }
       const share = button("复制本页链接","复制本页链接",async () => {
         const token = revision;
         const url = new URL(Opera.studyLink(item,page),new URL("./",location.href)).href;
@@ -160,12 +169,14 @@
         layers.append(node);
         toggles[key] = box;
       }
-      layers.hidden = !e.terms.length && !e.phrases.length;
+      layers.hidden = !e.terms.length && !e.phrases.length && !handout.length;
       layer("original","原谱",true);
-      layer("terms","中文术语",!!e.terms.length);
-      layer("lyrics","中文歌词",!!e.phrases.length);
-      layer("ipa","IPA",e.phrases.some(r => r.ipa),false);
-      layer("detail","学习笔记",!!e.intro,false);
+      layer("terms","中文术语",!!e.terms.length || handout.some(c=>c.layer==="terms"));
+      layer("lyrics","中文歌词",!!e.phrases.length || handout.some(c=>c.layer==="lyrics"));
+      if (!handout.length) {
+        layer("ipa","IPA",e.phrases.some(r => r.ipa),false);
+        layer("detail","学习笔记",!!e.intro,false);
+      }
       const verse = make("select");
       verse.setAttribute("aria-label","选择歌词段落");
       verse.add(new Option("全部段落",""));
@@ -220,8 +231,20 @@
         frame.hidden = !toggles.original.checked;
         for (const b of [larger,smaller,fit]) b.hidden = frame.hidden;
         notes.replaceChildren();
-        const detail = toggles.detail.checked;
-        const showPhrases = toggles.lyrics.checked || toggles.ipa.checked || detail;
+        const detail = toggles.detail?.checked;
+        const showPhrases = toggles.lyrics.checked || toggles.ipa?.checked || detail;
+        if (handout.length) {
+          for (const cue of handout) {
+            if (!toggles[cue.layer]?.checked || !cue.at.some(a=>a[0]===page)) continue;
+            const section = make("section");
+            section.append(make("small",cue.layer==="terms"?"钢琴前奏":"内莫里诺 · 第一句"),
+                           make("h3",cue.source),make("p",cue.translation));
+            locations(section,cue.at,cue.source);
+            notes.append(section);
+          }
+          if (!notes.childElementCount && frame.hidden)
+            notes.append(make("p",page>2?"手记讲解前奏与第一句。请打开原谱继续读谱。":"请打开原谱或选择本页的中文图层。"));
+        }
         verse.hidden = !showPhrases;
         const phrases = e.phrases.filter(r=>r.at.some(a=>a[0]===page));
         if (!showPhrases || !phrases.some(r=>String(r.verse)===verse.value)) verse.value = "";
@@ -250,7 +273,7 @@
             if (verse.value && String(row.verse)!==verse.value) continue;
             const block = make("section");
             block.append(make("small",partName(row)+" · "+row.role), make("h3",row.source));
-            if (toggles.ipa.checked && row.ipa) block.append(make("p",row.ipa));
+            if (toggles.ipa?.checked && row.ipa) block.append(make("p",row.ipa));
             if (toggles.lyrics.checked) block.append(make("p","直译　"+row.literal),make("p","意译　"+row.translation));
             if (detail) block.append(make("p",row.note,"study-hint"));
             locations(block,row.at,row.source,row.repeatAt);
@@ -266,6 +289,7 @@
       async function load(n) {
         const token = ++revision;
         page = n;
+        if (handout.length && !handout.some(c=>c.at.some(a=>a[0]===page))) toggles.original.checked = true;
         share.hidden = true;
         share.textContent = "复制本页链接";
         prev.disabled = page === 1;

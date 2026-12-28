@@ -17,6 +17,9 @@ const study=JSON.parse(read('data/study/index.json'));
 const core=JSON.parse(read('data/repertoire.json')).items;
 const source=JSON.parse(readFileSync('data/repertoire.json','utf8')).items;
 const readerLinks=new Map();
+const sample=study.editions.find(s=>s.id==='loc-2023821331-millard');
+assert(sample && (sample.handout?.length===6 || sample.phrases.length>0), 'Missing public reading sample');
+readerLinks.set(base,'#music-library/'+sample.id+'/1/'+sample.sha256);
 for (const item of core.filter(i=>i.studyId)) {
   const edition=study.editions.find(e=>e.id===item.studyId);
   const row=music(source.find(s=>s.studyId===item.studyId));

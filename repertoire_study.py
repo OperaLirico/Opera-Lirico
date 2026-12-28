@@ -157,6 +157,21 @@ def review_hash(e, index):
     return hashlib.sha256(json.dumps(content, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
+def published_handout(page_set):
+    """Reposition the already published Millard handout. Never read a draft or issue a review."""
+    path = "study/lagrima/index.html"
+    require(page_set["sha256"] == "953e5c0d83b4977175401c4193267a2990ce1cdde6af07a9d72c668031659f73"
+            and digest(path) == "beaddb08915f832dba968d303ce6fd302db45b59caf8d22bab55a4a16e38bfd8",
+            "Recheck the printed page against the published handout")
+    article = (ROOT/path).read_text(encoding="utf-8")
+    anchors = {"tempo":[[1,304,277]], "soft":[[1,315,324]], "grow":[[1,670,450]],
+               "ease":[[1,250,564]], "tear":[[1,218,693]], "eyes":[[1,642,696],[2,217,178]]}
+    pairs = re.findall(r'data-cue="([a-z]+)">(?:<small>[^<]+</small>)?<i lang="it">([^<]+)</i>([^<]+)</button>', article)
+    require([k for k,_,_ in pairs] == list(anchors), "Handout cues changed")
+    return [dict(layer="lyrics" if key in ("tear","eyes") else "terms",
+                 source=source, translation=zh.strip(), at=anchors[key]) for key,source,zh in pairs]
+
+
 def release(index):
     """Emit original pages by default. Scope an independent review to exact content."""
     def select(record, fields):
@@ -180,6 +195,8 @@ def release(index):
                             terms=[select(m, ("term", "at", "part", "context")) for m in e["terms"]],
                             phrases=[select(r, ("source", "translation", "literal", "verse", "section", "role",
                                                 "at", "ipa", "note", "repeatAt")) for r in e["phrases"]])
+        elif e["id"] == "loc-2023821331-millard":
+            page_set["handout"] = published_handout(page_set)
         result["editions"].append(page_set)
     result["terms"] = {k: select(v, ("original", "lang", "category", "zh", "explanation",
                                     "ambiguity", "reference"))
@@ -283,11 +300,32 @@ def dynamics(words, glyphs, short, pages):
     return hits, collisions
 
 
+def scan_tokens(e):
+    """Keep transcribed starts tied to the actual facsimile. Never count them as OCR hits."""
+    data = e["scanAnchors"]
+    require(data["method"] == "visual" and digest(e["file"]) == e["sha256"]
+            and len(data["sourcePages"]) == len(e["pages"]) and
+            all(digest(p["image"]) == p["sha256"] for p in e["pages"]), "Scan edition changed")
+    numbers = data["sourcePages"]
+    require(all(type(i) is int and i > 0 for i in numbers) and numbers == sorted(set(numbers)),
+            "Unordered scan pages")
+    tokens = data["tokens"]
+    points = set()
+    for p,x,y,token in tokens:
+        require(all(type(n) is int for n in (p,x,y)) and 1 <= p <= len(numbers)
+                and 0 <= x < 1000 and 0 <= y < 1000 and (p,x,y) not in points
+                and isinstance(token,str) and token.strip(), "Invalid scan reference")
+        points.add((p,x,y))
+    expected = [tuple(m["at"]) for m in e["terms"]] + [tuple(a) for r in e["phrases"] for a in r["at"]]
+    require(points and len(points) == len(expected) and points == set(expected), "Scan marker drift")
+    return tokens
+
+
 def term_trial(draft):
     """Compare on pinned reading editions. Only the internal hint cache can opt in."""
     from research.paired import compare
     ordered, short = vocabulary(draft["terms"])
-    samples, differences = [], []
+    samples, differences, scans = [], [], []
     for e in draft["editions"]:
         if e.get("originalOnly"):
             require(not (e["phrases"] or e["terms"]), "Cannot exclude annotated reference")
@@ -295,6 +333,11 @@ def term_trial(draft):
         split = "dev" if e["id"] in {"mutopia-1001", "mutopia-1037", "mutopia-2247"} else "acceptance"
         require(digest(e["file"]) == e["sha256"], "Reference edition changed")
         words = positions(e["file"])
+        if "scanAnchors" in e:
+            require(not words and scan_tokens(e), "Use PDF text when present")
+            scans.append(dict(edition=e["id"], textHits=0, visualTerms=len(e["terms"]),
+                              status="pending_review"))
+            continue
         pages = len(e["pages"])
         control = long_terms(ordered, words, pages)
         hints, collisions = dynamics(words, music_glyphs(e["file"]), short, pages)
@@ -306,7 +349,7 @@ def term_trial(draft):
             differences.append(dict(edition=e["id"], extra=sorted(new-labels),
                                     missed=sorted(labels-new), ambiguous=collisions))
     result = compare(samples)
-    result.update(differences=differences, method="music-font-v1",
+    result.update(differences=differences, scans=scans, method="music-font-v1",
                   reference=digest(".github/study/annotations.json"))
     return result
 
@@ -372,6 +415,9 @@ def check_positions(index):
     counts = {}
     for e in index["editions"]:
         words = positions(e["file"])
+        if "scanAnchors" in e:
+            require(not words, "Cannot replace a text layer with a transcription")
+            words = scan_tokens(e)
         for mark in e["terms"]:
             original = index["terms"][mark["term"]]["original"].split()
             p, x, y = mark["at"]
@@ -397,6 +443,8 @@ def check_positions(index):
                 require(hit is not None, f'{e["id"]} lyric {p} {x} {y}')
                 offset = hit[0] + hit[1]
         counts[e["id"]] = dict(terms=len(e["terms"]), lyrics=sum(len(r["at"]) for r in e["phrases"]))
+        if "scanAnchors" in e:
+            counts[e["id"]]["method"] = "visual"
     return counts
 
 
@@ -413,10 +461,17 @@ def links(index):
                 require("Public Domain" in text and title in text and
                         "-"+source.split("=")[-1] in text, "Licence or title changed")
             elif re.fullmatch(r"https://archive[.]org/details/[a-zA-Z0-9_-]+", source):
-                meta = json.loads(fetch(source.replace("/details/", "/metadata/")))["metadata"]
-                require(entry["work"].casefold() in meta["title"].casefold() and
-                        str(entry["catalogueExtent"])+" p." in str(meta["description"]) and
-                        "vocal score" in str(meta["description"]).lower(), "Volume mismatch")
+                info = json.loads(fetch(source.replace("/details/", "/metadata/")))
+                meta = info["metadata"]
+                if entry.get("id") == "loc-2023821331-millard":
+                    require(not info.get("is_dark") and not meta.get("access-restricted-item")
+                            and meta["identifier"] == source.split("/")[-1] and meta["date"] == "1874"
+                            and "Furtiva lagrima, Una" in meta["title"] and "www.loc.gov/item/2023821331/" in meta["description"]
+                            and "collection is in the public domain" in meta["description"], "LOC edition mismatch")
+                else:
+                    require(entry["work"].casefold() in meta["title"].casefold() and
+                            str(entry["catalogueExtent"])+" p." in str(meta["description"]) and
+                            "vocal score" in str(meta["description"]).lower(), "Volume mismatch")
             else:
                 raise ValueError("No approved adapter")
             results[source] = "matched"
@@ -428,7 +483,7 @@ def links(index):
 def inventory(items, index, editions=()):
     # Compare identities, never differences in cumulative totals. Keep editions separate from works.
     keys = {"works": [], "pdfWorks": [], "scores": [], "volumes": [],
-            "terms": [], "lyrics": [], "sourceHosts": []}
+            "terms": [], "lyrics": [], "handouts": [], "sourceHosts": []}
     by_id = {e["id"]: e for e in index["editions"]}
     for item in items:
         key = item["composer"].split(" · ")[0] + " / " + item["title"]
@@ -439,6 +494,8 @@ def inventory(items, index, editions=()):
             keys["scores"].append(item.get("sourceSha256", item["scoreSha256"]))
         e = by_id.get(item.get("studyId"))
         if e:
+            if e.get("handout"):
+                keys["handouts"].append(key)
             for field, attr in (("lyrics", "phrases"), ("terms", "terms")):
                 if e[attr]:
                     keys[field].append(key)
@@ -670,7 +727,14 @@ def main():
                 print("::warning::Some editions reverted to text matching and will retry")
     if args.daily:
         from collect_vocal_scores import save
+        from research.iiif import rotate
         require(audit["run"] == datetime.now(timezone.utc).date().isoformat(), "Stale harvest")
+        # A bad third-party manifest must not replace a working score or halt opportunity collection.
+        report["iiif"] = rotate(items, previous.get("iiif", {}), audit["run"], fetch)
+        key = report["iiif"]["checked"]
+        result = report["iiif"]["records"][key]["status"]
+        if result in ("retry", "review_change"):
+            print(f"::warning::Review library metadata for {key} ({result})")
         report["editionQuestions"] = sorted(index.get("editionQuestions", {}))
         statuses = [v["status"] for v in report["termCandidates"]["files"].values()]
         if "error" in statuses:
@@ -682,6 +746,8 @@ def main():
         if os.getenv("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
                 print("### 读谱校验", report["run"], file=out)
+                print(f"- IIIF 馆藏目录　{key} · {result}（仅元数据）", file=out)
+                print(f"- 已发布的读谱手记节选　{report['totals']['handouts']} 版，另计于整曲译注之外", file=out)
                 for key, label in (("pdfWorks", "本站 PDF"), ("terms", "中文术语"), ("lyrics", "中文歌词")):
                     n, total = report["curatedCoverage"][key]
                     print(f"- {label}　{n}/{total}", file=out)
