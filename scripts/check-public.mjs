@@ -1,5 +1,5 @@
 // Check the artifact, including every public detail, before handing it to Pages.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import assert from 'node:assert/strict';
 import { base, music } from './public-catalog.mjs';
@@ -7,6 +7,12 @@ const dir=process.env.PUBLIC_DIR||'_site';
 const read=p=>readFileSync(join(dir,p),'utf8');
 assert(!existsSync(join(dir,'.github')), 'Review data must remain outside the public directory');
 assert(read('index.html').includes('score-study.js') && read('score-study.js').includes('openScoreStudy'));
+const plates=JSON.parse(readFileSync('research/anatomy-plates.json','utf8'));
+assert.deepEqual(readdirSync(join(dir,'assets/anatomy')).sort(),Object.keys(plates).sort(),'Unregistered anatomy image');
+for (const file of ['index.html','voice-anatomy.html','larynx-mechanism.html','voice-lab.html',
+                    'assets/voice-study.js','assets/voice-index.js','assets/voice-study.css']) {
+  assert.doesNotMatch(read(file),/小测|测验|quiz|glottis-[a-z]+[.]jpg|larynx-[a-z-]+[.]png/i,file);
+}
 const study=JSON.parse(read('data/study/index.json'));
 const core=JSON.parse(read('data/repertoire.json')).items;
 const source=JSON.parse(readFileSync('data/repertoire.json','utf8')).items;

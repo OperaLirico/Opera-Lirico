@@ -9,12 +9,12 @@
         "en": "nasal cavity"
       },
       "group": "airway",
-      "location": "颅骨内部，鼻腔顶部至硬腭以上，与鼻咽相通",
-      "function": "嗅觉与呼吸通道的空腔；对声音而言是一个可开可关的旁路共鸣腔",
-      "singing_role": "是否参与共鸣取决于腭咽阀开合；过度开放会造成鼻音过重、口腔共鸣被抽走",
+      "location": "硬腭上方，向后经鼻后孔与鼻咽相通。",
+      "function": "参与呼吸和嗅觉，对吸入空气起加温、湿化和过滤作用。",
+      "singing_role": "发 /m/、/n/ 等鼻辅音时，软腭和咽壁之间的通道开放，鼻腔参与共鸣。",
       "evidence": [
-        "E13",
-        "E12"
+        "E23",
+        "E24"
       ],
       "review_status": "verified",
       "related": [
@@ -31,11 +31,12 @@
         "en": "nasopharynx"
       },
       "group": "airway",
-      "location": "软腭后方、鼻腔正下方的一段咽腔",
-      "function": "鼻腔与咽腔的连接段，腭咽阀即位于其入口",
-      "singing_role": "腭咽阀关闭时此段基本不参与发声共鸣",
+      "location": "鼻腔后方、软腭上方的咽腔。",
+      "function": "连接鼻腔与下方的咽腔。",
+      "singing_role": "软腭与咽壁接触时，口咽到鼻咽的通道变窄或关闭，鼻腔与其余声道的声学耦合随之减弱。",
       "evidence": [
-        "E13"
+        "E24",
+        "E23"
       ],
       "review_status": "verified",
       "related": [
@@ -52,12 +53,13 @@
         "en": "oral cavity"
       },
       "group": "airway",
-      "location": "齿列、硬腭与舌之间",
-      "function": "声道前段的主腔体，形状由舌位、下颌开度与唇形决定",
-      "singing_role": "第一与第二共振峰的主要决定者，元音差异主要来自此处而非声带",
+      "location": "上界为腭，前方为唇，两侧为颊，后方通过咽峡通向口咽。",
+      "function": "参与咀嚼、吞咽和构音。",
+      "singing_role": "唱不同元音时，舌、唇和下颌的配合改变口腔形状，进而改变声道的共振频率。",
       "evidence": [
-        "E5",
-        "E6"
+        "E15",
+        "E6",
+        "E20"
       ],
       "review_status": "verified",
       "related": [
@@ -74,11 +76,11 @@
         "en": "body of tongue"
       },
       "group": "tongue",
-      "location": "口腔底部，前端为舌尖，后端接舌根",
-      "function": "改变口腔腔体形状的主要器官，可前—后、高—低、圆—展移动",
-      "singing_role": "元音的第一决定因素；舌根后缩会挤压咽腔并改变共振峰位置",
+      "location": "舌在口腔内的主要部分，向后与舌根相接。",
+      "function": "舌内肌与舌外肌协同改变舌的形状和位置。",
+      "singing_role": "舌体的高低和前后位置影响元音的共振峰。例如 /i/ 的舌位通常比 /a/ 更高、更靠前。",
       "evidence": [
-        "E5",
+        "E25",
         "E6"
       ],
       "review_status": "verified",
@@ -95,11 +97,12 @@
         "en": "root of tongue"
       },
       "group": "tongue",
-      "location": "舌后 1/3，构成口咽前壁",
-      "function": "参与吞咽与构音，位置直接改变口咽腔体容积",
-      "singing_role": "舌根后缩会挤压咽腔；很多「喉咙紧」的感受实际来自舌根位置而非喉部肌肉",
+      "location": "舌后部，构成口咽前壁的一部分。",
+      "function": "参与吞咽和构音。",
+      "singing_role": "舌根与咽后壁的距离改变时，口咽的截面积也会改变，影响声道共振。",
       "evidence": [
-        "E5",
+        "E25",
+        "E24",
         "E6"
       ],
       "review_status": "verified",
@@ -116,12 +119,12 @@
         "en": "soft palate"
       },
       "group": "palate",
-      "location": "硬腭向后延伸的肌性结构，末端为悬雍垂",
-      "function": "上抬时关闭鼻咽通道，下降时开放",
-      "singing_role": "决定声音走口腔还是同时走鼻腔；古典唱法在高音区保持更强关闭",
+      "location": "硬腭后方的肌性结构，游离缘正中为悬雍垂。",
+      "function": "参与调节口咽和鼻咽之间的通道。",
+      "singing_role": "从口元音过渡到鼻辅音时，腭咽口的开度会改变。开度还取决于咽壁的运动。",
       "evidence": [
-        "E13",
-        "E12"
+        "E14",
+        "E23"
       ],
       "review_status": "verified",
       "related": [
@@ -137,12 +140,12 @@
         "en": "velopharyngeal port"
       },
       "group": "palate",
-      "location": "软腭与咽侧壁、咽后壁之间的阀门区",
-      "function": "开合鼻咽与口咽之间的通道；由腭帆提肌、腭咽肌与上咽缩肌协同",
-      "singing_role": "鼻音度与口腔共鸣的开关；音高越高关闭越完全，是可控变量而非一律禁止",
+      "location": "软腭、咽侧壁和咽后壁围成的区域。",
+      "function": "软腭与咽壁协同调节口咽和鼻咽之间的通道。",
+      "singing_role": "不同语音需要不同程度的鼻腔参与。单凭音高无法判断腭咽口的开度。",
       "evidence": [
-        "E13",
-        "E12"
+        "E14",
+        "E23"
       ],
       "review_status": "verified",
       "related": [
@@ -159,12 +162,13 @@
         "en": "pharynx"
       },
       "group": "airway",
-      "location": "鼻腔、口腔与喉之间的肌性管道，分鼻咽、口咽、喉咽",
-      "function": "呼吸与吞咽的共同通道，也是声道中段的主要腔体",
-      "singing_role": "「歌唱腔体」的主体；咽腔开放度与喉位高低共同影响共振",
+      "location": "鼻腔、口腔及喉的后方，分为鼻咽、口咽和喉咽。",
+      "function": "参与呼吸、吞咽和构音。",
+      "singing_role": "咽腔和口腔共同构成声道的重要部分。舌根、喉和咽壁的位置都会影响共振。",
       "evidence": [
-        "E5",
-        "E6"
+        "E24",
+        "E6",
+        "E20"
       ],
       "review_status": "verified",
       "related": [
@@ -180,11 +184,13 @@
         "en": "laryngopharynx"
       },
       "group": "airway",
-      "location": "会厌以上、环状软骨以下的咽腔段",
-      "function": "连接咽与喉入口，吞咽时容纳食团经过",
-      "singing_role": "影响会厌姿态与喉入口开放度，过度挤压会在此处表现出来",
+      "location": "位于喉的后方和两侧，下至环状软骨下缘，与食管相续。",
+      "function": "前方经喉口与喉腔相通，吞咽时食团可经喉两侧进入食管。",
+      "singing_role": "喉咽与喉入口相邻。读声道剖面图时，可借助它区分通往喉的气道和通往食管的通道。",
       "evidence": [
-        "E1"
+        "E29",
+        "E24",
+        "E20"
       ],
       "review_status": "verified",
       "related": [
@@ -200,11 +206,13 @@
         "en": "epiglottis"
       },
       "group": "larynx_cartilage",
-      "location": "舌根后方、喉入口上方的一片弹性软骨",
-      "function": "吞咽时后下移盖住喉口，防止误吸",
-      "singing_role": "歌唱时应保持抬起，喉口不被遮挡；会厌塌陷是挤压型发声的可见迹象之一",
+      "location": "舌根后方、喉入口前缘的弹性软骨。",
+      "function": "参与吞咽时的气道保护。",
+      "singing_role": "在上面观图中，会厌是辨认喉入口前方的标志。单张静态图不能用来评价歌唱时的喉部用力。",
       "evidence": [
-        "E1"
+        "E29",
+        "E3",
+        "E22"
       ],
       "review_status": "verified",
       "related": [
@@ -220,12 +228,13 @@
         "en": "false vocal fold"
       },
       "group": "larynx_mucosa",
-      "location": "真声带外上方的一对黏膜皱襞",
-      "function": "参与喉口闭合与保护，正常发声时基本不振动",
-      "singing_role": "过度向内挤压（声门上活动）是挤压型发声的信号，频闪评估会记录这一项",
+      "location": "真声带上方的一对黏膜皱襞，又称前庭襞。",
+      "function": "参与喉腔闭合和气道保护。",
+      "singing_role": "常规有声发音主要由真声带振动产生。辨认声带时，可用喉室区分上下两对皱襞。",
       "evidence": [
-        "E1",
-        "E9"
+        "E22",
+        "E3",
+        "E20"
       ],
       "review_status": "verified",
       "related": [
@@ -241,11 +250,13 @@
         "en": "laryngeal ventricle"
       },
       "group": "larynx_mucosa",
-      "location": "室襞与真声带之间的凹陷腔隙",
-      "function": "给真声带留下活动空间，使其能在室襞下方自由振动",
-      "singing_role": "喉室受压变窄常与挤压型发声同时出现",
+      "location": "每侧前庭襞与真声带之间向外侧凹入的间隙。",
+      "function": "分隔上下两对皱襞，与向上延伸的喉小囊相通。",
+      "singing_role": "在剖面图上，沿喉室向下可找到真声带，向上可找到前庭襞。",
       "evidence": [
-        "E1"
+        "E3",
+        "E22",
+        "E31"
       ],
       "review_status": "verified",
       "related": [
@@ -261,13 +272,13 @@
         "en": "true vocal fold"
       },
       "group": "larynx_mucosa",
-      "location": "喉室内下方，前连前联合（甲状软骨），后接杓状软骨声带突",
-      "function": "声门的主要组织，由黏膜、声韧带与声带肌构成；气流通过时产生周期振动",
-      "singing_role": "振动源本身；它的位置（闭合）、张力（音高）与组织黏弹性（音质）是三件不同的事",
+      "location": "左右各一条，前端附着在甲状软骨内侧，后端连到杓状软骨的声带突。",
+      "function": "参与气道保护和发声。在合适的气流和组织力学条件下，声带可以维持自激振动。",
+      "singing_role": "声带振动的频率决定基频。振动条件受声带长度、刚度、参与振动的质量及气流等因素影响。",
       "pending_fields": [],
       "evidence": [
-        "E1",
-        "E9",
+        "E20",
+        "E22",
         "E19"
       ],
       "review_status": "verified",
@@ -276,7 +287,7 @@
         "glottis",
         "thyroarytenoid_muscle"
       ],
-      "layers": "Hirano cover-body 三组：被覆（上皮＋基底膜＋浅层固有层）｜移行（中层弹性＋深层胶原，即声韧带）｜体（甲杓肌/声带肌）。振动发生在被覆内，体提供支撑。"
+      "layers": "按 Hirano 的分层模型，上皮与浅层固有层构成被覆层，中层和深层固有层构成声韧带，深部肌肉构成声带体。"
     },
     {
       "id": "vocal_ligament",
@@ -286,11 +297,13 @@
         "en": "vocal ligament"
       },
       "group": "larynx_mucosa",
-      "location": "弹性圆锥上缘增厚形成，前接甲状软骨、后连杓状软骨声带突",
-      "function": "为声带提供刚性边缘与振动基准",
-      "singing_role": "其长度与张力直接决定基频，“拉长变薄”与“增厚变饱满”是两种不同机制",
+      "location": "每侧声带内部，前接甲状软骨，后连杓状软骨声带突。",
+      "function": "由声带固有层的中层和深层构成，参与承受纵向张力。",
+      "singing_role": "声韧带被拉长时，其张力和刚度会改变。这些变化与肌肉活动共同影响振动。",
       "evidence": [
-        "E1"
+        "E20",
+        "E22",
+        "E19"
       ],
       "review_status": "verified",
       "related": [
@@ -306,12 +319,12 @@
         "en": "glottis"
       },
       "group": "larynx_mucosa",
-      "location": "两侧声带之间的裂隙，位于真声带平面",
-      "function": "气流通道开合处；可分为前部膜间部与后部软骨间部",
-      "singing_role": "形态随内收/外展变化；漏气、气声、完全闭合都是形态差异，不是“紧不紧”的程度差",
+      "location": "喉腔中部，位于真声带平面。",
+      "function": "声门包括两侧声带及其间的开口。这个开口称为声门裂，随声带内收和外展而改变。",
+      "singing_role": "唱元音时，两侧声带相互靠近并振动。声门裂的形状在每个振动周期内变化。",
       "evidence": [
-        "E1",
-        "E9"
+        "E21",
+        "E20"
       ],
       "review_status": "verified",
       "related": [
@@ -327,11 +340,12 @@
         "en": "subglottis"
       },
       "group": "airway",
-      "location": "声带下方 1 cm 至环状软骨下缘",
-      "function": "气流蓄压区，声门下压在此形成",
-      "singing_role": "声门下压是起音与音强的动力来源；起音过硬/过软都与它的建立速度有关",
+      "location": "声带下方至环状软骨下缘之间的喉腔。",
+      "function": "连接声门区与气管。",
+      "singing_role": "声门下压与声门上压之间的差值是气流通过声门的驱动力之一。",
       "evidence": [
-        "E1"
+        "E3",
+        "E20"
       ],
       "review_status": "verified",
       "related": [
@@ -347,11 +361,13 @@
         "en": "trachea"
       },
       "group": "airway",
-      "location": "环状软骨下缘至隆凸，约 10–12 cm",
-      "function": "输送气流至支气管的软骨性管道",
-      "singing_role": "气流通道；其通畅度不影响音色，但影响可用气量",
+      "location": "自环状软骨下缘向下延伸至气管分叉处。",
+      "function": "连接喉和左右主支气管，软骨环支撑管壁。",
+      "singing_role": "发声时，呼出的空气经支气管、气管到达声带下方。",
       "evidence": [
-        "E3"
+        "E3",
+        "E18",
+        "E20"
       ],
       "review_status": "verified",
       "related": [
@@ -367,20 +383,20 @@
         "en": "lungs"
       },
       "group": "respiratory",
-      "location": "胸腔两侧，包于胸膜腔内",
-      "function": "气体交换器官；其容积与弹性回缩是发声响源的能量库",
-      "singing_role": "提供气量与弹性回缩力；乐器比喻上它是“风箱”而不是“肌肉”",
+      "location": "位于胸腔内、纵隔两侧，表面覆盖脏层胸膜。",
+      "function": "进行气体交换，随胸廓运动而扩张和回缩。",
+      "singing_role": "唱长音时，肺容积逐渐减小。肺的弹性回缩与呼吸肌活动共同影响呼气压力。",
       "pending_fields": [],
       "evidence": [
-        "E3",
-        "E18"
+        "E18",
+        "E20"
       ],
       "review_status": "verified",
       "related": [
         "trachea",
         "diaphragm"
       ],
-      "innervation": "无自身运动肌；肺丛（迷走神经＋交感）支配气道平滑肌与腺体，胸膜与心包由膈神经（C3–C5）供应"
+      "innervation": "肺丛的自主神经纤维参与调节气道平滑肌和腺体。"
     },
     {
       "id": "diaphragm",
@@ -390,14 +406,14 @@
         "en": "diaphragm"
       },
       "group": "respiratory",
-      "location": "胸腔与腹腔之间的穹隆状肌腱性结构",
-      "function": "吸气的主要动力肌；放松时穹隆上升将气推出",
-      "singing_role": "决定吸气深度与气压稳定性；“支撑”在实践中是对膈与腹肌张力的调节，而不是一个抽象口号",
+      "location": "分隔胸腔与腹腔的穹隆状肌腱性结构。",
+      "function": "主要吸气肌。收缩时穹隆下降，胸腔上下径增大。",
+      "singing_role": "乐句开始时，吸气肌的活动可减慢胸肺系统的回缩。随着气量减少，呼吸肌的配合也会改变。",
       "innervation": "膈神经（C3–C5）",
       "pending_fields": [],
       "evidence": [
-        "E4",
-        "E16"
+        "E16",
+        "E20"
       ],
       "review_status": "verified",
       "related": [
@@ -413,19 +429,19 @@
         "en": "abdominal muscles"
       },
       "group": "respiratory",
-      "location": "腹壁前外侧三层肌",
-      "function": "呼气时压缩腹腔、上推膈，调控呼气量",
-      "singing_role": "决定气流的释放速率；过高张力会让气流变突、音色变硬",
+      "location": "腹前外侧壁，包括腹直肌、腹外斜肌、腹内斜肌和腹横肌等。",
+      "function": "支撑腹腔内容物，参与躯干运动和主动呼气。",
+      "singing_role": "需要增加呼气压力时，腹肌可以参与调节，参与程度随肺容积和发声任务变化。",
       "pending_fields": [],
       "evidence": [
-        "E4",
-        "E17"
+        "E28",
+        "E20"
       ],
       "review_status": "verified",
       "related": [
         "diaphragm"
       ],
-      "innervation": "胸腰段脊神经前支（T7–L2；部分文献记 T6–L1，属于节段计数差异）"
+      "innervation": "主要由胸腹神经、肋下神经及第一腰神经的分支支配，各肌分布不同。"
     },
     {
       "id": "external_intercostal",
@@ -435,13 +451,13 @@
         "en": "external intercostal muscles"
       },
       "group": "respiratory",
-      "location": "相邻肋骨之间，纤维方向向下向内",
-      "function": "提升肋骨、扩大胸廓容积",
-      "singing_role": "辅助吸气的胸廓扩张；与膈共同决定吸气方式",
+      "location": "相邻肋骨之间，肌纤维大致向前下方走行。",
+      "function": "参与提肋和吸气。",
+      "singing_role": "吸气准备时，肋间外肌与膈肌等共同参与胸廓扩张。",
       "pending_fields": [],
       "evidence": [
-        "E4",
-        "E16"
+        "E16",
+        "E20"
       ],
       "review_status": "verified",
       "related": [
@@ -458,11 +474,13 @@
         "en": "thyroid cartilage"
       },
       "group": "larynx_cartilage",
-      "location": "颈前，喉的最大软骨，前部为喉结",
-      "function": "唯一不成环的喉软骨；声韧带前端附着于前联合",
-      "singing_role": "环甲肌收缩时它被下移/前倾，声带因拉长而张力升高",
+      "location": "喉的前方和两侧，左右两板在前方汇合形成喉隆起。",
+      "function": "保护喉内结构，并为声带前端提供附着点。",
+      "singing_role": "环甲肌收缩时，甲状软骨和环状软骨相对倾转，可以增加声带前后附着点之间的距离。",
       "evidence": [
-        "E1"
+        "E3",
+        "E22",
+        "E20"
       ],
       "review_status": "verified",
       "related": [
@@ -478,11 +496,13 @@
         "en": "cricoid cartilage"
       },
       "group": "larynx_cartilage",
-      "location": "甲状软骨下方，环状，前窄后宽",
-      "function": "喉部唯一完整成环的软骨，支撑气道；与甲状软骨构成环甲关节",
-      "singing_role": "环甲关节是音高调节的杠杆支点",
+      "location": "甲状软骨下方，前部为较窄的弓，后部为较宽的板。",
+      "function": "完整环绕气道，与甲状软骨及成对的杓状软骨构成关节。",
+      "singing_role": "环甲关节和环杓关节都位于环状软骨上，分别参与声带长度和位置的调节。",
       "evidence": [
-        "E1"
+        "E3",
+        "E22",
+        "E20"
       ],
       "review_status": "verified",
       "related": [
@@ -499,11 +519,13 @@
         "en": "arytenoid cartilage"
       },
       "group": "larynx_cartilage",
-      "location": "环状软骨后部上方，成对，呈锥形",
-      "function": "其上声带突连声韧带、外侧肌突连多块喉内肌；旋转与滑动改变声带位置",
-      "singing_role": "内收/外展的实际执行端；杓状软骨旋转方向决定了声门是闭合还是开大",
+      "location": "一对位于环状软骨板上缘的软骨。",
+      "function": "声带突连接声韧带，肌突为环杓后肌和环杓侧肌提供附着点。",
+      "singing_role": "杓状软骨可以旋转和滑动。声带突的位置随之改变，使两侧声带靠近或分开。",
       "evidence": [
-        "E1"
+        "E1",
+        "E22",
+        "E20"
       ],
       "review_status": "verified",
       "related": [
@@ -519,11 +541,12 @@
         "en": "corniculate cartilage"
       },
       "group": "larynx_cartilage",
-      "location": "杓状软骨顶端的小结节",
-      "function": "位于杓会厌襞内，无肌肉附着",
-      "singing_role": "体表可见于喉镜下杓区，对发声无直接机械作用",
+      "location": "成对，位于杓状软骨尖端。",
+      "function": "参与支撑杓会厌襞后部。",
+      "singing_role": "读喉口上面观时，小角软骨可帮助辨认杓状软骨的上端。",
       "evidence": [
-        "E1"
+        "E3",
+        "E29"
       ],
       "review_status": "verified",
       "related": [
@@ -538,13 +561,14 @@
         "en": "cricothyroid"
       },
       "group": "intrinsic_muscle",
-      "location": "环状软骨前外侧至甲状软骨下缘",
-      "function": "使甲状软骨下移/前倾，拉长声带并增加张力",
-      "singing_role": "音高上行的主杠杆；与甲杓肌构成张力对抗，是“拉长变薄”机制的执行者",
+      "location": "从环状软骨前外侧延伸至甲状软骨下缘和下角。",
+      "function": "使甲状软骨与环状软骨相对倾转，拉长声带。",
+      "singing_role": "声带被拉长时，纵向张力通常增加，有助于提高基频。实际音高也受其他喉内肌活动影响。",
       "innervation": "喉上神经外支（CN X）",
       "evidence": [
         "E1",
-        "E2"
+        "E3",
+        "E20"
       ],
       "review_status": "verified",
       "related": [
@@ -561,12 +585,14 @@
         "en": "thyroarytenoid"
       },
       "group": "intrinsic_muscle",
-      "location": "甲状软骨斜线至杓状软骨前面",
-      "function": "内收同侧声带，并降低声韧带张力；其内侧部为声带肌",
-      "singing_role": "“增厚变饱满”机制的执行者；与环甲肌对抗时改变音色与音高走向",
+      "location": "从甲状软骨内面向后延伸至杓状软骨，内侧部分与声韧带相邻。",
+      "function": "可使声带缩短并参与内收。",
+      "singing_role": "甲杓肌活动可以改变声带厚度及刚度，其作用随环甲肌等的活动而变。",
       "innervation": "喉返神经（CN X）",
       "evidence": [
-        "E1"
+        "E1",
+        "E20",
+        "E22"
       ],
       "review_status": "verified",
       "related": [
@@ -582,12 +608,13 @@
         "en": "vocalis"
       },
       "group": "intrinsic_muscle",
-      "location": "甲杓肌内侧部，位于声韧带旁",
-      "function": "调节声带本体的厚度与局部张力",
-      "singing_role": "声带体的微调器；它改变的是组织张力分布，不是把声带“夹紧”",
+      "location": "甲杓肌靠近声韧带的内侧部分。",
+      "function": "调节声带的局部张力。",
+      "singing_role": "它与声韧带位置紧邻，参与调节声带不同部位的振动条件。",
       "innervation": "喉返神经（CN X）",
       "evidence": [
-        "E1"
+        "E1",
+        "E20"
       ],
       "review_status": "verified",
       "related": [
@@ -603,12 +630,14 @@
         "en": "lateral cricoarytenoid"
       },
       "group": "intrinsic_muscle",
-      "location": "环状软骨外侧至杓状软骨肌突",
-      "function": "内收声带并向内旋转杓状软骨",
-      "singing_role": "闭合（内收）机制的执行者；它决定声门是否合上，与音高、音色无直接关系",
+      "location": "从环状软骨弓上缘延伸至杓状软骨肌突。",
+      "function": "使杓状软骨内旋，声带突向内移，声带内收。",
+      "singing_role": "发声时主要帮助声带的膜部靠拢，后部的合拢还有杓间肌参与。",
       "innervation": "喉返神经（CN X）",
       "evidence": [
-        "E1"
+        "E1",
+        "E3",
+        "E20"
       ],
       "review_status": "verified",
       "related": [
@@ -624,12 +653,14 @@
         "en": "posterior cricoarytenoid"
       },
       "group": "intrinsic_muscle",
-      "location": "环状软骨后面至杓状软骨肌突后方",
-      "function": "外展并向外旋转杓状软骨，是唯一的外展肌",
-      "singing_role": "吸气与换气时开大声门；它与内收肌群是拮抗关系，共同决定声门形态",
+      "location": "起自环状软骨板后面，止于杓状软骨肌突。",
+      "function": "使杓状软骨外旋，带动声带突向外移，是唯一使声带外展的喉内肌。",
+      "singing_role": "换气时，声带外展，声门裂增宽，空气得以通过。",
       "innervation": "喉返神经（CN X）",
       "evidence": [
-        "E1"
+        "E1",
+        "E3",
+        "E20"
       ],
       "review_status": "verified",
       "related": [
@@ -645,12 +676,14 @@
         "en": "interarytenoid"
       },
       "group": "intrinsic_muscle",
-      "location": "两侧杓状软骨之间",
-      "function": "使两侧杓状软骨靠拢，维持声门后部闭合",
-      "singing_role": "闭合的“后闩”；它先关后部，所以内收时声门常是后部先闭、前部留缝",
+      "location": "位于左右杓状软骨之间，包括杓横肌和杓斜肌。",
+      "function": "使两侧杓状软骨靠近。",
+      "singing_role": "与环杓侧肌协同，帮助声门裂的软骨间部合拢。仅凭肌肉名称不能推断闭合的先后顺序。",
       "innervation": "喉返神经（CN X，双侧）",
       "evidence": [
-        "E1"
+        "E1",
+        "E3",
+        "E20"
       ],
       "review_status": "verified",
       "related": [
@@ -666,12 +699,13 @@
         "en": "aryepiglottic"
       },
       "group": "intrinsic_muscle",
-      "location": "杓状软骨尖至会厌外侧缘",
-      "function": "收缩杓会厌襞，辅助关闭喉口",
-      "singing_role": "吞咽保护为主；过度参与会表现为喉口收缩、音色挤压",
+      "location": "沿杓会厌襞从杓状软骨延伸至会厌外侧缘。",
+      "function": "协助缩窄喉入口，参与吞咽时的气道保护。",
+      "singing_role": "它作用于声带上方的喉入口。喉入口变窄与真声带内收是两个不同部位的动作。",
       "innervation": "喉返神经（CN X）",
       "evidence": [
-        "E1"
+        "E1",
+        "E3"
       ],
       "review_status": "verified",
       "related": [
@@ -687,12 +721,13 @@
         "en": "thyroepiglottic"
       },
       "group": "intrinsic_muscle",
-      "location": "甲状软骨内面至会厌边缘",
-      "function": "使会厌下移，参与喉口关闭",
-      "singing_role": "与杓会厌肌共同作用；会厌塌陷时可在喉镜上观察到",
+      "location": "甲杓肌向上延伸至会厌及杓会厌襞的部分。",
+      "function": "可牵拉杓会厌襞向外，帮助扩大喉入口。",
+      "singing_role": "这部分肌纤维作用于喉入口，位置高于真声带，不能据此推断声门闭合程度。",
       "innervation": "喉返神经（CN X）",
       "evidence": [
-        "E1"
+        "E30",
+        "E3"
       ],
       "review_status": "verified",
       "related": [
@@ -708,12 +743,13 @@
         "en": "digastric"
       },
       "group": "extrinsic_muscle",
-      "location": "颞骨乳突至下颌骨下缘（前、后二腹）",
-      "function": "上提舌骨与下颌，辅助张口",
-      "singing_role": "影响喉位高低；高喉位常与它和舌骨上肌群的张力有关",
+      "location": "前腹连下颌骨，后腹连颞骨乳突切迹，中间腱与舌骨相连。",
+      "function": "下颌固定时上提舌骨，舌骨固定时可协助下颌下降。",
+      "singing_role": "舌骨上肌群参与调节下颌与舌骨的相对位置，影响口底形态。",
       "innervation": "前腹：下颌舌骨肌神经（CN V3）；后腹：面神经（CN VII）",
       "evidence": [
-        "E1"
+        "E26",
+        "E3"
       ],
       "review_status": "verified",
       "related": [
@@ -729,12 +765,13 @@
         "en": "mylohyoid"
       },
       "group": "extrinsic_muscle",
-      "location": "下颌骨内面至舌骨，构成口底",
-      "function": "上提舌骨与口底，吞咽时抬高喉部",
-      "singing_role": "喉位调节的参与者；过度紧张会把喉拉高、压缩咽腔",
+      "location": "由下颌骨内面的下颌舌骨线向中线及舌骨延伸。",
+      "function": "构成口底的肌性支撑，协助抬高口底和舌骨。",
+      "singing_role": "改变口底位置时，舌与下颌之间的空间关系也会变化。",
       "innervation": "下颌舌骨肌神经（CN V3）",
       "evidence": [
-        "E1"
+        "E26",
+        "E15"
       ],
       "review_status": "verified",
       "related": [
@@ -750,12 +787,13 @@
         "en": "geniohyoid"
       },
       "group": "extrinsic_muscle",
-      "location": "下颌骨颏部至舌骨",
-      "function": "上提舌骨，使舌骨向前",
-      "singing_role": "喉位与舌骨位置的调节者之一",
+      "location": "位于下颌舌骨肌上方，从下颌骨颏部内面延伸至舌骨。",
+      "function": "可将舌骨向前上方牵拉，舌骨固定时可辅助张口。",
+      "singing_role": "它连接下颌和舌骨，参与调节口底的前后位置。",
       "innervation": "C1 纤维（随舌下神经 CN XII 行走）",
       "evidence": [
-        "E1"
+        "E26",
+        "E3"
       ],
       "review_status": "verified",
       "related": [
@@ -771,12 +809,13 @@
         "en": "stylohyoid"
       },
       "group": "extrinsic_muscle",
-      "location": "颞骨茎突至舌骨",
-      "function": "上提并后拉舌骨",
-      "singing_role": "舌骨后拉会间接影响喉位与咽腔长度",
+      "location": "从颞骨茎突延伸至舌骨。",
+      "function": "牵拉舌骨向后上方移动。",
+      "singing_role": "舌骨位置改变可间接影响舌根与喉的相对位置。",
       "innervation": "面神经（CN VII）",
       "evidence": [
-        "E1"
+        "E26",
+        "E3"
       ],
       "review_status": "verified",
       "related": [
@@ -791,12 +830,13 @@
         "en": "sternohyoid"
       },
       "group": "extrinsic_muscle",
-      "location": "胸骨与锁骨至舌骨",
-      "function": "下掽舌骨，从而下掽喉部",
-      "singing_role": "舌骨下肌群是“降喉”的主要力量，与舌骨上肌群形成喉位的动态平衡",
+      "location": "从胸骨柄与锁骨内侧端附近延伸至舌骨。",
+      "function": "舌骨上提后，可将其向下牵拉。",
+      "singing_role": "它与舌骨上肌群共同参与舌骨位置的调节，不能单独决定喉位。",
       "innervation": "颈襻（ansa cervicalis）",
       "evidence": [
-        "E1"
+        "E27",
+        "E3"
       ],
       "review_status": "verified",
       "related": [
@@ -812,12 +852,13 @@
         "en": "sternothyroid"
       },
       "group": "extrinsic_muscle",
-      "location": "胸骨至甲状软骨斜线",
-      "function": "下掽甲状软骨与喉部",
-      "singing_role": "与环甲肌同向作用于甲状软骨，但改变的是整体喉位而非单纯张力",
+      "location": "从胸骨柄后面向上延伸至甲状软骨斜线。",
+      "function": "向下牵拉甲状软骨和喉。",
+      "singing_role": "它可以改变喉整体的位置，作用与调节声带长度的环甲肌有所不同。",
       "innervation": "颈襻（ansa cervicalis）",
       "evidence": [
-        "E1"
+        "E27",
+        "E3"
       ],
       "review_status": "verified",
       "related": [
@@ -833,12 +874,13 @@
         "en": "thyrohyoid"
       },
       "group": "extrinsic_muscle",
-      "location": "甲状软骨斜线至舌骨",
-      "function": "缩短舌骨与甲状软骨距离",
-      "singing_role": "喉位稳定的局部调节者",
+      "location": "连接甲状软骨斜线与舌骨。",
+      "function": "舌骨固定时可上提喉，喉固定时可下拉舌骨。",
+      "singing_role": "舌骨与甲状软骨间的距离是描述喉部相对位置的一个参照。",
       "innervation": "C1 纤维（随舌下神经 CN XII）",
       "evidence": [
-        "E1"
+        "E27",
+        "E3"
       ],
       "review_status": "verified",
       "related": [
@@ -853,14 +895,14 @@
         "en": "levator veli palatini"
       },
       "group": "velar_muscle",
-      "location": "颅底至软腭后部",
-      "function": "上提软腭，关闭腭咽阀",
-      "singing_role": "关闭鼻咽通道的主肌；“打开”口腔共鸣主要靠它而不是压舌根",
+      "location": "从颅底及咽鼓管附近向下进入软腭。",
+      "function": "上提软腭，参与腭咽口的闭合。",
+      "singing_role": "口元音发声时，软腭上提通常有助于减少鼻腔的声学耦合。",
       "innervation": "迷走神经（CN X）经咽丛的咽支",
       "pending_fields": [],
       "evidence": [
-        "E13",
-        "E14"
+        "E14",
+        "E23"
       ],
       "review_status": "verified",
       "related": [
@@ -876,14 +918,14 @@
         "en": "tensor veli palatini"
       },
       "group": "velar_muscle",
-      "location": "蝶骨翼突至软腭腱膜",
-      "function": "张紧软腭，并开放咽鼓管",
-      "singing_role": "软腭的刚性来源，影响关闭的彻底程度",
-      "innervation": "三叉神经下颌支（CN V3）的内侧翼突神经（软腭五肌中唯一不走迷走者）",
+      "location": "肌腱绕过翼钩，展开于腭腱膜。",
+      "function": "张紧软腭并协助开放咽鼓管。",
+      "singing_role": "张紧软腭与抬高软腭的作用不同，二者由不同肌肉参与。",
+      "innervation": "三叉神经下颌支（CN V3）。",
       "pending_fields": [],
       "evidence": [
-        "E13",
-        "E14"
+        "E14",
+        "E23"
       ],
       "review_status": "verified",
       "related": [
@@ -899,14 +941,15 @@
         "en": "palatopharyngeus"
       },
       "group": "velar_muscle",
-      "location": "软腭后部至喉咽后壁",
-      "function": "下掽软腭并收缩咽腔，参与腭咽阀闭合",
-      "singing_role": "与腭帆提肌共同决定通道形状；它才是“咽部打开”里的争议焦点",
+      "location": "由软腭向下进入咽侧壁，形成腭咽弓。",
+      "function": "参与咽部上提和咽腔收窄。",
+      "singing_role": "它连接软腭和咽壁，参与调节咽腔形状及腭咽口的开度。",
       "innervation": "迷走神经（CN X）经咽丛",
       "pending_fields": [],
       "evidence": [
-        "E13",
-        "E14"
+        "E14",
+        "E24",
+        "E23"
       ],
       "review_status": "verified",
       "related": [
@@ -922,15 +965,14 @@
         "en": "palatoglossus"
       },
       "group": "velar_muscle",
-      "location": "软腭至舌根，构成腭舌弓",
-      "function": "下降软腭并上提舌根",
-      "singing_role": "它的张力会同时改变软腭位置与舌根位置，是两套机制的交叉点",
-      "innervation": "迷走神经（CN X）经咽丛（舌肌中唯一不由舌下神经支配者）",
+      "location": "从软腭向下进入舌的侧后部，形成腭舌弓。",
+      "function": "可抬高舌后部、下拉软腭，缩小咽峡。",
+      "singing_role": "它跨越舌与软腭之间的区域。构音时，舌后部和软腭可以协同改变咽峡的形状。",
+      "innervation": "迷走神经（CN X）经咽丛。",
       "pending_fields": [],
       "evidence": [
-        "E13",
         "E14",
-        "E15"
+        "E25"
       ],
       "review_status": "verified",
       "related": [
@@ -946,14 +988,14 @@
         "en": "genioglossus"
       },
       "group": "tongue_muscle",
-      "location": "下颌骨颏部至舌背与舌骨",
-      "function": "前伸与下降舌体，是舌的主要肌",
-      "singing_role": "控制舌位前后，从而改变第一共振峰位置",
+      "location": "从下颌骨颏部内面呈扇形延伸至舌及舌骨。",
+      "function": "不同部位的肌纤维可使舌前伸或舌中部下降。",
+      "singing_role": "舌体前后位置改变时，声道各段的形状和共振峰会一起变化。",
       "innervation": "舌下神经（CN XII）",
       "pending_fields": [],
       "evidence": [
-        "E5",
-        "E15"
+        "E25",
+        "E6"
       ],
       "review_status": "verified",
       "related": [
@@ -969,14 +1011,14 @@
         "en": "hyoglossus"
       },
       "group": "tongue_muscle",
-      "location": "舌骨大角至舌外侧",
-      "function": "下降舌体，使舌向后下",
-      "singing_role": "舌位降低时它常与舌根后缩同时出现，是“喉音”的常见来源",
+      "location": "从舌骨体及大角向上进入舌侧部。",
+      "function": "使舌下降并辅助后缩。",
+      "singing_role": "它与其他舌肌配合改变舌位，参与元音和辅音的构音。",
       "innervation": "舌下神经（CN XII）",
       "pending_fields": [],
       "evidence": [
-        "E5",
-        "E15"
+        "E25",
+        "E6"
       ],
       "review_status": "verified",
       "related": [
@@ -992,14 +1034,14 @@
         "en": "styloglossus"
       },
       "group": "tongue_muscle",
-      "location": "颞骨茎突至舌外侧",
-      "function": "后上提舌体",
-      "singing_role": "后上提舌会缩短口腔后部空间，影响音色明暗",
+      "location": "从颞骨茎突延伸至舌的侧部。",
+      "function": "使舌后缩并上提舌侧缘。",
+      "singing_role": "它参与调节舌体后部和舌侧缘的位置，从而改变声道形状。",
       "innervation": "舌下神经（CN XII）",
       "pending_fields": [],
       "evidence": [
-        "E5",
-        "E15"
+        "E25",
+        "E6"
       ],
       "review_status": "verified",
       "related": [
