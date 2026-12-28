@@ -280,6 +280,56 @@
       "reason": "orchestration not confirmed",
       "last": "2026-12-27",
       "retry": "2027-02-25"
+    },
+    "mutopia-2243": {
+      "reason": "title, composer, ID or license mismatch",
+      "last": "2026-12-28",
+      "retry": "2027-02-26"
+    },
+    "mutopia-2244": {
+      "reason": "title, composer, ID or license mismatch",
+      "last": "2026-12-28",
+      "retry": "2027-02-26"
+    },
+    "ia-b10303339": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-28",
+      "retry": "2027-02-26"
+    },
+    "ia-b10325396": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-28",
+      "retry": "2027-02-26"
+    },
+    "ia-b10349674": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-28",
+      "retry": "2027-02-26"
+    },
+    "ia-b10307175": {
+      "reason": "insufficient staff evidence",
+      "last": "2026-12-28",
+      "retry": "2027-02-26"
+    },
+    "ia-b10313230": {
+      "reason": "no single public file",
+      "last": "2026-12-28",
+      "retry": "2027-02-26"
+    },
+    "ia-B26987843": {
+      "reason": "no single public file",
+      "last": "2026-12-28",
+      "retry": "2027-02-26"
+    },
+    "ia-B28970573": {
+      "reason": "no single public file",
+      "last": "2026-12-28",
+      "retry": "2027-02-26"
+    },
+    "ia-leroitheodoreven00pais": {
+      "reason": "no single public file",
+      "last": "2026-12-28",
+      "retry": "2027-02-26"
     }
   },
   "offsets": {
@@ -288,17 +338,16 @@
     "aria": 0,
     "song": 0
   },
-  "mutopia_start": 240,
+  "mutopia_start": 280,
   "held": {},
   "sources_failed": {},
-  "library_rows": 8960,
+  "library_rows": 8958,
   "added": [
-    "mutopia-311",
-    "mutopia-343",
-    "mutopia-430",
-    "mutopia-434",
-    "ia-b10283274",
-    "ia-b10285519"
+    "mutopia-501",
+    "mutopia-887",
+    "mutopia-903",
+    "ia-b10299221",
+    "ia-b10307138"
   ],
   "archive": {
     "total": 456,
@@ -326,8 +375,8 @@
     },
     "unresolved": 443
   },
-  "archive_start": 120,
-  "run": "2026-12-27",
+  "archive_start": 140,
+  "run": "2026-12-28",
   "study": {
     "inventory": {
       "works": [
@@ -345,6 +394,7 @@
         "2f56c2f8e3067d0ef2b4",
         "36bbc22bc5d28414befd",
         "3a7327d7e3e94f635c8a",
+        "3d436397020b6f163084",
         "463438301d0463082e53",
         "4727ff0df65f947ce7c9",
         "4fcd0f08738e300f5172",
@@ -361,6 +411,7 @@
         "61b6ca9c76e0cfe73ccf",
         "665c0c2d67e45a19acc4",
         "68e23dcae487cd97c5e9",
+        "6cea4c7dc4f9d1f62e3f",
         "6e362bac27d3fdda6538",
         "707c8a49b2e55cc5ba4b",
         "75477d8fffa203b9309e",
@@ -377,6 +428,7 @@
         "97080fa899d2a517f74d",
         "9ce689ce9498652171a6",
         "a3a2c8b6bf70f4d427c5",
+        "a7f7459fea805b23de98",
         "a896e5bc05a978c7b344",
         "a9578ff00c4f1586c944",
         "b5f960d831f4cdec9f23",
@@ -384,6 +436,7 @@
         "bc08fec4212de9ae3894",
         "bc21107557447be06800",
         "be6af6b2986fd2318920",
+        "bf28ff6e906fcc69906c",
         "bfc8aaf9169a4272de2b",
         "bfd6e2fc65750afa932b",
         "c00d88ef87c49c183691",
@@ -392,6 +445,7 @@
         "c786db581e5ffff7b7fe",
         "ce99e8f7ce6a0b8ecf29",
         "d1ecad09eb6e19a652f5",
+        "d2ffbc24ad730b54ab78",
         "d695caadf9d2c2cf938d",
         "d6a2b3fb04edfd94662d",
         "da987f7ea6eb58f549e0",
@@ -474,11 +528,13 @@
         "42dec1051b280c87dd97",
         "4354aa199dc87e0a57e3",
         "4476d50f340c3c767048",
+        "4528a0619625d462e616",
         "4d32fecb07d921f3238e",
         "4db1a002d11fc600a6a4",
         "4f8b069c836d68215876",
         "53e338583fe5e6a70410",
         "641abbfbfb304a851bdb",
+        "6c5896a7d6af9bea3ba9",
         "701227e0086ac450d28c",
         "71b3c52d633f06ef7a2c",
         "7301d9057313f53f5f22",
@@ -487,6 +543,7 @@
         "81d4f4a1f0388b01788c",
         "853734db866bb8bd6016",
         "85d18ad229d8aebcfc87",
+        "873aec070e7091e8c943",
         "8b68dfd37a55c259ef3b",
         "8db3f993404d241c9389",
         "8f58dc4f276ff58ae0b1",
@@ -499,6 +556,7 @@
         "a1715c0fb1a2cdcfbe7a",
         "a3f7e60a3c781e4105db",
         "a62915021276f5a27365",
+        "a8086c5e7c7c4e25d71e",
         "aad9d95b2a4f2b82edd2",
         "ad04be833606b1b136bc",
         "ad7fa2a19443afb887ad",
@@ -523,6 +581,7 @@
         "de2800be1979ae6c5211",
         "dfe4ba39e6006c5ae877",
         "e20a90edd939e8481377",
+        "e7fad4f41e7370d72472",
         "e83407ac0f8b6ff83eb8",
         "eb23a55ea5ab50b7cc91",
         "ec432cc5f91a03a78e01",
@@ -562,24 +621,24 @@
       ]
     },
     "additions": {
-      "works": 6,
+      "works": 5,
       "pdfWorks": 0,
-      "scores": 6,
+      "scores": 5,
       "volumes": 0,
       "terms": 0,
       "lyrics": 0,
       "sourceHosts": 0
     },
-    "libraryOnly": 54,
+    "libraryOnly": 59,
     "localAndLibrary": [
       "mutopia-368",
       "mutopia-435",
       "mutopia-580"
     ],
     "totals": {
-      "works": 72,
+      "works": 77,
       "pdfWorks": 36,
-      "scores": 90,
+      "scores": 95,
       "volumes": 16,
       "terms": 0,
       "lyrics": 0,
@@ -666,7 +725,7 @@
       "Aufenthalt",
       "In der Ferne"
     ],
-    "run": "2026-12-27",
+    "run": "2026-12-28",
     "anchors": {
       "mutopia-1001": {
         "terms": 7,
