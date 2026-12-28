@@ -1,5 +1,5 @@
 /* Only cache the public site's own assets. Never serve a stale call before trying the network. */
-const CACHE='vocal-italia-v58';
+const CACHE='vocal-italia-v59';
 const CATALOG='operalab-catalog-v1';
 const SHELL=['./','./index.html','./styles.css?v=ux20','./taste-home.css?v=1.12',
  './assets/site-system.css?v=edition3','./assets/opportunity-discovery.css?v=edition3',

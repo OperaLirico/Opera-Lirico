@@ -756,6 +756,15 @@ await interactionCheck(
     return detailView && await page.locator("#masterCards .master-card").count() > 0;
   }
 );
+async function checkPlate(page, number, selector = "#plateImage") {
+  const image = page.locator(selector);
+  await image.evaluate(img => img.decode());
+  if (!(await image.isVisible()) || !(await image.getAttribute("src")).endsWith("Gray"+number+".png")) {
+    throw Error("Missing or incorrect plate "+number);
+  }
+  const credit = page.locator(selector === "#upperView" ? "#upperSource" : "#plateCredit");
+  if (!(await credit.getAttribute("href")).endsWith("File:Gray"+number+".png")) throw Error("Wrong figure credit");
+}
 await interactionCheck(
   "voice-anatomy.html",
   '[data-pin="nose"]',
@@ -763,11 +772,22 @@ await interactionCheck(
   async (page) => {
     if (await page.locator('[data-organ-select="nose"]').getAttribute("aria-pressed") !== "true") return false;
     if (await page.locator("#organTitle").innerText() !== "鼻腔") return false;
+    for (const [organ, figure] of Object.entries({nose:994,palate:994,tongue:994,pharynx:994,larynx:994,trachea:994,
+                                                lungs:970,diaphragm:391,ribs:965,abdomen:392})) {
+      await page.selectOption("#organChooser",organ);
+      await checkPlate(page,figure);
+      if (!await page.locator('[data-pin="'+organ+'"][aria-pressed="true"]').isVisible()) throw Error(organ+" landmark");
+    }
     await page.selectOption("#organChooser", "diaphragm");
     if (!(await page.locator("#plateImage").getAttribute("src")).endsWith("Gray391.png")) return false;
     await page.locator("#enlarge").click();
     await page.locator("#more").click();
     if (await page.locator("#fit").innerText() !== "200%") return false;
+    await page.addScriptTag({content:axe.source});
+    const zoomIssues = await page.locator("#lightbox").evaluate(async el => (await window.axe.run(el,{
+      runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21a","wcag21aa"]}
+    })).violations.map(v=>v.id));
+    if (zoomIssues.length) throw Error("Image dialog accessibility: "+zoomIssues.join(", "));
     await page.keyboard.press("Escape");
     await page.locator('[data-breath="phonate"]').click();
     return (await page.locator("#air").innerText()).includes("声带");
@@ -777,13 +797,50 @@ await interactionCheck(
   "larynx-mechanism.html",
   '[data-mode="lca"]',
   "switch the laryngeal mechanism",
-  (page) => page.locator('[data-mode="lca"]').getAttribute("aria-pressed").then((value) => value === "true")
+  async (page) => {
+    if (await page.locator('[data-mode="lca"]').getAttribute("aria-pressed") !== "true") return false;
+    for (const [mode,fig,id] of [["lca",959,"lateral_cricoarytenoid"],["pca",958,"posterior_cricoarytenoid"],
+        ["ia",958,"interarytenoid"],["ta",959,"thyroarytenoid"],["ct",957,"cricothyroid"]]) {
+      await page.locator('[data-mode="'+mode+'"]').click();
+      await checkPlate(page,fig);
+      if (new URL(page.url()).searchParams.get("mode") !== mode ||
+          await page.locator("#target").innerText() !== mode.toUpperCase() ||
+          await page.locator("#muscleLink").getAttribute("href") !== "voice-lab.html?id="+id+"_muscle") {
+        throw Error(mode+" caption, URL or dictionary link");
+      }
+    }
+    await page.locator("#labels").click();
+    if (await page.locator("#target").isVisible()) return false;
+    await page.locator("#labels").click();
+    if (!await page.locator("#target").isVisible()) return false;
+    for (const n of [960,956]) {
+      await page.locator('[data-view="'+n+'"]').click();
+      await checkPlate(page,n,"#upperView");
+    }
+    await page.locator("#modelStudy summary").click();
+    return await page.locator("#loadModel").isVisible() && !await page.locator("#larynxModelFrame[src]").count();
+  }
 );
 await interactionCheck(
   "voice-lab.html",
   "#list .item",
   "select a vocal structure",
-  (page) => page.locator("#detail").evaluate((element) => element.textContent.trim().length > 0)
+  async (page) => {
+    if (!await page.locator("#detail").evaluate(element => element.textContent.trim().length > 0)) return false;
+    await page.locator("#returnList").click();
+    const total = await page.locator("#list .item").count();
+    for (const [term,expected] of [["PCA","环杓后肌"],["ta","甲杓肌"],["musculus cricothyroideus","环甲肌"],
+                                  ["soft palate","软腭"],["声门裂","声门"]]) {
+      await page.fill("#q",term);
+      if (await page.locator("#list .item").count() !== 1 ||
+          !(await page.locator("#detail h2").innerText()).includes(expected)) throw Error("Lookup: "+term);
+      if (!await page.locator('#detail .sources a[href^="https://"]').count()) throw Error("No source: "+term);
+    }
+    await page.fill("#q","no-such-structure");
+    if (await page.locator("#detail").isVisible()) return false;
+    await page.locator("#reset").click();
+    return total >= 47 && await page.locator("#list .item").count() === total;
+  }
 );
 
 

@@ -3,17 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#642d3d">
+<meta name="theme-color" content="#732038">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <title>发声系统结构索引｜OperaLab.</title>
-<meta name="description" content="从鼻腔到膈的发声通路结构索引：每个结构都有位置、功能、歌唱作用与神经支配，全部带文献出处与审核状态；图上可点、可测、可标记掌握。">
-
+<meta name="description" content="按中文、英文、拉丁文或肌肉缩写检索发声结构，查阅解剖位置、作用、神经支配与文献。">
+<link rel="canonical" href="https://operalirico.github.io/Opera-Lirico/voice-lab.html">
+<meta property="og:site_name" content="OperaLab">
+<meta property="og:title" content="发声结构索引｜OperaLab">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/site-system.css?v=edition3">
-<link rel="stylesheet" href="assets/voice-study.css?v=1">
-<script src="edition.js?v=9" defer></script>
+<link rel="stylesheet" href="assets/voice-study.css?v=2">
+<script src="edition.js?v=10" defer></script>
+<script src="assets/voice-index.js?v=2" defer></script>
 </head>
-<body class="voice-lab-page">
+<body>
 <header class="topbar nav">
   <a class="skip-link" href="#main-content">跳转至主要内容</a>
   <div class="mast">
@@ -33,318 +37,45 @@
 </header>
 <div id="feedNote" role="status" hidden></div>
 <div id="saveNotice" role="status" hidden></div>
-
 <main id="main-content">
-  <div class="study-heading" data-enter><div class="voice-hero"><h1>发声结构索引</h1></div>
-    <nav class="lab-nav" aria-label="发声学习">
-      <a href="voice-anatomy.html">解剖图谱</a>
-      <a href="larynx-mechanism.html">喉部机制</a>
-      <a href="voice-lab.html" aria-current="page">结构索引</a>
-    </nav>
-  </div>
-  <div class="index-desk">
-    <section class="index-overview wrap panel card" id="side" aria-labelledby="side-title">
-      <h2 id="side-title" class="sr-only">结构索引</h2>
-      <div class="tabs" id="tabs"></div>
-      <div class="toolrow" style="margin:0 0 10px">
-        <button class="btn" id="unmastered" type="button">只看未掌握</button>
-        <button class="btn" id="resetMastered" type="button">清空掌握记录</button>
-      </div>
-      <label class="search-label" for="q">搜索结构</label>
-      <input class="search" id="q" type="search" placeholder="中文、英文或拉丁文，如环甲肌">
-      <p class="count" id="count"></p>
-      <div class="list" id="list"></div>
-      </section>
-
-    <section id="termDetail" tabindex="-1" class="index-detail" aria-labelledby="detail-section-title">
-      <h2 id="detail-section-title" class="sr-only">结构详情</h2>
-      <div id="detail" aria-live="polite"></div><a class="back-index" href="#side">返回结构列表 ↑</a>
-      <div class="chips" id="meta"></div><div class="data-note">掌握记录保存在当前浏览器。机制细节见 <a href="larynx-mechanism.html">喉部机制</a>。内容不构成医学建议；如有嗓音问题请咨询耳鼻喉科或嗓音治疗师。</div>
-    </section>
-  </div>
-  <section class="map-section wrap panel" id="workspace" aria-labelledby="workspace-title">
-      <h2 id="workspace-title" data-moment="word-highlight">发声通路</h2>      <div class="mapwrap">
-        <svg class="map" viewBox="150 38 555 842" role="group" aria-label="发声通路示意图：鼻腔、口腔、舌、软腭、咽、喉、气管、肺、膈">
-
-
-          <g class="hot" data-sid="nasal_cavity" tabindex="0" role="button" aria-label="鼻腔">
-            <rect x="410" y="66" width="158" height="96" rx="18"/>
-            <text x="489" y="120" text-anchor="middle">鼻腔</text>
-          </g>
-          <g class="hot" data-sid="soft_palate" tabindex="0" role="button" aria-label="软腭">
-            <rect x="420" y="176" width="138" height="46" rx="16"/>
-            <text x="489" y="204" text-anchor="middle">软腭</text>
-          </g>
-          <g class="hot" data-sid="oral_cavity" tabindex="0" role="button" aria-label="口腔">
-            <rect x="196" y="146" width="200" height="124" rx="20"/>
-            <text x="240" y="172">口腔</text>
-          </g>
-          <g class="hot" data-sid="tongue_body" tabindex="0" role="button" aria-label="舌体">
-            <rect x="212" y="212" width="158" height="44" rx="20"/>
-            <text x="291" y="239" text-anchor="middle">舌体</text>
-          </g>
-          <g class="hot" data-sid="tongue_root" tabindex="0" role="button" aria-label="舌根">
-            <rect x="372" y="226" width="54" height="76" rx="12"/>
-            <text x="399" y="266" text-anchor="middle" font-size="11">舌根</text>
-          </g>
-          <g class="hot" data-sid="pharynx" tabindex="0" role="button" aria-label="咽">
-            <rect x="432" y="236" width="128" height="152" rx="18"/>
-            <text x="496" y="316" text-anchor="middle">咽</text>
-          </g>
-
-          <rect x="424" y="392" width="142" height="196" rx="14" fill="none" stroke="#dbe7e1" stroke-dasharray="4 4"/>
-          <text class="zone-t" x="424" y="386">喉</text>
-
-          <g class="hot" data-sid="epiglottis" tabindex="0" role="button" aria-label="会厌">
-            <rect x="440" y="398" width="112" height="42" rx="13"/>
-            <text x="496" y="424" text-anchor="middle" font-size="11">会厌</text>
-          </g>
-          <g class="hot" data-sid="false_vocal_fold" tabindex="0" role="button" aria-label="室襞（假声带）">
-            <rect x="440" y="446" width="112" height="38" rx="11"/>
-            <text x="496" y="470" text-anchor="middle" font-size="11">室襞</text>
-          </g>
-          <g class="hot" data-sid="true_vocal_fold" tabindex="0" role="button" aria-label="真声带">
-            <rect x="440" y="490" width="112" height="44" rx="12"/>
-            <text x="496" y="517" text-anchor="middle">真声带</text>
-          </g>
-          <g class="hot" data-sid="subglottis" tabindex="0" role="button" aria-label="声门下腔">
-            <rect x="452" y="540" width="88" height="40" rx="10"/>
-            <text x="496" y="564" text-anchor="middle" font-size="11">声门下</text>
-          </g>
-          <g class="hot" data-sid="trachea" tabindex="0" role="button" aria-label="气管">
-            <rect x="452" y="588" width="88" height="104" rx="12"/>
-            <text x="496" y="644" text-anchor="middle">气管</text>
-          </g>
-          <g class="hot" data-sid="lungs" tabindex="0" role="button" aria-label="肺">
-            <ellipse cx="366" cy="750" rx="68" ry="72"/>
-            <ellipse cx="628" cy="750" rx="68" ry="72"/>
-            <text x="366" y="756" text-anchor="middle" font-size="11">肺</text>
-            <text x="628" y="756" text-anchor="middle" font-size="11">肺</text>
-          </g>
-          <g class="hot" data-sid="diaphragm" tabindex="0" role="button" aria-label="膈">
-            <path d="M300 846 Q500 800 690 846 L690 862 Q500 818 300 862 Z"/>
-            <text x="500" y="848" text-anchor="middle" font-size="11">膈</text>
-          </g>
-        </svg>
-      </div>
-      <div class="map-side"><div class="toolrow">
-        <button class="btn" id="iso" type="button">只看选中：关</button>
-        <button class="btn" id="showAll" type="button">显示全部</button>
-        <button class="btn" id="pickRandom" type="button">随机查看</button>
-      </div>
-      <p class="msg" style="margin:10px 4px 0">通路图仅示意相对位置。选择结构可查看详情。</p>
-
-      <div class="quiz" id="quiz">
-        <div class="quiz-h"><span>发声通路小测</span><span id="quizScore">0 / 0</span></div>
-        <p class="quiz-q" id="quizQ">在图上点出被问到的结构。答错会标出正确位置。</p>
-        <button class="qbtn" id="quizStart" type="button">开始</button>
-        <button class="qbtn ghost" id="quizSkip" type="button">跳过</button>
-      </div>
-    </div></section>
-
+<div class="study-heading" data-enter>
+  <div class="voice-hero"><h1 data-moment="word-highlight">发声结构索引</h1></div>
+  <nav class="lab-nav" aria-label="发声解剖">
+    <a href="voice-anatomy.html">解剖图谱</a>
+    <a href="larynx-mechanism.html">喉部机制</a>
+    <a href="voice-lab.html" aria-current="page">结构索引</a>
+  </nav>
+</div>
+<div class="reference" id="workspace">
+  <section class="lookup" aria-label="检索结构">
+    <label class="search-label" for="q">搜索结构</label>
+    <div class="search-field">
+      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 7 7"/></svg>
+      <input id="q" type="search" autocomplete="off" placeholder="中文、英文、拉丁文或缩写" aria-controls="list">
+    </div>
+    <div class="categories">
+      <select id="group" aria-label="按结构分类"><option value="all">全部结构</option></select>
+      <span role="status" id="total"></span>
+    </div>
+    <div id="list" aria-label="结构列表" role="region" tabindex="0"></div>
+    <div id="empty" hidden><p>没有找到相符的结构。</p><button id="reset">清除筛选</button></div>
+  </section>
+  <article id="detail" tabindex="-1" aria-label="结构释义">
+    <p id="loading" role="status">正在读取结构索引…</p>
+    <noscript>请启用 JavaScript 查看完整词条，或打开<a href="voice-anatomy.html">解剖图谱</a>。</noscript>
+  </article>
+</div>
+<details class="drawer">
+  <summary>术语与文献说明</summary>
+  <p>每个词条列出中文、英文和拉丁名称。常见缩写可直接检索，如 PCA、LCA、IA、TA 和 CT。先看解剖位置与作用，再对照歌唱时各结构如何配合。</p>
+  <p>部分临床资料用「声门」指声带间的开口。本索引依照美国国家医学图书馆的 <a href="https://www.ncbi.nlm.nih.gov/mesh/D005931">MeSH 词条</a>，用「声门」指声带及其间的开口，用「声门裂」专指这一开口。</p>
+</details>
 </main>
-
-<footer class="closing wrap"><div class="closing-inner"><div class="closing-brand"><strong>OperaLab.</strong><p>发声结构索引</p><nav aria-label="页脚导航"><a href="./">首页</a><a href="voice-anatomy.html">发声解剖</a><a href="larynx-mechanism.html">喉部机制</a><a href="masterclasses.html">大师班</a></nav><p class="closing-note">结构资料只展示已核验字段；待核信息会明确标注。学习工具不构成医学建议。</p></div></div></footer>
-
-<script>
-const GROUPS=[['all','全部'],['airway','通路'],['larynx_cartilage','软骨'],['larynx_mucosa','喉黏膜'],['intrinsic_muscle','喉内肌'],['extrinsic_muscle','喉外肌'],['velar_muscle','软腭'],['tongue','舌'],['tongue_muscle','舌肌'],['respiratory','呼吸']];
-const GROUP_ZH={};
-GROUPS.forEach(g=>{GROUP_ZH[g[0]]=g[1];});
-const FIELD_ZH={innervation:'神经支配',layers:'声带分层',function:'功能',singing_role:'歌唱中的作用',location:'位置'};
-const MKEY='operalab-mastered';
-
-let DATA=[], SRC={}, group='all', active=null, isolate=false, unmasteredOnly=false;
-let mastered=readMastered();
-
-function el(id){return document.getElementById(id);}
-function readMastered(){try{const v=JSON.parse(localStorage.getItem(MKEY)||'[]');return Array.isArray(v)?v:[];}catch(e){return [];}}
-function saveMastered(){try{localStorage.setItem(MKEY,JSON.stringify(mastered));}catch(e){}}
-function isMastered(id){return mastered.indexOf(id)>=0;}
-function toggleMastered(id){const i=mastered.indexOf(id);if(i>=0){mastered.splice(i,1);}else{mastered.push(id);}saveMastered();paintMeta();renderList();if(active)renderDetail(active);}
-function chip(t,b){return '<span class="chip">'+t+' <b>'+b+'</b></span>';}
-
-function paintMeta(){
-  const verified=DATA.filter(x=>x.review_status==='verified').length;
-  const pending=DATA.filter(x=>(x.pending_fields||[]).length).length;
-  el('meta').innerHTML=chip('结构条目',DATA.length)+chip('已核定',verified)+chip('字段待核',pending)+chip('文献',Object.keys(SRC).length)+chip('已掌握',mastered.length);
-
-}
-
-function init(){
-  const params=new URLSearchParams(location.search);
-  const wantId=params.get('id');
-  Promise.all([
-    fetch('data/voice-structures.json').then(r=>r.json()),
-    fetch('research/evidence.json').then(r=>r.json()).catch(()=>({sources:[]}))
-  ]).then(pair=>{
-    DATA=pair[0].structures; pair[1].sources.forEach(s=>{SRC[s.id]=s;});
-    paintMeta(); renderTabs(); renderList();
-    const target=(wantId&&DATA.find(x=>x.id===wantId))||DATA.find(x=>x.id==='true_vocal_fold')||DATA[0];
-    select(target.id,{silent:true});
-    const selectedButton=el('list').querySelector('.on');
-    if(selectedButton)el('list').scrollTop=selectedButton.offsetTop-el('list').clientHeight/3;
-    if(location.hash==='#workspace')el('workspace').scrollIntoView({block:'start'});
-    else if(wantId&&innerWidth<810)el('termDetail').scrollIntoView({block:'start'});
-    document.querySelectorAll('.hot').forEach(g=>{
-      const sid=g.dataset.sid;
-      g.addEventListener('click',()=>{ if(quizOn&&quizId){quizAnswer(sid);return;}select(sid); });
-      g.addEventListener('keydown',ev=>{ if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();g.dispatchEvent(new Event('click'));} });
-    });
-    el('q').addEventListener('input',renderList);
-    el('iso').onclick=()=>{isolate=!isolate;applyHotState();};
-    el('showAll').onclick=()=>{isolate=false;applyHotState();};
-    el('pickRandom').onclick=()=>{ const pool=visible(); if(pool.length) select(pool[Math.floor(Math.random()*pool.length)].id); };
-    el('unmastered').onclick=()=>{ unmasteredOnly=!unmasteredOnly; el('unmastered').classList.toggle('on',unmasteredOnly); renderList(); };
-    el('resetMastered').onclick=()=>{ if(mastered.length&&!confirm('清空本机的全部掌握记录？'))return; mastered=[]; saveMastered(); paintMeta(); renderList(); if(active)renderDetail(active); };
-    el('quizStart').onclick=quizNext;
-    el('quizSkip').onclick=quizNext;
-  }).catch(err=>{
-    el('detail').innerHTML='<p class="msg">结构数据加载失败：'+err.message+'</p>';
-  });
-}
-
-function renderTabs(){
-  el('tabs').innerHTML=GROUPS.map(g=>{
-    const k=g[0], label=g[1];
-    const n=k==='all'?DATA.length:DATA.filter(x=>x.group===k).length;
-    if(k!=='all'&&n===0) return '';
-    return '<button class="tab'+(group===k?' on':'')+'" type="button" data-g="'+k+'">'+label+' <span style="opacity:.6">'+n+'</span></button>';
-  }).join('');
-  el('tabs').querySelectorAll('.tab').forEach(b=>{ b.onclick=()=>{ group=b.dataset.g; renderTabs(); renderList(); }; });
-}
-
-function visible(){
-  const q=(el('q').value||'').trim().toLowerCase();
-  return DATA.filter(x=>{
-    if(group!=='all'&&x.group!==group) return false;
-    if(unmasteredOnly&&isMastered(x.id)) return false;
-    if(!q) return true;
-    return [x.name.zh,x.name.la,x.name.en,x.id].join(' ').toLowerCase().includes(q);
-  });
-}
-
-function renderList(){
-  const items=visible();
-  el('count').textContent=items.length+' / '+DATA.length+(unmasteredOnly?'（仅未掌握）':'');
-  el('list').innerHTML=items.length?items.map(x=>{
-    const pend=(x.pending_fields||[]).length?' <span class="badge">待核</span>':'';
-    const dot=isMastered(x.id)?' <span class="dot"></span>':'';
-    return '<button class="item'+(active&&active.id===x.id?' on':'')+'" type="button" data-id="'+x.id+'"><span>'+x.name.zh+pend+dot+'</span><small>'+x.name.en+'</small></button>';
-  }).join(''):'<p class="msg">没有匹配的结构。</p>';
-  el('list').querySelectorAll('.item').forEach(b=>{ b.onclick=()=>select(b.dataset.id); });
-}
-
-function hasHot(id){ return Boolean(document.querySelector('.hot[data-sid="'+id+'"]')); }
-
-function applyHotState(){
-  const on=isolate&&active&&hasHot(active.id);
-  document.querySelectorAll('.hot').forEach(g=>{
-    g.classList.toggle('on', Boolean(active)&&g.dataset.sid===active.id);
-    g.classList.toggle('dim', Boolean(on)&&g.dataset.sid!==active.id);
-  });
-  el('iso').classList.toggle('on',isolate);
-  el('iso').textContent='只看选中：'+(isolate?'开':'关');
-}
-
-function select(id,opts){
-  const o=opts||{};
-  const item=DATA.find(x=>x.id===id);
-  if(!item) return;
-  if(group!=='all'&&item.group!==group){ group='all'; renderTabs(); }
-  active=item;
-  renderList();
-  applyHotState();
-  renderDetail(item);
-  try{ history.replaceState(null,'','?id='+id+(group==='all'?'':'&g='+group)+(o.silent?location.hash:'')); }catch(e){}
-  if(!o.silent){
-    const detail=el('termDetail');
-    if(detail.getBoundingClientRect().top<72||detail.getBoundingClientRect().top>innerHeight*.45)detail.scrollIntoView({block:'start'});
-    detail.focus({preventScroll:true});
-  }
-}
-
-function row(k,v){ if(v===undefined||v===null||v==='') return ''; return '<div class="row"><span class="k">'+k+'</span><span class="v">'+v+'</span></div>'; }
-
-function renderDetail(item){
-  if(!item) return;
-  const pending=(item.pending_fields||[]);
-  const pendList=pending.map(f=>FIELD_ZH[f]||f).join('、');
-  const rel=(item.related||[]).map(r=>{const o=DATA.find(x=>x.id===r);return o?'<button type="button" data-id="'+r+'">'+o.name.zh+'</button>':'';}).join('');
-  const ev=(item.evidence||[]).map(e=>{const s=SRC[e];return s?'<li><a href="'+s.url+'" target="_blank" rel="noopener">'+s.title+'</a></li>':'<li>'+e+'</li>';}).join('');
-  const items=visible();
-  const idx=items.findIndex(x=>x.id===item.id);
-  const prev=idx>0?items[idx-1]:null;
-  const next=idx>=0&&idx<items.length-1?items[idx+1]:null;
-  const m=isMastered(item.id);
-  el('detail').innerHTML=
-
-    '<div class="crumb"><button type="button" data-g="all">发声通路</button> › <button type="button" data-g="'+item.group+'">'+(GROUP_ZH[item.group]||item.group)+'</button> › '+item.name.zh+'</div>'+
-    '<h3>'+item.name.zh+(pending.length?' <span class="badge">字段待核</span>':'')+'</h3>'+
-    '<div class="tri">'+item.name.la+' · '+item.name.en+'</div>'+
-    '<div class="toolrow" style="margin:0 0 12px">'+
-      '<button class="btn'+(m?' ok':'')+'" type="button" id="markBtn">'+(m?'已掌握 ✓':'标记为已掌握')+'</button>'+
-      (hasHot(item.id)?'<button class="btn" type="button" id="focusBtn">在图上定位</button>':'')+
-      (prev?'<button class="btn" type="button" id="prevBtn">'+prev.name.zh+'</button>':'')+
-      (next?'<button class="btn" type="button" id="nextBtn">'+next.name.zh+' →</button>':'')+
-    '</div>'+
-    (pending.length?'<div class="pending">以下字段尚未逐条核定，暂不展示：'+pendList+'</div>':'')+
-    row('位置',item.location)+
-    row('功能',item.function)+
-    row('歌唱中的作用',item.singing_role)+
-    row('神经支配',pending.includes('innervation')?'':item.innervation)+
-    row('分层',pending.includes('layers')?'':item.layers)+
-    (rel?'<div class="row"><span class="k">相关结构</span><div class="rel">'+rel+'</div></div>':'')+
-    (hasHot(item.id)?'':'<p class="hint">通路图未单独标出这个结构。</p>')+
-    (ev?'<details class="ev"><summary>出处（'+(item.evidence||[]).length+'）</summary><ul class="src">'+ev+'</ul></details>':'');
-
-  el('detail').querySelectorAll('.rel button').forEach(b=>{ b.onclick=()=>select(b.dataset.id); });
-  el('detail').querySelectorAll('.crumb button').forEach(b=>{ b.onclick=()=>{ group=b.dataset.g; renderTabs(); renderList(); }; });
-  const mb=el('markBtn');
-  if(mb) mb.onclick=()=>toggleMastered(item.id);
-  const fb=el('focusBtn');
-  if(fb) fb.onclick=()=>{ isolate=true;applyHotState();el('workspace').scrollIntoView({block:'start'}); };
-  const pb=el('prevBtn');
-  if(pb) pb.onclick=()=>select(prev.id);
-  const nb=el('nextBtn');
-  if(nb) nb.onclick=()=>select(next.id);
-}
-
-let quizOn=false, quizId=null, quizDone=0, quizAsk=0;
-function quizPool(){ return Array.from(document.querySelectorAll('.hot')).map(g=>g.dataset.sid); }
-function quizName(id){ const o=DATA&&DATA.find(x=>x.id===id); return o?o.name.zh:id; }
-function quizPaint(){ el('quizScore').textContent=quizDone+' / '+quizAsk; }
-function quizNext(){
-  isolate=false;applyHotState();
-  const pool=quizPool().filter(x=>x!==quizId);
-  quizId=pool[Math.floor(Math.random()*pool.length)];
-  quizAsk++; quizOn=true;
-  el('quizQ').innerHTML='请在图上点出：<b>'+quizName(quizId)+'</b>';
-  document.querySelectorAll('.hot').forEach(g=>g.classList.remove('right','wrong'));
-  el('quizStart').textContent='下一题';
-  quizPaint();
-}
-function quizAnswer(sid){
-  if(!quizOn||!quizId) return;
-  const asked=document.querySelector('.hot[data-sid="'+quizId+'"]');
-  const tapped=document.querySelector('.hot[data-sid="'+sid+'"]');
-  if(sid===quizId){
-    quizDone++; quizOn=false;
-    if(tapped) tapped.classList.add('right');
-    el('quizQ').innerHTML='对：<b>'+quizName(quizId)+'</b>。点「下一题」继续。';
-    quizPaint();
-    return;
-  }
-  quizOn=false;
-  if(tapped) tapped.classList.add('wrong');
-  if(asked) asked.classList.add('right');
-  el('quizQ').innerHTML='你点的是「'+quizName(sid)+'」，正确位置为「'+quizName(quizId)+'」，已在图中标绿。';
-}
-
-init();
-</script>
-
-
-  <script type="module" src="assets/moments/moments.js"></script>
+<footer class="closing wrap"><div class="footer-inner">
+  <p>OperaLab.　发声解剖资料仅供学习，不能用于诊断。</p>
+  <nav aria-label="页脚导航"><a href="./">首页</a><a href="./#music-library">曲目资料</a><a href="privacy.html">隐私说明</a></nav>
+</div></footer>
+<script type="module" src="assets/moments/moments.js"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"42879f330b824eb4843baa5bd13ba002"}'></script>
 </body>
 </html>

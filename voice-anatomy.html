@@ -1,11 +1,23 @@
 <!doctype html>
-<html lang="zh-CN" data-type="software" data-radius="soft" data-motion><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#642d3d">
+<html lang="zh-CN" data-type="software" data-radius="soft" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#732038">
 <meta name="page-type" content="software">
-<meta name="site-kind" content="software"><meta name="description" content="交互式人体歌唱发声系统：点击鼻腔、舌头、软腭、咽部、喉头、肺部与横膈膜，探索器官结构、呼吸配合和发声机制。OperaLab."><link rel="canonical" href="https://operalirico.github.io/Opera-Lirico/voice-anatomy.html"><meta property="og:type" content="article"><meta property="og:locale" content="zh_CN"><meta property="og:site_name" content="OperaLab"><meta property="og:title" content="歌唱发声解剖｜OperaLab."><meta property="og:description" content="通过真实人体标本与三维解剖模型，认识呼吸、喉部和声道结构及其歌唱功能。"><meta property="og:url" content="https://operalirico.github.io/Opera-Lirico/voice-anatomy.html"><meta property="og:image" content="https://operalirico.github.io/Opera-Lirico/og-image.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="发声机制实验室｜OperaLab."><meta name="twitter:description" content="通过真实人体三维模型了解喉部结构、声带开合与发声机制。"><meta name="twitter:image" content="https://operalirico.github.io/Opera-Lirico/og-image.png"><title>发声机制实验室｜OperaLab.</title>
+<meta name="site-kind" content="software">
+<title>发声机制实验室｜OperaLab.</title>
+<meta name="description" content="对照格雷解剖图版，辨认鼻腔、软腭、舌、咽喉、气管与呼吸肌，了解歌唱时的气流路径。">
+<link rel="canonical" href="https://operalirico.github.io/Opera-Lirico/voice-anatomy.html">
+<meta property="og:site_name" content="OperaLab">
+<meta property="og:title" content="发声解剖图谱｜OperaLab">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/site-system.css?v=edition3">
-<link rel="stylesheet" href="assets/voice-study.css?v=1">
-<script src="edition.js?v=9" defer></script>
-</head><body class="anatomy-page">
+<link rel="stylesheet" href="assets/voice-study.css?v=2">
+<script src="edition.js?v=10" defer></script>
+<script src="assets/voice-study.js?v=2" defer></script>
+</head>
+<body>
 <header class="topbar nav">
   <a class="skip-link" href="#main-content">跳转至主要内容</a>
   <div class="mast">
@@ -25,271 +37,115 @@
 </header>
 <div id="feedNote" role="status" hidden></div>
 <div id="saveNotice" role="status" hidden></div>
-
 <main class="lab-wrap" id="main-content">
-  <div class="study-heading" data-enter>
-    <h1 id="anatomy-page-title">歌唱发声解剖</h1>
-    <nav class="lab-nav" aria-label="发声学习">
-      <a href="voice-anatomy.html" aria-current="page">解剖图谱</a>
-      <a href="larynx-mechanism.html">喉部机制</a>
-      <a href="voice-lab.html">结构索引</a>
-    </nav>
-  </div>
-  <section id="head-airway" aria-label="发声器官图谱">
-    <div class="body-system split">
-      <nav class="atlas-index" aria-label="选择发声器官">
-        <h2>声道</h2>
-        <button data-organ-select="nose" aria-pressed="false">鼻腔</button>
-        <button data-organ-select="palate" aria-pressed="false">硬腭与软腭</button>
-        <button data-organ-select="tongue" aria-pressed="false">舌体与舌肌</button>
-        <button data-organ-select="pharynx" aria-pressed="false">咽部</button>
-        <h2>声源</h2>
-        <button data-organ-select="larynx" aria-pressed="true">喉与声带</button>
-        <h2>呼吸</h2>
-        <button data-organ-select="trachea" aria-pressed="false">气管</button>
-        <button data-organ-select="lungs" aria-pressed="false">肺</button>
-        <button data-organ-select="diaphragm" aria-pressed="false">膈肌</button>
-        <button data-organ-select="ribs" aria-pressed="false">胸廓与肋间肌</button>
-        <button data-organ-select="abdomen" aria-pressed="false">腹壁肌群</button>
-      </nav>
-      <div class="atlas-mobile">
-        <button id="prevOrgan" aria-label="上一处结构">←</button>
-        <select id="organChooser" aria-label="选择发声器官"></select>
-        <button id="nextOrgan" aria-label="下一处结构">→</button>
-      </div>
-      <section class="atlas-view" aria-label="图版与模型">
-        <div class="plate-tools">
-          <div class="view-switch" role="group" aria-label="观察方式">
-            <button type="button" data-view="plate" aria-pressed="true">解剖图</button>
-            <button type="button" data-view="model" aria-pressed="false">三维模型</button>
-          </div>
-          <button type="button" class="expand" id="enlarge" aria-haspopup="dialog">
-            <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8V2h6m4 0h6v6m0 4v6h-6m-4 0H2v-6"/></svg>放大
-          </button>
-        </div>
-        <figure id="paper">
-          <div class="plate-field">
-            <div class="plate-art" id="art">
-              <img src="assets/anatomy/Gray994.png" width="600" height="861" alt="头颈部正中矢状切面，面向右侧" id="plateImage" fetchpriority="high">
-              <div id="landmarks"></div>
-            </div>
-          </div>
-          <figcaption class="plate-legend"><span id="plateLabel">头颈正中矢状切面</span>
-            <a id="plateCredit" href="https://commons.wikimedia.org/wiki/File:Gray994.png" target="_blank" rel="noopener noreferrer">Gray · Fig. 994 ↗</a>
-          </figcaption>
-        </figure>
-        <div id="model" hidden>
-          <div class="model-picker" role="group" aria-label="选择三维模型">
-            <button type="button" data-model="head">头颈</button>
-            <button type="button" data-model="pharynx">咽与口底</button>
-            <button type="button" data-model="larynx">喉</button>
-            <button type="button" data-model="respiratory">肺与气管</button>
-            <button type="button" data-model="diaphragm">膈肌</button>
-          </div>
-          <iframe id="anatomyModelFrame" title="可旋转的解剖模型" allow="fullscreen; xr-spatial-tracking" allowfullscreen referrerpolicy="no-referrer"></iframe>
-          <p id="modelCaption"></p>
-          <div id="modelCredit"></div>
-        </div>
-      </section>
-      <article class="organ-copy" aria-live="polite">
-        <h2 id="organTitle">喉与声带</h2>
-        <p id="organEnglish" lang="en">Larynx &amp; vocal folds</p>
-        <p id="organSummary">声带位于喉内，前端连着甲状软骨，后端连着杓状软骨的声带突。图中的声带在前庭襞下方。</p>
-        <h3>歌唱时的作用</h3>
-        <p id="organRole"></p>
-        <h3>读图提示</h3>
-        <p id="reading"></p>
-        <details class="notes"><summary>观察要点</summary><ul id="organObserve"></ul></details>
-        <div class="atlas-links">
-          <a id="organLink" href="larynx-mechanism.html">观察声带开合 →</a>
-          <a id="termLink" href="voice-lab.html?id=true_vocal_fold">查阅结构索引 →</a>
-        </div>
-      </article>
+<div class="study-heading" data-enter>
+  <div class="voice-hero"><h1 data-moment="word-highlight">发声解剖图谱</h1></div>
+  <nav class="lab-nav" aria-label="发声解剖">
+    <a href="voice-anatomy.html" aria-current="page">解剖图谱</a>
+    <a href="larynx-mechanism.html">喉部机制</a>
+    <a href="voice-lab.html">结构索引</a>
+  </nav>
+</div>
+<section id="head-airway" aria-label="发声器官图谱">
+  <div class="body-system split">
+    <div class="organ-picker">
+      <label for="organChooser">选择部位</label>
+      <select id="organChooser"><option value="nose">鼻腔</option><option value="palate">软腭</option><option value="tongue">舌体</option><option value="pharynx">咽部</option><option value="larynx" selected>喉部</option><option value="trachea">气管</option><option value="lungs">肺</option><option value="diaphragm">膈肌</option><option value="ribs">胸廓</option><option value="abdomen">腹壁</option></select>
+      <button type="button" id="prevOrgan" aria-label="上一处结构">←</button>
+      <button type="button" id="nextOrgan" aria-label="下一处结构">→</button>
     </div>
-  </section>
-  <dialog id="lightbox" aria-label="放大解剖图">
-    <div class="lightbar"><strong id="zoomTitle"></strong><button id="less" aria-label="缩小">−</button><button id="fit" aria-label="还原大小">100%</button><button id="more" aria-label="放大">＋</button><button id="shut" aria-label="关闭大图" autofocus>×</button></div>
-    <div class="magnified" tabindex="0" aria-label="可滚动查看图像细节"><div id="zoomCanvas"><img id="zoomImage" alt=""></div></div>
-  </dialog>
-  <section class="breathing" id="breath" aria-labelledby="breath-title">
-    <div><h2 id="breath-title" data-moment="word-highlight">从呼吸到歌唱</h2><p>同一组器官，在吸气和唱出乐句时如何配合？</p>
-    <div class="breath-steps" role="group" aria-label="对照呼吸状态">
-      <button data-breath="rest" aria-pressed="false">静息</button>
+    <figure class="folio" id="paper">
+      <div class="plate-bar"><span id="plateLabel">头颈部正中矢状面</span>
+        <button type="button" class="expand" id="enlarge" aria-haspopup="dialog"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8V2h6m4 0h6v6M2 12v6h6m10-6v6h-6"/></svg>放大</button>
+      </div>
+      <div class="stage">
+        <div id="art" style="--ratio:0.69686">
+          <img id="plateImage" src="assets/anatomy/Gray994.png" width="600" height="861" alt="头颈部正中矢状面" fetchpriority="high">
+          <div id="landmarks">
+            <button type="button" data-organ-select="nose" data-pin="nose" hidden>鼻腔</button>
+            <button type="button" data-organ-select="palate" data-pin="palate" hidden>软腭</button>
+            <button type="button" data-organ-select="tongue" data-pin="tongue" hidden>舌体</button>
+            <button type="button" data-organ-select="pharynx" data-pin="pharynx" hidden>咽部</button>
+            <button type="button" data-organ-select="larynx" data-pin="larynx" hidden>喉部</button>
+            <button type="button" data-organ-select="trachea" data-pin="trachea" hidden>气管</button>
+            <button type="button" data-organ-select="lungs" data-pin="lungs" hidden>肺</button>
+            <button type="button" data-organ-select="diaphragm" data-pin="diaphragm" hidden>膈肌</button>
+            <button type="button" data-organ-select="ribs" data-pin="ribs" hidden>胸廓</button>
+            <button type="button" data-organ-select="abdomen" data-pin="abdomen" hidden>腹壁</button>
+          </div>
+        </div>
+      </div>
+      <figcaption><a id="plateCredit" href="https://commons.wikimedia.org/wiki/File:Gray994.png" target="_blank" rel="noopener noreferrer">Gray · Fig. 994 ↗</a>
+        <button type="button" id="labels" aria-pressed="true">隐藏标注</button></figcaption>
+    </figure>
+    <article class="entry" aria-live="polite">
+      <h2 id="organTitle">喉与声带</h2>
+      <p class="latin" id="organEnglish" lang="en">Larynx and vocal folds</p>
+      <p class="lead" id="organSummary">声带前端附着在甲状软骨内侧，后端连到杓状软骨的声带突。两侧声带之间的开口叫声门裂。</p>
+      <h3>读图</h3><p id="reading">从气管沿喉腔向上找。下方的皱襞是真声带，上方是前庭襞，两者之间的凹陷是喉室。</p>
+      <h3>歌唱中的作用</h3><p id="organRole">发元音时，声带在气流与组织弹性的共同作用下振动。咽腔和口腔的形状会进一步改变声音的频谱。</p>
+      <div class="hero-actions"><a id="organLink" href="larynx-mechanism.html">看喉部机制 →</a><a id="termLink" href="voice-lab.html?id=true_vocal_fold">查阅词条 →</a></div>
+    </article>
+  </div>
+</section>
+<section class="reading-section" id="breath" aria-labelledby="breath-title">
+  <div><h2 id="breath-title">呼吸与发声</h2>
+    <div class="choices" role="group" aria-label="对照呼吸状态">
       <button data-breath="inhale" aria-pressed="true">吸气</button>
-      <button data-breath="exhale" aria-pressed="false">呼气</button>
-      <button data-breath="phonate" aria-pressed="false">歌唱</button>
-    </div></div>
-    <div id="breathReadout" aria-live="polite"><dl><div><dt>膈肌</dt><dd id="diaphragm"></dd></div><div><dt>胸廓</dt><dd id="ribcage"></dd></div><div><dt>气流</dt><dd id="air"></dd></div></dl><p id="breathNote"></p></div>
-  </section>
-  <details id="anatomy-sources" class="reading-list">
-    <summary id="anatomy-sources-title">插图、三维模型与医学参考</summary>
-    <p>解剖图选自 Henry Gray 的《人体解剖学》。图版沿用原书标注，中文定位点标明相关区域。点按图下方的图号可查看 Wikimedia Commons 上的公有领域原图。</p>
-    <ul><li><a href="https://www.ncbi.nlm.nih.gov/books/NBK538202/" target="_blank" rel="noopener">NCBI Bookshelf · Anatomy of the Larynx</a>：喉软骨、喉腔分区、声带与前庭襞。</li>
-    <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK545265/" target="_blank" rel="noopener">NCBI Bookshelf · Laryngeal Muscles</a>：喉内肌及声带内收、外展与张力调节。</li>
-    <li><a href="https://med.umn.edu/ent/patient-care/lions-voice-clinic/about-the-voice/how-it-works/anatomy" target="_blank" rel="noopener">University of Minnesota · Lions Voice Clinic: Anatomy</a>：喉软骨、喉内肌、声带组织分层及发声相关说明。</li>
-    <li><a href="https://www.dundee.ac.uk/tilt/medical-illustration/parapharyngeal-space" target="_blank" rel="noopener">University of Dundee · Pharynx and Floor of Mouth teaching models</a>：咽部与口底肌肉的医学教学模型项目。</li>
-    <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK553185/" target="_blank" rel="noopener">NCBI Bookshelf · Larynx Cartilage</a>：喉软骨骨架及杓状软骨结构。</li>
-</ul>
-    <p>各三维模型的作者与原始链接随模型显示。切换至三维模式时会连接 Sketchfab。这里的图示供解剖学习使用，不能用于诊断。</p>
-  </details>
+      <button data-breath="exhale" aria-pressed="false">安静呼气</button>
+      <button data-breath="phonate" aria-pressed="false">持续发声</button>
+    </div>
+  </div>
+  <dl id="breathReadout" aria-live="polite" class="facts">
+    <div><dt>膈肌</dt><dd id="diaphragm"></dd></div>
+    <div><dt>胸廓</dt><dd id="ribcage"></dd></div>
+    <div><dt>气流</dt><dd id="air"></dd></div>
+  </dl>
+</section>
+<details id="modelStudy" class="drawer">
+  <summary>三维解剖模型<span>Sketchfab</span></summary>
+  <div class="model-desk">
+    <div>
+      <div class="choices" role="group" aria-label="选择三维模型">
+        <button type="button" data-model="head">头颈</button>
+        <button type="button" data-model="pharynx">咽与口底</button>
+        <button type="button" data-model="larynx">喉软骨</button>
+        <button type="button" data-model="respiratory">呼吸系统</button>
+        <button type="button" data-model="diaphragm">膈肌</button>
+      </div>
+      <p id="modelCaption" aria-live="polite"></p>
+      <p id="modelCredit"></p>
+      <button type="button" class="load-model" id="loadModel">载入三维模型</button>
+      <a id="openModel" target="_blank" rel="noopener noreferrer">在原站查看 ↗</a>
+      <p class="fine">载入时将连接 Sketchfab。模型用于观察空间关系，不演示发声运动。</p>
+    </div>
+    <iframe id="anatomyModelFrame" hidden title="三维解剖模型" allowfullscreen referrerpolicy="no-referrer"></iframe>
+  </div>
+</details>
+<details id="anatomy-sources" class="drawer">
+  <summary id="anatomy-sources-title">图版与参考文献</summary>
+  <p>图版选自 Henry Gray《人体解剖学》1918 年版。点击图号可查看 Wikimedia Commons 的公版原图。中文标注指示结构所在区域，原书的英文标注可放大阅读。</p>
+  <ul class="sources">
+    <li><a href="https://med.umn.edu/ent/patient-care/lions-voice-clinic/about-the-voice/how-it-works/anatomy">University of Minnesota · Lions Voice Clinic · Anatomy ↗</a></li>
+    <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK545265/">NCBI Bookshelf · Laryngeal Muscles ↗</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5412481/">Zhang · Mechanics of human voice production and control ↗</a></li>
+    <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK538321/">NCBI Bookshelf · Thoracic Muscles ↗</a></li>
+    <li><a href="https://www.dundee.ac.uk/tilt/medical-illustration/parapharyngeal-space">University of Dundee · Pharynx and Floor of Mouth ↗</a></li>
+  </ul>
+</details>
 </main>
-<script>
-(()=>{
- 'use strict';
- const data={
-  nose:{en:'Nasal cavity',summary:'鼻腔由鼻中隔分隔为左右两腔，外侧壁有上、中、下鼻甲及相应鼻道，表面覆盖呼吸黏膜。后方经后鼻孔通向鼻咽。',role:'鼻腔是否与口腔声道耦合，主要取决于腭咽口的开放程度。鼻音或特定发声状态下鼻腔参与声学耦合。主观的面部振动感不等于大量气流必须从鼻孔排出。',observe:['鼻甲、鼻道、鼻中隔与后鼻孔的关系','鼻腔黏膜与鼻甲的空间结构','软腭改变口鼻通道时的影响']},
-  palate:{en:'Hard and soft palate',summary:'硬腭是骨性前部，软腭是其后方的肌性延续。悬雍垂（小舌）位于软腭后缘。软腭运动由腭帆提肌、腭帆张肌、腭舌肌、腭咽肌及悬雍垂肌等协同完成。',role:'口腔元音通常伴随腭咽闭合或显著缩小。鼻音需要开放腭咽通道。悬雍垂随软腭整体运动，不是独立控制鼻腔的阀门。',observe:['软腭肌群与腭咽闭合','口腔和鼻咽通道的变化','鼻音与口腔元音的差异']},
-  tongue:{en:'Tongue',summary:'舌是由内在肌（上、下纵肌，横肌，垂直肌）和外在肌（颏舌肌、舌骨舌肌、茎突舌肌、腭舌肌）构成的肌性器官，可改变舌尖、舌背与舌根的形状和位置。',role:'舌体高度、前后位置及形状与下颌、唇形共同决定元音声道构形。不能把舌头理解成整体上下平移的单一结构。舌根过度紧张也会改变咽腔形态。',observe:['舌内在肌与外在肌的作用差异','高元音与低元音的舌位差异','舌根紧张对咽腔形态的影响']},
-  pharynx:{en:'Pharynx',summary:'咽是位于鼻腔、口腔及喉腔后方的肌性管道，分为鼻咽、口咽和喉咽。其后方邻近颈椎，前方分别与鼻腔、口腔及喉入口相通。',role:'咽腔由咽缩肌群及茎突咽肌、腭咽肌等协同改变形态。歌唱中的咽部不是固定的空腔，也不应被描述成必须持续撑开的管子。',observe:['鼻咽、口咽、喉咽的分区','咽壁肌肉与软组织','吞咽和发声时的不同协调']},
-  larynx:{en:'Larynx & vocal folds',summary:'喉位于喉咽前方、气管上方，由甲状软骨、环状软骨、会厌及成对杓状、角状、楔状软骨等构成。真正声带位于声门区，前连甲状软骨、后连杓状软骨的声带突。',role:'环杓关节与喉内肌调节声带内收/外展及张力。气流、声门下压力、组织黏弹性与声道声学负载共同影响发声。后环杓肌是声带外展的主要肌肉。',observe:['真声带与上方前庭襞的区别','杓状软骨运动','声门下气流与声源振动']},
-  trachea:{en:'Trachea',summary:'气管从环状软骨下缘延续至隆嵴并分为左右主支气管。气管壁由透明软骨构成的C形软骨环支撑，后壁由膜性壁及气管肌连接。',role:'吸气时空气经气管进入支气管和肺部。歌唱呼气时，气流沿相反方向经过气管并到达声门。',observe:['气管软骨环','左右主支气管分叉','呼吸气流的方向']},
-  lungs:{en:'Lungs',summary:'肺由肺叶、支气管树、肺泡及包绕肺的脏层胸膜构成。肺实质本身没有主动扩张的骨骼肌。吸气时胸腔容积增加，胸膜耦合使肺随之扩张。',role:'肺与胸廓的弹性回缩提供呼气驱动力。歌唱时呼气流量与声门下压力需随乐句、音高和强度调节。',observe:['吸气时肺容积增加','胸廓与肺的耦合关系','呼气时肺组织弹性回缩']},
-  diaphragm:{en:'Diaphragm',summary:'膈肌是胸腔与腹腔之间的穹隆状骨骼肌，由周边肌性部分与中央腱组成。收缩时穹隆下降并趋于变平，增加胸腔容积，是吸气的主要动力之一。',role:'吸气时膈肌主动收缩下降。安静呼气时膈肌通常放松，肺与胸廓弹性回缩使其回升。歌唱呼气可由呼气肌群参与调节，不宜简化成把膈肌主动向上推。',observe:['吸气时横膈膜下降、变平','呼气时逐渐恢复穹隆形态','腹壁与肋廓如何配合控制气流']},
-  ribs:{en:'Rib cage & Intercostal muscles',summary:'胸廓由胸椎、肋骨、肋软骨与胸骨构成。肋间肌群参与肋骨运动。吸气时胸廓可增加前后径与横径，具体运动取决于呼吸深度和肌群协同。',role:'歌唱呼吸需要保持胸廓弹性和适当的扩张管理，让呼气过程保持可调节性。',observe:['肋骨外展与回落','胸廓前后径和横径变化','肋间肌参与呼吸的方式']},
-  abdomen:{en:'Abdominal wall muscles',summary:'腹壁肌群包括腹直肌、腹外斜肌、腹内斜肌和腹横肌，参与躯干稳定及腹内压调节。在用力或受控呼气时可参与呼气肌活动。',role:'歌唱时腹壁肌群可参与精细调节呼气压力，但不应将其理解为持续强力收腹或僵硬挤压。',observe:['腹壁与横膈膜的协调','呼气时腹壁肌群逐步参与','不同乐句长度下的调节差异']}
- };
-
- const modelSources={
-  head:{src:'https://sketchfab.com/models/5c477a85bdf34ec6b66b20c02862360f/embed?autostart=0&ui_controls=1&ui_infos=1&ui_inspector=0',caption:'真实人体正中矢状面塑化标本。可旋转、缩放，观察鼻腔、口腔、舌、咽、喉与颈椎之间的空间关系。',credit:'模型：UBC Medicine · Educational Media',url:'https://sketchfab.com/3d-models/midsagittal-section-of-human-head-5c477a85bdf34ec6b66b20c02862360f'},
-  respiratory:{src:'https://sketchfab.com/models/a7ac43a140644662a9b896b8a8a10f57/embed?autostart=0&ui_controls=1&ui_infos=1&ui_inspector=0',caption:'呼吸系统三维模型，可旋转观察左右肺、气管及支气管树的整体关系。模型用于结构识别，不应把静态网格理解为真实呼吸时的肺组织形变。',credit:'模型：Vikrama Raghuraman · CC BY',url:'https://sketchfab.com/3d-models/respiratory-system-a7ac43a140644662a9b896b8a8a10f57'},
-  diaphragm:{src:'https://sketchfab.com/models/b62b76467c6948fbb735c78c0c428d65/embed?autostart=0&ui_controls=1&ui_infos=1&ui_inspector=0',caption:'横膈膜独立三维模型。可观察其穹隆形态与肌性结构；模型本身不演示吸气时双侧膈肌收缩、中央腱下降及胸腔容积变化。',credit:'模型：Devden · CC BY',url:'https://sketchfab.com/3d-models/human-diaphragm-b62b76467c6948fbb735c78c0c428d65'},
-  pharynx:{src:'https://sketchfab.com/models/b262c70bf9bd49c2a5428581b754f24b/embed?autostart=0&ui_controls=1&ui_infos=1&ui_inspector=0',caption:'University of Dundee 为 ENT 医学教学制作的咽部与口底三维模型。可旋转并查看带标注的咽部、口底及其周围结构；它是医学艺术教学模型，不是人体标本扫描。',credit:'模型：Eve Laws · University of Dundee School of Medicine / CAHID · ENT teaching model',url:'https://sketchfab.com/3d-models/pharynx-and-floor-of-mouth-b262c70bf9bd49c2a5428581b754f24b'},
-  larynx:{src:'https://sketchfab.com/models/a00bc73a303c46248db6a13a88b23404/embed?autostart=0&ui_controls=1&ui_infos=1&ui_inspector=0',caption:'喉部软骨三维模型，适合观察甲状软骨、环状软骨、杓状软骨及会厌之间的相互位置。该模型来源于 BodyParts3D 衍生作品。',credit:'模型：University of Dundee School of Medicine · BodyParts3D',url:'https://sketchfab.com/3d-models/anatomy-of-the-larynx-a00bc73a303c46248db6a13a88b23404'}
- };
-
- const el=id=>document.getElementById(id);
- const all=selector=>Array.from(document.querySelectorAll(selector));
- const headings={nose:'鼻腔',palate:'硬腭与软腭',tongue:'舌体与舌肌',pharynx:'咽部',larynx:'喉与声带',trachea:'气管',lungs:'肺',diaphragm:'膈肌',ribs:'胸廓与肋间肌',abdomen:'腹壁肌群'};
- const plates={
-  994:[600,861,'头颈正中矢状切面'],
-  970:[550,527,'心肺前面观'],
-  391:[600,530,'膈肌下面观'],
-  965:[400,500,'胸廓与肺的体表投影'],
-  392:[519,650,'腹外斜肌侧面观']
- };
- // Plate, landmark on original (percent), related model, index entry, reading cue.
- const pins={
-  nose:[994,62,24,'head','nasal_cavity','面向右侧。硬腭上方是鼻腔，沿着鼻道向左，可以看到它与鼻咽相通。'],
-  palate:[994,45,39,'head','soft_palate','从上门齿后方沿着口腔顶部往后看。硬腭后方下垂的部分是软腭。'],
-  tongue:[994,59,50,'pharynx','tongue_body','舌背在口腔下方隆起。沿舌面向后下方看，舌根与咽腔相邻。'],
-  pharynx:[994,40,55,'pharynx','pharynx','找到左侧的颈椎和右侧的舌根，两者之间的通道是口咽。'],
-  larynx:[994,51,76,'larynx','true_vocal_fold','从气管向上找两道突入喉腔的皱襞。下方是真声带，上方是前庭襞，也称假声带。'],
-  trachea:[994,46,90,'respiratory','trachea','图下方带有一列软骨环的是气管。它的后方，也就是图中左侧，是食管。'],
-  lungs:[970,18,59,'respiratory','lungs','图左是人体的右肺。两肺之间可见心脏与大血管，气管从上方进入胸腔。'],
-  diaphragm:[391,78,43,'diaphragm','diaphragm','这张图从腹腔朝上看。红色肌纤维从周边向较浅的中央腱汇聚。'],
-  ribs:[965,79,46,'respiratory','external_intercostal','先找到两根相邻肋骨，再看肋间隙。图中的着色显示肺与胸膜在胸壁上的投影。'],
-  abdomen:[392,55,50,'diaphragm','abdominal_muscles','从肋骨外侧向前下方追踪腹外斜肌的纤维，注意它们与腹直肌的方向差异。']
- };
- const btns=all('[data-organ-select]'),keys=btns.map(b=>b.dataset.organSelect);
- const picker=el('organChooser');
- for(const [i,b] of btns.entries()){
-   const id=keys[i];
-   picker.add(new Option(headings[id],id));
-   b.addEventListener('click',()=>select(id));
- }
- let selected='',view='plate',modelKey='',zoom=1;
- const press=(selector,key,value)=>all(selector).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset[key]===value)));
- function showModel(key){
-   const src=modelSources[key];
-   if(!src)return;
-   press('[data-model]','model',key);
-   if(key===modelKey)return;
-   modelKey=key;
-   el('anatomyModelFrame').title=src.caption.split('。')[0];
-   el('anatomyModelFrame').src=src.src;
-   el('modelCaption').textContent=src.caption;
-   const a=document.createElement('a');
-   a.textContent='单独打开模型 ↗';a.href=src.url;a.target='_blank';a.rel='noopener noreferrer';
-   el('modelCredit').replaceChildren(document.createTextNode(src.credit+'  '),a);
- }
- function changeView(next){
-   view=next;
-   press('[data-view]','view',next);
-   el('paper').hidden=el('enlarge').hidden=view==='model';
-   el('model').hidden=view==='plate';
-   if(view==='model')showModel(pins[selected][3]);
-   else if(modelKey){el('anatomyModelFrame').removeAttribute('src');modelKey='';}
- }
- function select(id,remember=true){
-   if(!keys.includes(id))return;
-   const [fig,x,y,key,entry,hint]=pins[id],d=data[id],[w,h,label]=plates[fig];
-   const samePlate=selected&&pins[selected][0]===fig;
-   selected=id;picker.value=id;
-   press('[data-organ-select]','organSelect',id);
-   if(!samePlate){
-     const img=el('plateImage');
-     img.src = 'assets/anatomy/Gray'+fig+'.png';img.alt=label;img.width=w;img.height=h;
-     el('art').style.setProperty('--ratio',w/h);
-     el('plateLabel').textContent=label;
-     el('plateCredit').href='https://commons.wikimedia.org/wiki/File:Gray'+fig+'.png';
-     el('plateCredit').textContent='Gray · Fig. '+fig+' ↗';
-     el('landmarks').replaceChildren();
-     for(const [code,[plate,left,top]] of Object.entries(pins)){
-       if(plate!==fig)continue;
-       const dot=document.createElement('button');
-       dot.className='pin';dot.dataset.pin=code;dot.title=headings[code];dot.type='button';
-       dot.style.left=left+'%';dot.style.top=top+'%';
-       dot.setAttribute('aria-label','定位'+headings[code]);
-       dot.addEventListener('click',()=>select(code));
-       el('landmarks').append(dot);
-     }
-   }
-   press('[data-pin]','pin',id);
-   if(view==='model')showModel(key);
-   el('organTitle').textContent=headings[id];
-   el('organEnglish').textContent=d.en;
-   el('organSummary').textContent=d.summary;
-   el('organRole').textContent=d.role;
-   el('reading').textContent=hint;
-   el('organObserve').replaceChildren(...d.observe.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
-   el('termLink').href='voice-lab.html?id='+entry;
-   const link=el('organLink');
-   if(id==='larynx'){link.href='larynx-mechanism.html';link.textContent='观察声带开合 →';}
-   else if(fig!==994||id==='trachea'){link.href='#breath';link.textContent='对照呼吸状态 ↓';}
-   else {link.href='voice-lab.html?id='+entry+'#workspace';link.textContent='在发声通路中定位 →';}
-   if(remember){const url=new URL(location.href);url.searchParams.set('organ',id);url.hash='';history.replaceState(null,'',url);}
- }
- picker.onchange=()=>select(picker.value);
- el('prevOrgan').onclick=()=>select(keys[(keys.indexOf(selected)+keys.length-1)%keys.length]);
- el('nextOrgan').onclick=()=>select(keys[(keys.indexOf(selected)+1)%keys.length]);
- all('[data-view]').forEach(b=>b.onclick=()=>changeView(b.dataset.view));
- all('[data-model]').forEach(b=>b.onclick=()=>showModel(b.dataset.model));
- const param=new URLSearchParams(location.search).get('organ');
- select(keys.includes(param)?param:'larynx',false);
- const box=el('lightbox'),canvas=el('zoomCanvas');
- function resize(k){
-   zoom=Math.min(4,Math.max(1,k));
-   const [fig,x,y]=pins[selected],[w,h]=plates[fig],area=canvas.parentElement;
-   const width=Math.min(area.clientWidth,area.clientHeight*w/h)*zoom;
-   canvas.style.width=width+'px';canvas.style.height=width*h/w+'px';
-   el('fit').textContent=Math.round(zoom*100)+'%';
-   el('more').disabled=zoom===4;el('less').disabled=zoom===1;
-   area.scrollLeft=width*x/100-area.clientWidth/2;
-   area.scrollTop=width*h/w*y/100-area.clientHeight/2;
- }
- el('enlarge').onclick=()=>{
-   el('zoomTitle').textContent=headings[selected];
-   el('zoomImage').src=el('plateImage').src;el('zoomImage').alt=el('plateImage').alt;
-   box.showModal();resize(1.5);
- };
- el('more').onclick=()=>resize(zoom+.5);el('less').onclick=()=>resize(zoom-.5);
- el('fit').onclick=()=>resize(1);el('shut').onclick=()=>box.close();
- window.addEventListener('resize',()=>{if(box.open)resize(zoom);});
- const states={
-  rest:['保持穹隆形态','处于自然位置','在平静呼气末，气流短暂停止','静息呼气结束时，肺内仍保留一定量的气体。'],
-  inhale:['收缩，穹隆向下移动','肋骨向上、向外运动','空气经声门、气管进入肺','吸气让胸腔容积增加。安静吸气时，声带外展，声门打开。'],
-  exhale:['逐渐放松并回升','随弹性回缩而回落','空气由肺经气管、声门流出','安静呼气主要依靠弹性回缩。和下一个状态对照，留意气流调节的不同。'],
-  phonate:['随乐句进程逐渐回升','吸气肌与呼气肌协调调节','呼气气流经过靠拢并振动的声带','持续唱一个元音时，呼吸系统与声门共同调节气流和压力，协调方式随音高、响度和乐句长度而变。']
- };
- function breath(key){
-   press('[data-breath]','breath',key);
-   ['diaphragm','ribcage','air','breathNote'].forEach((id,i)=>el(id).textContent=states[key][i]);
- }
- all('[data-breath]').forEach(b=>b.onclick=()=>breath(b.dataset.breath));
- breath('inhale');
-})();
-</script>
+<dialog id="lightbox" aria-labelledby="zoomTitle">
+  <div class="lightbar"><strong id="zoomTitle"></strong>
+    <button id="less" aria-label="缩小">−</button><button id="fit" aria-label="还原大小">100%</button>
+    <button id="more" aria-label="放大">＋</button><button id="closeImage" autofocus>关闭</button>
+  </div>
+  <div class="magnified" tabindex="0" role="region" aria-label="滚动查看原图"><img id="zoomImage" alt=""></div>
+</dialog>
+<footer class="closing wrap"><div class="footer-inner">
+  <p>OperaLab.　发声解剖资料仅供学习，不能用于诊断。</p>
+  <nav aria-label="页脚导航"><a href="./">首页</a><a href="./#music-library">曲目资料</a><a href="privacy.html">隐私说明</a></nav>
+</div></footer>
 <script type="module" src="assets/moments/moments.js"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"42879f330b824eb4843baa5bd13ba002"}'></script>
-<footer class="closing wrap"><div class="footer-inner"><div class="footer-brand"><strong>OperaLab.</strong><p>歌唱发声解剖</p></div><nav aria-label="页脚导航"><a href="./">首页</a><a href="masterclasses.html">大师班</a><a href="voice-lab.html">结构索引</a><a href="larynx-mechanism.html">喉部机制</a><a href="privacy.html">隐私说明</a></nav><span class="footer-note">解剖与生理学习资料 · 不构成医疗建议</span></div></footer>
-</body></html>
+</body>
+</html>

@@ -3,29 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#642d3d">
+<meta name="theme-color" content="#732038">
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
-<meta name="description" content="基于真实医学解剖模型，交互学习杓状软骨、声带与喉内肌的发声机制。">
-<link rel="canonical" href="https://operalirico.github.io/Opera-Lirico/larynx-mechanism.html">
-<meta property="og:type" content="article">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:site_name" content="OperaLab">
-<meta property="og:title" content="喉部发声机制实验室｜OperaLab.">
-<meta property="og:description" content="对照喉部图版和三维模型，了解喉内肌的作用。">
-<meta property="og:url" content="https://operalirico.github.io/Opera-Lirico/larynx-mechanism.html">
-<meta property="og:image" content="https://operalirico.github.io/Opera-Lirico/og-image.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="喉部发声机制实验室｜OperaLab.">
-<meta name="twitter:description" content="对照喉部图版和三维模型，了解喉内肌的作用。">
-<meta name="twitter:image" content="https://operalirico.github.io/Opera-Lirico/og-image.png">
-
 <title>喉部发声机制实验室｜OperaLab.</title>
+<meta name="description" content="从后面观和侧面观辨认五组喉内肌，理解声带的外展、内收、长度调节与振动。">
+<link rel="canonical" href="https://operalirico.github.io/Opera-Lirico/larynx-mechanism.html">
+<meta property="og:site_name" content="OperaLab">
+<meta property="og:title" content="喉部发声机制｜OperaLab">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/site-system.css?v=edition3">
-<link rel="stylesheet" href="assets/voice-study.css?v=1">
-<script src="edition.js?v=9" defer></script>
+<link rel="stylesheet" href="assets/voice-study.css?v=2">
+<script src="edition.js?v=10" defer></script>
+<script src="assets/voice-study.js?v=2" defer></script>
 </head>
-<body class="mechanism-page">
+<body>
 <header class="topbar nav">
   <a class="skip-link" href="#main-content">跳转至主要内容</a>
   <div class="mast">
@@ -45,235 +37,116 @@
 </header>
 <div id="feedNote" role="status" hidden></div>
 <div id="saveNotice" role="status" hidden></div>
-
 <main class="mechanism" id="main-content">
-  <div class="study-heading" data-enter><h1>喉部发声机制</h1>
-    <nav class="lab-nav" aria-label="发声学习">
-      <a href="voice-anatomy.html">解剖图谱</a>
-      <a href="larynx-mechanism.html" aria-current="page">喉部机制</a>
-      <a href="voice-lab.html">结构索引</a>
-    </nav>
+<div class="study-heading" data-enter>
+  <div class="voice-hero"><h1 data-moment="word-highlight">喉部发声机制</h1></div>
+  <nav class="lab-nav" aria-label="发声解剖">
+    <a href="voice-anatomy.html">解剖图谱</a>
+    <a href="larynx-mechanism.html" aria-current="page">喉部机制</a>
+    <a href="voice-lab.html">结构索引</a>
+  </nav>
+</div>
+<section id="actions" class="split" aria-label="喉内肌机制">
+  <div class="modes" role="group" aria-label="选择声带动作与肌肉">
+    <button data-mode="pca" aria-pressed="true">外展<small>PCA</small></button>
+    <button data-mode="lca" aria-pressed="false">内收<small>LCA</small></button>
+    <button data-mode="ia" aria-pressed="false">后部合拢<small>IA</small></button>
+    <button data-mode="ta" aria-pressed="false">缩短<small>TA</small></button>
+    <button data-mode="ct" aria-pressed="false">伸长<small>CT</small></button>
   </div>
-<section id="actions" aria-label="喉内肌机制">
-    <div class="modes" role="group" aria-label="选择喉部肌肉机制">
-      <button class="mode" type="button" data-mode="pca" aria-pressed="true"><strong>声带外展 · PCA</strong><span>后环杓肌 · 打开声门</span></button>
-      <button class="mode" type="button" data-mode="lca" aria-pressed="false"><strong>声带内收 · LCA</strong><span>外侧环杓肌 · 使声带靠拢</span></button>
-      <button class="mode" type="button" data-mode="ia" aria-pressed="false"><strong>后部闭合 · IA</strong><span>杓间肌 · 使杓状软骨彼此靠近</span></button>
-      <button class="mode" type="button" data-mode="ta" aria-pressed="false"><strong>声带体调节 · TA</strong><span>甲杓肌 · 改变声带体的形态与力学性质</span></button>
-      <button class="mode" type="button" data-mode="ct" aria-pressed="false"><strong>声带伸长 · CT</strong><span>环甲肌 · 使声带伸长并增加张力</span></button>
-    </div>
-
-  <div class="action-study">
-    <figure>
-      <img id="mechanismVisual" src="assets/anatomy/glottis-pca.jpg" width="1200" height="800" alt="声门外展状态示意图">
-      <figcaption class="plate-legend"><span id="viewTitle">声门外展示意 · PCA</span><span>教学示意图</span></figcaption>
+    <figure class="folio" id="paper">
+      <div class="plate-bar"><span id="plateLabel">喉内肌 · 后面观</span>
+        <button type="button" class="expand" id="enlarge" aria-haspopup="dialog"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8V2h6m4 0h6v6M2 12v6h6m10-6v6h-6"/></svg>放大</button>
+      </div>
+      <div class="stage">
+        <div id="art" style="--ratio:0.72600">
+          <img id="plateImage" src="assets/anatomy/Gray958.png" width="363" height="500" alt="喉内肌 · 后面观" fetchpriority="high">
+          <div id="landmarks"><span id="target" hidden></span></div>
+        </div>
+      </div>
+      <figcaption><a id="plateCredit" href="https://commons.wikimedia.org/wiki/File:Gray958.png" target="_blank" rel="noopener noreferrer">Gray · Fig. 958 ↗</a>
+        <button type="button" id="labels" aria-pressed="true">隐藏标注</button></figcaption>
     </figure>
-    <div>    <div class="readout" aria-live="polite" aria-atomic="true"><h3 id="modeTitle">后环杓肌 · 声带外展</h3><p id="modeDescription">后环杓肌是喉内肌中负责声带外展的唯一肌肉。它作用于杓状软骨的肌突，使杓状软骨在环杓关节上发生旋转，从而使声带突向外侧移动、声门开放。</p><ul id="modePoints"><li>观察杓状软骨及其肌突、声带突。</li><li>注意这是杓状软骨在环杓关节上的运动，不是整片声带向外平移。</li><li>主要生理作用：吸气时开放声门。</li></ul></div>
-
-      <div class="hero-actions"><a href="#modelStudy">观察三维模型 ↓</a><a href="#larynxQuizTitle">复习小测 ↓</a></div>
-    </div>
-  </div>
+  <article class="entry" aria-live="polite">
+    <h2 id="modeTitle">环杓后肌</h2>
+    <p class="latin" id="muscleName" lang="en">Posterior cricoarytenoid</p>
+    <p id="action" class="lead">吸气时，两侧声带向外分开，声门裂变宽。环杓后肌是唯一能使声带外展的喉内肌。</p>
+    <h3>读图</h3>
+    <p id="mechanismObservationText">从气管向上看，环状软骨后面有左右两片扇形肌肉。肌纤维向外上方汇聚，止于杓状软骨的肌突。</p>
+    <h3>作用机制</h3><p id="movement">肌肉收缩时牵动肌突，使杓状软骨旋转。与声带相连的声带突向外移，左右声带随之分开。</p>
+    <div class="hero-actions"><a id="muscleLink" href="voice-lab.html?id=posterior_cricoarytenoid_muscle">查阅环杓后肌 →</a>
+      <a href="#glottis">从上方看声门 ↓</a></div>
+  </article>
 </section>
-<details id="modelStudy" class="reading-list">
-  <summary>三维解剖模型</summary>
-    <div class="mech-observation" aria-live="polite" aria-atomic="true">
-      <strong>在真实模型中定位</strong>
-      <p id="mechanismObservationText">先观察后方左右杓状软骨、声带突与肌突，再沿声带突向前追踪声带韧带。若要辨认肌肉附着，请切换到 Dundee 肌肉与韧带模型。机制切换只更新观察重点，不改变真实模型。</p>
+<section class="reading-section comparison" id="glottis" aria-labelledby="glottisTitle">
+  <div>
+    <h2 id="glottisTitle">从上方看声门</h2>
+    <div class="choices" role="group" aria-label="对照声门与深层结构">
+      <button data-view="956" aria-pressed="true">声带与声门裂</button>
+      <button data-view="960" aria-pressed="false">肌肉与软骨</button>
     </div>
-<div class="viewer">
-    <div class="model-switcher" role="group" aria-label="切换喉部真实解剖模型">
-      <button type="button" data-larynx-model="specimen" aria-pressed="true">真实人体标本 · UBC</button>
-      <button type="button" data-larynx-model="muscles" aria-pressed="false">肌肉与韧带 · Dundee</button>
-    </div>
-    <p id="larynxModelCaption" class="model-description" aria-live="polite">UBC Medicine 的人体喉部解剖标本数字模型，包含喉、咽、下颌、气管与食管。</p><div class="viewer-frame"><iframe id="larynxModelFrame" tabindex="0" title="UBC Medicine 人体喉部真实解剖标本三维模型" data-src="https://sketchfab.com/models/9cb56f0a20654072810a12959b812632/embed?autostart=0&amp;ui_controls=1&amp;ui_infos=1&amp;ui_inspector=0" loading="lazy" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe></div>
-
+    <p id="viewNote" aria-live="polite">图上方是会厌。沿 Vocal fold 引线找到真声带，两条声带之间的深色开口是声门裂。再向外看，Ventricular fold 指向前庭襞。</p>
+    <a href="voice-lab.html?id=glottis">查阅声门 →</a>
   </div>
-  <a id="openModel" href="https://sketchfab.com/3d-models/human-larynx-9cb56f0a20654072810a12959b812632" target="_blank" rel="noopener noreferrer">在 Sketchfab 打开 ↗</a>
-</details>
-<section class="muscle-desk" aria-label="喉部结构对照">
-  <figure><img src="assets/anatomy/Gray960.png" width="489" height="600" alt="喉内肌上面观，声门裂位于正中" loading="lazy">
-    <figcaption class="plate-legend"><span>喉内肌上面观</span><a href="https://commons.wikimedia.org/wiki/File:Gray960.png" target="_blank" rel="noopener noreferrer">Gray · Fig. 960 ↗</a></figcaption>
+  <figure>
+    <img id="upperView" width="450" height="354" src="assets/anatomy/Gray956.png" loading="lazy" alt="喉口上面观，会厌位于图上方，两侧声带之间可见声门裂">
+    <figcaption><a id="upperSource" href="https://commons.wikimedia.org/wiki/File:Gray956.png" target="_blank" rel="noopener noreferrer">Gray · Fig. 956 ↗</a>
+      <button type="button" class="expand" id="expandView" aria-haspopup="dialog"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 8V2h6m4 0h6v6M2 12v6h6m10-6v6h-6"/></svg>放大</button></figcaption>
   </figure>
-  <div><h2>对照图版认识喉内肌</h2>
-<div class="structure-list">
-    <div class="structure"><strong>杓状软骨 · Arytenoid cartilages</strong><p>一对位于喉后部的锥形软骨，坐落于环状软骨板上方。声带突和肌突是理解内收、外展运动的关键。</p></div>
-    <div class="structure"><strong>环状软骨 · Cricoid cartilage</strong><p>完整环形软骨，构成喉骨架下部；其上方与杓状软骨形成环杓关节。</p></div>
-    <div class="structure"><strong>声带韧带 · Vocal ligament</strong><p>位于声带游离缘深层，是声带组织结构的一部分，不等同于整条声带。</p></div>
-    <div class="structure"><strong>甲杓肌 · Thyroarytenoid</strong><p>构成声带体的重要部分，可改变声带长度、厚度、刚度及内侧缘形态，作用受具体发声任务影响。</p></div>
-    <div class="structure"><strong>环甲肌 · Cricothyroid</strong><p>通过甲状软骨与环状软骨之间的相对运动，使声带伸长并增加张力，是调节音高的重要肌肉之一。</p></div>
-  </div>
+</section>
+<section class="reading-section">
+  <h2>从声带靠拢到发声</h2>
+  <div class="prose">
+    <p>唱一个持续的元音时，喉内肌先调节声带的位置、长度和刚度。气流通过声门，组织的弹性回缩与气流相互作用，维持声带振动。每秒振动的次数就是基频。</p>
+    <p>声带内收与声带振动发生在不同的时间尺度上。肌肉不需要为每次振动单独收缩。单张解剖图也无法显示振动中的黏膜波。</p>
   </div>
 </section>
-<details class="reading-list"><summary>模型观察、神经支配与肌肉协同</summary>  <article class="card info"><h3>模型观察顺序</h3><ul><li>从后上方找左右杓状软骨。</li><li>辨认每侧的声带突与肌突。</li><li>沿声带突向前追踪声带韧带的走向。</li><li>观察外侧环杓肌与后环杓肌相对环杓关节的位置。</li><li>最后观察甲状软骨、环状软骨及环甲肌的关系。</li></ul></article>
-  <article class="card info"><h3>一个重要区别</h3><p>“声带靠拢”不是一个肌肉单独完成的动作。LCA 主要使杓状软骨旋转、声带突靠近中线；杓间肌有助于两侧杓状软骨靠近，尤其影响声门后部闭合。不同肌肉的作用不能混为一谈。</p></article>
-  <article class="card info"><h3>喉内肌的神经支配</h3><p>喉内肌的运动控制主要来自迷走神经的喉部分支：喉返神经支配大多数喉内肌，包括 PCA、LCA、IA 与 TA；环甲肌 CT 是重要例外，由喉上神经外支支配。这个区别有助于理解不同肌群的神经控制，不应把所有肌肉都归到同一条神经分支。</p></article>
-
+<details class="drawer"><summary>喉内肌的神经支配</summary>
+  <p>这五组肌肉的运动神经都来自迷走神经。环甲肌由喉上神经外支支配，其余四组由喉返神经支配。杓间肌可接受双侧神经支配。</p>
+  <a href="https://www.ncbi.nlm.nih.gov/books/NBK538307/">NCBI Bookshelf · Larynx and Cricoarytenoid ↗</a>
 </details>
-<details class="reading-list"><summary>喉部线描图与五组肌肉对照</summary>
-<section class="section wrap plate-section" aria-label="喉部线描对照图">
-  <h2 class="section-title">线描对照：上面观与喉内肌</h2>
-  <p class="section-intro">上面的三维模型负责真实形态与空间关系，这两张静态线描负责把位置关系一次看清。先在模型里旋转找到结构，再回到图上确认。</p>
-  <div class="plate-grid">
-    <figure class="plate"><img src="assets/anatomy/larynx-superior.png" width="960" height="640" loading="lazy" decoding="async" alt="喉的上面观线描图：上方两侧为杓状软骨与声带突，中央为声门裂隙，左右为真声带，下方 V 形为甲状软骨前角。"></figure>
-    <figure class="plate"><img src="assets/anatomy/larynx-intrinsic-muscles.png" width="960" height="640" loading="lazy" decoding="async" alt="喉内肌线描图：显示环甲肌、甲杓肌、环杓后肌、环杓侧肌与杓间肌的位置关系。"></figure>
+<details id="modelStudy" class="drawer">
+  <summary>三维解剖模型<span>Sketchfab</span></summary>
+  <div class="model-desk">
+    <div>
+      <div class="choices" role="group" aria-label="选择三维模型">
+        <button type="button" data-larynx-model="specimen">人体标本</button>
+        <button type="button" data-larynx-model="muscles">肌肉与韧带</button>
+      </div>
+      <p id="larynxModelCaption" aria-live="polite"></p>
+      <p id="modelCredit"></p>
+      <button type="button" class="load-model" id="loadModel">载入三维模型</button>
+      <a id="openModel" target="_blank" rel="noopener noreferrer">在原站查看 ↗</a>
+      <p class="fine">载入时将连接 Sketchfab。模型用于观察空间关系，不演示发声运动。</p>
+    </div>
+    <iframe id="larynxModelFrame" hidden title="三维解剖模型" allowfullscreen referrerpolicy="no-referrer"></iframe>
   </div>
-</section>
-<section class="section wrap muscle-section"><h2 class="section-title">五组喉内肌，各自承担不同任务</h2><p class="section-intro">下列内容描述主要作用，不代表肌肉在歌唱时单独工作。喉部运动来自多组肌肉的协同，且会随音高、响度、元音和发声方式变化。</p>
-<div class="muscle-grid">
-  <article class="muscle"><img class="muscle-visual" src="assets/anatomy/glottis-pca.jpg" width="640" height="420" loading="lazy" alt="声门外展状态示意图"><div class="abbr">PCA</div><h3>后环杓肌</h3><p>唯一主要声带外展肌。使声带突向外侧移动，开放声门。</p></article>
-  <article class="muscle"><img class="muscle-visual" src="assets/anatomy/glottis-lca.jpg" width="640" height="420" loading="lazy" alt="声带内收状态示意图"><div class="abbr">LCA</div><h3>外侧环杓肌</h3><p>使杓状软骨旋转，声带突向中线靠近，参与声带内收。</p></article>
-  <article class="muscle"><img class="muscle-visual" src="assets/anatomy/glottis-ia.jpg" width="640" height="420" loading="lazy" alt="声门后部闭合状态示意图"><div class="abbr">IA</div><h3>杓间肌</h3><p>横杓肌与斜杓肌使两侧杓状软骨靠近，参与声门后部闭合。</p></article>
-  <article class="muscle"><img class="muscle-visual" src="assets/anatomy/glottis-ta.jpg" width="640" height="420" loading="lazy" alt="声带体调节示意图"><div class="abbr">TA</div><h3>甲杓肌</h3><p>构成声带体的重要部分，影响声带长度、厚度、刚度和内侧缘形态。</p></article>
-  <article class="muscle"><img class="muscle-visual" src="assets/anatomy/glottis-ct.jpg" width="640" height="420" loading="lazy" alt="声带伸长与张力调节示意图"><div class="abbr">CT</div><h3>环甲肌</h3><p>使声带伸长、增加张力，参与音高调节；并非唯一的音高控制因素。</p></article>
-</div></section>
-
 </details>
-<section class="learning-loop wrap" aria-label="喉部解剖学习工具">
-  <section class="learning-card" aria-labelledby="larynxGlossaryTitle">
-    <h2 id="larynxGlossaryTitle">喉部术语索引</h2>
-    <p>按中文、英文或缩写查找关键结构。术语解释用于结构辨认，详细功能请结合上方机制说明与来源阅读。</p>
-    <label class="sr-only" for="larynxGlossarySearch">搜索喉部术语</label>
-    <input class="glossary-search" id="larynxGlossarySearch" type="search" placeholder="搜索：杓状软骨 / arytenoid / PCA / 声带突">
-    <div class="glossary-list" id="larynxGlossaryList">
-      <details><summary>杓状软骨 <span>Arytenoid cartilage</span></summary><p>成对的小型喉软骨，位于环状软骨板上方；声带突连接声带后端，肌突为多组喉内肌提供附着点。</p></details>
-      <details><summary>声带突 <span>Vocal process</span></summary><p>杓状软骨向前内侧突出的部分，与声带韧带后端相连，是理解声带内收与外展的关键定位点。</p></details>
-      <details><summary>肌突 <span>Muscular process</span></summary><p>杓状软骨向外侧突出的附着区域，环杓后肌与外侧环杓肌作用于此处。</p></details>
-      <details><summary>环杓关节 <span>Cricoarytenoid joint</span></summary><p>杓状软骨底部与环状软骨板上缘形成的滑膜关节，允许旋转及有限滑动，参与声门开合。</p></details>
-      <details><summary>环杓后肌 · PCA <span>Posterior cricoarytenoid</span></summary><p>喉内肌中唯一主要的声带外展肌，使声带突向外侧移动。</p></details>
-      <details><summary>外侧环杓肌 · LCA <span>Lateral cricoarytenoid</span></summary><p>使杓状软骨向内旋转，令声带突靠近中线，参与声带内收。</p></details>
-      <details><summary>杓间肌 · IA <span>Interarytenoid</span></summary><p>包括横杓肌与斜杓肌，使左右杓状软骨彼此靠近，参与声门软骨间部闭合。</p></details>
-      <details><summary>甲杓肌 · TA <span>Thyroarytenoid</span></summary><p>构成声带体的重要部分，可影响声带长度、厚度、刚度及内侧缘形态。</p></details>
-      <details><summary>环甲肌 · CT <span>Cricothyroid</span></summary><p>连接甲状软骨与环状软骨；收缩可增加声带长度与纵向张力。</p></details>
-      <details><summary>声门 <span>Glottis</span></summary><p>两侧声带及其间声门裂隙构成的区域，可区分前方膜间部与后方软骨间部。</p></details>
-    </div>
-    <p id="larynxGlossaryEmpty" hidden>没有找到匹配的术语。</p>
-  </section>
-  <section class="learning-card" aria-labelledby="larynxQuizTitle">
-    <h2 id="larynxQuizTitle" data-moment="word-highlight">喉部小测</h2>
-    <p>完成后会显示解释。题目检验结构与肌肉功能，不评价歌唱能力。</p>
-    <div class="quiz-progress" id="larynxQuizProgress">第 1 / 3</div>
-    <div class="quiz-question" id="larynxQuizQuestion">喉内肌中，哪一组是主要负责声带外展的肌肉？</div>
-    <div class="quiz-options" id="larynxQuizOptions">
-      <button class="quiz-option" type="button" data-answer="0">A · 外侧环杓肌（LCA）</button>
-      <button class="quiz-option" type="button" data-answer="1">B · 后环杓肌（PCA）</button>
-      <button class="quiz-option" type="button" data-answer="2">C · 甲杓肌（TA）</button>
-    </div>
-    <div class="quiz-feedback" id="larynxQuizFeedback" aria-live="polite">选出答案，查看解析。</div>
-    <button class="quiz-next" id="larynxQuizNext" type="button" disabled>下一题</button>
-  </section>
-</section>
-
-<section class="source wrap" aria-labelledby="source-title"><h2 id="source-title">模型来源与科学依据</h2><div class="source-grid">
-<article class="source-group"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 4 18 10v20L24 44 6 34V14L24 4Z"/><path d="m6 14 18 10 18-10M24 24v20"/></svg><h3>三维模型与制作来源</h3><ul>
-<li><a href="https://sketchfab.com/3d-models/human-larynx-9cb56f0a20654072810a12959b812632" target="_blank" rel="noopener">UBC Medicine · Human larynx</a>：人体喉部解剖标本数字模型，本站通过 Sketchfab 官方播放器嵌入。</li><li><a href="https://sketchfab.com/3d-models/larynx-with-muscles-and-ligaments-3b247ff11b104e24acbb1c453f5bad46" target="_blank" rel="noopener">Larynx with Muscles and Ligaments · University of Dundee School of Medicine</a>：Eve Laws 为 Dundee Centre for Anatomy and Human Identification 制作；学校说明该模型用于 ENT 教学，模型由 CT 数据导入并结合医学艺术雕塑制作。</li>
-<li><a href="https://www.dundee.ac.uk/tilt/medical-illustration/parapharyngeal-space" target="_blank" rel="noopener">University of Dundee · Medical illustration project</a>：项目背景、医学艺术家与教学用途。</li>
-<li><a href="https://masterclass.morgavi.fr/mentions-legales" target="_blank" rel="noopener">Model credit and licence reference</a>：第三方版权声明将 Dundee 的该模型列为 CC BY-NC-SA 4.0。当前页面仅通过 Sketchfab 官方嵌入播放器展示，不下载、改造或重新分发模型文件。</li>
-</ul></article>
-<article class="source-group"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h32v32H8zM15 16h18M15 23h18M15 30h12"/></svg><h3>医学结构与生理依据</h3><ul>
-<li><a href="https://www.ncbi.nlm.nih.gov/books/NBK538202/" target="_blank" rel="noopener">NCBI Bookshelf · Anatomy of the Larynx</a>：喉部软骨、关节及解剖关系。</li>
-<li><a href="https://www.ncbi.nlm.nih.gov/books/NBK545265/" target="_blank" rel="noopener">NCBI Bookshelf · Laryngeal Muscles</a>：喉内肌的附着与主要作用。</li>
-<li><a href="https://med.umn.edu/ent/patient-care/lions-voice-clinic/about-the-voice/how-it-works/anatomy" target="_blank" rel="noopener">University of Minnesota · Lions Voice Clinic: Anatomy</a>：喉软骨、喉内肌、声带组织分层与发声相关说明。</li>
-</ul></article></div>
-<p>模型形态用于结构识别；肌肉功能说明以解剖学文献为依据。若模型标注与权威解剖资料存在差异，应以可靠医学资料为准并记录修订。</p><p class="disclaimer">本实验室为歌唱教育用途，不提供医疗诊断。当前交互只切换肌肉功能说明和真实模型中的观察重点；模型本身是静态数字模型，不模拟肌肉收缩、声带振动或组织形变。声带真实振动涉及黏膜波、组织分层、气流与声道声学负载；本页不提供未经验证的生物力学仿真。</p><a class="source-cta" href="https://www.ncbi.nlm.nih.gov/books/NBK545265/" target="_blank" rel="noopener">查阅喉内肌医学资料</a></section>
+<details id="anatomy-sources" class="drawer">
+  <summary id="anatomy-sources-title">图版与参考文献</summary>
+  <p>图版选自 Henry Gray《人体解剖学》1918 年版。点击图号可查看 Wikimedia Commons 的公版原图。中文标注指示结构所在区域，原书的英文标注可放大阅读。</p>
+  <ul class="sources">
+    <li><a href="https://med.umn.edu/ent/patient-care/lions-voice-clinic/about-the-voice/how-it-works/anatomy">University of Minnesota · Lions Voice Clinic · Anatomy ↗</a></li>
+    <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK545265/">NCBI Bookshelf · Laryngeal Muscles ↗</a></li>
+    <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5412481/">Zhang · Mechanics of human voice production and control ↗</a></li>
+    <li><a href="https://www.ncbi.nlm.nih.gov/mesh/D005931">National Library of Medicine · Glottis ↗</a></li>
+    <li><a href="https://sketchfab.com/3d-models/human-larynx-9cb56f0a20654072810a12959b812632">UBC Medicine · Human Larynx ↗</a></li>
+    <li><a href="https://www.dundee.ac.uk/tilt/medical-illustration/parapharyngeal-space">University of Dundee · Medical Illustration ↗</a></li>
+  </ul>
+</details>
 </main>
-<footer class="closing wrap"><span>三维模型来源：UBC Medicine 与 University of Dundee；完整来源、版权及医学参考见本页资料区。</span><a href="./">回到 OperaLab. 首页</a></footer>
-<script>
-(()=> {
- const modes={
-  pca:{visual:'assets/anatomy/glottis-pca.jpg',visualAlt:'声门外展状态示意图',visualCaption:'声门外展状态示意 · PCA',title:'后环杓肌 · 声带外展',description:'后环杓肌是喉内肌中负责声带外展的唯一肌肉。它作用于杓状软骨的肌突，使杓状软骨在环杓关节上发生旋转，从而使声带突向外侧移动、声门开放。',points:['观察杓状软骨及其肌突、声带突。','这是杓状软骨在环杓关节上的运动，不是整片声带向外平移。','主要生理作用：吸气时开放声门。'],focus:'在模型后方定位杓状软骨、肌突与声带突；PCA 位于环状软骨板后面，收缩时使声带突外移。'},
-  lca:{visual:'assets/anatomy/glottis-lca.jpg',visualAlt:'声带内收状态示意图',visualCaption:'声带内收状态示意 · LCA',title:'外侧环杓肌 · 声带内收',description:'外侧环杓肌从环状软骨弓外侧向后上方连接至杓状软骨肌突。收缩时使杓状软骨发生与后环杓肌相反方向的旋转，令声带突靠近中线，参与声带内收。',points:['重点观察环状软骨弓外侧与杓状软骨肌突之间的关系。','LCA 主要影响声带突与膜间部声门的靠拢。','声门后部闭合还需要杓间肌参与，不能只归因于 LCA。'],focus:'在模型外侧观察环状软骨弓与杓状软骨肌突的连接；LCA 使杓状软骨内旋，声带突向中线靠近。'},
-  ia:{visual:'assets/anatomy/glottis-ia.jpg',visualAlt:'声门后部闭合状态示意图',visualCaption:'声门后部闭合状态示意 · IA',title:'杓间肌 · 声门后部闭合',description:'杓间肌包括横杓肌与斜杓肌，连接左右杓状软骨。其主要作用是使两侧杓状软骨彼此靠近，参与声门后部（软骨间部）的闭合。',points:['横杓肌横跨两侧杓状软骨后面。','斜杓肌呈交叉走向，并与杓会厌肌连续。','它与 LCA 协同，但不能与 LCA 的旋转作用混为一谈。'],focus:'从喉后方观察两侧杓状软骨之间的横杓肌与斜杓肌；它们参与声门后部闭合。'},
-  ta:{visual:'assets/anatomy/glottis-ta.jpg',visualAlt:'声带体调节示意图',visualCaption:'声带体调节示意 · TA',title:'甲杓肌 · 声带体调节',description:'甲杓肌从甲状软骨内面向后连接杓状软骨，是声带体的重要组成部分。其活动可改变声带长度、厚度、刚度及内侧缘形态；具体效果取决于与环甲肌等其他肌肉的协同。',points:['声带不是一条独立的“绳子”，而是具有分层组织结构的复合体。','TA 对声带体的作用不能简化成“放松声带”或“压紧声带”。','肌肉活动与声带组织力学之间存在复杂的任务依赖关系。'],focus:'在肌肉与韧带模型中观察甲杓肌与声带体的连续关系；静态模型不代表 TA 收缩时的实时组织形变。'},
-  ct:{visual:'assets/anatomy/glottis-ct.jpg',visualAlt:'声带伸长与张力调节示意图',visualCaption:'声带伸长与张力调节示意 · CT',title:'环甲肌 · 声带伸长与张力调节',description:'环甲肌连接环状软骨与甲状软骨。收缩时使两者之间产生相对倾斜或旋转，增加声带长度与纵向张力，是调节音高的重要机制之一。',points:['观察甲状软骨与环状软骨之间的相对运动关系。','CT 增加声带纵向张力，但音高不是由 CT 单独控制。','声带振动还受到 TA、声门下压力、组织特性与声道负载等因素影响。'],focus:'从喉前外侧观察环甲肌连接甲状软骨与环状软骨的位置；CT 收缩会增加声带长度与纵向张力。'}
- };
- const title=document.getElementById('modeTitle'),description=document.getElementById('modeDescription'),points=document.getElementById('modePoints'),focus=document.getElementById('mechanismObservationText');
- const modelPanel=document.getElementById('modelStudy'),viewer=document.getElementById('larynxModelFrame');
- function reveal(){if(location.hash==='#modelStudy')modelPanel.open=true;}
- document.querySelector('a[href="#modelStudy"]').onclick=()=>{modelPanel.open=true;};
- window.addEventListener('hashchange',reveal);
- modelPanel.addEventListener('toggle',()=>{
-   if(modelPanel.open)document.querySelector('[data-larynx-model][aria-pressed="true"]').click();
-   else viewer.removeAttribute('src');
- });
- reveal();
- document.querySelectorAll('[data-larynx-model]').forEach(button=>button.addEventListener('click',()=>{
-  const models={
-   specimen:{src:'https://sketchfab.com/models/9cb56f0a20654072810a12959b812632/embed?autostart=0&ui_controls=1&ui_infos=1&ui_inspector=0',title:'UBC Medicine 人体喉部真实解剖标本三维模型',caption:'UBC Medicine 的人体喉部解剖标本数字模型，包含喉、咽、下颌、气管与食管。适合先建立真实组织和器官之间的空间关系；拖动旋转、缩放观察。',credit:'模型：UBC Medicine · Educational Media / HIVE；人体解剖标本数字化。NoAI；本站仅使用原平台官方嵌入。',url:'https://sketchfab.com/3d-models/human-larynx-9cb56f0a20654072810a12959b812632'},
-   muscles:{src:'https://sketchfab.com/models/3b247ff11b104e24acbb1c453f5bad46/embed?autostart=0&ui_controls=1&ui_infos=1&ui_inspector=0&ui_watermark=1',title:'University of Dundee 喉部肌肉、软骨与韧带三维解剖模型',caption:'University of Dundee 医学教学模型，依据 CT 数据并结合医学艺术雕塑制作，重点观察喉内肌、软骨与韧带的附着和空间关系。',credit:'医学插画：Eve Laws · University of Dundee / CAHID；CT 数据与医学艺术雕塑。',url:'https://sketchfab.com/3d-models/larynx-with-muscles-and-ligaments-3b247ff11b104e24acbb1c453f5bad46'}
-  };
-  const model=models[button.dataset.larynxModel];if(!model)return;
-  const frame=document.getElementById('larynxModelFrame');frame.src=model.src;document.getElementById('openModel').href=model.url;frame.title=model.title;
-  const modelCaption=document.getElementById('larynxModelCaption');if(modelCaption)modelCaption.textContent=model.caption;
-
-  document.querySelectorAll('[data-larynx-model]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
- }));
- document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>{
-  const item=modes[button.dataset.mode];if(!item)return;
-  title.textContent=item.title;description.textContent=item.description;
-  const visual=document.getElementById('mechanismVisual');if(visual){visual.src=item.visual;visual.alt=item.visualAlt;document.getElementById('viewTitle').textContent=item.visualCaption;}
-
-  if(focus)focus.textContent=item.focus;
-  points.replaceChildren(...item.points.map(value=>{const li=document.createElement('li');li.textContent=value;return li}));
-  document.querySelectorAll('[data-mode]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
- }));
-})();
-</script>
-
-
-
-<script>
-(() => {
- const search=document.getElementById('larynxGlossarySearch');
- const list=document.getElementById('larynxGlossaryList');
- const empty=document.getElementById('larynxGlossaryEmpty');
- if(search&&list){
-  const entries=[...list.querySelectorAll('details')];
-  search.addEventListener('input',()=>{
-   const q=search.value.trim().toLocaleLowerCase();
-   let shown=0;
-   entries.forEach(item=>{
-    const match=item.textContent.toLocaleLowerCase().includes(q);
-    item.hidden=!match;
-    if(match)shown++;
-   });
-   if(empty)empty.hidden=shown!==0;
-  });
- }
- const questions=[
-  {q:'喉内肌中，哪一组是主要负责声带外展的肌肉？',a:['外侧环杓肌（LCA）','后环杓肌（PCA）','甲杓肌（TA）'],correct:1,why:'PCA 是喉内肌中主要的声带外展肌，使杓状软骨向外旋转，扩大声门。'},
-  {q:'杓间肌（IA）的主要作用是什么？',a:['使左右杓状软骨靠近，参与声门后部闭合','使声带伸长并增加纵向张力','使声带突向外侧移动'],correct:0,why:'横杓肌与斜杓肌共同参与杓状软骨之间的靠拢，尤其影响声门软骨间部。'},
-  {q:'环甲肌（CT）收缩通常会带来什么变化？',a:['声带缩短且纵向张力下降','声带长度与纵向张力增加','直接控制声门后部完全闭合'],correct:1,why:'CT 使甲状软骨与环状软骨产生相对倾斜或旋转，通常增加声带长度和纵向张力；音高仍受多因素共同影响。'}
- ];
- const qEl=document.getElementById('larynxQuizQuestion'),opts=document.getElementById('larynxQuizOptions'),feedback=document.getElementById('larynxQuizFeedback'),progress=document.getElementById('larynxQuizProgress'),next=document.getElementById('larynxQuizNext');
- if(!qEl||!opts||!feedback||!progress||!next)return;
- let index=0,answered=false,score=0;
- function render(){
-  const item=questions[index];answered=false;
-  progress.textContent='第 '+(index+1)+' / '+questions.length+' · 得分 '+score;
-  qEl.textContent=item.q;
-  opts.replaceChildren(...item.a.map((label,i)=>{
-   const b=document.createElement('button');b.type='button';b.className='quiz-option';b.dataset.answer=String(i);b.textContent=String.fromCharCode(65+i)+' · '+label;
-   b.addEventListener('click',()=>answer(i));return b;
-  }));
-  feedback.textContent='选出答案，查看解析。';next.disabled=true;next.textContent=index===questions.length-1?'查看结果':'下一题';
- }
- function answer(choice){
-  if(answered)return;answered=true;const item=questions[index];const correct=choice===item.correct;if(correct)score++;
-  opts.querySelectorAll('button').forEach((b,i)=>{b.disabled=true;b.setAttribute('aria-pressed',String(i===choice));if(i===item.correct)b.style.borderColor='#315e50';});
-  feedback.textContent=(correct?'回答正确。':'再记一下：正确答案是 '+item.a[item.correct]+'。')+' '+item.why;
-  progress.textContent='第 '+(index+1)+' / '+questions.length+' · 得分 '+score;
-  next.disabled=false;
- }
- next.addEventListener('click',()=>{
-  if(!answered)return;
-  if(index<questions.length-1){index++;render();}
-  else{progress.textContent='完成 · '+score+' / '+questions.length; qEl.textContent='学习检查已完成';opts.replaceChildren();feedback.textContent='本练习用于复习基础解剖概念，不代表个体发声评估。你可以重新开始巩固知识。';next.disabled=false;next.textContent='重新开始';next.onclick=()=>{index=0;score=0;next.onclick=null;render();};}
- });
- render();
-})();
-</script>
-
-  <script type="module" src="assets/moments/moments.js"></script>
+<dialog id="lightbox" aria-labelledby="zoomTitle">
+  <div class="lightbar"><strong id="zoomTitle"></strong>
+    <button id="less" aria-label="缩小">−</button><button id="fit" aria-label="还原大小">100%</button>
+    <button id="more" aria-label="放大">＋</button><button id="closeImage" autofocus>关闭</button>
+  </div>
+  <div class="magnified" tabindex="0" role="region" aria-label="滚动查看原图"><img id="zoomImage" alt=""></div>
+</dialog>
+<footer class="closing wrap"><div class="footer-inner">
+  <p>OperaLab.　发声解剖资料仅供学习，不能用于诊断。</p>
+  <nav aria-label="页脚导航"><a href="./">首页</a><a href="./#music-library">曲目资料</a><a href="privacy.html">隐私说明</a></nav>
+</div></footer>
+<script type="module" src="assets/moments/moments.js"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"42879f330b824eb4843baa5bd13ba002"}'></script>
 </body>
 </html>

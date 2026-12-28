@@ -11,7 +11,16 @@ const out=process.env.PUBLIC_DIR || '_site';
 mkdirSync(out);
 const read=file=>readFileSync(file,'utf8');
 const put=(file,data)=>{const target=join(out,file);mkdirSync(dirname(target),{recursive:true});writeFileSync(target,data)};
-const copy=path=>cpSync(path,join(out,path),{recursive:true,filter:f=>!f.split('/').some(s=>s.startsWith('.'))});
+// Copy anatomical illustrations separately. Retired mockups stay outside the release.
+const copy=path=>cpSync(path,join(out,path),{recursive:true,filter:f=>
+  f!=='assets/anatomy' && !f.split('/').some(s=>s.startsWith('.'))});
+const plates=JSON.parse(read('research/anatomy-plates.json'));
+for (const [file,expected] of Object.entries(plates)) {
+  if (!/^Gray[0-9]+[.]png$/.test(file)) throw Error('Unsupported anatomy plate '+file);
+  const bytes=readFileSync('assets/anatomy/'+file);
+  if (createHash('sha256').update(bytes).digest('hex')!==expected) throw Error('Anatomy plate changed '+file);
+  put('assets/anatomy/'+file,bytes);
+}
 const esc=s=>String(s??'').replace(/[<>"'&]/g,c=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[c]));
 const jsonld=graph=>'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')+'</script>';
 const link=(href,label)=>`<a href="${esc(href)}">${esc(label)}</a>`;
