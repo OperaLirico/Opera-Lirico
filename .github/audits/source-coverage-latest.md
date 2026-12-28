@@ -2,16 +2,16 @@
 
 - Cycle: 2026-W53
 - Started: 2026-12-28T20:18:56+01:00
-- Last updated: 2026-12-28T20:20:02+01:00
+- Last updated: 2026-12-28T20:20:55+01:00
 - Status: **in_progress**
-- Coverage: **24/49** checked; 25 remaining
-- Failed/restricted/extraction errors: 1 (restricted: 0)
-- Changed normalized text hashes: 8
-- Sources with anomalies: 8
-- Registered sources: 19; candidate queue entries: 5
-- Source review classifications: auto_approved_official=8, auto_approved_third_party=3, duplicate_candidate=1, irrelevant_candidate=7, needs_review=2, pending_manual_review=3
-- Official + relevant: 7
-- Third-party + relevant: 2
+- Coverage: **36/49** checked; 13 remaining
+- Failed/restricted/extraction errors: 2 (restricted: 0)
+- Changed normalized text hashes: 10
+- Sources with anomalies: 11
+- Registered sources: 31; candidate queue entries: 5
+- Source review classifications: auto_approved_official=19, auto_approved_third_party=4, duplicate_candidate=1, irrelevant_candidate=7, needs_review=2, pending_manual_review=3
+- Official + relevant: 18
+- Third-party + relevant: 3
 - Needs review / irrelevant / unclassified: 9
 - Duplicate candidates (registered): 1
 - Inventory SHA-256: eb5923824dd7ade9c7b980d93abe2fbb84adb24b9f1d98f96564f64a768068dd (inventory identity only)
@@ -73,6 +73,25 @@ Keyword/vocal signals are discovery clues only. Source identity and relevance ar
 - URL: https://www.teatrolafenice.it/fondazione-teatro-la-fenice/lavora-con-noi/
 - Status: ok / HTTP 200
 - Last success: 2026-12-28T20:19:30+01:00
+- Anomalies: normalized_page_text_changed
+
+### Teatro Carlo Felice (source-2)
+- URL: https://carlofelice.it/audizioni-e-concorsi/
+- Status: error / HTTP None
+- Last success: 2026-12-21T19:06:13+01:00
+- Anomalies: previously_accessible_now_failed
+- Error: Timeout: Failed to perform, curl: (28) Connection timed out after 25001 milliseconds. See https://curl.se/libcurl/c/libcurl-errors.html first for more details.
+
+### Agnesi Opera Competition (source-23)
+- URL: https://www.agnesioperacompetition.com/
+- Status: ok / HTTP 200
+- Last success: 2026-12-28T20:20:04+01:00
+- Anomalies: normalized_page_text_changed
+
+### Sportello Spettacolo（演艺行业信息平台） (source-27)
+- URL: https://www.sportellospettacolo.it/bandi-call/
+- Status: ok / HTTP 200
+- Last success: 2026-12-28T20:20:04+01:00
 - Anomalies: normalized_page_text_changed
 
 ## Coverage limitations
