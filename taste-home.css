@@ -192,6 +192,7 @@ html body #front #agendaTabs button{font-weight:500;white-space:nowrap}
 .opening.has-stages{touch-action:pan-y pinch-zoom}
 .opening .stage{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 52%;z-index:-2;opacity:0;pointer-events:none}
 .opening .stage.is-current{opacity:1}
+.opening .stage.uploaded{filter:brightness(.68)}
 @media(prefers-reduced-motion:no-preference){
  .opening .stage{transition:opacity .85s ease-in-out}
 }
@@ -218,6 +219,7 @@ html body #front #agendaTabs button{font-weight:500;white-space:nowrap}
 .issue-date{color:#f7e7d4;font:500 .875rem/1.5 var(--sans);font-variant-numeric:tabular-nums;word-spacing:.11em;text-shadow:0 1px 3px #160409;min-height:1.5em;margin:0 0 10px}
 .issue-date time::before{content:"";display:inline-block;width:25px;height:1px;background:#d1a878;margin-right:10px;vertical-align:middle}
 html body #home-title{font:700 clamp(2.6rem,4.05vw,4.6rem)/1.3 var(--serif);letter-spacing:.022em;color:inherit;margin:0}
+#home-title,#issueSummary{overflow-wrap:anywhere}
 #issueSummary{color:#f9eee1;font-size:1.04rem;line-height:1.65;margin:12px 0 24px;font-variant-numeric:tabular-nums}
 .quick-find{width:min(418px,52%);background:var(--ol-paper);color:var(--ink-soft);display:flex;align-items:center;padding:0 6px 0 15px;gap:12px;border-radius:3px}
 .quick-find:focus-within{outline:2px solid #fbe0bc;outline-offset:4px}
@@ -262,15 +264,16 @@ html body .quick-find input:focus-visible{outline:0!important}
 @media(max-width:620px){
  .cover{padding:44px 0 26px}
  .opening.has-stages .cover{padding:36px 0 2px}
- .opening.has-stages .stage:not(:first-child){top:-17%;mask-image:linear-gradient(black 80%,transparent)}
- .opening.has-stages .stage[src$="/piano.webp"]{top:-22%;object-position:67% center}
+ .opening .stage:is([src$="/arena.webp"],[src$="/piano.webp"]){top:-17%;mask-image:linear-gradient(black 80%,transparent)}
+ .opening .stage[src$="/piano.webp"]{top:-22%;object-position:var(--stage-focus,67%) center}
  .stage-tools{position:static;align-items:center;gap:0;margin-top:3px}
  .stage-switch{margin:0}
  .stage-partner{position:absolute;top:3px;right:0}
  .opening.has-partner .cover{padding-top:55px}
  .issue-date{font-size:.8125rem;margin-bottom:8px}
  .issue-date time::before{width:18px;margin-right:8px}
- .opening .stage{object-position:77% center}
+ .opening .stage{object-position:var(--stage-focus,77%) center}
+ .opening .stage.uploaded{filter:brightness(.57)}
  .opening:before{background:linear-gradient(0deg,#18070cf0,rgba(20,5,9,.25) 55%,rgba(20,5,9,.09)),linear-gradient(90deg,#170407bd,#17040794 56%,transparent 90%)}
  html body #home-title{font-size:clamp(1.95rem,8.35vw,2.85rem)}
  #issueSummary{font-size:.95rem;margin:10px 0 17px}

@@ -342,9 +342,10 @@
     const issue=$('#issueSummary');
     if(issue){
       const timed=all.filter(ready).length,preview=all.filter(r=>r.state==='preview').length;
-      issue.textContent=[
+      issue.dataset.automatic=[
         timed?timed+' 项正在报名':'',preview?preview+' 门大师班预告':''
       ].filter(Boolean).join('，')||'近期试镜、比赛和大师班';
+      issue.textContent=issue.dataset.caption||issue.dataset.automatic;
       const flags=all.filter(r=>r.warning||r.deadlineConflict);
       $('#errata').hidden=!flags.length;
       $('#correctionList').innerHTML=flags.map(r=>'<a href="'+esc(r.path)+'">'+esc(r.title)+' ↗</a><p>'+esc(r.warning||r.notes||'截止日期有出入，请向主办方确认。')+'</p>').join('');

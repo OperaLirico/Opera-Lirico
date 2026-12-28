@@ -1,5 +1,4 @@
-/* The first scene is in index.html so the cover also works without JavaScript.
-   Additional scenes use local WebP files. See docs/home-stage.md for paid placements. */
+/* Keep the static cover usable even when the editor or network is unavailable. */
 (() => {
   const program = [
     {file:'piano.webp', name:'晨光中的琴房'},
@@ -11,6 +10,9 @@
   const controls = tools.querySelector('.stage-switch');
   const toggle = controls.querySelector('.stage-toggle');
   const partner = tools.querySelector('.stage-partner');
+  const heading = cover.querySelector('h1'), summary = cover.querySelector('#issueSummary');
+  const original = cover.querySelector('img.stage');
+  const fallbackSummary = summary.textContent;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const scenes = [];
   let active, timer, touch, hovering = false, inView = true;
@@ -27,6 +29,11 @@
 
   function show(scene) {
     active = scene;
+    if (scene?.copy) {
+      heading.textContent = scene.copy.title;
+      summary.dataset.caption = scene.copy.subtitle;
+      summary.textContent = scene.copy.subtitle || summary.dataset.automatic || fallbackSummary;
+    }
     for (const item of scenes) {
       item.img.classList.toggle('is-current', item === scene);
       item.button.setAttribute('aria-pressed', String(item === scene));
@@ -53,7 +60,7 @@
     else schedule();
   }
 
-  function add(img, name, href) {
+  function add(img, name, href, copy) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'stage-pick';
@@ -61,7 +68,7 @@
     button.hidden = true;
     controls.append(button);
     // Keep the original cover first even if another file loads faster.
-    const item = {img, button, name, href, ready:scenes.length === 0};
+    const item = {img, button, name, href, copy, ready:scenes.length === 0};
     scenes.push(item);
     button.addEventListener('click', () => { paused = true; show(item); });
     const loaded = async () => {
@@ -102,21 +109,90 @@
     refresh();
   }
 
-  add(cover.querySelector('img.stage'), '剧院舞台');
-  for (const scene of program) {
-    if (!/^[a-z0-9-]+\.webp$/.test(scene.file) || !scene.name?.trim() || [...scene.name].length > 12) continue;
-    const href = scene.ad && placement(scene.ad);
-    if ('ad' in scene && !href) continue;
-    const img = new Image();
-    img.className = 'stage';
-    img.alt = '';
-    img.decoding = 'async';
-    img.fetchPriority = 'low';
-    img.src = 'assets/' + scene.file;
-    cover.insertBefore(img, cover.querySelector('.cover'));
-    const item = add(img, scene.name, href);
-    if (href) expire(item, Date.parse(scene.ad.until));
+  function startDefault() {
+    add(original, '剧院舞台');
+    for (const scene of program) {
+      if (!/^[a-z0-9-]+\.webp$/.test(scene.file) || !scene.name?.trim() || [...scene.name].length > 12) continue;
+      const href = scene.ad && placement(scene.ad);
+      if ('ad' in scene && !href) continue;
+      const img = new Image();
+      img.className = 'stage';
+      img.alt = '';
+      img.decoding = 'async';
+      img.fetchPriority = 'low';
+      img.src = 'assets/' + scene.file;
+      cover.insertBefore(img, cover.querySelector('.cover'));
+      const item = add(img, scene.name, href);
+      if (href) expire(item, Date.parse(scene.ad.until));
+    }
   }
+
+  async function publishedCover() {
+    if (!['operalab.art','www.operalab.art','operalirico.github.io'].includes(location.hostname)) return;
+    const response = await fetch('https://opera-lirico-ops.wl19971007.workers.dev/api/home', {
+      credentials:'omit', referrerPolicy:'no-referrer', signal:AbortSignal.timeout(6000)
+    });
+    if (!response.ok) return;
+    const data = await response.json();
+    const plain = (value,n) => typeof value === 'string' && [...value].length <= n;
+    if (!data || !plain(data.title,14) || !data.title || !plain(data.subtitle,36) ||
+        !plain(data.placeholder,24) || !data.placeholder || !Array.isArray(data.slides) ||
+        !data.slides.length || data.slides.length > 4) return;
+    // Decode before replacing the static cover. A broken image cannot blank the page.
+    const prepared = await Promise.all(data.slides.map(async s => {
+      if (!plain(s?.name,12) || !s.name || !plain(s.title,14) || !plain(s.subtitle,36) ||
+          !Number.isInteger(s.focus) || s.focus<0 || s.focus>100) return;
+      const local = ['teatro.webp','piano.webp','arena.webp'].includes(s.image);
+      if (!local && (typeof s.image!=='string' || s.image.length>375000 ||
+          !s.image.startsWith('data:image/jpeg;base64,'))) return;
+      const href = s.ad && placement(s.ad);
+      if ('ad' in s && !href) return;
+      const img = new Image();
+      img.className='stage';
+      img.alt='';
+      if (!local) img.classList.add('uploaded');
+      img.style.setProperty('--stage-focus',s.focus+'%');
+      img.src=local ? 'assets/'+s.image : s.image;
+      try { await img.decode(); } catch { return; }
+      return {img,s,href,copy:{title:s.title||data.title,subtitle:s.subtitle||data.subtitle}};
+    }));
+    const usable = prepared.filter(item=>item && (!item.href || placement(item.s.ad)));
+    if (!usable.some(item=>!item.href)) return;
+    cover.querySelector('#query').placeholder=data.placeholder;
+    for (const {img,s,href,copy} of usable) {
+      cover.insertBefore(img,cover.querySelector('.cover'));
+      const item=add(img,s.name,href,copy);
+      if (href) expire(item,Date.parse(s.ad.until));
+    }
+    original.remove();
+    show(scenes[0]);
+    // Reserve room for the longest caption. Never move the search field on rotation.
+    function measure(node, strings) {
+      const probe=node.cloneNode(false);
+      probe.removeAttribute('aria-live');
+      probe.setAttribute('aria-hidden','true');
+      probe.style.cssText='position:absolute;visibility:hidden;width:100%;min-height:0';
+      node.after(probe);
+      const heights=strings.map(value=>{probe.textContent=value;return probe.offsetHeight;});
+      node.style.minHeight=Math.max(...heights)+'px';
+      probe.remove();
+    }
+    function sizeText() {
+      if (!cover.offsetWidth) return;
+      measure(heading,scenes.map(item=>item.copy.title));
+      measure(summary,scenes.map(item=>item.copy.subtitle||summary.dataset.automatic||fallbackSummary));
+    }
+    sizeText();
+    document.fonts.ready.then(sizeText);
+    if ('ResizeObserver' in window) {
+      let width;
+      new ResizeObserver(([entry])=>{
+        if (width!==entry.contentRect.width) { width=entry.contentRect.width; sizeText(); }
+      }).observe(cover);
+    }
+    return true;
+  }
+  publishedCover().catch(()=>false).then(ok=>{ if (!ok && !scenes.length) startDefault(); });
 
   toggle.addEventListener('click', () => { paused = !paused; hovering = false; schedule(); });
   controls.addEventListener('keydown', event => {
