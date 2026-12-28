@@ -1,9 +1,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const fs=require('node:fs');
 const vm=require('node:vm');
-const source=fs.readFileSync('ops-dashboard/worker.js','utf8');
-const worker=import('data:text/javascript;base64,'+Buffer.from(source).toString('base64')).then(m=>m.default);
+const worker=import('../ops-dashboard/worker.js').then(m=>m.default);
 const site='https://operalirico.github.io', origin='https://ops.test';
 const post='/api/social/tips', inbox='/api/social/inbox';
 async function sandbox(){

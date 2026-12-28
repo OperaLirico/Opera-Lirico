@@ -1,6 +1,7 @@
 import { chromium } from "playwright";
 import fs from "node:fs";
 import axe from "axe-core";
+import { checkHomeEditor } from "../tests/home_editor.mjs";
 
 const base = (process.argv[2] || "http://127.0.0.1:4173").replace(/\/$/, "");
 const pages = [
@@ -26,6 +27,14 @@ const browser = await chromium.launch({
 fs.mkdirSync("artifacts", { recursive: true });
 const failures = [];
 const pageErrors = [];
+
+// Keep publishing tests entirely inside an isolated browser and temporary KV.
+try {
+  await checkHomeEditor(browser,base);
+  console.log("Cover editor, private draft, public rendering and rollback passed.");
+} catch (error) {
+  failures.push("Home editor: "+error.message);
+}
 
 for (const path of pages) {
   for (const viewport of viewports) {

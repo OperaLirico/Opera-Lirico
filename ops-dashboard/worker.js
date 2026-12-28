@@ -1,3 +1,4 @@
+import { getHome, editHome, editorHTML } from './home.mjs';
 const SESSION_COOKIE = "__Host-opera_ops";
 // Public newsletter signup. Keep this list in sync with the deployed site origin.
 const PUBLIC_SITES = new Map([
@@ -61,6 +62,7 @@ input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10
 <main id="appView" hidden>
 <div class="top"><div><div class="brand">Opera Lirico</div><div class="sub">PRIVATE OPERATIONS DASHBOARD</div></div><div style="display:flex;gap:8px;align-items:center"><button id="refresh">刷新数据</button><button id="logout">退出登录</button></div></div>
 <h1>运营概览</h1><p class="intro">网站访问与邮件订阅 · 数据实时读取，不保存订阅者个人邮箱</p>
+<a href="/home" class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none"><strong>编辑首页</strong><span>轮播图片、文案与广告 →</span></a>
 <div id="status" class="status">正在读取数据…</div>
 <section class="section" style="margin-top:0"><h2>自动化运行状态</h2><div class="panel"><p class="hint">最近 20 次 GitHub Actions 运行 · 失败会自动记录并提醒</p><div id="workflowRuns" class="workflowList"><div class="empty">正在读取运行记录…</div></div></div></section>
 <section class="section" id="social"><h2>试镜与课程线索</h2><div class="panel" style="overflow-wrap:anywhere">
@@ -97,7 +99,7 @@ input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10
 <script>
 const $=id=>document.getElementById(id);
 function showLogin(){ $("loginView").hidden=false; $("appView").hidden=true; }
-function showApp(){ $("loginView").hidden=true; $("appView").hidden=false; }
+function showApp(){ if(location.pathname==="/home"){location.replace("/home");return;} $("loginView").hidden=true; $("appView").hidden=false; }
 function fmt(v){return Number(v||0).toLocaleString("zh-CN")}
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();$("loginError").textContent="";
@@ -767,6 +769,21 @@ async function privateInbox(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/home" && request.method === "GET") return getHome(env.CONTENT_DRAFTS,json);
+    if (url.pathname === "/home" || url.pathname === "/api/home-editor") {
+      const signedIn = await validSession(request, env.OPS_DASHBOARD_PASSWORD);
+      if (url.pathname === "/home" && request.method === "GET") {
+        if (!signedIn) return response(PAGE);
+        const page = response(editorHTML);
+        const csp = page.headers.get("Content-Security-Policy");
+        page.headers.set("Content-Security-Policy",csp.replace("img-src data:", "img-src data: blob: https://operalab.art/assets/"));
+        return page;
+      }
+      if (!signedIn) return json({error:"请先登录后台"},401);
+      if (url.pathname !== "/api/home-editor") return json({error:"请求方式不支持"},405);
+      if (request.method !== "GET" && !sameOrigin(request)) return json({error:"请在后台页面内操作"},403);
+      return editHome(request,env.CONTENT_DRAFTS,json);
+    }
     if (url.pathname === "/api/social/tips") return submitTip(request,env.CONTENT_DRAFTS);
     if (url.pathname === inboxPath || url.pathname.startsWith(inboxPath+"/")) return privateInbox(request,env,url);
     if (url.pathname === "/api/admin/backup" && request.method === "GET") {
@@ -778,7 +795,7 @@ export default {
       try {
         const items = [];
         let totalBytes = 0;
-        for (const prefix of ["draft:"]) {
+        for (const prefix of ["draft:", "cover:"]) {
           let cursor;
           let pages = 0;
           do {

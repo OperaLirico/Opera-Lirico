@@ -1,6 +1,8 @@
 # Opera Lirico 私有运营后台
 
-后台运行在独立的 Cloudflare Worker，不部署到公开 GitHub Pages。页面需要密码登录；浏览器只接收统计汇总和邮件草稿标题，不接收订阅者邮箱或 API 密钥。
+后台运行在独立的 Cloudflare Worker，不部署到公开 GitHub Pages。页面需要密码登录。管理端可编辑首页、查看统计和草稿，不会收到订阅者邮箱或 API 密钥。
+
+[编辑首页的图片与文案](home-stage.md)
 
 ## 连接后可查看
 
