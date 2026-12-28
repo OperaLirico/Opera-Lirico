@@ -642,9 +642,25 @@ await interactionCheck(
     await sample.locator('[name="terms"]').uncheck();
     if (await sample.locator(".study-notes section").count()!==2) throw Error("Independent lyric layer");
     await sample.locator(".study-locations button").last().click();
-    if (!await sample.locator(".study-frame i").isVisible()) throw Error("Missing pointer");
+    // Both arrows are pseudo-elements. Verify their tips against the scaled scan, including scrolling.
+    const checkPointer = async (x,y) => {
+      const good = await sample.locator(".study-frame i").evaluate((m,[x,y])=>{
+        const f=m.parentElement.getBoundingClientRect();
+        const img=m.parentElement.querySelector("img").getBoundingClientRect();
+        const left=getComputedStyle(m,"::before"), top=getComputedStyle(m,"::after");
+        const row=parseFloat(left.top)+parseFloat(left.borderTopWidth);
+        const col=parseFloat(top.left)+parseFloat(top.borderLeftWidth);
+        return !m.hidden && getComputedStyle(m).visibility==="visible" &&
+          left.content!=="none" && top.content!=="none" && row>10 && row<f.height-10 && col>10 && col<f.width-10 &&
+          Math.abs(f.left+col-img.left-img.width*x/1000)<2 && Math.abs(f.top+row-img.top-img.height*y/1000)<2;
+      },[x,y]);
+      if (!good) throw Error("Pointer missed lyric");
+    };
+    await checkPointer(642,696);
     await sample.locator('[aria-label="下一页"]').click();
     await sample.locator(".study-notes h3").filter({hasText:"spuntò"}).waitFor();
+    await sample.locator(".study-locations button").last().click();
+    await checkPointer(217,178);
     await sample.locator('[name="lyrics"]').uncheck();
     if (await sample.locator(".study-notes").isVisible()) throw Error("Lyrics still visible");
     await page.keyboard.press("Escape");

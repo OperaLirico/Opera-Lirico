@@ -10,6 +10,14 @@ SEEDS = ("bsb00148461","bsb11895104","bsb11153546","bsb11895153","bsb11363027","
 PUBLIC_MARK = "https://creativecommons.org/publicdomain/mark/1.0/"
 
 
+# Pin the evidence used for the first local PDF, including the first scheduled check.
+REVIEWED = {
+    "bsb00148461": dict(title="Auber, Daniel-François-Esprit: Haydée ou Le secret. No. 8, Air",
+                        canvases=10, rights=PUBLIC_MARK,
+                        sequence="52752cf2224a4f9510349001d0861088d05949c3a643107644b54ff0e65dd4d7")
+}
+
+
 def manifest_url(key):
     if not re.fullmatch(r"bsb[0-9]{8}", key):
         raise ValueError("unapproved library identifier")
@@ -69,8 +77,8 @@ def rotate(items, previous, day, fetch, seeds=SEEDS):
     old = known.get(key,{})
     try:
         row = summary(json.loads(fetch(url)),url)
-        prior = old.get("baseline",row)
-        status = ("review_change" if prior != row else "linked" if key in linked else
+        prior = REVIEWED.get(key, old.get("baseline",row)) if key in linked else old.get("baseline",row)
+        status = ("review_change" if prior != row else "linked" if key in linked and key in REVIEWED else
                   "review_edition" if row["rights"] == PUBLIC_MARK else "check_rights")
         known[key] = dict(attempt=day,status=status,baseline=prior)
         if prior != row:

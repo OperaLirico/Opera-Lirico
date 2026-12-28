@@ -11,7 +11,20 @@ This directory is deliberately isolated from the production opportunity pipeline
 - Docling is pinned only in this isolated experiment; it is not part of production requirements.
 - The evaluation workflow is limited to this experiment branch or manual dispatch and uploads a report artifact only.
 
+## Local control · 2026-12-28
+
+Run `PYTHONPATH=. OMP_THREAD_LIMIT=1 python experiments/pdf-parser/scan_control.py` from the root with Poppler and Tesseract English data. No installation or network needed on the test machine. This is a localization check, not an automatic release test. Count each case-insensitive alphanumeric token once on the same page, within 25/1000 on each axis. The notice uses box origins from the text layer and is a positive control. The facsimile uses provisional visual marks. Times exclude preparing the page images. PDF extraction reads all pages, OCR reads only the tested pages.
+
+| File and target | Poppler 25.03.0 | Tesseract 5.5.0, PSM 11 |
+|---|---|---|
+| Bologna 2026/27 notice p. 2, three date tokens | 3/3 in 0.09 s | 3/3 in 1.57 s |
+| Millard 1874, 12 marks over four pages | 0/12 in 0.02 s | 4/12 in 5.71 s |
+
+**PARTIAL**. OCR found p, pp and smorz. on p. 3 and p on p. 4. Single letters may be incidental. Keep the existing text-first path and manual review of the scans. No new OCR deployment. MinerU, Surya and Docling have no comparable run on this pair. Do not rank them using the November conversion counts.
+
 ## Docling pilot
+
+The isolated pin moves from 2.148.0 to 2.154.0 for [GHSA-73f3-fm24-hwwp](https://github.com/docling-project/docling/security/advisories/GHSA-73f3-fm24-hwwp). Our PDF pilot uses Python rather than the affected CLI. On 2026-12-28, checked both MIT wheels against PyPI digests, the matching docling-slim version and the four imported classes statically. Full model conversion on this pin remains unverified. Keep this isolated from daily tasks.
 
 Run the evaluation script after installing requirements.txt, or run the isolated GitHub Actions workflow. It checks each selected local mirror against the existing SHA-256 manifest before parsing.
 

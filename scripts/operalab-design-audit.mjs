@@ -61,7 +61,12 @@ for (const pageName of pages) {
       const target = pathname.replace(/^\//, "");
       if (url.hash && knownHtml.has(target)) {
         const targetHtml = target === pageName ? html : fs.readFileSync(path.join(root, target), "utf8");
-        if (!collectIds(targetHtml).has(decodeURIComponent(url.hash.slice(1)))) {
+        const id = decodeURIComponent(url.hash.slice(1));
+        const route = target === "index.html" && /^music-library\/([a-z0-9-]+)\/([1-9]\d*)\/([a-f0-9]{64})$/.exec(id);
+        const validReader = route && collectIds(targetHtml).has("music-library") &&
+          JSON.parse(fs.readFileSync("data/study/index.json","utf8")).editions.some(e =>
+            e.id === route[1] && e.pages.length >= Number(route[2]) && e.sha256 === route[3]);
+        if (!collectIds(targetHtml).has(id) && !validReader) {
           issues.push({ level: "warning", page: pageName, message: `Anchor target not found in ${target}: ${url.hash}` });
         }
       }

@@ -67,6 +67,14 @@ class CatalogueTest(unittest.TestCase):
         self.assertEqual(failed["status"],"retry")
         self.assertEqual(first["records"][self.key]["baseline"],failed["baseline"])
 
+    def test_first_live_check_compares_with_the_reviewed_manifest(self):
+        item = {"score":{"source_url":"https://www.digitale-sammlungen.de/en/view/bsb00148461?page=4"}}
+        result = rotate([item], {}, "2026-12-29", lambda url: json.dumps(self.m))
+        record = result["records"][self.key]
+        self.assertEqual(record["status"], "review_change")
+        self.assertEqual(record["baseline"]["canvases"], 10)
+        self.assertEqual(record["observed"]["canvases"], 2)
+
     def test_manifest_id_and_canvas_identity(self):
         with self.assertRaises(ValueError):
             manifest_url("../other")
