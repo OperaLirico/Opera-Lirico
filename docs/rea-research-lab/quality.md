@@ -1,5 +1,19 @@
 # REA 自主能力评估与 OperaLab 质量工程升级计划
 
+## V1.8 · 2026-12-28 · 扫描印本的提取、定位与发布
+
+**E29 · 资料校验**　[日更运行](https://github.com/OperaLirico/Opera-Lirico/actions/runs/52269750827)收录 5 个外链版本。对比 `ac1a69f`，再加一份奥贝尔公版声乐钢琴谱，去重后 95 → 96 版，全剧卷仍为 16 卷。馆藏标识、页序、权利基线与回滚见[读谱记录](../repertoire-score-viewer-implementation.md)。在日更审计文件的临时副本上运行 `python repertoire_study.py --daily --positions`，九个读谱来源匹配，BSB 目录与人工核对的基准相符。同日第二次禁止网络访问后结果相同。首个定时轮查仍需观察。不要为验证重写正式采集统计。
+
+**E30 · 扫描页定位**　[同样本对照](../../experiments/pdf-parser/README.md)中 OCR 只命中 4/12 个术语位置。决策为 PARTIAL，继续目读和独立校阅。与此分开测试渲染。在同一张 1415 × 1800 的 Millard 第 1 页上，以手记中的 6 个坐标为输入。320、390、1280 宽度各测一遍。原阅读器点击后在 150% 视图计算两枚箭头的交点，Annotorious 在相同图宽以 32 × 24 原图像素矩形的中心定位。两轴误差均小于 2 CSS 像素才算命中。两者各 18/18。首轮适配误用 width / height 导致矩形无面积，已改用 w / h 并加入非零面积断言。比较只说明同一坐标能否复现，不能证明原词正确、无遮挡或教学效果。
+
+**决定**　REJECTED（仅针对向学生端引入新组件）。现有页边显示已满足本次目标。候选的独立 UMD 脚本和样式共 121,815 字节，当前没有学生绘制矩形的需求。未增加站点依赖。测试所用 npm 包 [@annotorious/annotorious 3.10.1](https://www.npmjs.com/package/@annotorious/annotorious/v/3.10.1) 于 12 月 18 日发布，BSD-3-Clause。查询 GitHub 对该直接版本的公开公告为空，未据此推断依赖树安全。仅在断网的空白上下文使用，既不加载到官网，也不发出数据。
+
+**复验**　用现有 Playwright 和本地生产包。先运行 `node scripts/build-public.mjs --production`，在另一终端运行 `python -m http.server 4173 --bind 127.0.0.1 --directory _site`。将上述固定版本的 npm 发行包在仓库外解包，勿执行安装脚本。运行 `node tests/score_overlay.mjs /path/to/package/dist`。可通过 CHROMIUM_PATH 指向本机 Chromium。脚本要求两个发行文件完全匹配固定摘要，正文图片与索引相符。单独复验，不加入每日工作流。移除可选实验只需移除该测试文件。
+
+**交付核验**　[PR 298](https://github.com/OperaLirico/Opera-Lirico/pull/298) 的 6 组检查通过。[Pages](https://github.com/OperaLirico/Opera-Lirico/actions/runs/52381980297) 发布 `d9c3d11`。正式域名抽查 25 个响应与对应生产构建逐字节相同，包含新增九张页图、原谱 PDF、目录、音乐机会数据和发声解剖。站点草稿路径返回 404。仅公开既有手记中的前奏与第一句，没有将整曲译稿转正。需独立签核和学生实测，尚无新增用户或完整 L6 的验收证据。
+
+**P0 例外**　[周报记录](https://github.com/OperaLirico/Opera-Lirico/actions/runs/52356531555)的发送步骤被冲突规则拒绝。复核[斯波莱托官网](https://tls-belli.it/libere-audizioni/)、[英文简章](https://tls-belli.it/wp-content/uploads/2026/11/Audizioni-Libere-2027_ENG.docx.pdf)和[意大利文简章](https://tls-belli.it/wp-content/uploads/2026/11/Audizioni-Libere-2027_ITA.docx.pdf)，前两者为 2027 年 2 月 1 日，后者为 2026 年 2 月 1 日。原站仍显示需核对的提示，不使用该日倒计时。等待剧院统一口径，保持群发保护，不手动补发。
+
 ## V1.7 · 2026-12-27 · 版本和页码直达、瞬时故障恢复
 
 **E27**　基线 `85dd092` 已切换到 operalab.art。92 个音乐详情中 7 个版本有在线读谱，能从详情直接进入的原为 0。现在 7 个都能直达，其他 85 个不增加入口。页面链接包含版本编号、从 1 起的文件页码和完整 PDF SHA-256。只在已审核的本地曲库中查找，再核对索引和图像。换版后旧链接提示重选，禁止跳转到近似版本。复制链接不带查询参数，内审模式不提供复制功能。
