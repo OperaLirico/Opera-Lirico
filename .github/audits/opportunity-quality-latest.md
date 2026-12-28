@@ -1,6 +1,6 @@
 # Daily opportunity data quality
 
-- Generated: 2026-12-27T14:29:35+01:00 (Europe/Rome)
+- Generated: 2026-12-28T17:51:26+01:00 (Europe/Rome)
 - Records in file: 29
 - Published records in file: 13
 - Conflicting deadlines (excluded from open count): 1
