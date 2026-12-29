@@ -1,0 +1,22 @@
+<view wx:if="{{record}}" class="pad detail">
+  <view class="issue">{{record.category}} · {{edition}}</view>
+  <view class="heading">{{record.title}}</view>
+  <view wx:if="{{status === '已截止'}}" class="warning">本期已截止</view>
+  <view class="actions">
+    <button class="primary" bindtap="save">{{saved ? '取消收藏' : '收藏到本机'}}</button>
+    <button class="share" open-type="share">分享给同学</button>
+  </view>
+  <view class="attr" wx:for="{{record.facts}}" wx:key="label">
+    <view class="label">{{item.label}}</view>
+    <view class="value">{{item.value}}</view>
+  </view>
+  <view class="note" wx:if="{{record.note}}">{{record.note}}</view>
+  <view class="sources">原始资料</view>
+  <view class="source" wx:for="{{links}}" wx:key="url">
+    <button class="copy" data-index="{{index}}" bindtap="copy">复制链接</button>
+    <view class="sourceTitle">{{item.label}}</view>
+    <text class="url" user-select="{{true}}">{{item.url}}</text>
+  </view>
+  <view class="foot">离线版仅收录资料和链接。复制后请在浏览器中打开。</view>
+</view>
+<view wx:else class="blank">本期没有这条资料<button class="more" bindtap="discover">返回首页</button></view>

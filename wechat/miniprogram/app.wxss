@@ -1,0 +1,57 @@
+page { background:#faf8f2; color:#241d19; font-size:29rpx; line-height:1.55; }
+button { margin:0; padding:0; font:inherit; font-size:29rpx; color:inherit; background:none; border-radius:0; line-height:1.4; }
+button::after { border:0; }
+button.button-hover { background-color:rgba(116,32,55,.09); }
+.pad { padding:0 34rpx 60rpx; }
+.cover { position:relative; background:#42181c; color:#fff9ed; }
+.photo,.shade { position:absolute; width:100%; height:100%; top:0; left:0; }
+.shade { background:linear-gradient(90deg,rgba(30,8,7,.90),rgba(38,10,10,.34) 80%,rgba(38,10,10,.25)); }
+.plain .shade { background:#641e30; }
+.headline { position:relative; padding:41rpx 34rpx 32rpx; }
+.issue { font-size:25rpx; letter-spacing:1rpx; }
+.heading,.name,.sources { font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif; font-weight:bold; }
+.heading { font-size:57rpx; margin:9rpx 0 32rpx; line-height:1.32; }
+.search { display:flex; background:#fffdf8; color:#231d1b; height:88rpx; border-radius:9rpx; align-items:center; }
+.lens { width:20rpx; height:20rpx; border:3rpx solid #6e6058; margin:0 28rpx 4rpx 27rpx; border-radius:50%; position:relative; }
+.lens::after { content:''; position:absolute; height:3rpx; width:13rpx; background:#6e6058; transform:rotate(45deg); right:-10rpx; bottom:-5rpx; }
+.query { flex:1; min-width:0; height:80rpx; font-size:30rpx; }
+.clear { width:84rpx; font-size:42rpx; color:#7e283c; }
+.filters { display:flex; flex-wrap:wrap; justify-content:space-between; border-bottom:1rpx solid #cfc8bd; }
+.filter { padding:28rpx 2rpx 20rpx; font-size:28rpx; color:#60564f; border-bottom:5rpx solid transparent; }
+.filter.current { color:#7a1e35; font-weight:bold; border-color:#7a1e35; }
+.count { display:flex; justify-content:space-between; align-items:center; min-height:80rpx; font-size:25rpx; color:#746960; }
+.reset { padding:19rpx 0 19rpx 16rpx; color:#7a1e35; }
+.row { display:flex; border-top:1rpx solid #dbd3c8; }
+.entry { flex:1; min-width:0; display:flex; padding:30rpx 0 32rpx; align-items:flex-start; }
+.date { flex-shrink:0; width:119rpx; margin-right:22rpx; padding:0 13rpx 0 0; border-right:1rpx solid #d6cdbf; text-align:center; font-size:24rpx; color:#6f6259; }
+.day { font-family:Georgia,"Times New Roman",serif; color:#742037; font-size:43rpx; line-height:1.18; letter-spacing:-1rpx; }
+.status { color:#742037; font-size:24rpx; margin-top:5rpx; }
+.info { flex:1; min-width:0; overflow-wrap:break-word; }
+.kicker,.detail .issue,.warning,.copy { font-size:26rpx; color:#81203b; }
+.name { margin:9rpx 0; font-size:34rpx; line-height:1.42; }
+.session,.sub { color:#635851; font-size:26rpx; }
+.sub { margin-top:4rpx; }
+.mark { width:75rpx; height:98rpx; margin-right:-13rpx; padding-top:11rpx; display:flex; justify-content:center; align-items:center; }
+.ribbon { width:22rpx; height:31rpx; border:3rpx solid #87344b; border-bottom:none; position:relative; border-radius:4rpx 4rpx 0 0; }
+.ribbon::before,.ribbon::after { content:''; position:absolute; height:3rpx; width:16rpx; bottom:2rpx; background:#87344b; }
+.ribbon::before { left:-2rpx; transform:rotate(-30deg); }
+.ribbon::after { right:-2rpx; transform:rotate(30deg); }
+.marked .ribbon { background:#87344b; }
+.more,.primary,.share { padding:21rpx 24rpx; border-radius:9rpx; border:2rpx solid #782039; color:#782039; }
+.more { margin:32rpx auto; width:65%; }
+.blank { padding:100rpx 30rpx 40rpx; text-align:center; color:#695e55; }
+.foot { padding:40rpx 0; font-size:24rpx; color:#73685f; }
+.detail { padding-top:38rpx; }
+.detail .heading { font-size:46rpx; margin-top:20rpx; overflow-wrap:break-word; }
+.actions { display:flex; margin:30rpx 0 40rpx; }
+.primary,.share { flex:1; }
+.primary,.primary.button-hover { background:#782039; color:white; margin-right:22rpx; }
+.attr,.source { padding:21rpx 0; border-top:1rpx solid #d6cfc2; }
+.attr { display:flex; align-items:baseline; }
+.label { color:#6f6259; font-size:26rpx; width:153rpx; padding-right:21rpx; flex-shrink:0; }
+.value { flex:1; min-width:0; overflow-wrap:anywhere; }
+.note { margin-top:22rpx; line-height:1.8; }
+.sources { margin:52rpx 0 20rpx; font-size:38rpx; }
+.copy { float:right; padding:21rpx 10rpx 21rpx 20rpx; margin-top:-13rpx; }
+.sourceTitle { font-weight:bold; }
+.url { display:block; font-size:24rpx; color:#685e58; word-break:break-all; margin-top:12rpx; }

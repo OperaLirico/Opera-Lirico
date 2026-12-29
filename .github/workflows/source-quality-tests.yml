@@ -27,6 +27,10 @@ on:
       - "data/masterclass_candidates.json"
       - "ops-dashboard/**"
       - "tests/**"
+      - "wechat/**"
+      - "scripts/build-wechat.mjs"
+      - "scripts/public-catalog.mjs"
+      - "edition.js"
       - "data/opportunity.schema.json"
       - "data/source_fetch_policies.json"
   pull_request:
@@ -68,6 +72,10 @@ on:
       - "audit_workflow_security.py"
       - ".github/workflows/**"
       - "tests/**"
+      - "wechat/**"
+      - "scripts/build-wechat.mjs"
+      - "scripts/public-catalog.mjs"
+      - "edition.js"
       - "data/opportunity.schema.json"
       - "data/source_fetch_policies.json"
   workflow_dispatch:
