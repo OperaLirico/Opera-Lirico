@@ -19,6 +19,8 @@ from scripts.public_site import PUBLIC_BASE
 import sys
 import urllib.error
 import urllib.request
+from http.client import HTTPException
+from scripts.verified_read import EvidenceGap, verified_read
 from datetime import date, datetime, timedelta, timezone
 
 GRAPHQL = "https://api.cloudflare.com/client/v4/graphql"
@@ -133,7 +135,62 @@ def assess_traffic_freshness(
     return problems, notes
 
 
-def main() -> int:
+class InvalidWindow(ValueError):
+    """Fixed diagnostic safe for the Actions summary."""
+
+
+def read_window(now, failures, queries):
+    """Retry a contradictory empty chart once with explicit UTC boundaries.
+
+    Both requests are read-only GraphQL queries. No beacon, write or newsletter
+    operation is eligible. A replacement must pass every check on its own.
+    """
+    since, until = analytics_window(now)
+    end = now.astimezone(timezone.utc).date()
+    start = end - timedelta(days=6)
+    initial = QUERY % (ACCOUNT, SITE_TAG, start, end, SITE_TAG, since, until)
+    alternate = QUERY.replace("date_geq:", "datetime_geq:").replace("date_leq:", "datetime_lt:")
+    alternate %= (ACCOUNT, SITE_TAG, f"{start}T00:00:00Z", until, SITE_TAG, since, until)
+
+    def request(query):
+        queries.append("datetime" if query == alternate else "date")
+        return post_json(GRAPHQL, {"query": query}, {"Authorization": "Bearer " + TOKEN})
+
+    def verify(body):
+        if not isinstance(body, dict) or body.get("errors"):
+            raise InvalidWindow("Cloudflare GraphQL 返回错误")
+        accounts = body["data"]["viewer"]["accounts"]
+        if not isinstance(accounts, list) or len(accounts) != 1 or not isinstance(accounts[0], dict):
+            raise InvalidWindow("统计账户缺失或范围不唯一")
+        recent = rolling_pageviews(accounts[0])
+        rows = accounts[0]["rumPageloadEventsAdaptiveGroups"]
+        if not isinstance(rows, list) or len(rows) > 7:
+            raise InvalidWindow("每日统计分组异常")
+        days = {}
+        for row in rows:
+            stamp = date.fromisoformat(row["dimensions"]["date"])
+            views, visits = row["count"], row["sum"]["visits"]
+            if stamp in days or not start <= stamp <= end:
+                raise InvalidWindow("统计日期重复或超出本次查询范围")
+            if any(type(n) is not int or n < 0 for n in (views, visits)):
+                raise InvalidWindow("统计值缺失或无效")
+            days[stamp] = (views, visits)
+        total = sum(v for v, _ in days.values())
+        if not total and recent:
+            raise EvidenceGap("7 天无数据但 48 小时有浏览，不能确认统计")
+        if not total:
+            raise InvalidWindow("最近 7 天没有有效浏览记录")
+        # Do not let two mutually incompatible responses certify each other.
+        overlapping = sum(views for stamp, (views, _) in days.items() if stamp >= end - timedelta(days=2))
+        if "EvidenceGap" in failures and not 0 < recent <= overlapping:
+            raise InvalidWindow("复核的每日分组与 48 小时计数仍不一致")
+        return days, recent
+
+    return verified_read(lambda: request(initial), verify, alternate=lambda: request(alternate),
+                         failures=failures)
+
+
+def main(now=None) -> int:
     problems: list[str] = []
     notes: list[str] = []
 
@@ -141,53 +198,27 @@ def main() -> int:
         print("CF_ANALYTICS_API_TOKEN 或 CF_ACCOUNT_ID 缺失，无法运行看门狗。", file=sys.stderr)
         return 1
 
-    now = datetime.now(timezone.utc)
+    now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     since, until = analytics_window(now)
     today = now.date()
     start = (today - timedelta(days=6)).isoformat()
     end = today.isoformat()
 
-    body = post_json(
-        GRAPHQL,
-        {"query": QUERY % (ACCOUNT, SITE_TAG, start, end, SITE_TAG, since, until)},
-        {"Authorization": "Bearer " + TOKEN},
-    )
-    if body.get("errors"):
-        problems.append("Cloudflare GraphQL 返回错误：" + str(body["errors"])[:300])
-
-    accounts = ((body.get("data") or {}).get("viewer") or {}).get("accounts") or []
-    rows = (accounts[0] if accounts else {}).get("rumPageloadEventsAdaptiveGroups") or []
-    if not accounts:
-        problems.append("账户查询返回空：CF_ACCOUNT_ID 与 Token 作用域不一致")
-    elif not rows:
-        problems.append(f"最近 7 天（{start} 至 {end}）没有任何统计记录：siteTag 可能失效或脚本未上报")
-
-    days = []
-    for row in rows:
-        try:
-            days.append(
-                {
-                    "date": date.fromisoformat(row["dimensions"]["date"]),
-                    "pageviews": int(row["count"]),
-                    "visits": int((row.get("sum") or {}).get("visits") or 0),
-                }
-            )
-        except (KeyError, TypeError, ValueError):
-            problems.append("返回结构异常：" + str(row)[:200])
-
-    days.sort(key=lambda item: item["date"])
-    pv7 = sum(day["pageviews"] for day in days)
-    visits7 = sum(day["visits"] for day in days)
-    latest = max((d["date"] for d in days if d["pageviews"] > 0), default=None)
-    last48 = None
-    if accounts:
-        try:
-            last48 = rolling_pageviews(accounts[0])
-        except ValueError as exc:
-            problems.append(str(exc))
-    if days and pv7 == 0:
-        problems.append("最近 7 天的所有日期都没有浏览记录")
-    if last48 is not None:
+    failures, queries = [], []
+    days = {}
+    pv7 = visits7 = latest = last48 = None
+    try:
+        days, last48 = read_window(now, failures, queries)
+    except (ValueError, KeyError, TypeError, AttributeError, OSError, HTTPException) as exc:
+        # Keep response bodies and account identifiers out of error summaries.
+        problems.append(str(exc) if isinstance(exc, (InvalidWindow, EvidenceGap))
+                        else f"统计复核失败（{type(exc).__name__}）")
+    else:
+        pv7 = sum(count for count, _ in days.values())
+        visits7 = sum(visits for _, visits in days.values())
+        latest = max(day for day, (count, _) in days.items() if count)
+        if failures:
+            notes.append("首次读取异常，复查通过" + ("（UTC 时间区间）" if "EvidenceGap" in failures else "（同一查询）"))
         traffic_problems, traffic_notes = assess_traffic_freshness(pv7, last48, latest, today)
         problems.extend(traffic_problems)
         notes.extend(traffic_notes)
@@ -212,7 +243,8 @@ def main() -> int:
                 "window": {"start": start, "end": end},
                 "rolling_utc": {"since":since, "until":until},
                 "state": state,
-                "site_tag": SITE_TAG,
+                "read_trace": failures,
+                "queries": queries,
                 "days_with_data": len(days),
                 "pageviews_7d": pv7,
                 "visits_7d": visits7,
@@ -231,7 +263,12 @@ def main() -> int:
         with open(summary_path, "a", encoding="utf-8") as handle:
             handle.write("## 访问统计看门狗\n")
             handle.write(f"- 窗口：{start} → {end}，有效日期 {len(days)} 天\n")
-            handle.write(f"- 7 天浏览 **{pv7}** / 访问 **{visits7}**；最近 48h 浏览 **{last48}**\n")
+            if failures:
+                handle.write(f"- 读取异常　{', '.join(failures)}\n")
+            if pv7 is None:
+                handle.write("- 统计未通过核验，本轮数值不可用\n")
+            else:
+                handle.write(f"- 7 天浏览 **{pv7}** / 访问 **{visits7}**，最近 48h 浏览 **{last48}**\n")
             handle.write(f"- 结论：**{state}**\n")
             for item in problems:
                 handle.write(f"- ❌ {item}\n")
