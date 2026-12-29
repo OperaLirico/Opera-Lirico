@@ -35,6 +35,62 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
+def verify_recovery(previous, merged, incoming, scheduled, receipts):
+    """Independently reconcile the before/after ledger, before any file is written."""
+    from urllib.parse import urlsplit
+    import re
+    current = {row["url"]: row for row in merged}
+    observed = {row["url"]: row for row in incoming}
+    require(len(current) == len(merged) and len(observed) == len(incoming), "duplicate page observation")
+    require(scheduled <= observed.keys(), "missing scheduled recheck")
+    recovered = []
+    failed = []
+    for url in sorted(scheduled):
+        old = previous[url]
+        new = current[url]
+        seen = observed[url]
+        require(old["fetch_status"] == "fetch_error" and old.get("fetch_error"), "not a recorded failure")
+        require(new.get("publication_status") == old.get("publication_status") == "not_publishable"
+                and new.get("review_status") == old.get("review_status") == "pending_source_verification",
+                "recovery cannot approve a candidate")
+        require(new["source_domain"] == old["source_domain"] and new["last_seen_at"] == seen["last_seen_at"]
+                and datetime.fromisoformat(new["last_seen_at"]) > datetime.fromisoformat(old["last_seen_at"]),
+                "missing fresh observation")
+        require(seen["fetch_status"] == new["fetch_status"], "recheck status mismatch")
+        if new["fetch_status"] != "ok":
+            require(new.get("content_sha256") == old.get("content_sha256"), "lost last known evidence")
+            failed.append({"url": url, "result": seen.get("fetch_error") or seen["fetch_status"]})
+            continue
+        require(new.get("final_url") in {url, old.get("final_url")}
+                and urlsplit(new["final_url"]).netloc == urlsplit(url).netloc
+                and urlsplit(new["final_url"]).scheme == "https", "unverified recovery target")
+        digest = seen.get("content_sha256", "")
+        require(receipts.get(url) == (new["final_url"], digest)
+                and re.fullmatch(r"[a-f0-9]{64}", digest) and new.get("content_sha256") == digest
+                and seen.get("extraction_status") == "html" and seen.get("title")
+                and new.get("content_excerpt") == seen.get("content_excerpt", "")[:700]
+                and len(new.get("content_excerpt", "").strip()) >= 70
+                and new.get("extracted_at") == new["last_seen_at"]
+                and "fetch_error" not in new and "consecutive_failures" not in new,
+                "incomplete recovery evidence")
+        recovered.append({"url": url, "before": old["fetch_error"], "sha256": digest})
+    return {"scheduled": len(scheduled), "restored": recovered, "pending": failed}
+
+
+def fetch_summary(reviews):
+    """Keep incident stock, latest batch and access limits on separate denominators."""
+    from collections import Counter
+    pages = reviews["pages"]
+    errors = [p for p in pages if p.get("fetch_status") == "fetch_error"]
+    run = next(iter(reviews.get("runs", [])), {})
+    by_cause = Counter((p.get("fetch_error") or "unknown").split(":")[0] for p in errors)
+    return dict(fetch_errors=len(errors), failed_domains=len({p.get("source_domain") for p in errors}),
+                failures_by_cause=dict(by_cause),
+                access_limited=sum(p.get("fetch_status") in {"blocked_by_robots", "robots_unavailable"} for p in pages),
+                last_batch={k:run.get(k) for k in ("started_at","pages_checked","fetch_errors","access_limited")},
+                confirmed_recoveries=len(run["recovery"]["restored"]) if "recovery" in run else None)
+
+
 def verify(rows, watch, selected, body, now, sending=False):
     """Use a separate calendar calculation and inspect the actual rendered list."""
     local = now.astimezone(ROME)
@@ -115,8 +171,7 @@ if __name__ == '__main__':
         _, _, metrics = evaluate(root,now)
         result.update(metrics)
         reviews = json.loads((root/'data/italy_official_page_reviews.json').read_text())
-        pages = reviews['pages']
-        result['fetch_errors'] = sum(p.get('fetch_status')=='fetch_error' for p in pages)
+        result.update(fetch_summary(reviews))
         result['priority'] = 'check official conflicts' if metrics['held'] else 'check fetch errors'
         result['decision'] = 'PARTIAL' if metrics['held'] or result['fetch_errors'] else 'PASS'
     finally:

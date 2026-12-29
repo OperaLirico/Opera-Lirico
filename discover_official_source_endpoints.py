@@ -8,6 +8,7 @@ crawl arbitrary site paths or auto-publish content.
 from __future__ import annotations
 
 import argparse
+from discovery_queue import document_base
 from social_sources import priority_domains
 from datetime import datetime, timedelta
 from html.parser import HTMLParser
@@ -90,8 +91,11 @@ class RssLinkParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.links: list[str] = []
+        self.base = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        if tag == "base" and self.base is None:
+            self.base = dict(attrs).get("href")
         if tag.lower() != "link":
             return
         values = {key.lower(): value or "" for key, value in attrs}
@@ -105,6 +109,7 @@ class RssLinkParser(HTMLParser):
 def parse_rss_links(html: str, base_url: str) -> list[str]:
     parser = RssLinkParser()
     parser.feed(html)
+    base_url = document_base(base_url, parser.base)
     return sorted({
         url for url in {urllib.parse.urljoin(base_url, link) for link in parser.links}
         if not re.search(r"/comments/feed/?$", urllib.parse.urlsplit(url).path, re.I)
@@ -406,9 +411,12 @@ def scan_source(source: dict, checked_at: str) -> dict:
         if homepage_status == 200 and homepage_text:
             # A same-site home page can expose announcement links without a feed.
             if host_of(final_home) == source["domain"]:
+                parser = RssLinkParser()
+                parser.feed(homepage_text)
+                base = document_base(final_home, parser.base)
                 for match in re.finditer(r"""<a\b[^>]*?\shref\s*=\s*["']([^"'<>\s]+)["']""", homepage_text, re.I):
                     try:
-                        link = urllib.parse.urljoin(final_home, html.unescape(match[1]))
+                        link = urllib.parse.urljoin(base, html.unescape(match[1]))
                         parts = urllib.parse.urlsplit(link)
                         if (parts.scheme in ("https", "http") and not parts.username and not parts.port
                                 and host_of(link) == source["domain"] and "@" not in parts.path

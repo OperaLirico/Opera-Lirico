@@ -4,8 +4,9 @@ from __future__ import annotations
 
 import argparse
 from social_sources import priority_domains
+from rea_weekly_check import verify_recovery
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
 from hashlib import sha256
 from html.parser import HTMLParser
@@ -115,7 +116,7 @@ class PageParser(HTMLParser):
     SKIP_CLASSES = {"sidebar", "widget-area", "related-posts", "related-content", "site-navigation", "main-navigation", "breadcrumb", "cookie-banner", "cookie-notice", "cookie-consent"}
     SKIP_IDS = {"secondary", "sidebar", "site-header", "site-footer", "navigation", "menu"}
     CONTENT_CLASSES = {
-        "entry-content", "post-content", "article-content", "main-content",
+        "entry-content", "entry-content-wrapper", "post-content", "article-content", "main-content",
         "page-content", "site-main", "content-area", "primary-content", "primary",
     }
 
@@ -127,6 +128,8 @@ class PageParser(HTMLParser):
         self.content_text_parts: list[str] = []
         self.fallback_text_parts: list[str] = []
         self.meta_description = ""
+        self.base = None
+        self.canonicals = []
         self.in_title = False
         self.in_heading = False
         self.skip_depth = 0
@@ -143,6 +146,10 @@ class PageParser(HTMLParser):
         is_skip = tag in self.SKIP_TAGS or bool(classes & self.SKIP_CLASSES) or bool(identifiers & self.SKIP_IDS)
         is_content = tag in {"main", "article"} or bool((classes | identifiers) & self.CONTENT_CLASSES)
         if tag in self.VOID_TAGS:
+            if tag == "base" and self.base is None and "href" in values:
+                self.base = values["href"]
+            if tag == "link" and "canonical" in values.get("rel", "").lower().split():
+                self.canonicals.append(values.get("href", ""))
             if tag == "meta" and (values.get("name") or values.get("property", "")).casefold() in {"description", "og:description"}:
                 self.meta_description = values.get("content", "")[:1000]
             return
@@ -214,15 +221,17 @@ def email_link(url):
 def extract_html_page(html: str, base_url: str = "") -> dict:
     parser = PageParser()
     parser.feed(html)
+    link_base = queue.document_base(base_url, parser.base)
     content_text = parser.content_text_parts or parser.fallback_text_parts
     content_headings = parser.content_heading_parts or parser.fallback_heading_parts
     base_host = (urllib.parse.urlsplit(base_url).hostname or "").casefold().removeprefix("www.")
     pdf_links: list[str] = []
+    article_pdfs = []
     related_announcement_links: list[dict] = []
     for anchor in parser.links:
         if email_link(anchor["href"]):
             continue
-        href = urllib.parse.urljoin(base_url, anchor["href"])
+        href = urllib.parse.urljoin(link_base, anchor["href"])
         parts = urllib.parse.urlsplit(href)
         anchor_label = " ".join((anchor.get("text", ""), anchor.get("title", "")))
         is_pdf = bool(re.search(r"\.pdf(?:$|[?#])", parts.path + ("?" + parts.query if parts.query else ""), re.I))
@@ -232,6 +241,9 @@ def extract_html_page(html: str, base_url: str = "") -> dict:
             or (base_host and parts.hostname.casefold().removeprefix("www.").endswith("." + base_host))
         )
         if href.startswith(("http://", "https://")) and same_site and (is_pdf or labelled_pdf):
+            if (anchor.get("in_content") and is_pdf and parts.scheme == "https"
+                    and parts.netloc == urllib.parse.urlsplit(base_url).netloc and not parts.query):
+                article_pdfs.append(href)
             if href not in pdf_links:
                 pdf_links.append(href)
         signal_text = anchor_label + " " + parts.path
@@ -247,11 +259,13 @@ def extract_html_page(html: str, base_url: str = "") -> dict:
             if href not in {row["url"] for row in related_announcement_links}:
                 related_announcement_links.append({"url": href, "anchor_text": clean_text(anchor_label)[:240]})
     return {
+        "canonicals": [urllib.parse.urljoin(link_base, href) if href else "" for href in parser.canonicals],
         "title": clean_text(" ".join(parser.title_parts))[:500],
         "heading": clean_text(" ".join(content_headings))[:500],
         "meta_description": clean_text(parser.meta_description)[:1000],
         "text": clean_text(" ".join(content_text))[:MAX_TEXT],
         "pdf_links": pdf_links[:20],
+        "article_pdfs": list(dict.fromkeys(article_pdfs))[:3],
         "related_announcement_links": related_announcement_links[:20],
     }
 
@@ -348,7 +362,10 @@ def get_robots(root: str) -> tuple[urllib.robotparser.RobotFileParser | None, st
     request = urllib.request.Request(robots_url, headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-            text = response.read(500_000).decode("utf-8", errors="replace")
+            raw = response.read(500_001)
+            if response.status != 200 or len(raw) > 500_000 or b"<html" in raw[:512].lower():
+                return None, "invalid_robots_response"
+            text = raw.decode("utf-8", errors="replace")
         parser = urllib.robotparser.RobotFileParser()
         parser.set_url(robots_url)
         parser.parse(text.splitlines())
@@ -373,19 +390,42 @@ def request_url(url: str) -> str:
     ))
 
 
-def fetch_page(url: str) -> tuple[bytes, int, str, str, str]:
+class RecoveryRedirect(urllib.request.HTTPRedirectHandler):
+    """Only revisit an exact, previously recorded, same-origin destination."""
+    def __init__(self, expected, robots):
+        self.expected = expected
+        self.robots = robots
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        source, target = map(urllib.parse.urlsplit, (req.full_url, newurl))
+        if (newurl != self.expected or target.scheme != "https" or source.netloc != target.netloc
+                or not self.robots.can_fetch(USER_AGENT, newurl)):
+            return None
+        self.expected = None
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def fetch_page(url: str, *, recovery=None) -> tuple[bytes, int, str, str, str]:
     request = urllib.request.Request(request_url(url), headers={"User-Agent": USER_AGENT, "Accept": "text/html,application/pdf,*/*"})
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+        read = urllib.request.build_opener(recovery).open if recovery else urllib.request.urlopen
+        with read(request, timeout=18 if recovery else TIMEOUT) as response:
             # Bound all downloads and only extend the limit for actual PDF data.
             prefix = response.read(5)
             limit = MAX_PDF_BYTES if prefix == b"%PDF-" else MAX_BYTES
+            length = response.headers.get("Content-Length", "")
+            declared = int(length) if isinstance(length, str) and length.isdecimal() else None
+            if declared is not None and declared > limit:
+                return b"", response.status, response.headers.get("Content-Type", ""), response.geturl(), "too_large"
             body = prefix + response.read(limit + 1 - len(prefix))
+            if declared is not None and len(body) != declared and len(body) <= limit:
+                return b"", response.status, "", response.geturl(), "incomplete_body"
             if len(body) > limit:
                 return b"", response.status, response.headers.get("Content-Type", ""), response.geturl(), "too_large"
             return body, response.status, response.headers.get("Content-Type", ""), response.geturl(), response.headers.get("Last-Modified", "")
     except urllib.error.HTTPError as exc:
-        return b"", exc.code, exc.headers.get("Content-Type", ""), url, ""
+        headers = exc.headers or {}
+        return b"", exc.code, headers.get("Content-Type", ""), url, headers.get("Retry-After", "")
     except Exception as exc:
         return b"", 0, "", url, f"{type(exc).__name__}: {exc}"[:300]
 
@@ -596,10 +636,13 @@ def merge_page_reviews(existing: list[dict], incoming: list[dict]) -> list[dict]
     for row in incoming:
         prior = by_url.get(row["url"], {})
         item = {**prior, **row}
+        if "retry_after" not in row:
+            item.pop("retry_after", None)
         if row.get("fetch_status") == "ok":
             item.pop("consecutive_failures", None)
             item.pop("fetch_error", None)
             item.pop("robots_status", None)
+            item.pop("pending_attachments", None)
         elif prior.get("content_sha256"):
             # Preserve the last successful extraction timestamp on failed checks.
             item["extracted_at"] = prior.get("extracted_at", row["extracted_at"])
@@ -633,12 +676,24 @@ def age_hours(row, now):
         return float("inf")
 
 
+def next_retry(value, now):
+    try:
+        until = now + timedelta(seconds=int(value)) if value.isdecimal() else parsedate_to_datetime(value)
+        if until > now:
+            return until.isoformat(timespec="seconds")
+    except (ValueError, TypeError, OverflowError):
+        pass
+    return None
+
+
 def cooling(row, now):
+    if row.get("retry_after") and now < datetime.fromisoformat(row["retry_after"]):
+        return True
     status = row.get("fetch_status")
     if status == "blocked_by_robots":
         return age_hours(row, now) < 168
     if status in {"robots_unavailable", "fetch_error"}:
-        permanent = row.get("fetch_error") in {"HTTP 401", "HTTP 403", "HTTP 404", "HTTP 410"}
+        permanent = row.get("fetch_error") in {"HTTP 401", "HTTP 403", "HTTP 404", "HTTP 410", "HTTP 429", "too_large"}
         consecutive = max(row.get("consecutive_failures",1)-1,0)
         hours = min(24*14, (72 if permanent else 8) * (2 ** min(4,consecutive)))
         return age_hours(row, now) < hours
@@ -683,9 +738,10 @@ def coverage_batch(candidates, sources, previous, limit, now):
 def navigation_links(html, base):
     parser = PageParser()
     parser.feed(html)
+    link_base = queue.document_base(base, parser.base)
     links = {}
     for a in parser.links:
-        url = urllib.parse.urldefrag(urllib.parse.urljoin(base, a["href"]))[0]
+        url = urllib.parse.urldefrag(urllib.parse.urljoin(link_base, a["href"]))[0]
         parts = urllib.parse.urlsplit(url)
         if parts.scheme not in {"https", "http"} or parts.netloc != urllib.parse.urlsplit(base).netloc:
             continue
@@ -697,6 +753,72 @@ def navigation_links(html, base):
     return sorted(links.values(), key=lambda x: (
         not bool(queue.VOCAL.search(x["url"]+" "+x["anchor_text"])),
         bool(queue.ARCHIVE.search(x["url"]+" "+x["anchor_text"]))))[:15]
+
+
+def recovery_batch(previous, candidates, sources, now, limit):
+    """Retry overdue transient HTML failures even after sitemap rotation.
+
+    Only reuse registered HTTPS origins. An alias also needs an existing
+    endpoint and a prior successful read of that exact page. No URL guessing.
+    """
+    if not limit:
+        return []
+    by_domain = {}
+    for url, old in previous.items():
+        domain = old.get("source_domain")
+        if (domain not in sources or not old.get("last_seen_at") or old.get("fetch_status") != "fetch_error"
+                or old.get("publication_status") != "not_publishable"
+                or old.get("review_status") != "pending_source_verification"
+                or old.get("consecutive_failures", 1) >= 4 or cooling(old, now)):
+            continue
+        if age_hours(old, now) == float("inf"):
+            continue
+        error = old.get("fetch_error") or ""
+        if error not in {"unconfirmed_content", "incomplete_body", "HTTP 202", "HTTP 408", "HTTP 500", "HTTP 502", "HTTP 503",
+                         "HTTP 504", "empty_body"} and not error.startswith("TimeoutError:"):
+            continue
+        u = urllib.parse.urlsplit(url)
+        candidate = candidates.get(url, {})
+        host = (u.hostname or "").removeprefix("www.")
+        if (u.scheme != "https" or u.netloc != u.hostname or not u.path.strip("/")
+                or u.query or u.fragment or email_link(url)
+                or "." in urllib.parse.unquote(u.path).rstrip("/").split("/")[-1]
+                or candidate.get("evidence_type") == "official_page_pdf_link"):
+            continue
+        if host != domain and not (old.get("content_sha256") and candidate.get("source_domain") == domain):
+            continue
+        item = {key: old[key] for key in ("url", "source_domain", "source_names", "regions") if key in old}
+        item.update(_recheck=True, _expected=old.get("final_url"),
+                    monitor_only=old.get("monitor_only", False) or candidate.get("monitor_only", False))
+        by_domain.setdefault(domain, []).append((old["last_seen_at"], item))
+    # Round robin so one institution cannot exhaust the recovery allocation.
+    lanes = [sorted(rows, key=lambda x: (x[0], x[1]["url"]))[:8] for rows in by_domain.values()]
+    lanes.sort(key=lambda rows: rows[0][0])
+    return [lane[i][1] for i in range(8) for lane in lanes if i < len(lane)][:limit]
+
+
+class IncompleteRecovery(ValueError):
+    """Publisher identity or readable notice text is missing."""
+
+
+def readable_recovery(prior, page, final_url, kind):
+    """An HTTP 200 on an empty shell, challenge or different page is not a repair."""
+    url = prior["url"]
+    if kind != "html" or final_url not in {url, prior.get("final_url")}:
+        return False
+    if urllib.parse.urlsplit(final_url).netloc != urllib.parse.urlsplit(url).netloc:
+        return False
+    if page["canonicals"] and page["canonicals"] != [final_url]:
+        return False
+    title = page["title"] or page["heading"]
+    if not title or len(page["text"]) < 70:
+        return False
+    if re.search(r"one moment|just a moment|access denied|verify you are human|captcha|"
+                 r"page not found|pagina non trovata|errore 404|404 not found",
+                 title + " " + page["text"][:180], re.I):
+        return False
+    # Without a publisher-declared canonical require an exact past title.
+    return bool(page["canonicals"] or (prior.get("title") == title and prior.get("content_sha256")))
 
 
 def fetch_domain(rows):
@@ -715,7 +837,9 @@ def fetch_domain(rows):
             if robot is None or not robot.can_fetch(USER_AGENT, url):
                 results[url] = (robot, status, None)
             else:
-                results[url] = (robot, status, fetch_page(url))
+                guard = RecoveryRedirect(x.get("_expected"), robot) if x.get("_recheck") else None
+                response = fetch_page(url, recovery=guard) if guard else fetch_page(url)
+                results[url] = (robot, status, response)
         except Exception as exc:
             results[url] = (None, type(exc).__name__, None)
     return results
@@ -759,13 +883,17 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     extracted_at = now_iso()
     now = datetime.fromisoformat(extracted_at)
     active, deferred, counts = queue.partition(candidates, previous.values(), now.year)
-    extra = coverage_batch(active, sources, previous, coverage_limit, now) if coverage_limit else []
+    repairs = recovery_batch(previous, candidates_by_url, sources, now, min(24, batch_size // 7))
+    repair_urls = {x["url"] for x in repairs}
+    extra = coverage_batch([x for x in active if x["url"] not in repair_urls], sources, previous,
+                           coverage_limit, now) if coverage_limit else []
+    extra = [x for x in extra if x["url"] not in repair_urls]
     extra_domains = {x["source_domain"] for x in extra}
     start = extraction_start_index(data)
     # Keep the cursor anchored to the full list even as cooldowns expire.
     start %= max(1, len(active))
     ring = active[start:] + active[:start]
-    eligible = [x for x in ring if not cooling(previous.get(x["url"], {}), now)
+    eligible = [x for x in ring if x["url"] not in repair_urls and not cooling(previous.get(x["url"], {}), now)
                 and not (previous.get(x["url"], {}).get("fetch_status") == "ok"
                          and age_hours(previous[x["url"]], now) < 8)]
     # Prefer different hosts across the two queues. Keep the spare capacity
@@ -786,7 +914,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     pending.sort(key=lambda x: (not x.get("_related_lead"), not bool(queue.VOCAL.search(x["url"]+" "+x.get("anchor_text",""))),
                                 not bool(queue.PRIORITY.search(x["url"]+" "+x.get("anchor_text",""))),
                                 -int((x.get("sitemap_lastmod") or "0")[:4]) if (x.get("sitemap_lastmod") or "0")[:4].isdigit() else 0))
-    reserved, per_site = list(scans), {}
+    reserved, per_site = repairs + scans, {}
     for x in pending:
         if len(reserved) >= batch_size//2:
             break
@@ -809,6 +937,11 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
         groups.setdefault(x["source_domain"], []).append(x)
     with ThreadPoolExecutor(max_workers=8) as pool:
         fetched = {url: result for group in pool.map(fetch_domain, groups.values()) for url, result in group.items()}
+    receipts = {}
+    for url in repair_urls:
+        response = fetched[url][2]
+        if response and response[1] == 200 and response[0]:
+            receipts[url] = (response[3], sha256(response[0]).hexdigest())
     incoming: list[dict] = []
     errors: list[dict] = []
     global OCR_END
@@ -841,11 +974,19 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                 "classification": "not_reviewed", "review_status": "pending_source_verification",
                 "publication_status": "not_publishable",
             })
+            if status >= 400 and last_modified:
+                until = next_retry(last_modified, now)
+                if until:
+                    incoming[-1]["retry_after"] = until
         elif not candidate.get("monitor_only") and (prior := previous.get(candidate["url"])) and prior.get("fetch_status") == "ok" and prior.get("content_sha256") == sha256(body).hexdigest() and prior.get("extractor_version") == EXTRACTOR_VERSION and prior.get("final_url") == final_url and prior.get("extraction_status") in ("html", "pdf_text"):
             incoming.append({**prior, "last_seen_at": extracted_at, "fetch_status": "ok"})
         else:
             try:
                 extracted, extraction_status = page_text(body, content_type, final_url)
+                prior = previous.get(candidate["url"], {})
+                if candidate.get("_recheck") or prior.get("fetch_error") == "unconfirmed_content":
+                    if not readable_recovery(prior, extracted, final_url, extraction_status):
+                        raise IncompleteRecovery
                 classification = classify_page(extracted["title"] or extracted["heading"], extracted["meta_description"], extracted["text"], final_url)
                 directory = candidate.get("monitor_only") or re.fullmatch(
                     r"(?:bandi|ammissioni|avvisi|audizioni|concorsi|master-?classes?|selezioni|lavora-con-noi|news)",
@@ -857,11 +998,14 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                     extracted["pdf_links"] = [url for url in extracted["pdf_links"] if OPPORTUNITY_RE.search(url) or VOICE_RE.search(url)]
                     candidate = {**candidate, "monitor_only": True}
             except Exception as exc:
-                error = "parse: " + type(exc).__name__
+                error = "unconfirmed_content" if isinstance(exc, IncompleteRecovery) else "parse: " + type(exc).__name__
                 errors.append({"url": candidate["url"], "error": error})
                 incoming.append(dict(url=candidate["url"], source_domain=domain, regions=candidate.get("regions", []),
                                      extracted_at=extracted_at, last_seen_at=extracted_at, fetch_status="fetch_error",
                                      fetch_error=error, classification="not_reviewed", publication_status="not_publishable"))
+                if (isinstance(exc, IncompleteRecovery) and extracted.get("canonicals") == [candidate["url"]]
+                        and final_url == candidate["url"] and extracted.get("article_pdfs")):
+                    incoming[-1]["pending_attachments"] = extracted["article_pdfs"]
                 continue
             if candidate.get("monitor_only"):
                 classification.update(classification="directory_only", application_deadline_candidates=[],
@@ -894,12 +1038,16 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     if not candidates or (incoming and not any(x["fetch_status"] == "ok" for x in incoming)):
         raise RuntimeError("No readable official pages in batch. Keeping previous discovery data.")
     merged = merge_page_reviews(data.get("pages", []), incoming)
+    recovery = verify_recovery(previous, merged, incoming, repair_urls, receipts)
     discovered_pdf_items = []
     discovered_related_items = []
     known_urls = {row.get("url") for row in endpoint_doc.get("items", [])}
     for page in incoming:
         if page.get("fetch_status") != "ok":
-            continue
+            if not page.get("pending_attachments"):
+                continue
+            # Surface only actual in-article attachment leads, never stale body fields.
+            page = {**page, "pdf_links": page["pending_attachments"], "related_announcement_links": []}
         final_host = (urllib.parse.urlsplit(page.get("final_url") or page["url"]).hostname or "").removeprefix("www.")
         domain = page.get("source_domain", "")
         if final_host != domain and not final_host.endswith("." + domain):
@@ -958,6 +1106,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
         "vocal_references": sum(row.get("classification") == "vocal_reference" for row in incoming),
         "pdf_pages": sum(row.get("extraction_status") == "pdf_text" for row in incoming),
         "fetch_errors": len(errors),
+        "recovery": recovery,
         "pdf_links_discovered": len(discovered_pdf_items),
         "related_announcement_links_discovered": len(discovered_related_items),
         "errors": errors[:30],
