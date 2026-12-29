@@ -122,3 +122,71 @@ test('saved past editions remain identifiable, missing links fall back safely',(
   assert.equal(db.find('../outside'),undefined)
   assert.equal(db.find('__proto__'),undefined)
 })
+test('calendar uses Monday columns, real cutoffs and local calendar days even across years',()=>{
+  const calendar=require(root+'/lib/calendar')
+  const rows=[{due:'2027-12-29'},{due:'2028-02-29'},{due:'2028-02-29'},{due:'',status:'预告'}]
+  const dec=calendar(rows)
+  assert.equal(dec.month,'2027-12')
+  assert.equal(dec.next,'2028-02')
+  const feb=calendar(rows,dec.next,'2028-02-29')
+  assert.equal(feb.prev,dec.month)
+  assert.equal(feb.dates[1].day,1)
+  assert.equal(feb.dates.at(-1).count,2)
+  assert.equal(feb.chosen,'2028-02-29')
+  assert.equal(calendar(rows,'2028-02','2028-02-28').chosen,'')
+  assert.equal(calendar([{due:'',status:'预告'}]),null)
+})
+test('date selection displays the advertised course separately and follows search filters',()=>{
+  const row=project({title:'课堂',group:'courses',category:'声乐大师班',id:'example',
+    facts:[['课程日期','2028-02-28 至 2028-03-02']],deadline:'2028-01-21',
+    links:[['简章','https://example.org']]})
+  assert.equal(row.session,'课程日期 2028年2月28日—3月2日')
+  assert.equal(row.due,'2028-01-21')
+  const list=mount('discover')
+  list.toggleCalendar()
+  const day=list.data.grid?.dates.find(d=>d.count)
+  if (day) {
+    list.chooseDay(tap({day:day.key}))
+    assert.equal(list.data.count,day.count)
+    assert.ok(list.data.rows.every(r=>db.find(r.id).due===day.key))
+  }
+  list.input({detail:{value:'no_such_program'}})
+  assert.equal(list.data.grid,null)
+  assert.equal(list.data.count,0)
+  list.reset()
+  assert.equal(list.data.calendar,false)
+  list.start({touches:[{clientX:240,clientY:100}]})
+  list.end({changedTouches:[{clientX:95,clientY:102}]})
+  assert.equal(list.data.slide,1)
+  assert.equal(list.data.paused,true)
+  list.visit(tap({tab:'schools',filter:'音乐学院',query:'米兰 & Milano'}))
+  const target=new URL(url,'https://example.org')
+  assert.equal(target.pathname,'/pages/schools/index')
+  assert.equal(target.searchParams.get('q'),'米兰 & Milano')
+  assert.equal(target.searchParams.get('filter'),'音乐学院')
+  list.visit(tap({tab:'../outside'}))
+  assert.equal(url,target.pathname+target.search)
+})
+test('bookmark upgrades keep old IDs, restrict progress and confirm removal',()=>{
+  const row=data.items.find(r=>r.tab==='discover')
+  const score=data.items.find(r=>r.tab==='scores')
+  if(!row||!score)return
+  storage=[row.id,score.id]
+  db.setStage(score.id,'已提交')
+  db.setStage(row.id,'非法状态')
+  assert.deepEqual(storage,[row.id,score.id])
+  db.setStage(row.id,'准备中')
+  assert.equal(db.readPlan().progress[row.id],'准备中')
+  assert.deepEqual(db.bookmarks(),[row.id,score.id])
+  let called=0
+  wx.showModal=opts=>opts.success({confirm:false})
+  db.changeBookmark(row.id,()=>called++)
+  assert.equal(called,0)
+  assert.equal(db.readPlan().progress[row.id],'准备中')
+  wx.showModal=opts=>opts.success({confirm:true})
+  db.changeBookmark(row.id,()=>called++)
+  assert.equal(called,1)
+  assert.deepEqual(storage,[score.id])
+  delete wx.showModal
+  storage=[]
+})

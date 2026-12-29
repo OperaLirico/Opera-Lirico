@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { base, records, music } from './public-catalog.mjs';
 import edition from '../edition.js';
 
-const { safeLink, translated, cityNames, synonyms, day } = edition.Opera;
+const { safeLink, translated, cityNames, synonyms, day, courseDates } = edition.Opera;
 const feed = name => JSON.parse(readFileSync('data/'+name+'.json', 'utf8')).items;
 const tabs = {calls:'discover', courses:'discover', music:'scores', schools:'schools', academies:'schools', theatres:'schools'};
 const joinText = (...a) => a.filter(Boolean).join(' · ');
@@ -59,7 +59,8 @@ export function project(row, aliases=[]) {
   let extra='';
   if (tab==='discover') {
     const location=get('地点'), cities=translated(location);
-    const lastDate = get('课程日期')||get('比赛日期')||get('试镜日期')||get('演出日期');
+    const label=['课程日期','比赛日期','试镜日期','演出日期'].find(get);
+    const lastDate=label && get(label);
     const end=lastDate && lastDate.split(' 至 ').pop();
     // A month-only preview expires after that month. Do not invent a registration cutoff.
     const month=get('时间说明').match(/^(\d{4})年(1[0-2]|0?[1-9])月/);
@@ -69,8 +70,15 @@ export function project(row, aliases=[]) {
     if (limit) record.expires=expiresAt(limit);
     record.status=record.due?'截止':get('报名状态')||'核对简章';
     record.title=record.title.replace(/^预告 · /,'').replace(/ · \d{4}-\d{2}-\d{2}$/,'');
-    record.session=get('课程日期')||get('比赛日期')||'';
-    record.byline=joinText(cities || location.split(',')[0],get('费用').split(/[；;]/)[0]);
+    const [start_at,end_at]=(lastDate||'').split(' 至 ');
+    const session=courseDates({start_at,end_at,date_label_zh:get('时间说明')});
+    record.session=label && session ? label+' '+session : session;
+    const city=cities.split(' ')[0];
+    const localName=city && cityNames(city).split(' ').find(n=>location.includes(n));
+    const place=city && city!=='意大利' ? [city,localName].filter(Boolean).join(' ') : cities || location.split(',')[0];
+    const fee=get('费用').split(/[；;（]/)[0].replace(/费€/,'费 €');
+    const time=get('报名截止').match(/\d\d:\d\d/);
+    record.byline=joinText(place,fee || (record.due && time ? time[0]+' 截止' : ''));
     extra=cities;
   } else if (tab==='scores') {
     record.pdf=links.some(l=>l.label==='本站 PDF')?'本站 PDF':links.some(l=>l.label==='馆藏 PDF')?'馆藏 PDF':'版本来源';
@@ -107,6 +115,7 @@ export function build(out='wechat/miniprogram/generated') {
   const body='module.exports = '+JSON.stringify(data)+'\n';
   if(Buffer.byteLength(body)>1024*1024) throw Error('Snapshot exceeds the 1 MiB data budget');
   mkdirSync(out,{recursive:true});
+  copyFileSync('assets/loggia.svg',join(out,'loggia.svg'));
   for(const name of ['teatro','arena','piano']) copyFileSync('assets/'+name+'.webp',join(out,name+'.webp'));
   writeFileSync(join(out,'catalog.js'),body);
   return data;

@@ -22,15 +22,14 @@ Page({
     catch (_) { db.storageError() }
   },
   save() {
-    try { db.toggle(this.item.id); this.refresh() }
-    catch (_) { db.storageError() }
+    db.changeBookmark(this.item.id,()=>this.refresh())
   },
   copy(e) {
     const link=this.data.links[e.currentTarget.dataset.index]
     if (!link || !/^https:\/\//.test(link.url)) return
     wx.setClipboardData({data:link.url,fail:()=>wx.showToast({title:'未能复制，请长按网址',icon:'none'})})
   },
-  discover() { wx.switchTab({url:'/pages/discover/index'}) },
+  discover() { wx.reLaunch({url:'/pages/discover/index'}) },
   onShareAppMessage() {
     return this.item ? {title:this.item.title,path:'/pages/detail/index?id='+this.item.id}
       : {title:'OperaLab',path:'/pages/discover/index'}
