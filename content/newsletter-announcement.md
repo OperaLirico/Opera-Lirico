@@ -6,7 +6,7 @@
 
 一个只做意大利声乐机会的站点：歌剧院的招募公告、声乐比赛、青年艺术家项目、音乐学院入学、大师班。这些信息散在各个剧院官网和音乐学院公告栏里，语言是意大利语，截止日期常常写在附件第三页。现在整理成一行一条，带官方链接和截止时间，标明是哪个机构在招人。
 
-网站：https://operalirico.github.io/Opera-Lirico/
+网站：https://operalab.art/
 
 这一封只说这件事。从下周开始，邮件按声部发机会。
 
@@ -28,6 +28,6 @@
 
 —— OperaLab. 编辑
 
-订阅：https://operalirico.github.io/Opera-Lirico/
-隐私说明：https://operalirico.github.io/Opera-Lirico/privacy.html
+订阅：https://operalab.art/
+隐私说明：https://operalab.art/privacy.html
 往期：https://buttondown.com/wl19971007/archive
