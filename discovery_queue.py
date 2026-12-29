@@ -51,3 +51,20 @@ def partition(rows, reviews, year):
         if x["url"] not in read:
             counts[why or "active"]+=1
     return active, deferred, dict(counts)
+
+
+def document_base(page, declared):
+    """Use a publisher's first HTML base only within the original origin."""
+    if not declared:
+        return page
+    try:
+        from urllib.parse import urljoin
+        base = urlsplit(urljoin(page, declared.strip()))
+        original = urlsplit(page)
+        if (base.scheme in ("https", "http") and base.scheme == original.scheme
+                and base.netloc.lower() == original.netloc.lower()
+                and base.username is None and "\\" not in declared):
+            return base.geturl()
+    except ValueError:
+        pass
+    return page

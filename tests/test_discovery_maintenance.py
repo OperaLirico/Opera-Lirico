@@ -122,3 +122,146 @@ class MaintenanceTests(unittest.TestCase):
         self.assertIn("if: github.event_name == 'pull_request'", pr)
         self.assertNotIn("ref:", pr)  # checkout uses the triggering merge SHA
         self.assertIn("persist-credentials: false", pr)
+
+
+class OfficialRecoveryTests(unittest.TestCase):
+    def setUp(self):
+        self.now = datetime(2026, 12, 29, 15, tzinfo=watch.ROME)
+        self.url = "https://school.example/admission/"
+        self.old = dict(url=self.url, source_domain="school.example", fetch_status="fetch_error",
+                        fetch_error="TimeoutError: read timed out", review_status="pending_source_verification",
+                        publication_status="not_publishable", last_seen_at="2026-12-27T14:00:00+01:00")
+
+    def test_base_href_handles_bari_without_cross_origin_or_email(self):
+        from discover_official_source_endpoints import parse_rss_links
+        from extract_official_opportunity_pages import navigation_links, extract_html_page
+        root = "https://www.consba.it/"
+        page = root + "it/6584/ammissioni"
+        relative = ('<main><a href="it/3695/bandi-di-concorso">Bandi di concorso</a>'
+                    '<a href="../it/ammissioni2026-2027">Ammissioni</a>'
+                    '<a href="it/concorso-canto.pdf">Canto</a></main>')
+        base = '<base href="' + root + '"><base href="https://other.example/">'
+        self.assertEqual({x["url"] for x in navigation_links(base + relative, page)},
+                         {root + "it/3695/bandi-di-concorso", root + "it/ammissioni2026-2027"})
+        self.assertEqual(extract_html_page(base + relative, page)["pdf_links"], [root + "it/concorso-canto.pdf"])
+        self.assertEqual(parse_rss_links(base + '<link rel="alternate" type="application/rss+xml" href="rss">',page),
+                         [root + "rss"])
+        for bad in ("//other.example/", "http://www.consba.it/", "https://user@www.consba.it/", "javascript:alert()"):
+            self.assertEqual(queue.document_base(page, bad), page)
+
+    def test_repair_budget_cooldown_and_sitemap_eviction(self):
+        from extract_official_opportunity_pages import recovery_batch, next_retry
+        def picks(row):
+            return recovery_batch({self.url:row}, {}, {"school.example": {}}, self.now, 1)
+        self.assertEqual(picks(self.old)[0]["url"], self.url)
+        for error in ("HTTP 403", "HTTP 404", "HTTP 429", "too_large", "HTTP 200"):
+            self.assertFalse(picks(dict(self.old, fetch_error=error)))
+        for change in (dict(last_seen_at=self.now.isoformat()), dict(consecutive_failures=4),
+                       dict(review_status="approved"), dict(source_domain="other.example"),
+                       dict(retry_after=next_retry("90000",self.now))):
+            self.assertFalse(picks(self.old | change))
+        self.assertIsNone(next_retry("invalid", self.now))
+        self.assertTrue(cooling(dict(self.old,retry_after=next_retry("Fri, 01 Jan 2027 00:00:00 GMT",self.now)), self.now))
+        many = {self.url+str(i):dict(self.old, url=self.url+str(i)) for i in range(20)}
+        self.assertEqual(len(recovery_batch(many, {}, {"school.example": {}}, self.now, 20)), 8)
+        self.assertEqual(len(recovery_batch(many, {}, {"school.example": {}}, self.now, 3)), 3)
+
+    def test_milan_article_after_main_and_false_successes(self):
+        from extract_official_opportunity_pages import extract_html_page, readable_recovery
+        raw = ('<link rel="canonical" href="/admission/"><title>Workshop</title>'
+               '<main><h1>Workshop</h1></main><section class="entry-content-wrapper">'
+               + 'Date, luogo e programma della selezione di canto. '*4 + '</section>')
+        page = extract_html_page(raw, self.url)
+        self.assertTrue(readable_recovery(self.old, page, self.url, "html"))
+        for change in ({"text":"short"}, {"title":"Just a moment..."}, {"canonicals":[]},
+                       {"canonicals":[self.url]*2}, {"canonicals":["https://school.example/"]}):
+            self.assertFalse(readable_recovery(self.old, page | change, self.url, "html"))
+        self.assertFalse(readable_recovery(self.old, page, "https://other.example/", "html"))
+        self.assertFalse(readable_recovery(self.old, page, self.url, "pdf_no_text"))
+
+    def test_receipt_rejects_rewrites_missing_items_and_approval(self):
+        from rea_weekly_check import verify_recovery
+        url = self.url
+        observation = dict(self.old, fetch_status="ok", content_sha256="b"*64, title="Audizioni",
+                           extraction_status="html", final_url=url, content_excerpt="test " * 20,
+                           last_seen_at=self.now.isoformat(),extracted_at=self.now.isoformat())
+        observation.pop("fetch_error")
+        def verify(rows):
+            return verify_recovery({url:self.old}, rows, [observation], {url}, {url:(url,"b"*64)})
+        self.assertEqual(len(verify([observation])["restored"]), 1)
+        for change in (dict(content_sha256="f"*64), dict(content_excerpt="changed"),
+                       dict(final_url="https://other.example/"), dict(review_status="verified"),
+                       dict(publication_status="published"), dict(last_seen_at=self.old["last_seen_at"])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                verify([observation | change])
+        with self.assertRaises(ValueError):
+            verify([observation, observation])
+        with self.assertRaises(ValueError):
+            verify_recovery({url:self.old},[observation],[],{url},{})
+        with self.assertRaises(ValueError):
+            verify_recovery({url:self.old},[observation],[observation],{url},{url:(url,"e"*64)})
+
+    def test_incomplete_or_over_budget_reads_never_pass(self):
+        from unittest.mock import MagicMock
+        from io import BytesIO
+        import extract_official_opportunity_pages as m
+        for size, data, reason in [(5000001,b"<html>","too_large"), (450,b"body","incomplete_body")]:
+            response = MagicMock(status=200, headers={"Content-Length":str(size)})
+            response.__enter__.return_value = response
+            response.read.side_effect = BytesIO(data).read
+            with patch.object(m.urllib.request, "urlopen", return_value=response):
+                result = m.fetch_page(self.url)
+            self.assertEqual((result[0],result[-1]),(b"",reason))
+            if reason == "too_large":
+                response.read.assert_called_once_with(5)
+
+    def test_only_one_known_authorized_redirect(self):
+        from unittest.mock import Mock
+        import extract_official_opportunity_pages as m
+        req = m.urllib.request.Request(self.url)
+        def follow(guard, url):
+            return guard.redirect_request(req,None,301,"",{},url)
+        robot = Mock()
+        target = self.url+"new"
+        guard = m.RecoveryRedirect(target,robot)
+        self.assertIsNone(follow(guard, "https://school.example/"))
+        robot.can_fetch.return_value = False
+        self.assertIsNone(follow(guard, target))
+        robot.can_fetch.return_value = True
+        self.assertEqual(follow(guard, target).full_url, target)
+        self.assertIsNone(follow(guard, target))
+        for bad in ("http://school.example/new", "https://elsewhere.example/new"):
+            self.assertIsNone(follow(m.RecoveryRedirect(bad,robot),bad))
+
+    def test_integrated_retry_and_attachment_hold(self):
+        import extract_official_opportunity_pages as m
+        from rea_weekly_check import fetch_summary
+        short = self.url + "rules"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            catalog = root / "links"
+            ledger = root / "pages"
+            ledger.write_text(json.dumps({"pages":[self.old,dict(self.old,url=short)]}))
+            catalog.write_text(json.dumps({"sources":[{"domain":"school.example"}],
+                                            "items":[{"url":self.url,"source_domain":"school.example"}]}))
+            def observe(group):
+                self.assertEqual({r["url"] for r in group}, {self.url,short})
+                self.assertEqual(len(group),2)
+                out = {}
+                for row in group:
+                    url = row["url"]
+                    html = f'<title>Selection</title><link rel="canonical" href="{url}"><main>'
+                    html += "Official application dates for vocal students. " * 3 if url == self.url else (
+                        '<a href="/rules.pdf">Download</a></main><footer><a href="/policy.pdf">Policy</a></footer>')
+                    out[url] = (True,"loaded",(html.encode(),200,"text/html",url,""))
+                return out
+            with patch.multiple(m,ROOT=root,ENDPOINTS=catalog,OUTPUT=ledger,fetch_domain=observe,
+                                now_iso=lambda:self.now.isoformat(),OPPORTUNITY_SEED_FILE=root/"absent"):
+                run = m.run_extraction(14,coverage_limit=1)
+            latest = json.loads(ledger.read_text())
+            self.assertEqual((run["pages_read"],run["recovery"]["scheduled"]),(1,2))
+            self.assertEqual(fetch_summary(latest)["confirmed_recoveries"],1)
+            self.assertEqual(fetch_summary(latest)["fetch_errors"],1)
+            self.assertEqual(run["recovery"]["pending"],[dict(url=short,result="unconfirmed_content")])
+            self.assertEqual([x["url"] for x in json.loads(catalog.read_text())["items"]],
+                             [self.url,"https://school.example/rules.pdf"])
