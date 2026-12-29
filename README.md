@@ -1,9 +1,9 @@
 # OperaLab 声乐学习与歌剧试镜
 
-**[打开 OperaLab 网站](https://operalirico.github.io/Opera-Lirico/)**　手机和电脑都可以用，无需下载。首页的报名日历按意大利当地时间显示截止日期。
+**[打开 OperaLab 网站](https://operalab.art/)**　手机和电脑都可以用，无需下载。首页的报名日历按意大利当地时间显示截止日期。
 
-- 查演出与进修机会　[歌剧试镜和声乐比赛](https://operalirico.github.io/Opera-Lirico/calls/) · [声乐大师班](https://operalirico.github.io/Opera-Lirico/courses/) · [意大利音乐学院招生](https://operalirico.github.io/Opera-Lirico/schools/)
-- 备课与练歌　[咏叹调、艺术歌曲和全剧乐谱](https://operalirico.github.io/Opera-Lirico/music/) · [《偷洒一滴泪》读谱手记](https://operalirico.github.io/Opera-Lirico/study/lagrima/) · [歌唱发声解剖](https://operalirico.github.io/Opera-Lirico/voice-anatomy.html)
+- 查演出与进修机会　[歌剧试镜和声乐比赛](https://operalab.art/calls/) · [声乐大师班](https://operalab.art/courses/) · [意大利音乐学院招生](https://operalab.art/schools/)
+- 备课与练歌　[咏叹调、艺术歌曲和全剧乐谱](https://operalab.art/music/) · [《偷洒一滴泪》读谱手记](https://operalab.art/study/lagrima/) · [歌唱发声解剖](https://operalab.art/voice-anatomy.html)
 
 ## 数据来源与更新
 

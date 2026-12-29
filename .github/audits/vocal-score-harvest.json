@@ -330,6 +330,61 @@
       "reason": "no single public file",
       "last": "2026-12-28",
       "retry": "2027-02-26"
+    },
+    "mutopia-428": {
+      "reason": "duplicate edition",
+      "last": "2026-12-29",
+      "retry": "2027-02-27"
+    },
+    "ia-b10384406": {
+      "reason": "insufficient staff evidence",
+      "last": "2026-12-29",
+      "retry": "2027-02-27"
+    },
+    "ia-b2566833x": {
+      "reason": "no single public file",
+      "last": "2026-12-29",
+      "retry": "2027-02-27"
+    },
+    "ia-b25668341": {
+      "reason": "no single public file",
+      "last": "2026-12-29",
+      "retry": "2027-02-27"
+    },
+    "ia-gml-us1850s-28-mozar-prote": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-29",
+      "retry": "2027-02-27"
+    },
+    "ia-b107348986": {
+      "reason": "no single public file",
+      "last": "2026-12-29",
+      "retry": "2027-02-27"
+    },
+    "ia-b34000963": {
+      "reason": "no single public file",
+      "last": "2026-12-29",
+      "retry": "2027-02-27"
+    },
+    "ia-b88147885": {
+      "reason": "no single public file",
+      "last": "2026-12-29",
+      "retry": "2027-02-27"
+    },
+    "ia-B29077527": {
+      "reason": "no single public file",
+      "last": "2026-12-29",
+      "retry": "2027-02-27"
+    },
+    "ia-IdomeneoRDiCretaOperaSeriaInTreAtti1798": {
+      "reason": "no single public file",
+      "last": "2026-12-29",
+      "retry": "2027-02-27"
+    },
+    "ia-linfantedezamora00pais": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-29",
+      "retry": "2027-02-27"
     }
   },
   "offsets": {
@@ -338,16 +393,15 @@
     "aria": 0,
     "song": 0
   },
-  "mutopia_start": 280,
+  "mutopia_start": 290,
   "held": {},
   "sources_failed": {},
   "library_rows": 8958,
   "added": [
-    "mutopia-501",
-    "mutopia-887",
-    "mutopia-903",
-    "ia-b10299221",
-    "ia-b10307138"
+    "mutopia-1578",
+    "mutopia-426",
+    "mutopia-427",
+    "mutopia-503"
   ],
   "archive": {
     "total": 456,
@@ -375,8 +429,8 @@
     },
     "unresolved": 443
   },
-  "archive_start": 140,
-  "run": "2026-12-28",
+  "archive_start": 160,
+  "run": "2026-12-29",
   "study": {
     "inventory": {
       "works": [
@@ -424,6 +478,7 @@
         "8ec4207bbd3d9ede9e1a",
         "8fc1561d5115fa0dcd27",
         "91e0746a15d750b92ae4",
+        "95bad36e21cdd196aea4",
         "9682d47aa9e4a5180a39",
         "97080fa899d2a517f74d",
         "9ce689ce9498652171a6",
@@ -431,6 +486,7 @@
         "a7f7459fea805b23de98",
         "a896e5bc05a978c7b344",
         "a9578ff00c4f1586c944",
+        "aefd664ab1a217789cc6",
         "b5f960d831f4cdec9f23",
         "b740389c846505114546",
         "bc08fec4212de9ae3894",
@@ -442,6 +498,7 @@
         "c00d88ef87c49c183691",
         "c0c4f410a8ed167746f8",
         "c59004ddd151743217a0",
+        "c61f7abd80e69a5c1437",
         "c786db581e5ffff7b7fe",
         "ce99e8f7ce6a0b8ecf29",
         "d1ecad09eb6e19a652f5",
@@ -450,13 +507,15 @@
         "d6a2b3fb04edfd94662d",
         "da987f7ea6eb58f549e0",
         "dc332ac0ac7d2d47a896",
+        "dd753205eede89b36981",
         "de51272540fa565194eb",
         "e9bda5661d78eda17b1e",
         "ea7bf297621a186e8e41",
         "eb38dc0b908b7c8f9394",
         "efe692f54fa94ec9d183",
         "f04b2de86cd394347e66",
-        "f9555630ba9181fe364d"
+        "f9555630ba9181fe364d",
+        "fe63287242546fa522e6"
       ],
       "pdfWorks": [
         "0bed212b1b8c22bc386f",
@@ -480,6 +539,7 @@
         "6e362bac27d3fdda6538",
         "7691f4970fccf145e618",
         "7e9924c301750ad1df30",
+        "95bad36e21cdd196aea4",
         "9682d47aa9e4a5180a39",
         "97080fa899d2a517f74d",
         "a9578ff00c4f1586c944",
@@ -517,9 +577,11 @@
         "22ff381e90c12d9f9c1b",
         "264a07295a6b3b9825ab",
         "2aa037698416a162d6e4",
+        "2ade1ff905b0d83eaf62",
         "307ace149deeb3ca87f4",
         "332e80d5bb4289e64128",
         "336dc800743136aad35d",
+        "33eba2647cc29bdc38b8",
         "3807376a5575a937fa5a",
         "381acd611fcac404b900",
         "3c3ee39744f0ff22bb1c",
@@ -552,6 +614,7 @@
         "9573cd95033d3221e8f7",
         "9b2e4073398bae017070",
         "9bd86a3458748985721e",
+        "9d359801334bc1f9e0e9",
         "a10e13dde79a2548d8ce",
         "a1715c0fb1a2cdcfbe7a",
         "a3f7e60a3c781e4105db",
@@ -577,6 +640,7 @@
         "da893fb3876da7149767",
         "dad6ac47eb6d605e8faf",
         "dcef232aed3283d471c6",
+        "ddc6d3d26b5372ee018e",
         "ddf117686e96debbd48e",
         "de2800be1979ae6c5211",
         "dfe4ba39e6006c5ae877",
@@ -591,6 +655,7 @@
         "f9ca76b7a24177593c26",
         "f9dc1d974028572ea606",
         "fbad2ca2dcdde8c1f659",
+        "fbb99de7d9c8e971d9ad",
         "fd7469e5205a078d923b"
       ],
       "volumes": [
@@ -613,7 +678,11 @@
       ],
       "terms": [],
       "lyrics": [],
+      "handouts": [
+        "be6af6b2986fd2318920"
+      ],
       "sourceHosts": [
+        "03731cd354ba5943c993",
         "1b99cfdc6c02c71906a2",
         "970a717084bb0722bfc3",
         "ad438e9b1fc7600c8ca7",
@@ -622,45 +691,47 @@
     },
     "additions": {
       "works": 5,
-      "pdfWorks": 0,
+      "pdfWorks": 1,
       "scores": 5,
       "volumes": 0,
       "terms": 0,
       "lyrics": 0,
-      "sourceHosts": 0
+      "handouts": null,
+      "sourceHosts": 1
     },
-    "libraryOnly": 59,
+    "libraryOnly": 63,
     "localAndLibrary": [
       "mutopia-368",
       "mutopia-435",
       "mutopia-580"
     ],
     "totals": {
-      "works": 77,
-      "pdfWorks": 36,
-      "scores": 95,
+      "works": 82,
+      "pdfWorks": 37,
+      "scores": 100,
       "volumes": 16,
       "terms": 0,
       "lyrics": 0,
-      "sourceHosts": 4
+      "handouts": 1,
+      "sourceHosts": 5
     },
-    "draftTerms": 32,
+    "draftTerms": 34,
     "draftCoverage": {
-      "terms": 6,
-      "lyrics": 5
+      "terms": 7,
+      "lyrics": 6
     },
     "curatedCoverage": {
       "pdfWorks": [
-        36,
-        38
+        37,
+        39
       ],
       "terms": [
         0,
-        38
+        39
       ],
       "lyrics": [
         0,
-        38
+        39
       ]
     },
     "holds": [
@@ -687,6 +758,10 @@
       {
         "id": "mutopia-580",
         "reviewHash": "82477db02335cef37187d8bc44cf353ba9560de2357b22e66b11ec97bb8dc610"
+      },
+      {
+        "id": "loc-2023821331-millard",
+        "reviewHash": "3cf9beda1fc61c3a5da21201deedd647cc884d12c826697f56fbce2a3b3a0027"
       }
     ],
     "inactiveVolumes": [],
@@ -695,10 +770,8 @@
       "O mio babbino caro"
     ],
     "needsStudy": [
-      "La donna è mobile",
       "Casta Diva",
       "Voi che sapete",
-      "Una furtiva lagrima",
       "Lascia ch'io pianga",
       "Amarilli, mia bella",
       "Nina (Tre giorni son che Nina)",
@@ -723,9 +796,10 @@
       "Kriegers Ahnung",
       "Frühlingssehnsucht",
       "Aufenthalt",
-      "In der Ferne"
+      "In der Ferne",
+      "Bravons la mitraille"
     ],
-    "run": "2026-12-28",
+    "run": "2026-12-29",
     "anchors": {
       "mutopia-1001": {
         "terms": 7,
@@ -754,6 +828,15 @@
       "ia-31761034914499-brindisi": {
         "terms": 0,
         "lyrics": 0
+      },
+      "ia-rigoletto-la-donna": {
+        "terms": 0,
+        "lyrics": 0
+      },
+      "loc-2023821331-millard": {
+        "terms": 12,
+        "lyrics": 24,
+        "method": "visual"
       }
     },
     "links": {
@@ -763,6 +846,7 @@
       "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=368": "matched",
       "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=435": "matched",
       "https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=580": "matched",
+      "https://archive.org/details/loc-american-sheet-mus-2023821331-furtiva-lagrima-una-one-furtive-tear": "matched",
       "https://archive.org/details/rigolettooperain00verd_1": "matched",
       "https://archive.org/details/31761034914499": "matched"
     },
@@ -801,31 +885,20 @@
           ]
         }
       ],
+      "scans": [
+        {
+          "edition": "loc-2023821331-millard",
+          "textHits": 0,
+          "visualTerms": 12,
+          "status": "pending_review"
+        }
+      ],
       "method": "music-font-v1",
-      "reference": "4915bafea7b4d73720ef4bec02f92526630b7f63e2acb67e063cc9c7f5645acf"
+      "reference": "8a89083fd34907f08b0fa03846587e72ee50b06cdbb6dffb6dd71cef086a16e2"
     },
     "termCandidates": {
-      "vocabulary": "645717a22d12c220ac66910b19f18f04238ee1197fed1fb71ed460994945776d",
+      "vocabulary": "b1a2e2f79045ca9747b442d919d7e8178c26f9ec3cbe6e46941955a15bfa6a03",
       "files": {
-        "data/scores/la-donna-e-mobile.pdf": {
-          "sha256": "55a0ba4d8ae689e79a7d2834e2a03941a2c37ba4f5b96b12412ec2e1a42b0cb1",
-          "status": "suggested",
-          "count": 2,
-          "sample": [
-            [
-              "allegretto",
-              1,
-              799,
-              691
-            ],
-            [
-              "marcato",
-              3,
-              312,
-              358
-            ]
-          ]
-        },
         "data/scores/casta-diva.pdf": {
           "sha256": "e675abc9759028f6a31d366f3bae2269c990abb28475f5e3fb6976c454f32b1b",
           "status": "no_match"
@@ -854,10 +927,6 @@
               513
             ]
           ]
-        },
-        "data/scores/una-furtiva-lagrima.pdf": {
-          "sha256": "953e5c0d83b4977175401c4193267a2990ce1cdde6af07a9d72c668031659f73",
-          "status": "no_text"
         },
         "data/scores/lascia-chio-pianga.pdf": {
           "sha256": "7cea74498c5e0a70163b57b6784585ddc13217e4369ae881a1f31bce9659b078",
@@ -1264,6 +1333,26 @@
         "data/scores/schwanengesang-6.pdf": {
           "sha256": "b842e218407f18c96c22f4fd826d139a8382a467346b422a56a326b8d41e079d",
           "status": "no_match"
+        },
+        "data/scores/haydee-air-8.pdf": {
+          "sha256": "254fc242e5c97737d5b10d323edf8bde0465b3d7895cebfa4175ae053f79dc34",
+          "status": "no_match"
+        }
+      }
+    },
+    "iiif": {
+      "day": "2026-12-29",
+      "checked": "bsb00148461",
+      "records": {
+        "bsb00148461": {
+          "attempt": "2026-12-29",
+          "status": "linked",
+          "baseline": {
+            "title": "Auber, Daniel-François-Esprit: Haydée ou Le secret. No. 8, Air",
+            "canvases": 10,
+            "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "sequence": "52752cf2224a4f9510349001d0861088d05949c3a643107644b54ff0e65dd4d7"
+          }
         }
       }
     },

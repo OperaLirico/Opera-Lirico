@@ -119,7 +119,7 @@ class AnalyticsPrecisionTests(unittest.TestCase):
              patch.object(w,"post_json",return_value={"data":{"viewer":{"accounts":[account]}}}) as api, \
              patch.object(w,"get_json",return_value={"ok":True}), patch.object(w,"check_instrumentation"), \
              redirect_stdout(buf), patch.dict(w.os.environ, {"GITHUB_STEP_SUMMARY":""}):
-            self.assertEqual(w.main(),0)
+            self.assertEqual(w.main(now=w.datetime(2026,12,17,18,tzinfo=w.timezone.utc)),0)
         query = api.call_args.args[1]["query"]
         self.assertIn("datetime_geq",query)
         self.assertIn("datetime_lt",query)
@@ -130,3 +130,67 @@ class AnalyticsPrecisionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WindowRecoveryTests(unittest.TestCase):
+    """2026-12-29 run 52445378695 returned no daily rows alongside 477 recent loads."""
+
+    @staticmethod
+    def reply(rows, recent=477):
+        return {"data": {"viewer": {"accounts": [
+            {"rolling": [{"count": recent}], "rumPageloadEventsAdaptiveGroups": rows}
+        ]}}}
+
+    @staticmethod
+    def day(date="2026-12-29", count=502):
+        return {"count": count, "sum": {"visits": 18}, "dimensions": {"date": date}}
+
+    def check_run(self, *answers):
+        import analytics_watchdog as w
+        from contextlib import redirect_stdout
+        import io, json
+        from unittest.mock import patch
+        out = io.StringIO()
+        with patch.object(w,"TOKEN","fake"), patch.object(w,"ACCOUNT","account"), \
+             patch.object(w,"post_json",side_effect=answers) as api, patch("time.sleep") as pause, \
+             patch.object(w,"get_json",return_value={"ok":True}), patch.object(w,"check_instrumentation"), \
+             redirect_stdout(out), patch.dict(w.os.environ, {"GITHUB_STEP_SUMMARY":""}):
+            code = w.main(now=w.datetime(2026,12,29,4,1,tzinfo=w.timezone.utc))
+        report = json.JSONDecoder().raw_decode(out.getvalue())[0]
+        self.assertNotIn("PRIVATE", out.getvalue())
+        self.assertEqual(api.call_count, len(answers))
+        self.assertEqual(pause.call_count, len(answers)-1)
+        self.assertEqual(len(report["queries"]), api.call_count)
+        return code, report, [call.args[1]["query"] for call in api.call_args_list]
+
+    def test_disagreeing_windows_use_one_independent_utc_filter(self):
+        code, result, queries = self.check_run(self.reply([]), self.reply([self.day()]))
+        self.assertEqual((code,result["state"],result["read_trace"]), (0,"需观察",["EvidenceGap"]))
+        self.assertEqual((result["pageviews_7d"],result["pageviews_last_48h"]), (502,477))
+        self.assertIn('date_geq: "2026-12-23"', queries[0])
+        self.assertIn('datetime_geq: "2026-12-23T00:00:00Z"', queries[1])
+        self.assertIn('datetime_lt: "2026-12-29T04:01:00Z"', queries[1])
+        self.assertEqual(queries[0].split('rolling:')[1],queries[1].split('rolling:')[1])
+
+    def test_incomplete_or_incompatible_recheck_does_not_clear_alert(self):
+        for other in (self.reply([]), self.reply([self.day()],0),
+                      self.reply([self.day(count=1)]), self.reply([self.day("2026-12-23")]),
+                      self.reply([self.day("2026-12-22")]), self.reply([self.day(count=True)])):
+            code, result, _ = self.check_run(self.reply([]), other)
+            self.assertEqual(code,1)
+            self.assertIsNone(result["pageviews_7d"])
+            self.assertEqual(result["state"],"异常")
+
+    def test_auth_invalid_structure_and_real_empty_are_not_replayed(self):
+        from urllib.error import HTTPError
+        for item in (self.reply([],0),self.reply([self.day(),self.day()]),
+                     {"data":None}, {"errors":["PRIVATE"]}, self.reply([self.day("PRIVATE")]),
+                     HTTPError("https://example.org",403,"PRIVATE",{},None),
+                     HTTPError("https://example.org",503,"PRIVATE",{"Retry-After":"60"},None)):
+            self.assertEqual(self.check_run(item)[0],1)
+
+    def test_transport_failure_replays_same_read_and_budget_cannot_reset(self):
+        code, result, queries = self.check_run(TimeoutError(), self.reply([self.day()]))
+        self.assertEqual((code,result["queries"]), (0,["date","date"]))
+        self.assertEqual(queries[0], queries[1])
+        self.assertEqual(self.check_run(TimeoutError(), self.reply([]))[0],1)

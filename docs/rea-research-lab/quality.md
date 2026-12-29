@@ -1,5 +1,13 @@
 # REA 自主能力评估与 OperaLab 质量工程升级计划
 
+## 2026-12-29 · E31 · 只读故障复核
+
+[统计异常](https://github.com/OperaLirico/Opera-Lirico/actions/runs/52445378695)在同一响应里返回 7 日零行与近 48 小时 477 次浏览。浏览量不能推断独立用户。此前只读一次，直接判断无数据。现保留首轮异常，若每日合计为零而滚动计数为正，用同一站点、同一结束时刻和 UTC 首日零点的时间戳条件复查一次。只用第二次完整结果。重复日期、越界日期、负数、空数据或复核仍矛盾均告警。未通过的数值输出 null，复查通过也保留「需观察」。同一服务的再次查询无法证明独立访客数量。
+
+既有 GET 重试逻辑提取为 `scripts/verified_read.py`。只给受控只读操作使用。适配器检查证据并指定替代读取，拒绝重试 403、429、证书错误和带 Retry-After 的响应。请求预算包括首轮。健康检查保持最多三次请求，统计最多两次。禁用于发送、提交与发布。失败类别不得带入响应正文或密钥。回退时整体还原本次提交。
+
+复验 `python -m unittest discover -s tests -p 'test_analytics_watchdog.py'` 和 `python -m unittest discover -s tests -p 'test_health_recovery.py'`。重放原始矛盾与构造的第二次响应，分别验证成功、持续故障、权限和错误数据。查看下一次统计任务的 queries、read_trace 和状态，不能用普通成功代替线上触发过替代查询的证据。[曲库日更](https://github.com/OperaLirico/Opera-Lirico/actions/runs/52507330695)已首次在正式任务验证 IIIF，馆藏 bsb00148461 匹配并新增四个其他外链版本。候选与专业意见仍按原门槛处理。
+
 ## V1.8 · 2026-12-28 · 扫描印本的提取、定位与发布
 
 **E29 · 资料校验**　[日更运行](https://github.com/OperaLirico/Opera-Lirico/actions/runs/52269750827)收录 5 个外链版本。对比 `ac1a69f`，再加一份奥贝尔公版声乐钢琴谱，去重后 95 → 96 版，全剧卷仍为 16 卷。馆藏标识、页序、权利基线与回滚见[读谱记录](../repertoire-score-viewer-implementation.md)。在日更审计文件的临时副本上运行 `python repertoire_study.py --daily --positions`，九个读谱来源匹配，BSB 目录与人工核对的基准相符。同日第二次禁止网络访问后结果相同。首个定时轮查仍需观察。不要为验证重写正式采集统计。

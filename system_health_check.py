@@ -5,8 +5,8 @@ import hashlib
 import json
 import os
 import re
-import ssl
-from http.client import IncompleteRead, RemoteDisconnected
+from http.client import IncompleteRead
+from scripts.verified_read import verified_read
 from urllib.parse import urlsplit
 import sys
 import time
@@ -135,17 +135,6 @@ def check_local_data():
     checked.extend(["masterclass publication gate and evidence", "masterclass candidate queue isolation"])
     return checked
 
-def retryable(error):
-    # A server-selected retry time belongs to a later sweep, never a tight local loop.
-    if isinstance(error, HTTPError):
-        return error.code in {408, 500, 502, 503, 504} and (error.headers or {}).get("Retry-After") is None
-    cause = error.reason if isinstance(error, URLError) else error
-    if isinstance(cause, ssl.SSLError):
-        return False
-    return isinstance(cause, (TimeoutError, ConnectionError, IncompleteRead, RemoteDisconnected)) or (
-        isinstance(error, URLError) and isinstance(cause, OSError))
-
-
 def report_retry(url, failures, outcome):
     if not failures:
         return
@@ -160,26 +149,24 @@ def report_retry(url, failures, outcome):
 
 
 def fetch_url(url, attempts=3):
+    def read():
+        request = Request(url, headers={"User-Agent": "OperaLirico-SystemHealth/1.0", "Accept": "*/*"})
+        with urlopen(request, timeout=20) as response:
+            if response.status != 200:
+                raise RuntimeError(f"{url}: HTTP {response.status}")
+            body = response.read()
+            if not body:
+                raise RuntimeError(f"{url}: empty response")
+            return body
+
     failures = []
-    for attempt in range(attempts):
-        try:
-            request = Request(url, headers={"User-Agent": "OperaLirico-SystemHealth/1.0", "Accept": "*/*"})
-            with urlopen(request, timeout=20) as response:
-                if response.status != 200:
-                    raise RuntimeError(f"{url}: HTTP {response.status}")
-                body = response.read()
-                if not body:
-                    raise RuntimeError(f"{url}: empty response")
-        except (HTTPError, URLError, TimeoutError, ConnectionError, IncompleteRead, RuntimeError) as exc:
-            failures.append(f"HTTP {exc.code}" if isinstance(exc, HTTPError) else type(exc).__name__)
-            if attempt + 1 >= attempts or not retryable(exc):
-                report_retry(url, failures, f"stopped after {attempt+1} request(s)")
-                raise RuntimeError(f"Public endpoint unavailable after {attempt+1} attempts: {url}: {exc}") from exc
-            time.sleep(2 ** attempt)
-            continue
-        report_retry(url, failures, f"HTTP 200 on request {attempt+1}, content checked separately")
-        return body
-    raise ValueError("A positive request budget is required")
+    try:
+        body = verified_read(read, lambda data: data, failures=failures, attempts=attempts)
+    except (OSError, IncompleteRead, RuntimeError) as exc:
+        report_retry(url, failures, f"stopped after {len(failures)} request(s)")
+        raise RuntimeError(f"Public endpoint unavailable after {len(failures)} attempts: {url}") from exc
+    report_retry(url, failures, f"HTTP 200 on request {len(failures)+1}, content checked separately")
+    return body
 
 
 def check_library(base_url, day):
