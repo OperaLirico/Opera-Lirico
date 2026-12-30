@@ -78,6 +78,18 @@ def verify_recovery(previous, merged, incoming, scheduled, receipts):
     return {"scheduled": len(scheduled), "restored": recovered, "pending": failed}
 
 
+def verify_readable_batch(rows):
+    """Verify evidence before saving a batch. Titles, HTTP 200 and hashes alone are insufficient."""
+    for row in rows:
+        if row.get("fetch_status") == "ok":
+            require(row.get("content_sha256") and (row.get("content_excerpt") or "").strip()
+                    and not row.get("fetch_error"), "missing body evidence")
+        if row.get("fetch_status") == "text_pending":
+            require(not (row.get("content_excerpt") or "").strip()
+                    and row.get("publication_status") == "not_publishable"
+                    and row.get("classification") == "not_reviewed", "unverified empty notice")
+
+
 def open_failures(pages):
     """Failed reads carry their cause across temporary policy outages."""
     return {p["url"] for p in pages if p.get("fetch_status") == "fetch_error" or
@@ -94,6 +106,7 @@ def reconcile_failures(before, after):
     resolved = old - new - missing
     for url in resolved:
         page = by_url[url]
+        verify_readable_batch([page])
         require(page.get("fetch_status") == "ok" and page.get("content_sha256")
                 and not page.get("fetch_error"), "lost failure without evidence")
     require(len(old) + len(new - old) == len(new) + len(resolved) + len(missing),
@@ -108,17 +121,19 @@ def fetch_summary(reviews):
     from collections import Counter
     pages = reviews["pages"]
     outstanding = open_failures(pages)
+    text_pending = {p["url"] for p in pages if p.get("fetch_status") == "text_pending"}
     challenges = {p["url"] for p in pages if p.get("challenge_pending")}
     errors = [p for p in pages if p.get("fetch_status") == "fetch_error"]
     run = next(iter(reviews.get("runs", [])), {})
     by_cause = Counter((p.get("fetch_error") or "unknown").split(":")[0] for p in errors)
     return dict(fetch_errors=len(errors), unresolved_reads=len(outstanding),
                 unresolved_in_policy_queue=len(outstanding)-len(errors),
+                text_pending=len(text_pending), unresolved_total=len(outstanding | challenges | text_pending),
                 pending_challenges=len(challenges), unresolved_including_challenges=len(outstanding | challenges),
                 failed_domains=len({p.get("source_domain") for p in errors}),
                 failures_by_cause=dict(by_cause),
                 access_limited=sum(p.get("fetch_status") in {"blocked_by_robots", "robots_unavailable", "access_challenge"} for p in pages),
-                last_batch={k:run.get(k) for k in ("started_at","pages_checked","fetch_errors","access_limited")},
+                last_batch={k:run.get(k) for k in ("started_at","pages_checked","pages_read","text_pending","fetch_errors","access_limited")},
                 confirmed_recoveries=len(run["recovery"]["restored"]) if "recovery" in run else None)
 
 

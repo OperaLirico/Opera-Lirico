@@ -388,3 +388,43 @@ class OfficialRecoveryTests(unittest.TestCase):
         self.assertFalse(m.adjacent_posts_only("Notice","Useful text. "*10 + raw))
         self.assertIn("error",watch.inspect_response(self.url,(True,"ok",
                       (("<main>"+raw+"</main>").encode(),200,"text/html",self.url,"")),{},self.now))
+
+    def test_title_and_image_only_or_scanned_response_cannot_close_a_failure(self):
+        import extract_official_opportunity_pages as m
+        from rea_weekly_check import verify_readable_batch, reconcile_failures, fetch_summary
+        page = m.extract_html_page('<title>Master Class</title><div class="entry-content">  </div>'
+                                   '<footer><img src="logo.png">Previous course</footer>',self.url)
+        self.assertEqual(page["text"],"")
+        row = dict(self.old,title=page["title"],fetch_status="ok",content_excerpt=page["text"],
+                   extraction_status="html",content_sha256="b"*64,last_seen_at=self.now.isoformat())
+        row.pop("fetch_error")
+        with self.assertRaises(ValueError):
+            reconcile_failures([self.old],[row])
+        scan = dict(row,url=self.url+"scan.pdf",extraction_status="pdf_no_text_requires_ocr")
+        reviewed = dict(row,review_status="verified")
+        m.hold_empty_text([row,scan,reviewed])
+        self.assertEqual(reviewed["fetch_status"],"ok")
+        verify_readable_batch([row,scan])
+        self.assertEqual(fetch_summary({"pages":[row,scan]})["text_pending"],2)
+        self.assertTrue(m.cooling(scan,self.now+timedelta(hours=47)))
+        self.assertFalse(m.cooling(scan,self.now+timedelta(hours=49)))
+        with self.assertRaises(ValueError):
+            verify_readable_batch([dict(row,classification="potential_vocal_opportunity")])
+
+    def test_empty_directory_keeps_links_but_does_not_count_as_read(self):
+        import extract_official_opportunity_pages as m
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            catalog,ledger = root/"sources",root/"pages"
+            urls = [self.url+"masterclass",self.url+"bando"]
+            catalog.write_text(json.dumps({"items":[dict(url=u,source_domain="school.example") for u in urls]}))
+            def observe(group):
+                return {u:(True,"loaded",(body,200,"text/html",u,"")) for u,body in zip(urls,[
+                    b'<main><a href="/news.pdf"><img src="banner.png"></a></main>',
+                    b'<main>Public application details for the music course.</main>'])}
+            with patch.multiple(m,ROOT=root,ENDPOINTS=catalog,OUTPUT=ledger,fetch_domain=observe,
+                                now_iso=lambda:self.now.isoformat(),OPPORTUNITY_SEED_FILE=root/"absent"):
+                run = m.run_extraction(14)
+            self.assertEqual((run["pages_read"],run["text_pending"],run["pdf_links_discovered"]),(1,1,1))
+            records = {r["url"]:r for r in json.loads(ledger.read_text())["pages"]}
+            self.assertEqual(records[urls[0]]["fetch_status"],"text_pending")

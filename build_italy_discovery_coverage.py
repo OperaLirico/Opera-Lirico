@@ -200,7 +200,7 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
         "social": social_review.report(leads_doc, leads_path.parent, watch, page_reviews, endpoint_sources),
         "watch": {"generated_at":watch.get("generated_at"),"records":watch_rows},
         "queue": {"pending":queue_counts, "last_batch":{k:last_run.get(k,0) for k in (
-            "pages_checked","pages_read","new_reads","directory_reads","access_limited","fetch_errors")},
+            "pages_checked","pages_read","text_pending","new_reads","directory_reads","access_limited","fetch_errors")},
             "errors":last_run.get("errors",[])[:15],
             "scans":[{"url":x.get("url",""), "domain":x.get("source_domain",""),
                       "ocr":x.get("extraction_status")=="pdf_ocr_pending","comparison":scan_check(x),
