@@ -8,6 +8,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from disciplines import last_deadline
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
@@ -39,7 +40,7 @@ def host(url):
 def target_urls(record):
     # Only use the organization's official published evidence. Do not follow application forms.
     urls = [record.get(k) for k in ("source_url", "announcement_url", "official_pdf_url")]
-    if record.get("deadline_conflict"):
+    if record.get("deadline_conflict") or record.get("tracks"):
         urls.extend(x["url"] for x in record["evidence"] if host(x["url"])==host(record["source_url"]))
     return list(dict.fromkeys(u for u in urls if u and u.startswith("https://") and host(u)))
 
@@ -178,7 +179,7 @@ def run(data=DATA, now=None, limit=48):
         for record in json.loads((data / (catalog + ".json")).read_text(encoding="utf-8"))["items"]:
             if (record.get("publication_status"), record.get("review_status"), record.get("publisher_status")) != ("published","verified","official"):
                 continue
-            cutoff = record.get("application_deadline_at") or record.get("application_deadline_date")
+            cutoff = last_deadline(record)
             days = (datetime.fromisoformat(cutoff).date() - now.date()).days if cutoff else 999
             if days < 0:
                 continue

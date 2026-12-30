@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+from disciplines import specialist, identify
 import time
 from datetime import date, datetime
 from pathlib import Path
@@ -178,7 +179,7 @@ def make_candidate(source: dict, url: str, title: str, text: str, checked_at: st
     # page whose browser title is generic (for example, "Master Class").
     if not MASTERCLASS_RE.search(" ".join((title, discovery_label, configured_title))):
         return None
-    if not VOICE_RE.search(text):
+    if not VOICE_RE.search(text) and not (specialist(title) and specialist(text)):
         return None
     date_signals = DATE_RE.findall(blob)
     if not date_signals or not has_future_date(blob):
@@ -197,6 +198,7 @@ def make_candidate(source: dict, url: str, title: str, text: str, checked_at: st
     identity = hashlib.sha256((source["id"] + "|" + normalized_url).encode()).hexdigest()[:12]
     return {
         "candidate_id": identity,
+        "disciplines": identify(candidate_title),
         "title_hint": candidate_title[:240],
         "source_name": source["name"],
         "source_type": source.get("source_type", "organizer"),
@@ -214,7 +216,7 @@ def make_candidate(source: dict, url: str, title: str, text: str, checked_at: st
         ],
         "evidence_excerpt": excerpt,
         "verification_note": (
-            "Discovery signal. Automatic publication requires an organiser-owned source, vocal relevance, future dates and retained page evidence."
+            "Discovery signal. Automatic publication requires an organiser-owned source, discipline relevance, future dates and retained page evidence."
         ),
     }
 

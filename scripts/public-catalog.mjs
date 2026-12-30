@@ -10,14 +10,14 @@ if (![sourceBase, 'https://operalab.art/'].includes(base)) throw Error('Unexpect
 const { trusted, safeLink, day, auditionText } = edition.Opera;
 const feed = name => JSON.parse(readFileSync('data/'+name+'.json', 'utf8'));
 export const sections = {
-  calls: ['歌剧试镜与国际声乐比赛', '#open-calls', 'Opera Auditions'],
-  courses: ['声乐大师班', 'masterclasses.html', 'Masterclasses'],
+  calls: ['歌剧试镜、剧院招聘与音乐比赛', '#open-calls', 'Opera Auditions'],
+  courses: ['大师班与进修', 'masterclasses.html', 'Masterclasses'],
   theatres: ['意大利剧院与招募公告', '#open-calls', 'Teatri'],
   schools: ['意大利音乐学院招生与考学', '#conservatori', 'Conservatori'],
   academies: ['歌剧院培训与青年艺术家计划', '#opera-academies', 'Accademie'],
   music: ['歌剧乐谱、咏叹调与艺术歌曲', '#music-library', 'Opera Scores']
 };
-const types = {opera_role:'歌剧试镜', choir:'合唱团招募', vocal_competition:'国际声乐比赛',
+const types = {music_competition:'音乐比赛',music_call:'音乐招募',opera_role:'歌剧试镜', choir:'合唱团招募', vocal_competition:'国际声乐比赛',
   concert_performance:'演出', young_artist:'青年艺术家计划', academy:'歌剧学院', theatre_recruitment:'剧院招聘', conservatory_admission:'音乐学院招生'};
 const voices = {soprano:'女高音',mezzo_soprano:'女中音',contralto:'女低音',countertenor:'假声男高音',tenor:'男高音',baritone:'男中音',bass:'男低音',all_voices:'不限声部'};
 const join = (...items) => items.filter(Boolean).join(' · ');
@@ -28,18 +28,19 @@ const fee = i => i.fee_label_zh || (i.fee_eur == null ? null : i.fee_eur===0?'�
 
 export function event(i, course=false) {
   if (!trusted(i) || ['cancelled','withdrawn'].includes(i.registration_status)) return null;
+  i=edition.Opera.application(i,'');
   const group = course?'courses':'calls';
-  const category = course?'声乐大师班':types[i.opportunity_type]||'声乐机会';
+  const category = course?edition.Opera.subjectLabel(i)+'进修':types[i.opportunity_type]||'声乐机会';
   const name = auditionText(i.title_zh || i.title);
   const url = course ? i.source_url : i.announcement_url;
   if (!safeLink(url).startsWith('https://')) return null;
   const deadline = i.deadline_conflict ? null : i.application_deadline_at || i.application_deadline_date;
-  const closed = i.registration_status==='closed' || (deadline && (deadline.includes('T')? Date.parse(deadline)<Date.now(): deadline<day()));
+  const closed = i.registration_status==='closed' || (deadline && (deadline.includes('T')? Date.parse(deadline)<Date.now(): deadline<edition.Opera.localDay(i)));
   const preview = i.registration_status==='preview' || Date.parse(i.application_open_at)>Date.now();
   const field = course ? 'start' : i.audition_start_at ? 'audition_start' : 'performance_start';
   const start = i[field+'_at'], end = i[field.replace('start','end')+'_at'];
   const past = (end||start) && day(end||start)<day();
-  const archived = Boolean(past || (!course && (closed || preview)));
+  const archived = Boolean(past || (!course && closed));
   const dates = start && day(start)+(end && day(end)!==day(start) ? ' 至 '+day(end) : '');
   const deadlineText = i.deadline_conflict?'简章中的截止日期不一致，请向主办方核实':dateLabel(deadline);
   const info = auditionText(i.description_zh || i.eligibility_summary || i.focus_zh || '');
@@ -52,13 +53,15 @@ export function event(i, course=false) {
   return {group, id:slug(i.id), title, category, archived, schema, deadline:archived||closed||preview?null:deadline,
     summary:join(category,i.location,i.teacher,dates,deadlineText&&'报名截止 '+deadlineText, info),
     facts:[['原文', i.title!==name && i.title],['公告来源',i.source_name],['地点',i.location],['导师',i.teacher],
+      ['专业',edition.Opera.subjectLabel(i)],['岗位',i.role],['申请材料',i.materials_zh],['待遇',i.benefits_zh],
+      ...edition.Opera.directions(i).map(t=>['申请方向',edition.Opera.directionText(t)]),
       ['声部',(i.voice_types||[]).map(v=>voices[v]).filter(Boolean).join('、')],
-      [course?'课程日期':field==='performance_start'?'演出日期':category.includes('比赛')?'比赛日期':'试镜日期',dates],
+      [course?'课程日期':i.opportunity_type==='young_artist'?'培训日期':field==='performance_start'?'演出日期':category.includes('比赛')?'比赛日期':'试镜日期',dates],
       ['时间说明',i.date_label_zh],['报名截止',deadlineText],['报名状态',closed?'已截止':preview?'预告':null],
       ['费用',fee(i)],['上次核对',day(i.last_verified_at||i.checked_at)]],
     note:join(info,i.source_warning_zh,'报名前请查看主办方最新简章。'),
     links:[['主办方公告',url],['官方简章 PDF',i.official_pdf_url],['报名页面',!closed&&!preview&&i.application_url],
-      [course?'查看完整课程与申请清单':'按声部查找机会',course?'masterclasses.html?id='+encodeURIComponent(i.id):'#open-calls']]};
+      [course?'查看完整课程与申请清单':'按专业查找机会',course?'masterclasses.html?id='+encodeURIComponent(i.id):'#open-calls']]};
 }
 
 export function music(i) {
@@ -95,7 +98,8 @@ export function records() {
     }
   }
   const translations=feed('conservatori_zh').items;
-  const manual=new Map(feed('conservatori_manual').items.map(r=>[String(r.number),r]));
+  const {items,programs=[]}=feed('conservatori_manual');
+  const manual=new Map(items.map(r=>[String(r.number),r]));
   for(const i of feed('conservatori').items) {
     const m=manual.get(String(i.number)), zh=translations[i.number];
     const academy=(m?.institution_type||i.institution_type)==='opera_academy' || Number(i.number)>=300 && Number(i.number)<400;
@@ -109,7 +113,7 @@ export function records() {
       summary:join(title,category,requirements,'查阅院校官网、招生简章及考试要求。'),
       facts:[['城市',i.city],['院校',i.school],['招生资料来源',new URL(url).hostname],['入学要求参考',requirements]],
       note:'历年要求可能调整。请在校方简章中核对学年、专业、语言要求和考试安排。',
-      links:[['查看院校公告',url],['查找招生与考试信息',sections[group][1]]]});
+      links:[['查看院校公告',url],...programs.filter(p=>p.number===i.number).map(p=>['已开设 · '+p.title,p.source_url]),['查找招生与考试信息',sections[group][1]]]});
   }
   const seen=new Set();
   for(const i of feed('sources')) {

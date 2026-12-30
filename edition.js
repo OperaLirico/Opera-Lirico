@@ -11,7 +11,7 @@
   const cities = {Campobasso:'坎波巴索',Saluzzo:'萨卢佐',Lucca:'卢卡',Pesaro:'佩萨罗',Milano:'米兰',Genova:'热那亚',Spoleto:'斯波莱托',Verona:'维罗纳','Nardò':'纳尔多',
     Perugia:'佩鲁贾',Sanguinetto:'桑圭内托',Castelfiorentino:'卡斯泰尔菲奥伦蒂诺',Gorizia:'戈里齐亚',Breno:'布雷诺',Osimo:'奥西莫',Firenze:'佛罗伦萨',
     Busseto:'布塞托',Monopoli:'莫诺波利',Roma:'罗马',Torino:'都灵',Parma:'帕尔马',Italia:'意大利',Italy:'意大利'};
-  const categories = {choir:'合唱团',opera_role:'试镜',vocal_competition:'比赛',concert_performance:'演出',
+  const categories = {choir:'合唱团',opera_role:'试镜',music_competition:'比赛',vocal_competition:'比赛',concert_performance:'演出',
     young_artist:'培训',academy:'培训',master:'大师班',conservatory_admission:'招生'};
   const canon = val=>String(val||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
   const translated = place=>Object.entries(cities).filter(([city])=>canon(place).includes(canon(city))).map(([,name])=>name).join(' ');
@@ -160,6 +160,15 @@
   }
   function trusted(r) {
     if(!r?.id || !r.title || r.publisher_status!=='official' || r.review_status!=='verified' || r.publication_status!=='published')return false;
+    if(r.timezone){try{localDay(r);}catch{return false;}}
+    if(r.disciplines&&(!Array.isArray(r.disciplines)||!r.disciplines.length))return false;
+    if(r.tracks&&(!Array.isArray(r.tracks)||!r.tracks.length||r.tracks.some(t=>{
+      if(!t?.role||!Array.isArray(t.disciplines)||!t.disciplines.length||!t.disciplines.every(k=>r.disciplines?.includes(k)))return true;
+      const at=t.application_deadline_at, date=t.application_deadline_date, opens=t.application_open_at;
+      return Boolean(at&&date||date&&!validDate(date)||at&&!exact(at)||opens&&!exact(opens)||
+        opens&&at&&Date.parse(opens)>Date.parse(at)||opens&&date&&day(opens)>date||
+        [t.source_url,t.application_url].some(url=>url&&!safeLink(url).startsWith('https://')));
+    })))return false;
     const verified=r.last_verified_at||r.checked_at;
     if(!exact(verified)||Date.parse(verified)>Date.now()+60000)return false;
     if(!safeLink(r.source_url).startsWith('https://')||!Array.isArray(r.evidence))return false;
@@ -223,8 +232,84 @@
     if (typeof raw === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
     return raw && Number.isFinite(+new Date(raw)) ? dateFormat.format(new Date(raw)) : '';
   }
+  const subjects = {vocal:'声乐',opera_coaching:'艺术指导',collaborative_piano:'合作钢琴',piano:'钢琴'};
+  const preference='operalab.discipline';
+  let selectedSubject='';
+  function readSubject(){
+    try {
+      const value=sessionStorage.getItem(preference);
+      return Object.hasOwn(subjects,value)?value:'';
+    } catch {return '';}
+  }
+  const subjectIds = item=>item.disciplines || ['vocal'];
+  const subjectLabel = item=>subjectIds(item).map(id=>subjects[id]).filter(Boolean).join('、');
+  function fits(item, id=selectedSubject){
+    return !id || subjectIds(item).includes(id);
+  }
+  function selectSubject(id){
+    if(id===selectedSubject)return;
+    selectedSubject=id;
+    try{sessionStorage.setItem(preference,id);}catch{}
+    for(const button of document.querySelectorAll('[data-subject]')){
+      button.setAttribute('aria-pressed',String(button.dataset.subject===id));
+    }
+    document.dispatchEvent(new Event('disciplinechange'));
+  }
+  function mountSubjects(){
+    selectedSubject=readSubject();
+    for(const host of document.querySelectorAll('[data-disciplines]')){
+      host.classList.add('discipline-filter');
+      host.setAttribute('role','group');
+      host.setAttribute('aria-label','按专业筛选');
+      for(const [id,title] of Object.entries({'':'全部',...subjects})){
+        const button=document.createElement('button');
+        button.type='button';
+        button.dataset.subject=id;
+        button.textContent=title;
+        button.setAttribute('aria-pressed',String(id===selectedSubject));
+        button.addEventListener('click',()=>selectSubject(id));
+        host.append(button);
+      }
+    }
+    window.addEventListener('pageshow',e=>{if(e.persisted)selectSubject(readSubject());});
+  }
+  function localDay(item,now=new Date()){
+    if(!item.timezone || item.timezone==='Europe/Rome')return day(now);
+    return new Intl.DateTimeFormat('sv-SE',{timeZone:item.timezone}).format(now);
+  }
+  // Directions inherit common terms unless the organizer specifies an exception.
+  function directions(item,id=''){
+    return (item.tracks||[]).filter(t=>fits(t,id)).map(t=>{
+      const deadline=t.application_deadline_at||t.application_deadline_date||item.application_deadline_at||item.application_deadline_date;
+      const opens=t.application_open_at||item.application_open_at;
+      const closed=deadline && (deadline.includes('T')?Date.parse(deadline)<Date.now():deadline<localDay(item));
+      return {...t,deadline,opens,state:closed?'已截止':Date.parse(opens)>Date.now()?'预告中':deadline?'开放报名':'时间待公布'};
+    });
+  }
+  function directionText(t){
+    return [t.role,t.state,t.deadline&&'截止 '+t.deadline.replace('T',' '),t.fee_label_zh,t.age_label_zh,t.eligibility_summary,t.materials_zh,t.benefits_zh].filter(Boolean).join(' · ');
+  }
+  function application(item,id=selectedSubject){
+    if(!item.tracks?.length)return item;
+    const tracks=directions(item,id);
+    if(!tracks.length)return item;
+    const sorted=tracks.sort((a,b)=>(a.deadline||'9999').localeCompare(b.deadline||'9999'));
+    const next=sorted.find(t=>t.state==='开放报名')||sorted.find(t=>t.state==='预告中')||sorted.at(-1);
+    const date=next.deadline||'';
+    return {...item,application_open_at:next.opens,application_deadline_at:date.includes('T')?date:null,
+      application_deadline_date:date.includes('T')?null:date};
+  }
+  function statusLabel(item){
+    const value=item.application_deadline_at||item.application_deadline_date;
+    if(item.deadline_conflict||!value)return '时间待核实';
+    const remaining=item.application_deadline_at?Date.parse(value)-Date.now():Date.parse(value)-Date.parse(localDay(item));
+    if(remaining<0)return '报名截止';
+    if(Date.parse(item.application_open_at)>Date.now())return '预告中';
+    return remaining<=3*86400000?'即将截止':'开放报名';
+  }
+  const filterApi={subjectIds,subjectLabel,fits,selectSubject,localDay,directions,directionText,application,statusLabel};
   // The static publisher uses the same source, date and evidence checks as the browser.
-  if (typeof document === 'undefined') return {trusted, day, safeLink, auditionText, parseBackup, backupText, studyLink, readStudy};
+  if (typeof document === 'undefined') return {...filterApi,trusted, day, safeLink, auditionText, parseBackup, backupText, studyLink, readStudy};
   function showBoardUpdate(stamps) {
     const time=$('#boardUpdated');
     if(!time)return;
@@ -272,6 +357,7 @@
     return text+'—'+(ey!==y?ey+'年':'')+(ey!==y||em!==m?em+'月':'')+ed+'日';
   }
   function courseDates(x) {
+    if(x.date_label_zh?.startsWith('两期选一'))return x.date_label_zh;
     const dates=dateRange(x.start_at,x.end_at);
     if(dates)return dates;
     return String(x.date_label_zh||'').split(/[；;（(]/)[0].trim();
@@ -294,7 +380,7 @@
   function add(record) {
     const group=record.kind==='歌剧院培训'?'培训':categories[record.type]||record.kind;
     const session=sessionOf(record);
-    const search=canon([record.title,record.originalTitle,record.teacher,record.place,translated(record.place),cityNames(record.place),record.summary,record.source,record.voices?.join(" "),record.kind,group,session,record.repertoire,['opera_role','choir'].includes(record.type)?'试镜 audition audizione casting':''].join(' '));
+    const search=canon([subjectLabel(record),record.title,record.originalTitle,record.teacher,record.place,translated(record.place),cityNames(record.place),record.summary,record.source,record.voices?.join(" "),record.kind,group,session,record.repertoire,['opera_role','choir'].includes(record.type)?'试镜 audition audizione casting':''].join(' '));
     catalog.set(record.id,{...record,group,session,search,url:safeLink(record.url)});
     return record.id;
   }
@@ -305,7 +391,7 @@
     return '<button type="button" class="bookmark'+(compact?' compact':'')+'" data-bookmark="'+esc(id)+'" aria-label="'+esc((active?'移出清单，':'加入清单，')+title)+'" aria-pressed="'+active+'" title="'+(active?'移出清单':'加入申请清单')+'">'+marker+(compact?'':'<span>'+(active?'已收藏':'加入清单')+'</span>')+'</button>';
   }
   function course(x, state) {
-    return add({id:'course:'+x.id, title:auditionText(x.title_zh||x.title), kind:'大师班',type:'master',originalTitle:x.title,teacher:x.teacher,verificationCheckedAt:x.last_verified_at||x.checked_at,feeLabel:x.fee_label_zh,summary:x.description_zh,source:x.source_name,url:x.source_url,
+    return add({disciplines:subjectIds(x),id:'course:'+x.id, title:auditionText(x.title_zh||x.title), kind:'大师班',type:'master',originalTitle:x.title,teacher:x.teacher,verificationCheckedAt:x.last_verified_at||x.checked_at,feeLabel:x.fee_label_zh,summary:x.description_zh,source:x.source_name,url:x.source_url,
       courseDates:courseDates(x),repertoire:x.focus_zh?.includes('《')?x.focus_zh:'',
       path:'masterclasses.html?id='+encodeURIComponent(x.id)+'#masterList', place:x.location,
       deadline:x.application_deadline_at||x.application_deadline_date||'',state});
@@ -338,7 +424,7 @@
   function diary() {
     if (!$('#diary')) return;
     const rank = r=>ready(r)?0:r.state==='closed'||r.deadline&&!upcoming(r.deadline)?3:r.state==='preview'?2:1;
-    const all=[...catalog.values()].filter(r=>r.type&&rank(r)!==3).sort((a,b)=>rank(a)-rank(b)||order(a,b));
+    const all=[...catalog.values()].filter(r=>fits(r)&&r.type&&rank(r)!==3).sort((a,b)=>rank(a)-rank(b)||order(a,b));
     const issue=$('#issueSummary');
     if(issue){
       const timed=all.filter(ready).length,preview=all.filter(r=>r.state==='preview').length;
@@ -596,5 +682,6 @@
   window.addEventListener('storage',e=>{if(!memory&&(e.key===key||!e.key)){saved=read();sync();renderPlans();}});
   window.addEventListener('pageshow',()=>{if(!memory)saved=read();sync();renderPlans();});
   sync();
-  return {setDirectory,termsFor,cityNames,canon,trusted,validDate,auditionText,add,course,courseDates,saveButton,day,upcoming,label,showBoardUpdate,diary,renderPlans,safeLink,get,catalog,importBookmarks,translated,studyLink,readStudy};
+  mountSubjects();
+  return {...filterApi,setDirectory,termsFor,cityNames,canon,trusted,validDate,auditionText,add,course,courseDates,saveButton,day,upcoming,label,showBoardUpdate,diary,renderPlans,safeLink,get,catalog,importBookmarks,translated,studyLink,readStudy};
 })();

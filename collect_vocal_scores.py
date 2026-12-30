@@ -549,12 +549,72 @@ def save(path, data):
     tmp.replace(path)
 
 
+def piano_reference(row, fetch, today):
+    """Match catalogue to holding metadata. Never request or republish a score file."""
+    uid = row["identifier"]
+    require(re.fullmatch(r"\d{14}", uid), "not a Toronto accession")
+    def facts(meta):
+        year = int(str(meta.get("year") or meta.get("date"))[:4])
+        creator = meta.get("creator")
+        subjects = meta["subject"] if isinstance(meta["subject"], list) else [meta["subject"]]
+        require("facultyofmusic" in meta["collection"] and meta["identifier"] == uid
+                and 1750 <= year <= 1928 and isinstance(creator, str)
+                and re.search(r"\b1[6789]\d\d-(?:1[678]\d\d|19[0-4]\d)$", creator)
+                and "Piano music" in subjects and set(subjects) <= {"Piano music", "Piano, Musique de", "Ballades (Instrumental music)"}
+                and not re.search(r"hands|mains|händen|trio|duet|arrang|violin|voice|orchestr|concerto|quatre", meta["title"], re.I),
+                "ambiguous solo piano attribution")
+        return year, creator, meta["title"]
+    year, creator, title = facts(row)
+    result = json.loads(fetch(IA+"/metadata/"+uid))
+    m = result["metadata"]
+    require(not result.get("is_dark") and not m.get("access-restricted-item") and m.get("publisher")
+            and facts(m) == (year, creator, title), "unconfirmed catalogue edition")
+    return dict(editionId="ia-"+uid, title=title, composer=creator.split(", 1")[0],
+                scoreType="piano", scoreOnly=True, kind="钢琴独奏", section="钢琴独奏 · 馆藏目录",
+                work=f"多伦多大学 · {year}", score=dict(source_url=IA+"/details/"+uid,
+                source_name="多伦多大学", edition_title=f"{m['publisher']} · {year}",
+                rights_status="link_only", rights_checked_at=today,
+                rights_basis="Historic library metadata. No redistribution licence inferred. Catalogue link only."))
+
+
+def refresh_piano(references, fetch, today):
+    # One results page and at most two holding checks per day. Keep these out of the verified PDF collection.
+    query = urlencode({"q": 'mediatype:texts AND subject:"Piano music" AND collection:facultyofmusic AND date:[1780 TO 1928] AND NOT access-restricted-item:true',
+                       "fl[]":"identifier,creator,year,title,subject,collection", "rows":100,
+                       "page":1+date.fromisoformat(today).toordinal()%20, "sort[]":"identifier asc", "output":"json"})
+    budget = 2
+    def bounded(url):
+        nonlocal budget
+        budget -= 1
+        return fetch(url)
+    try:
+        docs = json.loads(fetch(IA+"/advancedsearch.php?"+query))["response"]["docs"]
+        known = {r["editionId"] for r in references}
+        for row in docs:
+            if not budget:
+                break
+            if "ia-"+row.get("identifier","") in known:
+                continue
+            try:
+                entry = piano_reference(row, bounded, today)
+            except (ValueError, KeyError, TypeError):
+                continue
+            references.append(entry)
+            known.add(entry["editionId"])
+    except (OSError, HTTPException, ValueError, KeyError, TypeError) as exc:
+        print("Piano metadata unavailable:", type(exc).__name__)
+
+
 def main():
     core, raw, current = [json.loads(p.read_bytes())["items"] for p in (ROOT/"data/repertoire.json", ROOT/"data/repertoire_archive.json", CATALOG)]
     state = json.loads(AUDIT.read_bytes()) if AUDIT.exists() else {}
     today = datetime.now(timezone.utc).date().isoformat()
-    daily(core, raw, current, state, Fetch(), today)
-    save(CATALOG, {"items": current})
+    references = json.loads(CATALOG.read_bytes()).get("references", [])
+    fetch = Fetch()
+    if state.get("run") != today:
+        refresh_piano(references, fetch, today)
+    daily(core, raw, current, state, fetch, today)
+    save(CATALOG, {"items": current, "references": references})
     save(AUDIT, state)
     if os.getenv("GITHUB_STEP_SUMMARY"):
         a = state["archive"]

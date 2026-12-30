@@ -10,6 +10,7 @@ import argparse
 import unicodedata
 from collections import Counter
 import social_sources
+from disciplines import identify, specialist
 from email.utils import parsedate_to_datetime
 import json
 import re
@@ -92,7 +93,7 @@ INSTRUMENTAL_ONLY_RE = re.compile(
 )
 MASTERCLASS_RE = re.compile(r"master.?class|corso di canto|perfezionamento|vocal course|voice intensive|workshop|stage di canto|laboratorio vocale", re.I)
 AUDITION_RE = re.compile(r"ricerca cantanti|sostituzione urgente|audizion|audition|casting|selezion|concorso|competition|open call", re.I)
-OPPORTUNITY_SIGNAL_RE = re.compile(r"ricerca cantanti|sostituzione urgente|bando|ammission|iscrizion|audizion|audition|casting|selezion|concorso|competition|open call|master.?class|master on line|workshop|stage di canto|laboratorio vocale|vocal workshop|borsa|premio|prova di ammissione|esame di ammissione", re.I)
+OPPORTUNITY_SIGNAL_RE = re.compile(r"ricerca cantanti|sostituzione urgente|assunzione|bando|ammission|iscrizion|audizion|audition|casting|selezion|concorso|competition|open call|master.?class|master on line|workshop|stage di canto|laboratorio vocale|vocal workshop|borsa|premio|prova di ammissione|esame di ammissione", re.I)
 ITALIAN_MONTHS = {name: index for index, name in enumerate(("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"), start=1)}
 FACULTY_ADMIN_RE = re.compile(r"graduatoria d[’\u0027]istituto|docenza|incarico di insegnamento|personale docente|bando docenti|concorso pubblico.{0,100}docent|docente AFAM|profilo di docente|reclutamento.{0,80}docent|posti?.{0,40}docent", re.I)
 SOCIAL_HOST_RE = re.compile(r"(^|\.)instagram\.com$|(^|\.)facebook\.com$|(^|\.)tiktok\.com$", re.I)
@@ -228,17 +229,20 @@ def parse_feed(xml_text: str, region: str, query_label: str, discovered_at: str)
             title = unicodedata.normalize("NFKC", title)
             description = unicodedata.normalize("NFKC", description)
         combined_text = f"{title} {description}"
-        if not title or not article_url or not VOCAL_RE.search(combined_text):
+        target = specialist(title)
+        if not title or not article_url or not (target or VOCAL_RE.search(combined_text)):
             continue
         # Exclude entertainment-show clips and generic hearings misread as singer auditions.
         if BROADCAST_TV_RE.search(combined_text):
             continue
-        if AUDITION_RE.search(combined_text) and not EXPLICIT_VOICE_RE.search(combined_text):
+        if AUDITION_RE.search(combined_text) and not target and not EXPLICIT_VOICE_RE.search(combined_text):
             continue
         # A generic masterclass label must not pull in instrumental-only courses.
-        if INSTRUMENTAL_ONLY_RE.search(combined_text) and not EXPLICIT_VOICE_RE.search(combined_text):
+        if INSTRUMENTAL_ONLY_RE.search(combined_text) and not target and not EXPLICIT_VOICE_RE.search(combined_text):
             continue
         category, publisher_type = classify(title, description, source_url)
+        if target and category == "vocal_opportunity_or_event":
+            category = "music_opportunity_or_event"
         has_opportunity_signal = bool(OPPORTUNITY_SIGNAL_RE.search(combined_text))
         is_institution_query = query_label.startswith(("institution:", "music_network:"))
         if FACULTY_ADMIN_RE.search(combined_text):
@@ -255,6 +259,7 @@ def parse_feed(xml_text: str, region: str, query_label: str, discovered_at: str)
         event_region, region_confidence = resolve_region(title, description)
         event_dates = extract_event_dates(combined_text)
         items.append({
+            "disciplines": identify(title),
             "title": title,
             "description": description[:1200],
             "region": event_region,
@@ -443,6 +448,8 @@ def run_discovery() -> dict:
         query = music_network_query(organization)
         queries.append((organization["region"], query, f'music_network:{organization["name"]}'))
     queries.extend([
+        ("Italia", '("maestro collaboratore" OR "maestro sostituto" OR "pianista accompagnatore" OR "collaborative pianist" OR "répétiteur") (bando OR selezione OR accademia) Italia', "national:coaching"),
+        ("Italia", '("concorso pianistico" OR "masterclass di pianoforte" OR "piano competition" OR "accademia pianistica") Italia', "national:piano"),
         ("Italia", NATIONAL_TERMS, "national:vocal-opportunities"),
         ("Italia", SOCIAL_TERMS, "social:public-instagram-index"),
     ])

@@ -1,11 +1,11 @@
 /* Only cache the public site's own assets. Never serve a stale call before trying the network. */
-const CACHE='vocal-italia-v61';
+const CACHE='vocal-italia-v62';
 const CATALOG='operalab-catalog-v1';
 const SHELL=['./','./index.html','./styles.css?v=ux20','./taste-home.css?v=1.14',
- './assets/site-system.css?v=edition3','./assets/opportunity-discovery.css?v=edition3',
+ './assets/site-system.css?v=edition4','./assets/opportunity-discovery.css?v=edition3',
  './assets/scala-1779.jpg','./assets/reddit-sans.woff2','./assets/teatro.webp','./assets/operalab-sc.woff2','./assets/loggia.svg',
- './assets/role-practice.js?v=1','./score-study.js?v=5','./app.js?v=edition12','./edition.js?v=9','./deadline-calendar.js?v=2',
- './edition.js?v=10','./edition.js?v=11','./assets/home-stage.js?v=2',
+ './assets/role-practice.js?v=1','./score-study.js?v=5','./app.js?v=edition13','./edition.js?v=9','./deadline-calendar.js?v=2',
+ './edition.js?v=10','./edition.js?v=11','./edition.js?v=12','./assets/home-stage.js?v=2',
  './site-config.js?v=1','./subscribe.js?v=1','./social-submit.js?v=1','./manifest.webmanifest','./icon.svg'];
 self.addEventListener('install',event=>event.waitUntil(
   caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())

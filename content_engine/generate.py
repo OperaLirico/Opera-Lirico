@@ -59,7 +59,7 @@ def eligible(item, category):
         return False
     if item.get("deadline_conflict") or item.get("registration_status") in {"preview","closed","cancelled","withdrawn"}:
         return False
-    if category == "声乐大师班" and not date_is_current(item.get("end_at") or item.get("start_at")):
+    if category.endswith("大师班") and not date_is_current(item.get("end_at") or item.get("start_at")):
         return False
     cutoff = item.get("application_deadline_at") or item.get("application_deadline_date")
     return bool(cutoff) and date_is_current(cutoff)
@@ -73,7 +73,7 @@ def catalogue():
     for kind, path in sources:
         data = load(path, {"items": []})
         for item in data.get("items", []):
-            category = "声乐大师班" if kind == "masterclass" else labels.get(item.get("opportunity_type"), "音乐机会")
+            category = ("钢琴大师班" if item.get("disciplines")==["piano"] else "音乐大师班") if kind == "masterclass" else labels.get(item.get("opportunity_type"), "音乐机会")
             yield category, item
 
 
@@ -126,7 +126,7 @@ def main():
         if application:
             facts.append(f"报名入口：{application}")
         facts += [f"最近核验：{item.get('last_verified_at') or item.get('checked_at') or '未记录'}"]
-        body = f"# {title}\n\n{category}｜Opera Lirico 精选\n\n这是一条面向声乐学习者与青年歌唱家的机会信息。建议先确认自身条件，再通过官方渠道提交申请。\n\n" + "\n".join(f"- {x}" for x in facts) + "\n\n**申请提醒**：具体资格、曲目、材料与预选安排，请以官方章程为准；信息可能更新，提交前请再次核对官方页面。\n\n更多欧洲声乐机会，关注 Italia Audizioni。\n\n#古典音乐 #声乐 #歌剧 #音乐留学 #国际声乐比赛"
+        body = f"# {title}\n\n{category}｜OperaLab. 精选\n\n建议先确认自身条件，再通过官方渠道提交申请。\n\n" + "\n".join(f"- {x}" for x in facts) + "\n\n**申请提醒**：具体资格、曲目、材料与预选安排，请以官方章程为准；信息可能更新，提交前请再次核对官方页面。\n\n更多古典音乐机会见 https://operalab.art/\n\n#古典音乐 #音乐留学"
         (OUT / f"{ident}.md").write_text(body, encoding="utf-8")
         card_deadline = ("报名截止：" + deadline) if deadline else "具体时间请查看官方公告"
         (OUT / f"{ident}.svg").write_text(card_svg(title, category, location, card_deadline, source, url), encoding="utf-8")

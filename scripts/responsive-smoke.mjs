@@ -22,6 +22,7 @@ const viewports = [
 
 const browser = await chromium.launch({
   headless: true,
+  executablePath: process.env.CHROMIUM_PATH || undefined,
   args: ["--no-sandbox", "--disable-dev-shm-usage"],
 });
 fs.mkdirSync("artifacts", { recursive: true });
@@ -533,6 +534,22 @@ async function captureOpportunitySamples() {
         const cards = page.locator("#opportunities .opportunity-card:visible");
         const search = page.getByRole("searchbox", { name: "关键词" });
         const before = await cards.count();
+        for(const subject of ['opera_coaching','collaborative_piano','piano','vocal','']){
+          const control=page.locator('#open-calls [data-subject="'+subject+'"]');
+          await control.click();
+          const ids=await cards.evaluateAll(rows=>rows.map(r=>r.id));
+          const expected=await page.evaluate(subject=>[...Opera.catalog.values()].filter(r=>r.id.startsWith('call:')&&Opera.fits(r,subject)).map(r=>'record-'+r.id),subject);
+          if(new Set(ids).size!==ids.length||expected.some(id=>!ids.includes(id))||ids.some(id=>id.startsWith('record-call:')&&!expected.includes(id)))failures.push('discipline mismatch '+subject);
+          if(!await control.evaluate(b=>b.offsetHeight>=44&&b.scrollWidth<=b.clientWidth&&document.documentElement.scrollWidth<=innerWidth+1))failures.push('discipline control size '+subject);
+        }
+        await page.locator('#open-calls [data-subject="piano"]').click();
+        await page.goto(base+'/masterclasses.html',{waitUntil:'domcontentloaded'});
+        await page.waitForSelector('#masterCards .master-card, #masterCards .master-empty');
+        if(await page.locator('#masterList [data-subject="piano"]').getAttribute('aria-pressed')!=='true' ||
+           (await page.locator('.master-kind').allTextContents()).some(label=>!label.includes('钢琴'))) failures.push('course discipline persistence');
+        await page.locator('#masterClear').click();
+        await page.goto(base+'/index.html#open-calls',{waitUntil:'domcontentloaded'});
+        await page.waitForSelector('#callQuery');
         const choirBefore = (await cards.locator(".badge").allTextContents()).filter(label => label === "合唱团招募").length;
         if (before && choirBefore) {
           await search.fill("coro");

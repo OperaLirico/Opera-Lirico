@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import discovery_queue
+from disciplines import LABELS, identify
 import social_review
 from watch_official_catalog import signals
 import json
@@ -101,6 +102,18 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
              "fees":watch_checks[u].get("signals",{}).get("fees",[])}
             for u in row.get("urls",[]) if u in watch_checks]})
     last_run = (page_reviews_doc.get("runs") or [{}])[0]
+    leads = leads_doc.get("items", leads_doc.get("leads", [])) if isinstance(leads_doc, dict) else leads_doc
+    # Count distinct URLs, not keyword hits. The denominator is tracked endpoints only.
+    totals = {key: {"tracked": set(), "leads": set(), "publishers": set(), "published": set()} for key in LABELS}
+    for row in endpoint_items:
+        url = row.get("url","")
+        for key in identify(url+" "+row.get("anchor_text","")):
+            if url:
+                totals[key]["tracked"].add(url)
+    for row in leads:
+        for key in identify(row.get("title","")):
+            if row.get("article_url"):
+                totals[key]["leads"].add(row["article_url"])
     published_dates = {}
     if page_reviews_path:
         for name in ("opportunities.json","masterclasses.json"):
@@ -108,6 +121,11 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
             if not catalog.exists():
                 continue
             for record in read_json(catalog).get("items",[]):
+                if (record.get("publication_status"),record.get("review_status"),record.get("publisher_status"))==("published","verified","official"):
+                    for key in record.get("disciplines", ["vocal"]):
+                        if key in totals:
+                            totals[key]["published"].add(record["id"])
+                            totals[key]["publishers"].add(website_domain({"official_website":record["source_url"]}))
                 date = record.get("application_deadline_at") or record.get("application_deadline_date")
                 if date and record.get("publication_status")=="published" and record.get("review_status")=="verified":
                     for url in (record.get("source_url"),record.get("official_pdf_url")):
@@ -125,7 +143,6 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
                       or discovery_queue.VOCAL.search(x.get("url",""))]
     scan_to_review = [x for x in scan_to_review if x["url"] in pending_scans
                       or not x.get("content_sha256") or x["content_sha256"] != confirmed_scans.get(x["url"])]
-    leads = leads_doc.get("items", leads_doc.get("leads", [])) if isinstance(leads_doc, dict) else leads_doc
     if not isinstance(leads, list):
         raise ValueError("discovery leads must be a JSON list in the items field")
 
@@ -197,6 +214,8 @@ def build_report(conservatory_path: Path, network_path: Path, leads_path: Path, 
             "of Italian organizations; located leads are not verified opportunities; "
             "unverified location does not mean the lead is irrelevant."
         ),
+        "discipline_coverage": {key:{**{field:len(values) for field,values in fields.items()},
+            "tracked_read":len(fields["tracked"] & read_urls)} for key,fields in totals.items()},
         "social": social_review.report(leads_doc, leads_path.parent, watch, page_reviews, endpoint_sources),
         "watch": {"generated_at":watch.get("generated_at"),"records":watch_rows},
         "queue": {"pending":queue_counts, "last_batch":{k:last_run.get(k,0) for k in (

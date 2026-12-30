@@ -359,3 +359,57 @@ class AutoPublishTests(unittest.TestCase):
         self.assertEqual(len(p.publishable_masterclasses([candidate],[],date(2026,12,7),"now")),1)
 
 if __name__=="__main__": unittest.main()
+
+
+class DisciplineTests(unittest.TestCase):
+    def test_applicants_not_support_staff(self):
+        from disciplines import identify
+        for title in ["Maestro collaboratore", "Maestro sostituto", "Maestri collaboratori di sala",
+                      "Maestro collaboratore al pianoforte", "Répétiteur", "Repetiteur", "Opera coach", "Vocal coach"]:
+            self.assertEqual(identify(title), ["opera_coaching"], title)
+        for title in ["Pianista accompagnatore", "Collaboratore pianistico", "Accompagnamento pianistico",
+                      "Pianista collaboratore", "Collaborative pianist", "Accompanist", "Staff pianist"]:
+            self.assertEqual(identify(title), ["collaborative_piano"], title)
+        for title in ["Concorso pianistico", "Concorso internazionale di pianoforte", "Masterclass di pianoforte",
+                      "Corso di perfezionamento pianistico", "Accademia pianistica", "Piano competition",
+                      "Piano masterclass", "Piano academy", "Piano festival", "Young pianist programme"]:
+            self.assertEqual(identify(title), ["piano"], title)
+        self.assertEqual(identify("Bando per cantanti e maestri collaboratori"), ["vocal","opera_coaching"])
+        self.assertEqual(identify("Audizioni per cantanti ESTERNI a supporto della didattica nella classe di Maestro collaboratore"), ["vocal"])
+        self.assertEqual(identify("Singing competition · accompanist provided"), ["vocal"])
+        self.assertEqual(identify("piano di studi"), [])
+
+    def test_organizer_deadline_to_publication(self):
+        from extract_official_opportunity_pages import classify_page
+        title = "Bando di selezione per pianista accompagnatore"
+        body = title + ". Domande di partecipazione entro il 17 dicembre 2027. Selezione riservata ai diplomati con esperienza professionale."
+        raw = AutoPublishTests().page(title=title,content_excerpt=body,extractor_version=6)
+        raw.update(classify_page(title,"",body,raw["url"]))
+        self.assertEqual(raw["classification"],"potential_music_opportunity")
+        def publish(**changes):
+            return p.opportunity({**raw,**changes},{"conservatorio.example"},date(2026,12,30),"now")
+        record = publish()
+        self.assertIsNotNone(record, raw)
+        self.assertEqual(record["disciplines"],["collaborative_piano"])
+        self.assertFalse(record["voice_types"])
+        self.assertIsNone(publish(date_mentions=[]))
+        self.assertIsNone(publish(review_status="rejected"))
+        self.assertIsNone(publish(title="Concorso di pianoforte"))
+        self.assertIsNone(publish(publisher_type="social_media"))
+
+    def test_titles_do_not_split_same_application(self):
+        row={"id":"original","source_url":"https://school.example/academy-2027","disciplines":["vocal","piano"],
+             "tracks":[{"source_url":"https://school.example/pianists"}],"review_status":"verified",
+             "application_deadline_date":"2027-01-19"}
+        other={**row,"source_url":"https://school.example/pianists","opportunity_type":"music_call"}
+        self.assertEqual(p.exclude_curated_opportunities([other],[row]),[])
+        self.assertEqual(p.exclude_curated_opportunities([{**other,"application_deadline_date":"2028-01-19"}],[row])[0]["id"],"original")
+
+    def test_track_cutoffs(self):
+        from disciplines import last_deadline
+        self.assertEqual(last_deadline({"application_deadline_date":"2027-01-01","tracks":[{},{"application_deadline_date":"2027-02-01"}]}),"2027-02-01")
+
+    def test_piano_course_needs_official_evidence(self):
+        row=AutoPublishTests().mc(title_hint="Piano Masterclass 2027",evidence_excerpt="Piano Masterclass in Italy for young soloists, 4–9 January 2027. Individual lessons every day.")
+        self.assertEqual(p.masterclass(row,date(2026,12,30),"now")["disciplines"],["piano"])
+        self.assertIsNone(p.masterclass(dict(row,publisher_status="third_party"),date(2026,12,30),"now"))

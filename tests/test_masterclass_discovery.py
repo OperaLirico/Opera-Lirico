@@ -88,7 +88,7 @@ class MasterclassDiscoveryTests(unittest.TestCase):
         self.assertIn("无需逐条人工审核", worker)
         self.assertNotIn("仍需人工核验", worker)
 
-    def test_rejects_non_vocal_masterclass(self):
+    def test_piano_masterclass_enters_discovery_only(self):
         candidate = make_candidate(
             self.source,
             "https://example.org/piano",
@@ -96,7 +96,10 @@ class MasterclassDiscoveryTests(unittest.TestCase):
             "Masterclass for piano students and pianists.",
             "2026-11-12T10:00:00+01:00",
         )
-        self.assertIsNone(candidate)
+        self.assertEqual(candidate["publication_status"], "not_published")
+        self.assertIsNone(make_candidate(self.source, "https://example.org/cello",
+            "Cello Masterclass 2027", "Masterclass for cello students.",
+            "2026-11-12T10:00:00+01:00"))
 
     def test_rejects_vocal_course_without_masterclass_signal(self):
         candidate = make_candidate(

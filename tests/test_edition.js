@@ -175,3 +175,17 @@ test('one bounded score read retry, including a stalled body, never on a corrupt
   let live=true;
   await assert.rejects(run(503,200,()=>{const was=live;live=false;return was}),/Reader closed/);
 });
+
+test('one activity can have different direction deadlines and fees',()=>{
+  const {api}=edition();
+  const record={disciplines:['piano','vocal'],tracks:[
+    {disciplines:['vocal'],role:'Singers',application_deadline_date:'2000-01-01'},
+    {disciplines:['piano'],role:'Solo',fee_label_zh:'€20',application_deadline_date:'2099-01-01'}
+  ]};
+  assert.equal(api.application(record,'').application_deadline_date,'2099-01-01');
+  assert.equal(api.directions(record,'piano').length,1);
+  assert.match(api.directionText(api.directions(record,'piano')[0]),/€20/);
+  assert.equal(api.statusLabel(api.application(record,'vocal')),'报名截止');
+  assert.equal(api.localDay({timezone:'America/New_York'},new Date('2027-01-02T03:00Z')),'2027-01-01');
+  assert.equal(api.subjectLabel({}),'声乐');
+});
