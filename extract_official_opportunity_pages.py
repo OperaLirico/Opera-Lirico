@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 from social_sources import priority_domains
-from rea_weekly_check import verify_recovery, reconcile_failures
+from rea_weekly_check import verify_recovery, reconcile_failures, verify_readable_batch
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
@@ -642,7 +642,7 @@ def merge_page_reviews(existing: list[dict], incoming: list[dict]) -> list[dict]
         item = {**prior, **row}
         if "retry_after" not in row:
             item.pop("retry_after", None)
-        if row.get("fetch_status") in {"fetch_error", "ok"}:
+        if row.get("fetch_status") in {"fetch_error", "ok", "text_pending"}:
             item.pop("robots_status", None)
             if "pending_attachments" not in row:
                 item.pop("pending_attachments", None)
@@ -651,7 +651,7 @@ def merge_page_reviews(existing: list[dict], incoming: list[dict]) -> list[dict]
             item.pop("challenge_kind", None)
             item.pop("consecutive_failures", None)
             item.pop("fetch_error", None)
-        elif prior.get("content_sha256"):
+        elif prior.get("content_sha256") and row.get("fetch_status") != "text_pending":
             # Preserve the last successful extraction timestamp on failed checks.
             item["extracted_at"] = prior.get("extracted_at", row["extracted_at"])
             item["extractor_version"] = prior.get("extractor_version", 0)
@@ -702,6 +702,8 @@ def cooling(row, now):
                                          login_form(row.get("title",""), row.get("content_excerpt",""),
                                                     row.get("final_url") or row.get("url",""))):
         return age_hours(row, now) < 60 * 24
+    if status == "text_pending":
+        return age_hours(row, now) < 48
     if status in {"blocked_by_robots", "access_challenge"}:
         return age_hours(row, now) < 168
     if status in {"robots_unavailable", "fetch_error"}:
@@ -838,6 +840,16 @@ def challenge_page(title, text, url=""):
                                  "checking your browser before accessing", "verify you are human")))
 
 
+def hold_empty_text(rows):
+    """Keep the original response and links available for re-extraction, including OCR."""
+    for row in rows:
+        if (row.get("fetch_status") == "ok" and row.get("extraction_status")
+                and row.get("publication_status") == "not_publishable"
+                and row.get("review_status") == "pending_source_verification"
+                and not (row.get("content_excerpt") or "").strip()):
+            row.update(fetch_status="text_pending", classification="not_reviewed")
+
+
 def quarantine_challenges(rows):
     """Re-evaluate saved evidence only, without modifying manual decisions."""
     count = 0
@@ -925,6 +937,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
             candidates_by_url[seed["url"]] = {**candidates_by_url.get(seed["url"], {}), **seed}
     if not recovery_only:
         quarantine_challenges(data.get("pages", []))
+        hold_empty_text(data.get("pages", []))
     previous = {row["url"]: row for row in data.get("pages", [])}
     covered = {reg for item in previous.values() if item.get("fetch_status") == "ok"
                for reg in item.get("regions", [])}
@@ -1051,7 +1064,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                 until = next_retry(last_modified, now)
                 if until:
                     incoming[-1]["retry_after"] = until
-        elif not candidate.get("monitor_only") and (prior := previous.get(candidate["url"])) and prior.get("fetch_status") == "ok" and prior.get("content_sha256") == sha256(body).hexdigest() and prior.get("extractor_version") == EXTRACTOR_VERSION and prior.get("final_url") == final_url and prior.get("extraction_status") in ("html", "pdf_text"):
+        elif not candidate.get("monitor_only") and (prior := previous.get(candidate["url"])) and prior.get("fetch_status") == "ok" and (prior.get("content_excerpt") or "").strip() and prior.get("content_sha256") == sha256(body).hexdigest() and prior.get("extractor_version") == EXTRACTOR_VERSION and prior.get("final_url") == final_url and prior.get("extraction_status") in ("html", "pdf_text"):
             incoming.append({**prior, "last_seen_at": extracted_at, "fetch_status": "ok"})
         else:
             try:
@@ -1069,6 +1082,8 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                     continue
                 if extraction_status == "html" and adjacent_posts_only(extracted["title"], extracted["text"]):
                     raise IncompleteRecovery("missing_article")
+                if not extracted["text"].strip() and prior.get("fetch_error"):
+                    raise IncompleteRecovery("empty_body")
                 if candidate.get("_recheck") or prior.get("fetch_error") in {"unconfirmed_content","missing_article"}:
                     if not readable_recovery(prior, extracted, final_url, extraction_status):
                         raise IncompleteRecovery
@@ -1119,6 +1134,8 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
             })
 
 
+    hold_empty_text(incoming)
+    verify_readable_batch(incoming)
     # Do not let a network-wide failure replace the last usable review set.
     if (not candidates and not recovery_only) or (incoming and not any(x["fetch_status"] == "ok" for x in incoming)):
         raise RuntimeError("No readable official pages in batch. Keeping previous discovery data.")
@@ -1135,7 +1152,8 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     discovered_related_items = []
     known_urls = {row.get("url") for row in endpoint_doc.get("items", [])}
     for page in incoming:
-        if page.get("fetch_status") != "ok":
+        # A textless directory can still contain real links. Keep discovering those.
+        if page.get("fetch_status") not in {"ok", "text_pending"}:
             if not page.get("pending_attachments"):
                 continue
             # Surface only actual in-article attachment leads, never stale body fields.
@@ -1190,6 +1208,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                          and x["url"] in candidates_by_url for x in incoming),
         "pages_checked": len(selected),
         "pages_read": sum(x["fetch_status"] == "ok" for x in incoming),
+        "text_pending": sum(x["fetch_status"] == "text_pending" for x in incoming),
         "access_limited": sum(x["fetch_status"] in {"blocked_by_robots", "robots_unavailable", "access_challenge"} for x in incoming),
         "additional_sources": len(extra),
         "successful_domains": len({x["source_domain"] for x in incoming if x["fetch_status"] == "ok"}),

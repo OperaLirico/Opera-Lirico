@@ -1,5 +1,11 @@
 # REA 自主能力评估与 OperaLab 质量工程升级计划
 
+## 2026-12-30 · E36 · 收到响应但没有正文
+
+[正式批次 16c8fbf](https://github.com/OperaLirico/Opera-Lirico/actions/runs/52708646354) 检查 228 页，原统计 211 页成功，7 页等待访问规则，10 页仍缺少正文。逐条对照上次观察时间后，发现 211 页中仅 210 页有非空正文。复查[主办方页面](https://www.associazionestravinsky.it/master-class-di-canto-lirico/)发现有标题，正文区域为空。不得用页脚、图片名称或旧活动推断当前机会。
+
+全库有 16 个 HTML 和 26 份待 OCR 的 PDF 符合空正文条件。对这些未发布、未核实的记录保留响应指纹和原观察日期，单列 text_pending。原链接仍参与发现，保留扫描件重试名额。新批次先独立检查正文再写入，pages_checked 应等于 pages_read、text_pending、access_limited 和 fetch_errors 之和。周检 unresolved_total 采用待查网址并集。历史批次沿用原口径。用 E34 命令和测试 test_empty_directory_keeps_links_but_does_not_count_as_read 复验。若需回滚，先回退代码，保留已识别的空页和链接，勿批量标回已读。
+
 ## 2026-12-30 · E35 · 登录表单与相邻文章
 
 [上一轮正式采集](https://github.com/OperaLirico/Opera-Lirico/actions/runs/52706746902)读取 222/228 页，失败 3，受限 3。按原网址核对 62c2352 和 38fc9c9，125 项中 13 项已读，105 项仍有错误，7 项等待访问规则。另有 4 条样本外故障。读取成功不代表机会已得到核实。
