@@ -265,3 +265,75 @@ class OfficialRecoveryTests(unittest.TestCase):
             self.assertEqual(run["recovery"]["pending"],[dict(url=short,result="unconfirmed_content")])
             self.assertEqual([x["url"] for x in json.loads(catalog.read_text())["items"]],
                              [self.url,"https://school.example/rules.pdf"])
+
+    def test_transfer_between_queues_never_counts_as_repaired(self):
+        from rea_weekly_check import reconcile_failures, fetch_summary
+        from extract_official_opportunity_pages import recovery_batch
+        later = dict(self.old,fetch_status="robots_unavailable",robots_status="http_202")
+        new = dict(self.old,url=self.url+"next",fetch_error="HTTP 404")
+        result = reconcile_failures([self.old], [later,new])
+        self.assertEqual(result,dict(before=1,added=1,read=0,after=2,waiting_for_policy=1,missing=0))
+        rollup = fetch_summary({"pages":[later,new]})
+        self.assertEqual((rollup["fetch_errors"],rollup["unresolved_reads"]), (1,2))
+        self.assertEqual(reconcile_failures([later],[])["missing"],1)
+        with self.assertRaises(ValueError):
+            reconcile_failures([later],[dict(later,fetch_status="ok")])
+        self.assertEqual(len(recovery_batch({self.url:later}, {}, {"school.example":{}}, self.now,1)),1)
+        for status in ("blocked_by_robots","ok"):
+            self.assertFalse(recovery_batch({self.url:dict(later,fetch_status=status)}, {},
+                                            {"school.example":{}}, self.now,1))
+
+    def test_recovery_only_uses_fresh_policy_and_never_resets_sweep(self):
+        import extract_official_opportunity_pages as m
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            catalog = root / "links"
+            ledger = root / "pages"
+            attempt = dict(self.old,fetch_status="robots_unavailable",robots_status="http_202")
+            snapshot = {"pages":[attempt],"next_page_index":5, "updated_at":self.old["last_seen_at"],
+                        "runs":[{"pages_checked":228}]}
+            ledger.write_text(json.dumps(snapshot))
+            catalog.write_text(json.dumps({"sources":[{"domain":"school.example"}],"items":[]}))
+            body = ('<link rel="canonical" href="/admission/"><title>Notice</title>'
+                    '<main>'+"Official entry requirements and instructions. "*3+'</main>').encode()
+            with patch.multiple(m,ROOT=root,ENDPOINTS=catalog,OUTPUT=ledger, OPPORTUNITY_SEED_FILE=root/"absent",
+                                now_iso=lambda:self.now.isoformat()), patch.object(m,"get_robots") as policy, \
+                    patch.object(m,"fetch_page") as page:
+                policy.return_value = (None,"http_202")
+                with self.assertRaises(RuntimeError):
+                    m.run_extraction(recovery_only=True)
+                page.assert_not_called()
+                self.assertEqual(json.loads(ledger.read_text()),snapshot)
+                import urllib.robotparser
+                robot = urllib.robotparser.RobotFileParser()
+                robot.parse(["User-agent: *","Allow: /"])
+                policy.return_value = (robot,"loaded")
+                page.return_value = (body,200,"text/html",self.url,"")
+                run = m.run_extraction(recovery_only=True)
+                self.assertEqual(run["failure_balance"]["read"],1)
+                post = json.loads(ledger.read_text())
+                for key in ("runs","updated_at","next_page_index"):
+                    self.assertEqual(post[key], snapshot[key])
+                self.assertEqual(post["pages"][0]["fetch_status"],"ok")
+                self.assertNotIn("robots_status",post["pages"][0])
+                self.assertEqual(m.run_extraction(recovery_only=True)["pages_checked"],0)
+                self.assertEqual(page.call_count,1)
+
+    def test_robots_challenge_is_not_an_empty_policy(self):
+        from unittest.mock import MagicMock
+        import extract_official_opportunity_pages as m
+        for code, body, expected in ((202,b"later","http_202"),(200,b"<!doctype html>captcha","html_instead_of_robots"),
+                                     (200,b"x"*500001,"oversize_robots")):
+            response = MagicMock(status=code)
+            response.__enter__.return_value = response
+            response.read.return_value = body
+            with patch.object(m.urllib.request,"urlopen",return_value=response):
+                self.assertEqual(m.get_robots(self.url),(None,expected))
+
+    def test_poster_and_navigation_are_not_application_text(self):
+        from extract_official_opportunity_pages import has_article_text
+        other = "DOMANDA DI AMMISSIONE DAL 3/12/2026 AL 4/01/2027 " * 4
+        self.assertFalse(has_article_text("Ammissioni", "Didattica Conservatorio Articolo precedente " + other))
+        self.assertFalse(has_article_text("Virilvocale", "Virilvocale Link Utili Calendario " + other))
+        self.assertFalse(has_article_text("X"*90,"X"*90 + " Next post " + other))
+        self.assertTrue(has_article_text("Canto", "Canto " + other + " Articolo successivo"))

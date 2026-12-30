@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import argparse
 from social_sources import priority_domains
-from rea_weekly_check import verify_recovery
+from rea_weekly_check import verify_recovery, reconcile_failures
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
@@ -363,8 +363,12 @@ def get_robots(root: str) -> tuple[urllib.robotparser.RobotFileParser | None, st
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
             raw = response.read(500_001)
-            if response.status != 200 or len(raw) > 500_000 or b"<html" in raw[:512].lower():
-                return None, "invalid_robots_response"
+            if response.status != 200:
+                return None, f"http_{response.status}"
+            if len(raw) > 500_000:
+                return None, "oversize_robots"
+            if b"<html" in raw[:512].lower() or b"<!doctype html" in raw[:512].lower():
+                return None, "html_instead_of_robots"
             text = raw.decode("utf-8", errors="replace")
         parser = urllib.robotparser.RobotFileParser()
         parser.set_url(robots_url)
@@ -638,11 +642,13 @@ def merge_page_reviews(existing: list[dict], incoming: list[dict]) -> list[dict]
         item = {**prior, **row}
         if "retry_after" not in row:
             item.pop("retry_after", None)
+        if row.get("fetch_status") in {"fetch_error", "ok"}:
+            item.pop("robots_status", None)
+            if "pending_attachments" not in row:
+                item.pop("pending_attachments", None)
         if row.get("fetch_status") == "ok":
             item.pop("consecutive_failures", None)
             item.pop("fetch_error", None)
-            item.pop("robots_status", None)
-            item.pop("pending_attachments", None)
         elif prior.get("content_sha256"):
             # Preserve the last successful extraction timestamp on failed checks.
             item["extracted_at"] = prior.get("extracted_at", row["extracted_at"])
@@ -766,7 +772,8 @@ def recovery_batch(previous, candidates, sources, now, limit):
     by_domain = {}
     for url, old in previous.items():
         domain = old.get("source_domain")
-        if (domain not in sources or not old.get("last_seen_at") or old.get("fetch_status") != "fetch_error"
+        if (domain not in sources or not old.get("last_seen_at")
+                or old.get("fetch_status") not in {"fetch_error", "robots_unavailable"}
                 or old.get("publication_status") != "not_publishable"
                 or old.get("review_status") != "pending_source_verification"
                 or old.get("consecutive_failures", 1) >= 4 or cooling(old, now)):
@@ -801,6 +808,15 @@ class IncompleteRecovery(ValueError):
     """Publisher identity or readable notice text is missing."""
 
 
+def has_article_text(title, text):
+    # The related-post carousel can contain long, plausible but unrelated deadlines.
+    article = re.split(r"\b(?:articolo precedente|articolo successivo|potrebbe interessarti anche|"
+                       r"link utili|previous post|next post|related posts)\b", text, 1, re.I)[0].strip()
+    if article.startswith(title):
+        article = article[len(title):].strip()
+    return len(article) >= 70
+
+
 def readable_recovery(prior, page, final_url, kind):
     """An HTTP 200 on an empty shell, challenge or different page is not a repair."""
     url = prior["url"]
@@ -811,7 +827,7 @@ def readable_recovery(prior, page, final_url, kind):
     if page["canonicals"] and page["canonicals"] != [final_url]:
         return False
     title = page["title"] or page["heading"]
-    if not title or len(page["text"]) < 70:
+    if not title or not has_article_text(title, page["text"]):
         return False
     if re.search(r"one moment|just a moment|access denied|verify you are human|captcha|"
                  r"page not found|pagina non trovata|errore 404|404 not found",
@@ -845,7 +861,8 @@ def fetch_domain(rows):
     return results
 
 
-def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_run: bool = False) -> dict:
+def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_run: bool = False,
+                   recovery_only: bool = False) -> dict:
     if batch_size < 1:
         raise ValueError("batch_size must be at least 1")
     endpoint_doc = json.loads(ENDPOINTS.read_text(encoding="utf-8"))
@@ -885,53 +902,58 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     active, deferred, counts = queue.partition(candidates, previous.values(), now.year)
     repairs = recovery_batch(previous, candidates_by_url, sources, now, min(24, batch_size // 7))
     repair_urls = {x["url"] for x in repairs}
-    extra = coverage_batch([x for x in active if x["url"] not in repair_urls], sources, previous,
-                           coverage_limit, now) if coverage_limit else []
-    extra = [x for x in extra if x["url"] not in repair_urls]
-    extra_domains = {x["source_domain"] for x in extra}
-    start = extraction_start_index(data)
-    # Keep the cursor anchored to the full list even as cooldowns expire.
-    start %= max(1, len(active))
-    ring = active[start:] + active[:start]
-    eligible = [x for x in ring if x["url"] not in repair_urls and not cooling(previous.get(x["url"], {}), now)
-                and not (previous.get(x["url"], {}).get("fetch_status") == "ok"
-                         and age_hours(previous[x["url"]], now) < 8)]
-    # Prefer different hosts across the two queues. Keep the spare capacity
-    # available to other URLs if this is a small or nearly exhausted list.
-    independent = [x for x in eligible if x["source_domain"] not in extra_domains]
-    if len(independent) < batch_size:
-        extra_urls = {x["url"] for x in extra}
-        independent = [x for x in eligible if x["url"] not in extra_urls]
-    # Sample lower-priority results to catch mixed or mislabelled notices.
-    audit = [x for x in deferred if x["url"] not in previous and x["source_domain"] not in extra_domains][:batch_size//40]
-    # Reserve limited slots for previously unreadable scans, even when the PDF backlog is large.
-    scans = [x for x in independent if previous.get(x["url"],{}).get("extraction_status","").startswith(
-        ("pdf_no_text", "pdf_parse_error", "pdf_ocr_empty", "pdf_ocr_error"))
-        and age_hours(previous[x["url"]], now) >= 48]
-    scans.sort(key=lambda x: (not bool(queue.VOCAL.search(x["url"])), previous[x["url"]].get("last_seen_at","")))
-    scans = scans[:min(5, batch_size//20)]
-    pending = [x for x in independent if x["_first_read"]]
-    pending.sort(key=lambda x: (not x.get("_related_lead"), not bool(queue.VOCAL.search(x["url"]+" "+x.get("anchor_text",""))),
-                                not bool(queue.PRIORITY.search(x["url"]+" "+x.get("anchor_text",""))),
-                                -int((x.get("sitemap_lastmod") or "0")[:4]) if (x.get("sitemap_lastmod") or "0")[:4].isdigit() else 0))
-    reserved, per_site = repairs + scans, {}
-    for x in pending:
-        if len(reserved) >= batch_size//2:
-            break
-        domain=x["source_domain"]
-        if per_site.get(domain,0) < 3:
-            reserved.append(x)
-            per_site[domain]=per_site.get(domain,0)+1
-    preferred={x["url"] for x in reserved}
-    selected = select_page_batch([x for x in independent if x["url"] not in preferred], 0,
-        batch_size=batch_size-len(audit)-len(reserved),
-        reviewed_urls={x["url"] for x in previous.values() if is_currently_reviewed(x)})
-    rotating_urls = {x["url"] for x in selected if not x.get("_selected_as_priority")}
-    advance = max((i+1 for i, x in enumerate(ring) if x["url"] in rotating_urls), default=0)
-    selected = [{**x, "monitor_only": True} if x["url"] == sources.get(x["source_domain"], {}).get("official_website") else x for x in selected]
-    selected.extend(reserved)
-    selected.extend(audit)
-    selected.extend(extra)
+    if recovery_only and not repairs:
+        return {"pages_checked": 0, "skipped_reason": "no_due_rechecks"}
+    if recovery_only:
+        selected, extra = repairs, []
+    else:
+        extra = coverage_batch([x for x in active if x["url"] not in repair_urls], sources, previous,
+                               coverage_limit, now) if coverage_limit else []
+        extra = [x for x in extra if x["url"] not in repair_urls]
+        extra_domains = {x["source_domain"] for x in extra}
+        start = extraction_start_index(data)
+        # Keep the cursor anchored to the full list even as cooldowns expire.
+        start %= max(1, len(active))
+        ring = active[start:] + active[:start]
+        eligible = [x for x in ring if x["url"] not in repair_urls and not cooling(previous.get(x["url"], {}), now)
+                    and not (previous.get(x["url"], {}).get("fetch_status") == "ok"
+                             and age_hours(previous[x["url"]], now) < 8)]
+        # Prefer different hosts across the two queues. Keep the spare capacity
+        # available to other URLs if this is a small or nearly exhausted list.
+        independent = [x for x in eligible if x["source_domain"] not in extra_domains]
+        if len(independent) < batch_size:
+            extra_urls = {x["url"] for x in extra}
+            independent = [x for x in eligible if x["url"] not in extra_urls]
+        # Sample lower-priority results to catch mixed or mislabelled notices.
+        audit = [x for x in deferred if x["url"] not in previous and x["source_domain"] not in extra_domains][:batch_size//40]
+        # Reserve limited slots for previously unreadable scans, even when the PDF backlog is large.
+        scans = [x for x in independent if previous.get(x["url"],{}).get("extraction_status","").startswith(
+            ("pdf_no_text", "pdf_parse_error", "pdf_ocr_empty", "pdf_ocr_error"))
+            and age_hours(previous[x["url"]], now) >= 48]
+        scans.sort(key=lambda x: (not bool(queue.VOCAL.search(x["url"])), previous[x["url"]].get("last_seen_at","")))
+        scans = scans[:min(5, batch_size//20)]
+        pending = [x for x in independent if x["_first_read"]]
+        pending.sort(key=lambda x: (not x.get("_related_lead"), not bool(queue.VOCAL.search(x["url"]+" "+x.get("anchor_text",""))),
+                                    not bool(queue.PRIORITY.search(x["url"]+" "+x.get("anchor_text",""))),
+                                    -int((x.get("sitemap_lastmod") or "0")[:4]) if (x.get("sitemap_lastmod") or "0")[:4].isdigit() else 0))
+        reserved, per_site = repairs + scans, {}
+        for x in pending:
+            if len(reserved) >= batch_size//2:
+                break
+            domain=x["source_domain"]
+            if per_site.get(domain,0) < 3:
+                reserved.append(x)
+                per_site[domain]=per_site.get(domain,0)+1
+        preferred={x["url"] for x in reserved}
+        selected = select_page_batch([x for x in independent if x["url"] not in preferred], 0,
+            batch_size=batch_size-len(audit)-len(reserved),
+            reviewed_urls={x["url"] for x in previous.values() if is_currently_reviewed(x)})
+        rotating_urls = {x["url"] for x in selected if not x.get("_selected_as_priority")}
+        advance = max((i+1 for i, x in enumerate(ring) if x["url"] in rotating_urls), default=0)
+        selected = [{**x, "monitor_only": True} if x["url"] == sources.get(x["source_domain"], {}).get("official_website") else x for x in selected]
+        selected.extend(reserved)
+        selected.extend(audit)
+        selected.extend(extra)
     groups = {}
     for x in selected:
         groups.setdefault(x["source_domain"], []).append(x)
@@ -1001,7 +1023,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                 error = "unconfirmed_content" if isinstance(exc, IncompleteRecovery) else "parse: " + type(exc).__name__
                 errors.append({"url": candidate["url"], "error": error})
                 incoming.append(dict(url=candidate["url"], source_domain=domain, regions=candidate.get("regions", []),
-                                     extracted_at=extracted_at, last_seen_at=extracted_at, fetch_status="fetch_error",
+                                     source_names=candidate.get("source_names", []), extracted_at=extracted_at, last_seen_at=extracted_at, fetch_status="fetch_error",
                                      fetch_error=error, classification="not_reviewed", publication_status="not_publishable"))
                 if (isinstance(exc, IncompleteRecovery) and extracted.get("canonicals") == [candidate["url"]]
                         and final_url == candidate["url"] and extracted.get("article_pdfs")):
@@ -1035,9 +1057,16 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
 
 
     # Do not let a network-wide failure replace the last usable review set.
-    if not candidates or (incoming and not any(x["fetch_status"] == "ok" for x in incoming)):
+    if (not candidates and not recovery_only) or (incoming and not any(x["fetch_status"] == "ok" for x in incoming)):
         raise RuntimeError("No readable official pages in batch. Keeping previous discovery data.")
-    merged = merge_page_reviews(data.get("pages", []), incoming)
+    if recovery_only:
+        # Keep the normal rotation, ordering, freshness timestamp and unrelated records unchanged.
+        changes = merge_page_reviews([previous[u] for u in repair_urls], incoming)
+        updated = {r["url"]:r for r in changes}
+        merged = [updated.get(r["url"], r) for r in data["pages"]]
+    else:
+        merged = merge_page_reviews(data.get("pages", []), incoming)
+    flow = reconcile_failures(data["pages"], merged)
     recovery = verify_recovery(previous, merged, incoming, repair_urls, receipts)
     discovered_pdf_items = []
     discovered_related_items = []
@@ -1107,19 +1136,23 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
         "pdf_pages": sum(row.get("extraction_status") == "pdf_text" for row in incoming),
         "fetch_errors": len(errors),
         "recovery": recovery,
+        "failure_balance": flow,
         "pdf_links_discovered": len(discovered_pdf_items),
         "related_announcement_links_discovered": len(discovered_related_items),
         "errors": errors[:30],
     }
-    data.update({
-        "schema_version": 1,
-        "extractor_version": EXTRACTOR_VERSION,
-        "updated_at": now_iso(),
-        "candidate_pages_available": len(candidates),
-        "next_page_index": (start + advance) % max(1, len(active)),
-        "pages": merged,
-    })
-    data["runs"] = ([run] + data.get("runs", []))[:90]
+    if recovery_only:
+        data.update(pages=merged, last_targeted_recheck=run)
+    else:
+        data.update({
+            "schema_version": 1,
+            "extractor_version": EXTRACTOR_VERSION,
+            "updated_at": now_iso(),
+            "candidate_pages_available": len(candidates),
+            "next_page_index": (start + advance) % max(1, len(active)),
+            "pages": merged,
+        })
+        data["runs"] = ([run] + data.get("runs", []))[:90]
     if not dry_run:
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -1129,6 +1162,8 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--recovery-only", action="store_true",
+                        help="Check only due failures without advancing or refreshing the regular sweep")
     parser.add_argument("--batch-size", type=int, default=BATCH_SIZE, help=f"maximum official pages to process per run (default: {BATCH_SIZE})")
     parser.add_argument("--coverage-limit", type=int, default=0)
     args = parser.parse_args()
@@ -1136,7 +1171,8 @@ def main() -> None:
         parser.error("--coverage-limit cannot be negative")
     if args.batch_size < 1:
         parser.error("--batch-size must be at least 1")
-    run = run_extraction(batch_size=args.batch_size, coverage_limit=args.coverage_limit, dry_run=args.dry_run)
+    run = run_extraction(batch_size=args.batch_size, coverage_limit=args.coverage_limit,
+                         dry_run=args.dry_run, recovery_only=args.recovery_only)
     print(json.dumps(run, ensure_ascii=False, indent=2))
 
 

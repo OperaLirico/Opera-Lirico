@@ -49,7 +49,8 @@ def verify_recovery(previous, merged, incoming, scheduled, receipts):
         old = previous[url]
         new = current[url]
         seen = observed[url]
-        require(old["fetch_status"] == "fetch_error" and old.get("fetch_error"), "not a recorded failure")
+        require(old["fetch_status"] in {"fetch_error", "robots_unavailable"} and old.get("fetch_error"),
+                "not a recorded failure")
         require(new.get("publication_status") == old.get("publication_status") == "not_publishable"
                 and new.get("review_status") == old.get("review_status") == "pending_source_verification",
                 "recovery cannot approve a candidate")
@@ -77,14 +78,42 @@ def verify_recovery(previous, merged, incoming, scheduled, receipts):
     return {"scheduled": len(scheduled), "restored": recovered, "pending": failed}
 
 
+def open_failures(pages):
+    """Failed reads carry their cause across temporary policy outages."""
+    return {p["url"] for p in pages if p.get("fetch_status") == "fetch_error" or
+            (p.get("fetch_error") and p.get("fetch_status") in {"robots_unavailable", "blocked_by_robots"})}
+
+
+def reconcile_failures(before, after):
+    """Account for every open URL. A status change or eviction is not a read."""
+    old, new = open_failures(before), open_failures(after)
+    by_url = {p["url"]:p for p in after}
+    require(len(by_url) == len(after), "duplicate review URL")
+    require(len({p["url"] for p in before}) == len(before), "duplicate baseline URL")
+    missing = old - by_url.keys()
+    resolved = old - new - missing
+    for url in resolved:
+        page = by_url[url]
+        require(page.get("fetch_status") == "ok" and page.get("content_sha256")
+                and not page.get("fetch_error"), "lost failure without evidence")
+    require(len(old) + len(new - old) == len(new) + len(resolved) + len(missing),
+            "unbalanced failure ledger")
+    return {"before":len(old), "added":len(new - old), "read":len(resolved),
+            "missing":len(missing), "after":len(new),
+            "waiting_for_policy":sum(by_url[u]["fetch_status"] != "fetch_error" for u in new)}
+
+
 def fetch_summary(reviews):
     """Keep incident stock, latest batch and access limits on separate denominators."""
     from collections import Counter
     pages = reviews["pages"]
+    outstanding = open_failures(pages)
     errors = [p for p in pages if p.get("fetch_status") == "fetch_error"]
     run = next(iter(reviews.get("runs", [])), {})
     by_cause = Counter((p.get("fetch_error") or "unknown").split(":")[0] for p in errors)
-    return dict(fetch_errors=len(errors), failed_domains=len({p.get("source_domain") for p in errors}),
+    return dict(fetch_errors=len(errors), unresolved_reads=len(outstanding),
+                unresolved_in_policy_queue=len(outstanding)-len(errors),
+                failed_domains=len({p.get("source_domain") for p in errors}),
                 failures_by_cause=dict(by_cause),
                 access_limited=sum(p.get("fetch_status") in {"blocked_by_robots", "robots_unavailable"} for p in pages),
                 last_batch={k:run.get(k) for k in ("started_at","pages_checked","fetch_errors","access_limited")},
@@ -173,7 +202,7 @@ if __name__ == '__main__':
         reviews = json.loads((root/'data/italy_official_page_reviews.json').read_text())
         result.update(fetch_summary(reviews))
         result['priority'] = 'check official conflicts' if metrics['held'] else 'check fetch errors'
-        result['decision'] = 'PARTIAL' if metrics['held'] or result['fetch_errors'] else 'PASS'
+        result['decision'] = 'PARTIAL' if metrics['held'] or result['unresolved_reads'] else 'PASS'
     finally:
         result['seconds'] = round(time.monotonic()-start,3)
         output = json.dumps(result,sort_keys=True)

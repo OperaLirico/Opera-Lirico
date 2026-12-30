@@ -24671,17 +24671,86 @@
       "source_names": [
         "Conservatorio statale di musica di Fermo “Giovambattista Pergolesi”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
-      "fetch_status": "robots_unavailable",
-      "fetch_error": "TimeoutError: The read operation timed out",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
+      "fetch_status": "ok",
       "extractor_version": 6,
-      "classification": "not_reviewed",
+      "classification": "excluded_instrumental_only",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
       "first_seen_at": "2026-12-21T22:41:12+01:00",
-      "robots_status": "invalid_robots_response"
+      "final_url": "https://conservatorio.net/ammissioni-a-a-20192020/",
+      "last_modified": "",
+      "content_type": "text/html; charset=UTF-8",
+      "extraction_status": "html",
+      "monitor_only": false,
+      "title": "AMMISSIONI A.A. 2019/2020 – Conservatorio Statale di Musica \"G.B. Pergolesi\"",
+      "meta_description": "",
+      "content_excerpt": "Avvisi AMMISSIONI A.A. 2019/2020 E’ possibile inviare la domanda per l’esame di ammissione per i corsi PROPEDEUTICI CORSI ACCADEMICI DI I LIVELLO; CORSI ACCADEMICI DI II LIVELLO; entro il 7 giugno 2019 tutte le informazioni necessarie per presentare la domanda di ammissione al link di seguito https://conservatorio.net/studenti-ammissioni-iscrizioni-piani-studi/ Conservatorio Pergolesi Articolo precedente APERTURE-CHIUSURE CONSERVATORIO DAL 18 AL 27 APRILE 2019 19 Aprile 2019 Articolo successivo CONCERTO SOLISTI E ORCHESTRA - Domenica 28 aprile 2019 - ore 18 - Teatro dell'Aquila - Fermo (Entrata Libera) 22 Aprile 2019 Potrebbe interessarti anche AVVISO PUBBLICO – N. 2 COMPONENTI ESTERNI NUCLE",
+      "pdf_links": [
+        "https://conservatorio.net/wp-content/uploads/2024/11/Dichiarazione-accessibilita-Conservatorio.net_.pdf"
+      ],
+      "related_announcement_links": [],
+      "content_sha256": "ede58e9a32cd5c3dfb3e4659ef9b83c01b7191c7659c21afa280bbf4f59c94d7",
+      "has_voice_signal": false,
+      "has_singer_specific_signal": false,
+      "has_opportunity_signal": true,
+      "event_date_candidates": [
+        "2019-04-18",
+        "2019-04-19",
+        "2019-04-22",
+        "2019-04-27",
+        "2019-04-28",
+        "2019-06-07",
+        "2026-12-23"
+      ],
+      "application_deadline_candidates": [],
+      "classified_event_date_candidates": [
+        "2026-12-23"
+      ],
+      "date_mentions": [
+        {
+          "date": "2019-06-07",
+          "role": "unknown",
+          "evidence": "orsi PROPEDEUTICI CORSI ACCADEMICI DI I LIVELLO; CORSI ACCADEMICI DI II LIVELLO; entro il 7 giugno 2019 tutte le informazioni necessarie per presentare la domanda di ammissione al link di segui"
+        },
+        {
+          "date": "2019-04-18",
+          "role": "unknown",
+          "evidence": "ni-studi/ Conservatorio Pergolesi Articolo precedente APERTURE-CHIUSURE CONSERVATORIO DAL 18 AL 27 APRILE 2019 19 Aprile 2019 Articolo successivo CONCERTO SOLISTI E ORCHESTRA - Domenica 28 aprile 2019"
+        },
+        {
+          "date": "2019-04-27",
+          "role": "unknown",
+          "evidence": "ni-studi/ Conservatorio Pergolesi Articolo precedente APERTURE-CHIUSURE CONSERVATORIO DAL 18 AL 27 APRILE 2019 19 Aprile 2019 Articolo successivo CONCERTO SOLISTI E ORCHESTRA - Domenica 28 aprile 2019"
+        },
+        {
+          "date": "2019-04-19",
+          "role": "unknown",
+          "evidence": "io Pergolesi Articolo precedente APERTURE-CHIUSURE CONSERVATORIO DAL 18 AL 27 APRILE 2019 19 Aprile 2019 Articolo successivo CONCERTO SOLISTI E ORCHESTRA - Domenica 28 aprile 2019 - ore 18 - Tea"
+        },
+        {
+          "date": "2019-04-28",
+          "role": "unknown",
+          "evidence": "27 APRILE 2019 19 Aprile 2019 Articolo successivo CONCERTO SOLISTI E ORCHESTRA - Domenica 28 aprile 2019 - ore 18 - Teatro dell'Aquila - Fermo (Entrata Libera) 22 Aprile 2019 Potrebbe interessar"
+        },
+        {
+          "date": "2019-04-22",
+          "role": "unknown",
+          "evidence": "RCHESTRA - Domenica 28 aprile 2019 - ore 18 - Teatro dell'Aquila - Fermo (Entrata Libera) 22 Aprile 2019 Potrebbe interessarti anche AVVISO PUBBLICO – N. 2 COMPONENTI ESTERNI NUCLEO DI VALUTAZIO"
+        },
+        {
+          "date": "2026-12-23",
+          "role": "unknown",
+          "evidence": "trebbe interessarti anche AVVISO PUBBLICO – N. 2 COMPONENTI ESTERNI NUCLEO DI VALUTAZIONE 23 Dicembre 2026 AVVISO PUBBLICO INDIVIDUAZIONE N. 2 COMPONENTI ESTERNI – NUCLEO DI VALUTAZIONE CONSERVATO"
+        },
+        {
+          "date": "2026-12-23",
+          "role": "event_date",
+          "evidence": "FERMO MANIFESTAZIONE DI INTERESSE – CANDIDATURE NOMINA COMMISSARIO CONCORSO “ASSISTENTE” 23 Dicembre 2026 AVVISO PUBBLICO MANIFESTAZIONE INTERESSE COMMISSARI CONCORSO ASSISTENTE G.B. PERGOLESI-si"
+        }
+      ],
+      "event_date_status": "past_dates_only"
     },
     {
       "url": "https://conservatorio.net/ammissioni-a-a-20182019/",
@@ -24692,17 +24761,16 @@
       "source_names": [
         "Conservatorio statale di musica di Fermo “Giovambattista Pergolesi”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
-      "fetch_status": "robots_unavailable",
-      "fetch_error": "TimeoutError: The read operation timed out",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
+      "fetch_status": "fetch_error",
+      "fetch_error": "unconfirmed_content",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
-      "first_seen_at": "2026-12-21T13:57:41+01:00",
-      "robots_status": "invalid_robots_response"
+      "consecutive_failures": 3,
+      "first_seen_at": "2026-12-21T13:57:41+01:00"
     },
     {
       "url": "https://conservatorio.tn.it/musica-dinsieme-vocale-e-repertorio-corale-i-e-ii-prof-ssa-cecilia-vettorazzi-triennio/",
@@ -24713,17 +24781,17 @@
       "source_names": [
         "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
       "fetch_status": "robots_unavailable",
       "fetch_error": "HTTP 202",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "first_seen_at": "2026-12-19T14:06:03+01:00",
-      "robots_status": "invalid_robots_response"
+      "robots_status": "http_202"
     },
     {
       "url": "https://conservatorio.tn.it/il-premio-spoleto-gioielli-2026-aurora-bertoldi/",
@@ -24734,17 +24802,17 @@
       "source_names": [
         "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
       "fetch_status": "robots_unavailable",
       "fetch_error": "HTTP 202",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "first_seen_at": "2026-12-19T14:06:03+01:00",
-      "robots_status": "invalid_robots_response"
+      "robots_status": "http_202"
     },
     {
       "url": "https://conservatorio.tn.it/concertocompetition2026/",
@@ -24755,17 +24823,17 @@
       "source_names": [
         "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
       "fetch_status": "robots_unavailable",
       "fetch_error": "HTTP 202",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "first_seen_at": "2026-12-19T14:06:03+01:00",
-      "robots_status": "invalid_robots_response"
+      "robots_status": "http_202"
     },
     {
       "url": "https://www.conservatorio.bn.it/avviso-di-convocazione-prova-orale-bando-operatore/",
@@ -24776,15 +24844,15 @@
       "source_names": [
         "Conservatorio statale di musica di Benevento “Nicola Sala”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
       "fetch_status": "fetch_error",
       "fetch_error": "unconfirmed_content",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "first_seen_at": "2026-12-19T12:19:45+01:00",
       "pending_attachments": [
         "https://www.conservatorio.bn.it/wp-content/uploads/2025/03/AVVISO-DI-CONVOCAZIONE-PROVA-ORALE.pdf"
@@ -24799,15 +24867,15 @@
       "source_names": [
         "Conservatorio statale di musica di Benevento “Nicola Sala”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
       "fetch_status": "fetch_error",
       "fetch_error": "unconfirmed_content",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "first_seen_at": "2026-12-19T12:19:45+01:00",
       "pending_attachments": [
         "https://www.conservatorio.bn.it/wp-content/uploads/2025/05/Regolamento-PNA-XIX-ed-Pop_rock-sign.pdf"
@@ -24822,17 +24890,17 @@
       "source_names": [
         "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
       "fetch_status": "robots_unavailable",
       "fetch_error": "HTTP 202",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "first_seen_at": "2026-12-19T11:46:14+01:00",
-      "robots_status": "invalid_robots_response"
+      "robots_status": "http_202"
     },
     {
       "url": "https://conservatorio.tn.it/inizio-lezioni-fondamenti-di-tecnica-vocale-biennio-prof-la-rosa/",
@@ -24843,17 +24911,17 @@
       "source_names": [
         "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
       "fetch_status": "robots_unavailable",
       "fetch_error": "HTTP 202",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "first_seen_at": "2026-12-19T11:46:14+01:00",
-      "robots_status": "invalid_robots_response"
+      "robots_status": "http_202"
     },
     {
       "url": "https://conservatorio.tn.it/metodologia-generale-dellinsegnamento-vocale-prof-ssa-lara-corbacchini/",
@@ -24864,17 +24932,17 @@
       "source_names": [
         "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
       "fetch_status": "robots_unavailable",
       "fetch_error": "HTTP 202",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "first_seen_at": "2026-12-19T11:46:14+01:00",
-      "robots_status": "invalid_robots_response"
+      "robots_status": "http_202"
     },
     {
       "url": "https://quartettovicenza.org/pressarea/voci-olimpiche-duecentoventi-iscrizioni-da-tutto-il-mondo/voci-olimpiche_iscrizioni_rev001-2/",
@@ -24885,17 +24953,19 @@
       "source_names": [
         "Società del Quartetto di Vicenza"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
-      "fetch_status": "robots_unavailable",
-      "fetch_error": "HTTP 202",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
+      "fetch_status": "fetch_error",
+      "fetch_error": "unconfirmed_content",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "first_seen_at": "2026-12-18T19:08:31+01:00",
-      "robots_status": "invalid_robots_response"
+      "pending_attachments": [
+        "https://quartettovicenza.org/wp-content/uploads/2019/10/voci-olimpiche_iscrizioni_rev001.pdf"
+      ]
     },
     {
       "url": "https://quartettovicenza.org/pressarea/voci-olimpiche-duecentoventi-iscrizioni-da-tutto-il-mondo/voci-olimpiche_iscrizioni_rev001/",
@@ -24906,17 +24976,16 @@
       "source_names": [
         "Società del Quartetto di Vicenza"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
-      "fetch_status": "robots_unavailable",
-      "fetch_error": "HTTP 202",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
+      "fetch_status": "fetch_error",
+      "fetch_error": "unconfirmed_content",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
-      "first_seen_at": "2026-12-18T19:08:31+01:00",
-      "robots_status": "invalid_robots_response"
+      "consecutive_failures": 3,
+      "first_seen_at": "2026-12-18T19:08:31+01:00"
     },
     {
       "url": "https://quartettovicenza.org/concerti/incontri-al-v-piano-agosto/virilvocale/",
@@ -24927,17 +24996,16 @@
       "source_names": [
         "Società del Quartetto di Vicenza"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
-      "fetch_status": "robots_unavailable",
-      "fetch_error": "HTTP 202",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
+      "fetch_status": "fetch_error",
+      "fetch_error": "unconfirmed_content",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
-      "first_seen_at": "2026-12-18T19:08:31+01:00",
-      "robots_status": "invalid_robots_response"
+      "consecutive_failures": 3,
+      "first_seen_at": "2026-12-18T19:08:31+01:00"
     },
     {
       "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/09/Integrazioni.pdf",
@@ -484893,5 +484961,123 @@
   "updated_at": "2026-12-30T02:56:18+01:00",
   "candidate_pages_available": 10006,
   "next_page_index": 2453,
-  "extractor_version": 6
+  "extractor_version": 6,
+  "last_targeted_recheck": {
+    "started_at": "2026-12-30T08:45:29+01:00",
+    "candidate_pages_available": 10088,
+    "backlog_before": {
+      "active": 413,
+      "results_or_admin": 979,
+      "historic": 1730,
+      "instrumental": 658,
+      "duplicate": 52
+    },
+    "new_reads": 0,
+    "pages_checked": 13,
+    "pages_read": 1,
+    "access_limited": 6,
+    "additional_sources": 0,
+    "successful_domains": 1,
+    "directory_reads": 0,
+    "potential_vocal_opportunities": 0,
+    "vocal_references": 0,
+    "pdf_pages": 0,
+    "fetch_errors": 6,
+    "recovery": {
+      "scheduled": 13,
+      "restored": [
+        {
+          "url": "https://conservatorio.net/ammissioni-a-a-20192020/",
+          "before": "TimeoutError: The read operation timed out",
+          "sha256": "ede58e9a32cd5c3dfb3e4659ef9b83c01b7191c7659c21afa280bbf4f59c94d7"
+        }
+      ],
+      "pending": [
+        {
+          "url": "https://conservatorio.net/ammissioni-a-a-20182019/",
+          "result": "unconfirmed_content"
+        },
+        {
+          "url": "https://conservatorio.tn.it/concertocompetition2026/",
+          "result": "HTTP 202"
+        },
+        {
+          "url": "https://conservatorio.tn.it/il-premio-spoleto-gioielli-2026-aurora-bertoldi/",
+          "result": "HTTP 202"
+        },
+        {
+          "url": "https://conservatorio.tn.it/inizio-lezioni-fondamenti-di-tecnica-vocale-biennio-prof-la-rosa/",
+          "result": "HTTP 202"
+        },
+        {
+          "url": "https://conservatorio.tn.it/metodologia-generale-dellinsegnamento-vocale-prof-ssa-lara-corbacchini/",
+          "result": "HTTP 202"
+        },
+        {
+          "url": "https://conservatorio.tn.it/musica-dinsieme-vocale-e-repertorio-corale-i-e-ii-prof-ssa-cecilia-vettorazzi-triennio/",
+          "result": "HTTP 202"
+        },
+        {
+          "url": "https://conservatorio.tn.it/sospensione-lezioni-musica-dinsieme-vocale-e-repertorio-corale/",
+          "result": "HTTP 202"
+        },
+        {
+          "url": "https://quartettovicenza.org/concerti/incontri-al-v-piano-agosto/virilvocale/",
+          "result": "unconfirmed_content"
+        },
+        {
+          "url": "https://quartettovicenza.org/pressarea/voci-olimpiche-duecentoventi-iscrizioni-da-tutto-il-mondo/voci-olimpiche_iscrizioni_rev001-2/",
+          "result": "unconfirmed_content"
+        },
+        {
+          "url": "https://quartettovicenza.org/pressarea/voci-olimpiche-duecentoventi-iscrizioni-da-tutto-il-mondo/voci-olimpiche_iscrizioni_rev001/",
+          "result": "unconfirmed_content"
+        },
+        {
+          "url": "https://www.conservatorio.bn.it/avviso-di-convocazione-prova-orale-bando-operatore/",
+          "result": "unconfirmed_content"
+        },
+        {
+          "url": "https://www.conservatorio.bn.it/premio-nazionale-delle-arti-xix-2025-edizione-sezione-pop_rock/",
+          "result": "unconfirmed_content"
+        }
+      ]
+    },
+    "failure_balance": {
+      "before": 117,
+      "added": 0,
+      "read": 1,
+      "missing": 0,
+      "after": 116,
+      "waiting_for_policy": 7
+    },
+    "pdf_links_discovered": 1,
+    "related_announcement_links_discovered": 0,
+    "errors": [
+      {
+        "url": "https://www.conservatorio.bn.it/avviso-di-convocazione-prova-orale-bando-operatore/",
+        "error": "unconfirmed_content"
+      },
+      {
+        "url": "https://www.conservatorio.bn.it/premio-nazionale-delle-arti-xix-2025-edizione-sezione-pop_rock/",
+        "error": "unconfirmed_content"
+      },
+      {
+        "url": "https://quartettovicenza.org/pressarea/voci-olimpiche-duecentoventi-iscrizioni-da-tutto-il-mondo/voci-olimpiche_iscrizioni_rev001-2/",
+        "error": "unconfirmed_content"
+      },
+      {
+        "url": "https://quartettovicenza.org/pressarea/voci-olimpiche-duecentoventi-iscrizioni-da-tutto-il-mondo/voci-olimpiche_iscrizioni_rev001/",
+        "error": "unconfirmed_content"
+      },
+      {
+        "url": "https://conservatorio.net/ammissioni-a-a-20182019/",
+        "error": "unconfirmed_content"
+      },
+      {
+        "url": "https://quartettovicenza.org/concerti/incontri-al-v-piano-agosto/virilvocale/",
+        "error": "unconfirmed_content"
+      }
+    ]
+  }
 }
