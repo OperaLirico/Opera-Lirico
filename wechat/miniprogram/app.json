@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/discover/index",
+    "pages/scores/index",
+    "pages/schools/index",
+    "pages/saved/index",
+    "pages/detail/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#faf8f2",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "",
+    "backgroundColor": "#faf8f2",
+    "backgroundTextStyle": "dark"
+  },
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,118 @@
+<view class="mast">
+  <view class="bar">
+    <button class="brand" data-tab="discover" bindtap="visit" aria-label="OperaLab 首页">
+      <image class="emblem" src="/generated/loggia.svg" mode="aspectFit" />OperaLab<text class="wine">.</text>
+    </button>
+    <button class="plan" data-tab="saved" bindtap="visit"><view class="ribbon"></view>申请清单</button>
+    <button class="hamburger {{menu?'close':''}}" bindtap="toggleMenu" aria-label="{{menu?'收起菜单':'展开菜单'}}">
+      <view class="line first"></view><view class="line second"></view>
+    </button>
+  </view>
+  <view class="menu" wx:if="{{menu}}">
+    <button wx:for="{{links}}" wx:key="label" data-tab="{{item.tab}}" data-board="{{item.board}}" data-filter="{{item.filter}}" bindtap="visit"
+      class="route {{tab===item.tab && (item.filter||'全部')===filter && !item.board?'here':''}}">{{item.label}}</button>
+  </view>
+</view>
+<view wx:if="{{menu}}" class="curtain" bindtap="toggleMenu"></view>
+<view class="cover" wx:if="{{home}}">
+  <view class="stage">
+    <image wx:for="{{scenes}}" wx:key="*this" class="scene scene-{{item}} {{slide===index?'active':''}}" src="/generated/{{item}}.webp" mode="scaleToFill" webp="{{true}}" />
+    <view class="shade"></view>
+  </view>
+  <view class="headline" bindtouchstart="start" bindtouchend="end">
+    <view class="issue">{{edition}} · 意大利时间</view>
+    <view class="heading">{{title}}</view>
+    <view class="intro">{{intro}}</view>
+  </view>
+  <view class="search">
+    <view class="lens"></view>
+    <input class="query" type="text" confirm-type="search" maxlength="64" value="{{query}}" placeholder="{{hint}}" placeholder-class="muted" bindinput="input" bindconfirm="submit" bindfocus="focus" bindblur="blur" />
+    <button wx:if="{{query}}" class="clear" bindtap="reset" aria-label="清空筛选">×</button>
+    <button class="go" bindtap="submit" aria-label="搜索"><view class="arrow"></view></button>
+  </view>
+  <view class="pager">
+    <button class="play" bindtap="pause" aria-label="{{paused?'播放轮播':'暂停轮播'}}"><view class="{{paused?'triangle':'bars'}}"></view></button>
+    <button wx:for="{{scenes}}" wx:key="*this" data-index="{{index}}" class="dot {{index===slide?'current':''}}" bindtap="slideTo" aria-label="第 {{index+1}} 张"><view></view></button>
+  </view>
+</view>
+<view class="pad">
+  <view wx:if="{{!home}}" class="interior">
+    <button class="back" bindtap="discover">返回首页</button>
+    <view class="subtitle">{{subtitle}}</view>
+    <view class="heading">{{title}}</view>
+    <view class="intro">{{intro}}</view>
+  </view>
+  <view class="board" wx:if="{{home}}">
+    <view class="section">{{calendar?'报名日历':filtered?'搜索结果':full?'全部机会':'近期截止'}}</view>
+    <button class="switch" bindtap="toggleCalendar">{{calendar?'看列表':'看日历'}}</button>
+    <button wx:if="{{filtered}}" class="reset" bindtap="reset">清除筛选</button>
+    <button wx:else class="expand" bindtap="expand">{{full && !calendar?'收起':'查看全部'}}</button>
+  </view>
+  <view class="filters">
+    <button wx:for="{{filters}}" wx:key="*this" data-filter="{{item}}" bindtap="select" class="filter {{filter === item ? 'current' : ''}}">{{item}}</button>
+  </view>
+  <view wx:if="{{!home}}" class="tools">
+    <view class="search">
+      <view class="lens"></view>
+      <input class="query" type="text" confirm-type="search" maxlength="64" value="{{query}}" placeholder="{{hint}}" placeholder-class="muted" bindinput="input" bindconfirm="submit" />
+      <button wx:if="{{query}}" class="clear" bindtap="reset" aria-label="清空筛选">×</button>
+    </view>
+    <button class="searchSubmit" bindtap="submit">搜索</button>
+  </view>
+  <view wx:if="{{!home}}" class="count">
+    <button wx:if="{{tab==='scores'}}" class="local" bindtap="toggleLocal"><text class="box {{local?'checked':''}}">{{local?'✓':''}}</text>只看本站 PDF</button>
+    <view>{{count}} 条</view>
+    <button wx:if="{{filtered}}" class="reset" bindtap="reset">清除筛选</button>
+  </view>
+  <view class="summary" wx:if="{{home && filtered}}">
+    <text>{{count}} 项机会</text><button class="cross" wx:if="{{schools}}" data-tab="schools" data-query="{{query}}" bindtap="visit">看 {{schools}} 条院校剧院资料 →</button>
+  </view>
+  <view class="calendar" wx:if="{{calendar && grid}}">
+    <view class="monthNav">
+      <button data-month="{{grid.prev}}" bindtap="changeMonth" class="prev" disabled="{{!grid.prev}}" aria-label="上一个有截止项目的月份">‹</button>
+      <view>{{grid.title}}</view>
+      <button data-month="{{grid.next}}" bindtap="changeMonth" class="following" disabled="{{!grid.next}}" aria-label="下一个有截止项目的月份">›</button>
+    </view>
+    <view class="grid">
+      <view class="week" wx:for="{{week}}" wx:key="*this">{{item}}</view>
+      <view class="cell" wx:for="{{grid.dates}}" wx:key="key">
+        <button wx:if="{{item.count}}" class="due {{grid.chosen===item.key?'chosen':''}}" data-day="{{item.key}}" bindtap="chooseDay" aria-label="{{item.day}}日，{{item.count}} 项截止">{{item.day}}</button>
+        <view wx:else>{{item.day}}</view>
+      </view>
+    </view>
+    <view class="hint">{{grid.chosen?'再点一次日期，查看整月':'点击标记日期查看当日截止项目'}} · 意大利时间</view>
+  </view>
+  <view wx:elif="{{calendar}}" class="hint">这些项目暂无明确的报名截止日期。</view>
+  <view wx:for="{{rows}}" wx:key="id" class="row">
+    <view class="entry" bindtap="open" data-id="{{item.id}}" aria-role="button">
+      <view wx:if="{{item.status}}" class="date">
+        <view class="day" wx:if="{{item.day}}">{{item.day}}</view>
+        <view class="month" wx:if="{{item.month}}">{{item.month}}月</view>
+        <view wx:if="{{item.year}}">{{item.year}}</view>
+        <view class="status" wx:if="{{item.status!=='截止'}}">{{item.status}}</view>
+      </view>
+      <view class="info">
+        <view class="kicker">{{item.category}}<text wx:if="{{item.city}}"> · {{item.city}}</text><text wx:if="{{item.pdf}}"> · {{item.pdf}}</text><text wx:if="{{item.session}}" class="session">{{item.session}}</text></view>
+        <view class="name">{{item.title}}</view>
+        <view class="sub">{{item.byline}}</view>
+      </view>
+    </view>
+    <view class="marks">
+      <button bindtap="save" data-id="{{item.id}}" class="mark {{item.saved ? 'marked' : ''}}" aria-label="{{item.saved ? '取消收藏' : '收藏'}}{{item.title}}">
+        <view class="ribbon"></view>
+      </button>
+      <button wx:if="{{item.stage}}" class="progress" bindtap="stage" data-id="{{item.id}}">{{item.stage}}⌄</button>
+    </view>
+  </view>
+  <button wx:if="{{more}}" class="more" bindtap="next">{{home && !full && !filtered && !calendar ? '查看全部机会' : '显示更多'}}</button>
+  <view class="blank" wx:if="{{!count}}">
+    <view wx:if="{{filtered}}">没有匹配的结果<button class="more" bindtap="reset">重新查找</button></view>
+    <view wx:elif="{{tab==='saved'}}">点击条目右侧的书签，即可在这里找到它。<button class="more" bindtap="discover">去看声乐机会</button></view>
+    <view wx:else>本期暂无可显示的条目</view>
+  </view>
+  <view class="shortcuts" wx:if="{{home}}">
+    <button class="route" data-tab="schools" bindtap="visit">院校与剧院 →</button>
+    <button class="route" data-tab="scores" bindtap="visit">声乐曲目库 →</button>
+  </view>
+  <view class="foot">{{tab === 'saved' ? '清除小程序数据会删除本机收藏和申请进度。' : '离线资料不会自动更新，请以原始公告和版本说明为准。'}}</view>
+</view>

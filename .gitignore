@@ -28,3 +28,7 @@ taste-skill/
 # Local Pages build and IndexNow delivery state
 _site/
 .search-state/
+
+# WeChat developer settings and locally built public snapshot
+wechat/project.private.config.json
+wechat/miniprogram/generated/

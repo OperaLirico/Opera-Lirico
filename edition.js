@@ -224,7 +224,7 @@
     return raw && Number.isFinite(+new Date(raw)) ? dateFormat.format(new Date(raw)) : '';
   }
   // The static publisher uses the same source, date and evidence checks as the browser.
-  if (typeof document === 'undefined') return {trusted, day, safeLink, auditionText, parseBackup, backupText, studyLink, readStudy};
+  if (typeof document === 'undefined') return {trusted, day, safeLink, auditionText, parseBackup, backupText, studyLink, readStudy, cityNames, translated, synonyms, courseDates};
   function showBoardUpdate(stamps) {
     const time=$('#boardUpdated');
     if(!time)return;
