@@ -149,7 +149,7 @@ def verify(rows, watch, selected, body, now, sending=False):
     for r in rows:
         key = r['id']
         check = records.get(key, {})
-        if (r['publication_status'] != 'published' or r.get('deadline_conflict')
+        if ('vocal' not in r.get('disciplines', ['vocal']) or r['publication_status'] != 'published' or r.get('deadline_conflict')
                 or r.get('hold') or check.get('hold')
                 or r.get('registration_status') in ('preview','closed','withdrawn','cancelled')):
             continue

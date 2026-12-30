@@ -45,11 +45,14 @@ def target_urls(record):
     return list(dict.fromkeys(u for u in urls if u and u.startswith("https://") and host(u)))
 
 
-SIGNAL_VERSION = 3
+SIGNAL_VERSION = 4
 
 
 def normalize_dates(text):
     # This normalization is for review signals only. It never writes application dates.
+    # Printed PDFs can split the final year digit and punctuate an hour as a sentence.
+    text = re.sub(r"\b(ore \d{1,2})\s*\.\s*(\d{2})\b", r"\1:\2", text, flags=re.I)
+    text = re.sub(rf"\b(\d{{1,2}} (?:{'|'.join(ITALIAN_MONTHS)}) 20\d) (\d)\b", r"\1\2", text, flags=re.I)
     months = dict(zip(calendar.month_name[1:], ITALIAN_MONTHS))
     names = "|".join(months)
     text = re.sub(rf"\b({names})\s+(\d{{1,2}})(?:\s*(?:st|nd|rd|th))?,?\s+(20\d{{2}})\b",
@@ -68,8 +71,10 @@ def signals(text):
     fee_tokens += re.findall(r"(?:ricevuta di bonifico bancario di|receipt of a) (?:Euro?|€)\s*(\d{1,4}(?:[.,]\d{2})?)",text,re.I)
     fee_tokens += re.findall(r"quota di iscrizione(?: su [a-z]+)?(?: \([^)]{1,35}\))?\s*:?\s*(\d{1,4}(?:[.,]\d{2})?)\s*(?:€|euro\b)", text, re.I)
     fees = sorted({float(f.replace(",", ".")) for f in fee_tokens})
+    # "Salvo proroghe" after the employment period is not a change to the call.
+    notices = re.sub(r"\bsalvo\s+(?:eventuali\s+)?proroghe\b", "", text, flags=re.I)
     return {"deadlines": dates[-10:], "fees": fees[:10], "cancelled": bool(CANCEL.search(text)),
-            "extension": bool(EXTEND.search(text))}
+            "extension": bool(EXTEND.search(notices))}
 
 
 def inspect_response(url, fetched, previous, now):

@@ -253,7 +253,7 @@ def extract_html_page(html: str, base_url: str = "") -> dict:
             and same_site
             and anchor.get("in_content")
             and not is_pdf
-            and VOICE_RE.search(signal_text)
+            and (VOICE_RE.search(signal_text) or specialist(signal_text))
             and OPPORTUNITY_RE.search(signal_text)
             and href.rstrip("/") != base_url.rstrip("/")
         ):
@@ -556,7 +556,7 @@ def select_page_batch(
     def current_call(row):
         signal = row["url"] + " " + row.get("anchor_text", "")
         years = [int(y) for y in re.findall(r"(?<!\d)20\d{2}(?!\d)", signal)]
-        return (not years or max(years) >= year, bool(VOICE_RE.search(signal)),
+        return (not years or max(years) >= year, bool(VOICE_RE.search(signal) or specialist(signal)),
                 bool(re.search(r"audizion|bando|canto|soprani|tenori|ammission|master.?class", signal, re.I)))
 
     # Protect a small part of each batch from high-volume sitemap and PDF sites.
@@ -744,7 +744,7 @@ def coverage_batch(candidates, sources, previous, limit, now):
             overdue = bool(x.get("monitor_only") and (not old or age >= 72))
             direct = x.get("evidence_type") == "manual_official_opportunity_seed" and not old
             return (domain in successes, stale, not direct, not overdue, bool(old),
-                    not bool(HIGH_VALUE_PAGE_RE.search(signal)), not bool(VOICE_RE.search(signal)),
+                    not bool(HIGH_VALUE_PAGE_RE.search(signal)), not bool(VOICE_RE.search(signal) or specialist(signal)),
                     -age, x["url"])
         options = [(priority(x), x) for x in rows]
         options = [(score, x) for score, x in options if score is not None]
@@ -1099,7 +1099,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                     more = navigation_links(body.decode("utf8", "replace"), final_url)
                     links = {x["url"]:x for x in extracted["related_announcement_links"] + more}
                     extracted["related_announcement_links"] = list(links.values())[:20]
-                    extracted["pdf_links"] = [url for url in extracted["pdf_links"] if OPPORTUNITY_RE.search(url) or VOICE_RE.search(url)]
+                    extracted["pdf_links"] = [url for url in extracted["pdf_links"] if OPPORTUNITY_RE.search(url) or VOICE_RE.search(url) or specialist(url)]
                     candidate = {**candidate, "monitor_only": True}
             except Exception as exc:
                 error = (str(exc) or "unconfirmed_content") if isinstance(exc, IncompleteRecovery) else "parse: " + type(exc).__name__

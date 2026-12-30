@@ -41,7 +41,7 @@ MAX_PAGES_PER_SOURCE = 80
 RELEVANT_URL_RE = re.compile(
     r"bando|audizion|audition|concorso|competition|master.?class|canto|vocal|"
     r"ammission|selezion|opera.?studio|accademia|borsa|premio|young.?artist|"
-    r"artisti|cantant|call.?for|iscrizion|formazione|corso",
+    r"artisti|cantant|call.?for|iscrizion|formazione|corso|maestr[oi].collaborator|pianist[ai].accompagnator|repetiteur|piano.competition",
     re.I,
 )
 
@@ -231,13 +231,13 @@ NON_HTML_ASSET_RE = re.compile(
 )
 HIGH_VALUE_URL_RE = re.compile(
     r"audizion|audition|casting|master.?class|canto|cantant|opera.?studio|"
-    r"selezion|open.?call|borsa|ammission",
+    r"assunzione|maestr[oi].collaborator|pianist[ai].accompagnator|concorso.pianistic|piano.competition|selezion|open.?call|borsa|ammission",
     re.I,
 )
 PDF_URL_RE = re.compile(r"\.pdf(?:$|[?#])", re.I)
 RELEVANT_FEED_CONTENT_RE = re.compile(
     r"bando|audizion|audition|casting|master.?class|canto|cantant|opera.?studio|"
-    r"selezion|open.?call|borsa|ammission|concorso|iscrizion|workshop|stage di canto|laboratorio vocale",
+    r"assunzione|maestr[oi].collaborator|pianist[ai].accompagnator|concorso.pianistic|piano.competition|selezion|open.?call|borsa|ammission|concorso|iscrizion|workshop|stage di canto|laboratorio vocale",
     re.I,
 )
 
