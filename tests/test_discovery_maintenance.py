@@ -357,3 +357,34 @@ class OfficialRecoveryTests(unittest.TestCase):
         html = ("<title>"+title+"</title><main>"+body+"</main>").encode()
         response = (True,"loaded",(html,200,"text/html",self.url,""))
         self.assertIn("error",watch.inspect_response(self.url,response,{},self.now))
+
+    def test_login_form_is_held_without_blocking_public_instructions(self):
+        import extract_official_opportunity_pages as m
+        title, body = "Login - Teatro", "AREA RISERVATA Effettua il login o richiedi gli accessi"
+        self.assertTrue(m.login_form(title,body,self.url+"login/?redirect_to=foo"))
+        self.assertTrue(m.login_form("Accedi - Istituto","Nome utente Password",self.url+"accedi/"))
+        self.assertFalse(m.login_form("Accedi per iscriversi","Nessuna password richiesta",self.url))
+        self.assertFalse(m.login_form("Come iscriversi",body,self.url+"login/"))
+        row = dict(self.old,title=title,content_excerpt=body,fetch_status="ok",extraction_status="html",
+                   final_url=self.url+"login/")
+        verified = dict(row,review_status="verified")
+        self.assertEqual(m.quarantine_challenges([row,verified]),1)
+        self.assertEqual(verified["fetch_status"],"ok")
+        row["last_seen_at"] = self.now.isoformat()
+        self.assertTrue(m.cooling(row,self.now+timedelta(days=30)))
+        self.assertFalse(m.cooling(row,self.now+timedelta(days=61)))
+        fresh = dict(row,title="",content_excerpt="",challenge_kind="login")
+        self.assertTrue(m.cooling(fresh,self.now+timedelta(days=30)))
+        self.assertNotIn("challenge_kind",m.merge_page_reviews([fresh],[dict(self.old,fetch_status="ok",extracted_at=self.now.isoformat())])[0])
+
+    def test_neighboring_deadline_cannot_resurrect_a_missing_notice(self):
+        import extract_official_opportunity_pages as m
+        raw = "Avvisi Articolo precedente Altro bando. Termine iscrizioni: 22 marzo 2027."
+        row = dict(self.old,title="Bando",content_excerpt=raw,fetch_status="ok",extraction_status="html")
+        self.assertEqual(m.quarantine_challenges([row]),1)
+        self.assertEqual((row["fetch_error"],row["classification"]),("missing_article","not_reviewed"))
+        self.assertTrue(m.adjacent_posts_only("Notice","EE Related Posts"))
+        self.assertFalse(m.adjacent_posts_only("Notice","Short factual page"))
+        self.assertFalse(m.adjacent_posts_only("Notice","Useful text. "*10 + raw))
+        self.assertIn("error",watch.inspect_response(self.url,(True,"ok",
+                      (("<main>"+raw+"</main>").encode(),200,"text/html",self.url,"")),{},self.now))

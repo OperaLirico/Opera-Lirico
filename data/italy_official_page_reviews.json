@@ -6072,7 +6072,7 @@
       "extracted_at": "2026-12-30T08:55:05+01:00",
       "last_seen_at": "2026-12-30T08:55:05+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -6085,7 +6085,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "0d8392e2275631b45ed751c97475e2ffb1c42c1c468b63a3fb29f67d2eaf02ae",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -6117,7 +6117,8 @@
       "event_date_status": "past_dates_only",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T11:46:14+01:00"
+      "first_seen_at": "2026-12-19T11:46:14+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://tls-belli.it/cantanti-e-coro-dello-sperimentale-al-69-festival-dei-due-mondi/",
@@ -6190,7 +6191,7 @@
       "extracted_at": "2026-12-30T08:55:05+01:00",
       "last_seen_at": "2026-12-30T08:55:05+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -6201,7 +6202,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "b5f19a70826a7b200c51535cc90e2e9b901b3e0fd69069e32c4cd97ea42130f7",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -6212,7 +6213,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T19:08:31+01:00"
+      "first_seen_at": "2026-12-18T19:08:31+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.conservatoriofoggia.it/ammissioni-2/",
@@ -101230,7 +101232,7 @@
       "extracted_at": "2026-12-27T19:30:04+01:00",
       "last_seen_at": "2026-12-27T19:30:04+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -101242,7 +101244,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "74d0567d40029973ff83dc1d7cffb191daa8bf8db9f4292cbb2beb7861b653a2",
-      "classification": "excluded_instrumental_only",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -101254,7 +101256,8 @@
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_seen_at": "2026-12-12T07:34:13+01:00",
-      "monitor_only": false
+      "monitor_only": false,
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.filarmonicapugliese.com/eventi/piantoni-75-concorso-davide-gaetano-daccolti-17-dic-2025/",
@@ -101269,7 +101272,7 @@
       "extracted_at": "2026-12-27T19:30:04+01:00",
       "last_seen_at": "2026-12-27T19:30:04+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -101281,7 +101284,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "effadbeac508795cdaa7daa1672143fbfffb6c55ac38726c2797915ce2ab622f",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -101293,7 +101296,8 @@
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_seen_at": "2026-12-12T07:34:13+01:00",
-      "monitor_only": false
+      "monitor_only": false,
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.constp.it/concerto-finale-della-master-class/",
@@ -101568,7 +101572,7 @@
       "extracted_at": "2026-12-27T19:30:04+01:00",
       "last_seen_at": "2026-12-27T19:30:04+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -101580,7 +101584,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "325b07ea5d5b546f7d66a09b78db09aad92479f77152096415ec64ae62d9e9e5",
-      "classification": "excluded_instrumental_only",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -101592,7 +101596,8 @@
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_seen_at": "2026-12-12T07:34:13+01:00",
-      "monitor_only": false
+      "monitor_only": false,
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.filarmonicapugliese.com/eventi/il-canto-dei-poeti-20-set-2025/",
@@ -101607,7 +101612,7 @@
       "extracted_at": "2026-12-27T19:30:04+01:00",
       "last_seen_at": "2026-12-27T19:30:04+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -101619,7 +101624,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "ccfaad9af1dbf570a609da776f520e4bef5e95c8791e764c4b3077c6e91b5a37",
-      "classification": "vocal_reference",
+      "classification": "not_reviewed",
       "has_voice_signal": true,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -101631,7 +101636,8 @@
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_seen_at": "2026-12-12T07:34:13+01:00",
-      "monitor_only": false
+      "monitor_only": false,
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.filarmonicapugliese.com/eventi/concorso-pianistico-colafemina-12-sett-acquaviva-delle-fonti/",
@@ -101646,7 +101652,7 @@
       "extracted_at": "2026-12-27T19:30:04+01:00",
       "last_seen_at": "2026-12-27T19:30:04+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -101658,7 +101664,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "2f71b37223dbec956b6fda68d599fc569a589695081284717f3d69581a3ba842",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -101670,7 +101676,8 @@
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_seen_at": "2026-12-12T07:34:13+01:00",
-      "monitor_only": false
+      "monitor_only": false,
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.constp.it/locandina-bando-di-selezione-orchestre-giovanili-a-a-2025-2026/",
@@ -101889,7 +101896,7 @@
       "extracted_at": "2026-12-27T19:30:04+01:00",
       "last_seen_at": "2026-12-27T19:30:04+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -101901,7 +101908,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "1748dd5b4137b063cfcc144ef11d19d7c883119e4b5298e912bd48f91d450d87",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -101913,7 +101920,8 @@
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_seen_at": "2026-12-12T07:34:13+01:00",
-      "monitor_only": false
+      "monitor_only": false,
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.filarmonicapugliese.com/eventi/20-luglio-concerto-finale-masterclass-trani-palazzo-beltrani/",
@@ -101928,7 +101936,7 @@
       "extracted_at": "2026-12-27T19:30:04+01:00",
       "last_seen_at": "2026-12-27T19:30:04+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -101940,7 +101948,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "fc02481375393acbf5c60e6f7cff14a5d33734b7d9359d514fd958c851194791",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -101952,7 +101960,8 @@
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_seen_at": "2026-12-12T07:34:13+01:00",
-      "monitor_only": false
+      "monitor_only": false,
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.filarmonicapugliese.com/eventi/concerto-finale-masterclass-di-direzione-dorchestra-4-settembre-molfetta/",
@@ -101967,7 +101976,7 @@
       "extracted_at": "2026-12-27T19:30:04+01:00",
       "last_seen_at": "2026-12-27T19:30:04+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -101979,7 +101988,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "f151864f3c2a3081b451b6cb4f72ac53413b866d1b8363d62b3d0e8362b8501c",
-      "classification": "excluded_instrumental_only",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -101991,7 +102000,8 @@
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_seen_at": "2026-12-12T07:34:13+01:00",
-      "monitor_only": false
+      "monitor_only": false,
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.constp.it/integrazione-calendario-esami-di-ammissione-sessione-estiva-a-a-2026-2027-2/",
@@ -102701,7 +102711,7 @@
       "extracted_at": "2026-12-27T19:30:04+01:00",
       "last_seen_at": "2026-12-27T19:30:04+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -102714,7 +102724,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "b9914e66ec845f7a3ab01dab731261f607325a564c49a52b53d47733c4b490a6",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -102725,7 +102735,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T19:08:31+01:00"
+      "first_seen_at": "2026-12-18T19:08:31+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.filarmonicapugliese.com/eventi/festival-del-belcanto-15-ott-26/",
@@ -102740,7 +102751,7 @@
       "extracted_at": "2026-12-27T19:30:04+01:00",
       "last_seen_at": "2026-12-27T19:30:04+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -102752,7 +102763,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "2b8e1750af4f27be08c6365e5738359b6b1279a6948e576d0c70324132acf5cf",
-      "classification": "vocal_reference",
+      "classification": "not_reviewed",
       "has_voice_signal": true,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -102764,7 +102775,8 @@
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_seen_at": "2026-12-12T07:34:13+01:00",
-      "monitor_only": false
+      "monitor_only": false,
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.festivalpianistico.it/commento-al-programma-i-virtuosi-italiani-pier-carlo-orizio-filippo-gorini-ensemble-vocale-continuum/",
@@ -103002,7 +103014,7 @@
       "extracted_at": "2026-12-27T19:30:04+01:00",
       "last_seen_at": "2026-12-27T19:30:04+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -103015,7 +103027,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "10a95df85bc79327a5aae18d1901f502311a7f49abeecc68e3099be57bc0e9c9",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -103026,7 +103038,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T01:34:11+01:00"
+      "first_seen_at": "2026-12-18T01:34:11+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.filarmonicapugliese.com/eventi/elevato-piano-competition-25-lug-2025/",
@@ -103041,7 +103054,7 @@
       "extracted_at": "2026-12-27T19:30:04+01:00",
       "last_seen_at": "2026-12-27T19:30:04+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -103054,7 +103067,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "cc7bd94b7f0730a61279417e0237281cf97b706760c9323db52224764189948d",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -103065,7 +103078,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T01:34:11+01:00"
+      "first_seen_at": "2026-12-18T01:34:11+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.filarmonicapugliese.com/eventi/premio-annarosa-taddei-3-nov-26/",
@@ -103080,7 +103094,7 @@
       "extracted_at": "2026-12-27T19:30:04+01:00",
       "last_seen_at": "2026-12-27T19:30:04+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -103093,7 +103107,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "1b4428df94a74b07a6377acf54e384306dbc3215b6e72e04c268477f839e35ee",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -103104,7 +103118,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T01:34:11+01:00"
+      "first_seen_at": "2026-12-18T01:34:11+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.conservatorio.pr.it/ammissione-2/",
@@ -105184,7 +105199,7 @@
       "extracted_at": "2026-12-27T19:30:04+01:00",
       "last_seen_at": "2026-12-27T19:30:04+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -105195,7 +105210,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "f70d7082b43998d5b374244f85222635fa8d1a4434bbdf4c15b375c52b532ae3",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -105206,7 +105221,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-16T07:33:28+01:00"
+      "first_seen_at": "2026-12-16T07:33:28+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.filarmonicarovereto.it/frammenti-tour/frammenti-concorso/escaperoom/",
@@ -151553,7 +151569,7 @@
       "extracted_at": "2026-12-26T12:41:15+01:00",
       "last_seen_at": "2026-12-26T12:41:15+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -151566,7 +151582,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "3bdc979c3a38c9673452a49107b05347262e80289825279dd2d4b52657908581",
-      "classification": "excluded_instrumental_only",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -151619,7 +151635,8 @@
       "event_date_status": "past_dates_only",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-26T12:41:15+01:00"
+      "first_seen_at": "2026-12-26T12:41:15+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://conservatorio.net/decreto-n-3-ammissione-candidati-corsi-abilitanti-60-cfa-in-surroga-ai-non-iscritti/",
@@ -161637,7 +161654,7 @@
       "extracted_at": "2026-12-26T02:10:12+01:00",
       "last_seen_at": "2026-12-26T02:10:12+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -161648,7 +161665,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "6564ab65f875ca0a478817bc5ee5a1a2b926555e1922cd6ed92e73da5c77e97e",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -161659,7 +161676,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-26T02:10:12+01:00"
+      "first_seen_at": "2026-12-26T02:10:12+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.agisweb.it/spettacolo-presentato-il-bando-per-lefficientamento-energetico-di-cinema-e-teatri/",
@@ -205014,7 +205032,7 @@
       "extracted_at": "2026-12-25T02:19:45+01:00",
       "last_seen_at": "2026-12-25T02:19:45+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -205025,7 +205043,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "430d754992e7a0e38f065de6d96f5e2f98fce541763e8dd2a60a073b7af6c76b",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -205036,7 +205054,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-25T02:19:45+01:00"
+      "first_seen_at": "2026-12-25T02:19:45+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.consbs.it/content/uploads/2025/04/Circolare.pdf",
@@ -216796,7 +216815,7 @@
       "extracted_at": "2026-12-24T20:32:32+01:00",
       "last_seen_at": "2026-12-24T20:32:32+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -216807,7 +216826,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "de21edc33a4dacac55bdf051de3066f039a9b8c00129d70be2983bd7a46e9915",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -216818,7 +216837,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-24T20:32:32+01:00"
+      "first_seen_at": "2026-12-24T20:32:32+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.consbs.it/content/uploads/2025/04/AVVISO-2025-STUD-Convocazione-test-ingresso.pdf",
@@ -269508,7 +269528,7 @@
       "extracted_at": "2026-12-23T20:37:29+01:00",
       "last_seen_at": "2026-12-23T20:37:29+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -269521,7 +269541,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "5aeb763ea90a8ab56c22a97648f2ed29453598dadc12ac9a908666ae09c80947",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -269560,7 +269580,8 @@
       "event_date_status": "past_dates_only",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-23T20:37:29+01:00"
+      "first_seen_at": "2026-12-23T20:37:29+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://livornomusicfestival.com/it/livorno-music-festival-summer-academy-iscrizioni-aperte-alle-master-classes-2026/",
@@ -269773,7 +269794,7 @@
       "extracted_at": "2026-12-23T20:37:29+01:00",
       "last_seen_at": "2026-12-23T20:37:29+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -269784,7 +269805,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "c35177257b6476f9c17ab6d21ae9a384ab059f2021e77e6eb0f5d3d7141b6712",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -269795,7 +269816,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-23T20:37:29+01:00"
+      "first_seen_at": "2026-12-23T20:37:29+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.agisweb.it/napoli-new-york-di-gabriele-salvatores-conquista-il-premio-david-giovani-2025/",
@@ -269877,7 +269899,7 @@
       "extracted_at": "2026-12-23T20:37:29+01:00",
       "last_seen_at": "2026-12-23T20:37:29+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -269888,7 +269910,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "801baab02b344ddb2823b66cba9c802354c063cbfee1d1e862d9a0a49d2ed433",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -269899,7 +269921,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-23T20:37:29+01:00"
+      "first_seen_at": "2026-12-23T20:37:29+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://conservatorio.net/calendario-ammissione-formazione-di-base-a-a-2025-2026-rev-1/",
@@ -277696,7 +277719,7 @@
       "extracted_at": "2026-12-23T13:18:58+01:00",
       "last_seen_at": "2026-12-23T13:18:58+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -277707,7 +277730,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "1aab3e00ac2a81a51abcb614b168a1377b1a8f5b0b519de76dbc4bd7a830aedb",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -277718,7 +277741,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-23T13:18:58+01:00"
+      "first_seen_at": "2026-12-23T13:18:58+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://conservatoriopalermo.it/news/masterclass-a-cura-del-m-alex-lofoco-dal-10-al-11-maggio/",
@@ -286809,7 +286833,7 @@
       "extracted_at": "2026-12-23T02:23:57+01:00",
       "last_seen_at": "2026-12-23T02:23:57+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -286822,7 +286846,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "6466aa36fda49bb89acd086754b21b8700cabfa7fbba5c0a2f5c6294e7b2c796",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -286917,7 +286941,8 @@
       "event_date_status": "contains_future_date",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-23T02:23:57+01:00"
+      "first_seen_at": "2026-12-23T02:23:57+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://conservatorio.net/ammissioni-a-a-2026-2027-sessione-estiva/",
@@ -286932,7 +286957,7 @@
       "extracted_at": "2026-12-23T02:23:57+01:00",
       "last_seen_at": "2026-12-23T02:23:57+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -286945,7 +286970,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "bc02952c0854e8bfa92a49519edf4e8f4a11d259b1d1734b35d4474958296ab6",
-      "classification": "excluded_instrumental_only",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -287026,7 +287051,8 @@
       "event_date_status": "contains_future_date",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-23T02:23:57+01:00"
+      "first_seen_at": "2026-12-23T02:23:57+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://conservatorio.net/masterclass-di-fisarmonica-3-4-5-settembre-2026/",
@@ -287041,7 +287067,7 @@
       "extracted_at": "2026-12-23T02:23:57+01:00",
       "last_seen_at": "2026-12-23T02:23:57+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -287054,7 +287080,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "ecb87447268caba0b399f0921a43ace5d44790eb148aec02ef728bb7464b378c",
-      "classification": "excluded_instrumental_only",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -287127,7 +287153,8 @@
       "event_date_status": "past_dates_only",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-23T02:23:57+01:00"
+      "first_seen_at": "2026-12-23T02:23:57+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://conservatoriorovigo.it/avviso-iscrizione-ai-corsi-di-recupero-del-debito-formativo-teoria-musicale-a-a-2026-27/",
@@ -288343,7 +288370,7 @@
       "extracted_at": "2026-12-23T02:23:57+01:00",
       "last_seen_at": "2026-12-23T02:23:57+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -288354,7 +288381,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "3a174df546844956ea5e167117b766b31958598bf13f0ed63f64466b2562e610",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -288365,7 +288392,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-23T02:23:57+01:00"
+      "first_seen_at": "2026-12-23T02:23:57+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.agisweb.it/12-09-2025-agis-consegna-a-mario-martone-il-premio-italo-gemini-2025/",
@@ -299370,7 +299398,7 @@
       "extracted_at": "2026-12-22T20:56:28+01:00",
       "last_seen_at": "2026-12-22T20:56:28+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -299381,7 +299409,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "971f619091d3324d8953bab290e22ed94a93028bd4c4b4dac1ef65fdeb44e12a",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -299392,7 +299420,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-22T20:56:28+01:00"
+      "first_seen_at": "2026-12-22T20:56:28+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.agisweb.it/per-gli-80-anni-dellagis-torna-il-premio-italo-gemini-nellambito-dei-premi-le-maschere-del-teatro/",
@@ -314286,7 +314315,7 @@
       "extracted_at": "2026-12-21T22:41:12+01:00",
       "last_seen_at": "2026-12-21T22:41:12+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -314299,7 +314328,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "bb7d38d4f1323e8b4aaa09780a8c58818bf49b6e2343458d3ddee05708877fe8",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -314310,7 +314339,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-21T22:41:12+01:00"
+      "first_seen_at": "2026-12-21T22:41:12+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.filarmonicapugliese.com/eventi/premio-paganini-13-marzo-2022/",
@@ -314325,7 +314355,7 @@
       "extracted_at": "2026-12-21T22:41:12+01:00",
       "last_seen_at": "2026-12-21T22:41:12+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -314338,7 +314368,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "33e15f0155cb937504a5544312dd9a049bf0b110208989f76e559f8108e68bb5",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -314357,7 +314387,8 @@
       "event_date_status": "past_dates_only",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-21T22:41:12+01:00"
+      "first_seen_at": "2026-12-21T22:41:12+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.filarmonicapugliese.com/eventi/viii-international-colafemmina-piano-competition-13-ott-2024/",
@@ -314372,7 +314403,7 @@
       "extracted_at": "2026-12-21T22:41:12+01:00",
       "last_seen_at": "2026-12-21T22:41:12+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -314385,7 +314416,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "2749a4171fb1a86fcb8d267ae62af585eba4d1fecb88b5a4a746cc86e9c47300",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -314396,7 +314427,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-21T22:41:12+01:00"
+      "first_seen_at": "2026-12-21T22:41:12+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.consmi.it/bando-recital-pianoforte-concerti-a-venezia-9-e-10-aprile-2026/",
@@ -325130,7 +325162,7 @@
       "extracted_at": "2026-12-21T01:24:27+01:00",
       "last_seen_at": "2026-12-21T01:24:27+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -325143,7 +325175,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "6dfc3349a96274e2a1a12c33e5f017a60de6db93a1d74e33172d87e83b7feb80",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -325224,7 +325256,8 @@
       "event_date_status": "contains_future_date",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-21T01:24:27+01:00"
+      "first_seen_at": "2026-12-21T01:24:27+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://conservatorio.tn.it/corso-base-programmi-ammissione/",
@@ -335714,7 +335747,7 @@
       "extracted_at": "2026-12-20T11:49:32+01:00",
       "last_seen_at": "2026-12-20T11:49:32+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -335727,7 +335760,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "7dedaeb83da2d37b21763b77a1a945f442020495dafe2b51eb9d2706a213f318",
-      "classification": "excluded_instrumental_only",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -335808,7 +335841,8 @@
       "event_date_status": "contains_future_date",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-20T11:49:32+01:00"
+      "first_seen_at": "2026-12-20T11:49:32+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://conservatorio.tn.it/calendario-ammissioni-aa20232024/",
@@ -354231,7 +354265,7 @@
       "extracted_at": "2026-12-19T14:06:03+01:00",
       "last_seen_at": "2026-12-19T14:06:03+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -354244,7 +354278,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "267b6e482ea482ffbd6415ed8f563d8f079c1c84b465bf6fa75112cf04fc5f38",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -354326,7 +354360,8 @@
       "event_date_status": "contains_future_date",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T14:06:03+01:00"
+      "first_seen_at": "2026-12-19T14:06:03+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://conservatorio.net/ammissioni-a-a-26-27-sessione-autunnale-corsi-propedeutici/",
@@ -354341,7 +354376,7 @@
       "extracted_at": "2026-12-19T14:06:03+01:00",
       "last_seen_at": "2026-12-19T14:06:03+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -354354,7 +354389,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "b346ee57fedbfd3413db296bb30d541789c6cd0edfe32e8dad79f575336b6c20",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -354429,7 +354464,8 @@
       "event_date_status": "contains_future_date",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T14:06:03+01:00"
+      "first_seen_at": "2026-12-19T14:06:03+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://conservatorio.net/ammissioni-a-a-20262027-corsi-propedeutici-p-e-corsi-di-formazione-musicale-di-base-f-b/",
@@ -366038,7 +366074,7 @@
       "extracted_at": "2026-12-19T09:00:12+01:00",
       "last_seen_at": "2026-12-19T09:00:12+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -366049,7 +366085,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "983b9b303c43fc4796a84de0497605ce2c39a10e57d1cc25aa0ad4dae7202791",
-      "classification": "excluded_instrumental_only",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -366060,7 +366096,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-15T21:57:31+01:00"
+      "first_seen_at": "2026-12-15T21:57:31+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.teatrostabileveneto.it/acquisto/872_859_canto_di_natale",
@@ -373990,7 +374027,7 @@
       "extracted_at": "2026-12-19T09:00:12+01:00",
       "last_seen_at": "2026-12-19T09:00:12+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -374001,7 +374038,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "1d089321130525760587b738c48eb7ed2a0dfc19951b5f647e87169a1199191c",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -374012,7 +374049,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T09:00:12+01:00"
+      "first_seen_at": "2026-12-19T09:00:12+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.agisweb.it/le-assaggiatrici-vince-il-premio-david-giovani-2026/",
@@ -387277,7 +387315,7 @@
       "extracted_at": "2026-12-18T19:08:31+01:00",
       "last_seen_at": "2026-12-18T19:08:31+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -387288,7 +387326,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "b3eaa0588193492fe71bdb05b1a5277eeef4de1ddc5ddc77e591f184c25d0489",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -387299,7 +387337,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T19:08:31+01:00"
+      "first_seen_at": "2026-12-18T19:08:31+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.conservatorionicolini.com/en/event-details/masterclass-di-basso-elettrico-e-contrabbasso-dario-deidda",
@@ -435108,7 +435147,7 @@
       "extracted_at": "2026-12-16T22:42:57+01:00",
       "last_seen_at": "2026-12-16T22:42:57+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -435130,7 +435169,7 @@
         }
       ],
       "content_sha256": "d6843ef02cf2aa02dcda269b82dda702c9a7ea008f22b5b0519a1026e81ca8c0",
-      "classification": "potential_vocal_opportunity",
+      "classification": "not_reviewed",
       "has_voice_signal": true,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -435191,7 +435230,8 @@
       "event_date_status": "contains_future_date",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-16T22:42:57+01:00"
+      "first_seen_at": "2026-12-16T22:42:57+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://conservatoriocomo.it/ammissione-al-conservatorio-di-como/#1794317613760-86369d15-9ef3",
@@ -442612,7 +442652,7 @@
       "extracted_at": "2026-12-16T07:33:28+01:00",
       "last_seen_at": "2026-12-16T07:33:28+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -442631,7 +442671,7 @@
         }
       ],
       "content_sha256": "87078e32d599b5a0ee167a9573900d637647b617c204222ec9474ca2a437b347",
-      "classification": "potential_vocal_opportunity",
+      "classification": "not_reviewed",
       "has_voice_signal": true,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -442692,7 +442732,8 @@
       "event_date_status": "contains_future_date",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-16T07:33:28+01:00"
+      "first_seen_at": "2026-12-16T07:33:28+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://conservatoriodimonopoli.org/amministrazione-trasparente/albo-distituto-e-pubblicita-legale/avviso-ammissioni-straordinarie-2023-2024/corsi-propedeutici/canto-propedeutico/",
@@ -443023,7 +443064,7 @@
       "extracted_at": "2026-12-15T22:34:45+01:00",
       "last_seen_at": "2026-12-15T22:34:45+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -443037,7 +443078,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "ba1e650da1224f927d12914039ea2be988b46ca969b38a56e0fc4b0824e1c83b",
-      "classification": "potential_vocal_opportunity",
+      "classification": "not_reviewed",
       "has_voice_signal": true,
       "has_singer_specific_signal": true,
       "has_opportunity_signal": true,
@@ -443104,7 +443145,8 @@
       "event_date_status": "contains_future_date",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-15T22:34:45+01:00"
+      "first_seen_at": "2026-12-15T22:34:45+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://conservatoriopalermo.it/corsi/corsi-di-secondo-livello/canto-jazz-2-livello/",
@@ -445512,7 +445554,7 @@
       "extracted_at": "2026-12-15T22:34:45+01:00",
       "last_seen_at": "2026-12-15T22:34:45+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -445525,7 +445567,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "e01be6a222e9cd022d8f7bb5d66eae199a0b398d486a850d929d95a1a48437e3",
-      "classification": "potential_vocal_opportunity",
+      "classification": "not_reviewed",
       "has_voice_signal": true,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -445590,7 +445632,8 @@
       "event_date_status": "past_dates_only",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-15T22:34:45+01:00"
+      "first_seen_at": "2026-12-15T22:34:45+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.consbs.it/8-gennaio-2026-concerto-del-vincitore-del-premio-lombardia-e-musica-2025-categoria-canto-davide-peroni-baritono/",
@@ -450238,7 +450281,7 @@
       "extracted_at": "2026-12-15T22:27:31+01:00",
       "last_seen_at": "2026-12-15T22:27:31+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -450249,7 +450292,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "c605f9a8f90952658b43ae6c4904a986462e7d04d12e65b55a7ac762f17ceb8b",
-      "classification": "excluded_instrumental_only",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -450260,7 +450303,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-15T22:27:31+01:00"
+      "first_seen_at": "2026-12-15T22:27:31+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://conservatoriopalermo.it/news/aperte-le-audizioni-del-coro-di-voci-bianche/",
@@ -471688,7 +471732,7 @@
       "extracted_at": "2026-12-12T07:34:13+01:00",
       "last_seen_at": "2026-12-12T07:34:13+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 4,
       "extraction_status": "html",
@@ -471700,7 +471744,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "4e5fa22eb0ced069aa3702aaaeeae826bc71964e063937b21610889a4b724818",
-      "classification": "excluded_instrumental_only",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -471711,7 +471755,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-12T07:34:13+01:00"
+      "first_seen_at": "2026-12-12T07:34:13+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.filarmonicapugliese.com/eventi/in-canto-di-natale-15-dic-2024/",
@@ -471726,7 +471771,7 @@
       "extracted_at": "2026-12-12T07:34:13+01:00",
       "last_seen_at": "2026-12-12T07:34:13+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 4,
       "extraction_status": "html",
@@ -471738,7 +471783,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "d4bc1039dbb74d0008ef2a121fc4ac59daf6a94895b14d90e87668f09bf5e721",
-      "classification": "vocal_reference",
+      "classification": "not_reviewed",
       "has_voice_signal": true,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -471749,7 +471794,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-12T07:34:13+01:00"
+      "first_seen_at": "2026-12-12T07:34:13+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.filarmonicapugliese.com/eventi/masterclass-di-direzione-dorchestra-24-ago-2024/",
@@ -471764,7 +471810,7 @@
       "extracted_at": "2026-12-12T07:34:13+01:00",
       "last_seen_at": "2026-12-12T07:34:13+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 4,
       "extraction_status": "html",
@@ -471776,7 +471822,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "0d288bddc813c347049faa3151b8524490c8d87508926e7e73c281e0a0748770",
-      "classification": "excluded_instrumental_only",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -471787,7 +471833,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-12T07:34:13+01:00"
+      "first_seen_at": "2026-12-12T07:34:13+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.filarmonicapugliese.com/eventi/masterclass-di-direzione-dorchestra-26-ago-2023/",
@@ -471802,7 +471849,7 @@
       "extracted_at": "2026-12-12T07:34:13+01:00",
       "last_seen_at": "2026-12-12T07:34:13+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 4,
       "extraction_status": "html",
@@ -471814,7 +471861,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "0bb5425e5ad36754e5a0292e163cb5d8d8fc6ff7d762efcccc05f57dfabc291f",
-      "classification": "excluded_instrumental_only",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -471825,7 +471872,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-12T07:34:13+01:00"
+      "first_seen_at": "2026-12-12T07:34:13+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.filarmonicapugliese.com/eventi/9-dicembre-2018-concorso-lirico-internazionale-molfetta-chiesa-di-san-domenico/",
@@ -471840,7 +471888,7 @@
       "extracted_at": "2026-12-12T07:34:13+01:00",
       "last_seen_at": "2026-12-12T07:34:13+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 4,
       "extraction_status": "html",
@@ -471852,7 +471900,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "a30672fa544325106e8b6799173366bcc8df0f9fa9068cb72da233c9c3c6e970",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -471873,7 +471921,8 @@
       "event_date_status": "past_dates_only",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-12T07:34:13+01:00"
+      "first_seen_at": "2026-12-12T07:34:13+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.filarmonicapugliese.com/eventi/concerto-finale-concorso-pianistico-colafemmina-23-ott-2022/",
@@ -471888,7 +471937,7 @@
       "extracted_at": "2026-12-12T07:34:13+01:00",
       "last_seen_at": "2026-12-12T07:34:13+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 4,
       "extraction_status": "html",
@@ -471900,7 +471949,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "4f8de54a528ac911af9b3ceedde70302d71f90159063df945236637fabf97b01",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -471911,7 +471960,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-12T07:34:13+01:00"
+      "first_seen_at": "2026-12-12T07:34:13+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.filarmonicapugliese.com/eventi/finale-concorso-lirico-maria-caniglia-8-ott-2023/",
@@ -471926,7 +471976,7 @@
       "extracted_at": "2026-12-12T07:34:13+01:00",
       "last_seen_at": "2026-12-12T07:34:13+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 4,
       "extraction_status": "html",
@@ -471938,7 +471988,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "23d10465abc3903f7ef42050b6c04ed3e1b33ff929170248172a827dbf58059a",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -471949,7 +471999,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-12T07:34:13+01:00"
+      "first_seen_at": "2026-12-12T07:34:13+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://www.filarmonicapugliese.com/eventi/finale-concorso-pianistico-colafemmina-22-ott-2023/",
@@ -471964,7 +472015,7 @@
       "extracted_at": "2026-12-12T07:34:13+01:00",
       "last_seen_at": "2026-12-12T07:34:13+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 4,
       "extraction_status": "html",
@@ -471976,7 +472027,7 @@
       ],
       "related_announcement_links": [],
       "content_sha256": "986fbf4a7e431356575bd91b0c0971acf143523994a52aa57c5f6dae1f8b6db4",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": true,
@@ -471987,7 +472038,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-12T07:34:13+01:00"
+      "first_seen_at": "2026-12-12T07:34:13+01:00",
+      "fetch_error": "missing_article"
     },
     {
       "url": "https://conservatoriodimonopoli.org/wp-content/uploads/2024/04/BANDO-COLLAB-ESTERNI-PIAN-JAZZ-23-24.pdf",
