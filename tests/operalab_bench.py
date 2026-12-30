@@ -32,15 +32,62 @@ def catalog(name):
 
 
 @lru_cache(None)
-def digest_baseline():
-    """Same historical input as tests/replay_digest.py, without copying the entire feed."""
+def frozen_catalog(commit, checksum):
+    """Pin pre-migration labels and the original digest to their own Git objects."""
     snapshot = subprocess.run(
-        ["git", "show", "9ecff52413f5c3b5f298ebb7963b3fcc624d5936:data/opportunities.json"],
+        ["git", "show", commit + ":data/opportunities.json"],
         cwd=ROOT, capture_output=True, timeout=15)
-    if snapshot.returncode or hashlib.sha256(snapshot.stdout).hexdigest() != (
-            "ee26b0909c56629f4f9012f790b8fc62fd2433c796f9a1dfc3e7999106dc487c"):
-        raise ValueError("Missing or altered 2026-12-22 digest snapshot. Use a full checkout.")
-    return {row["id"]: row for row in json.loads(snapshot.stdout)["items"]}
+    if snapshot.returncode or hashlib.sha256(snapshot.stdout).hexdigest() != checksum:
+        raise ValueError(f"Missing or altered snapshot {commit}. Use a full checkout.")
+    return json.loads(snapshot.stdout)["items"]
+
+
+@lru_cache(None)
+def digest_baseline():
+    items = frozen_catalog("9ecff52413f5c3b5f298ebb7963b3fcc624d5936",
+                           "ee26b0909c56629f4f9012f790b8fc62fd2433c796f9a1dfc3e7999106dc487c")
+    return {row["id"]: row for row in items}
+
+
+def check_record(case, records, expected):
+    matches = [r for r in records if r.get("id", r.get("number")) == case["record"]]
+    if len(matches) != 1:
+        return False, {"matches": len(matches)}, "10_catalog"
+    record = matches[0]
+    actual = {field: record.get(field) for field in expected}
+    source = record.get("source_url", record.get("url"))
+    if case["catalog"] != "conservatori" and not any(
+        isinstance(e, dict) and e.get("excerpt") and e.get("url")
+        and e["url"] in (source, record.get("announcement_url"), record.get("official_pdf_url"))
+        for e in record.get("evidence") or []
+    ):
+        return False, actual, "07_evidence"
+    if source != case["url"]:
+        return False, {"source": source}, "02_channel"
+    if actual != expected:
+        return False, actual, "07_fields"
+    if case["catalog"] != "opportunities":
+        return True, {"catalog": "match"}, None
+    # Short vocal evidence tests the original classifier in both versions.
+    guess = classify_type(record["title"] + " " + case["evidence"])
+    if guess != case["expected"]["opportunity_type"]:
+        return False, {"type": guess}, "06_type"
+    return True, {"catalog": "match", "type": guess}, None
+
+
+def check_tracks(record, case):
+    tracks = record.get("tracks") or []
+    roles = case["track_roles"]
+    if len(tracks) != len(roles):
+        return False
+    for discipline, role in roles.items():
+        matches = [t for t in tracks if t.get("disciplines") == [discipline] and t.get("role") == role]
+        if len(matches) != 1:
+            return False
+        deadline = matches[0].get("application_deadline_date") or record.get("application_deadline_date")
+        if deadline != case["expected"]["application_deadline_date"]:
+            return False
+    return True
 
 
 @lru_cache(None)
@@ -55,27 +102,22 @@ def evaluate(case, html_dir=None):
     group = case["id"][0]
     expected = case["expected"]
     if group == "A":
-        # Reference labels are from an earlier edition, not an independent discovery census.
-        records = [r for r in catalog(case["catalog"]) if r.get("id", r.get("number")) == case["record"]]
-        if len(records) != 1:
-            return False, {"matches": len(records)}, "10_catalog"
-        record = records[0]
-        actual = {field: record.get(field) for field in expected}
-        source = record.get("source_url", record.get("url"))
-        if case["catalog"] != "conservatori" and not any(
-            isinstance(e, dict) and e.get("excerpt") and e.get("url")
-            and e["url"] in (source, record.get("announcement_url"), record.get("official_pdf_url"))
-            for e in record.get("evidence") or []
-        ):
-            return False, actual, "07_evidence"
-        if source != case["url"]:
-            return False, {"source": source}, "02_channel"
-        if actual != expected:
-            return False, actual, "07_fields"
-        if case["catalog"] == "opportunities":
-            guess = classify_type(record["title"] + " " + case["evidence"])
-            return guess == expected["opportunity_type"], {"catalog": "match", "type": guess}, "06_type"
-        return True, {"catalog": "match"}, None
+        current = catalog(case["catalog"])
+        if "current_fields" not in case:
+            return check_record(case, current, expected)
+        # Both editions must pass. Never accept a stale vocal-only card as a current entry.
+        prior = frozen_catalog("8eed01319e92dc0e307b7a1a6adb23b49b081870",
+                               "6f9f4bdcfe4692177e960074014b42d4901b22f4e4332ff0ee2249741ec1783c")
+        for edition, rows, fields in (("original", prior, expected),
+                                      ("current", current, {**expected, **case["current_fields"]})):
+            passed, actual, reason = check_record(case, rows, fields)
+            if not passed:
+                return False, {edition: actual}, reason
+        record = next(r for r in current if r["id"] == case["record"])
+        if not check_tracks(record, case):
+            return False, {"catalog": "track mismatch"}, "07_tracks"
+        return True, {"catalog": "both editions", "type": record["opportunity_type"],
+                      "roles": case["track_roles"]}, None
     if group == "B":
         text, kind = pdf(case["file"], case["sha256"])
         found = expected.casefold() in text.casefold()
@@ -90,6 +132,9 @@ def evaluate(case, html_dir=None):
             document, kind = page_text(body, "text/html", case["url"])
             if kind != "html" or excerpt not in document["text"]:
                 return False, {"missing": excerpt}, "04_html"
+            for section in case.get("sections", []):
+                if section not in document["text"]:
+                    return False, {"missing": section}, "04_html"
             mode = "html+excerpt"
         # Judge only the specific clause. One page can list multiple voice parts.
         direct = [m["date"] for m in classify_date_mentions(excerpt) if m["role"] == "application_deadline"]

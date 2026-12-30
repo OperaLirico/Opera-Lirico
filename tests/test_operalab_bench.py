@@ -22,3 +22,38 @@ class BenchTests(unittest.TestCase):
             with self.subTest(case=c["id"], source=c["url"]):
                 expected = [c["expected"]] if c["expected"] else []
                 self.assertEqual(signals(c["evidence"])["deadlines"], expected)
+
+    def test_multi_discipline_migration_requires_both_editions(self):
+        from unittest.mock import patch
+        import operalab_bench as bench
+
+        for case in (c for c in bench.CASES if c["id"] in {"A08", "A16"}):
+            self.assertEqual(case["expected"]["opportunity_type"], "vocal_competition")
+            self.assertEqual(set(case["track_roles"]), {"vocal", "collaborative_piano", "piano"})
+            self.assertFalse(set(case["current_fields"]) - {"title", "opportunity_type", "disciplines"})
+            original = dict(case["expected"], id=case["record"], source_url=case["url"],
+                            evidence=[dict(url=case["url"], excerpt=case["evidence"])])
+            tracks = [dict(disciplines=[d], role=r) for d, r in case["track_roles"].items()]
+            current = {**original, **case["current_fields"], "tracks": tracks}
+
+            def passes(old, new):
+                with patch.object(bench, "frozen_catalog", return_value=[old]), \
+                     patch.object(bench, "catalog", return_value=[new]):
+                    return bench.evaluate(case)[0]
+
+            with self.subTest(case=case["id"]):
+                self.assertTrue(passes(original, current))
+                self.assertFalse(passes(current, current))
+                self.assertFalse(passes(original, original))
+                for change in (dict(title="Other competition"), dict(voice_types=[]), dict(evidence=[]),
+                               dict(application_deadline_date="2027-01-01"), dict(source_url="https://invalid.example")):
+                    self.assertFalse(passes(original, {**current, **change}))
+                    self.assertFalse(passes({**original, **change}, current))
+                for i in range(len(tracks)):
+                    self.assertFalse(passes(original, dict(current, tracks=tracks[:i] + tracks[i+1:])))
+                    swapped = [dict(t) for t in tracks]
+                    swapped[i]["disciplines"] = tracks[i-1]["disciplines"]
+                    self.assertFalse(passes(original, dict(current, tracks=swapped)))
+                    changed = [dict(t) for t in tracks]
+                    changed[i]["application_deadline_date"] = "2028-01-01"
+                    self.assertFalse(passes(original, dict(current, tracks=changed)))
