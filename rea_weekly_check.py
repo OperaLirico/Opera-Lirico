@@ -81,7 +81,7 @@ def verify_recovery(previous, merged, incoming, scheduled, receipts):
 def open_failures(pages):
     """Failed reads carry their cause across temporary policy outages."""
     return {p["url"] for p in pages if p.get("fetch_status") == "fetch_error" or
-            (p.get("fetch_error") and p.get("fetch_status") in {"robots_unavailable", "blocked_by_robots"})}
+            (p.get("fetch_error") and p.get("fetch_status") in {"robots_unavailable", "blocked_by_robots", "access_challenge"})}
 
 
 def reconcile_failures(before, after):
@@ -108,14 +108,16 @@ def fetch_summary(reviews):
     from collections import Counter
     pages = reviews["pages"]
     outstanding = open_failures(pages)
+    challenges = {p["url"] for p in pages if p.get("challenge_pending")}
     errors = [p for p in pages if p.get("fetch_status") == "fetch_error"]
     run = next(iter(reviews.get("runs", [])), {})
     by_cause = Counter((p.get("fetch_error") or "unknown").split(":")[0] for p in errors)
     return dict(fetch_errors=len(errors), unresolved_reads=len(outstanding),
                 unresolved_in_policy_queue=len(outstanding)-len(errors),
+                pending_challenges=len(challenges), unresolved_including_challenges=len(outstanding | challenges),
                 failed_domains=len({p.get("source_domain") for p in errors}),
                 failures_by_cause=dict(by_cause),
-                access_limited=sum(p.get("fetch_status") in {"blocked_by_robots", "robots_unavailable"} for p in pages),
+                access_limited=sum(p.get("fetch_status") in {"blocked_by_robots", "robots_unavailable", "access_challenge"} for p in pages),
                 last_batch={k:run.get(k) for k in ("started_at","pages_checked","fetch_errors","access_limited")},
                 confirmed_recoveries=len(run["recovery"]["restored"]) if "recovery" in run else None)
 
@@ -202,7 +204,7 @@ if __name__ == '__main__':
         reviews = json.loads((root/'data/italy_official_page_reviews.json').read_text())
         result.update(fetch_summary(reviews))
         result['priority'] = 'check official conflicts' if metrics['held'] else 'check fetch errors'
-        result['decision'] = 'PARTIAL' if metrics['held'] or result['unresolved_reads'] else 'PASS'
+        result['decision'] = 'PARTIAL' if metrics['held'] or result['unresolved_including_challenges'] else 'PASS'
     finally:
         result['seconds'] = round(time.monotonic()-start,3)
         output = json.dumps(result,sort_keys=True)

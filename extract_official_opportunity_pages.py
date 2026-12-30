@@ -647,6 +647,7 @@ def merge_page_reviews(existing: list[dict], incoming: list[dict]) -> list[dict]
             if "pending_attachments" not in row:
                 item.pop("pending_attachments", None)
         if row.get("fetch_status") == "ok":
+            item.pop("challenge_pending", None)
             item.pop("consecutive_failures", None)
             item.pop("fetch_error", None)
         elif prior.get("content_sha256"):
@@ -696,7 +697,7 @@ def cooling(row, now):
     if row.get("retry_after") and now < datetime.fromisoformat(row["retry_after"]):
         return True
     status = row.get("fetch_status")
-    if status == "blocked_by_robots":
+    if status in {"blocked_by_robots", "access_challenge"}:
         return age_hours(row, now) < 168
     if status in {"robots_unavailable", "fetch_error"}:
         permanent = row.get("fetch_error") in {"HTTP 401", "HTTP 403", "HTTP 404", "HTTP 410", "HTTP 429", "too_large"}
@@ -808,6 +809,29 @@ class IncompleteRecovery(ValueError):
     """Publisher identity or readable notice text is missing."""
 
 
+def challenge_page(title, text):
+    # A full HTTP response can consist entirely of the site's wait screen.
+    heading = clean_text(title).lower().rstrip(" .…!")
+    start = clean_text(text)[:240].lower()
+    return (heading in {"one moment, please... loader", "one moment, please", "just a moment",
+                        "attention required! | cloudflare", "verify you are human", "access denied"}
+            or start.startswith(("one moment, please... please wait while your request is being verified",
+                                 "checking your browser before accessing", "verify you are human")))
+
+
+def quarantine_challenges(rows):
+    """Correct legacy wait screens without altering observations or past run totals."""
+    count = 0
+    for row in rows:
+        if (row.get("fetch_status") == "ok" and row.get("extraction_status") == "html"
+                and row.get("publication_status") == "not_publishable"
+                and row.get("review_status") == "pending_source_verification"
+                and challenge_page(row.get("title",""), row.get("content_excerpt",""))):
+            row.update(fetch_status="access_challenge", classification="not_reviewed", challenge_pending=True)
+            count += 1
+    return count
+
+
 def has_article_text(title, text):
     # The related-post carousel can contain long, plausible but unrelated deadlines.
     article = re.split(r"\b(?:articolo precedente|articolo successivo|potrebbe interessarti anche|"
@@ -874,6 +898,8 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     for seed in opportunity_seeds.get("pages", []):
         if seed.get("url"):
             candidates_by_url[seed["url"]] = {**candidates_by_url.get(seed["url"], {}), **seed}
+    if not recovery_only:
+        quarantine_challenges(data.get("pages", []))
     previous = {row["url"]: row for row in data.get("pages", [])}
     covered = {reg for item in previous.values() if item.get("fetch_status") == "ok"
                for reg in item.get("regions", [])}
@@ -1006,6 +1032,14 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
             try:
                 extracted, extraction_status = page_text(body, content_type, final_url)
                 prior = previous.get(candidate["url"], {})
+                if extraction_status == "html" and challenge_page(extracted["title"], extracted["text"]):
+                    incoming.append(dict(url=candidate["url"], source_domain=domain,
+                                         regions=candidate.get("regions", []), source_names=candidate.get("source_names", []),
+                                         extracted_at=extracted_at, last_seen_at=extracted_at,
+                                         fetch_status="access_challenge", challenge_pending=True,
+                                         classification="not_reviewed", review_status="pending_source_verification",
+                                         publication_status="not_publishable"))
+                    continue
                 if candidate.get("_recheck") or prior.get("fetch_error") == "unconfirmed_content":
                     if not readable_recovery(prior, extracted, final_url, extraction_status):
                         raise IncompleteRecovery
@@ -1127,7 +1161,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                          and x["url"] in candidates_by_url for x in incoming),
         "pages_checked": len(selected),
         "pages_read": sum(x["fetch_status"] == "ok" for x in incoming),
-        "access_limited": sum(x["fetch_status"] in {"blocked_by_robots", "robots_unavailable"} for x in incoming),
+        "access_limited": sum(x["fetch_status"] in {"blocked_by_robots", "robots_unavailable", "access_challenge"} for x in incoming),
         "additional_sources": len(extra),
         "successful_domains": len({x["source_domain"] for x in incoming if x["fetch_status"] == "ok"}),
         "directory_reads": sum(bool(x.get("monitor_only")) and x["fetch_status"] == "ok" for x in incoming),

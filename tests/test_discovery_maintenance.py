@@ -337,3 +337,23 @@ class OfficialRecoveryTests(unittest.TestCase):
         self.assertFalse(has_article_text("Virilvocale", "Virilvocale Link Utili Calendario " + other))
         self.assertFalse(has_article_text("X"*90,"X"*90 + " Next post " + other))
         self.assertTrue(has_article_text("Canto", "Canto " + other + " Articolo successivo"))
+
+    def test_wait_screen_is_never_an_official_read(self):
+        import extract_official_opportunity_pages as m
+        from rea_weekly_check import fetch_summary
+        title = "One moment, please... Loader"
+        body = "One moment, please... Please wait while your request is being verified..."
+        row = dict(self.old,fetch_status="ok",title=title,content_excerpt=body,extraction_status="html")
+        row.pop("fetch_error")
+        real = dict(row,url=self.url+"next",title="Bando",content_excerpt="The opera One Moment opens in June.")
+        self.assertEqual(m.quarantine_challenges([row,real]),1)
+        self.assertEqual(m.quarantine_challenges([row,real]),0)
+        self.assertEqual(row["fetch_status"],"access_challenge")
+        self.assertTrue(cooling(row,self.now))
+        self.assertEqual(real["fetch_status"],"ok")
+        self.assertEqual(fetch_summary({"pages":[row,real]})["pending_challenges"],1)
+        mixed = dict(row,fetch_error="HTTP 202")
+        self.assertEqual(fetch_summary({"pages":[mixed]})["unresolved_including_challenges"],1)
+        html = ("<title>"+title+"</title><main>"+body+"</main>").encode()
+        response = (True,"loaded",(html,200,"text/html",self.url,""))
+        self.assertIn("error",watch.inspect_response(self.url,response,{},self.now))
