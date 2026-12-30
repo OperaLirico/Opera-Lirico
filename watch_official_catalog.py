@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from discover_italian_vocal_web import ITALIAN_MONTHS
-from extract_official_opportunity_pages import age_hours, fetch_domain, page_text, classify_date_mentions, clean_text
+from extract_official_opportunity_pages import age_hours, challenge_page, fetch_domain, page_text, classify_date_mentions, clean_text
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -90,7 +90,8 @@ def inspect_response(url, fetched, previous, now):
     try:
         page, kind = page_text(body, content_type, final_url)
         text = clean_text(page.get("title","") + " " + page["text"])
-        if len(text) < 70 or re.search("just a moment|access denied|verify you are human", text[:180], re.I):
+        if (len(text) < 70 or challenge_page(page.get("title",""), page["text"])
+                or re.search("just a moment|access denied|verify you are human", text[:180], re.I)):
             return dict(result, error="empty or unreadable")
         facts = signals(text)
     except Exception as exc:

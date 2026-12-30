@@ -24671,17 +24671,86 @@
       "source_names": [
         "Conservatorio statale di musica di Fermo “Giovambattista Pergolesi”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
-      "fetch_status": "robots_unavailable",
-      "fetch_error": "TimeoutError: The read operation timed out",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
+      "fetch_status": "ok",
       "extractor_version": 6,
-      "classification": "not_reviewed",
+      "classification": "excluded_instrumental_only",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
       "first_seen_at": "2026-12-21T22:41:12+01:00",
-      "robots_status": "invalid_robots_response"
+      "final_url": "https://conservatorio.net/ammissioni-a-a-20192020/",
+      "last_modified": "",
+      "content_type": "text/html; charset=UTF-8",
+      "extraction_status": "html",
+      "monitor_only": false,
+      "title": "AMMISSIONI A.A. 2019/2020 – Conservatorio Statale di Musica \"G.B. Pergolesi\"",
+      "meta_description": "",
+      "content_excerpt": "Avvisi AMMISSIONI A.A. 2019/2020 E’ possibile inviare la domanda per l’esame di ammissione per i corsi PROPEDEUTICI CORSI ACCADEMICI DI I LIVELLO; CORSI ACCADEMICI DI II LIVELLO; entro il 7 giugno 2019 tutte le informazioni necessarie per presentare la domanda di ammissione al link di seguito https://conservatorio.net/studenti-ammissioni-iscrizioni-piani-studi/ Conservatorio Pergolesi Articolo precedente APERTURE-CHIUSURE CONSERVATORIO DAL 18 AL 27 APRILE 2019 19 Aprile 2019 Articolo successivo CONCERTO SOLISTI E ORCHESTRA - Domenica 28 aprile 2019 - ore 18 - Teatro dell'Aquila - Fermo (Entrata Libera) 22 Aprile 2019 Potrebbe interessarti anche AVVISO PUBBLICO – N. 2 COMPONENTI ESTERNI NUCLE",
+      "pdf_links": [
+        "https://conservatorio.net/wp-content/uploads/2024/11/Dichiarazione-accessibilita-Conservatorio.net_.pdf"
+      ],
+      "related_announcement_links": [],
+      "content_sha256": "ede58e9a32cd5c3dfb3e4659ef9b83c01b7191c7659c21afa280bbf4f59c94d7",
+      "has_voice_signal": false,
+      "has_singer_specific_signal": false,
+      "has_opportunity_signal": true,
+      "event_date_candidates": [
+        "2019-04-18",
+        "2019-04-19",
+        "2019-04-22",
+        "2019-04-27",
+        "2019-04-28",
+        "2019-06-07",
+        "2026-12-23"
+      ],
+      "application_deadline_candidates": [],
+      "classified_event_date_candidates": [
+        "2026-12-23"
+      ],
+      "date_mentions": [
+        {
+          "date": "2019-06-07",
+          "role": "unknown",
+          "evidence": "orsi PROPEDEUTICI CORSI ACCADEMICI DI I LIVELLO; CORSI ACCADEMICI DI II LIVELLO; entro il 7 giugno 2019 tutte le informazioni necessarie per presentare la domanda di ammissione al link di segui"
+        },
+        {
+          "date": "2019-04-18",
+          "role": "unknown",
+          "evidence": "ni-studi/ Conservatorio Pergolesi Articolo precedente APERTURE-CHIUSURE CONSERVATORIO DAL 18 AL 27 APRILE 2019 19 Aprile 2019 Articolo successivo CONCERTO SOLISTI E ORCHESTRA - Domenica 28 aprile 2019"
+        },
+        {
+          "date": "2019-04-27",
+          "role": "unknown",
+          "evidence": "ni-studi/ Conservatorio Pergolesi Articolo precedente APERTURE-CHIUSURE CONSERVATORIO DAL 18 AL 27 APRILE 2019 19 Aprile 2019 Articolo successivo CONCERTO SOLISTI E ORCHESTRA - Domenica 28 aprile 2019"
+        },
+        {
+          "date": "2019-04-19",
+          "role": "unknown",
+          "evidence": "io Pergolesi Articolo precedente APERTURE-CHIUSURE CONSERVATORIO DAL 18 AL 27 APRILE 2019 19 Aprile 2019 Articolo successivo CONCERTO SOLISTI E ORCHESTRA - Domenica 28 aprile 2019 - ore 18 - Tea"
+        },
+        {
+          "date": "2019-04-28",
+          "role": "unknown",
+          "evidence": "27 APRILE 2019 19 Aprile 2019 Articolo successivo CONCERTO SOLISTI E ORCHESTRA - Domenica 28 aprile 2019 - ore 18 - Teatro dell'Aquila - Fermo (Entrata Libera) 22 Aprile 2019 Potrebbe interessar"
+        },
+        {
+          "date": "2019-04-22",
+          "role": "unknown",
+          "evidence": "RCHESTRA - Domenica 28 aprile 2019 - ore 18 - Teatro dell'Aquila - Fermo (Entrata Libera) 22 Aprile 2019 Potrebbe interessarti anche AVVISO PUBBLICO – N. 2 COMPONENTI ESTERNI NUCLEO DI VALUTAZIO"
+        },
+        {
+          "date": "2026-12-23",
+          "role": "unknown",
+          "evidence": "trebbe interessarti anche AVVISO PUBBLICO – N. 2 COMPONENTI ESTERNI NUCLEO DI VALUTAZIONE 23 Dicembre 2026 AVVISO PUBBLICO INDIVIDUAZIONE N. 2 COMPONENTI ESTERNI – NUCLEO DI VALUTAZIONE CONSERVATO"
+        },
+        {
+          "date": "2026-12-23",
+          "role": "event_date",
+          "evidence": "FERMO MANIFESTAZIONE DI INTERESSE – CANDIDATURE NOMINA COMMISSARIO CONCORSO “ASSISTENTE” 23 Dicembre 2026 AVVISO PUBBLICO MANIFESTAZIONE INTERESSE COMMISSARI CONCORSO ASSISTENTE G.B. PERGOLESI-si"
+        }
+      ],
+      "event_date_status": "past_dates_only"
     },
     {
       "url": "https://conservatorio.net/ammissioni-a-a-20182019/",
@@ -24692,17 +24761,16 @@
       "source_names": [
         "Conservatorio statale di musica di Fermo “Giovambattista Pergolesi”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
-      "fetch_status": "robots_unavailable",
-      "fetch_error": "TimeoutError: The read operation timed out",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
+      "fetch_status": "fetch_error",
+      "fetch_error": "unconfirmed_content",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
-      "first_seen_at": "2026-12-21T13:57:41+01:00",
-      "robots_status": "invalid_robots_response"
+      "consecutive_failures": 3,
+      "first_seen_at": "2026-12-21T13:57:41+01:00"
     },
     {
       "url": "https://conservatorio.tn.it/musica-dinsieme-vocale-e-repertorio-corale-i-e-ii-prof-ssa-cecilia-vettorazzi-triennio/",
@@ -24713,17 +24781,17 @@
       "source_names": [
         "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
       "fetch_status": "robots_unavailable",
       "fetch_error": "HTTP 202",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "first_seen_at": "2026-12-19T14:06:03+01:00",
-      "robots_status": "invalid_robots_response"
+      "robots_status": "http_202"
     },
     {
       "url": "https://conservatorio.tn.it/il-premio-spoleto-gioielli-2026-aurora-bertoldi/",
@@ -24734,17 +24802,17 @@
       "source_names": [
         "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
       "fetch_status": "robots_unavailable",
       "fetch_error": "HTTP 202",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "first_seen_at": "2026-12-19T14:06:03+01:00",
-      "robots_status": "invalid_robots_response"
+      "robots_status": "http_202"
     },
     {
       "url": "https://conservatorio.tn.it/concertocompetition2026/",
@@ -24755,17 +24823,17 @@
       "source_names": [
         "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
       "fetch_status": "robots_unavailable",
       "fetch_error": "HTTP 202",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "first_seen_at": "2026-12-19T14:06:03+01:00",
-      "robots_status": "invalid_robots_response"
+      "robots_status": "http_202"
     },
     {
       "url": "https://www.conservatorio.bn.it/avviso-di-convocazione-prova-orale-bando-operatore/",
@@ -24776,15 +24844,15 @@
       "source_names": [
         "Conservatorio statale di musica di Benevento “Nicola Sala”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
       "fetch_status": "fetch_error",
       "fetch_error": "unconfirmed_content",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "first_seen_at": "2026-12-19T12:19:45+01:00",
       "pending_attachments": [
         "https://www.conservatorio.bn.it/wp-content/uploads/2025/03/AVVISO-DI-CONVOCAZIONE-PROVA-ORALE.pdf"
@@ -24799,15 +24867,15 @@
       "source_names": [
         "Conservatorio statale di musica di Benevento “Nicola Sala”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
       "fetch_status": "fetch_error",
       "fetch_error": "unconfirmed_content",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "first_seen_at": "2026-12-19T12:19:45+01:00",
       "pending_attachments": [
         "https://www.conservatorio.bn.it/wp-content/uploads/2025/05/Regolamento-PNA-XIX-ed-Pop_rock-sign.pdf"
@@ -24822,17 +24890,17 @@
       "source_names": [
         "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
       "fetch_status": "robots_unavailable",
       "fetch_error": "HTTP 202",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "first_seen_at": "2026-12-19T11:46:14+01:00",
-      "robots_status": "invalid_robots_response"
+      "robots_status": "http_202"
     },
     {
       "url": "https://conservatorio.tn.it/inizio-lezioni-fondamenti-di-tecnica-vocale-biennio-prof-la-rosa/",
@@ -24843,17 +24911,17 @@
       "source_names": [
         "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
       "fetch_status": "robots_unavailable",
       "fetch_error": "HTTP 202",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "first_seen_at": "2026-12-19T11:46:14+01:00",
-      "robots_status": "invalid_robots_response"
+      "robots_status": "http_202"
     },
     {
       "url": "https://conservatorio.tn.it/metodologia-generale-dellinsegnamento-vocale-prof-ssa-lara-corbacchini/",
@@ -24864,17 +24932,17 @@
       "source_names": [
         "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
       "fetch_status": "robots_unavailable",
       "fetch_error": "HTTP 202",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "first_seen_at": "2026-12-19T11:46:14+01:00",
-      "robots_status": "invalid_robots_response"
+      "robots_status": "http_202"
     },
     {
       "url": "https://quartettovicenza.org/pressarea/voci-olimpiche-duecentoventi-iscrizioni-da-tutto-il-mondo/voci-olimpiche_iscrizioni_rev001-2/",
@@ -24885,17 +24953,19 @@
       "source_names": [
         "Società del Quartetto di Vicenza"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
-      "fetch_status": "robots_unavailable",
-      "fetch_error": "HTTP 202",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
+      "fetch_status": "fetch_error",
+      "fetch_error": "unconfirmed_content",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "first_seen_at": "2026-12-18T19:08:31+01:00",
-      "robots_status": "invalid_robots_response"
+      "pending_attachments": [
+        "https://quartettovicenza.org/wp-content/uploads/2019/10/voci-olimpiche_iscrizioni_rev001.pdf"
+      ]
     },
     {
       "url": "https://quartettovicenza.org/pressarea/voci-olimpiche-duecentoventi-iscrizioni-da-tutto-il-mondo/voci-olimpiche_iscrizioni_rev001/",
@@ -24906,17 +24976,16 @@
       "source_names": [
         "Società del Quartetto di Vicenza"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
-      "fetch_status": "robots_unavailable",
-      "fetch_error": "HTTP 202",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
+      "fetch_status": "fetch_error",
+      "fetch_error": "unconfirmed_content",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
-      "first_seen_at": "2026-12-18T19:08:31+01:00",
-      "robots_status": "invalid_robots_response"
+      "consecutive_failures": 3,
+      "first_seen_at": "2026-12-18T19:08:31+01:00"
     },
     {
       "url": "https://quartettovicenza.org/concerti/incontri-al-v-piano-agosto/virilvocale/",
@@ -24927,17 +24996,16 @@
       "source_names": [
         "Società del Quartetto di Vicenza"
       ],
-      "extracted_at": "2026-12-29T16:45:22+01:00",
-      "last_seen_at": "2026-12-29T16:45:22+01:00",
-      "fetch_status": "robots_unavailable",
-      "fetch_error": "HTTP 202",
+      "extracted_at": "2026-12-30T08:45:29+01:00",
+      "last_seen_at": "2026-12-30T08:45:29+01:00",
+      "fetch_status": "fetch_error",
+      "fetch_error": "unconfirmed_content",
       "extractor_version": 6,
       "classification": "not_reviewed",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "consecutive_failures": 2,
-      "first_seen_at": "2026-12-18T19:08:31+01:00",
-      "robots_status": "invalid_robots_response"
+      "consecutive_failures": 3,
+      "first_seen_at": "2026-12-18T19:08:31+01:00"
     },
     {
       "url": "https://www.conservatoriomatera.it/wp-content/uploads/2026/09/Integrazioni.pdf",
@@ -316021,7 +316089,7 @@
       "extracted_at": "2026-12-20T18:46:14+01:00",
       "last_seen_at": "2026-12-20T18:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -316032,7 +316100,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "590ab014b28e9b8d981d45b5724a5df50015678a26f22fd451172965e7e590a1",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -316043,7 +316111,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T18:38:11+01:00"
+      "first_seen_at": "2026-12-19T18:38:11+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.accademiabizantina.it/accademia-bizantina-innsbrucker-festwochen-2025/",
@@ -316251,7 +316320,7 @@
       "extracted_at": "2026-12-20T18:46:14+01:00",
       "last_seen_at": "2026-12-20T18:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extraction_status": "html",
       "title": "One moment, please... Loader",
@@ -316259,7 +316328,7 @@
       "content_excerpt": "One moment, please... Please wait while your request is being verified...",
       "pdf_links": [],
       "content_sha256": "4f2b0fee316c81e9199920bedfa7714b1815249a463710d6274902855b8f173b",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -316273,7 +316342,8 @@
       "first_seen_at": "2026-12-03T23:59:15+01:00",
       "related_announcement_links": [],
       "extractor_version": 6,
-      "monitor_only": false
+      "monitor_only": false,
+      "challenge_pending": true
     },
     {
       "url": "https://angelomariani.org/sabato-1-febbraio-ore-18-50-su-rai-5-trasmissione-del-concerto-del-concorso-tebaldi-di-san-marino/",
@@ -316288,7 +316358,7 @@
       "extracted_at": "2026-12-20T18:46:14+01:00",
       "last_seen_at": "2026-12-20T18:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -316299,7 +316369,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "68c837f6814b2e64c1923c1873f481831e555ea790430153a57fa11dc4d2d9a8",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -316310,7 +316380,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T12:18:03+01:00"
+      "first_seen_at": "2026-12-18T12:18:03+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://angelomariani.org/masterclass2025/",
@@ -316325,7 +316396,7 @@
       "extracted_at": "2026-12-20T18:46:14+01:00",
       "last_seen_at": "2026-12-20T18:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -316336,7 +316407,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "fcf8c659b9fec8f148c488a2d876d6dfd144becd10ceee78d69a215a440fcf72",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -316347,7 +316418,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T01:34:11+01:00"
+      "first_seen_at": "2026-12-18T01:34:11+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://angelomariani.org/masterclass-di-musica/",
@@ -316362,7 +316434,7 @@
       "extracted_at": "2026-12-20T18:46:14+01:00",
       "last_seen_at": "2026-12-20T18:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -316373,7 +316445,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "69e91144595695d605331669b5f867865c50d7d533a094b5322b55a7865deafd",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -316384,7 +316456,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-17T19:26:59+01:00"
+      "first_seen_at": "2026-12-17T19:26:59+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.conservatoriovenezia.eu/blog/eventi/masterclass/masterclass-di-musica-da-camera-del-mivan-rabaglia/",
@@ -316450,7 +316523,7 @@
       "extracted_at": "2026-12-20T18:46:14+01:00",
       "last_seen_at": "2026-12-20T18:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -316461,7 +316534,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "ccd53efcade4759bbeb3e67e4f83462622b56e5251f20e632cb941725dc17026",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -316472,7 +316545,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-17T12:59:38+01:00"
+      "first_seen_at": "2026-12-17T12:59:38+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.umbriaensemble.it/ecuador-quito-masterclasses-concerts/",
@@ -316577,7 +316651,7 @@
       "extracted_at": "2026-12-20T18:46:14+01:00",
       "last_seen_at": "2026-12-20T18:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -316588,7 +316662,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "c11a20a3130ca3c3a37cb6b089e710328067f7bb4a613d36178d5beb8a1a0de7",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -316599,7 +316673,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-17T12:53:17+01:00"
+      "first_seen_at": "2026-12-17T12:53:17+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.umbriaensemble.it/umbriaensemble-belcanto-strumentale-fellinifriends/",
@@ -316659,7 +316734,7 @@
       "extracted_at": "2026-12-20T18:46:14+01:00",
       "last_seen_at": "2026-12-20T18:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -316670,7 +316745,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "68527842ab2e65688c272be9aae4b6a9e007649e9aa8cebf781d703fd4da6902",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -316681,7 +316756,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-17T12:40:29+01:00"
+      "first_seen_at": "2026-12-17T12:40:29+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://angelomariani.org/concerti-degli-allievi-della-masterclass-di-stefan-milenkovich/",
@@ -316696,7 +316772,7 @@
       "extracted_at": "2026-12-20T18:46:14+01:00",
       "last_seen_at": "2026-12-20T18:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -316707,7 +316783,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "3928b255879296bce69981bee2e96a641e22efb8dac2c37a0308a09298918e83",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -316718,7 +316794,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-16T22:42:57+01:00"
+      "first_seen_at": "2026-12-16T22:42:57+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.accademiabizantina.it/en/invocazioni-mariane-wins-the-2025-icma-baroque-vocal-award/",
@@ -316770,7 +316847,7 @@
       "extracted_at": "2026-12-20T18:46:14+01:00",
       "last_seen_at": "2026-12-20T18:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -316781,7 +316858,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "54d367ca473e62c9669aa0e1e9b378948e41e8e6428ec4761e9a8178ce958312",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -316792,7 +316869,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-15T22:34:45+01:00"
+      "first_seen_at": "2026-12-15T22:34:45+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://angelomariani.org/a-giovani-in-musica-proseguono-i-concerti-del-master-di-canto-e-la-volta-dei-soprani-monica-marziota-e-valentina-piovano/",
@@ -316807,7 +316885,7 @@
       "extracted_at": "2026-12-20T18:46:14+01:00",
       "last_seen_at": "2026-12-20T18:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -316818,7 +316896,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "3abbfa34417ca262ddb8a1a69e40278e31964c57187b7b407e4d92e6e4ed7e8a",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -316829,7 +316907,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-15T22:34:45+01:00"
+      "first_seen_at": "2026-12-15T22:34:45+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://angelomariani.org/le-voci-del-master-di-canto-insieme-alle-note-dellensemble-20-21-nel-concerto-finale-di-giovani-in-musica/",
@@ -316844,7 +316923,7 @@
       "extracted_at": "2026-12-20T18:46:14+01:00",
       "last_seen_at": "2026-12-20T18:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -316855,7 +316934,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "c1d602ac3333cd691fa526ed24e09836607f9e45cb58250eafa5877ba69ecfac",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -316866,7 +316945,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-15T22:34:45+01:00"
+      "first_seen_at": "2026-12-15T22:34:45+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://angelomariani.org/masterclass-di-canto-10-12-settembre/",
@@ -316881,7 +316961,7 @@
       "extracted_at": "2026-12-20T18:46:14+01:00",
       "last_seen_at": "2026-12-20T18:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -316892,7 +316972,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "9c0cbe3d43556319ea239b0a109fc47a385c9407c48aabf5934c498cc47d95b7",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -316903,7 +316983,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-15T21:57:31+01:00"
+      "first_seen_at": "2026-12-15T21:57:31+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.accademiabizantina.it/invocazioni-mariane-vince-licma-baroque-vocal-award/",
@@ -319254,7 +319335,7 @@
       "extracted_at": "2026-12-20T18:46:14+01:00",
       "last_seen_at": "2026-12-20T18:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -319265,7 +319346,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "6fda6a8354a28d2e9a013d5f7d7c2c47589d32198f98a84e01a3f67720120a75",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -319276,7 +319357,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-20T18:46:14+01:00"
+      "first_seen_at": "2026-12-20T18:46:14+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://conservatorio.net/ammissione-corsi-accademici-i-e-ii-livello-a-a-2025-2026/",
@@ -319291,7 +319373,7 @@
       "extracted_at": "2026-12-20T18:46:14+01:00",
       "last_seen_at": "2026-12-20T18:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -319302,7 +319384,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "746163ef6dac5be7fa9ae75018fe16c729a4297e1c63ed79728959ee5a2af874",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -319313,7 +319395,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-20T18:46:14+01:00"
+      "first_seen_at": "2026-12-20T18:46:14+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://conservatorio.tn.it/concorso-citta-di-palmanova/",
@@ -319742,7 +319825,7 @@
       "extracted_at": "2026-12-20T18:46:14+01:00",
       "last_seen_at": "2026-12-20T18:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -319753,7 +319836,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "f83dc93ed32561d3432e41eaac5ba995eae4e2c4b44939bdc2c6f8e7be721b42",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -319764,7 +319847,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-20T18:46:14+01:00"
+      "first_seen_at": "2026-12-20T18:46:14+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://consno.it/eventi/",
@@ -319890,7 +319974,7 @@
       "extracted_at": "2026-12-20T18:46:14+01:00",
       "last_seen_at": "2026-12-20T18:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -319901,7 +319985,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "60db65947deee95f0538044e570da6b758f1c64f2d1f1571ad4a68a4ea1327be",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -319912,7 +319996,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-20T18:46:14+01:00"
+      "first_seen_at": "2026-12-20T18:46:14+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.agisweb.it/proroga-termine-bando-di-concorso-giovani-compositori-in-scena/",
@@ -319935,7 +320020,7 @@
       "extracted_at": "2026-12-20T18:46:14+01:00",
       "last_seen_at": "2026-12-20T18:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -319946,7 +320031,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "6de3b348b42223d0aad3545b9746a85610bff34fd20b5291c4430cc06bde1cae",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -319957,7 +320042,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-20T18:46:14+01:00"
+      "first_seen_at": "2026-12-20T18:46:14+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.boccherini.it/marianna-giulio-e-nicola-farnesi-premiati-a-orvieto-al-concorso-spazio-musica/",
@@ -320272,7 +320358,7 @@
       "extracted_at": "2026-12-20T18:46:14+01:00",
       "last_seen_at": "2026-12-20T18:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -320283,7 +320369,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "500b65e706d146aee007c0a5dfd719471f0512f45e4a8377e61d8d8b40e92999",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -320294,7 +320380,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-20T18:46:14+01:00"
+      "first_seen_at": "2026-12-20T18:46:14+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.conservatoriomatera.it/audizionei-pnrr-impact-opera-falstaff/",
@@ -344701,7 +344788,7 @@
       "extracted_at": "2026-12-19T12:19:45+01:00",
       "last_seen_at": "2026-12-19T12:19:45+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -344712,7 +344799,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "afdb52c8764aa9a37df0393d9be8c2948eebf85be37def6d8a34a44537ed4fff",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -344723,7 +344810,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T12:19:45+01:00"
+      "first_seen_at": "2026-12-19T12:19:45+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.teatromassimobellini.it/il-grande-jazz-con-la-cantante-anne-ducros-e-la-hjo-jazz-orchestra/",
@@ -346433,7 +346521,7 @@
       "extracted_at": "2026-12-19T12:19:45+01:00",
       "last_seen_at": "2026-12-19T12:19:45+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -346444,7 +346532,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "0dcd434086c266ed35a7ccdde7af68685c23a51f9c3ba8850fd4e9877ee5ad0b",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -346455,7 +346543,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T12:19:45+01:00"
+      "first_seen_at": "2026-12-19T12:19:45+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.sanpietroamajella.it/borsa-di-studio-terenzio-gargiulo/",
@@ -346470,7 +346559,7 @@
       "extracted_at": "2026-12-19T12:19:45+01:00",
       "last_seen_at": "2026-12-19T12:19:45+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -346481,7 +346570,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "1364bc75cb56cc047977394326a755dbd39ef19c99e90eed3872b0408b62b9d5",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -346492,7 +346581,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T12:19:45+01:00"
+      "first_seen_at": "2026-12-19T12:19:45+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://conspv.it/corso-di-dottorato-di-ricerca-afam-in-forma-associata-in-prassi-e-repertori-della-musica-italiana/",
@@ -347686,7 +347776,7 @@
       "extracted_at": "2026-12-19T12:19:45+01:00",
       "last_seen_at": "2026-12-19T12:19:45+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -347697,7 +347787,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "2d8ef31453d563b0fab090ce05f676ba1fbe9484e0becb849956277e14bc96d7",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -347708,7 +347798,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T12:19:45+01:00"
+      "first_seen_at": "2026-12-19T12:19:45+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.sanpietroamajella.it/borsa-di-studio-fondazione-emiddio-mele/",
@@ -347723,7 +347814,7 @@
       "extracted_at": "2026-12-19T12:19:45+01:00",
       "last_seen_at": "2026-12-19T12:19:45+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -347734,7 +347825,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "a0b9a4e30faefce5c64c31a0affc37d21fe29c87824348fd8f10707145b25980",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -347745,7 +347836,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T12:19:45+01:00"
+      "first_seen_at": "2026-12-19T12:19:45+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.sanpietroamajella.it/borsa-di-studio-giuseppe-de-matola/",
@@ -347760,7 +347852,7 @@
       "extracted_at": "2026-12-19T12:19:45+01:00",
       "last_seen_at": "2026-12-19T12:19:45+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -347771,7 +347863,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "59793293f19581f36f2b588299bccc55cd1148ee6bc7faf40c041a17e6e0dba1",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -347782,7 +347874,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T12:19:45+01:00"
+      "first_seen_at": "2026-12-19T12:19:45+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.vecchitonelli.it/bandi/page/2/",
@@ -347896,7 +347989,7 @@
       "extracted_at": "2026-12-19T12:19:45+01:00",
       "last_seen_at": "2026-12-19T12:19:45+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -347907,7 +348000,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "a2dd053bbfd39bd060887081b4ca53c71f29d008f11e87c277e35b0fa11745c9",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -347918,7 +348011,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T12:19:45+01:00"
+      "first_seen_at": "2026-12-19T12:19:45+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://tls-belli.it/fermento-allo-sperimentale-tra-audizioni-per-i-cantanti-e-sconti-per-i-turisti/",
@@ -347933,7 +348027,7 @@
       "extracted_at": "2026-12-19T12:19:45+01:00",
       "last_seen_at": "2026-12-19T12:19:45+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -347944,7 +348038,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "a9cebdab1cebc830cdb3c129ffb4ff5d244489891fa3c4a67585bbded238a64a",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -347955,7 +348049,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T12:19:45+01:00"
+      "first_seen_at": "2026-12-19T12:19:45+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://tls-belli.it/quasi-40-pianisti-a-spoleto-per-le-audizioni-del-teatro-lirico-sperimentale/",
@@ -347970,7 +348065,7 @@
       "extracted_at": "2026-12-19T12:19:45+01:00",
       "last_seen_at": "2026-12-19T12:19:45+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -347981,7 +348076,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "ca32eb37995b1f729fd62ea5c67f7afa73403792b000cbcce0185f73f1b9e830",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -347992,7 +348087,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T12:19:45+01:00"
+      "first_seen_at": "2026-12-19T12:19:45+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.scuolamusicafiesole.it/en/vocals-and-choirs-for-ages-18-and-up/",
@@ -349076,7 +349172,7 @@
       "extracted_at": "2026-12-19T12:19:45+01:00",
       "last_seen_at": "2026-12-19T12:19:45+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -349087,7 +349183,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "7c1389892e58cc8b3d2bee216acc9eed1a633ed530ad18d9f9ca3031aef43db6",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -349098,7 +349194,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T12:19:45+01:00"
+      "first_seen_at": "2026-12-19T12:19:45+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.agisweb.it/agis-consegna-a-mario-martone-il-premio-italo-gemini-2025/",
@@ -349113,7 +349210,7 @@
       "extracted_at": "2026-12-19T12:19:45+01:00",
       "last_seen_at": "2026-12-19T12:19:45+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -349124,7 +349221,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "79df421732a4dc13ac0d916970fdd80a6e20cfa980ea523732352fb4b2ccd80b",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -349135,7 +349232,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T12:19:45+01:00"
+      "first_seen_at": "2026-12-19T12:19:45+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.agisweb.it/bando-europa-creativa-progetti-di-cooperazione-europea-19-02-25/",
@@ -349150,7 +349248,7 @@
       "extracted_at": "2026-12-19T12:19:45+01:00",
       "last_seen_at": "2026-12-19T12:19:45+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -349161,7 +349259,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "b652e7e62d5be00b13977204ce67479d524c56388e7c49cbc8ee2a1bc14d88f9",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -349172,7 +349270,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T12:19:45+01:00"
+      "first_seen_at": "2026-12-19T12:19:45+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.constp.it/tipologia-articolo/ammissioni/page/42/",
@@ -351648,7 +351747,7 @@
       "extracted_at": "2026-12-19T11:46:14+01:00",
       "last_seen_at": "2026-12-19T11:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -351659,7 +351758,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "6d399e4a441cf11368a2400878a14c213c4514562855c02c6e92819de8c849ae",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -351670,7 +351769,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T11:46:14+01:00"
+      "first_seen_at": "2026-12-19T11:46:14+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://consbo.it/masterclass-mazza/",
@@ -351685,7 +351785,7 @@
       "extracted_at": "2026-12-19T11:46:14+01:00",
       "last_seen_at": "2026-12-19T11:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -351696,7 +351796,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "c1e95138a99e952ab4c7f1ae1efabd21601d248b0dc6e6e07f57f7572f27f47a",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -351707,7 +351807,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T11:46:14+01:00"
+      "first_seen_at": "2026-12-19T11:46:14+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://consbo.it/masterclass-alessi/",
@@ -351722,7 +351823,7 @@
       "extracted_at": "2026-12-19T11:46:14+01:00",
       "last_seen_at": "2026-12-19T11:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -351733,7 +351834,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "d5c2d57b8dead64a0e8c6376fb09f0b31e865a4d7c5411a9d1f7942875c204cd",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -351744,7 +351845,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T11:46:14+01:00"
+      "first_seen_at": "2026-12-19T11:46:14+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.consbs.it/calendario-nominativo-ammissioni/",
@@ -352579,7 +352681,7 @@
       "extracted_at": "2026-12-19T11:46:14+01:00",
       "last_seen_at": "2026-12-19T11:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -352590,7 +352692,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "304f9ab226ff23dd2b66b202cba65e90c4e5afd25ce71d43ecfe424447f7fe1a",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -352601,7 +352703,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T11:46:14+01:00"
+      "first_seen_at": "2026-12-19T11:46:14+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://consbo.it/riapertura-del-bando-di-ammissione-per-a-a-2026-2027-aggiornamento-musica-da-camera/",
@@ -352616,7 +352719,7 @@
       "extracted_at": "2026-12-19T11:46:14+01:00",
       "last_seen_at": "2026-12-19T11:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -352627,7 +352730,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "55e8ca6c9a2275ff392295d395f00e5a09b5ddbd33d14364c0be34f2797af014",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -352638,7 +352741,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T11:46:14+01:00"
+      "first_seen_at": "2026-12-19T11:46:14+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://consbo.it/riapertura-del-bando-di-ammissione-per-a-a-2026-2027/",
@@ -352653,7 +352757,7 @@
       "extracted_at": "2026-12-19T11:46:14+01:00",
       "last_seen_at": "2026-12-19T11:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -352664,7 +352768,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "a03c58676c1b2abeb840d893caa072b5281408c8e8850f56d5d7d0a7b0cad7bf",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -352675,7 +352779,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T11:46:14+01:00"
+      "first_seen_at": "2026-12-19T11:46:14+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://conservatoriocagliari.it/comunicazione/aggiornamento-ammissioni-trienni-a-a-2019-20-al-14-novembre-2019",
@@ -354029,7 +354134,7 @@
       "extracted_at": "2026-12-19T11:46:14+01:00",
       "last_seen_at": "2026-12-19T11:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -354040,7 +354145,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "342864573b2d7ab74f6349a9627ee8cf105e71cd2a3f20b32bc331d683e23d2b",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -354051,7 +354156,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T11:46:14+01:00"
+      "first_seen_at": "2026-12-19T11:46:14+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.conservatorionicolini.com/event-details/masterclass-il-cantante-consapevole-susanna-guerrini",
@@ -354745,7 +354851,7 @@
       "extracted_at": "2026-12-19T11:46:14+01:00",
       "last_seen_at": "2026-12-19T11:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -354756,7 +354862,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "51d3e88cd2d89ce11c8f87d054ad73bc29900f4b38798d2e726be6d493682dcd",
-      "classification": "directory_only",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -354767,7 +354873,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T11:46:14+01:00"
+      "first_seen_at": "2026-12-19T11:46:14+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://conservatoriorovigo.it/riapertura-delle-domande-di-ammissione-sessione-autunnale-a-a-2026-2027/",
@@ -354782,7 +354889,7 @@
       "extracted_at": "2026-12-19T11:46:14+01:00",
       "last_seen_at": "2026-12-19T11:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -354793,7 +354900,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "87a390912b8c8e986bbb57b250b9c8ad0649d30ebaab10f1a378c24edc66f678",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -354804,7 +354911,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T11:46:14+01:00"
+      "first_seen_at": "2026-12-19T11:46:14+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.conservatoriolecce.it/avviso-selezione-esperti-progetto-proben-3/",
@@ -355046,7 +355154,7 @@
       "extracted_at": "2026-12-19T11:46:14+01:00",
       "last_seen_at": "2026-12-19T11:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -355057,7 +355165,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "25a89c0d267183f9dd33f2475eb0fe1294955015bad35f3d9309dd646d034572",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -355068,7 +355176,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T11:46:14+01:00"
+      "first_seen_at": "2026-12-19T11:46:14+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://conservatorio.net/ammissioni-a-a-2026-2027-sessione-autunnale/",
@@ -355083,7 +355192,7 @@
       "extracted_at": "2026-12-19T11:46:14+01:00",
       "last_seen_at": "2026-12-19T11:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -355094,7 +355203,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "ae313becbca4f4028e7098eef7778c4049b057b381d089ad35ac817f47e4ee3d",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -355105,7 +355214,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T11:46:14+01:00"
+      "first_seen_at": "2026-12-19T11:46:14+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://conservatorio.net/ammissioni-a-a-26-27-sessione-autunnale-corsi-accademici/",
@@ -355120,7 +355230,7 @@
       "extracted_at": "2026-12-19T11:46:14+01:00",
       "last_seen_at": "2026-12-19T11:46:14+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -355131,7 +355241,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "9c61bd90200a107107f8ba010805884917b8d370df797d37ad921244847679a2",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -355142,7 +355252,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-19T11:46:14+01:00"
+      "first_seen_at": "2026-12-19T11:46:14+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.conservatoriope.it/graduatorie-definitive-ammissioni-di-settembre-a-a-2026-2027/",
@@ -373234,7 +373345,7 @@
       "extracted_at": "2026-12-18T19:08:31+01:00",
       "last_seen_at": "2026-12-18T19:08:31+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -373245,7 +373356,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "44f7f462a8235e861134ae4ee76642feaad5bf3555f59ab18f0616cf072e9532",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -373256,7 +373367,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T19:08:31+01:00"
+      "first_seen_at": "2026-12-18T19:08:31+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.verdiravenna.it/iscriversi/tasse-ed-esoneri-ammissioni/",
@@ -374943,7 +375055,7 @@
       "extracted_at": "2026-12-18T19:08:31+01:00",
       "last_seen_at": "2026-12-18T19:08:31+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -374954,7 +375066,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "758a8869dc40af63773c774ea51e05ccace325d3484789154a1b28ee351f55a7",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -374965,7 +375077,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T19:08:31+01:00"
+      "first_seen_at": "2026-12-18T19:08:31+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.sanpietroamajella.it/bando-di-selezione-pubblica-per-titoli-e-colloquio-per-la-stipula-di-n-4-contratti-di-collaborazione-scientifica-per-esperti-esterni-per-lo-svolgimento-di-attivita-da-eseguirsi-nell/",
@@ -374980,7 +375093,7 @@
       "extracted_at": "2026-12-18T19:08:31+01:00",
       "last_seen_at": "2026-12-18T19:08:31+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -374991,7 +375104,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "7254a75ced5b821213ecfa18464c42c8bc81ed3d72316070344c43a1c1a0404a",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -375002,7 +375115,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T19:08:31+01:00"
+      "first_seen_at": "2026-12-18T19:08:31+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.sanpietroamajella.it/bando-selezione-docenti-esterni-a-a-20182019/",
@@ -375017,7 +375131,7 @@
       "extracted_at": "2026-12-18T19:08:31+01:00",
       "last_seen_at": "2026-12-18T19:08:31+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -375028,7 +375142,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "2e3f263e0bb934bf13d23db9738b2f7ee1e3cb0ee84e3dc7b179d64562a5c169",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -375039,7 +375153,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T19:08:31+01:00"
+      "first_seen_at": "2026-12-18T19:08:31+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.consfi.it/francois-bayle-masterclass/",
@@ -375916,7 +376031,7 @@
       "extracted_at": "2026-12-18T19:08:31+01:00",
       "last_seen_at": "2026-12-18T19:08:31+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -375927,7 +376042,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "b82c858af260784abc324e5154ea2fc9a9da743692b5e5c49067803ba8820403",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -375938,7 +376053,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T19:08:31+01:00"
+      "first_seen_at": "2026-12-18T19:08:31+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.sanpietroamajella.it/bando-borsa-di-studio-terenzio-gargiulo/",
@@ -375953,7 +376069,7 @@
       "extracted_at": "2026-12-18T19:08:31+01:00",
       "last_seen_at": "2026-12-18T19:08:31+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -375964,7 +376080,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "fc7ce0545fc7a98cfef953036884cef2f534d55fc67965b31cc0b98359d88774",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -375975,7 +376091,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T19:08:31+01:00"
+      "first_seen_at": "2026-12-18T19:08:31+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.sanpietroamajella.it/bando-di-concorso-per-titoli-ed-esami-per-lammissione-ai-corsi-di-dottorato-di-ricerca/",
@@ -375990,7 +376107,7 @@
       "extracted_at": "2026-12-18T19:08:31+01:00",
       "last_seen_at": "2026-12-18T19:08:31+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -376001,7 +376118,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "7ee76d13749cbffa27fbd7109dcc25e853b9e8f7abc3c146e0b3ceae951afcd8",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -376012,7 +376129,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T19:08:31+01:00"
+      "first_seen_at": "2026-12-18T19:08:31+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.verdiravenna.it/iscriversi/calendario-ammissioni/",
@@ -376892,7 +377010,7 @@
       "extracted_at": "2026-12-18T19:08:31+01:00",
       "last_seen_at": "2026-12-18T19:08:31+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -376903,7 +377021,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "33031434a2fc8df080c67e93c96a920780b22372c8099bafd22bc37aab3b0edb",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -376914,7 +377032,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T19:08:31+01:00"
+      "first_seen_at": "2026-12-18T19:08:31+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.conservatorionicolini.com/en/event-details/masterclass-di-basso-elettrico-e-contrabbasso-dario-deidda",
@@ -377071,7 +377190,7 @@
       "extracted_at": "2026-12-18T19:08:31+01:00",
       "last_seen_at": "2026-12-18T19:08:31+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -377082,7 +377201,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "e3533901d8e1d4e486b185d2c708deec65911668983bf00c100ec29f901edb60",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -377093,7 +377212,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T19:08:31+01:00"
+      "first_seen_at": "2026-12-18T19:08:31+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://conservatorio.net/60-cfa-decreto-direttore-n-8-ammissione-candidati/",
@@ -377108,7 +377228,7 @@
       "extracted_at": "2026-12-18T19:08:31+01:00",
       "last_seen_at": "2026-12-18T19:08:31+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -377119,7 +377239,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "15f17af7b5766d281158ec573f8fde433f0e3f42d7c8cbed81055988f3b789f0",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -377130,7 +377250,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T19:08:31+01:00"
+      "first_seen_at": "2026-12-18T19:08:31+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://conservatoriocagliari.it/albo-pretorio/archivio-documentale/concorsi-o-selezioni.html",
@@ -377473,7 +377594,7 @@
       "extracted_at": "2026-12-18T19:08:31+01:00",
       "last_seen_at": "2026-12-18T19:08:31+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -377484,7 +377605,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "9285d93b5fd98100300f6db5296dbdb38902c5b4acb8d82c67ff2cbdea608557",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -377495,7 +377616,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T19:08:31+01:00"
+      "first_seen_at": "2026-12-18T19:08:31+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://conservatoriosantacecilia.it/ammissioni-ai-bienni-di-didattica-della-musica-e-dello-strumento-per-la-a-2026-2027/",
@@ -377669,7 +377791,7 @@
       "extracted_at": "2026-12-18T19:08:31+01:00",
       "last_seen_at": "2026-12-18T19:08:31+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -377680,7 +377802,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "ee978f9b1b318eb30085837c6d890fd875b33294e5e2940575fb49d8a68c3720",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -377691,7 +377813,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T19:08:31+01:00"
+      "first_seen_at": "2026-12-18T19:08:31+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.boccherini.it/didattica/offerta-formativa/masterclass-2026/",
@@ -378092,7 +378215,7 @@
       "extracted_at": "2026-12-18T19:08:31+01:00",
       "last_seen_at": "2026-12-18T19:08:31+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -378103,7 +378226,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "4ef3b01d43ff3184217bb5330111828c0c46ee3540afed818a3f7f96a8773f88",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -378114,7 +378237,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-18T19:08:31+01:00"
+      "first_seen_at": "2026-12-18T19:08:31+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.conservatoriolecce.it/argomento/ammissioni/",
@@ -414748,7 +414872,7 @@
       "extracted_at": "2026-12-17T12:40:29+01:00",
       "last_seen_at": "2026-12-17T12:40:29+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -414759,7 +414883,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "7337d1b4f1eb63b71643669cc59e112a4e0a85d0d86e258d772b28ac3c6ef264",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -414770,7 +414894,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-17T12:40:29+01:00"
+      "first_seen_at": "2026-12-17T12:40:29+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.sanpietroamajella.it/ammissioni-a-a-1920-errata-corrige-programmi-esami-di-ammissione-i-liv/",
@@ -414785,7 +414910,7 @@
       "extracted_at": "2026-12-17T12:40:29+01:00",
       "last_seen_at": "2026-12-17T12:40:29+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -414796,7 +414921,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "03e29b3dc6f3bd09b777c2f0e886faf29d87766a143bba5278bd4f49ae478ec9",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -414807,7 +414932,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-17T12:40:29+01:00"
+      "first_seen_at": "2026-12-17T12:40:29+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.sanpietroamajella.it/ammissioni-a-a-20182019/",
@@ -414822,7 +414948,7 @@
       "extracted_at": "2026-12-17T12:40:29+01:00",
       "last_seen_at": "2026-12-17T12:40:29+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -414833,7 +414959,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "b274915da44ed3ade596f900c205bf348370041b56247c741ddeb412b623f2a0",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -414844,7 +414970,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-17T12:40:29+01:00"
+      "first_seen_at": "2026-12-17T12:40:29+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.consbs.it/riapertura-esami-di-ammissione-sede-di-brescia/",
@@ -417409,7 +417536,7 @@
       "extracted_at": "2026-12-17T12:40:29+01:00",
       "last_seen_at": "2026-12-17T12:40:29+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -417420,7 +417547,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "4d54d3cbf4ab7c71ec1e0834b933981bc33a1405945ff72ee8e2bb8e87eb2923",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -417431,7 +417558,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-17T12:40:29+01:00"
+      "first_seen_at": "2026-12-17T12:40:29+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.agisweb.it/mr-nelson-did-you-kill-people-vince-la-38a-edizione-del-premio-leoncino-doro/",
@@ -417446,7 +417574,7 @@
       "extracted_at": "2026-12-17T12:40:29+01:00",
       "last_seen_at": "2026-12-17T12:40:29+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -417457,7 +417585,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "973bce6dadb528b01a36e9294b67888ffcc7bce9438495efcc9a42d517efea44",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -417468,7 +417596,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-17T12:40:29+01:00"
+      "first_seen_at": "2026-12-17T12:40:29+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.agisweb.it/webinar-agis-bando-per-chi-crea-2026-promosso-da-siae/",
@@ -417483,7 +417612,7 @@
       "extracted_at": "2026-12-17T12:40:29+01:00",
       "last_seen_at": "2026-12-17T12:40:29+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -417494,7 +417623,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "1d4ed00770c03360c13a177a8e7d96aa5d19d051dfc816fd14a7f0a12cd0cb0f",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -417505,7 +417634,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-17T12:40:29+01:00"
+      "first_seen_at": "2026-12-17T12:40:29+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.consaosta.it/domanda-di-ammissione-alla-prova-finale-nuove-disposizioni/",
@@ -418330,7 +418460,7 @@
       "extracted_at": "2026-12-17T12:40:29+01:00",
       "last_seen_at": "2026-12-17T12:40:29+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -418341,7 +418471,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "9594a0957fcc07908d94d0db69054fbf8dffc83a6c9e0ef8e2945d3c2a82d423",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -418352,7 +418482,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-17T12:40:29+01:00"
+      "first_seen_at": "2026-12-17T12:40:29+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.consaosta.it/bando-per-il-reclutamento-contratto-collaborazione-a-a-2026-27-canto-codi-23-graduatoria-definitiva/",
@@ -418556,7 +418687,7 @@
       "extracted_at": "2026-12-17T12:40:29+01:00",
       "last_seen_at": "2026-12-17T12:40:29+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html; charset=utf-8",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -418567,7 +418698,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "a7296934b18a478b563eb5023d626a560f072b1939cf071dccbfff83a0f516d3",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -418578,7 +418709,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-17T12:40:29+01:00"
+      "first_seen_at": "2026-12-17T12:40:29+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://conservatoriocagliari.it/comunicazione/al-via-l-8-dicembre-il-tour-di-natale-col-coro-di-voci-bianche-e-giovani-cantori",
@@ -418760,7 +418892,7 @@
       "extracted_at": "2026-12-17T12:40:29+01:00",
       "last_seen_at": "2026-12-17T12:40:29+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -418771,7 +418903,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "b04c9e807752def0bf7f81bfd205dc60f56efca757bbc8e21556c01fea4e8224",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -418782,7 +418914,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-17T12:40:29+01:00"
+      "first_seen_at": "2026-12-17T12:40:29+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://conservatoriosantacecilia.it/wp-content/uploads/2025/04/canto-triennio-ammissione.pdf",
@@ -441725,7 +441858,7 @@
       "extracted_at": "2026-12-15T22:05:39+01:00",
       "last_seen_at": "2026-12-15T22:05:39+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -441736,7 +441869,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "219d67c2ed5979452250f495c25a328b74b61650e40c2902b9f2f51ccd2968dd",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -441747,7 +441880,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-15T22:05:39+01:00"
+      "first_seen_at": "2026-12-15T22:05:39+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.consbs.it/elenco-candidati-allesame-di-ammissione-corsi-accademici-di-canto-e-musica-vocale-da-camera/",
@@ -442222,7 +442356,7 @@
       "extracted_at": "2026-12-15T22:05:39+01:00",
       "last_seen_at": "2026-12-15T22:05:39+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -442233,7 +442367,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "f8cd966db50a462452316bdd3640a2a2574e5da4efc855bc92e16c00bffd1c74",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -442244,7 +442378,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-15T22:05:39+01:00"
+      "first_seen_at": "2026-12-15T22:05:39+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://consbo.it/convocazione-ammissioni-canto-a-a-2026-2027-26-27-28-maggio/",
@@ -442259,7 +442394,7 @@
       "extracted_at": "2026-12-15T22:05:39+01:00",
       "last_seen_at": "2026-12-15T22:05:39+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -442270,7 +442405,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "5631cfbfaeae054cc2a681da5a4c8c63c14473f160df9be3ec10f868e5fc52c1",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -442281,7 +442416,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-15T22:05:39+01:00"
+      "first_seen_at": "2026-12-15T22:05:39+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://consbo.it/masterclasscantosimonealberghini/",
@@ -442296,7 +442432,7 @@
       "extracted_at": "2026-12-15T22:05:39+01:00",
       "last_seen_at": "2026-12-15T22:05:39+01:00",
       "last_modified": "",
-      "fetch_status": "ok",
+      "fetch_status": "access_challenge",
       "content_type": "text/html",
       "extractor_version": 6,
       "extraction_status": "html",
@@ -442307,7 +442443,7 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "2beeb01ba00e770bed75b3ddfb591f5f136dd6798bf9c8db3622d31a9d9eb777",
-      "classification": "not_vocal",
+      "classification": "not_reviewed",
       "has_voice_signal": false,
       "has_singer_specific_signal": false,
       "has_opportunity_signal": false,
@@ -442318,7 +442454,8 @@
       "event_date_status": "unknown",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-15T22:05:39+01:00"
+      "first_seen_at": "2026-12-15T22:05:39+01:00",
+      "challenge_pending": true
     },
     {
       "url": "https://www.consbs.it/13-e-14-febbraio-2026-spazio-marenzio-sing-it-right-tecniche-vocali-per-la-corretta-pronuncia-della-lingua-inglese-masterclass-di-silvia-girotto/",
@@ -484893,5 +485030,123 @@
   "updated_at": "2026-12-30T02:56:18+01:00",
   "candidate_pages_available": 10006,
   "next_page_index": 2453,
-  "extractor_version": 6
+  "extractor_version": 6,
+  "last_targeted_recheck": {
+    "started_at": "2026-12-30T08:45:29+01:00",
+    "candidate_pages_available": 10088,
+    "backlog_before": {
+      "active": 413,
+      "results_or_admin": 979,
+      "historic": 1730,
+      "instrumental": 658,
+      "duplicate": 52
+    },
+    "new_reads": 0,
+    "pages_checked": 13,
+    "pages_read": 1,
+    "access_limited": 6,
+    "additional_sources": 0,
+    "successful_domains": 1,
+    "directory_reads": 0,
+    "potential_vocal_opportunities": 0,
+    "vocal_references": 0,
+    "pdf_pages": 0,
+    "fetch_errors": 6,
+    "recovery": {
+      "scheduled": 13,
+      "restored": [
+        {
+          "url": "https://conservatorio.net/ammissioni-a-a-20192020/",
+          "before": "TimeoutError: The read operation timed out",
+          "sha256": "ede58e9a32cd5c3dfb3e4659ef9b83c01b7191c7659c21afa280bbf4f59c94d7"
+        }
+      ],
+      "pending": [
+        {
+          "url": "https://conservatorio.net/ammissioni-a-a-20182019/",
+          "result": "unconfirmed_content"
+        },
+        {
+          "url": "https://conservatorio.tn.it/concertocompetition2026/",
+          "result": "HTTP 202"
+        },
+        {
+          "url": "https://conservatorio.tn.it/il-premio-spoleto-gioielli-2026-aurora-bertoldi/",
+          "result": "HTTP 202"
+        },
+        {
+          "url": "https://conservatorio.tn.it/inizio-lezioni-fondamenti-di-tecnica-vocale-biennio-prof-la-rosa/",
+          "result": "HTTP 202"
+        },
+        {
+          "url": "https://conservatorio.tn.it/metodologia-generale-dellinsegnamento-vocale-prof-ssa-lara-corbacchini/",
+          "result": "HTTP 202"
+        },
+        {
+          "url": "https://conservatorio.tn.it/musica-dinsieme-vocale-e-repertorio-corale-i-e-ii-prof-ssa-cecilia-vettorazzi-triennio/",
+          "result": "HTTP 202"
+        },
+        {
+          "url": "https://conservatorio.tn.it/sospensione-lezioni-musica-dinsieme-vocale-e-repertorio-corale/",
+          "result": "HTTP 202"
+        },
+        {
+          "url": "https://quartettovicenza.org/concerti/incontri-al-v-piano-agosto/virilvocale/",
+          "result": "unconfirmed_content"
+        },
+        {
+          "url": "https://quartettovicenza.org/pressarea/voci-olimpiche-duecentoventi-iscrizioni-da-tutto-il-mondo/voci-olimpiche_iscrizioni_rev001-2/",
+          "result": "unconfirmed_content"
+        },
+        {
+          "url": "https://quartettovicenza.org/pressarea/voci-olimpiche-duecentoventi-iscrizioni-da-tutto-il-mondo/voci-olimpiche_iscrizioni_rev001/",
+          "result": "unconfirmed_content"
+        },
+        {
+          "url": "https://www.conservatorio.bn.it/avviso-di-convocazione-prova-orale-bando-operatore/",
+          "result": "unconfirmed_content"
+        },
+        {
+          "url": "https://www.conservatorio.bn.it/premio-nazionale-delle-arti-xix-2025-edizione-sezione-pop_rock/",
+          "result": "unconfirmed_content"
+        }
+      ]
+    },
+    "failure_balance": {
+      "before": 117,
+      "added": 0,
+      "read": 1,
+      "missing": 0,
+      "after": 116,
+      "waiting_for_policy": 7
+    },
+    "pdf_links_discovered": 1,
+    "related_announcement_links_discovered": 0,
+    "errors": [
+      {
+        "url": "https://www.conservatorio.bn.it/avviso-di-convocazione-prova-orale-bando-operatore/",
+        "error": "unconfirmed_content"
+      },
+      {
+        "url": "https://www.conservatorio.bn.it/premio-nazionale-delle-arti-xix-2025-edizione-sezione-pop_rock/",
+        "error": "unconfirmed_content"
+      },
+      {
+        "url": "https://quartettovicenza.org/pressarea/voci-olimpiche-duecentoventi-iscrizioni-da-tutto-il-mondo/voci-olimpiche_iscrizioni_rev001-2/",
+        "error": "unconfirmed_content"
+      },
+      {
+        "url": "https://quartettovicenza.org/pressarea/voci-olimpiche-duecentoventi-iscrizioni-da-tutto-il-mondo/voci-olimpiche_iscrizioni_rev001/",
+        "error": "unconfirmed_content"
+      },
+      {
+        "url": "https://conservatorio.net/ammissioni-a-a-20182019/",
+        "error": "unconfirmed_content"
+      },
+      {
+        "url": "https://quartettovicenza.org/concerti/incontri-al-v-piano-agosto/virilvocale/",
+        "error": "unconfirmed_content"
+      }
+    ]
+  }
 }
