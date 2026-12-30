@@ -12,7 +12,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from discover_italian_vocal_web import ITALIAN_MONTHS
-from extract_official_opportunity_pages import age_hours, challenge_page, fetch_domain, page_text, classify_date_mentions, clean_text
+from extract_official_opportunity_pages import adjacent_posts_only, age_hours, challenge_page, fetch_domain, page_text, classify_date_mentions, clean_text
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -44,7 +44,7 @@ def target_urls(record):
     return list(dict.fromkeys(u for u in urls if u and u.startswith("https://") and host(u)))
 
 
-SIGNAL_VERSION = 2
+SIGNAL_VERSION = 3
 
 
 def normalize_dates(text):
@@ -90,7 +90,8 @@ def inspect_response(url, fetched, previous, now):
     try:
         page, kind = page_text(body, content_type, final_url)
         text = clean_text(page.get("title","") + " " + page["text"])
-        if (len(text) < 70 or challenge_page(page.get("title",""), page["text"])
+        if (len(text) < 70 or challenge_page(page.get("title",""), page["text"], final_url)
+                or (kind == "html" and adjacent_posts_only(page.get("title",""), page["text"]))
                 or re.search("just a moment|access denied|verify you are human", text[:180], re.I)):
             return dict(result, error="empty or unreadable")
         facts = signals(text)

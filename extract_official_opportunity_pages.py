@@ -648,6 +648,7 @@ def merge_page_reviews(existing: list[dict], incoming: list[dict]) -> list[dict]
                 item.pop("pending_attachments", None)
         if row.get("fetch_status") == "ok":
             item.pop("challenge_pending", None)
+            item.pop("challenge_kind", None)
             item.pop("consecutive_failures", None)
             item.pop("fetch_error", None)
         elif prior.get("content_sha256"):
@@ -697,6 +698,10 @@ def cooling(row, now):
     if row.get("retry_after") and now < datetime.fromisoformat(row["retry_after"]):
         return True
     status = row.get("fetch_status")
+    if status == "access_challenge" and (row.get("challenge_kind") == "login" or
+                                         login_form(row.get("title",""), row.get("content_excerpt",""),
+                                                    row.get("final_url") or row.get("url",""))):
+        return age_hours(row, now) < 60 * 24
     if status in {"blocked_by_robots", "access_challenge"}:
         return age_hours(row, now) < 168
     if status in {"robots_unavailable", "fetch_error"}:
@@ -809,26 +814,46 @@ class IncompleteRecovery(ValueError):
     """Publisher identity or readable notice text is missing."""
 
 
-def challenge_page(title, text):
+def login_form(title, text, url):
+    """Distinguish a sign-in form from public instructions for applicants."""
+    path = urllib.parse.urlsplit(url).path.rstrip("/").lower().split("/")[-1]
+    return (path in {"login", "accedi", "wp-login.php"}
+            and re.match(r"^(?:log[ -]?in|accedi)\b", clean_text(title), re.I) is not None
+            and re.search(r"\bpassword\b|effettua il login", clean_text(text)[:250], re.I) is not None)
+
+
+def adjacent_posts_only(title, text):
+    return (re.search(r"\b(?:articolo precedente|articolo successivo|potrebbe interessarti anche|"
+                      r"previous post|next post|related posts)\b", text, re.I) is not None
+            and not has_article_text(title, text))
+
+
+def challenge_page(title, text, url=""):
     # A full HTTP response can consist entirely of the site's wait screen.
     heading = clean_text(title).lower().rstrip(" .…!")
     start = clean_text(text)[:240].lower()
-    return (heading in {"one moment, please... loader", "one moment, please", "just a moment",
+    return (login_form(title, text, url) or heading in {"one moment, please... loader", "one moment, please", "just a moment",
                         "attention required! | cloudflare", "verify you are human", "access denied"}
             or start.startswith(("one moment, please... please wait while your request is being verified",
                                  "checking your browser before accessing", "verify you are human")))
 
 
 def quarantine_challenges(rows):
-    """Correct legacy wait screens without altering observations or past run totals."""
+    """Re-evaluate saved evidence only, without modifying manual decisions."""
     count = 0
     for row in rows:
-        if (row.get("fetch_status") == "ok" and row.get("extraction_status") == "html"
+        if not (row.get("fetch_status") == "ok" and row.get("extraction_status") == "html"
                 and row.get("publication_status") == "not_publishable"
-                and row.get("review_status") == "pending_source_verification"
-                and challenge_page(row.get("title",""), row.get("content_excerpt",""))):
+                and row.get("review_status") == "pending_source_verification"):
+            continue
+        title, text = row.get("title",""), row.get("content_excerpt","")
+        if challenge_page(title, text, row.get("final_url") or row["url"]):
             row.update(fetch_status="access_challenge", classification="not_reviewed", challenge_pending=True)
-            count += 1
+        elif adjacent_posts_only(title, text):
+            row.update(fetch_status="fetch_error", fetch_error="missing_article", classification="not_reviewed")
+        else:
+            continue
+        count += 1
     return count
 
 
@@ -1032,15 +1057,19 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
             try:
                 extracted, extraction_status = page_text(body, content_type, final_url)
                 prior = previous.get(candidate["url"], {})
-                if extraction_status == "html" and challenge_page(extracted["title"], extracted["text"]):
+                if extraction_status == "html" and challenge_page(extracted["title"], extracted["text"], final_url):
+                    login = login_form(extracted["title"], extracted["text"], final_url)
                     incoming.append(dict(url=candidate["url"], source_domain=domain,
                                          regions=candidate.get("regions", []), source_names=candidate.get("source_names", []),
                                          extracted_at=extracted_at, last_seen_at=extracted_at,
                                          fetch_status="access_challenge", challenge_pending=True,
+                                         challenge_kind="login" if login else "wait",
                                          classification="not_reviewed", review_status="pending_source_verification",
                                          publication_status="not_publishable"))
                     continue
-                if candidate.get("_recheck") or prior.get("fetch_error") == "unconfirmed_content":
+                if extraction_status == "html" and adjacent_posts_only(extracted["title"], extracted["text"]):
+                    raise IncompleteRecovery("missing_article")
+                if candidate.get("_recheck") or prior.get("fetch_error") in {"unconfirmed_content","missing_article"}:
                     if not readable_recovery(prior, extracted, final_url, extraction_status):
                         raise IncompleteRecovery
                 classification = classify_page(extracted["title"] or extracted["heading"], extracted["meta_description"], extracted["text"], final_url)
@@ -1054,7 +1083,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                     extracted["pdf_links"] = [url for url in extracted["pdf_links"] if OPPORTUNITY_RE.search(url) or VOICE_RE.search(url)]
                     candidate = {**candidate, "monitor_only": True}
             except Exception as exc:
-                error = "unconfirmed_content" if isinstance(exc, IncompleteRecovery) else "parse: " + type(exc).__name__
+                error = (str(exc) or "unconfirmed_content") if isinstance(exc, IncompleteRecovery) else "parse: " + type(exc).__name__
                 errors.append({"url": candidate["url"], "error": error})
                 incoming.append(dict(url=candidate["url"], source_domain=domain, regions=candidate.get("regions", []),
                                      source_names=candidate.get("source_names", []), extracted_at=extracted_at, last_seen_at=extracted_at, fetch_status="fetch_error",
