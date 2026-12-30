@@ -385,6 +385,51 @@
       "reason": "print attribution mismatch",
       "last": "2026-12-29",
       "retry": "2027-02-27"
+    },
+    "ia-gml-us1850s-34-verdi-birdo": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-30",
+      "retry": "2027-02-28"
+    },
+    "ia-gml-us1850s-37-verdi-gaily": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-30",
+      "retry": "2027-02-28"
+    },
+    "ia-gml-us1850s-41-verdi-iltro": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-30",
+      "retry": "2027-02-28"
+    },
+    "ia-b88148178": {
+      "reason": "no single public file",
+      "last": "2026-12-30",
+      "retry": "2027-02-28"
+    },
+    "ia-b88148981": {
+      "reason": "no single public file",
+      "last": "2026-12-30",
+      "retry": "2027-02-28"
+    },
+    "ia-b94194221": {
+      "reason": "no single public file",
+      "last": "2026-12-30",
+      "retry": "2027-02-28"
+    },
+    "ia-IdomeneoReDiCretaOperaSeriaInTreAttiIdomeneusKonigVonCreta": {
+      "reason": "edition changed",
+      "last": "2026-12-30",
+      "retry": "2027-02-28"
+    },
+    "ia-LenlvementDuSerailDieEntfhrungAusDemSerailOperaEnTroisActes": {
+      "reason": "no single public file",
+      "last": "2026-12-30",
+      "retry": "2027-02-28"
+    },
+    "ia-31761115784704": {
+      "reason": "no single public file",
+      "last": "2026-12-30",
+      "retry": "2027-02-28"
     }
   },
   "offsets": {
@@ -393,15 +438,17 @@
     "aria": 0,
     "song": 0
   },
-  "mutopia_start": 290,
+  "mutopia_start": 300,
   "held": {},
   "sources_failed": {},
   "library_rows": 8958,
   "added": [
-    "mutopia-1578",
-    "mutopia-426",
-    "mutopia-427",
-    "mutopia-503"
+    "mutopia-1030",
+    "mutopia-1040",
+    "mutopia-1050",
+    "mutopia-1051",
+    "mutopia-1555",
+    "ia-gml-us1850s-32-verdi-twasn"
   ],
   "archive": {
     "total": 456,
@@ -429,8 +476,8 @@
     },
     "unresolved": 443
   },
-  "archive_start": 160,
-  "run": "2026-12-29",
+  "archive_start": 180,
+  "run": "2026-12-30",
   "study": {
     "inventory": {
       "works": [
@@ -441,17 +488,21 @@
         "103af39c1d73afb9df48",
         "127e321b77be41918a5b",
         "146e123dfa9f5219dd4b",
+        "152eabba0d41c3b3590b",
+        "16b896083923ef1c8ddf",
         "18f34ae8d134d70656ab",
         "1b509b7ee1e380138921",
         "27a767b3f4f032d529a2",
         "2df2f007645ceec707af",
         "2f56c2f8e3067d0ef2b4",
+        "35f111ca118ef01ce8f8",
         "36bbc22bc5d28414befd",
         "3a7327d7e3e94f635c8a",
         "3d436397020b6f163084",
         "463438301d0463082e53",
         "4727ff0df65f947ce7c9",
         "4fcd0f08738e300f5172",
+        "4ff79239dfc9826c7c4d",
         "504bafc50a4d223fe35e",
         "51f7b3b252bec816e1d3",
         "5483aecafc162f428ea9",
@@ -463,6 +514,7 @@
         "5c1f8cf682e09b8d0c54",
         "6008087ed744b7650228",
         "61b6ca9c76e0cfe73ccf",
+        "628974fe1e42c0d05720",
         "665c0c2d67e45a19acc4",
         "68e23dcae487cd97c5e9",
         "6cea4c7dc4f9d1f62e3f",
@@ -481,6 +533,7 @@
         "95bad36e21cdd196aea4",
         "9682d47aa9e4a5180a39",
         "97080fa899d2a517f74d",
+        "991fa5031829a19cb940",
         "9ce689ce9498652171a6",
         "a3a2c8b6bf70f4d427c5",
         "a7f7459fea805b23de98",
@@ -584,6 +637,7 @@
         "33eba2647cc29bdc38b8",
         "3807376a5575a937fa5a",
         "381acd611fcac404b900",
+        "391829c9b47013d22fa3",
         "3c3ee39744f0ff22bb1c",
         "3d408fbbb4bad9d825fc",
         "401d0ca86af7ab93e301",
@@ -592,9 +646,11 @@
         "4476d50f340c3c767048",
         "4528a0619625d462e616",
         "4d32fecb07d921f3238e",
+        "4d72f6612b3abb847300",
         "4db1a002d11fc600a6a4",
         "4f8b069c836d68215876",
         "53e338583fe5e6a70410",
+        "55796c840af3b579b096",
         "641abbfbfb304a851bdb",
         "6c5896a7d6af9bea3ba9",
         "701227e0086ac450d28c",
@@ -617,8 +673,10 @@
         "9d359801334bc1f9e0e9",
         "a10e13dde79a2548d8ce",
         "a1715c0fb1a2cdcfbe7a",
+        "a3c6e47e30aeaac349e1",
         "a3f7e60a3c781e4105db",
         "a62915021276f5a27365",
+        "a7d34f4ddf3f9fc397cb",
         "a8086c5e7c7c4e25d71e",
         "aad9d95b2a4f2b82edd2",
         "ad04be833606b1b136bc",
@@ -629,6 +687,7 @@
         "b5ab04baf431503b10de",
         "b8e83fa8e1b7952e3664",
         "bbcbe42b60fd9d46e7a2",
+        "bcf8b28959e0099acbcc",
         "be381cb8ead1a422ddf3",
         "c090b7590dafe959e5ec",
         "c24e125e5d54db9af942",
@@ -690,25 +749,25 @@
       ]
     },
     "additions": {
-      "works": 5,
-      "pdfWorks": 1,
-      "scores": 5,
+      "works": 6,
+      "pdfWorks": 0,
+      "scores": 6,
       "volumes": 0,
       "terms": 0,
       "lyrics": 0,
-      "handouts": null,
-      "sourceHosts": 1
+      "handouts": 0,
+      "sourceHosts": 0
     },
-    "libraryOnly": 63,
+    "libraryOnly": 69,
     "localAndLibrary": [
       "mutopia-368",
       "mutopia-435",
       "mutopia-580"
     ],
     "totals": {
-      "works": 82,
+      "works": 88,
       "pdfWorks": 37,
-      "scores": 100,
+      "scores": 106,
       "volumes": 16,
       "terms": 0,
       "lyrics": 0,
@@ -799,7 +858,7 @@
       "In der Ferne",
       "Bravons la mitraille"
     ],
-    "run": "2026-12-29",
+    "run": "2026-12-30",
     "anchors": {
       "mutopia-1001": {
         "terms": 7,
@@ -1341,8 +1400,8 @@
       }
     },
     "iiif": {
-      "day": "2026-12-29",
-      "checked": "bsb00148461",
+      "day": "2026-12-30",
+      "checked": "bsb10580550",
       "records": {
         "bsb00148461": {
           "attempt": "2026-12-29",
@@ -1352,6 +1411,16 @@
             "canvases": 10,
             "rights": "https://creativecommons.org/publicdomain/mark/1.0/",
             "sequence": "52752cf2224a4f9510349001d0861088d05949c3a643107644b54ff0e65dd4d7"
+          }
+        },
+        "bsb10580550": {
+          "attempt": "2026-12-30",
+          "status": "check_rights",
+          "baseline": {
+            "title": "Verdi, Giuseppe: Clara di Perth",
+            "canvases": 50,
+            "sequence": "96d62487f60e6151b23cf83117b14ed8c661a67b9cac5fe75d1a7a09ff973484",
+            "rights": "https://rightsstatements.org/vocab/NoC-NC/1.0/"
           }
         }
       }

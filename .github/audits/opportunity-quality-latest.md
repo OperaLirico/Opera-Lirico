@@ -1,22 +1,22 @@
 # Daily opportunity data quality
 
-- Generated: 2026-12-29T16:08:57+01:00 (Europe/Rome)
-- Records in file: 29
-- Published records in file: 13
+- Generated: 2026-12-30T15:30:20+01:00 (Europe/Rome)
+- Records in file: 31
+- Published records in file: 15
 - Conflicting deadlines (excluded from open count): 1
-- Currently open and publication-eligible: 12
+- Currently open and publication-eligible: 14
 - Deadline within 7 days: 0
-- Deadline within 30 days: 3
+- Deadline within 30 days: 5
 - Expired but still present as published: 0
-- Missing application URL: 0
-- Missing official PDF: 4
+- Missing application URL: 1
+- Missing official PDF: 5
 - Missing both application URL and PDF: 0
 - Missing deadline: 0
 - Missing source URL: 0
 - Missing/invalid verification timestamp: 0
 - Invalid HTTPS URLs: 0
 - Pending/non-official: 5
-- Verification older than 7 days: 2
+- Verification older than 7 days: 11
 - Invalid/non-Europe-Rome offsets: 0
 - Duplicate IDs: 0
 
@@ -38,7 +38,9 @@ No issues.
 
 - Concorso internazionale di canto lirico Umberto Borsò — 4ª edizione — 2027-01-09
 - Audizione per Artisti del Coro — Mezzosoprani 2027 — 2027-01-19T23:59:00+01:00
+- Audizione per Artisti del Coro — Tenori 2027 — 2027-01-28T23:59:00+01:00
 - Audizione e concorso Internazionale per Artisti del Coro — Contralti e Soprani 2027 — 2027-01-14T23:59:00+01:00
+- Opera Lucca 2027 · Singers & Pianists — 2027-01-24
 
 ## Expired records still in file
 
@@ -62,5 +64,14 @@ No issues.
 
 ## Stale verification
 
+- International Singing Competition — 81st Edition — 2027-02-01T23:59:00+01:00
+- Agorà Lyric World International Competition 2027 — 2027-01-31
 - Concorso Internazionale per Cantanti Lirici — 31ª edizione — 2027-03-22
+- Concorso internazionale di canto lirico Umberto Borsò — 4ª edizione — 2027-01-09
 - Libere audizioni — Teatro Lirico Sperimentale di Spoleto 2027 — 2027-02-01
+- Audizione per Artisti del Coro — Mezzosoprani 2027 — 2027-01-19T23:59:00+01:00
+- Audizione per Artisti del Coro — Tenori 2027 — 2027-01-28T23:59:00+01:00
+- Audizione e concorso Internazionale per Artisti del Coro — Contralti e Soprani 2027 — 2027-01-14T23:59:00+01:00
+- Music Fest Perugia 2027 — Opera Gala Concerts — 2027-05-30
+- 24° Concorso Internazionale di Canto Cameristico Seghizzi — 2027-04-20
+- Bando 2027 · Falstaff di Verdi — Operastudio Molise — 2027-02-28
