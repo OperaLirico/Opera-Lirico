@@ -13,6 +13,7 @@ from html.parser import HTMLParser
 from io import BytesIO
 import json
 import re
+from disciplines import identify, specialist
 import time
 import discovery_queue as queue
 import urllib.error
@@ -43,7 +44,7 @@ VOICE_RE = re.compile(
     re.I,
 )
 OPPORTUNITY_RE = re.compile(
-    r"bando|audizion|audition|casting|selezion|concorso|competition|open call|"
+    r"bando|assunzione|audizion|audition|casting|selezion|concorso|competition|open call|"
     r"master.?class|iscrizion|ammission|workshop|stage di canto|laboratorio vocale|"
     r"borsa di studio|premio|prova di ammissione|young artist",
     re.I,
@@ -252,7 +253,7 @@ def extract_html_page(html: str, base_url: str = "") -> dict:
             and same_site
             and anchor.get("in_content")
             and not is_pdf
-            and VOICE_RE.search(signal_text)
+            and (VOICE_RE.search(signal_text) or specialist(signal_text))
             and OPPORTUNITY_RE.search(signal_text)
             and href.rstrip("/") != base_url.rstrip("/")
         ):
@@ -332,6 +333,8 @@ def classify_page(title: str, description: str, text: str, url: str) -> dict:
         classification = "vocal_reference" if has_voice else "not_vocal"
     elif is_faculty_admin:
         classification = "excluded_faculty_admin"
+    elif specialist(title) and has_opportunity:
+        classification = "potential_music_opportunity"
     elif instrumental_only:
         classification = "excluded_instrumental_only"
     elif has_voice and has_opportunity:
@@ -346,6 +349,7 @@ def classify_page(title: str, description: str, text: str, url: str) -> dict:
     event_dates = sorted({row["date"] for row in date_mentions if row["role"] == "event_date"})
     return {
         "classification": classification,
+        "disciplines": identify(title),
         "has_voice_signal": has_voice,
         "has_singer_specific_signal": has_singer_specific,
         "has_opportunity_signal": has_opportunity,
@@ -552,7 +556,7 @@ def select_page_batch(
     def current_call(row):
         signal = row["url"] + " " + row.get("anchor_text", "")
         years = [int(y) for y in re.findall(r"(?<!\d)20\d{2}(?!\d)", signal)]
-        return (not years or max(years) >= year, bool(VOICE_RE.search(signal)),
+        return (not years or max(years) >= year, bool(VOICE_RE.search(signal) or specialist(signal)),
                 bool(re.search(r"audizion|bando|canto|soprani|tenori|ammission|master.?class", signal, re.I)))
 
     # Protect a small part of each batch from high-volume sitemap and PDF sites.
@@ -740,7 +744,7 @@ def coverage_batch(candidates, sources, previous, limit, now):
             overdue = bool(x.get("monitor_only") and (not old or age >= 72))
             direct = x.get("evidence_type") == "manual_official_opportunity_seed" and not old
             return (domain in successes, stale, not direct, not overdue, bool(old),
-                    not bool(HIGH_VALUE_PAGE_RE.search(signal)), not bool(VOICE_RE.search(signal)),
+                    not bool(HIGH_VALUE_PAGE_RE.search(signal)), not bool(VOICE_RE.search(signal) or specialist(signal)),
                     -age, x["url"])
         options = [(priority(x), x) for x in rows]
         options = [(score, x) for score, x in options if score is not None]
@@ -765,7 +769,7 @@ def navigation_links(html, base):
         if re.search(r"audizion|audition|casting|ammission|bandi|bando|concor[sz]|master.?class|opera.?studio|iscrizion|open.call|selezion|lavora.con.noi|candidatur|young.artist|canto.lirico|avvisi.studenti", label+" "+parts.path, re.I):
             links[url] = {"url": url, "anchor_text": label[:240]}
     return sorted(links.values(), key=lambda x: (
-        not bool(queue.VOCAL.search(x["url"]+" "+x["anchor_text"])),
+        not (queue.VOCAL.search(x["url"]+" "+x["anchor_text"]) or specialist(x["anchor_text"])),
         bool(queue.ARCHIVE.search(x["url"]+" "+x["anchor_text"]))))[:15]
 
 
@@ -997,7 +1001,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
         scans.sort(key=lambda x: (not bool(queue.VOCAL.search(x["url"])), previous[x["url"]].get("last_seen_at","")))
         scans = scans[:min(5, batch_size//20)]
         pending = [x for x in independent if x["_first_read"]]
-        pending.sort(key=lambda x: (not x.get("_related_lead"), not bool(queue.VOCAL.search(x["url"]+" "+x.get("anchor_text",""))),
+        pending.sort(key=lambda x: (not x.get("_related_lead"), not (queue.VOCAL.search(x["url"]+" "+x.get("anchor_text","")) or specialist(x.get("anchor_text",""))),
                                     not bool(queue.PRIORITY.search(x["url"]+" "+x.get("anchor_text",""))),
                                     -int((x.get("sitemap_lastmod") or "0")[:4]) if (x.get("sitemap_lastmod") or "0")[:4].isdigit() else 0))
         reserved, per_site = repairs + scans, {}
@@ -1095,7 +1099,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                     more = navigation_links(body.decode("utf8", "replace"), final_url)
                     links = {x["url"]:x for x in extracted["related_announcement_links"] + more}
                     extracted["related_announcement_links"] = list(links.values())[:20]
-                    extracted["pdf_links"] = [url for url in extracted["pdf_links"] if OPPORTUNITY_RE.search(url) or VOICE_RE.search(url)]
+                    extracted["pdf_links"] = [url for url in extracted["pdf_links"] if OPPORTUNITY_RE.search(url) or VOICE_RE.search(url) or specialist(url)]
                     candidate = {**candidate, "monitor_only": True}
             except Exception as exc:
                 error = (str(exc) or "unconfirmed_content") if isinstance(exc, IncompleteRecovery) else "parse: " + type(exc).__name__
@@ -1111,7 +1115,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                 classification.update(classification="directory_only", application_deadline_candidates=[],
                                       classified_event_date_candidates=[], date_mentions=[])
             related_links = extracted.get("related_announcement_links", [])
-            if not candidate.get("monitor_only") and related_links and not VOICE_RE.search(extracted["title"] or extracted["heading"]):
+            if not candidate.get("monitor_only") and related_links and not specialist(extracted["title"] or extracted["heading"]) and not VOICE_RE.search(extracted["title"] or extracted["heading"]):
                 classification["classification"] = "vocal_reference"
             incoming.append({
                 "url": candidate["url"], "final_url": final_url,

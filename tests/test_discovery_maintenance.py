@@ -53,6 +53,12 @@ class MaintenanceTests(unittest.TestCase):
         self.assertIn(watch.SCAN,issues)
         self.assertNotIn(watch.MISMATCH,issues)
 
+    def test_contract_renewal_is_not_a_deadline_extension(self):
+        sentence = "Il periodo di assunzione sarà sino al 30 settembre 2027, salvo proroghe."
+        self.assertEqual(watch.signals("Domanda da trasmettere entro e non oltre le ore 23 . 59 del 31 gennaio 202 7")["deadlines"], ["2027-01-31"])
+        self.assertFalse(watch.signals(sentence)["extension"])
+        self.assertTrue(watch.signals(sentence + " Scadenza prorogata al 15 febbraio.")["extension"])
+
     def test_extension_cue(self):
         signals=watch.signals("Scadenza prorogata al 28 dicembre 2026")
         self.assertIn(watch.EXTENDED,watch.evaluate(self.item,[dict(signals=signals)]))

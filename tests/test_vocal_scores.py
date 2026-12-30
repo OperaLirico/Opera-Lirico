@@ -182,3 +182,18 @@ class VocalScoreTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PianoReferenceTests(unittest.TestCase):
+    def test_metadata_only_and_restricted_holdings(self):
+        row=dict(identifier="31761034234963",collection=["facultyofmusic"],creator="Chopin, Frédéric, 1810-1849",
+                 title="Deuxième scherzo : op. 31",year=1900,subject="Piano music",publisher="H. Litolff")
+        def fetch(url):
+            self.assertEqual(url,"https://archive.org/metadata/"+row["identifier"])
+            return json.dumps({"metadata":row})
+        result=scores.piano_reference(row,fetch,DAY)
+        self.assertEqual(result["score"]["rights_status"],"link_only")
+        self.assertNotIn("file_url",result["score"])
+        for bad in ({"year":1950},{"access-restricted-item":"true"},{"subject":["Piano music","Violin"]}):
+            with self.assertRaises(ValueError):
+                scores.piano_reference({**row,**bad},lambda url:json.dumps({"metadata":{**row,**bad}}),DAY)

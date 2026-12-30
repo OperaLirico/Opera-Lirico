@@ -1,5 +1,6 @@
 """Classify discovery backlog without deleting historic evidence or counting it as read."""
 import re
+from disciplines import specialist
 from collections import Counter
 from urllib.parse import urlsplit, unquote, parse_qsl, urlencode, urlunsplit
 
@@ -21,7 +22,7 @@ def reason(row, year):
     text=unquote(urlsplit(row["url"]).path).replace("_","-")+" "+row.get("anchor_text","")
     if ARCHIVE.search(text) and not re.search("riapert|prorog|nuov[ao]-selezione",text,re.I):
         return "results_or_admin"
-    if INSTRUMENTAL.search(text) and not VOCAL.search(text.replace("basso-elettrico","")):
+    if INSTRUMENTAL.search(text) and not specialist(text) and not VOCAL.search(text.replace("basso-elettrico","")):
         return "instrumental"
     years=[int(y) for y in re.findall(r"(?<!\d)20\d\d(?!\d)",text)]
     updated=str(row.get("sitemap_lastmod") or "")[:4]

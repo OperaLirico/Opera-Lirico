@@ -8,7 +8,8 @@ COMMON = {"aiammusica", "qodeinteractive", "aiam-associazione-italiana-attivita-
           "sharer", "share", "reel", "reels", "p", "events", "groups", "explore", "accounts", "login", "watch"}
 TERMS = ('("audizioni" OR "bando" OR "masterclass") '
          '("canto lirico" OR "cantanti lirici" OR "artisti del coro") Italia')
-SPECIALS = ('("ricerca cantanti" OR "sostituzione urgente" OR "audizioni a ruoli" OR "casting opera")',
+SPECIALS = ('("pianoforte" OR "maestro collaboratore" OR "pianista accompagnatore") ("bando" OR "masterclass" OR "concorso")',
+            '("ricerca cantanti" OR "sostituzione urgente" OR "audizioni a ruoli" OR "casting opera")',
             '("selezione artisti del coro" OR "audizioni coro" OR "voci liriche" OR "opera studio")',
             '("iscrizioni aperte" OR "scadenza" OR "proroga") ("masterclass canto" OR "cantanti lirici")')
 
@@ -74,7 +75,7 @@ def searches(profiles, cursor, batch=6):
         if handles:
             selected = [handles[(cursor*batch+i) % len(handles)] for i in range(min(batch,len(handles)))]
             search = " OR ".join(f'"{h}"' for h in selected)
-            queries.append(("Italia", prefix+f"({search}) (audizioni OR canto OR soprano OR masterclass)",
+            queries.append(("Italia", prefix+f"({search}) (audizioni OR canto OR soprano OR masterclass OR pianoforte OR accompagnatore)",
                             f"social:{site}:profiles:"+",".join(selected)))
     return queries
 

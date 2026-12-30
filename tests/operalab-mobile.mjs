@@ -9,7 +9,7 @@ try {
   for(const width of [320,390]){
     const page=await browser.newPage({viewport:{width,height:820},serviceWorkers:'block',timezoneId:'Asia/Shanghai'});
     page.setDefaultTimeout(12000);
-    await page.clock.setFixedTime(new Date('2026-12-22T18:00:00+01:00'));
+    await page.clock.setFixedTime(new Date(Math.max(Date.parse('2026-12-22T18:00:00+01:00'),...records.map(r=>Date.parse(r.last_verified_at||r.checked_at)))));
     let release;
     const hold=new Promise(resolve=>release=resolve);
     await page.route('**/*',async r=>{

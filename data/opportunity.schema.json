@@ -35,7 +35,12 @@
         "vocal_competition",
         "young_artist",
         "conservatory_admission",
-        "academy", "theatre_recruitment", "concert_performance", "other_vocal"
+        "academy",
+        "theatre_recruitment",
+        "concert_performance",
+        "other_vocal",
+        "music_competition",
+        "music_call"
       ]
     },
     "voice_types": {
@@ -231,6 +236,117 @@
       "type": "string",
       "format": "date",
       "description": "Calendar date only when the organizer publishes a deadline date but no exact time."
+    },
+    "fee_label_zh": {
+      "type": "string"
+    },
+    "age_label_zh": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "timezone": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "materials_zh": {
+      "type": "string"
+    },
+    "benefits_zh": {
+      "type": "string"
+    },
+    "registration_status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "closed",
+        "preview",
+        "cancelled",
+        "withdrawn"
+      ]
+    },
+    "disciplines": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]*$"
+      }
+    },
+    "tracks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "disciplines",
+          "role"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "disciplines": {
+            "type": "array",
+            "uniqueItems": true,
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]*$"
+            }
+          },
+          "role": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "application_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "application_open_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "application_deadline_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "application_deadline_date": {
+            "type": "string",
+            "format": "date",
+            "description": "Calendar date only when the organizer publishes a deadline date but no exact time."
+          },
+          "fee_label_zh": {
+            "type": "string"
+          },
+          "age_label_zh": {
+            "type": "string"
+          },
+          "eligibility_summary": {
+            "type": "string"
+          },
+          "materials_zh": {
+            "type": "string"
+          },
+          "benefits_zh": {
+            "type": "string"
+          }
+        },
+        "not": {
+          "required": [
+            "application_deadline_at",
+            "application_deadline_date"
+          ]
+        }
+      }
     }
   },
   "allOf": [

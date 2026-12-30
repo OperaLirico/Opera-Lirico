@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T09:01:00+01:00",
+  "updated_at": "2026-12-30T13:39:35+01:00",
   "items": [
     {
       "id": "aslico-2027-78th-young-singers",
@@ -938,8 +938,8 @@
     },
     {
       "id": "amigdala-xvi-opera-singing-online-2027",
-      "title": "XVI Amigdala International Music Competition — Opera Singing Online 2027",
-      "opportunity_type": "vocal_competition",
+      "title": "XVI Amigdala International Music Competition · Online 2027",
+      "opportunity_type": "music_competition",
       "voice_types": [
         "soprano",
         "mezzo_soprano",
@@ -957,7 +957,7 @@
       "review_status": "verified",
       "publication_status": "published",
       "checked_at": "2026-12-14T16:00:00+01:00",
-      "last_verified_at": "2026-12-23T09:01:00+01:00",
+      "last_verified_at": "2026-12-30T13:39:35+01:00",
       "evidence": [
         {
           "url": "https://www.amigdalainternationalcompetition.it/regulation/",
@@ -978,13 +978,48 @@
           "url": "https://www.amigdalainternationalcompetition.it/regulation/",
           "excerpt": "2027 线上赛含歌剧演唱，报名截止 3 月 18 日。",
           "checked_at": "2026-12-23T09:01:00+01:00"
+        },
+        {
+          "url": "https://www.amigdalainternationalcompetition.it/regulation/",
+          "excerpt": "Termine iscrizioni 18 Marzo 2027 … Pianoforte - Pianoforte e Orchestra … Musica da camera (max 10 componenti) incluso Pianoforte 4 mani",
+          "checked_at": "2026-12-30T13:39:35+01:00"
         }
       ],
-      "title_zh": "第16届 Amigdala 国际音乐比赛：线上歌剧演唱组（2027）",
-      "notes": "官方章程规定报名截止2027年3月18日，参赛者提交一个YouTube不公开链接，视频需包含全部参赛曲目。歌剧演唱组B类报名费€55（最长10分钟），C类€65（最长15分钟），业余D类€65（最长15分钟）；青少年A类€40。视频于3月24日公开，评审结果于4月8日前公布。比赛为线上形式。",
+      "title_zh": "第16届 Amigdala 国际音乐比赛 · 线上赛（声乐、钢琴与室内乐）",
       "application_url": "https://www.amigdalainternationalcompetition.it/iscrizione/",
       "application_deadline_date": "2027-03-18",
-      "eligibility_summary": "线上歌剧演唱比赛，面向所有国籍。歌剧演唱第8组设青少年、B、C及业余组；B组面向1999年1月1日及以后出生者，C组无年龄限制，业余组面向非职业歌唱者。"
+      "eligibility_summary": "线上视频赛，所有国籍均可申请。各组费用与曲目时长不同。",
+      "disciplines": [
+        "vocal",
+        "collaborative_piano",
+        "piano"
+      ],
+      "tracks": [
+        {
+          "disciplines": [
+            "piano"
+          ],
+          "role": "第 1 组 · 钢琴独奏或钢琴与乐队",
+          "fee_label_zh": "€40–65",
+          "eligibility_summary": "F 类不限年龄，曲目自选，最多 30 分钟。"
+        },
+        {
+          "disciplines": [
+            "collaborative_piano"
+          ],
+          "role": "第 6 组 · 室内乐（含钢琴四手联弹）",
+          "fee_label_zh": "双人每人 €35–45",
+          "eligibility_summary": "按组合平均年龄分组，G3 不限年龄，最多 20 分钟。"
+        },
+        {
+          "disciplines": [
+            "vocal"
+          ],
+          "role": "第 8 组 · 歌剧演唱",
+          "eligibility_summary": "B 类限 1999 年 1 月 1 日及以后出生者，C 类不限年龄，另设童声与业余组。",
+          "materials_zh": "官方章程规定报名截止2027年3月18日，参赛者提交一个YouTube不公开链接，视频需包含全部参赛曲目。歌剧演唱组B类报名费€55（最长10分钟），C类€65（最长15分钟），业余D类€65（最长15分钟）；青少年A类€40。视频于3月24日公开，评审结果于4月8日前公布。比赛为线上形式。"
+        }
+      ]
     },
     {
       "id": "spoleto-libere-audizioni-2027",
@@ -1384,11 +1419,11 @@
     {
       "id": "auto-official-opportunity-fc97a824ad718ffc",
       "title": "LIVE - AMIGDALA International Music Competition - memorial \"Giuseppe Raciti\"",
-      "opportunity_type": "vocal_competition",
+      "opportunity_type": "music_competition",
       "voice_types": [
         "unspecified"
       ],
-      "location": "Sicilia",
+      "location": "Aci Bonaccorsi, Italia",
       "source_name": "LIBERA AMIGDALA APS",
       "source_url": "https://www.amigdalainternationalcompetition.it/info-amigdala-international-music-competition-memorial-giuseppe-raciti-live/",
       "announcement_url": "https://www.amigdalainternationalcompetition.it/info-amigdala-international-music-competition-memorial-giuseppe-raciti-live/",
@@ -1396,7 +1431,7 @@
       "review_status": "verified",
       "publication_status": "published",
       "checked_at": "2026-12-22T09:33:37+01:00",
-      "last_verified_at": "2026-12-23T09:01:00+01:00",
+      "last_verified_at": "2026-12-30T13:39:35+01:00",
       "evidence": [
         {
           "url": "https://www.amigdalainternationalcompetition.it/info-amigdala-international-music-competition-memorial-giuseppe-raciti-live/",
@@ -1412,15 +1447,54 @@
           "url": "https://www.amigdalainternationalcompetition.it/info-amigdala-international-music-competition-memorial-giuseppe-raciti-live/",
           "excerpt": "现场赛官网列出的报名截止日期为 2027 年 5 月 15 日。",
           "checked_at": "2026-12-23T09:01:00+01:00"
+        },
+        {
+          "url": "https://www.amigdalainternationalcompetition.it/copia-di-regolamento-amigdala-international-music-competitio-live/",
+          "excerpt": "Il Concorso avrà luogo dal 30 Maggio al 5 Giugno 2027 … Termine iscrizioni 15 Maggio 2027 … Pianoforte … Musica da camera (max 10 elementi) incluso Pianoforte 4 mani … Canto Lirico",
+          "checked_at": "2026-12-30T13:39:35+01:00"
         }
       ],
-      "title_zh": "Amigdala 国际音乐比赛·现场歌剧演唱组（2027）",
+      "title_zh": "第16届 Amigdala 国际音乐比赛 · 西西里现场赛",
       "notes": "现场赛从 5 月 30 日至 6 月 5 日，闭幕音乐会在 6 月 6 日。各组出场时间请查看主办方赛程。",
       "application_url": "https://www.amigdalainternationalcompetition.it/copia-di-iscrizioni-amigdala-international-music-competition-memorial-g-raciti-online/",
       "audition_start_at": "2027-05-30T00:00:00+02:00",
       "audition_end_at": "2027-06-05T23:59:59+02:00",
       "application_deadline_date": "2027-05-15",
-      "eligibility_summary": "歌剧演唱为第 8 组，接受独唱或最多 4 人的组合。"
+      "eligibility_summary": "所有国籍均可申请。5 月 20 日公布日程，6 月 6 日举行闭幕音乐会。",
+      "tracks": [
+        {
+          "disciplines": [
+            "piano"
+          ],
+          "role": "第 1 组 · 钢琴独奏",
+          "fee_label_zh": "€40–75",
+          "eligibility_summary": "F 类不限年龄，曲目自选，20 至 30 分钟。"
+        },
+        {
+          "disciplines": [
+            "collaborative_piano"
+          ],
+          "role": "第 6 组 · 室内乐（含钢琴四手联弹）",
+          "fee_label_zh": "双人每人 €40–45",
+          "eligibility_summary": "按组合平均年龄分组，G3 不限年龄，最多 20 分钟。"
+        },
+        {
+          "disciplines": [
+            "vocal"
+          ],
+          "role": "第 8 组 · 歌剧演唱",
+          "eligibility_summary": "B 类限 1999 年 1 月 1 日及以后出生者，C 类不限年龄，另设童声与业余组。 接受独唱或最多四人组合。"
+        }
+      ],
+      "disciplines": [
+        "vocal",
+        "collaborative_piano",
+        "piano"
+      ],
+      "city": "Aci Bonaccorsi",
+      "country": "IT",
+      "timezone": "Europe/Rome",
+      "materials_zh": "身份证件、付款凭证及高清照片。如需官方钢琴伴奏，另附钢琴谱 PDF。"
     },
     {
       "id": "auto-official-opportunity-567aef4ab5781b93",
@@ -1482,6 +1556,125 @@
       "notes": "第31届 Gaetano Zinetti 比赛报名表，报名入口已收录在比赛详情中。",
       "application_url": "https://concorsogaetanozinetti.it/domanda-di-ammissione-concorso-lirico/",
       "application_deadline_date": "2027-03-22"
+    },
+    {
+      "id": "spoleto-maestri-collaboratori-2027",
+      "title": "Assunzione di n. 2 pianisti – maestri collaboratori",
+      "title_zh": "斯波莱托实验歌剧院 · 招聘两名排练钢琴师兼歌剧艺术指导",
+      "disciplines": [
+        "opera_coaching",
+        "collaborative_piano"
+      ],
+      "country": "IT",
+      "city": "Spoleto",
+      "location": "Spoleto, Italia",
+      "timezone": "Europe/Rome",
+      "source_url": "https://tls-belli.it/lavora-con-noi/",
+      "source_name": "Teatro Lirico Sperimentale A. Belli",
+      "checked_at": "2026-12-30T13:39:35+01:00",
+      "last_verified_at": "2026-12-30T13:39:35+01:00",
+      "publication_status": "published",
+      "review_status": "verified",
+      "publisher_status": "official",
+      "evidence": [
+        {
+          "url": "https://tls-belli.it/lavora-con-noi/",
+          "excerpt": "Assunzione di n. 2 maestri collaboratori a tempo pieno e determinato … ore 23.59 del 31/01/2027",
+          "checked_at": "2026-12-30T13:39:35+01:00"
+        },
+        {
+          "url": "https://tls-belli.it/wp-content/uploads/2026/12/Pianisti_avviso_sel_def.pdf",
+          "excerpt": "maestro collaboratore di sala … accompagnatore dei cantanti per concerti … e durante la Stagione Lirica Sperimentale di Spoleto e dell’Umbria.",
+          "checked_at": "2026-12-30T13:39:35+01:00",
+          "pdf_page": 1
+        }
+      ],
+      "opportunity_type": "theatre_recruitment",
+      "official_pdf_url": "https://tls-belli.it/wp-content/uploads/2026/12/Pianisti_avviso_sel_def.pdf",
+      "application_deadline_at": "2027-01-31T23:59:00+01:00",
+      "audition_start_at": "2027-02-13T00:00:00+01:00",
+      "audition_end_at": "2027-02-13T23:59:59+01:00",
+      "role": "Maestro collaboratore di sala · 排练、歌手指导及音乐会伴奏",
+      "age_label_zh": "申请时须超过 18 岁",
+      "eligibility_summary": "全职季节合同。须有钢琴文凭或具备专业演奏与伴奏能力，熟悉歌剧曲目。非欧盟申请人须持允许在意大利工作的居留许可。另有法律及健康要求，详见简章第 1 页。",
+      "materials_zh": "按简章第 2 页逐项声明，附签名简历、有效身份证件、照片及学历证明或自我声明（如有）。通过 PEC 发至 sperimentalespoleto@pec.it，主题写姓名及 Selezione Pianisti -Maestri Collaboratori。",
+      "benefits_zh": "税前日薪 60 欧元（含各项津贴），另提供合住房间床位。",
+      "notes": "选拔包括自选钢琴曲、三项视奏及面试。2 月 5 日起查询个人考试时段。",
+      "announcement_url": "https://tls-belli.it/lavora-con-noi/"
+    },
+    {
+      "id": "opera-lucca-summer-2027",
+      "title": "Opera Lucca 2027 · Singers & Pianists",
+      "title_zh": "卢卡歌剧暑期项目 · 歌唱、合作钢琴与艺术指导奖学金",
+      "disciplines": [
+        "vocal",
+        "opera_coaching",
+        "collaborative_piano"
+      ],
+      "country": "IT",
+      "city": "Lucca",
+      "location": "Lucca, Italia",
+      "timezone": "Europe/Rome",
+      "source_url": "https://www.operalucca.org/apply",
+      "source_name": "Opera Lucca",
+      "checked_at": "2026-12-30T13:39:35+01:00",
+      "last_verified_at": "2026-12-30T13:39:35+01:00",
+      "publication_status": "published",
+      "review_status": "verified",
+      "publisher_status": "official",
+      "evidence": [
+        {
+          "url": "https://www.operalucca.org/apply",
+          "excerpt": "Applications are open and casting has begun. Submit recordings by January 24th, 2027. … We are accepting applications for 2027! Submit by January 24th, 2027.",
+          "checked_at": "2026-12-30T13:39:35+01:00"
+        },
+        {
+          "url": "https://www.operalucca.org/programs/piano",
+          "excerpt": "One full-tuition fellowship is available for an outstanding pianist to play the mainstage opera and other assigned repertoire as well as assist with coaching.",
+          "checked_at": "2026-12-30T13:39:35+01:00"
+        },
+        {
+          "url": "https://www.operalucca.org/",
+          "excerpt": "Opera Lucca is a summer festival for singers, pianists, and composers. … June 5th through July 4th, 2027.",
+          "checked_at": "2026-12-30T13:39:35+01:00"
+        }
+      ],
+      "opportunity_type": "young_artist",
+      "application_url": "https://www.operalucca.org/apply",
+      "performance_start_at": "2027-06-05T00:00:00+02:00",
+      "performance_end_at": "2027-07-04T23:59:59+02:00",
+      "fee_label_zh": "申请费 30 美元，不退。学费及住宿另计。",
+      "eligibility_summary": "意大利语学习与歌剧排演。申请时请按方向准备视频。",
+      "tracks": [
+        {
+          "role": "歌唱 · Singers",
+          "disciplines": [
+            "vocal"
+          ],
+          "source_url": "https://www.operalucca.org/programs/voice",
+          "materials_zh": "两首风格不同的作品，优先意大利语。《波希米亚人》主角另有指定曲目。"
+        },
+        {
+          "role": "合作钢琴 · Standard audition",
+          "disciplines": [
+            "collaborative_piano"
+          ],
+          "source_url": "https://www.operalucca.org/programs/piano",
+          "materials_zh": "两段对比作品视频，优先意大利歌剧。没有与歌手合作经验者可与器乐演奏者录制。"
+        },
+        {
+          "role": "歌剧排练与助教 · Piano Fellowship",
+          "disciplines": [
+            "opera_coaching",
+            "collaborative_piano"
+          ],
+          "source_url": "https://www.operalucca.org/programs/piano",
+          "materials_zh": "《波希米亚人》第 2、3 幕指定片段视频、简历和教师直接发送的推荐信。",
+          "benefits_zh": "一名全额学费奖学金，承担主剧排练及协助指导。"
+        }
+      ],
+      "application_deadline_date": "2027-01-24",
+      "announcement_url": "https://www.operalucca.org/apply"
     }
   ]
 }

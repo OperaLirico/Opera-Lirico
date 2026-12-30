@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automatically publish announced vocal events from verified organiser-owned pages."""
+"""Automatically publish announced music events from verified organiser-owned pages."""
 from __future__ import annotations
 import hashlib, json, re
 from datetime import date, datetime
@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 from discover_masterclasses import canonical_url, is_already_published, is_generic_candidate_title
 from discover_italian_vocal_web import ITALIAN_MONTHS, extract_event_dates
 from social_sources import untrusted_publisher
+from disciplines import disciplines, labels, specialist, last_deadline, past_local_day
 
 ROOT=Path(__file__).resolve().parent
 MC_CANDIDATES=ROOT/"data/masterclass_candidates.json"
@@ -21,7 +22,7 @@ ROME=ZoneInfo("Europe/Rome")
 VOICE=re.compile(r"\b(soprano|soprani|sopranos|mezzo[- ]soprano|mezzosoprano|mezzosoprani|contralto|contralti|countertenor|tenor|tenori|baritone|baritono|baritoni|bass|basso|bassi|cantante|cantanti|singer|singers|vocalist|vocalists|voice|vocal|singing|opera singer|canto lirico|canto)\b",re.I)
 INSTRUMENTAL_TITLE=re.compile(r"\b(contrabbasso|double bass|pianoforte|piano|violino|violin|viola|violoncello|cello|flauto|flute|oboe|clarinetto|clarinet|sassofono|saxophone|tromba|trumpet|trombone|chitarra|guitar|arpa|harp|percussioni|percussion|organo|organ)\b",re.I)
 MASTERCLASS=re.compile(r"\b(master.?class|masterclass|corso di perfezionamento|lezioni intensive)\b",re.I)
-OPPORTUNITY=re.compile(r"\b(audizion\w*|selezion\w*|concorso|competizion\w*|competition|competitions|bando|call for|young artist|academy|ruolo|ruoli|cantanti esterni)\b",re.I)
+OPPORTUNITY=re.compile(r"\b(audizion\w*|selezion\w*|assunzione|concorso|competizion\w*|competition|competitions|bando|call for|young artist|academy|ruolo|ruoli|cantanti esterni)\b",re.I)
 REFERENCE_ONLY_PAGE=re.compile(r"(?:/faq(?:/|$)|/domande-frequenti(?:/|$)|frequently[- ]asked[- ]questions|domande frequenti)",re.I)
 VOICE_MAP=[(re.compile(p,re.I),v) for p,v in [(r"\bsoprano|\bsoprani","soprano"),(r"\bmezzo[- ]soprano|\bmezzosoprano|\bmezzosoprani","mezzo_soprano"),(r"\bcontralto|\bcontralti","contralto"),(r"\bcountertenor","countertenor"),(r"\btenor|tenore|tenori","tenor"),(r"\bbaritone|baritono|baritoni","baritone"),(r"\bbass|basso|bassi","bass")]]
 
@@ -65,7 +66,7 @@ def course_dates(context):
     return []
 
 def masterclass(c,today,stamp):
-    if untrusted_publisher(c): return None
+    if untrusted_publisher(c) or c.get("review_status") in {"rejected","needs_re_review"}: return None
     url=canonical_url(c.get("source_url","")); title=clean(c.get("title_hint"),240)
     excerpt=clean(c.get("evidence_excerpt"),2000)
     context=[clean(x,500) for x in c.get("date_context",[]) if clean(x)]
@@ -73,20 +74,23 @@ def masterclass(c,today,stamp):
     if c.get("publisher_status")!="official" or c.get("source_type")!="organizer": return None
     if is_generic_candidate_title(title, clean(c.get("source_name"),180)): return None
     if not https(url) or len(title)<8 or len(excerpt)<80 or not context: return None
-    if not MASTERCLASS.search(blob) or not VOICE.search(blob): return None
+    tags = disciplines(title, VOICE.search(blob))
+    if not MASTERCLASS.search(blob) or not tags: return None
+    if specialist(title) and (not set(tags).issubset(disciplines(excerpt,False)) or
+            re.search(r"\b(jazz|pop|violino|violoncello|flauto|chitarra)\b",title,re.I)): return None
     dates=course_dates(context)
     if not dates or dates[-1]<today.isoformat() or CANCELLED.search(blob): return None
     stamp=c.get("checked_at") or stamp
     name=clean(c.get("source_name"),180); cid=clean(c.get("candidate_id"),40)
     if not name or not cid: return None
     return {"id":ident("auto-masterclass",cid,url),
-      "start_at":datetime.fromisoformat(dates[0]).replace(tzinfo=ROME).isoformat(),
+      "disciplines":tags,"start_at":datetime.fromisoformat(dates[0]).replace(tzinfo=ROME).isoformat(),
       "end_at":datetime.fromisoformat(dates[1]).replace(hour=23,minute=59,second=59,tzinfo=ROME).isoformat(),"title":title,"source_name":name,"source_url":url,
       "publisher_status":"official","review_status":"verified","publication_status":"published",
       "checked_at":clean(c.get("checked_at")) or stamp,"last_verified_at":stamp,
       "evidence":[{"url":url,"excerpt":excerpt,"checked_at":stamp}],
-      "title_zh":title,"description_zh":"主办方官方页面已公布该声乐大师班/课程信息，系统据此自动收录。日期与课程安排线索："+ "；".join(context[:4])+"。费用、资格、教师及报名方式等未明确字段，请以主办方公告为准。",
-      "date_label_zh":"；".join(context[:3])[:600],"focus_zh":"声乐大师班 / 课程信息","fee_label_zh":"以主办方官方公告为准"}
+      "title_zh":title,"description_zh":"课程安排："+ "；".join(context[:4])+"。费用、资格、教师及报名方式等未明确字段，请以主办方公告为准。",
+      "date_label_zh":"；".join(context[:3])[:600],"focus_zh":labels(tags)+"大师班 / 课程信息","fee_label_zh":"以主办方官方公告为准"}
 
 def publishable_masterclasses(candidates,published_items,today,stamp):
     """Reject generic organizer pages and events already represented by curated records."""
@@ -200,7 +204,7 @@ def opportunity(p,domains,today,stamp):
     url=clean(p.get("final_url") or p.get("url"),2000); domain=host(url)
     title=clean(p.get("title"),300); excerpt=clean(p.get("content_excerpt"),2000); blob=title+" "+excerpt
     if REFERENCE_ONLY_PAGE.search(url) or REFERENCE_ONLY_PAGE.search(title): return None
-    if p.get("fetch_status")!="ok" or p.get("classification")!="potential_vocal_opportunity": return None
+    if p.get("fetch_status")!="ok" or p.get("classification") not in {"potential_vocal_opportunity","potential_music_opportunity"}: return None
     if p.get("monitor_only") or not https(url) or not urlsplit(url).path.strip("/"): return None
     if p.get("source_domain") and p["source_domain"].removeprefix("www.") != domain: return None
     years = re.findall(r"(?<!\d)(20\d{2})\s*[/–-]\s*(20\d{2}|\d{2})(?!\d)", title)
@@ -211,7 +215,16 @@ def opportunity(p,domains,today,stamp):
         return None
     if p.get("extraction_status","").startswith("pdf_ocr"): return None
     if not https(url) or domain not in domains or len(excerpt)<120: return None
-    if not OPPORTUNITY.search(blob) or not VOICE.search(blob): return None
+    tags = disciplines(title, VOICE.search(blob))
+    if not OPPORTUNITY.search(blob) or not tags: return None
+    if MASTERCLASS.search(title) and specialist(title): return None
+    if specialist(title):
+        # Require the same discipline in organizer copy, an explicit call and a proven deadline.
+        if (p.get("extractor_version", 0) < 6
+                or not OPPORTUNITY.search(title) or not set(tags).issubset(disciplines(excerpt, False))
+                or re.search(r"\b(?:violino|violin|cello|violoncello|flauto|oboe|clarinetto|chitarra|jazz|pop|graduatoria|risultati|vincitori|recital|closed|scaduto)\b", title, re.I)):
+            return None
+    elif p.get("classification")=="potential_music_opportunity": return None
     # Some conservatory pages append related announcements or site-wide news to
     # their extracted text. Do not let a vocal notice in that unrelated text turn
     # an instrument-specific course/admission page into a singer opportunity.
@@ -219,7 +232,7 @@ def opportunity(p,domains,today,stamp):
     # A student-assistant job can mention singing in a list of supported classes.
     if re.search(r"\bcollaborazion[ei]\s+studentesch[ea]\b", title+" "+excerpt[:250], re.I):
         return None
-    if INSTRUMENTAL_TITLE.search(title) and not VOICE.search(title): return None
+    if INSTRUMENTAL_TITLE.search(title) and not VOICE.search(title) and not specialist(title): return None
     if len(re.findall(r"20\d\d-\d\d-\d\dT\d\d:\d\d", excerpt)) > 1: return None
     if CANCELLED.search(blob) or p.get("review_status") in {"rejected","needs_re_review"}: return None
     if len(set(p.get("application_deadline_candidates",[])))>1: return None
@@ -229,7 +242,14 @@ def opportunity(p,domains,today,stamp):
     if p.get("application_deadline_candidates") and not deadlines: return None
     if p.get("classified_event_date_candidates") and not events: return None
     kind = classify_type(blob)
-    if kind == "vocal_competition":
+    if specialist(title):
+        if re.search(r"assunzione|posto di|recruitment|staff pianist",title,re.I):
+            kind = "theatre_recruitment"
+        elif kind == "vocal_competition":
+            kind = "music_competition"
+        elif kind in {"opera_role","other_vocal"}:
+            kind = "music_call"
+    if kind in {"vocal_competition","music_competition"}:
         events = competition_period(excerpt, events)
         if events is None or (events and deadlines and deadlines[0] > events[0]):
             return None
@@ -246,14 +266,14 @@ def opportunity(p,domains,today,stamp):
     voices=[v for pat,v in VOICE_MAP if pat.search(blob)] or ["unspecified"]
     if re.search(r"\ball voices|tutte le vocalità|tutte le voci\b",blob,re.I): voices=["all_voices"]
     item={"id":ident("auto-official-opportunity",url,title),"title":title or clean(urlsplit(url).path.rsplit("/",1)[-1],240),
-      "opportunity_type":kind,"voice_types":sorted(set(voices)),
+      "opportunity_type":kind,"disciplines":tags,"voice_types":sorted(set(voices)) if "vocal" in tags else [],
       "location":", ".join(p.get("regions") or []) or "意大利（具体地点见官方公告）",
       "source_name":name,"source_url":url,"announcement_url":url,
       "publisher_status":"official","review_status":"verified","publication_status":"published",
       "checked_at":clean(p.get("extracted_at")) or stamp,"last_verified_at":stamp,
       "evidence":[{"url":url,"excerpt":excerpt,"checked_at":stamp}],
       "title_zh":title or name,
-      "notes":"官方机构页面明确发布了声乐相关机会，系统自动收录。申请截止日期："+("、".join(deadlines) if deadlines else "官方页面未明确")+"；活动日期："+("、".join(events) if events else "官方页面未明确")+"。年龄、费用、申请材料及具体安排以官方公告为准。"}
+      "notes":"申请截止日期："+("、".join(deadlines) if deadlines else "官方页面未明确")+"；活动日期："+("、".join(events) if events else "官方页面未明确")+"。年龄、费用、申请材料及具体安排以官方公告为准。"}
     if urlsplit(url).path.lower().endswith(".pdf"):
         item["official_pdf_url"] = url
     else:
@@ -261,6 +281,10 @@ def opportunity(p,domains,today,stamp):
     if events:
         item["audition_start_at"]=datetime.fromisoformat(events[0]).replace(tzinfo=ROME).isoformat()
         item["audition_end_at"]=datetime.fromisoformat(events[-1]).replace(hour=23,minute=59,second=59,tzinfo=ROME).isoformat()
+    if specialist(title):
+        kind_zh = {"theatre_recruitment":"招聘", "music_competition":"比赛", "academy":"研修",
+                   "conservatory_admission":"招生", "young_artist":"青年艺术家计划"}.get(kind, "招募")
+        item["title_zh"] = name+" · "+labels(tags)+kind_zh+"（"+title+"）"
     if deadlines: item["application_deadline_date"]=deadlines[0]
     return item
 
@@ -297,6 +321,9 @@ def opportunity_notice_keys(item, fields=("source_url", "official_pdf_url", "ann
 def exclude_curated_opportunities(candidates, published_items):
     """Do not publish a second listing or overwrite curated deadlines from extraction."""
     curated = set()
+    directions = {(canonical_url(url), x.get("application_deadline_date") or x.get("application_deadline_at","")[:10])
+                  for x in published_items if x.get("tracks") and x.get("review_status")=="verified"
+                  for url in [x.get("source_url"), x.get("official_pdf_url"), *(e.get("url") for e in x.get("evidence",[])), *(t.get("source_url") for t in x.get("tracks",[]))] if url}
     competition_forms = set()
     for item in published_items:
         if (item.get("id", "").startswith("auto-") or item.get("publisher_status") != "official"
@@ -313,6 +340,8 @@ def exclude_curated_opportunities(candidates, published_items):
                     competition_forms.add((key, deadline))
 
     def is_duplicate(item):
+        if (canonical_url(item["source_url"]),item.get("application_deadline_date")) in directions:
+            return True
         # The candidate primary URL is its identity. A linked regulation can
         # be shared by distinct notices, roles or voice-specific forms.
         keys = opportunity_notice_keys(item, ("source_url",))
@@ -342,7 +371,7 @@ def merge(path,incoming,keyfn,today=None,cancelled=()):
         key=keyfn(new)
         if key in index:
             i=index[key]; old=items[i]; merged={**new,**old}
-            if old.get("publication_status")=="archived" or old.get("deadline_conflict"): continue
+            if old.get("publication_status")=="archived" or old.get("deadline_conflict") or old.get("tracks"): continue
             if old.get("checked_at","") > new.get("checked_at",""): continue
             if not old.get("id","").startswith("auto-") and old.get("review_status")=="verified":
                 # Preserve curated title, eligibility and time precision.
@@ -350,6 +379,8 @@ def merge(path,incoming,keyfn,today=None,cancelled=()):
                 if new.get("application_deadline_date") and (old.get("application_deadline_date") or (old.get("application_deadline_at") or "")[:10]) != new["application_deadline_date"]:
                     continue
             if old.get("id","").startswith("auto-"):
+                if new.get("disciplines") and not old.get("tracks"):
+                    merged["disciplines"]=new["disciplines"]
                 for k in ("application_deadline_date","start_at","end_at","audition_start_at","audition_end_at"):
                     if k in new and not (k=="application_deadline_date" and old.get("application_deadline_at")):
                         merged[k]=new[k]
@@ -372,14 +403,14 @@ def merge(path,incoming,keyfn,today=None,cancelled=()):
         for row in items:
             if row.get("publication_status")!="published": continue
             end=row.get("end_at") or row.get("performance_end_at") or row.get("audition_end_at")
-            deadline=row.get("application_deadline_at") or row.get("application_deadline_date")
+            deadline=last_deadline(row)
             if "opportunity_type" not in row:
                 # A dated course remains visible after registration closes.
                 # Without a session date, the application deadline is the only known cutoff.
                 end = end or row.get("start_at")
                 if end: deadline = None
             auto_cancelled = row.get("id","").startswith("auto-") and keyfn(row) in cancelled
-            if auto_cancelled or any(v and v[:10]<today.isoformat() for v in (end,deadline)):
+            if auto_cancelled or any(past_local_day(row,v,today) for v in (end,deadline)):
                 row["publication_status"]="archived"
                 updated+=1
     if added or updated:

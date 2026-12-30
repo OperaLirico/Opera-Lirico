@@ -173,10 +173,10 @@ function page(path,title,sub,content,desc,crumbs=[],schema=null,noindex=false){
   emit(path,html,title+'｜OperaLab',desc.slice(0,155),crumbs,schema,noindex);
 }
 const directory=['全站目录','directory/'];
-page('directory/','声乐学习与舞台机会','OperaLab',
+page('directory/','古典音乐学习与舞台机会','OperaLab',
   '<ul>'+Object.entries(sections).map(([s,[n]])=>'<li>'+link('../'+s+'/',n)+'</li>').join('')+
   '<li>'+link('../study/lagrima/','读谱手记 · 偷洒一滴泪')+'</li><li>'+link('../voice-anatomy.html','歌唱发声解剖')+'</li></ul>',
-  'OperaLab 全站目录。按栏目查找欧洲歌剧试镜、声乐比赛、剧院、意大利音乐学院、声乐大师班、歌剧乐谱、读谱手记和发声解剖。');
+  'OperaLab 全站目录。按栏目查找欧洲歌剧试镜、钢琴与声乐比赛、剧院艺术指导、合作钢琴、意大利音乐学院、大师班、歌剧乐谱、读谱手记和发声解剖。');
 for(const [group,[name,target,en]] of Object.entries(sections)){
   page(group+'/',name,en,link('../'+target,'打开互动查询')+list(group,'../'),words(name,en,'OperaLab 分类目录',rows.filter(r=>r.group===group).slice(0,3).map(r=>r.title).join('、')),[directory]);
 }

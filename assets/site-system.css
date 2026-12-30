@@ -197,3 +197,50 @@ html body :is(.card-link,.doc-link,.master-link,.tile,.plain,.bookmark):active{t
 ::selection{background:#e2c6bd;color:#351421}
 input,textarea{caret-color:var(--ol-brand)}
 html body .mast .wordmark{letter-spacing:-.039em}
+
+/* Shared across the agenda, calls, schools, training and course listings. */
+.discipline-filter:not([hidden]) {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin:0 0 16px;
+}
+.discipline-filter button {
+  min-height:44px;
+  padding:7px clamp(9px, 1.5vw, 16px);
+  border:1px solid #cbb0b4;
+  border-radius:24px;
+  background:#fffaf6;
+  color:#612134;
+  font:inherit;
+  font-size:14px;
+  line-height:1.45;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.discipline-filter button[aria-pressed=true] {
+  background:#652338;
+  color:white;
+  border-color:#652338;
+}
+.discipline-filter button:focus-visible {outline:3px solid #986025;outline-offset:2px}
+.application-track,.program-links {
+  padding:12px 14px;
+  border-left:3px solid #8a4354;
+  background:#faf3ef;
+  color:#482332;
+  overflow-wrap:anywhere;
+}
+.program-links a {display:block; padding:10px 0}
+@media (max-width:400px) {
+  .discipline-filter:not([hidden]) {gap:4px}
+  .discipline-filter button {padding-inline:6px;font-size:13px;flex:auto}
+}
+.practice-notes {margin:12px 0;color:#522235;line-height:1.75}
+.practice-notes summary {cursor:pointer;padding:12px 0;font-weight:600}
+@media (max-width:620px) {
+  .opening.has-stages .stage-tools {margin-top:10px}
+}
+@media (max-width:350px) {
+  html body #home-title {font-size:8.4vw}
+}

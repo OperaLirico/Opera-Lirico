@@ -89,7 +89,7 @@ def _deadline_order(item):
 def eligible_items(items: list[dict], now: dt.datetime) -> list[dict]:
     if now.utcoffset() is None:
         raise ValueError("now must be timezone-aware")
-    return sorted((item for item in items if is_open_call(item, now)), key=_deadline_order)
+    return sorted((item for item in items if "vocal" in item.get("disciplines", ["vocal"]) and is_open_call(item, now)), key=_deadline_order)
 
 
 def item_voices(item: dict) -> set[str]:

@@ -8,6 +8,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+from disciplines import last_deadline
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
@@ -39,16 +40,19 @@ def host(url):
 def target_urls(record):
     # Only use the organization's official published evidence. Do not follow application forms.
     urls = [record.get(k) for k in ("source_url", "announcement_url", "official_pdf_url")]
-    if record.get("deadline_conflict"):
+    if record.get("deadline_conflict") or record.get("tracks"):
         urls.extend(x["url"] for x in record["evidence"] if host(x["url"])==host(record["source_url"]))
     return list(dict.fromkeys(u for u in urls if u and u.startswith("https://") and host(u)))
 
 
-SIGNAL_VERSION = 3
+SIGNAL_VERSION = 4
 
 
 def normalize_dates(text):
     # This normalization is for review signals only. It never writes application dates.
+    # Printed PDFs can split the final year digit and punctuate an hour as a sentence.
+    text = re.sub(r"\b(ore \d{1,2})\s*\.\s*(\d{2})\b", r"\1:\2", text, flags=re.I)
+    text = re.sub(rf"\b(\d{{1,2}} (?:{'|'.join(ITALIAN_MONTHS)}) 20\d) (\d)\b", r"\1\2", text, flags=re.I)
     months = dict(zip(calendar.month_name[1:], ITALIAN_MONTHS))
     names = "|".join(months)
     text = re.sub(rf"\b({names})\s+(\d{{1,2}})(?:\s*(?:st|nd|rd|th))?,?\s+(20\d{{2}})\b",
@@ -67,8 +71,10 @@ def signals(text):
     fee_tokens += re.findall(r"(?:ricevuta di bonifico bancario di|receipt of a) (?:Euro?|€)\s*(\d{1,4}(?:[.,]\d{2})?)",text,re.I)
     fee_tokens += re.findall(r"quota di iscrizione(?: su [a-z]+)?(?: \([^)]{1,35}\))?\s*:?\s*(\d{1,4}(?:[.,]\d{2})?)\s*(?:€|euro\b)", text, re.I)
     fees = sorted({float(f.replace(",", ".")) for f in fee_tokens})
+    # "Salvo proroghe" after the employment period is not a change to the call.
+    notices = re.sub(r"\bsalvo\s+(?:eventuali\s+)?proroghe\b", "", text, flags=re.I)
     return {"deadlines": dates[-10:], "fees": fees[:10], "cancelled": bool(CANCEL.search(text)),
-            "extension": bool(EXTEND.search(text))}
+            "extension": bool(EXTEND.search(notices))}
 
 
 def inspect_response(url, fetched, previous, now):
@@ -178,7 +184,7 @@ def run(data=DATA, now=None, limit=48):
         for record in json.loads((data / (catalog + ".json")).read_text(encoding="utf-8"))["items"]:
             if (record.get("publication_status"), record.get("review_status"), record.get("publisher_status")) != ("published","verified","official"):
                 continue
-            cutoff = record.get("application_deadline_at") or record.get("application_deadline_date")
+            cutoff = last_deadline(record)
             days = (datetime.fromisoformat(cutoff).date() - now.date()).days if cutoff else 999
             if days < 0:
                 continue

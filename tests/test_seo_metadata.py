@@ -10,12 +10,12 @@ MASTER = (ROOT / "masterclasses.html").read_text(encoding="utf-8")
 
 class SeoAndSharingTests(unittest.TestCase):
     def test_homepage_has_canonical_and_social_preview_metadata(self):
-        self.assertIn('<title>OperaLab｜声乐学习、歌剧试镜、乐谱与意大利音乐考学平台</title>', HOME)
+        self.assertIn('<title>OperaLab｜古典音乐学习、招募比赛、乐谱与意大利音乐考学平台</title>', HOME)
         self.assertIn('property="og:site_name" content="OperaLab"', HOME)
-        self.assertIn('property="og:title" content="OperaLab｜声乐学习、歌剧试镜、乐谱与意大利音乐考学平台"', HOME)
-        self.assertIn('name="twitter:title" content="OperaLab｜声乐学习、歌剧试镜、乐谱与意大利音乐考学平台"', HOME)
+        self.assertIn('property="og:title" content="OperaLab｜古典音乐学习、招募比赛、乐谱与意大利音乐考学平台"', HOME)
+        self.assertIn('name="twitter:title" content="OperaLab｜古典音乐学习、招募比赛、乐谱与意大利音乐考学平台"', HOME)
         self.assertIn('name="page-type" content="software"', HOME)
-        self.assertIn('欧洲声乐学习与舞台机会', HOME)
+        self.assertIn('欧洲古典音乐学习与舞台机会', HOME)
         self.assertIn('招募与比赛', HOME)
         self.assertNotIn('Italia Audizioni', HOME)
         self.assertIn('rel="canonical" href="https://operalirico.github.io/Opera-Lirico/"', HOME)
@@ -82,12 +82,12 @@ class SeoAndSharingTests(unittest.TestCase):
         self.assertIn('class="master-card-icon"', page)
 
     def test_masterclass_page_has_page_specific_share_metadata(self):
-        self.assertIn('<title>欧洲声乐大师班与专业进修｜OperaLab.</title>', MASTER)
+        self.assertIn('<title>欧洲声乐与钢琴大师班与专业进修｜OperaLab.</title>', MASTER)
         self.assertIn('property="og:site_name" content="OperaLab"', MASTER)
         self.assertNotIn('Italia Audizioni', MASTER)
         self.assertIn('rel="canonical" href="https://operalirico.github.io/Opera-Lirico/masterclasses.html"', MASTER)
-        self.assertIn('property="og:title" content="欧洲声乐大师班与专业进修｜OperaLab."', MASTER)
-        self.assertIn('name="twitter:title" content="欧洲声乐大师班与专业进修｜OperaLab."', MASTER)
+        self.assertIn('property="og:title" content="欧洲声乐与钢琴大师班与专业进修｜OperaLab."', MASTER)
+        self.assertIn('name="twitter:title" content="欧洲声乐与钢琴大师班与专业进修｜OperaLab."', MASTER)
         self.assertIn('name="twitter:card" content="summary_large_image"', MASTER)
 
     def test_voice_anatomy_page_has_page_specific_share_metadata(self):
