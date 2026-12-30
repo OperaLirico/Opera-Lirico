@@ -1,5 +1,11 @@
 # REA 自主能力评估与 OperaLab 质量工程升级计划
 
+## 2026-12-30 · E37 · 独立核对三个生产批次和多专业迁移
+
+E36 之后三次采集各检查 228 条。逐网址对比父提交与采集提交的观察时间、指纹、非空正文和发布限制，核对 [8eed013](https://github.com/OperaLirico/Opera-Lirico/actions/runs/52710209348)、[cb7dbe3](https://github.com/OperaLirico/Opera-Lirico/actions/runs/52753207651)、[359b772](https://github.com/OperaLirico/Opera-Lirico/actions/runs/52755525324) 的日志。按读取、待提取、受限、失败顺序，分别为 153/1/74/0、216/4/6/2、220/0/6/2。第一批的 74 条受限中有 67 条是站点返回了 HTML 而非访问规则。三批均无到期的专用复查。原 125 条中 13 条可读、105 条错误、7 条访问规则未确认。样本外另有 45 条普通待查。含待提取与验证限制，按网址并集共 230 条，不能与起初的 125 条直接比较。
+
+359b772 上重跑原基准为 48/50，A08 与 A16 因多专业分类迁移失败。原有标签、声部、日期、渠道与短输入分类按 8eed013 的固定摘要重放。同时要求当前目录的多专业标题和类型正确，声乐、钢琴、合作钢琴均与相应组别匹配。使用 10 个原始 HTML 运行 `python tests/operalab_bench.py --html-dir 路径`，C04 和 C10 还分别验证主办方第 1、6、8 组。没有原始 HTML 时只验证摘录。用 `python -m unittest discover -s tests -p test_operalab_bench.py` 验证缺组、错配、日期漂移和历史标签破坏都会失败。仅改测试和交接文档。回滚时还原本次基准改动并保留迁移失败记录，不回退已核实的专业信息。
+
 ## 2026-12-30 · E36 · 收到响应但没有正文
 
 [正式批次 16c8fbf](https://github.com/OperaLirico/Opera-Lirico/actions/runs/52708646354) 检查 228 页，原统计 211 页成功，7 页等待访问规则，10 页仍缺少正文。逐条对照上次观察时间后，发现 211 页中仅 210 页有非空正文。复查[主办方页面](https://www.associazionestravinsky.it/master-class-di-canto-lirico/)发现有标题，正文区域为空。不得用页脚、图片名称或旧活动推断当前机会。
