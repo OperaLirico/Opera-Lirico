@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-30T13:49:38+01:00",
-  "requests": 1,
+  "generated_at": "2026-12-30T14:04:14+01:00",
+  "requests": 9,
   "records": [
     {
       "verified_scans": {},
@@ -49,15 +49,16 @@
     {
       "verified_scans": {},
       "id": "amigdala-xvi-opera-singing-online-2027",
-      "name": "第16届 Amigdala 国际音乐比赛：线上歌剧演唱组（2027）",
+      "name": "第16届 Amigdala 国际音乐比赛 · 线上赛（声乐、钢琴与室内乐）",
       "urgent": false,
       "urls": [
-        "https://www.amigdalainternationalcompetition.it/regulation/"
+        "https://www.amigdalainternationalcompetition.it/regulation/",
+        "https://www.amigdalainternationalcompetition.it/iscrizione/"
       ],
       "issues": [],
       "hold": false,
-      "readable": 1,
-      "last_success": "2026-12-29T04:42:46+01:00"
+      "readable": 2,
+      "last_success": "2026-12-30T14:04:14+01:00"
     },
     {
       "verified_scans": {},
@@ -75,15 +76,17 @@
     {
       "verified_scans": {},
       "id": "auto-official-opportunity-fc97a824ad718ffc",
-      "name": "Amigdala 国际音乐比赛·现场歌剧演唱组（2027）",
+      "name": "第16届 Amigdala 国际音乐比赛 · 西西里现场赛",
       "urgent": false,
       "urls": [
-        "https://www.amigdalainternationalcompetition.it/info-amigdala-international-music-competition-memorial-giuseppe-raciti-live/"
+        "https://www.amigdalainternationalcompetition.it/info-amigdala-international-music-competition-memorial-giuseppe-raciti-live/",
+        "https://www.amigdalainternationalcompetition.it/copia-di-iscrizioni-amigdala-international-music-competition-memorial-g-raciti-online/",
+        "https://www.amigdalainternationalcompetition.it/copia-di-regolamento-amigdala-international-music-competitio-live/"
       ],
       "issues": [],
       "hold": false,
-      "readable": 1,
-      "last_success": "2026-12-29T04:42:46+01:00"
+      "readable": 3,
+      "last_success": "2026-12-30T14:04:14+01:00"
     },
     {
       "verified_scans": {},
@@ -242,6 +245,34 @@
     },
     {
       "verified_scans": {},
+      "id": "music-fest-perugia-piano-2027",
+      "name": "佩鲁贾音乐节 · 钢琴进修与协奏曲演出",
+      "urgent": false,
+      "urls": [
+        "https://musicfestperugia.net/piano-program/"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 1,
+      "last_success": "2026-12-30T14:04:14+01:00"
+    },
+    {
+      "verified_scans": {},
+      "id": "opera-lucca-summer-2027",
+      "name": "卢卡歌剧暑期项目 · 歌唱、合作钢琴与艺术指导奖学金",
+      "urgent": false,
+      "urls": [
+        "https://www.operalucca.org/apply",
+        "https://www.operalucca.org/programs/piano",
+        "https://www.operalucca.org/"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 3,
+      "last_success": "2026-12-30T14:04:14+01:00"
+    },
+    {
+      "verified_scans": {},
       "id": "operastudio-molise-falstaff-2027",
       "name": "Operastudio Molise 2027｜威尔第《法斯塔夫》角色试镜",
       "urgent": false,
@@ -293,6 +324,20 @@
       "hold": false,
       "readable": 2,
       "last_success": "2026-12-30T09:08:05+01:00"
+    },
+    {
+      "verified_scans": {},
+      "id": "spoleto-maestri-collaboratori-2027",
+      "name": "斯波莱托实验歌剧院 · 招聘两名排练钢琴师兼歌剧艺术指导",
+      "urgent": false,
+      "urls": [
+        "https://tls-belli.it/lavora-con-noi/",
+        "https://tls-belli.it/wp-content/uploads/2026/12/Pianisti_avviso_sel_def.pdf"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 2,
+      "last_success": "2026-12-30T14:04:14+01:00"
     },
     {
       "verified_scans": {},
@@ -849,6 +894,149 @@
       "scan": false,
       "digest": "fd4b9c9f974cee854aa360fc11d4d7c80b392b663c519de5f0dceb97c6f1f03e",
       "signal_version": 2
+    },
+    "https://www.operalucca.org/apply": {
+      "last_seen_at": "2026-12-30T14:04:14+01:00",
+      "url": "https://www.operalucca.org/apply",
+      "last_success": "2026-12-30T14:04:14+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-01-24"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "6abea0a8c4328924bfcf36b1fc80222605a0407f1012940151bdcb2d770e0b2f",
+      "signal_version": 4
+    },
+    "https://www.operalucca.org/programs/piano": {
+      "last_seen_at": "2026-12-30T14:04:14+01:00",
+      "url": "https://www.operalucca.org/programs/piano",
+      "last_success": "2026-12-30T14:04:14+01:00",
+      "signals": {
+        "deadlines": [],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "39d61a2992eb98958379fa2ae425c3d061e58efe975061a17e339d2cc82225cc",
+      "signal_version": 4
+    },
+    "https://www.operalucca.org/": {
+      "last_seen_at": "2026-12-30T14:04:14+01:00",
+      "url": "https://www.operalucca.org/",
+      "last_success": "2026-12-30T14:04:14+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-01-24"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "c0e42cb313f4c90fa57c5df722a03d164b1ba248e2e30b4b8589a20efd5b4ea0",
+      "signal_version": 4
+    },
+    "https://tls-belli.it/lavora-con-noi/": {
+      "last_seen_at": "2026-12-30T14:04:14+01:00",
+      "url": "https://tls-belli.it/lavora-con-noi/",
+      "last_success": "2026-12-30T14:04:14+01:00",
+      "signals": {
+        "deadlines": [],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "ec597f5cceff61b25ff0855581cc3d7dd9e81d094ea7030e9fc24bdda504cc8a",
+      "signal_version": 4
+    },
+    "https://tls-belli.it/wp-content/uploads/2026/12/Pianisti_avviso_sel_def.pdf": {
+      "last_seen_at": "2026-12-30T14:04:14+01:00",
+      "url": "https://tls-belli.it/wp-content/uploads/2026/12/Pianisti_avviso_sel_def.pdf",
+      "last_success": "2026-12-30T14:04:14+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-01-31"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "330e0fffb22ca6846a41cda6258b897a61ea9a964fdf8cded3d24ada9b3e0cb3",
+      "signal_version": 4
+    },
+    "https://www.amigdalainternationalcompetition.it/iscrizione/": {
+      "last_seen_at": "2026-12-30T14:04:14+01:00",
+      "url": "https://www.amigdalainternationalcompetition.it/iscrizione/",
+      "last_success": "2026-12-30T14:04:14+01:00",
+      "signals": {
+        "deadlines": [],
+        "fees": [
+          4.0
+        ],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "f3cedd5c0057bac280af1cf7c0eac84c5be352155b01b55528d33b0cc2ce90ff",
+      "signal_version": 4
+    },
+    "https://www.amigdalainternationalcompetition.it/copia-di-iscrizioni-amigdala-international-music-competition-memorial-g-raciti-online/": {
+      "last_seen_at": "2026-12-30T14:04:14+01:00",
+      "url": "https://www.amigdalainternationalcompetition.it/copia-di-iscrizioni-amigdala-international-music-competition-memorial-g-raciti-online/",
+      "last_success": "2026-12-30T14:04:14+01:00",
+      "signals": {
+        "deadlines": [],
+        "fees": [
+          4.0
+        ],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "f3c714d9687ec744593263ce77c21e39834f23228e0d6ca129d123e66ebacf87",
+      "signal_version": 4
+    },
+    "https://www.amigdalainternationalcompetition.it/copia-di-regolamento-amigdala-international-music-competitio-live/": {
+      "last_seen_at": "2026-12-30T14:04:14+01:00",
+      "url": "https://www.amigdalainternationalcompetition.it/copia-di-regolamento-amigdala-international-music-competitio-live/",
+      "last_success": "2026-12-30T14:04:14+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-05-15"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "4c89ba84b59ce87298e1dd09b357b528515a359e4b102677ee6e804943bd6c04",
+      "signal_version": 4
+    },
+    "https://musicfestperugia.net/piano-program/": {
+      "last_seen_at": "2026-12-30T14:04:14+01:00",
+      "url": "https://musicfestperugia.net/piano-program/",
+      "last_success": "2026-12-30T14:04:14+01:00",
+      "signals": {
+        "deadlines": [
+          "2026-11-01",
+          "2027-05-01"
+        ],
+        "fees": [
+          350.0
+        ],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "64fa80046e34788afb66ff364c231071397ceacc37090a8009ba0abd7822ea66",
+      "signal_version": 4
     }
   }
 }
