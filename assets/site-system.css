@@ -238,3 +238,9 @@ html body .mast .wordmark{letter-spacing:-.039em}
 }
 .practice-notes {margin:12px 0;color:#522235;line-height:1.75}
 .practice-notes summary {cursor:pointer;padding:12px 0;font-weight:600}
+@media (max-width:620px) {
+  .opening.has-stages .stage-tools {margin-top:10px}
+}
+@media (max-width:350px) {
+  html body #home-title {font-size:8.4vw}
+}

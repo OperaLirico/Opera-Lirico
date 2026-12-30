@@ -240,12 +240,22 @@ try {
      !(await link.getAttribute('rel')).includes('sponsored')) failures.push('Missing placement disclosure');
   for(const width of [320,390,621,700,768,1440]){
     await promo.setViewportSize({width,height:800});
-    const box=await promo.locator('#boardSearch').boundingBox();
-    for (const selector of ['.stage-partner','.stage-switch']){
-      const rect=await promo.locator(selector).boundingBox();
-      if(rect.x<box.x+box.width && rect.y<box.y+box.height && rect.y+rect.height>box.y)
-        failures.push(selector+' overlaps search at '+width);
-    }
+    // Font loading and the live count can move the cover. Compare boxes in the same frame.
+    const collisions=await promo.evaluate(async()=>{
+      const check=()=>{
+        const box=document.querySelector('#boardSearch').getBoundingClientRect();
+        return ['.stage-partner','.stage-switch'].filter(selector=>{
+          const rect=document.querySelector(selector).getBoundingClientRect();
+          return !rect.width || !rect.height || !box.width || !box.height ||
+            (rect.left<box.right && rect.right>box.left && rect.top<box.bottom && rect.bottom>box.top);
+        });
+      };
+      const initial=check();
+      await document.fonts.ready;
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      return [...new Set([...initial,...check()])];
+    });
+    for(const selector of collisions) failures.push(selector+' overlaps search or is missing at '+width);
   }
   await promo.locator('.stage-pick').first().click();
   if(await link.isVisible() || await link.getAttribute('href')) failures.push('Inactive placement still linked');
