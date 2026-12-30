@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-30T08:57:16+01:00",
+  "generated_at": "2026-12-30T09:10:06+01:00",
   "measurement_note": "Inventory and discovery diagnostics only. Seed counts are not the total number of Italian organizations; located leads are not verified opportunities; unverified location does not mean the lead is irrelevant.",
   "social": {
     "profiles": {
@@ -18,11 +18,11 @@
       },
       {
         "query": "social:instagram:roles",
-        "found": 1
+        "found": 10
       },
       {
-        "query": "social:instagram:profiles:suoniriflessi,teatro.coccia,teatro_rossini_lugo,teatromassimobellini,umbriaensemble,umbriajazzofficial",
-        "found": 5
+        "query": "social:instagram:profiles:unionemusicale,virtuosoebelcantofestival,a.c.luogocomune,accademia.int.mediterraneo,accademiabernardodemuro,accademiabizantina",
+        "found": 3
       },
       {
         "query": "social:facebook:calls",
@@ -30,22 +30,22 @@
       },
       {
         "query": "social:facebook:roles",
-        "found": 2
+        "found": 9
       },
       {
-        "query": "social:facebook:profiles:assmusicalelucchese,associazione-alessandro-scarlatti-ente-morale-1462215653804492,associazione-amici-della-musica-walter-de-angelis-di-campobasso-158483374201113,associazione-culturale-arte-in-musica-794116460601951,associazione-musicale-etnea-1544637062421376,associazione-musicale-maurizio-quintieri-272336392889056",
+        "query": "social:facebook:profiles:associazioneantonstadler,associazioneauditorium,associazionebellini,associazioneculturaledambrosio,associazionemariani,associazionemusicaviva",
         "found": 0
       }
     ],
     "failed": [],
     "raw": {
-      "instagram": 275,
+      "instagram": 276,
       "facebook": 133
     },
     "duplicates": 10,
     "counts": {
       "past": 109,
-      "unmatched": 269,
+      "unmatched": 270,
       "reference": 12,
       "session": 1,
       "change": 5,
@@ -66,7 +66,7 @@
           "instagram": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE44Qm00N25abGpiZXFQV3dmM1FIeWVob2x6SzFGMEdRa0pDSjNGQUtDdVIzMHhwODYyeG1mQTQ4NjJrNzJKQnZ0WnpBdHFZYXd5VkE?oc=5"
         },
         "posted": "2026-11-19",
-        "seen": "2026-12-30T08:53:39+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [
@@ -127,7 +127,7 @@
           "instagram": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5zLWZIQnJDOGs2dHVDZE8ybkpvWjU2V3VnMmFhZkMwZzlpWTZGOVpja2Z2Ul9CNlZjUTZNQW9VdklQcE03b0V5bVRjclNVdWE2TEE?oc=5"
         },
         "posted": "2026-12-10",
-        "seen": "2026-12-30T08:53:39+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [],
@@ -161,7 +161,7 @@
           "instagram": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBlUllVX2ZWUUJ6QUJIWkY0anVzMFlwYTRHcEZHSU1LVGFWSzdxMjdielZPR2lDVHA5UkY2WmtRUkZFNjExYndaakxlQTlaeXdTdkE?oc=5"
         },
         "posted": "2026-11-25",
-        "seen": "2026-12-30T08:53:39+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [],
@@ -195,7 +195,7 @@
           "instagram": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAtVG9yRmhuTDJESTVKT3NpZk51TG1oZ2dXMWFKbHZhOHV5bjRmNUdsNU91S0dEdUJfMTZtLUNqMXJwNk56R1pKdzBnS1ZRbW5MbFE?oc=5"
         },
         "posted": "2026-11-14",
-        "seen": "2026-12-30T08:53:39+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [],
@@ -212,7 +212,7 @@
           "instagram": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1JRmEyd1Z0R25RMGhPaVloQWI0TG1DLTI2YU1hWnJhUFEwQnVnQldXX0kyV0dJTUs1MXVHa2NkMl8tOVhFNWREM1h3Z2dqeWFWZUE?oc=5"
         },
         "posted": "2026-12-26",
-        "seen": "2026-12-30T08:53:39+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [
@@ -232,7 +232,7 @@
           "instagram": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBsZXd2WEhRQ2ljbkpTQ2hzNTlrajlxdVBxSTNWbmxzOHZuZTV0RTZwRlFMWkhSVWs5QlhoMF9kQzV5d0lMN3VZcmVCXzV4RnNHckE?oc=5"
         },
         "posted": "2026-12-22",
-        "seen": "2026-12-29T16:43:41+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [],
@@ -292,7 +292,7 @@
           "instagram": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5SZU1JaWt6TVZKZ1dqUkZIQ1N2RmZLWjNnQ1UxNDJ5WldQVXUyd3N6bTAzdkdkSjBYS0kxaEdGbUlybVo4VlBMZF9OYXFHa1htdlE?oc=5"
         },
         "posted": "2026-12-11",
-        "seen": "2026-12-30T08:53:39+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [],
@@ -310,7 +310,7 @@
           "facebook": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOTEJIX2pIYktjeDk2Zlp0Y0dSTFFCVV96THRKNzFPeGUwYktwSGNZUnRMaGZkN1hjd0FzY2NCakhOVmlxa0EzdjRMb19YanAyeU0wOENZUzNWV29LNjVoZFpXMWh4RlFfeGJ2R2MybTI1a1JNcmtfSDhiRXAwQUtNYTJ5M2hkSTE1anNpVXBydjVjSXVBNTJnZF9xVzd5YkhLY1J2Y1NzeU9DTE9DdmNCTE5LZjM1X1lZeHBFaDVHUFVEMHR6Sl9OV2NtZGk1NkVsQlRrZmdwTk9lUi1PUVdFQw?oc=5"
         },
         "posted": "2026-12-11",
-        "seen": "2026-12-30T08:53:39+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [],
@@ -373,7 +373,7 @@
           "instagram": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE0xVFF5RnROWFI4aVdnV1BmR0NHby0xcXpnRWxJUkdHaG1RSVBRdTJYUS1PdWp2M1Q2LW82NzFjSHFXYnU3TlpEZWJ4OUV5ZHV0QUE?oc=5"
         },
         "posted": "2026-12-04",
-        "seen": "2026-12-30T08:53:39+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [],
@@ -401,7 +401,7 @@
           "instagram": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5TVU5mU2JyWUVJYmx0R0xfMXQyc0I1TGtWalBQbk1rYk9PMjhKWUhGQ2hkWGdqNklwX2JPdGVRVHZydTMxeVpUV09NOG8zNzhEUnc?oc=5"
         },
         "posted": "2026-11-30",
-        "seen": "2026-12-30T08:53:39+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [],
@@ -475,7 +475,7 @@
           "instagram": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE85bGQ3QVFMMUdoQ1Q3VFlGb0NEMGVaVVNpR21nZGZlenBPVEMzWnJ4RHdlT2pGcmFrcElRM1RVVzlGWDFMaGRSRHZ3OTFMVFZVZ1E?oc=5"
         },
         "posted": "2026-11-07",
-        "seen": "2026-12-30T08:53:39+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [],
@@ -489,7 +489,7 @@
           "instagram": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1qSGUzaTNiNHRDVG45ekd0OElEVHBsSkY4eVlhaGFqTzhKM2R0Y2VVWGEyeFN6Z205UTFOa2VfSlFDUjBnU2cwSXZHb3ZiOUhLYkE?oc=5"
         },
         "posted": "2026-11-05",
-        "seen": "2026-12-30T08:53:39+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [],
@@ -545,7 +545,7 @@
           "instagram": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE92emFBUTZaMElCc2djMXBrdVVPRlRCNnE0d2JQc1pDckhVRHloMHlNOFhzM1MyNFkwM3RiMUF4SnJwZURzMDhyOXBya1ZmR0FfOEE?oc=5"
         },
         "posted": "2026-10-14",
-        "seen": "2026-12-30T08:53:39+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [],
@@ -582,6 +582,20 @@
         "voices": [],
         "publication_status": "not_publishable",
         "status": "unmatched",
+        "title": "Audizioni 200.Com 📢 Siamo alla ricerca di nuove voci per Cavalleria Rusticana, l’opera partecipativa che inaugurerà il Festival Como Città della Musica 2027 ✨ 🗓️ Nel pomeriggio di sabato 3 ottobre si terranno le audizioni 👤 Aperte a cantant",
+        "links": {
+          "instagram": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1QVHBzWDFQQUJITWFESHVGYnFpOUtVeTl3Rk1DMk9td1p2YlM0eW5iLXQyY0RrSEZnUGc3LUFVVzRFQllZZkpVSEJ3QjhfSnViSkE?oc=5"
+        },
+        "posted": "2026-09-26",
+        "seen": "2026-12-30T09:06:46+01:00"
+      },
+      {
+        "deadlines": [],
+        "dates": [],
+        "fees": [],
+        "voices": [],
+        "publication_status": "not_publishable",
+        "status": "unmatched",
         "title": "Al termine della finale de 11th Renata Tebaldi Voice Competition Opera Section, incontriamo il presidente della giuria Sebastian F. Schwarz, Casting Manager del Teatro alla Scala di Milano, assieme a Jonathan Friend, Consulente Artistico de",
         "links": {
           "instagram": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE84TUVKaXRsZ25NcmdFQjhKcXRGdDB5UWZHbnMxTjJyQ1lvMU1TU0FmQ2I1U3lxYlJSOGhDWk1EdFU5c2hKMUQ4Y2Z0TzcyQjFRdGNKaU9UV1pGZFp4eXl6WkZnTHk5b28?oc=5"
@@ -601,7 +615,7 @@
           "instagram": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBaaHJnVHFIRm9kTlBIQ2pXNlpMRTlFRFhHMFBsckJnZmJhUGxsbmNsQlM4c2NrRW5QeDRYSUIxbENhNFRWZnZoRkFpRW8xbWNzWnc?oc=5"
         },
         "posted": "2026-09-06",
-        "seen": "2026-12-30T08:53:39+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [],
@@ -615,7 +629,7 @@
           "facebook": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPMFJyZ29ORlcwZzI4SE9GYXVCMlhuUHBaTkJLRDRzTGNEYkx4djBsdzBkYnAzSmFJRUZMV1piaHFLMzRLMkpHLUdFNjYwREt1RDdzSHpBTHFHbGNUV0NrSkFTclp1Z19MY0hNVTRVLVc5aTM0YkJYSVpYZzQ1STlySEtuN0FUQ1BDdmtZYl9FZ01VQkZfNk0tVDlaU2R2VU9tbEpyRU94WGprTmVRZUdMT0lwNUZqMjFMT1lINmFTMVBwUnNnbEJHQmhjNG9laWRSVFo5QjhhRjVQOS02?oc=5"
         },
         "posted": "2026-09-01",
-        "seen": "2026-12-30T08:53:39+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [],
@@ -723,7 +737,7 @@
           "facebook": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOYmk4RkI1YjFMUXVxUWhpazNPd1JISno3UlN5bkJJWGQ1eEMwRE0zLTkzaXhncWRIMWFzVl9QRkRWQTI4YklIaTJkWTFqTlNoaTM1N1pPaTlnYm1UbjFzdDhHRnJYS3hzc0tJSnJ4dWJuVWo0UDRMaFdjSGRuelFucDVVYjllNUJnbU5iNHpoUGlKMmZoZVRGTnNjcUxJSmNqbmhqR2NFcm1qT0I0QkxIYlpHWmFBcmt6WDZhQ0tkNkNzWXJUay1qdWJsbE5FRkRJUVVkbV81Y0Jsb2JNLUlPWWtoVFB6Wm1fZ2cwNTZkOA?oc=5"
         },
         "posted": "2026-04-15",
-        "seen": "2026-12-30T08:53:39+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [],
@@ -765,7 +779,7 @@
           "facebook": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNQk5SNWdaWjdva0R5RWpPdWVpZHFOLTBhWWVSdG5DOU5XYmdyV0c0WW5TdVZrOUV3TmtOdVlEOUdVYUotRzV0UG8xN2NLNlk0YjZUWmdxMnNFRjZCNXJiR2NzX1d1WHltY3ZEY1Z3b005eXZVRG9sSVNzeXBqQXFBaTZoQlMxYVozVzVYQ2ZMSFhuZGdQcVJiWDFIM0N5Y0lwZDFjTHNn?oc=5"
         },
         "posted": "2026-02-24",
-        "seen": "2026-12-30T08:53:39+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [],
@@ -835,7 +849,7 @@
           "facebook": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBiRG9QMXNvb2J4cG1lTzJMQkdHVTRBVjRkYjZBWUZwTS02eUVSNkhwcWFaSzNwaDJ2bHY4SktKR3p5RmNWdk0xWV9DNmRhS1ROaXgxbHJyZDY1TkVLbzJLLUJtZ2VnRHk2cWFnRThpNXluZ1dUX1Z0dWpMdw?oc=5"
         },
         "posted": "2026-01-18",
-        "seen": "2026-12-30T08:53:39+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [],
@@ -849,7 +863,7 @@
           "instagram": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1lSVNVTEo1VDVvT3pySEd2SEtJcUNmOFJZYWdsS3BmX084WmVuQ09qSmpOODJ6Q3QtaU5Wa2NLTDZxVTEwdDZKM05JazRpSEhpRGc?oc=5"
         },
         "posted": "2026-01-10",
-        "seen": "2026-12-30T08:53:39+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [],
@@ -933,7 +947,7 @@
           "instagram": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1TTkhFVlBDeWcxSXFvWmpOeUx0VXYtUlBaclVPZGtJQTRjY1F0bDhaeElNeWVCZHB5T09fMjlWMnk2MXJVMWJfdnZRZzZZaXlDdUE?oc=5"
         },
         "posted": "2026-12-22",
-        "seen": "2026-12-29T16:43:41+01:00"
+        "seen": "2026-12-30T09:06:46+01:00"
       },
       {
         "deadlines": [],
@@ -964,29 +978,11 @@
         },
         "posted": "2026-12-13",
         "seen": "2026-12-23T02:22:35+01:00"
-      },
-      {
-        "deadlines": [],
-        "dates": [
-          "2026-12-10",
-          "2026-12-13",
-          "2027-01-05"
-        ],
-        "fees": [],
-        "voices": [],
-        "publication_status": "not_publishable",
-        "status": "unmatched",
-        "title": "13 dicembre 2026, ore 20 – Catania, Chiesa di Cristo Re ingresso libero CONCERTI DI NATALE 2026 Il Teatro Massimo Bellini celebra la magia del Natale portando in tour la grande musica corale! Dal 10 dicembre 2026 al 5 gennaio 2027, il Coro ",
-        "links": {
-          "facebook": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOUzJCYjlDV1RIcEs5RFhuRkF0c2xBOFZsNDFjSzhRTmM1WjgtMUtqSXdSbEVfQ2pmM3NqWmlJQmV0UjJyNC1Uemg4YmY1LWt2OVVXcTNWRmhKTHo5LTVsRjg0OU9TdEI4S2diYTlheXpDWjlXUDBsYWRldUFlVHJZZXhvVFB3RWhzVElUeDJZSkZjQ1ZxZ09TM3h5c01acnlVYmFjaUtrNVBHaUxvMF9ZQ3RLRTNVNEtzVkNicGpoeFByeUFoWXRmRFNpTWdiTTY1ckE0Mnl4bGc4VFd3UWswWjdFQQ?oc=5"
-        },
-        "posted": "2026-12-13",
-        "seen": "2026-12-19T12:18:32+01:00"
       }
     ]
   },
   "watch": {
-    "generated_at": "2026-12-30T08:55:04+01:00",
+    "generated_at": "2026-12-30T09:08:05+01:00",
     "records": [
       {
         "verified_scans": {},
@@ -1079,7 +1075,7 @@
         "issues": [],
         "hold": false,
         "readable": 2,
-        "last_success": "2026-12-29T04:42:46+01:00",
+        "last_success": "2026-12-30T09:08:05+01:00",
         "evidence": [
           {
             "url": "https://www.agoralyricworld.com/competition",
@@ -1217,7 +1213,7 @@
         "issues": [],
         "hold": false,
         "readable": 1,
-        "last_success": "2026-12-28T15:14:00+01:00",
+        "last_success": "2026-12-30T09:08:05+01:00",
         "evidence": [
           {
             "url": "https://www.cantoalato.it/masterclass/",
@@ -1333,7 +1329,7 @@
         "issues": [],
         "hold": false,
         "readable": 2,
-        "last_success": "2026-12-30T02:53:06+01:00",
+        "last_success": "2026-12-30T09:08:05+01:00",
         "evidence": [
           {
             "url": "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-mezzosoprani/",
@@ -1393,7 +1389,7 @@
         "issues": [],
         "hold": false,
         "readable": 2,
-        "last_success": "2026-12-30T02:53:06+01:00",
+        "last_success": "2026-12-30T09:08:05+01:00",
         "evidence": [
           {
             "url": "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-contralti-soprani-2/",
@@ -1453,7 +1449,7 @@
         "issues": [],
         "hold": false,
         "readable": 2,
-        "last_success": "2026-12-30T02:53:06+01:00",
+        "last_success": "2026-12-30T09:08:05+01:00",
         "evidence": [
           {
             "url": "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-tenori-6/",
@@ -1595,7 +1591,7 @@
         "issues": [],
         "hold": false,
         "readable": 1,
-        "last_success": "2026-12-28T15:14:00+01:00",
+        "last_success": "2026-12-30T09:08:05+01:00",
         "evidence": [
           {
             "url": "https://www.regiumlepidi.com/en/academy/masterclasses",
@@ -1619,7 +1615,7 @@
         "issues": [],
         "hold": false,
         "readable": 2,
-        "last_success": "2026-12-29T04:42:46+01:00",
+        "last_success": "2026-12-30T09:08:05+01:00",
         "evidence": [
           {
             "url": "https://www.seghizzi.it/it/24-concorso-internazionale-di-canto-cameristico-seghizzi/",
@@ -1655,7 +1651,7 @@
         "issues": [],
         "hold": false,
         "readable": 2,
-        "last_success": "2026-12-29T04:42:46+01:00",
+        "last_success": "2026-12-30T09:08:05+01:00",
         "evidence": [
           {
             "url": "https://tls-belli.it/concorso-di-canto/",
@@ -1691,7 +1687,7 @@
         "issues": [],
         "hold": false,
         "readable": 2,
-        "last_success": "2026-12-30T02:53:06+01:00",
+        "last_success": "2026-12-30T09:08:05+01:00",
         "evidence": [
           {
             "url": "https://www.amicidellaliricaborso.it/wp-content/uploads/2026/10/Bando-Premio-Borso-IV_ed_2027.pdf",
@@ -1720,32 +1716,60 @@
   },
   "queue": {
     "pending": {
-      "historic": 1728,
-      "results_or_admin": 974,
-      "instrumental": 656,
-      "active": 353,
+      "historic": 1746,
+      "instrumental": 655,
+      "results_or_admin": 980,
+      "active": 370,
       "duplicate": 52
     },
     "last_batch": {
       "pages_checked": 228,
-      "pages_read": 222,
-      "new_reads": 147,
-      "directory_reads": 46,
-      "access_limited": 3,
-      "fetch_errors": 3
+      "pages_read": 211,
+      "new_reads": 42,
+      "directory_reads": 1,
+      "access_limited": 7,
+      "fetch_errors": 10
     },
     "errors": [
       {
-        "url": "https://www.conservatorio-frosinone.it/media/allegati/124494/Bando%20per%20attivit%c3%a0%20tempo%20parziale%20Orchestra.pdf",
-        "error": "HTTP 404"
+        "url": "https://www.filarmonicapugliese.com/eventi/festival-del-belcanto-15-ott-26/",
+        "error": "missing_article"
       },
       {
-        "url": "https://www.conservatorio-frosinone.it/media/allegati/154735/Bando%20per%20attivit%c3%a0%20tempo%20parziale%20cantanti.pdf",
-        "error": "HTTP 404"
+        "url": "https://www.filarmonicapugliese.com/eventi/1-agosto-concerto-finale-masterclass-molfetta-garden-hotel/",
+        "error": "missing_article"
       },
       {
-        "url": "https://www.conservatorio-frosinone.it/media/allegati/106467/Bando%20per%20attivit%c3%a0%20tempo%20parziale%20Orchestra%20e%20Canto.pdf",
-        "error": "HTTP 404"
+        "url": "https://www.filarmonicapugliese.com/eventi/20-luglio-concerto-finale-masterclass-trani-palazzo-beltrani/",
+        "error": "missing_article"
+      },
+      {
+        "url": "https://www.filarmonicapugliese.com/eventi/concerto-finale-masterclass-di-direzione-dorchestra-4-settembre-molfetta/",
+        "error": "missing_article"
+      },
+      {
+        "url": "https://www.filarmonicapugliese.com/eventi/finale-masterclass-direttore-dorchestra-5-sett-2026/",
+        "error": "missing_article"
+      },
+      {
+        "url": "https://www.filarmonicapugliese.com/eventi/concorso-pianistico-colafemina-12-sett-acquaviva-delle-fonti/",
+        "error": "missing_article"
+      },
+      {
+        "url": "https://www.filarmonicapugliese.com/eventi/concerto-finale-concorso-pianistico-g-colafemmina-29-nov-26/",
+        "error": "missing_article"
+      },
+      {
+        "url": "https://www.filarmonicapugliese.com/eventi/il-canto-dei-poeti-20-set-2025/",
+        "error": "missing_article"
+      },
+      {
+        "url": "https://www.filarmonicapugliese.com/eventi/finale-masterclass-per-direttori-dorchestra-fabrizio-dorsi-23-ago-2025-ph-giuseppe-clemente/",
+        "error": "missing_article"
+      },
+      {
+        "url": "https://www.filarmonicapugliese.com/eventi/piantoni-75-concorso-davide-gaetano-daccolti-17-dic-2025/",
+        "error": "missing_article"
       }
     ],
     "scans": [
@@ -1939,8 +1963,8 @@
     "mur_institution_seeds": 72,
     "music_network_seeds": 286,
     "aiam_directory_refresh_status": "success",
-    "aiam_directory_last_success_at": "2026-12-30T08:53:31+01:00",
-    "aiam_directory_last_attempt_at": "2026-12-30T08:53:31+01:00",
+    "aiam_directory_last_success_at": "2026-12-30T09:06:39+01:00",
+    "aiam_directory_last_attempt_at": "2026-12-30T09:06:39+01:00",
     "aiam_member_seeds": 267,
     "aiam_member_profiles_available": 253,
     "aiam_member_profiles_scanned": 253,
@@ -1952,21 +1976,21 @@
     "official_website_seeds": 236,
     "official_sites_discovered": 245,
     "official_sites_checked": 245,
-    "official_sitemaps_found": 179,
+    "official_sitemaps_found": 181,
     "official_rss_feeds_found": 23,
-    "official_candidate_pages": 10025,
+    "official_candidate_pages": 10045,
     "monitored_domains_read": 236,
-    "monitored_domains_with_details": 191,
+    "monitored_domains_with_details": 190,
     "directory_only_domains": [
       "accademia-di-santa-sofia.webnode.it",
       "albamusicfestival.com",
       "amicidellamusicavr.it",
       "amicimusicacocito.it",
-      "associazioneauditorium.it",
       "associazioneclementi.org",
       "associazionemusicalemassarosa.eu",
       "associazionemusicalevincenzobellini.it",
       "associazionemusicamente.com",
+      "autunnomusicale.com",
       "barlettapianofestival.it",
       "belcircolo.org",
       "benedettomarcello.it",
@@ -1982,6 +2006,7 @@
       "entemanifestazionipescaresi.com",
       "festivaldellecittamedievali.it",
       "festivalstradella.org",
+      "filarmonicapugliese.com",
       "fondazioneteatrococcia.it",
       "gamo.it",
       "icarusensemble.it",
@@ -2016,18 +2041,18 @@
       "ravennafestival.org",
       "teatrimunicipalipiacenza.it"
     ],
-    "candidate_urls_read": 6262,
-    "candidate_urls_pending": 3763,
-    "official_pdf_link_candidates": 4183,
-    "official_related_announcement_candidates": 845,
+    "candidate_urls_read": 6242,
+    "candidate_urls_pending": 3803,
+    "official_pdf_link_candidates": 4203,
+    "official_related_announcement_candidates": 843,
     "source_check_interval_hours_counts": {
-      "168": 21,
+      "168": 19,
       "24": 26,
-      "48": 165,
+      "48": 167,
       "72": 32,
       "720": 1
     },
-    "official_pages_reviewed": 7307,
+    "official_pages_reviewed": 7290,
     "extraction_gaps": {
       "counts": {
         "04_empty_html": 10,
@@ -2058,23 +2083,23 @@
         ]
       }
     },
-    "official_vocal_opportunity_candidates": 1666,
-    "official_pages_with_application_deadline": 1159,
-    "official_pages_with_classified_event_dates": 1315,
-    "official_pages_with_unknown_date_roles": 4313,
-    "official_vocal_references": 582,
-    "official_pdf_pages_extracted": 2777,
+    "official_vocal_opportunity_candidates": 1667,
+    "official_pages_with_application_deadline": 1162,
+    "official_pages_with_classified_event_dates": 1324,
+    "official_pages_with_unknown_date_roles": 4335,
+    "official_vocal_references": 580,
+    "official_pdf_pages_extracted": 2783,
     "official_pdf_needs_ocr": 26,
-    "official_page_fetch_errors": 109,
+    "official_page_fetch_errors": 147,
     "official_source_errors": 6,
-    "unique_discovery_leads": 1342,
-    "leads_with_resolved_region": 512,
-    "leads_with_unverified_region": 830,
-    "distinct_publisher_domains_in_leads": 321,
+    "unique_discovery_leads": 1352,
+    "leads_with_resolved_region": 516,
+    "leads_with_unverified_region": 836,
+    "distinct_publisher_domains_in_leads": 323,
     "top_publisher_domains": [
       {
         "domain": "instagram.com",
-        "lead_count": 328
+        "lead_count": 329
       },
       {
         "domain": "facebook.com",
@@ -2141,27 +2166,27 @@
         "lead_count": 10
       },
       {
+        "domain": "conservatorioperosi.it",
+        "lead_count": 9
+      },
+      {
         "domain": "conservatorioadria.it",
         "lead_count": 9
       },
       {
         "domain": "conservatoriodimonopoli.org",
         "lead_count": 9
-      },
-      {
-        "domain": "conservatorioperosi.it",
-        "lead_count": 9
       }
     ],
     "review_status_counts": {
-      "pending_source_verification": 1342
+      "pending_source_verification": 1352
     },
     "publication_status_counts": {
-      "not_publishable": 1342
+      "not_publishable": 1352
     },
     "source_freshness_counts": {
-      "recent": 891,
-      "stale": 451
+      "recent": 900,
+      "stale": 452
     }
   },
   "regions": [
@@ -2181,10 +2206,10 @@
       "official_sites_monitored": 12,
       "official_sitemaps_found": 9,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 414,
-      "official_pdf_link_candidates": 116,
+      "official_candidate_pages": 415,
+      "official_pdf_link_candidates": 117,
       "official_related_announcement_candidates": 47,
-      "official_pages_reviewed": 268,
+      "official_pages_reviewed": 269,
       "official_vocal_opportunity_candidates": 50,
       "official_pages_with_application_deadline": 43,
       "official_pages_with_classified_event_dates": 61,
@@ -2213,7 +2238,7 @@
       "official_candidate_pages": 315,
       "official_pdf_link_candidates": 130,
       "official_related_announcement_candidates": 15,
-      "official_pages_reviewed": 247,
+      "official_pages_reviewed": 238,
       "official_vocal_opportunity_candidates": 27,
       "official_pages_with_application_deadline": 37,
       "official_pages_with_classified_event_dates": 33,
@@ -2268,12 +2293,12 @@
       "official_sites_monitored": 18,
       "official_sitemaps_found": 14,
       "official_rss_feeds_found": 1,
-      "official_candidate_pages": 636,
-      "official_pdf_link_candidates": 255,
+      "official_candidate_pages": 651,
+      "official_pdf_link_candidates": 270,
       "official_related_announcement_candidates": 32,
-      "official_pages_reviewed": 323,
+      "official_pages_reviewed": 327,
       "official_vocal_opportunity_candidates": 60,
-      "official_pages_with_application_deadline": 36,
+      "official_pages_with_application_deadline": 38,
       "official_pages_with_classified_event_dates": 23,
       "official_pdf_pages_extracted": 67,
       "official_pdf_needs_ocr": 0,
@@ -2297,17 +2322,17 @@
       "official_sites_monitored": 22,
       "official_sitemaps_found": 14,
       "official_rss_feeds_found": 2,
-      "official_candidate_pages": 1181,
-      "official_pdf_link_candidates": 493,
-      "official_related_announcement_candidates": 90,
-      "official_pages_reviewed": 760,
-      "official_vocal_opportunity_candidates": 199,
+      "official_candidate_pages": 1178,
+      "official_pdf_link_candidates": 490,
+      "official_related_announcement_candidates": 89,
+      "official_pages_reviewed": 769,
+      "official_vocal_opportunity_candidates": 201,
       "official_pages_with_application_deadline": 195,
-      "official_pages_with_classified_event_dates": 106,
+      "official_pages_with_classified_event_dates": 108,
       "official_pdf_pages_extracted": 273,
       "official_pdf_needs_ocr": 1,
-      "located_discovery_leads": 47,
-      "institutional_reference_leads": 31,
+      "located_discovery_leads": 50,
+      "institutional_reference_leads": 34,
       "opportunity_candidate_leads": 16
     },
     {
@@ -2326,11 +2351,11 @@
       "official_sites_monitored": 13,
       "official_sitemaps_found": 11,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 375,
-      "official_pdf_link_candidates": 128,
+      "official_candidate_pages": 377,
+      "official_pdf_link_candidates": 130,
       "official_related_announcement_candidates": 32,
-      "official_pages_reviewed": 234,
-      "official_vocal_opportunity_candidates": 52,
+      "official_pages_reviewed": 226,
+      "official_vocal_opportunity_candidates": 53,
       "official_pages_with_application_deadline": 31,
       "official_pages_with_classified_event_dates": 49,
       "official_pdf_pages_extracted": 60,
@@ -2355,14 +2380,14 @@
       "official_sites_monitored": 18,
       "official_sitemaps_found": 13,
       "official_rss_feeds_found": 4,
-      "official_candidate_pages": 787,
-      "official_pdf_link_candidates": 364,
+      "official_candidate_pages": 783,
+      "official_pdf_link_candidates": 360,
       "official_related_announcement_candidates": 87,
-      "official_pages_reviewed": 468,
+      "official_pages_reviewed": 461,
       "official_vocal_opportunity_candidates": 136,
-      "official_pages_with_application_deadline": 24,
+      "official_pages_with_application_deadline": 25,
       "official_pages_with_classified_event_dates": 45,
-      "official_pdf_pages_extracted": 194,
+      "official_pdf_pages_extracted": 195,
       "official_pdf_needs_ocr": 2,
       "located_discovery_leads": 37,
       "institutional_reference_leads": 18,
@@ -2413,18 +2438,18 @@
       "official_sites_monitored": 25,
       "official_sitemaps_found": 20,
       "official_rss_feeds_found": 2,
-      "official_candidate_pages": 1176,
-      "official_pdf_link_candidates": 470,
+      "official_candidate_pages": 1185,
+      "official_pdf_link_candidates": 479,
       "official_related_announcement_candidates": 115,
-      "official_pages_reviewed": 807,
-      "official_vocal_opportunity_candidates": 210,
+      "official_pages_reviewed": 799,
+      "official_vocal_opportunity_candidates": 211,
       "official_pages_with_application_deadline": 107,
-      "official_pages_with_classified_event_dates": 145,
-      "official_pdf_pages_extracted": 307,
+      "official_pages_with_classified_event_dates": 148,
+      "official_pdf_pages_extracted": 308,
       "official_pdf_needs_ocr": 0,
-      "located_discovery_leads": 29,
+      "located_discovery_leads": 30,
       "institutional_reference_leads": 13,
-      "opportunity_candidate_leads": 16
+      "opportunity_candidate_leads": 17
     },
     {
       "region": "Marche",
@@ -2440,15 +2465,15 @@
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 3,
       "official_sites_monitored": 3,
-      "official_sitemaps_found": 2,
+      "official_sitemaps_found": 3,
       "official_rss_feeds_found": 0,
       "official_candidate_pages": 250,
       "official_pdf_link_candidates": 124,
       "official_related_announcement_candidates": 6,
-      "official_pages_reviewed": 192,
-      "official_vocal_opportunity_candidates": 36,
+      "official_pages_reviewed": 178,
+      "official_vocal_opportunity_candidates": 32,
       "official_pages_with_application_deadline": 30,
-      "official_pages_with_classified_event_dates": 66,
+      "official_pages_with_classified_event_dates": 67,
       "official_pdf_pages_extracted": 82,
       "official_pdf_needs_ocr": 1,
       "located_discovery_leads": 12,
@@ -2500,8 +2525,8 @@
       "official_sites_monitored": 12,
       "official_sitemaps_found": 8,
       "official_rss_feeds_found": 2,
-      "official_candidate_pages": 747,
-      "official_pdf_link_candidates": 356,
+      "official_candidate_pages": 748,
+      "official_pdf_link_candidates": 357,
       "official_related_announcement_candidates": 41,
       "official_pages_reviewed": 527,
       "official_vocal_opportunity_candidates": 109,
@@ -2527,16 +2552,16 @@
       "confederazione_lirica_seeds": 0,
       "official_website_seeds": 14,
       "official_sites_monitored": 14,
-      "official_sitemaps_found": 10,
+      "official_sitemaps_found": 11,
       "official_rss_feeds_found": 1,
-      "official_candidate_pages": 594,
-      "official_pdf_link_candidates": 267,
+      "official_candidate_pages": 596,
+      "official_pdf_link_candidates": 269,
       "official_related_announcement_candidates": 72,
-      "official_pages_reviewed": 750,
+      "official_pages_reviewed": 731,
       "official_vocal_opportunity_candidates": 169,
       "official_pages_with_application_deadline": 159,
-      "official_pages_with_classified_event_dates": 144,
-      "official_pdf_pages_extracted": 408,
+      "official_pages_with_classified_event_dates": 146,
+      "official_pdf_pages_extracted": 409,
       "official_pdf_needs_ocr": 2,
       "located_discovery_leads": 20,
       "institutional_reference_leads": 9,
@@ -2561,11 +2586,11 @@
       "official_candidate_pages": 207,
       "official_pdf_link_candidates": 71,
       "official_related_announcement_candidates": 26,
-      "official_pages_reviewed": 198,
-      "official_vocal_opportunity_candidates": 31,
+      "official_pages_reviewed": 199,
+      "official_vocal_opportunity_candidates": 32,
       "official_pages_with_application_deadline": 20,
-      "official_pages_with_classified_event_dates": 30,
-      "official_pdf_pages_extracted": 70,
+      "official_pages_with_classified_event_dates": 31,
+      "official_pdf_pages_extracted": 71,
       "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 9,
       "institutional_reference_leads": 7,
@@ -2587,10 +2612,10 @@
       "official_sites_monitored": 21,
       "official_sitemaps_found": 16,
       "official_rss_feeds_found": 3,
-      "official_candidate_pages": 681,
-      "official_pdf_link_candidates": 264,
+      "official_candidate_pages": 680,
+      "official_pdf_link_candidates": 263,
       "official_related_announcement_candidates": 50,
-      "official_pages_reviewed": 446,
+      "official_pages_reviewed": 447,
       "official_vocal_opportunity_candidates": 99,
       "official_pages_with_application_deadline": 28,
       "official_pages_with_classified_event_dates": 121,
@@ -2616,14 +2641,14 @@
       "official_sites_monitored": 19,
       "official_sitemaps_found": 16,
       "official_rss_feeds_found": 3,
-      "official_candidate_pages": 777,
-      "official_pdf_link_candidates": 245,
-      "official_related_announcement_candidates": 29,
-      "official_pages_reviewed": 580,
+      "official_candidate_pages": 776,
+      "official_pdf_link_candidates": 244,
+      "official_related_announcement_candidates": 28,
+      "official_pages_reviewed": 582,
       "official_vocal_opportunity_candidates": 148,
       "official_pages_with_application_deadline": 62,
       "official_pages_with_classified_event_dates": 58,
-      "official_pdf_pages_extracted": 137,
+      "official_pdf_pages_extracted": 138,
       "official_pdf_needs_ocr": 1,
       "located_discovery_leads": 32,
       "institutional_reference_leads": 12,
@@ -2648,7 +2673,7 @@
       "official_candidate_pages": 372,
       "official_pdf_link_candidates": 220,
       "official_related_announcement_candidates": 22,
-      "official_pages_reviewed": 156,
+      "official_pages_reviewed": 154,
       "official_vocal_opportunity_candidates": 47,
       "official_pages_with_application_deadline": 19,
       "official_pages_with_classified_event_dates": 22,
@@ -2674,10 +2699,10 @@
       "official_sites_monitored": 12,
       "official_sitemaps_found": 10,
       "official_rss_feeds_found": 2,
-      "official_candidate_pages": 271,
-      "official_pdf_link_candidates": 54,
+      "official_candidate_pages": 272,
+      "official_pdf_link_candidates": 55,
       "official_related_announcement_candidates": 17,
-      "official_pages_reviewed": 176,
+      "official_pages_reviewed": 172,
       "official_vocal_opportunity_candidates": 54,
       "official_pages_with_application_deadline": 26,
       "official_pages_with_classified_event_dates": 27,
@@ -2703,8 +2728,8 @@
       "official_sites_monitored": 2,
       "official_sitemaps_found": 2,
       "official_rss_feeds_found": 0,
-      "official_candidate_pages": 138,
-      "official_pdf_link_candidates": 47,
+      "official_candidate_pages": 136,
+      "official_pdf_link_candidates": 45,
       "official_related_announcement_candidates": 10,
       "official_pages_reviewed": 86,
       "official_vocal_opportunity_candidates": 20,
@@ -2739,7 +2764,7 @@
       "official_vocal_opportunity_candidates": 128,
       "official_pages_with_application_deadline": 149,
       "official_pages_with_classified_event_dates": 183,
-      "official_pdf_pages_extracted": 287,
+      "official_pdf_pages_extracted": 288,
       "official_pdf_needs_ocr": 0,
       "located_discovery_leads": 36,
       "institutional_reference_leads": 17,
