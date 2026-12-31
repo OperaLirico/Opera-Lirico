@@ -8,7 +8,7 @@ async function sandbox(){
   const data=new Map(), lifetime=new Map();
   const env={OPS_DASHBOARD_PASSWORD:'x'.repeat(48),CONTENT_DRAFTS:{
     async put(key,value,expires){data.set(key,value);lifetime.set(key,expires);},
-    async get(key,type){const v=data.get(key)||null;return type==='json'?JSON.parse(v):v;},
+    async get(key,type){if(Array.isArray(key))return new Map(key.map(k=>[k,JSON.parse(data.get(k))]));const v=data.get(key)||null;return type==='json'?JSON.parse(v):v;},
     async list({prefix}){return {keys:[...data.keys()].filter(k=>k.startsWith(prefix)).map(name=>({name})),list_complete:true};},
     async delete(key){data.delete(key);}
   }};
@@ -148,4 +148,45 @@ test('public CORS accepts both production hosts but not impostors or private rea
       assert.equal((await call(path,'OPTIONS',null,from)).status,403);
     }
   }
+});
+test('anonymous feedback is private, editable and expiring without a subscription',async()=>{
+  const {call,data,cookie,lifetime}=await sandbox();
+  const api='/api/market/', path=api+'feedback';
+  const input={consent:true,kind:'信息错误',subject:'piano',problem:'核实钢琴日期',email:'discard'};
+  assert.equal((await call(path,'POST',input)).status,403);
+  assert.equal((await call(api+'report')).status,401);
+  assert.equal((await call(path,'OPTIONS',null,site)).status,200);
+  for(const bad of [{consent:false},{subject:'invalid'},{problem:'email@example.org'},{problem:'x'.repeat(361)}])
+    assert.equal((await call(path,'POST',{...input,...bad},site)).status,400);
+  assert.equal((await call(path,'POST',input,site)).status,200);
+  const [key]=data.keys();
+  assert.equal(lifetime.get(key).expirationTtl,2592000);
+  assert.ok(!data.get(key).includes('discard'));
+  const r=await (await call(api+'report','GET',null,origin,cookie)).json();
+  const row=r.needs.rows[0], update=api+'need/'+row.id;
+  assert.equal((await call(update,'POST',{...row,status:'核查中'},origin,cookie)).status,200);
+  assert.equal(JSON.parse(data.get(key)).status,'核查中');
+  assert.equal((await call(update,'DELETE',null,site,cookie)).status,403);
+  assert.equal((await call(update,'DELETE',null,origin,cookie)).status,200);
+  assert.equal(data.size,0);
+});
+test('opt-in counters and daily snapshots never imply a zero baseline',async()=>{
+  const {call,data,cookie}=await sandbox();
+  const api='/api/market/';
+  assert.equal((await call(api+'event','POST',{consent:true,event:'a@b.eu'},site)).status,400);
+  assert.equal((await call(api+'event','POST',{consent:true,event:'apply',id:'discard'},site)).status,200);
+  assert.deepEqual([...data.values()],['1']);
+  const payload={quality:{},partners:[],ids:['a'],drafts:{}};
+  assert.equal((await call(api+'snapshot','POST',payload,site,cookie)).status,403);
+  assert.equal((await call(api+'snapshot','POST',payload,origin,cookie)).status,200);
+  const {stats}=JSON.parse(data.get('market:latest'));
+  assert.equal(stats.usage.visits,null);
+  assert.equal(stats.added,null);
+  const {measures}=await import('../ops-dashboard/market.mjs');
+  const metrics=measures(['measure:2027-01-01:new:a','measure:2027-01-08:d7:b'],true,'2027-01-09');
+  assert.deepEqual(metrics.d7,[1,1]);
+  assert.equal(metrics.d30,null);
+  assert.equal(measures([],false,'2027-01-09'),null);
+  const page=await (await call('/market','GET',null,origin,cookie)).text();
+  new vm.Script(page.match(/<script>([\s\S]+?)<\/script>/)[1]);
 });

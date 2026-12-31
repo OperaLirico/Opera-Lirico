@@ -54,3 +54,10 @@ footer:not(:has(nav)) #ol-contact {margin-inline:12px}
   #ol-contact,#ol-feedback :is(button,a){transition:none!important}
 }
 @media print {#ol-contact,#ol-feedback[open]{display:none}}
+#ol-feedback .ol-input {margin:8px 0;text-align:left;border-bottom:1px solid #d5c6c1;font-size:14px}
+#ol-feedback .ol-input summary {padding:11px 0;cursor:pointer;color:var(--wine);font-weight:600;min-height:44px}
+#ol-feedback .ol-input label {display:block;padding:9px 0;min-height:44px;color:#422e2a}
+#ol-feedback .ol-input :is(select,textarea,button) {display:block;width:100%;margin:5px 0;padding:9px;min-height:44px;border:1px solid #927975;border-radius:6px;box-sizing:border-box;font:400 16px/1.45 system-ui;color:#31201c;background:white}
+#ol-feedback .ol-input input {width:20px;height:20px;vertical-align:middle;accent-color:var(--wine)}
+#ol-feedback .ol-input button {color:#fff;background:var(--wine)}
+#ol-feedback .ol-input [role=status] {color:var(--wine);margin:8px 0}

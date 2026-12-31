@@ -68,6 +68,7 @@
       })
       .then(function (result) {
         if (result.data && result.data.result === "pending_confirmation") {
+          document.dispatchEvent(new Event("operalab-pending"));
           say("pending_confirmation");
           form.reset();
           return;
