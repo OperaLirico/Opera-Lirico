@@ -62,3 +62,50 @@ class SourceRecoveryTests(unittest.TestCase):
             r=endpoints.scan_source({'official_website':home,'domain':'example.it'},'now')
         self.assertEqual(len(r['errors']),1)
         self.assertEqual(r['candidate_pages'],[home+'bando'])
+
+
+class PolicyEvidenceTests(unittest.TestCase):
+    def test_no_sitemap_or_home_request_after_a_policy_challenge(self):
+        for text in ("<!DOCTYPE html><html>", " " * 900 + "<meta name='login'>",
+                     "Checking your browser", "Error: temporarily unavailable",
+                     "\x00User-agent: *", "Disallow: /", "User-agent: *\n" + "#" * 500000):
+            with self.subTest(sample=text[:12]), patch.object(endpoints, "fetch_text",
+                    return_value=(text, 200, "https://example.it/robots.txt")) as fetch:
+                result = endpoints.scan_source({"official_website":"https://example.it/",
+                                                "domain":"example.it"}, "now")
+                self.assertEqual(result["scan_status"], "robots_unavailable")
+                self.assertEqual(fetch.call_count, 1)
+
+    def test_rules_and_bom_are_preserved(self):
+        from scripts.robots_evidence import policy_text
+        text = "# header\nUser-agent: *\nDisallow: /private\nSitemap: https://example.it/sitemap.xml"
+        self.assertEqual(policy_text("\ufeff" + text), text)
+        self.assertEqual(policy_text("Sitemap: https://example.it/map"), "Sitemap: https://example.it/map")
+        with patch.object(endpoints, "fetch_text", return_value=("\ufeff" + text, 200, "")):
+            parser, status = endpoints.robots_parser("https://example.it/robots.txt")
+            self.assertEqual(status, "robots_loaded")
+            self.assertFalse(parser.can_fetch("Example", "https://example.it/private"))
+            self.assertTrue(parser.can_fetch("Example", "https://example.it/news"))
+
+    def test_all_readers_stop_on_invalid_policy(self):
+        import robots_policy
+        import discover_aiam_member_websites as members
+        for code, raw in [(200, b"<title>waiting</title>"), (202, b"User-agent: *\nAllow: /")]:
+            response = MagicMock(status=code)
+            response.__enter__.return_value = response
+            response.read.return_value = raw
+            with patch.object(pages.urllib.request, "urlopen", return_value=response):
+                self.assertIsNone(pages.get_robots("https://example.it/")[0])
+                self.assertIsNone(members.get_aiam_robots()[0])
+            with patch.object(robots_policy._OPENER, "open", return_value=response):
+                robots_policy.fetch_robots.cache_clear()
+                self.addCleanup(robots_policy.fetch_robots.cache_clear)
+                self.assertFalse(robots_policy.check_url("https://example.it/news")["allowed"])
+
+    def test_book_about_a_singer_is_not_a_call_for_singers(self):
+        title = "Presentazione del libro Carlo Lonati, violinista e cantante"
+        page = "In biblioteca. Iscrizioni al conservatorio e bandi di concorso."
+        self.assertEqual(pages.classify_page(title, "", page, "")["classification"], "vocal_reference")
+        call = title + " e audizioni per cantanti"
+        self.assertEqual(pages.classify_page(call, "", page, "")["classification"],
+                         "potential_vocal_opportunity")

@@ -2,6 +2,8 @@
 """Fetch and classify official sitemap candidates without auto-publishing them."""
 from __future__ import annotations
 
+from scripts.robots_evidence import InvalidPolicy, policy_text
+
 import argparse
 from social_sources import priority_domains
 from rea_weekly_check import verify_recovery, reconcile_failures, verify_readable_batch
@@ -331,6 +333,10 @@ def classify_page(title: str, description: str, text: str, url: str) -> dict:
     instrumental_only = (bool(INSTRUMENTAL_ONLY_RE.search(combined)) and not has_voice) or orchestra_only
     if re.search(r"\b(?:graduatorie?|graduatoria|verbale|elenco (?:degli )?ammessi)\b", title, re.I):
         classification = "vocal_reference" if has_voice else "not_vocal"
+    elif (re.match(r"^presentazione (?:del|di un) (?:libro|volume)\b", clean_text(title), re.I)
+          and not re.search(r"\b(?:audizion\w*|bando|candidatur\w*|master ?class|selezion\w*)\b", title, re.I)):
+        # A biography can mention a singer and unrelated registration links.
+        classification = "vocal_reference" if has_voice else "not_vocal"
     elif is_faculty_admin:
         classification = "excluded_faculty_admin"
     elif specialist(title) and has_opportunity:
@@ -371,13 +377,13 @@ def get_robots(root: str) -> tuple[urllib.robotparser.RobotFileParser | None, st
                 return None, f"http_{response.status}"
             if len(raw) > 500_000:
                 return None, "oversize_robots"
-            if b"<html" in raw[:512].lower() or b"<!doctype html" in raw[:512].lower():
-                return None, "html_instead_of_robots"
-            text = raw.decode("utf-8", errors="replace")
+            text = policy_text(raw.decode("utf-8", errors="replace"))
         parser = urllib.robotparser.RobotFileParser()
         parser.set_url(robots_url)
         parser.parse(text.splitlines())
         return parser, "loaded"
+    except InvalidPolicy as exc:
+        return None, str(exc)
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
             parser = urllib.robotparser.RobotFileParser()
@@ -816,6 +822,50 @@ def recovery_batch(previous, candidates, sources, now, limit):
     return [lane[i][1] for i in range(8) for lane in lanes if i < len(lane)][:limit]
 
 
+def policy_rechecks(previous, active, now, reserved, budget):
+    """Offer spare recovery slots to previously readable notices after a policy outage."""
+    remaining = min(6, budget - len(reserved))
+    if remaining <= 0:
+        return []
+    used = {}
+    for item in reserved:
+        host = item["source_domain"]
+        used[host] = used.get(host, 0) + 1
+    choices = {}
+    for item in active:
+        url, host = item["url"], item.get("source_domain")
+        old = previous.get(url, {})
+        if (old.get("fetch_status") != "robots_unavailable" or old.get("fetch_error")
+                or old.get("robots_status") not in {"html_instead_of_robots", "invalid_robots_response",
+                                                    "error_TimeoutError", "error_RemoteDisconnected"}
+                or old.get("source_domain") != host or old.get("final_url") != url
+                or old.get("review_status") != "pending_source_verification"
+                or old.get("publication_status") != "not_publishable"
+                or old.get("extraction_status") != "html" or old.get("challenge_pending")
+                or old.get("monitor_only") or item.get("monitor_only") or not old.get("title")
+                or not old.get("content_sha256") or not has_article_text(old["title"], old.get("content_excerpt", ""))
+                or challenge_page(old["title"], old.get("content_excerpt", ""), url)
+                or old.get("consecutive_failures", 1) >= 4 or cooling(old, now)
+                or age_hours(old, now) == float("inf")):
+            continue
+        parts = urllib.parse.urlsplit(url)
+        if (not host or parts.scheme != "https" or parts.netloc != parts.hostname
+                or parts.hostname.removeprefix("www.") != host or parts.query or parts.fragment
+                or not parts.path.strip("/") or email_link(url)
+                or "." in urllib.parse.unquote(parts.path).rstrip("/").split("/")[-1]):
+            continue
+        label = old["title"] + " " + parts.path
+        if not (HIGH_VALUE_PAGE_RE.search(label) or VOICE_RE.search(label) or specialist(label)):
+            continue
+        key = (not bool(VOICE_RE.search(label) or specialist(label)), old["last_seen_at"], url)
+        choices.setdefault(host, []).append((key, item))
+    lanes = [sorted(rows, key=lambda x:x[0])[:max(0, min(2, 8-used.get(host,0)))]
+             for host, rows in choices.items()]
+    ranked = sorted((i, key, item) for lane in lanes for i, (key, item) in enumerate(lane))
+    return [dict(item, _recheck=True, _policy_retry=True, _expected=item["url"])
+            for _, _, item in ranked[:remaining]]
+
+
 class IncompleteRecovery(ValueError):
     """Publisher identity or readable notice text is missing."""
 
@@ -915,6 +965,9 @@ def fetch_domain(rows):
             if root not in robots:
                 robots[root] = get_robots(url)
             robot, status = robots[root]
+            if x.get("_policy_retry") and robot is not None and status != "loaded":
+                results[url] = (None, "no_confirmed_policy", None)
+                continue
             if robot is None or not robot.can_fetch(USER_AGENT, url):
                 results[url] = (robot, status, None)
             else:
@@ -968,7 +1021,10 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     extracted_at = now_iso()
     now = datetime.fromisoformat(extracted_at)
     active, deferred, counts = queue.partition(candidates, previous.values(), now.year)
-    repairs = recovery_batch(previous, candidates_by_url, sources, now, min(24, batch_size // 7))
+    budget = min(24, batch_size // 7)
+    repairs = recovery_batch(previous, candidates_by_url, sources, now, budget)
+    registered = (x for x in active if x.get("source_domain") in sources)
+    repairs.extend(policy_rechecks(previous, registered, now, repairs, budget))
     repair_urls = {x["url"] for x in repairs}
     if recovery_only and not repairs:
         return {"pages_checked": 0, "skipped_reason": "no_due_rechecks"}
@@ -1028,7 +1084,11 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     with ThreadPoolExecutor(max_workers=8) as pool:
         fetched = {url: result for group in pool.map(fetch_domain, groups.values()) for url, result in group.items()}
     receipts = {}
+    confirmed_policies = set()
     for url in repair_urls:
+        robot, status, _ = fetched[url]
+        if status == "loaded" and robot and not previous[url].get("fetch_error") and robot.can_fetch(USER_AGENT, url):
+            confirmed_policies.add(url)
         response = fetched[url][2]
         if response and response[1] == 200 and response[0]:
             receipts[url] = (response[3], sha256(response[0]).hexdigest())
@@ -1151,7 +1211,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     else:
         merged = merge_page_reviews(data.get("pages", []), incoming)
     flow = reconcile_failures(data["pages"], merged)
-    recovery = verify_recovery(previous, merged, incoming, repair_urls, receipts)
+    recovery = verify_recovery(previous, merged, incoming, repair_urls, receipts, confirmed_policies)
     discovered_pdf_items = []
     discovered_related_items = []
     known_urls = {row.get("url") for row in endpoint_doc.get("items", [])}
