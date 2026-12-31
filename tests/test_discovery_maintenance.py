@@ -36,6 +36,27 @@ class MaintenanceTests(unittest.TestCase):
             self.assertEqual(watch.signals(phrase)["deadlines"],["2027-04-20"])
         self.assertEqual(watch.signals("Results notified by 20 April 2027")["deadlines"],[])
 
+    def test_long_programme_discounts_are_not_application_windows(self):
+        from extract_official_opportunity_pages import page_text, MAX_TEXT
+        url=self.item["source_url"]
+        source=("<main>Scholarship application deadline · 14 February 2027. "
+                "Discount deadline · 28 February 2027. "+("Piano faculty biography. "*2100)+
+                "Programme dates · 11–18 July 2027. Registration deadline · 10 June 2027 "
+                "(subject to availability)</main>").encode()
+        response=(True,"ok",(source,200,"text/html",url,""))
+        # Discovery still sees only a bounded excerpt. The monitor consumes the
+        # remaining text in memory only for already verified, dated directions.
+        page,_=page_text(source,"text/html",url)
+        self.assertEqual(len(page["text"]),MAX_TEXT)
+        first=watch.inspect_response(url,response,{},self.now)
+        self.assertEqual(first["signals"]["deadlines"],["2027-02-14"])
+        full=watch.inspect_response(url,response,first,self.now,dated_tracks=True)
+        self.assertEqual(full["signals"]["deadlines"],["2027-02-14","2027-06-10"])
+        self.assertNotIn("biography",json.dumps(full))
+        self.assertEqual(watch.signals("Early bird deadline: 28 February 2027")["deadlines"],[])
+        self.assertEqual(watch.signals("Scadenza dello sconto: 28 febbraio 2027")["deadlines"],[])
+        self.assertEqual(watch.signals("Discount available. Apply by 10 June 2027")["deadlines"],["2027-06-10"])
+
     def test_partial_read_is_not_a_cancellation(self):
         self.assertEqual(watch.evaluate(self.item,[{"error":"HTTP 404"}]),[watch.ERROR])
 
