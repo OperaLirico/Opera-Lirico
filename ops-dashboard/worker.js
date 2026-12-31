@@ -1,3 +1,4 @@
+import { market } from './market.mjs';
 import { getHome, editHome, editorHTML } from './home.mjs';
 const SESSION_COOKIE = "__Host-opera_ops";
 // Public newsletter signup. Keep this list in sync with the deployed site origin.
@@ -62,6 +63,7 @@ input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10
 <main id="appView" hidden>
 <div class="top"><div><div class="brand">Opera Lirico</div><div class="sub">PRIVATE OPERATIONS DASHBOARD</div></div><div style="display:flex;gap:8px;align-items:center"><button id="refresh">刷新数据</button><button id="logout">退出登录</button></div></div>
 <h1>运营概览</h1><p class="intro">网站访问与邮件订阅 · 数据实时读取，不保存订阅者个人邮箱</p>
+<a href="/market" class="panel">经营周报 · 需求与机构</a>
 <a href="/home" class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:14px;text-decoration:none"><strong>编辑首页</strong><span>轮播图片、文案与广告 →</span></a>
 <div id="status" class="status">正在读取数据…</div>
 <section class="section" style="margin-top:0"><h2>自动化运行状态</h2><div class="panel"><p class="hint">最近 20 次 GitHub Actions 运行 · 失败会自动记录并提醒</p><div id="workflowRuns" class="workflowList"><div class="empty">正在读取运行记录…</div></div></div></section>
@@ -99,7 +101,7 @@ input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10
 <script>
 const $=id=>document.getElementById(id);
 function showLogin(){ $("loginView").hidden=false; $("appView").hidden=true; }
-function showApp(){ if(location.pathname==="/home"){location.replace("/home");return;} $("loginView").hidden=true; $("appView").hidden=false; }
+function showApp(){ if(["/home","/market"].includes(location.pathname)){location.replace(location.pathname);return;} $("loginView").hidden=true; $("appView").hidden=false; }
 function fmt(v){return Number(v||0).toLocaleString("zh-CN")}
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();$("loginError").textContent="";
@@ -595,6 +597,7 @@ async function getCloudflare(env) {
     query_window: { start, end } };
 }
 async function getButtondown(env) {
+  if (!env.BUTTONDOWN_API_KEY) throw new Error("简报统计未配置");
   const headers = { Authorization: "Token " + env.BUTTONDOWN_API_KEY };
   let url = "https://api.buttondown.com/v1/subscribers";
   let active = 0, new7 = 0, pages = 0;
@@ -769,6 +772,9 @@ async function privateInbox(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/market" || url.pathname.startsWith("/api/market/")) {
+      return market(request,env,{PUBLIC_SITES,corsJson,json,response,validSession,sameOrigin,getDashboardData,PAGE});
+    }
     if (url.pathname === "/api/home" && request.method === "GET") return getHome(env.CONTENT_DRAFTS,json);
     if (url.pathname === "/home" || url.pathname === "/api/home-editor") {
       const signedIn = await validSession(request, env.OPS_DASHBOARD_PASSWORD);
