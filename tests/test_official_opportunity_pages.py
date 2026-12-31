@@ -4,6 +4,30 @@ from extract_official_opportunity_pages import BATCH_SIZE, classify_page, extrac
 
 
 class OfficialPageExtractionTests(unittest.TestCase):
+    def test_related_student_prize_does_not_turn_lesson_into_call(self):
+        url = "https://conservatorio.tn.it/lezioni/"
+        html = """<main><div class="block-content"><h1>Inizio lezioni</h1>
+          <p>Calendario lezioni di tecnica vocale per il biennio.</p></div>
+          <div class="block-students"><h2>Storie di studenti</h2>
+          <a href="/premio-canto/">Premio di canto</a></div>
+          <div class="block-sedi">Le nostre sedi</div></main>"""
+        page = extract_html_page(html, url)
+        self.assertEqual(page["heading"], "Inizio lezioni")
+        self.assertNotIn("Premio", page["text"])
+        self.assertNotIn("sedi", page["text"])
+        self.assertEqual(page["related_announcement_links"], [])
+        self.assertEqual(classify_page(page["heading"], "", page["text"], url)["classification"],
+                         "vocal_reference")
+        self.assertIn("Premio", extract_html_page(html, "https://other.example/")["text"])
+        self.assertIn("Premio", extract_html_page("<main>Premio di canto</main>", url)["text"])
+
+    def test_award_recipient_and_next_call_are_distinct(self):
+        title = "Il Premio Musica 2026"
+        story = "La soprano è stata insignita del prestigioso Premio Musica."
+        self.assertEqual(classify_page(title, "", story, "")["classification"], "vocal_reference")
+        self.assertEqual(classify_page(title, "", story + " Iscrizioni aperte per il nuovo bando.", "")["classification"],
+                         "potential_vocal_opportunity")
+
     def test_no_notification_as_registration(self):
         from extract_official_opportunity_pages import classify_date_mentions
         dates = classify_date_mentions("Termine di scadenza per la presentazione delle domande di iscrizione è il giorno sabato 9 gennaio 2027. I nomi degli ammessi alla semifinale saranno comunicati entro il 30 gennaio 2027.")
