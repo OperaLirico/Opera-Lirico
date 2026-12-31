@@ -547,6 +547,9 @@ async function captureOpportunitySamples() {
         for(const subject of ['opera_coaching','collaborative_piano','piano','vocal','']){
           const control=page.locator('#open-calls [data-subject="'+subject+'"]');
           await control.click();
+          const showVoices=!subject||subject==='vocal';
+          if(await page.locator('#callVoice').isVisible()!==showVoices ||
+             (!showVoices && (await search.getAttribute('placeholder')).includes('男高音')))failures.push('voice filter mismatch '+subject);
           const ids=await cards.evaluateAll(rows=>rows.map(r=>r.id));
           const expected=await page.evaluate(subject=>[...Opera.catalog.values()].filter(r=>r.id.startsWith('call:')&&Opera.fits(r,subject)).map(r=>'record-'+r.id),subject);
           if(new Set(ids).size!==ids.length||expected.some(id=>!ids.includes(id))||ids.some(id=>id.startsWith('record-call:')&&!expected.includes(id)))failures.push('discipline mismatch '+subject);
