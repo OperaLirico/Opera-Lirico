@@ -78,7 +78,10 @@ export async function checkHomeEditor(browser, base) {
     await home.waitForSelector('.stage-pick:visible');
     assert.equal(await home.innerText('#home-title'),'舞台与琴房');
     assert.equal(await home.locator('.stage.is-current').evaluate(x=>x.naturalWidth),1920);
+    await home.waitForFunction(()=>window.Opera?.catalog?.size>0);
+    await home.locator('#board [data-subject="piano"]').click();
     assert.equal(await home.getAttribute('#query','placeholder'),'搜索学院与课程');
+    await home.locator('#board [data-subject=""]').click();
     await home.fill('#query','米兰');
     assert.equal(await home.innerText('#issueSummary'),'本周试镜');
     await home.locator('.stage-pick').nth(1).click();

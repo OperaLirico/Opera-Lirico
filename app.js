@@ -841,7 +841,8 @@ function verificationDateNote(value){
 function renderCalls(){
   const now=Date.now();
   const showVoices=Opera.fits({disciplines:['vocal']});
-  if($('#query'))$('#query').placeholder=showVoices?'搜索试镜、声部、城市或院校':'搜索岗位、比赛、城市或院校';
+  const searchBox=$('#query');
+  if(searchBox&&!searchBox.dataset.editorHint)searchBox.placeholder=showVoices?'搜索试镜、声部、城市或院校':'搜索岗位、比赛、城市或院校';
   const managedSchoolSources=new Set(opportunities.filter(o=>publishedOpportunity(o)&&['young_artist','conservatory_admission'].includes(o.opportunity_type)).map(o=>o.source_url));
   const derived=conservatoriData.filter(c=>c.manual_status==='open'&&!managedSchoolSources.has(c.manual_source||c.url)).map(c=>{
     const iso=schoolDeadline(c);
@@ -936,15 +937,16 @@ function wireCallFilters(records,showVoices){
   const form=host.querySelector('form');
   const cards=$$('#opportunities .opportunity-card');
   function filter(){
-    const intent=parseOpportunityIntent($('#callQuery').value);
+    const subject=Opera.subjectQuery($('#callQuery').value);
+    const intent=parseOpportunityIntent(subject.text);
     const voice=showVoices&&($('#callVoice').value||intent.voice);
     const type=$('#callType').value;
     let count=0;
     records.forEach((o,i)=>{
       const unknown=!o.voiceTypes?.length||o.voiceTypes.includes('unspecified');
       const types=type?o.category===type:!intent.type||o.type===intent.type||(intent.type==='vocal_competition'&&o.type==='music_competition')||(intent.type==='academy'&&(o.type==='young_artist'||o.school))||(intent.type==='opera_role'&&o.type==='choir');
-      const text=normalizeSearch([Opera.subjectLabel(o),o.title,o.originalTitle,o.feeLabel,o.ageLabel,o.summary,o.place,Opera.translated(o.place),o.source,o.category].join(' ')).replace(/italy/g,'italia');
-      const match=Opera.fits(o)&&types&&(!voice||Opera.fits(o,'vocal')&&(unknown||o.voiceTypes.includes('all_voices')||o.voiceTypes.includes(voice)))
+      const text=normalizeSearch([Opera.subjectLabel(o),...(o.record?.tracks||[]).filter(t=>Opera.fits(t)).map(t=>t.role),o.title,o.originalTitle,o.feeLabel,o.ageLabel,o.summary,o.place,Opera.translated(o.place),o.source,o.category].join(' ')).replace(/italy/g,'italia');
+      const match=Opera.fits(o)&&Opera.fits(o,subject.id)&&types&&(!voice||Opera.fits(o,'vocal')&&(unknown||o.voiceTypes.includes('all_voices')||o.voiceTypes.includes(voice)))
         &&ageMatchesOpportunity(intent.age,o)&&(!intent.free||o.feeEur===0)
         &&intent.terms.split(' ').every(t=>text.includes(t));
       const missing=[voice&&unknown?'声部':'',intent.age&&(o.ageMin==null||o.ageMax==null)?'年龄':''].filter(Boolean);

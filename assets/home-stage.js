@@ -158,7 +158,9 @@
     }));
     const usable = prepared.filter(item=>item && (!item.href || placement(item.s.ad)));
     if (!usable.some(item=>!item.href)) return;
-    cover.querySelector('#query').placeholder=data.placeholder;
+    const searchBox=cover.querySelector('#query');
+    searchBox.dataset.editorHint='true';
+    searchBox.placeholder=data.placeholder;
     for (const {img,s,href,copy} of usable) {
       cover.insertBefore(img,cover.querySelector('.cover'));
       const item=add(img,s.name,href,copy);

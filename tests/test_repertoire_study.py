@@ -28,6 +28,14 @@ class StudyTests(unittest.TestCase):
             self.assertNotIn("fetch(", html)
             self.assertNotIn("/* REVIEW_", html)
 
+    def test_lyric_anchor_cannot_be_claimed_twice_in_one_verse(self):
+        rows = self.edition['phrases']
+        rows[1]['at'] = [rows[0]['at'][0]]
+        with self.assertRaisesRegex(ValueError, 'overlapping lyric anchors'):
+            study.verify(self.items, self.data)
+        rows[1]['verse'] = 3
+        study.verify(self.items, self.data)
+
     def test_published_subset_is_reproducible(self):
         study.verify(self.items, self.data)
         self.assertEqual(study.release(self.data), study.load("data/study/index.json"))

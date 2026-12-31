@@ -30,6 +30,8 @@ DELAY = 1.0
 MASTERCLASS_RE = re.compile(
     r"master.?class|masterclass|corso(?:\s+di)?\s+perfezionamento|"
     r"corsi?\s+di\s+canto|vocal\s+(?:course|intensive|coaching)|"
+    r"collaborative piano studio|piano intensive|pianists? program(?:me)?|"
+    r"corso (?:per|di) (?:maestr[io] collaborator[ei]|accompagnamento pianistico|pianoforte)|"
     r"opera\s+(?:academy|studio)|summer\s+(?:program|programme|course)",
     re.I,
 )
@@ -179,7 +181,7 @@ def make_candidate(source: dict, url: str, title: str, text: str, checked_at: st
     # page whose browser title is generic (for example, "Master Class").
     if not MASTERCLASS_RE.search(" ".join((title, discovery_label, configured_title))):
         return None
-    if not VOICE_RE.search(text) and not (specialist(title) and specialist(text)):
+    if not VOICE_RE.search(text) and not (specialist(discovery_label or configured_title or title) and specialist(text)):
         return None
     date_signals = DATE_RE.findall(blob)
     if not date_signals or not has_future_date(blob):
@@ -249,6 +251,14 @@ def is_already_published(candidate: dict, published_items: list[dict]) -> bool:
         if any(name and name in candidate_evidence for name in teacher_names):
             return True
         published_title = clean(item.get("title", "")).casefold()
+        # A recurring course can keep a single URL. A newer season on
+        # the same page must re-enter the queue for review.
+        season = re.fullmatch(r"(.{12,}) (20[0-9]{2})", published_title)
+        if season and season[1] in candidate_title:
+            years = [y for date in candidate.get("date_signals", [])
+                     for y in re.findall(r"\b20[0-9]{2}\b", date)]
+            if years and max(years) == season[2]:
+                return True
         if published_title and (published_title in candidate_evidence or candidate_evidence in published_title):
             return True
     return False
