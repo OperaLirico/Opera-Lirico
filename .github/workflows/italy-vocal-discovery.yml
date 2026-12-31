@@ -59,8 +59,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate-pr:
+    if: github.event_name == 'pull_request'
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the triggering PR for tests
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: "3.12"
+      - &discovery-tests
+        name: Run discovery, directory and coverage tests
+        run: |
+          python -m unittest discover -s tests -p 'test_italian_vocal_discovery.py' -v
+          python -m unittest discover -s tests -p 'test_italy_discovery_coverage.py' -v
+          python -m unittest discover -s tests -p 'test_aiam_directory_refresh.py' -v
+          python -m unittest discover -s tests -p 'test_aiam_member_website_discovery.py' -v
+          python -m unittest discover -s tests -p 'test_official_source_endpoints.py' -v
+          python -m unittest discover -s tests -p 'test_official_opportunity_pages.py' -v
+          python -m unittest discover -s tests -p 'test_discovery_maintenance.py' -v
+          python -m unittest discover -s tests -p 'test_social*.py' -v
+
   discover:
-    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -72,11 +99,6 @@ jobs:
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           ref: refs/heads/main
-      - name: Check out the triggering PR for tests
-        if: github.event_name == 'pull_request'
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with:
-          persist-credentials: false
       - name: Set up Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
@@ -87,16 +109,7 @@ jobs:
       - name: Discover official websites from AIAM member profiles
         if: github.event_name != 'pull_request'
         run: python discover_aiam_member_websites.py
-      - name: Run discovery, directory and coverage tests
-        run: |
-          python -m unittest discover -s tests -p 'test_italian_vocal_discovery.py' -v
-          python -m unittest discover -s tests -p 'test_italy_discovery_coverage.py' -v
-          python -m unittest discover -s tests -p 'test_aiam_directory_refresh.py' -v
-          python -m unittest discover -s tests -p 'test_aiam_member_website_discovery.py' -v
-          python -m unittest discover -s tests -p 'test_official_source_endpoints.py' -v
-          python -m unittest discover -s tests -p 'test_official_opportunity_pages.py' -v
-          python -m unittest discover -s tests -p 'test_discovery_maintenance.py' -v
-          python -m unittest discover -s tests -p 'test_social*.py' -v
+      - *discovery-tests
       - name: Search public web indexes across Italy
         if: github.event_name != 'pull_request'
         run: python discover_italian_vocal_web.py

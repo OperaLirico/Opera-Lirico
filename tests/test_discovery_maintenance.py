@@ -118,12 +118,17 @@ class MaintenanceTests(unittest.TestCase):
 
     def test_workflow_uses_fresh_main_for_writes_and_event_revision_for_prs(self):
         workflow = (Path(__file__).resolve().parents[1] / ".github/workflows/italy-vocal-discovery.yml").read_text()
-        job = workflow.split("\n  discover:\n", 1)[1].split("\n  private-inbox:", 1)[0]
-        self.assertIn("    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'\n", job)
-        checkouts = [s for s in job.split("\n      - name: ") if "uses: actions/checkout@" in s]
-        self.assertEqual(len(checkouts), 2)
-        writer, pr = checkouts
-        self.assertIn("if: github.event_name != 'pull_request'", writer)
+        pr, writer = workflow.split("\n  validate-pr:\n", 1)[1].split("\n  discover:\n", 1)
+        writer = writer.split("\n  private-inbox:", 1)[0]
+        self.assertIn("if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'", writer)
+        self.assertIn("contents: write", writer)
+        self.assertIn("contents: read", pr)
+        self.assertNotIn(": write", pr)
+        self.assertNotIn("git push", pr)
+        self.assertIn("&discovery-tests", pr)
+        self.assertIn("*discovery-tests", writer)
+        self.assertEqual(writer.count("uses: actions/checkout@"), 1)
+        self.assertEqual(pr.count("uses: actions/checkout@"), 1)
         self.assertIn("ref: refs/heads/main", writer)
         self.assertIn("if: github.event_name == 'pull_request'", pr)
         self.assertNotIn("ref:", pr)  # checkout uses the triggering merge SHA
