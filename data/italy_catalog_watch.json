@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T09:34:20+01:00",
-  "requests": 0,
+  "generated_at": "2026-12-31T09:38:06+01:00",
+  "requests": 6,
   "records": [
     {
       "verified_scans": {},
@@ -26,6 +26,36 @@
       "urgent": true,
       "urls": [
         "https://www.accademialiricaosimo.com/en/master-class/"
+      ],
+      "issues": [
+        "未读到有效原文"
+      ],
+      "hold": false,
+      "readable": 0,
+      "last_success": null
+    },
+    {
+      "verified_scans": {},
+      "id": "chigiana-cgap-opera-2027",
+      "name": "基贾纳音乐学院 · 歌剧演唱、艺术指导与合作钢琴",
+      "urgent": false,
+      "urls": [
+        "https://chigiana.digital/c-gap-2027-vocal-arts-and-opera-application/"
+      ],
+      "issues": [
+        "未读到有效原文"
+      ],
+      "hold": false,
+      "readable": 0,
+      "last_success": null
+    },
+    {
+      "verified_scans": {},
+      "id": "chigiana-cgap-piano-2027",
+      "name": "基贾纳音乐学院 · 钢琴独奏强化课",
+      "urgent": false,
+      "urls": [
+        "https://chigiana.digital/c-gap-piano-intensive-2027-application/"
       ],
       "issues": [
         "未读到有效原文"
@@ -234,6 +264,20 @@
     },
     {
       "verified_scans": {},
+      "id": "ila-vicenza-pianist-2027",
+      "name": "维琴察国际歌剧学院 · 合作钢琴与歌剧艺术指导",
+      "urgent": false,
+      "urls": [
+        "https://www.ilasummerprogram.com/pianist-program-ita",
+        "https://www.ilasummerprogram.com/apply"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 2,
+      "last_success": "2026-12-31T09:38:06+01:00"
+    },
+    {
+      "verified_scans": {},
       "id": "music-fest-perugia-opera-gala-2027",
       "name": "佩鲁贾音乐节｜歌剧晚会演出申请",
       "urgent": false,
@@ -340,6 +384,20 @@
       "hold": false,
       "readable": 2,
       "last_success": "2026-12-30T14:04:14+01:00"
+    },
+    {
+      "verified_scans": {},
+      "id": "trentino-collaborative-piano-2027",
+      "name": "特伦蒂诺音乐节 · 歌剧排练与合作钢琴",
+      "urgent": false,
+      "urls": [
+        "https://trentinomusicfestival.org/project/collaborative-piano/",
+        "https://trentinomusicfestival.org/collaborative-piano-application/"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 2,
+      "last_success": "2026-12-31T09:38:06+01:00"
     },
     {
       "verified_scans": {},
@@ -1039,6 +1097,72 @@
       },
       "scan": false,
       "digest": "64fa80046e34788afb66ff364c231071397ceacc37090a8009ba0abd7822ea66",
+      "signal_version": 4
+    },
+    "https://chigiana.digital/c-gap-2027-vocal-arts-and-opera-application/": {
+      "last_seen_at": "2026-12-31T09:38:06+01:00",
+      "url": "https://chigiana.digital/c-gap-2027-vocal-arts-and-opera-application/",
+      "error": "robots:http_403"
+    },
+    "https://chigiana.digital/c-gap-piano-intensive-2027-application/": {
+      "last_seen_at": "2026-12-31T09:38:06+01:00",
+      "url": "https://chigiana.digital/c-gap-piano-intensive-2027-application/",
+      "error": "robots:http_403"
+    },
+    "https://trentinomusicfestival.org/project/collaborative-piano/": {
+      "last_seen_at": "2026-12-31T09:38:06+01:00",
+      "url": "https://trentinomusicfestival.org/project/collaborative-piano/",
+      "last_success": "2026-12-31T09:38:06+01:00",
+      "signals": {
+        "deadlines": [],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "15a82a657da4f61ea21e56488aa6e61a86dd2a58bc8fcd881ae73efa81ab8888",
+      "signal_version": 4
+    },
+    "https://trentinomusicfestival.org/collaborative-piano-application/": {
+      "last_seen_at": "2026-12-31T09:38:06+01:00",
+      "url": "https://trentinomusicfestival.org/collaborative-piano-application/",
+      "last_success": "2026-12-31T09:38:06+01:00",
+      "signals": {
+        "deadlines": [],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "fa7387e980d9c91235562c8b3cf345df1dbd8b22bc9b48e2504877a98c6e1512",
+      "signal_version": 4
+    },
+    "https://www.ilasummerprogram.com/pianist-program-ita": {
+      "last_seen_at": "2026-12-31T09:38:06+01:00",
+      "url": "https://www.ilasummerprogram.com/pianist-program-ita",
+      "last_success": "2026-12-31T09:38:06+01:00",
+      "signals": {
+        "deadlines": [],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "79a851b31327886b4f612d92b775b6f1fd4b5029923c41e039e62378233e35a9",
+      "signal_version": 4
+    },
+    "https://www.ilasummerprogram.com/apply": {
+      "last_seen_at": "2026-12-31T09:38:06+01:00",
+      "url": "https://www.ilasummerprogram.com/apply",
+      "last_success": "2026-12-31T09:38:06+01:00",
+      "signals": {
+        "deadlines": [],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "355f8889909667e302893f3bab82f9de0f2d33dd97961f554e5d0699520bdb33",
       "signal_version": 4
     }
   }
