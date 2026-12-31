@@ -841,7 +841,8 @@ function verificationDateNote(value){
 function renderCalls(){
   const now=Date.now();
   const showVoices=Opera.fits({disciplines:['vocal']});
-  if($('#query'))$('#query').placeholder=showVoices?'搜索试镜、声部、城市或院校':'搜索岗位、比赛、城市或院校';
+  const searchBox=$('#query');
+  if(searchBox&&!searchBox.dataset.editorHint)searchBox.placeholder=showVoices?'搜索试镜、声部、城市或院校':'搜索岗位、比赛、城市或院校';
   const managedSchoolSources=new Set(opportunities.filter(o=>publishedOpportunity(o)&&['young_artist','conservatory_admission'].includes(o.opportunity_type)).map(o=>o.source_url));
   const derived=conservatoriData.filter(c=>c.manual_status==='open'&&!managedSchoolSources.has(c.manual_source||c.url)).map(c=>{
     const iso=schoolDeadline(c);
