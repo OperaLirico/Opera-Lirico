@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T02:43:52+01:00",
-  "requests": 5,
+  "generated_at": "2026-12-31T09:27:00+01:00",
+  "requests": 14,
   "records": [
     {
       "verified_scans": {},
@@ -17,7 +17,7 @@
       ],
       "hold": true,
       "readable": 3,
-      "last_success": "2026-12-29T04:42:46+01:00"
+      "last_success": "2026-12-31T09:27:00+01:00"
     },
     {
       "verified_scans": {},
@@ -46,7 +46,7 @@
       "issues": [],
       "hold": false,
       "readable": 2,
-      "last_success": "2026-12-30T21:16:09+01:00"
+      "last_success": "2026-12-31T09:27:00+01:00"
     },
     {
       "verified_scans": {},
@@ -60,7 +60,7 @@
       "issues": [],
       "hold": false,
       "readable": 2,
-      "last_success": "2026-12-30T14:04:14+01:00"
+      "last_success": "2026-12-31T09:27:00+01:00"
     },
     {
       "verified_scans": {},
@@ -73,7 +73,7 @@
       "issues": [],
       "hold": false,
       "readable": 1,
-      "last_success": "2026-12-29T04:42:46+01:00"
+      "last_success": "2026-12-31T09:27:00+01:00"
     },
     {
       "verified_scans": {},
@@ -88,7 +88,7 @@
       "issues": [],
       "hold": false,
       "readable": 3,
-      "last_success": "2026-12-30T14:04:14+01:00"
+      "last_success": "2026-12-31T09:27:00+01:00"
     },
     {
       "verified_scans": {},
@@ -101,7 +101,7 @@
       "issues": [],
       "hold": false,
       "readable": 1,
-      "last_success": "2026-12-29T04:42:46+01:00"
+      "last_success": "2026-12-31T09:27:00+01:00"
     },
     {
       "verified_scans": {},
@@ -140,7 +140,7 @@
       "issues": [],
       "hold": false,
       "readable": 1,
-      "last_success": "2026-12-29T04:42:46+01:00"
+      "last_success": "2026-12-31T09:27:00+01:00"
     },
     {
       "verified_scans": {},
@@ -153,7 +153,7 @@
       "issues": [],
       "hold": false,
       "readable": 1,
-      "last_success": "2026-12-29T04:42:46+01:00"
+      "last_success": "2026-12-31T09:27:00+01:00"
     },
     {
       "verified_scans": {
@@ -243,7 +243,7 @@
       "issues": [],
       "hold": false,
       "readable": 1,
-      "last_success": "2026-12-29T04:42:46+01:00"
+      "last_success": "2026-12-31T09:27:00+01:00"
     },
     {
       "verified_scans": {},
@@ -311,7 +311,7 @@
       "issues": [],
       "hold": false,
       "readable": 2,
-      "last_success": "2026-12-30T21:16:09+01:00"
+      "last_success": "2026-12-31T09:27:00+01:00"
     },
     {
       "verified_scans": {},
@@ -325,7 +325,7 @@
       "issues": [],
       "hold": false,
       "readable": 2,
-      "last_success": "2026-12-30T21:16:09+01:00"
+      "last_success": "2026-12-31T09:27:00+01:00"
     },
     {
       "verified_scans": {},
@@ -358,9 +358,9 @@
   ],
   "checks": {
     "https://tls-belli.it/concorso-di-canto/": {
-      "last_seen_at": "2026-12-29T04:42:46+01:00",
+      "last_seen_at": "2026-12-31T09:27:00+01:00",
       "url": "https://tls-belli.it/concorso-di-canto/",
-      "last_success": "2026-12-29T04:42:46+01:00",
+      "last_success": "2026-12-31T09:27:00+01:00",
       "signals": {
         "deadlines": [
           "2027-02-01"
@@ -370,8 +370,8 @@
         "extension": false
       },
       "scan": false,
-      "digest": "c78e14a0535ea2fbe112a622b344e2fe155a8ff373487f1c54de5ea9ef7e2028",
-      "signal_version": 2
+      "digest": "22d91b26bfc22dd3c81ee4831e33c43110107983cb9825b61939a1195e7b6cd2",
+      "signal_version": 4
     },
     "https://tls-belli.it/wp-content/uploads/2026/11/Bando_ENG_2027.pdf": {
       "last_seen_at": "2026-12-30T21:16:09+01:00",
@@ -406,9 +406,9 @@
       "signal_version": 4
     },
     "https://www.agoralyricworld.com/_files/ugd/51fee6_24bd807e89544d648e8ffec08d7e841b.pdf": {
-      "last_seen_at": "2026-12-29T04:42:46+01:00",
+      "last_seen_at": "2026-12-31T09:27:00+01:00",
       "url": "https://www.agoralyricworld.com/_files/ugd/51fee6_24bd807e89544d648e8ffec08d7e841b.pdf",
-      "last_success": "2026-12-29T04:42:46+01:00",
+      "last_success": "2026-12-31T09:27:00+01:00",
       "signals": {
         "deadlines": [
           "2027-01-31"
@@ -419,7 +419,7 @@
       },
       "scan": false,
       "digest": "279682941d28d5e0768b739283cfe91708007c2e926e7e2fc58402f85e78d57c",
-      "signal_version": 2
+      "signal_version": 4
     },
     "https://concorsogaetanozinetti.it/premio-zinetti-lirico/": {
       "last_seen_at": "2026-12-30T21:16:09+01:00",
@@ -498,9 +498,9 @@
       "signal_version": 4
     },
     "https://www.amigdalainternationalcompetition.it/regulation/": {
-      "last_seen_at": "2026-12-29T04:42:46+01:00",
+      "last_seen_at": "2026-12-31T09:27:00+01:00",
       "url": "https://www.amigdalainternationalcompetition.it/regulation/",
-      "last_success": "2026-12-29T04:42:46+01:00",
+      "last_success": "2026-12-31T09:27:00+01:00",
       "signals": {
         "deadlines": [
           "2027-03-18"
@@ -510,8 +510,8 @@
         "extension": false
       },
       "scan": false,
-      "digest": "b9e859e87f9a01e1c5d72f2054e2b9b3b555f5464526eb906a3bf4e93332b3eb",
-      "signal_version": 2
+      "digest": "7db56f6009f3d58954164901e949eb24bac23691c14bbb6e03268c0b0ba55053",
+      "signal_version": 4
     },
     "https://www.amigdalainternationalcompetition.it/iscrizione/": {
       "last_seen_at": "2026-12-30T14:04:14+01:00",
@@ -530,9 +530,9 @@
       "signal_version": 4
     },
     "https://tls-belli.it/libere-audizioni/": {
-      "last_seen_at": "2026-12-29T04:42:46+01:00",
+      "last_seen_at": "2026-12-31T09:27:00+01:00",
       "url": "https://tls-belli.it/libere-audizioni/",
-      "last_success": "2026-12-29T04:42:46+01:00",
+      "last_success": "2026-12-31T09:27:00+01:00",
       "signals": {
         "deadlines": [
           "2027-02-01"
@@ -542,13 +542,13 @@
         "extension": false
       },
       "scan": false,
-      "digest": "26dfd9f4f5320f284ef7924744cecf5db0ef9680446af450a5db1a683743f940",
-      "signal_version": 2
+      "digest": "6efe632af9c1e5bb1c3204b03aecfc6161d23a50e6fe5afd9f98e5f8c156a0cd",
+      "signal_version": 4
     },
     "https://tls-belli.it/wp-content/uploads/2026/11/Audizioni-Libere-2027_ITA.docx.pdf": {
-      "last_seen_at": "2026-12-29T04:42:46+01:00",
+      "last_seen_at": "2026-12-31T09:27:00+01:00",
       "url": "https://tls-belli.it/wp-content/uploads/2026/11/Audizioni-Libere-2027_ITA.docx.pdf",
-      "last_success": "2026-12-29T04:42:46+01:00",
+      "last_success": "2026-12-31T09:27:00+01:00",
       "signals": {
         "deadlines": [
           "2026-02-01"
@@ -559,12 +559,12 @@
       },
       "scan": false,
       "digest": "184f5124fc7bc86d1245320bcdf07b04e439ca592f27b30dcf43eede001bc64a",
-      "signal_version": 2
+      "signal_version": 4
     },
     "https://tls-belli.it/wp-content/uploads/2026/11/Audizioni-Libere-2027_ENG.docx.pdf": {
-      "last_seen_at": "2026-12-29T04:42:46+01:00",
+      "last_seen_at": "2026-12-31T09:27:00+01:00",
       "url": "https://tls-belli.it/wp-content/uploads/2026/11/Audizioni-Libere-2027_ENG.docx.pdf",
-      "last_success": "2026-12-29T04:42:46+01:00",
+      "last_success": "2026-12-31T09:27:00+01:00",
       "signals": {
         "deadlines": [
           "2027-02-01"
@@ -577,7 +577,7 @@
       },
       "scan": false,
       "digest": "c0090c4ddebc9ee6df36196fa2b82b069d2d03784c54d4593ec125038fdd169a",
-      "signal_version": 2
+      "signal_version": 4
     },
     "https://www.carlofelice.it/audizioni-e-concorsi/domanda-dammissione-coro-mezzosoprani/": {
       "last_seen_at": "2026-12-30T21:16:09+01:00",
@@ -680,9 +680,9 @@
       "signal_version": 4
     },
     "https://musicfestperugia.net/voice/": {
-      "last_seen_at": "2026-12-29T04:42:46+01:00",
+      "last_seen_at": "2026-12-31T09:27:00+01:00",
       "url": "https://musicfestperugia.net/voice/",
-      "last_success": "2026-12-29T04:42:46+01:00",
+      "last_success": "2026-12-31T09:27:00+01:00",
       "signals": {
         "deadlines": [
           "2027-05-30"
@@ -692,8 +692,8 @@
         "extension": false
       },
       "scan": false,
-      "digest": "a8e0e61a57484b7b8395931c8f29a2c20e8cf2ca1882a3a9fcf1e8eac8d8edd0",
-      "signal_version": 2
+      "digest": "366405555daf39aa55eb0950ed96d4f94a2eaacc2e61aff522085bb5da186c98",
+      "signal_version": 4
     },
     "https://www.seghizzi.it/it/24-concorso-internazionale-di-canto-cameristico-seghizzi/": {
       "last_seen_at": "2026-12-30T21:16:09+01:00",
@@ -710,9 +710,9 @@
       "signal_version": 4
     },
     "https://www.seghizzi.it/wp-content/uploads/2026/11/24th_International_Vocal_Chamber_Music_Competition_C_A_Seghizzi.pdf": {
-      "last_seen_at": "2026-12-29T04:42:46+01:00",
+      "last_seen_at": "2026-12-31T09:27:00+01:00",
       "url": "https://www.seghizzi.it/wp-content/uploads/2026/11/24th_International_Vocal_Chamber_Music_Competition_C_A_Seghizzi.pdf",
-      "last_success": "2026-12-29T04:42:46+01:00",
+      "last_success": "2026-12-31T09:27:00+01:00",
       "signals": {
         "deadlines": [
           "2027-04-20"
@@ -725,7 +725,7 @@
       },
       "scan": false,
       "digest": "becc3f094cf94531d1898ab092001c05f1a61558e1fad09db1df432716ac96b0",
-      "signal_version": 2
+      "signal_version": 4
     },
     "https://operastudiomolise.com/bando-2027": {
       "last_seen_at": "2026-12-30T21:16:09+01:00",
@@ -746,9 +746,9 @@
       "signal_version": 4
     },
     "https://www.amigdalainternationalcompetition.it/info-amigdala-international-music-competition-memorial-giuseppe-raciti-live/": {
-      "last_seen_at": "2026-12-29T04:42:46+01:00",
+      "last_seen_at": "2026-12-31T09:27:00+01:00",
       "url": "https://www.amigdalainternationalcompetition.it/info-amigdala-international-music-competition-memorial-giuseppe-raciti-live/",
-      "last_success": "2026-12-29T04:42:46+01:00",
+      "last_success": "2026-12-31T09:27:00+01:00",
       "signals": {
         "deadlines": [
           "2027-05-15"
@@ -758,8 +758,8 @@
         "extension": false
       },
       "scan": false,
-      "digest": "2d0350c2b38461bc630040618b4948bb779d17a580b511acf125df7aa480992e",
-      "signal_version": 2
+      "digest": "4f1128447c89a7890e04ea8e02ac1c3c0652865e1afd89c5a9975bc7bc4ae211",
+      "signal_version": 4
     },
     "https://www.amigdalainternationalcompetition.it/copia-di-iscrizioni-amigdala-international-music-competition-memorial-g-raciti-online/": {
       "last_seen_at": "2026-12-30T14:04:14+01:00",
@@ -884,9 +884,9 @@
       "signal_version": 4
     },
     "https://www.cantoalato.it/masterclass-di-canto-con-alessandro-corbelli/": {
-      "last_seen_at": "2026-12-29T04:42:46+01:00",
+      "last_seen_at": "2026-12-31T09:27:00+01:00",
       "url": "https://www.cantoalato.it/masterclass-di-canto-con-alessandro-corbelli/",
-      "last_success": "2026-12-29T04:42:46+01:00",
+      "last_success": "2026-12-31T09:27:00+01:00",
       "signals": {
         "deadlines": [
           "2027-02-19"
@@ -899,8 +899,8 @@
         "extension": false
       },
       "scan": false,
-      "digest": "1290bf396fed6d01027bd48c278a8014caf794d4de7d67db3aed06c0284d56de",
-      "signal_version": 2
+      "digest": "2f7f0287ca22fa26b2c845651e604a2919d80eb35816d005f23f5397e6489c04",
+      "signal_version": 4
     },
     "https://www.cantoalato.it/masterclass-con-gregory-kunde-2/": {
       "last_seen_at": "2026-12-30T13:49:38+01:00",
@@ -922,10 +922,24 @@
       "signal_version": 3
     },
     "https://www.cantoalato.it/masterclass-di-canto-con-leo-nucci-nabucco-macbeth-ernani/": {
-      "last_seen_at": "2026-12-29T04:42:46+01:00",
+      "last_seen_at": "2026-12-31T09:27:00+01:00",
       "url": "https://www.cantoalato.it/masterclass-di-canto-con-leo-nucci-nabucco-macbeth-ernani/",
-      "last_success": "2026-12-29T04:42:46+01:00",
+      "last_success": "2026-12-31T09:27:00+01:00",
       "signals": {
+        "deadlines": [
+          "2027-03-15"
+        ],
+        "fees": [
+          250.0,
+          300.0
+        ],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "d8478e901ff2631ed5d9d5493c208e29760528c9cd8c5a76184494b6cc74e137",
+      "signal_version": 4,
+      "previous_signals": {
         "deadlines": [
           "2025-11-30",
           "2027-03-15"
@@ -937,26 +951,12 @@
         "cancelled": false,
         "extension": false
       },
-      "scan": false,
-      "digest": "4f5b82f54fe8c6193a8653a1405baa2559eb1a2e549de6982ccce9727aeb1440",
-      "signal_version": 2,
-      "previous_signals": {
-        "deadlines": [
-          "2027-03-15"
-        ],
-        "fees": [
-          250.0,
-          300.0
-        ],
-        "cancelled": false,
-        "extension": false
-      },
-      "changed_at": "2026-12-29T04:42:46+01:00"
+      "changed_at": "2026-12-31T09:27:00+01:00"
     },
     "https://www.cantoalato.it/masterclass-di-canto-con-leo-nucci-un-ballo-in-maschera-la-forza-del-destino-don-carlo/": {
-      "last_seen_at": "2026-12-29T04:42:46+01:00",
+      "last_seen_at": "2026-12-31T09:27:00+01:00",
       "url": "https://www.cantoalato.it/masterclass-di-canto-con-leo-nucci-un-ballo-in-maschera-la-forza-del-destino-don-carlo/",
-      "last_success": "2026-12-29T04:42:46+01:00",
+      "last_success": "2026-12-31T09:27:00+01:00",
       "signals": {
         "deadlines": [
           "2027-05-31"
@@ -969,8 +969,8 @@
         "extension": false
       },
       "scan": false,
-      "digest": "f58fa6f6f225005ea2a44168ee7837e4bb7813fcf2e71565436f90ec0f2b01ae",
-      "signal_version": 2
+      "digest": "5fe5681112f42da78ccf7173dc9d33525ca9459a6db8d5cc7a8344246a967546",
+      "signal_version": 4
     },
     "https://www.cantoalato.it/masterclass/": {
       "last_seen_at": "2026-12-30T21:16:09+01:00",
@@ -987,7 +987,7 @@
       "signal_version": 4
     },
     "https://www.accademialiricaosimo.com/en/master-class/": {
-      "last_seen_at": "2026-12-31T02:43:52+01:00",
+      "last_seen_at": "2026-12-31T09:27:00+01:00",
       "url": "https://www.accademialiricaosimo.com/en/master-class/",
       "last_success": "2026-12-30T02:53:06+01:00",
       "signals": {
@@ -1007,9 +1007,9 @@
       "error": "robots:http_502"
     },
     "https://biimaperformance.com/voice-intensive-masterclass/": {
-      "last_seen_at": "2026-12-29T04:42:46+01:00",
+      "last_seen_at": "2026-12-31T09:27:00+01:00",
       "url": "https://biimaperformance.com/voice-intensive-masterclass/",
-      "last_success": "2026-12-29T04:42:46+01:00",
+      "last_success": "2026-12-31T09:27:00+01:00",
       "signals": {
         "deadlines": [
           "2027-03-01"
@@ -1019,8 +1019,8 @@
         "extension": false
       },
       "scan": false,
-      "digest": "fd4b9c9f974cee854aa360fc11d4d7c80b392b663c519de5f0dceb97c6f1f03e",
-      "signal_version": 2
+      "digest": "47be18d277f8646dad09fcf38eaf6ff12685c7c903a70638eab52d3251ae4fea",
+      "signal_version": 4
     },
     "https://musicfestperugia.net/piano-program/": {
       "last_seen_at": "2026-12-30T14:04:14+01:00",
