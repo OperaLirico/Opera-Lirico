@@ -1,4 +1,12 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
+
+import audit_opportunity_quality as audit
+import run_conservatori as schools
+import scrape_conservatori as collector
 
 import grow_sources
 import scrape_sources
@@ -304,6 +312,91 @@ class PreserveLastGoodTests(unittest.TestCase):
             grow_sources.candidate_rejection_reason(probe, "https://example.org/casting"),
             "non_vocal_role_only",
         )
+
+
+
+class SnapshotGuardTests(unittest.TestCase):
+    def setUp(self):
+        self.home = "https://example.org/"
+        self.before = "2026-12-29T15:00:00+01:00"
+        self.now = "2026-12-30T15:00:00+01:00"
+        self.old = dict(number=4, city="Bologna", school="Martini", title="Ammissioni",
+                        url=self.home + "ammissioni/", documents=["bando.pdf"],
+                        status="ok", checked_at=self.before, discovered=True)
+        self.wait = dict(self.old, title="One moment, please...", url=self.home,
+                         checked_at=self.now, http_status=200, documents=[])
+
+    def test_challenge_does_not_replace_or_redate_an_admission(self):
+        kept = schools.retain_school(self.old, self.wait)
+        self.assertEqual(kept["last_attempt_status"], "access_challenge")
+        self.assertEqual(kept["last_attempt_at"], self.now)
+        self.assertTrue(kept["cached"])
+        for key in ("title", "url", "documents", "checked_at"):
+            self.assertEqual(kept[key], self.old[key])
+        self.assertEqual(schools.retain_school(kept, self.wait), kept)
+        fresh = dict(self.old, title="Nuovo bando", checked_at=self.now)
+        self.assertEqual(schools.retain_school(kept, fresh), fresh)
+
+    def test_school_identity_cross_origin_and_non_admission_refused(self):
+        for other in (None, self.wait, dict(self.old, school="Other"), dict(self.old, number=9),
+                      dict(self.old, url=self.home+"collaborazione/"), dict(self.old, discovered=False),
+                      dict(self.old, url="https://other.example/ammissioni/")):
+            with self.subTest(other=other):
+                row = schools.retain_school(other, self.wait)
+                self.assertEqual(row["status"], "access_challenge")
+                self.assertFalse(row["title"] or row["documents"] or row.get("cached"))
+
+    def test_no_parsing_or_following_links_on_blocked_landing(self):
+        with patch.object(collector.time, "sleep"), patch.object(collector, "fetch_page",
+                return_value=(200, "Just a moment...", [], object())), patch.object(collector, "collect_candidates") as follow:
+            row = collector.scrape_entry((4, "Bologna", "Martini", self.home))
+            self.assertEqual(row["status"], "access_challenge")
+            follow.assert_not_called()
+
+    def test_blocked_admissions_child_cannot_replace_admissions_with_empty_home(self):
+        with patch.object(collector.time, "sleep"), patch.object(collector, "fetch_page",
+                side_effect=[(200, "School", [], object()), (200, "Just a moment...", [], object())]), \
+                patch.object(collector, "collect_candidates", return_value=[self.old["url"]]), \
+                patch.object(collector, "collect_documents", return_value=[]):
+            row = collector.scrape_entry((4, "Bologna", "Martini", self.home))
+            self.assertEqual(row["status"], "access_challenge")
+            self.assertEqual(schools.retain_school(self.old, row)["documents"], ["bando.pdf"])
+
+    def test_source_cache_rejects_reused_number_changed_url_and_old_placeholder(self):
+        old = dict(number=1, source="Theatre", url=self.home, checked_at=self.before,
+                   status="ok", title="Bandi", relevant_lines=["Canto"])
+        waiting = dict(old, title="One moment, please...", checked_at=self.now, last_success_at=self.now)
+        for previous in [None, dict(old, url=self.home+"else"), dict(old, source="Else"), waiting]:
+            row = scrape_sources.preserve_last_good(previous, waiting, self.now)
+            self.assertEqual(row["status"], "access_challenge")
+            self.assertNotIn("last_success_at", row)
+            self.assertEqual(row["relevant_lines"], [])
+        row = scrape_sources.preserve_last_good(old, waiting, self.now)
+        self.assertTrue(row["stale"])
+        self.assertEqual(row["checked_at"], self.before)
+        self.assertEqual(row["last_attempt_status"], "access_challenge")
+
+    def test_extra_sources_never_harvest_verification_pages(self):
+        with patch.object(scrape_sources.Fetcher, "get") as fetch:
+            fetch.return_value.status = 200
+            fetch.return_value.css.return_value.get.return_value = "Just a moment..."
+            fetch.return_value.get_all_text.return_value = "Bando"
+            page = grow_sources.fetch(self.home)
+            self.assertEqual(page["status"], "access_challenge")
+            self.assertIsNone(page["response"])
+
+    def test_independent_gate_detects_wrong_success_and_redated_cache(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root/"sources.json").write_text("[]")
+            for bad in [self.wait, dict(self.old, cached=True, last_attempt_status="access_challenge",
+                                        last_attempt_at=self.before)]:
+                (root/"conservatori.json").write_text(json.dumps({"items": [bad]}))
+                with self.assertRaisesRegex(ValueError, "conservatori#4"):
+                    audit.check_source_snapshots(root)
+            good = schools.retain_school(self.old, self.wait)
+            (root/"conservatori.json").write_text(json.dumps({"items": [good]}))
+            audit.check_source_snapshots(root)
 
 
 if __name__ == "__main__":
