@@ -222,7 +222,7 @@ def trento_notice(url):
     return urllib.parse.urlsplit(url).hostname in {"conservatorio.tn.it", "www.conservatorio.tn.it"}
 
 
-def extract_html_page(html: str, base_url: str = "") -> dict:
+def extract_html_page(html: str, base_url: str = "", *, text_limit: int = MAX_TEXT) -> dict:
     parser = PageParser()
     if trento_notice(base_url):
         # The institute places student profiles and campus navigation inside <main>.
@@ -271,7 +271,7 @@ def extract_html_page(html: str, base_url: str = "") -> dict:
         "title": clean_text(" ".join(parser.title_parts))[:500],
         "heading": clean_text(" ".join(content_headings))[:500],
         "meta_description": clean_text(parser.meta_description)[:1000],
-        "text": clean_text(" ".join(content_text))[:MAX_TEXT],
+        "text": clean_text(" ".join(content_text))[:text_limit],
         "pdf_links": pdf_links[:20],
         "article_pdfs": list(dict.fromkeys(article_pdfs))[:3],
         "related_announcement_links": related_announcement_links[:20],
@@ -304,6 +304,11 @@ def classify_date_mentions(text: str) -> list[dict]:
         if re.match(r"T\d{2}:\d{2}", text[match.end():]):
             role = "unknown"
         elif re.search(r"esit[oi]\b|comunicat[ioa]|comunicher|convocazion|ammessi alla|risultat[oi]|notifi|results?|graduatoria|saldo|payment|pagamento|nati? (?:dopo|prima)|entro.{0,30}anni", local[-180:], re.I) and not re.search(r"scadenza.{0,40}(?:domand|iscrizion)", local, re.I):
+            role = "unknown"
+        elif re.search(r"\b(?:(?:discount|early[ -]bird)(?: registration)? deadline|"
+                       r"deadline for (?:the )?(?:discount|early[ -]bird)|"
+                       r"scadenza (?:dello |della |per lo )?(?:sconto|tariffa ridotta))\b"
+                       r"[\s:·–-]*(?:on|il)?\s*$", local, re.I):
             role = "unknown"
         elif repertoire_change_clause(local):
             role = "unknown"
@@ -508,7 +513,7 @@ def extract_pdf(data: bytes) -> tuple[str, str]:
         return "", f"pdf_parse_error:{type(exc).__name__}"
 
 
-def page_text(body: bytes, content_type: str, url: str) -> tuple[dict, str]:
+def page_text(body: bytes, content_type: str, url: str, *, html_limit: int = MAX_TEXT) -> tuple[dict, str]:
     is_pdf = "pdf" in content_type.casefold() or url.casefold().endswith(".pdf") or body.startswith(b"%PDF-")
     if is_pdf:
         text, status = extract_pdf(body)
@@ -521,7 +526,7 @@ def page_text(body: bytes, content_type: str, url: str) -> tuple[dict, str]:
     charset_match = re.search(r"charset=([\w-]+)", content_type, re.I)
     encoding = charset_match.group(1) if charset_match else "utf-8"
     html = body.decode(encoding, errors="replace")
-    return extract_html_page(html, url), "html"
+    return extract_html_page(html, url, text_limit=html_limit), "html"
 
 
 def extraction_start_index(data: dict) -> int:

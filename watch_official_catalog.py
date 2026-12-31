@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from discover_italian_vocal_web import ITALIAN_MONTHS
-from extract_official_opportunity_pages import adjacent_posts_only, age_hours, challenge_page, fetch_domain, page_text, classify_date_mentions, clean_text
+from extract_official_opportunity_pages import MAX_TEXT, adjacent_posts_only, age_hours, challenge_page, fetch_domain, page_text, classify_date_mentions, clean_text
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
@@ -45,7 +45,10 @@ def target_urls(record):
     return list(dict.fromkeys(u for u in urls if u and u.startswith("https://") and host(u)))
 
 
-SIGNAL_VERSION = 4
+SIGNAL_VERSION = 5
+# Programmes with separately dated tracks can put registration after long faculty bios.
+# No extra download, no larger stored excerpts or expansion of discovery candidates.
+TRACK_TEXT_LIMIT = 120_000
 
 
 def normalize_dates(text):
@@ -77,7 +80,7 @@ def signals(text):
             "extension": bool(EXTEND.search(notices))}
 
 
-def inspect_response(url, fetched, previous, now):
+def inspect_response(url, fetched, previous, now, *, dated_tracks=False):
     robot, status, response = fetched
     stamp = now.isoformat(timespec="seconds")
     result = {**previous, "last_seen_at": stamp, "url": url}
@@ -90,11 +93,13 @@ def inspect_response(url, fetched, previous, now):
         return dict(result, error="redirect")
     digest = hashlib.sha256(body).hexdigest()
     if (digest == previous.get("digest") and previous.get("signals") and not previous.get("scan")
-            and previous.get("signal_version") == SIGNAL_VERSION):
+            and previous.get("signal_version") == SIGNAL_VERSION
+            and previous.get("dated_tracks", False) == dated_tracks):
         result.pop("error", None)
         return dict(result, last_success=stamp)
     try:
-        page, kind = page_text(body, content_type, final_url)
+        limit = TRACK_TEXT_LIMIT if dated_tracks else MAX_TEXT
+        page, kind = page_text(body, content_type, final_url, html_limit=limit)
         text = clean_text(page.get("title","") + " " + page["text"])
         if (len(text) < 70 or challenge_page(page.get("title",""), page["text"], final_url)
                 or (kind == "html" and adjacent_posts_only(page.get("title",""), page["text"]))
@@ -109,7 +114,8 @@ def inspect_response(url, fetched, previous, now):
         result["previous_signals"] = before
         result["changed_at"] = stamp
     result.pop("error", None)
-    return dict(result, last_success=stamp, signals=facts, scan=scan, digest=digest, signal_version=SIGNAL_VERSION)
+    return dict(result, last_success=stamp, signals=facts, scan=scan, digest=digest,
+                signal_version=SIGNAL_VERSION, dated_tracks=dated_tracks)
 
 
 def verified_deadline(record, check):
@@ -180,6 +186,7 @@ def run(data=DATA, now=None, limit=48):
     import time
     extractor.OCR_END = time.monotonic() + 100
     records = []
+    track_urls = set()
     due = {}
     for catalog in ("opportunities","masterclasses"):
         for record in json.loads((data / (catalog + ".json")).read_text(encoding="utf-8"))["items"]:
@@ -191,6 +198,9 @@ def run(data=DATA, now=None, limit=48):
                 continue
             urls = target_urls(record)
             records.append((record, days, urls))
+            if any(t.get("application_deadline_at") or t.get("application_deadline_date")
+                   for t in record.get("tracks", [])):
+                track_urls.update(urls)
             for url in urls:
                 prior = prev.get(url,{})
                 interval = 6 if days <= 7 else 20 if days <= 30 else 48
@@ -199,10 +209,17 @@ def run(data=DATA, now=None, limit=48):
                 age = age_hours(prior, now)
                 # Revisit failed reads and unparsed evidence after an extractor change.
                 outdated = (prior.get("signal_version") != SIGNAL_VERSION and age >= 6
+                            and (prior.get("signal_version") != 4 or url in track_urls)
                             and (prior.get("error") in {"empty or unreadable", "unavailable"}
                                  or (not prior.get("error") and not prior.get("scan")
-                                     and not prior.get("signals", {}).get("deadlines"))))
-                if age >= interval or outdated:
+                                     and (url in track_urls or not prior.get("signals", {}).get("deadlines")))))
+                # Once per parser revision, repair a successful but incomplete
+                # multi-date read. Keep failed hosts on their normal backoff.
+                old_dates = prior.get("signals", {}).get("deadlines", [])
+                repair = (url in track_urls and prior.get("signal_version") != SIGNAL_VERSION
+                          and not prior.get("error") and not prior.get("scan")
+                          and len(old_dates) > 1 and not set(old_dates) <= notice_dates(record))
+                if age >= interval or outdated or repair:
                     due[url] = min(due.get(url, (1000,0)), (days, -age))
     groups = {}
     for url in sorted(due, key=due.get)[:limit]:
@@ -211,7 +228,7 @@ def run(data=DATA, now=None, limit=48):
     with ThreadPoolExecutor(max_workers=6) as pool:
         for fetched in pool.map(fetch_domain, groups.values()):
             for url, response in fetched.items():
-                checks[url] = inspect_response(url, response, checks.get(url,{}), now)
+                checks[url] = inspect_response(url, response, checks.get(url,{}), now, dated_tracks=url in track_urls)
     summary = []
     for record, days, urls in records:
         evidence = [checks[u] for u in urls if u in checks]
