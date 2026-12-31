@@ -943,6 +943,7 @@ await interactionCheck(
       if(await schools.count()<6||await schools.locator(".cons-state").filter({hasText:"报名中"}).count())return false;
       const links=await schools.locator(".program-links a").allTextContents();
       if(links.length<6||links.some(t=>!t.includes("硕士")))return false;
+      if(await schools.locator(".cons-zh").count())return false;
     }
     await page.locator('#conservatori [data-subject=""]').click();
     await page.locator("#consLevelFilter").selectOption("all");
