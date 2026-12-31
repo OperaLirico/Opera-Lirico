@@ -202,7 +202,7 @@ class PageParser(HTMLParser):
             anchor["text"].append(data)
         if self.in_title:
             self.title_parts.append(data)
-        if self.in_heading:
+        if self.in_heading and not self.skip_depth:
             if self.content_depth:
                 self.content_heading_parts.append(data)
             else:
@@ -218,8 +218,16 @@ def email_link(url):
     return bool(re.fullmatch(r"[^/@\s]+@[^/@\s]+\.[^/@\s]+", path.rsplit("/", 1)[-1]))
 
 
+def trento_notice(url):
+    return urllib.parse.urlsplit(url).hostname in {"conservatorio.tn.it", "www.conservatorio.tn.it"}
+
+
 def extract_html_page(html: str, base_url: str = "") -> dict:
     parser = PageParser()
+    if trento_notice(base_url):
+        # The institute places student profiles and campus navigation inside <main>.
+        # A prize mentioned there must not turn a lesson timetable into a call.
+        parser.SKIP_CLASSES = parser.SKIP_CLASSES | {"block-students", "block-sedi"}
     parser.feed(html)
     link_base = queue.document_base(base_url, parser.base)
     content_text = parser.content_text_parts or parser.fallback_text_parts
@@ -333,6 +341,10 @@ def classify_page(title: str, description: str, text: str, url: str) -> dict:
     elif (re.match(r"^presentazione (?:del|di un) (?:libro|volume)\b", clean_text(title), re.I)
           and not re.search(r"\b(?:audizion\w*|bando|candidatur\w*|master ?class|selezion\w*)\b", title, re.I)):
         # A biography can mention a singer and unrelated registration links.
+        classification = "vocal_reference" if has_voice else "not_vocal"
+    elif (re.match(r"^(?:il )?premio\b", clean_text(title), re.I)
+          and re.search(r"\bè stat[ao] insignit[ao] del(?: prestigioso)? premio\b", combined, re.I)
+          and not re.search(r"\b(?:bando|candidatur\w*|iscrizion\w*|scadenza|domand\w*|audizion\w*)\b", combined, re.I)):
         classification = "vocal_reference" if has_voice else "not_vocal"
     elif is_faculty_admin:
         classification = "excluded_faculty_admin"
@@ -1107,7 +1119,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                 until = next_retry(last_modified, now)
                 if until:
                     incoming[-1]["retry_after"] = until
-        elif not candidate.get("monitor_only") and (prior := previous.get(candidate["url"])) and prior.get("fetch_status") == "ok" and (prior.get("content_excerpt") or "").strip() and prior.get("content_sha256") == sha256(body).hexdigest() and prior.get("extractor_version") == EXTRACTOR_VERSION and prior.get("final_url") == final_url and prior.get("extraction_status") in ("html", "pdf_text"):
+        elif not candidate.get("monitor_only") and not trento_notice(final_url) and (prior := previous.get(candidate["url"])) and prior.get("fetch_status") == "ok" and (prior.get("content_excerpt") or "").strip() and prior.get("content_sha256") == sha256(body).hexdigest() and prior.get("extractor_version") == EXTRACTOR_VERSION and prior.get("final_url") == final_url and prior.get("extraction_status") in ("html", "pdf_text"):
             incoming.append({**prior, "last_seen_at": extracted_at, "fetch_status": "ok"})
         else:
             try:
