@@ -156,7 +156,34 @@ def apply_catalog_holds(items, directory):
     return [dict(row, hold=True) if row.get("id") in held else row for row in items]
 
 
+def check_source_snapshots(directory: Path) -> None:
+    """Check the final files independently of the fetcher's status and classifier."""
+    rejected = []
+    for name in ("sources", "conservatori"):
+        payload = json.loads((directory / f"{name}.json").read_text(encoding="utf-8"))
+        rows = payload if isinstance(payload, list) else payload["items"]
+        for row in rows:
+            if row.get("status") != "ok":
+                continue
+            title = (row.get("title") or "").strip()
+            intro = " ".join((row.get("page_text") or "")[:320].split())
+            placeholder = (re.fullmatch(r"(?:one moment,? please|just a moment|verify you are human|"
+                                        r"access denied|attention required! \| cloudflare)[. …!]*(?:loader)?",
+                                        title, re.I) or re.match(r"(?:one moment,? please.+request is being verified"
+                                                                r"|checking your browser before accessing)", intro, re.I))
+            bad_cache = False
+            if row.get("last_attempt_status") == "access_challenge":
+                checked, attempted = parse_dt(row.get("checked_at")), parse_dt(row.get("last_attempt_at"))
+                bad_cache = (not (row.get("cached") or row.get("stale")) or not checked
+                             or not attempted or checked >= attempted)
+            if placeholder or bad_cache:
+                rejected.append(f"{name}#{row['number']}")
+    if rejected:
+        raise ValueError(f"Unverified successful source snapshots: {', '.join(rejected)}")
+
+
 def main() -> None:
+    check_source_snapshots(DATA.parent)
     now = datetime.now(ROME)
     payload = json.loads(DATA.read_text(encoding="utf-8"))
     items = apply_catalog_holds(payload.get("items", []), DATA.parent)

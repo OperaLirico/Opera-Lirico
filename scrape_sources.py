@@ -14,6 +14,8 @@ from zoneinfo import ZoneInfo
 from lxml import html as lxml_html
 from scrapling.fetchers import Fetcher
 
+from scripts.page_evidence import blocked_snapshot, challenge_page
+
 
 SOURCES = [
     (1, "Teatro alla Scala", "https://www.teatroallascala.org/it/il-teatro/lavora-con-noi/concorsi-e-audizioni-coro.html"),
@@ -177,6 +179,14 @@ def preserve_last_good(previous: dict | None, current: dict, attempted_at: str) 
     status describes the stored snapshot; last_attempt_status describes the
     latest network attempt. Transient failures therefore cannot erase data.
     """
+    if blocked_snapshot(current):
+        current = dict(current, status="access_challenge", error="Publisher verification page",
+                       title="", page_text="", relevant_lines=[], relevant_links=[],
+                       relevant_links_total=0, relevant_links_truncated=False)
+        current.pop("last_success_at", None)
+    if previous and (blocked_snapshot(previous) or
+                     any(previous.get(k) != current.get(k) for k in ("number", "source", "url"))):
+        previous = None
     if current.get("status") == "ok":
         current["checked_at"] = attempted_at
         current["last_success_at"] = attempted_at

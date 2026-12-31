@@ -33,6 +33,8 @@ from zoneinfo import ZoneInfo
 
 from scrapling.fetchers import Fetcher
 
+from scripts.page_evidence import challenge_page
+
 DATA_DIR = Path(__file__).resolve().parent / "data"
 EXTRA_PATH = DATA_DIR / "conservatori_extra.json"
 OUT_PATH = DATA_DIR / "conservatori.json"
@@ -326,8 +328,14 @@ def scrape_entry(entry: tuple[int, str, str, str]) -> dict:
     try:
         status, title, lines, response = fetch_page(url)
         item["http_status"] = status
+        if challenge_page(title, " ".join(lines), url):
+            return dict(item, status="access_challenge", error="Publisher verification page")
+        if not status or status >= 400:
+            return dict(item, status="http_error")
+        if not title and not lines:
+            return dict(item, status="extraction_error")
         item["title"] = title
-        item["status"] = "ok" if status and status < 400 else "http_error"
+        blocked_child = None
         deadlines, dates, requirements = signals(lines)
         documents = collect_documents(response, url)
         active_lines = lines
@@ -337,6 +345,9 @@ def scrape_entry(entry: tuple[int, str, str, str]) -> dict:
                 try:
                     sub_status, sub_title, sub_lines, sub_response = fetch_page(candidate)
                 except Exception:
+                    continue
+                if challenge_page(sub_title, " ".join(sub_lines), candidate):
+                    blocked_child = candidate
                     continue
                 if not sub_status or sub_status >= 400:
                     continue
@@ -351,6 +362,10 @@ def scrape_entry(entry: tuple[int, str, str, str]) -> dict:
                     active_lines = sub_lines
                 if deadlines and dates:
                     break
+        if blocked_child and not (deadlines or dates or requirements or documents):
+            return dict(item, title="", status="access_challenge", blocked_child=blocked_child,
+                        error="Admission subpage returned a verification page")
+        item["status"] = "ok"
         item["deadline_lines"] = deadlines
         item["exam_dates"] = dates
         item["requirements"] = requirements

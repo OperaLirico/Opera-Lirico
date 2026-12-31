@@ -1069,7 +1069,9 @@ function consLine(c){
 function consCard(c){
   const zh=c.zh||{};
   const state=schoolState(c);
-  const stale=c.cached||c.status!=='ok'||c.http_status>=400;
+  const sourceNotice=c.cached&&c.checked_at
+    ? '上次读取于 '+formatVerificationDate(c.checked_at)+'，最新安排请以院校官网为准。'
+    : c.status==='access_challenge'?'暂未读到最新公告，请直接查看院校官网。':'';
   const zhNoteLines=Array.isArray(zh.notes)?zh.notes:(zh.notes?[zh.notes]:[]);
   const rawLines=[...(c.deadline_lines||[]),...(c.exam_dates||[]),...(c.requirements||[]),...(c.fallback_lines||[]),...(zh.d||[]),...(zh.x||[]),...(zh.r||[]),...zhNoteLines];
   const hasHiddenHistory=rawLines.some(isExpiredAcademicSnippet);
@@ -1107,6 +1109,7 @@ function consCard(c){
    </summary>
    <div class="cons-body">
      ${c.programs?.length?'<div class="program-links"><strong>已核实开设的专业</strong> · 报名与考试时间请另查招生简章。'+c.programs.filter(p=>Opera.fits(p)&&Opera.safeLink(p.source_url)).map(p=>'<a class="doc-link" href="'+esc(p.source_url)+'" target="_blank" rel="noopener">'+esc(p.title)+' ↗</a>').join('')+'</div>':''}
+     ${sourceNotice?'<p class="opportunity-updated">'+esc(sourceNotice)+'</p>':''}
      ${Opera.saveButton('school:'+c.number)}
      ${state==='报名中'&&Opera.safeLink(manualNotes[c.number]?.application_url)?'<a class="doc-link" target="_blank" rel="noopener noreferrer" href="'+esc(manualNotes[c.number].application_url)+'">官方报名表 ↗</a>':''}
      ${zhBlocks?`<div class="cons-zh">${zhBlocks}</div>`:''}

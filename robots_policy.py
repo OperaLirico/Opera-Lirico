@@ -6,6 +6,8 @@ until the destination host's robots.txt has been checked.
 """
 from __future__ import annotations
 
+from scripts.robots_evidence import InvalidPolicy, policy_text
+
 import re
 import time
 import urllib.error
@@ -96,9 +98,15 @@ def fetch_robots(origin: str) -> dict:
             if len(body) > MAX_ROBOTS_BYTES:
                 return {"status": "unavailable", "http_status": response.status,
                         "robots_url": robots_url, "reason": "robots_file_too_large"}
+            if response.status != 200:
+                return {"status": "unavailable", "http_status": response.status,
+                        "robots_url": robots_url, "reason": "unexpected_status"}
             return {"status": "ok", "http_status": response.status,
                     "robots_url": response.geturl(),
-                    "text": body.decode("utf-8", "replace")}
+                    "text": policy_text(body.decode("utf-8", "replace"))}
+    except InvalidPolicy as exc:
+        return {"status": "unavailable", "http_status": 200,
+                "robots_url": robots_url, "reason": str(exc)}
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
             return {"status": "not_found", "http_status": 404,

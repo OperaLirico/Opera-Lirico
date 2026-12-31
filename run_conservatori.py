@@ -31,6 +31,9 @@ except Exception:  # pragma: no cover - optional dependency
 
 from scrapling.fetchers import Fetcher as RawFetcher
 
+from urllib.parse import urlsplit
+
+from scripts.page_evidence import blocked_snapshot
 import scrape_conservatori as core
 
 # Announcements that reach the admission page but are not admission deadlines:
@@ -116,33 +119,45 @@ def snapshots() -> dict[int, dict]:
         return {}
     keep: dict[int, dict] = {}
     for item in payload.get("items", []):
-        if item.get("status") == "ok":
+        if item.get("status") == "ok" and not blocked_snapshot(item):
             keep[item.get("number")] = item
     return keep
 
 
+def retain_school(old: dict | None, item: dict) -> dict:
+    """Never transplant another school's data or label cached facts as fresh."""
+    if blocked_snapshot(item):
+        item = dict(item, status="access_challenge", title="", error="Publisher verification page",
+                    deadline_lines=[], exam_dates=[], requirements=[], fallback_lines=[], documents=[])
+        for key in ("pdf_local", "pdf_locals", "cached"):
+            item.pop(key, None)
+    if item.get("status") == "ok" or not old or old.get("status") != "ok":
+        return item
+    if (not old.get("checked_at") or not old.get("url") or not item.get("url")
+            or blocked_snapshot(old) or any(old.get(k) != item.get(k) for k in ("number", "city", "school"))):
+        return item
+    if old["url"] != item["url"]:
+        # Only admission pages discovered below the same school's root qualify.
+        home, child = urlsplit(item["url"]), urlsplit(old["url"])
+        if (not old.get("discovered") or home.path not in ("", "/") or home.query or home.fragment
+                or (home.scheme, home.netloc) != (child.scheme, child.netloc)
+                or not re.search(r"ammission|admission|iscrizioni", child.path, re.I)):
+            return item
+    return dict(old, cached=True, last_attempt_at=item.get("checked_at"),
+                last_attempt_status=item.get("status"), last_attempt_http_status=item.get("http_status"),
+                last_attempt_url=item["url"], note="官网本次未能读取，以下资料来自上次成功核对。")
+
+
 def backfill(previous: dict[int, dict]) -> None:
-    if not previous or not DATA.exists():
+    if not DATA.exists():
         return
     payload = json.loads(DATA.read_text(encoding="utf-8"))
-    replaced = 0
-    for item in payload.get("items", []):
-        if item.get("status") == "ok":
-            continue
-        old = previous.get(item.get("number"))
-        if not old:
-            continue
-        for field in ("deadline_lines", "exam_dates", "requirements", "documents", "title", "fallback_lines"):
-            if old.get(field):
-                item[field] = old[field]
-        item["status"] = "ok"
-        item["cached"] = True
-        item["checked_at"] = old.get("checked_at")
-        item["note"] = "本次未连通，显示上一次成功读取的内容"
-        replaced += 1
-    if replaced:
-        DATA.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-        print(f"Kept the previous snapshot for {replaced} institution(s)")
+    rows = payload["items"]
+    updated = [retain_school(previous.get(item["number"]), item) for item in rows]
+    if rows != updated:
+        payload["items"] = updated
+        save(payload)
+        print(f"Kept the previous snapshot for {sum(bool(i.get('cached')) for i in updated)} institution(s)")
 
 
 def drop_other_notices() -> None:
@@ -244,7 +259,7 @@ def fill_from_pdfs(payload: dict, academies: bool, budget: int) -> int:
         is_academy = (item.get("number") or 0) >= 300
         if is_academy != academies:
             continue
-        if item.get("status") != "ok":
+        if item.get("status") != "ok" or item.get("cached"):
             continue
         documents = item.get("documents") or []
         if not documents:

@@ -7,6 +7,8 @@ crawl arbitrary site paths or auto-publish content.
 """
 from __future__ import annotations
 
+from scripts.robots_evidence import InvalidPolicy, policy_text
+
 import argparse
 from discovery_queue import document_base
 from social_sources import priority_domains
@@ -292,7 +294,13 @@ def robots_parser(robots_url: str) -> tuple[urllib.robotparser.RobotFileParser, 
     if status != 200:
         parser.parse(["User-agent: *", "Disallow: /"])
         return parser, f"robots_unavailable_http_{status}"
-    parser.parse(text.splitlines())
+    try:
+        if len(text.encode("utf-8")) > 500_000:
+            raise InvalidPolicy("oversize_robots")
+        parser.parse(policy_text(text).splitlines())
+    except InvalidPolicy as exc:
+        parser.parse(["User-agent: *", "Disallow: /"])
+        return parser, f"robots_unavailable_{exc}"
     return parser, "robots_loaded"
 
 

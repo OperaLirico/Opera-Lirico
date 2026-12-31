@@ -76,6 +76,8 @@ def main() -> None:
     total = 0
     kept = 0
     for item in payload.get("items", []):
+        if item.get("cached"):
+            continue
         docs = [d for d in (item.get("documents") or []) if BANDO_NAME.search(d)]
         if not docs:
             continue

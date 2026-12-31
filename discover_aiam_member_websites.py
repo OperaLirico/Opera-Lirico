@@ -7,6 +7,8 @@ its visible identity matches the member name.
 """
 from __future__ import annotations
 
+from scripts.robots_evidence import InvalidPolicy, policy_text
+
 import argparse
 from datetime import datetime
 from html.parser import HTMLParser
@@ -195,9 +197,16 @@ def get_aiam_robots() -> tuple[urllib.robotparser.RobotFileParser | None, str]:
     request = urllib.request.Request(parser.url, headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-            text = response.read(500_000).decode("utf-8", errors="replace")
+            if response.status != 200:
+                return None, f"http_{response.status}"
+            raw = response.read(500_001)
+            if len(raw) > 500_000:
+                return None, "oversize_robots"
+            text = policy_text(raw.decode("utf-8", errors="replace"))
         parser.parse(text.splitlines())
         return parser, "loaded"
+    except InvalidPolicy as exc:
+        return None, str(exc)
     except urllib.error.HTTPError as exc:
         if exc.code == 404:
             parser.parse([])
