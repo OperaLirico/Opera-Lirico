@@ -967,10 +967,10 @@ await interactionCheck(
     await modal.locator("[name=consent]").check();
     await modal.locator("[type=submit]").click();
     await modal.getByText("已收到，谢谢你的反馈。").waitFor();
-    const sent=await page.evaluate(()=>window.marketPosts);\n    if(sent.length!==1||sent[0].subject!=="piano"||!sent[0].consent)return false;
+    const sent=await page.evaluate(()=>window.marketPosts);
+    if(sent.length!==1||sent[0].subject!=="piano"||!sent[0].consent)return false;
     await modal.locator("summary").first().click();
     await modal.locator("summary").last().click();
-    const recorded=page.waitForRequest(r=>r.url().endsWith("/market/event")&&r.method()==="POST");
     await modal.locator("#ol-measure").check();
     if(!await page.evaluate(()=>window.marketPosts.some(x=>x.event==="new")))return false;
     await modal.locator("#ol-measure").uncheck();
