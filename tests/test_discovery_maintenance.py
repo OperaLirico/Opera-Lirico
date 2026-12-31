@@ -490,3 +490,49 @@ class OfficialRecoveryTests(unittest.TestCase):
         for path in (url.replace("2027","2026"),url.replace("123","lettere"),
                      url+"?section=1",url.replace("school.example","other.example")):
             self.assertFalse(repair_candidates([dict(bad,url=path),target],self.now))
+
+
+class FixedReferenceTests(unittest.TestCase):
+    def setUp(self):
+        from hashlib import sha256
+        self.since = datetime.fromisoformat("2026-12-29T04:43:22+01:00")
+        self.now = self.since + timedelta(days=2)
+        url = "https://www.example.org/notice/"
+        self.keys = {sha256(url.encode()).hexdigest()}
+        self.ok = dict(url=url, final_url=url, fetch_status="ok", content_sha256="a"*64,
+                       content_excerpt="Bando di audizione", last_seen_at=self.now.isoformat())
+
+    def check(self, rows):
+        from rea_weekly_check import follow_failures
+        return follow_failures(rows, self.keys, self.since, self.now)
+
+    def test_reference_is_frozen_and_new_urls_do_not_close_old_incidents(self):
+        from rea_weekly_check import fixed_reference
+        self.assertEqual(len(fixed_reference()), 125)
+        result = self.check([dict(self.ok, url="https://www.example.org/new/")])
+        self.assertEqual((result["remaining"], result["outcomes"]["missing"]), (1, 1))
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            self.check([self.ok, self.ok])
+
+    def test_milan_style_redirect_is_not_recovery_of_original_announcement(self):
+        for target in ("https://www.example.org/other/", "https://www.example.org/notice/?id=4",
+                       "https://www.example.org.evil/notice/", "http://www.example.org/notice/",
+                       "https://www.example.org@elsewhere.org/notice/", None):
+            with self.subTest(target=target):
+                result = self.check([dict(self.ok, final_url=target)])
+                self.assertEqual(result["outcomes"]["destination_review"], 1)
+                self.assertEqual(result["remaining"], 1)
+        for target in (self.ok["url"], "https://example.org/notice/"):
+            self.assertEqual(self.check([dict(self.ok, final_url=target)])["remaining"], 0)
+
+    def test_stale_future_empty_blocked_and_cached_evidence_does_not_count(self):
+        for change in (dict(last_seen_at=self.since.isoformat()), dict(last_seen_at=None),
+                       dict(last_seen_at=(self.now+timedelta(days=1)).isoformat()),
+                       dict(title="One moment, please..."), dict(challenge_pending=True),
+                       dict(fetch_error="HTTP 404"), dict(content_excerpt=" "),
+                       dict(content_sha256="wrong"), dict(fetch_status="robots_unavailable"),
+                       dict(fetch_status="blocked_by_robots"), dict(fetch_status="text_pending"),
+                       dict(fetch_status="access_challenge"), dict(fetch_status="fetch_error"),
+                       dict(stale=True), dict(cached=True)):
+            with self.subTest(change=change):
+                self.assertEqual(self.check([self.ok | change])["remaining"], 1)

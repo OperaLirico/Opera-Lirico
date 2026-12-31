@@ -185,6 +185,71 @@ def repair_candidates(pages, now):
     return result
 
 
+def fixed_reference():
+    """Frozen membership only. A shallow checkout can run the exact same audit."""
+    from hashlib import sha256
+    path = Path(__file__).resolve().parent / "tests" / "official-failures-20261229.sha256"
+    raw = path.read_text(encoding="ascii")
+    keys = set(raw.splitlines())
+    require(len(keys) == 125 and sha256(raw.encode()).hexdigest() ==
+            "8123ce8c12f1a21f62632b091f81c82fca52b47918c4185fc71aee97bc057588", "changed failure reference")
+    return keys
+
+
+def same_resource(url, final):
+    """Report a different article separately, including redirects on the same host."""
+    from urllib.parse import urlsplit
+    try:
+        start, end = urlsplit(url), urlsplit(final)
+        if (start.scheme not in ("http", "https") or end.scheme not in (start.scheme, "https")
+                or not start.hostname or not end.hostname or start.netloc != start.hostname
+                or end.netloc != end.hostname):
+            return False
+        return (start.hostname.removeprefix("www.") == end.hostname.removeprefix("www.")
+                and (start.path or "/", start.query) == (end.path or "/", end.query))
+    except (ValueError, TypeError):
+        return False
+
+
+def follow_failures(pages, keys, since, now):
+    """Report original URL outcomes independently of the rotating queue and new failures."""
+    from collections import Counter
+    from hashlib import sha256
+    from scripts.page_evidence import blocked_snapshot
+    import re
+    seen = set()
+    states = Counter()
+    for page in pages:
+        url = page["url"]
+        token = sha256(url.encode()).hexdigest()
+        if token not in keys:
+            continue
+        require(token not in seen, "duplicate reference observation")
+        seen.add(token)
+        status = page.get("fetch_status")
+        if status != "ok":
+            states[status if status in {"fetch_error", "robots_unavailable", "blocked_by_robots",
+                                        "access_challenge", "text_pending"} else "unknown"] += 1
+            continue
+        try:
+            newer = since < datetime.fromisoformat(page["last_seen_at"]) <= now
+        except (ValueError, KeyError, TypeError):
+            newer = False
+        if (not newer or page.get("stale") or page.get("cached")
+                or page.get("fetch_error") or page.get("challenge_pending")
+                or not re.fullmatch("[a-f0-9]{64}", page.get("content_sha256") or "")
+                or not (page.get("content_excerpt") or "").strip()
+                or blocked_snapshot(dict(page, page_text=page["content_excerpt"]))):
+            states["insufficient"] += 1
+        elif not same_resource(url, page.get("final_url") or ""):
+            states["destination_review"] += 1
+        else:
+            states["same_resource"] += 1
+    states["missing"] = len(keys - seen)
+    require(sum(states.values()) == len(keys), "unbalanced fixed sample")
+    return dict(total=len(keys), remaining=len(keys)-states["same_resource"], outcomes=dict(states))
+
+
 def fetch_summary(reviews):
     """Keep incident stock, latest batch and access limits on separate denominators."""
     from collections import Counter
@@ -291,11 +356,15 @@ if __name__ == '__main__':
         result.update(metrics)
         reviews = json.loads((root/'data/italy_official_page_reviews.json').read_text())
         result.update(fetch_summary(reviews))
+        sample = follow_failures(reviews["pages"], fixed_reference(),
+                                 datetime.fromisoformat("2026-12-29T04:43:22+01:00"), now)
+        result["original_failures"] = sample
         candidates = repair_candidates(reviews["pages"], now)
         result["broken_links_with_referrers"] = sum(bool(x["referrers"]) for x in candidates.values())
         result["alternate_directories"] = sum(bool(x["directory"]) for x in candidates.values())
         result['priority'] = 'check official conflicts' if metrics['held'] else 'check fetch errors'
-        result['decision'] = 'PARTIAL' if metrics['held'] or result['unresolved_including_policy_outages'] else 'PASS'
+        result['decision'] = 'PARTIAL' if (metrics['held'] or sample['remaining']
+                                            or result['unresolved_including_policy_outages']) else 'PASS'
     finally:
         result['seconds'] = round(time.monotonic()-start,3)
         output = json.dumps(result,sort_keys=True)
