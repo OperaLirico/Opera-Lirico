@@ -326,6 +326,24 @@ class SnapshotGuardTests(unittest.TestCase):
         self.wait = dict(self.old, title="One moment, please...", url=self.home,
                          checked_at=self.now, http_status=200, documents=[])
 
+    def test_staff_elections_and_work_study_are_not_entrance_exams(self):
+        genuine = "Esami di ammissione al triennio di canto il 12 marzo 2027"
+        notices = ["Decreto Presidenziale n. 7 del 14.11.2025 Indizione elezioni del Direttore triennio 2026.2029",
+                   "Bando di selezione studenti per incarichi di collaborazione a tempo parziale 12 marzo 2027",
+                   "Graduatoria studenti per collaborazioni studentesche 12 marzo 2027"]
+        self.assertEqual(collector.extract_dates(notices + [genuine]), [genuine])
+        self.assertEqual(collector.keyword_lines(notices + [genuine]), [genuine])
+
+    def test_discovered_admin_links_and_documents_do_not_displace_admissions(self):
+        from unittest.mock import Mock
+        page = Mock()
+        page.css.return_value.getall.return_value = [
+            "/bando-di-collaborazione-a-tempo-parziale/", "/notizie/bandi-e-graduatorie",
+            "/selezione-di-collaborazione-studentesche/", "/ammissioni/",
+            "/bando-collaborazione%20a%20tempo%20parziale.pdf", "/bando-ammissioni.pdf"]
+        self.assertEqual(collector.collect_candidates(page, self.home), [self.home+"ammissioni/"])
+        self.assertEqual(collector.collect_documents(page, self.home), [self.home+"bando-ammissioni.pdf"])
+
     def test_challenge_does_not_replace_or_redate_an_admission(self):
         kept = schools.retain_school(self.old, self.wait)
         self.assertEqual(kept["last_attempt_status"], "access_challenge")

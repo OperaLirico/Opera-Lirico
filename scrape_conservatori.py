@@ -28,7 +28,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import unquote, urljoin, urlparse
 from zoneinfo import ZoneInfo
 
 from scrapling.fetchers import Fetcher
@@ -116,6 +116,15 @@ DATE_SOFT_RE = re.compile(
     re.IGNORECASE,
 )
 DOC_HINTS = re.compile(r"ammission|calendario|programma|guida|bando|iscrizion|immatricol|prova", re.IGNORECASE)
+# Student jobs, staff elections and generic rankings also mention "studenti" or "triennio".
+# Match their specific subjects in both Italian text and linked document slugs.
+ADMIN_SUBJECT = re.compile(
+    r"collaborazion[ei][\s_-]+(?:a[\s_-]+tempo[\s_-]+parziale|studentesch[ae])|"
+    r"elezion[ei][\s_-]+(?:del[\s_-]+)?direttore|"
+    r"graduatorie[\s_-]+d[’'_-]istituto|"
+    r"bandi[\s_-]+e[\s_-]+graduatorie/?$",
+    re.IGNORECASE,
+)
 # A conservatory site is full of hiring notices and transparency PDFs; they are
 # exams for staff posts, not admission for students.
 STAFF_NOISE = re.compile(
@@ -140,6 +149,10 @@ CANDIDATE_HINTS = re.compile(
 )
 
 
+def unrelated_notice(text: str) -> bool:
+    return bool(STAFF_NOISE.search(text) or ADMIN_SUBJECT.search(text))
+
+
 def clean_line(value: str) -> str:
     return re.sub(r"\s+", " ", value).strip()
 
@@ -160,7 +173,7 @@ def extract_deadlines(lines: list[str], limit: int = 6) -> list[str]:
             continue
         if not DEADLINE_HINTS.search(line):
             continue
-        if not ADMISSION_CONTEXT.search(line) or STAFF_NOISE.search(line):
+        if not ADMISSION_CONTEXT.search(line) or unrelated_notice(line):
             continue
         if not DATE_SOFT_RE.search(line) and not re.search(r"prorog|riapert", line, re.IGNORECASE):
             continue
@@ -180,7 +193,7 @@ def extract_dates(lines: list[str], limit: int = 8) -> list[str]:
             continue
         if not ADMISSION_KEYWORDS.search(line) or not ADMISSION_CONTEXT.search(line):
             continue
-        if STAFF_NOISE.search(line):
+        if unrelated_notice(line):
             continue
         key = DATE_SOFT_RE.findall(line)[0].lower()
         if key in seen:
@@ -195,7 +208,7 @@ def extract_dates(lines: list[str], limit: int = 8) -> list[str]:
 def extract_requirements(lines: list[str], limit: int = 8) -> list[str]:
     out: list[str] = []
     for line in lines:
-        if NOISE.match(line) or not REQUIREMENT_HINTS.search(line) or STAFF_NOISE.search(line):
+        if NOISE.match(line) or not REQUIREMENT_HINTS.search(line) or unrelated_notice(line):
             continue
         if not ADMISSION_CONTEXT.search(line) and not re.search(
             r"programma (?:del|di|d'esame)|colloquio|lingua italiana|titolo di studio", line, re.IGNORECASE
@@ -226,7 +239,7 @@ def collect_documents(response, base_url: str, limit: int = 6) -> list[str]:
         if not re.search(r"\.pdf($|\?)", absolute, re.IGNORECASE) or absolute in seen:
             continue
         seen.add(absolute)
-        if not DOC_HINTS.search(absolute) or STAFF_NOISE.search(absolute):
+        if not DOC_HINTS.search(absolute) or unrelated_notice(unquote(absolute)):
             continue
         ranked.append((0 if re.search(r"ammission|iscrizion|immatricol|calendario|programma", absolute, re.IGNORECASE) else 1, absolute))
     ranked.sort()
@@ -261,7 +274,7 @@ def collect_candidates(response, base_url: str, limit: int = 3) -> list[str]:
         if absolute in seen or absolute.rstrip("/") == base_url.rstrip("/"):
             continue
         seen.add(absolute)
-        if not CANDIDATE_HINTS.search(absolute):
+        if not CANDIDATE_HINTS.search(absolute) or ADMIN_SUBJECT.search(unquote(urlparse(absolute).path)):
             continue
         score = 0
         if re.search(r"ammission|immatricol", absolute, re.IGNORECASE):
@@ -279,7 +292,7 @@ def keyword_lines(lines: list[str], limit: int = 4) -> list[str]:
     out: list[str] = []
     for pass_no in (0, 1):
         for line in lines:
-            if not 30 <= len(line) <= 200 or NOISE.match(line) or STAFF_NOISE.search(line):
+            if not 30 <= len(line) <= 200 or NOISE.match(line) or unrelated_notice(line):
                 continue
             if line in out:
                 continue
@@ -350,6 +363,8 @@ def scrape_entry(entry: tuple[int, str, str, str]) -> dict:
                     blocked_child = candidate
                     continue
                 if not sub_status or sub_status >= 400:
+                    continue
+                if ADMIN_SUBJECT.search(sub_title):
                     continue
                 sub_deadlines, sub_dates, sub_requirements = signals(sub_lines)
                 gain = len(sub_deadlines) + len(sub_dates) + len(sub_requirements)
