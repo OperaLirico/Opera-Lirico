@@ -936,15 +936,16 @@ function wireCallFilters(records,showVoices){
   const form=host.querySelector('form');
   const cards=$$('#opportunities .opportunity-card');
   function filter(){
-    const intent=parseOpportunityIntent($('#callQuery').value);
+    const subject=Opera.subjectQuery($('#callQuery').value);
+    const intent=parseOpportunityIntent(subject.text);
     const voice=showVoices&&($('#callVoice').value||intent.voice);
     const type=$('#callType').value;
     let count=0;
     records.forEach((o,i)=>{
       const unknown=!o.voiceTypes?.length||o.voiceTypes.includes('unspecified');
       const types=type?o.category===type:!intent.type||o.type===intent.type||(intent.type==='vocal_competition'&&o.type==='music_competition')||(intent.type==='academy'&&(o.type==='young_artist'||o.school))||(intent.type==='opera_role'&&o.type==='choir');
-      const text=normalizeSearch([Opera.subjectLabel(o),o.title,o.originalTitle,o.feeLabel,o.ageLabel,o.summary,o.place,Opera.translated(o.place),o.source,o.category].join(' ')).replace(/italy/g,'italia');
-      const match=Opera.fits(o)&&types&&(!voice||Opera.fits(o,'vocal')&&(unknown||o.voiceTypes.includes('all_voices')||o.voiceTypes.includes(voice)))
+      const text=normalizeSearch([Opera.subjectLabel(o),...(o.record?.tracks||[]).filter(t=>Opera.fits(t)).map(t=>t.role),o.title,o.originalTitle,o.feeLabel,o.ageLabel,o.summary,o.place,Opera.translated(o.place),o.source,o.category].join(' ')).replace(/italy/g,'italia');
+      const match=Opera.fits(o)&&Opera.fits(o,subject.id)&&types&&(!voice||Opera.fits(o,'vocal')&&(unknown||o.voiceTypes.includes('all_voices')||o.voiceTypes.includes(voice)))
         &&ageMatchesOpportunity(intent.age,o)&&(!intent.free||o.feeEur===0)
         &&intent.terms.split(' ').every(t=>text.includes(t));
       const missing=[voice&&unknown?'声部':'',intent.age&&(o.ageMin==null||o.ageMax==null)?'年龄':''].filter(Boolean);

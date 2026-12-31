@@ -184,6 +184,11 @@
             "type": "string",
             "format": "date-time"
           },
+          "page_title": {"type": "string"},
+          "content_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+          "page": {"type": "integer", "minimum": 1},
+          "verified_deadline_at": {"type": "string", "format": "date-time"},
+          "voice_types": {"$ref": "#/properties/voice_types"},
           "pdf_page": {
             "type": "integer",
             "minimum": 1

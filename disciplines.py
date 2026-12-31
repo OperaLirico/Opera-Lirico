@@ -7,13 +7,15 @@ import unicodedata
 LABELS = {"vocal": "声乐", "opera_coaching": "艺术指导", "collaborative_piano": "合作钢琴", "piano": "钢琴"}
 # Prefer the specific title/role to page-wide mentions of repertoire, staff or prerequisites.
 RULES = {
-    "opera_coaching": r"maestr[oi] (?:collaborator[ei](?! pianistic)|sostitut[oi])|repetiteurs?|(?:opera|vocal) coach(?:es|ing)?|maestr[oi] preparator[ei]",
-    "collaborative_piano": r"pianist[ai] (?:accompagnator[ei]|collaborator[ei])|collaborator[ei] pianistic[oi]|accompagnamento pianistico|accompagnator[ei] al pianoforte|collaborative pianist[s]?|collaborative piano|accompanists?|staff pianists?|pianoforte (?:a )?(?:4|quattro) mani",
-    "piano": r"pianoforte|concors[oi] (?:internazional[ei] )?pianistic[oi]|perfezionamento pianistico|accademia pianistica|piano (?:solo|competition|master ?class|academy|festival|program(?:me)?|performance)|young pianist[s]? program(?:me)?|solo piano|master ?class (?:for |di )?piano",
+    "opera_coaching": r"maestr[ae] (?:collaboratric[ei]|sostitut[ae]|preparatric[ei])|maestr[oi] (?:collaborator[ei](?! pianistic)|sostitut[oi])|repetiteurs?|(?:opera|vocal) coach(?:es|ing)?|maestr[oi] preparator[ei]",
+    "collaborative_piano": r"pianist[aei] (?:accompagnator[ei]|collaborator[ei]|accompagnatric[ei]|collaboratric[ei])|collaboratric[ei] pianistic(?:a|he)|pianist[aei] di accompagnamento|collaborator[ei] pianistic[oi]|accompagnamento pianistico|accompagnator[ei] al pianoforte|collaborative pianist[s]?|collaborative piano|accompanists?|staff pianists?|pianoforte (?:a )?(?:4|quattro) mani",
+    "piano": r"pianoforte|pianist[aei] solist[aei]|recital pianistic[oi]|corsi? pianistic[oi]|piano intensive|concors[oi] (?:internazional[ei] )?pianistic[oi]|perfezionamento pianistico|accademia pianistica|piano (?:solo|competition|master ?class|academy|festival|program(?:me)?|performance)|young pianist[s]? program(?:me)?|solo piano|master ?class (?:for |di )?piano",
     "vocal": r"cantant[ei]|singers?|canto(?: lirico)?|singing|vocal(?:ists?)?|voice|artisti del coro|sopran[oi]s?|mezzosopran[oi]|contralt[oi]|tenor[ei]?s?|bariton[oe]s?|bass[oi]",
 }
 PATTERNS = {key: re.compile(r"\b(?:" + rule + r")\b") for key, rule in RULES.items()}
-SUPPORT = re.compile(r"\b(?:with|con|including) (?:an? |un )?(?:pianista accompagnatore|accompanist|pianoforte)|"
+SUPPORT = re.compile(r"\b(?:con|incluso|compreso|fornito|disponibile|previsto|a disposizione) (?:un[ao]? )?(?:pianist[aei] accompagnat(?:or[ei]|ric[ei])|accompagnamento pianistico)\b|"
+                     r"\b(?:pianist[aei] accompagnat(?:or[ei]|ric[ei])|accompagnamento pianistico) (?:e |sara |viene )?(?:fornit[oa]|mess[oa] a disposizione|a disposizione|inclus[oa]|compres[oa]|disponibile|su richiesta)\b|"
+                     r"\b(?:with|con|including) (?:an? |un )?(?:pianista accompagnatore|accompanist|pianoforte)|"
                      r"\b(?:staff pianist|accompanist|pianista accompagnatore|pianoforte) (?:will be |is )?(?:provided|available|a disposizione|fornito)|"
                      r"\b(?:classe di maestro collaboratore|diploma (?:in|di) pianoforte|pianoforte jazz|basso elettrico|contrabbasso)\b")
 

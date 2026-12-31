@@ -141,12 +141,19 @@ def verify(items, data):
             seen.add((p, x, y))
         if e["phrases"]:
             sections = {}
+            occupied = set()
             for row in validate(e["phrases"], pages=len(e["pages"])):
                 require(row["role"] in e["roles"] and row["literal"] and row["note"]
                         and type(row["verse"]) is int and row["verse"] >= 1
                         and sections.setdefault(row["verse"], row.get("section")) == row.get("section")
                         and (not row.get("ipa") or row.get("ipaEvidence")),
                         "Unreviewed phrase or IPA")
+                # A position is unique within one singer's line and verse.
+                # Reprises and simultaneous ensemble parts can share the page.
+                for anchor in row["at"]:
+                    key = (row["role"], row["verse"], *anchor)
+                    require(key not in occupied, f"{e['id']} overlapping lyric anchors")
+                    occupied.add(key)
     require(not studies and images == set((ROOT / "data/study").glob("*.png")), "Orphan study assets")
 
 

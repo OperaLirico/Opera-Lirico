@@ -448,8 +448,8 @@ def run_discovery() -> dict:
         query = music_network_query(organization)
         queries.append((organization["region"], query, f'music_network:{organization["name"]}'))
     queries.extend([
-        ("Italia", '("maestro collaboratore" OR "maestro sostituto" OR "pianista accompagnatore" OR "collaborative pianist" OR "répétiteur") (bando OR selezione OR accademia) Italia', "national:coaching"),
-        ("Italia", '("concorso pianistico" OR "masterclass di pianoforte" OR "piano competition" OR "accademia pianistica") Italia', "national:piano"),
+        ("Italia", '("maestro collaboratore" OR "maestro sostituto" OR "maestro preparatore" OR "pianista accompagnatore" OR "accompagnamento pianistico" OR "collaboratore pianistico" OR "collaborative pianist" OR "répétiteur") (bando OR selezione OR accademia) Italia', "national:coaching"),
+        ("Italia", '("concorso pianistico" OR "masterclass di pianoforte" OR "perfezionamento pianistico" OR "pianista solista" OR "piano competition" OR "accademia pianistica") Italia', "national:piano"),
         ("Italia", NATIONAL_TERMS, "national:vocal-opportunities"),
         ("Italia", SOCIAL_TERMS, "social:public-instagram-index"),
     ])

@@ -379,6 +379,17 @@ class DisciplineTests(unittest.TestCase):
         self.assertEqual(identify("Singing competition · accompanist provided"), ["vocal"])
         self.assertEqual(identify("piano di studi"), [])
 
+    def test_italian_keyboard_roles_and_supplied_accompaniment(self):
+        from disciplines import identify
+        for title in ['Maestra collaboratrice', 'Maestre sostitute', 'Maestro preparatore']:
+            self.assertEqual(identify(title), ['opera_coaching'])
+        for title in ['Pianista accompagnatrice', 'Pianisti di accompagnamento', 'Collaboratrice pianistica']:
+            self.assertEqual(identify(title), ['collaborative_piano'])
+        self.assertEqual(identify('Audizione per pianisti solisti'), ['piano'])
+        for note in ['pianista accompagnatore messo a disposizione', 'con accompagnamento pianistico',
+                     'pianista accompagnatrice fornita', 'accompagnamento pianistico incluso']:
+            self.assertEqual(identify('Concorso di canto lirico, '+note), ['vocal'], note)
+
     def test_organizer_deadline_to_publication(self):
         from extract_official_opportunity_pages import classify_page
         title = "Bando di selezione per pianista accompagnatore"

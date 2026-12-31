@@ -88,6 +88,19 @@ class MasterclassDiscoveryTests(unittest.TestCase):
         self.assertIn("无需逐条人工审核", worker)
         self.assertNotIn("仍需人工核验", worker)
 
+    def test_collaborative_piano_programme_requires_current_official_evidence(self):
+        src = dict(self.source, title_hint='Academy Pianist Program Italy · Summer program for collaborative pianists and vocal coaches')
+        def lead(text):
+            return make_candidate(src, src["url"], "Pianists", text, "2026-12-31T09:00:00+01:00")
+        self.assertIsNone(lead("Collaborative Piano Studio, June 12, 2003."))
+        candidate = lead("Collaborative Piano Studio, June 12, 2098.")
+        self.assertEqual(candidate["disciplines"], ["opera_coaching", "collaborative_piano"])
+        self.assertEqual(candidate["publication_status"], "not_published")
+        previous = dict(source_url=src["url"], title="Academy Pianist Program Italy 2098",
+                        review_status="verified", publication_status="published", publisher_status="official")
+        self.assertTrue(is_already_published(candidate, [previous]))
+        self.assertFalse(is_already_published(lead("Collaborative Piano Studio, June 12, 2099."), [previous]))
+
     def test_piano_masterclass_enters_discovery_only(self):
         candidate = make_candidate(
             self.source,

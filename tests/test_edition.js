@@ -204,3 +204,21 @@ test('one activity can have different direction deadlines and fees',()=>{
   assert.equal(api.localDay({timezone:'America/New_York'},new Date('2027-01-02T03:00Z')),'2027-01-01');
   assert.equal(api.subjectLabel({}),'声乐');
 });
+
+test('searching for artists uses application data rather than offered accompaniment',()=>{
+  const {api}=edition();
+  const singer={title:'声乐比赛，主办方提供钢琴伴奏'};
+  for(const name of ['合作钢琴','钢琴伴奏','钢伴','pianista accompagnatore','pianista accompagnatrice','accompagnamento pianistico','collaborative pianist']){
+    const result=api.subjectQuery(name+' 锡耶纳');
+    assert.equal(result.id,'collaborative_piano',name);
+    assert.equal(result.text,'锡耶纳');
+    assert.equal(api.fits(singer,result.id),false);
+  }
+  for(const q of ['声乐艺术指导','排练钢琴','maestro collaboratore','maestra sostituta','répétiteur']){
+    assert.equal(api.subjectQuery(q).id,'opera_coaching',q);
+  }
+  assert.equal(api.subjectQuery('钢琴比赛').text,'比赛');
+  assert.equal(api.subjectQuery('pianoforte').id,'piano');
+  assert.equal(api.subjectQuery('pianosa').id,'');
+  assert.equal(api.subjectQuery('男中音').text,'男中音');
+});
