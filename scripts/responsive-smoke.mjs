@@ -949,11 +949,16 @@ await interactionCheck(
   "index.html", "#ol-contact", "accessible feedback dialog and unchanged QR download",
   async page => {
     const modal=page.locator("#ol-feedback");
-    const sent=[];
-    await page.route("**/api/market/**",route=>{
-      const req=route.request();
-      if(req.method()==="POST") sent.push(req.postDataJSON());
-      return route.fulfill({json:{ok:true},headers:{"Access-Control-Allow-Origin":"*","Access-Control-Allow-Headers":"content-type"}});
+    // Capture even keepalive POSTs inside the page before they reach Chromium's
+    // network service. The real operations endpoint must never receive test data.
+    await page.evaluate(()=>{
+      const original=window.fetch;
+      window.marketPosts=[];
+      window.fetch=(url,init)=>{
+        if(!String(url).includes('/api/market/'))return original(url,init);
+        window.marketPosts.push(JSON.parse(init.body));
+        return Promise.resolve(Response.json({ok:true}));
+      };
     });
     await modal.locator("img").evaluate(img=>img.decode());
     await modal.locator("summary").first().click();
@@ -962,12 +967,12 @@ await interactionCheck(
     await modal.locator("[name=consent]").check();
     await modal.locator("[type=submit]").click();
     await modal.getByText("已收到，谢谢你的反馈。").waitFor();
-    if(sent.length!==1||sent[0].subject!=="piano"||!sent[0].consent)return false;
+    const sent=await page.evaluate(()=>window.marketPosts);\n    if(sent.length!==1||sent[0].subject!=="piano"||!sent[0].consent)return false;
     await modal.locator("summary").first().click();
     await modal.locator("summary").last().click();
     const recorded=page.waitForRequest(r=>r.url().endsWith("/market/event")&&r.method()==="POST");
     await modal.locator("#ol-measure").check();
-    await recorded;
+    if(!await page.evaluate(()=>window.marketPosts.some(x=>x.event==="new")))return false;
     await modal.locator("#ol-measure").uncheck();
     if(await page.evaluate(()=>localStorage.getItem('operalab.voluntary.v1')))return false;
     await modal.locator("summary").last().click();
