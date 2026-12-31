@@ -434,3 +434,59 @@ class OfficialRecoveryTests(unittest.TestCase):
             self.assertEqual((run["pages_read"],run["text_pending"],run["pdf_links_discovered"]),(1,1,1))
             records = {r["url"]:r for r in json.loads(ledger.read_text())["pages"]}
             self.assertEqual(records[urls[0]]["fetch_status"],"text_pending")
+
+    def test_policy_retries_use_spare_slots_and_never_relax_denials(self):
+        from unittest.mock import Mock
+        import extract_official_opportunity_pages as m
+        from rea_weekly_check import fetch_summary, verify_recovery
+        old = dict(self.old,fetch_status="robots_unavailable",robots_status="html_instead_of_robots",
+                   final_url=self.url,content_sha256="a"*64,content_excerpt="Opera auditions. "*8,
+                   title="Audizioni canto",extraction_status="html")
+        old.pop("fetch_error")
+        domains = ["school.example"]*4 + ["second.example"]*5
+        rows = [dict(old,url=f"https://{host}/audizioni-{i}/",source_domain=host,
+                     final_url=f"https://{host}/audizioni-{i}/") for i,host in enumerate(domains)]
+        candidates = {r["url"]:r for r in rows}
+        self.assertEqual(len(m.policy_rechecks(candidates,rows,self.now,[],24)),4)
+        taken = [dict(source_domain="school.example")]*8
+        self.assertEqual(len(m.policy_rechecks(candidates,rows,self.now,taken,9)),1)
+        self.assertFalse(m.policy_rechecks(candidates,rows,self.now,taken,8))
+        for change in (dict(robots_status="http_403"),dict(fetch_status="blocked_by_robots"),
+                       dict(fetch_error="HTTP 404"),dict(challenge_pending=True),dict(content_excerpt=""),
+                       dict(last_seen_at=self.now.isoformat()),dict(review_status="verified"),
+                       dict(final_url="https://other.example/"),dict(consecutive_failures=4)):
+            with self.subTest(change=change):
+                self.assertFalse(m.policy_rechecks({self.url:old|change},[old],self.now,[],6))
+        stats = fetch_summary({"pages":[old]})
+        self.assertEqual((stats["unresolved_reads"],stats["unresolved_including_policy_outages"]),(0,1))
+        new = dict(old,fetch_status="ok",last_seen_at=self.now.isoformat(),extracted_at=self.now.isoformat())
+        new.pop("robots_status")
+        args = ({self.url:old},[new],[new],{self.url},{self.url:(self.url,"a"*64)})
+        with self.assertRaises(ValueError):
+            verify_recovery(*args)
+        self.assertEqual(verify_recovery(*args,{self.url})["restored"][0]["before"],"robots_unavailable")
+        with patch.object(m,"get_robots",return_value=(Mock(),"missing_assume_allowed")), \
+                patch.object(m,"fetch_page") as fetch:
+            self.assertIsNone(m.fetch_domain([dict(old,_policy_retry=True)])[self.url][2])
+            fetch.assert_not_called()
+
+    def test_return_paths_require_an_exact_unique_recent_directory(self):
+        from rea_weekly_check import repair_candidates
+        url = "https://school.example/it/123/it/ammissioni-2027"
+        good = "https://school.example/it/ammissioni-2027"
+        bad = dict(self.old,url=url,fetch_error="HTTP 404")
+        target = dict(url=good,source_domain="school.example",final_url=good,fetch_status="ok",
+                      extraction_status="html",content_sha256="b"*64,content_excerpt="Ammissioni. "*10,
+                      last_seen_at=self.now.isoformat(),monitor_only=True,classification="directory_only")
+        self.assertEqual(repair_candidates([bad,target],self.now)[url]["directory"],good)
+        parent = dict(target,related_announcement_links=[dict(url=url)],monitor_only=False)
+        self.assertEqual(repair_candidates([bad,parent],self.now)[url],dict(referrers=[good],directory=None))
+        self.assertEqual(bad["fetch_status"],"fetch_error")
+        for change in (dict(challenge_pending=True),dict(content_excerpt=""),
+                       dict(last_seen_at=(self.now-timedelta(days=8)).isoformat()),
+                       dict(classification="potential_vocal_opportunity"),
+                       dict(final_url="https://elsewhere.example/it/ammissioni-2027")):
+            self.assertFalse(repair_candidates([bad,target|change],self.now))
+        for path in (url.replace("2027","2026"),url.replace("123","lettere"),
+                     url+"?section=1",url.replace("school.example","other.example")):
+            self.assertFalse(repair_candidates([dict(bad,url=path),target],self.now))

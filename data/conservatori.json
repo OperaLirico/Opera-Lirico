@@ -104,34 +104,78 @@
       "city": "博洛尼亚",
       "school": "Conservatorio G.B. Martini",
       "url": "https://consbo.it/iscriviti/ammissioni/",
-      "checked_at": "2026-12-30T15:28:39+01:00",
+      "checked_at": "2026-12-29T16:08:11+01:00",
       "status": "ok",
       "http_status": 200,
-      "title": "One moment, please...",
+      "title": "AMMISSIONI – Conservatorio di Musica di Bologna Giovan Battista Martini",
       "deadline_lines": [],
-      "exam_dates": [],
-      "requirements": [],
-      "fallback_lines": [],
-      "documents": [],
+      "exam_dates": [
+        "CONVOCAZIONE AMMISSIONI CANTO A.A. 2026-2027 – 26/27/28 MAGGIO"
+      ],
+      "requirements": [
+        "DICHIARAZIONE SOSTITUTIVA DEL TITOLO DI STUDIO",
+        "Esiti prove di ammissione di lingua italiana A.A. 2026/2027",
+        "CONVOCAZIONE COLLOQUIO MUSICA ELETTRONICA",
+        "DICHIARAZIONE SOSTITUTIVA DEL TITOLO DI STUDIO"
+      ],
+      "fallback_lines": [
+        "AMMISSIONI – Conservatorio di Musica di Bologna Giovan Battista Martini",
+        "Ripertura Ammissioni a.a. 2026/2027",
+        "IMMATRICOLAZIONI A.A. 2026/2027"
+      ],
+      "documents": [
+        "https://consbo.it/wp-content/uploads/2026/03/Bando-di-ammissione-a.a.-2026-2027.pdf",
+        "https://consbo.it/wp-content/uploads/2026/05/4670-2026-Calendario-ammissioni-A.A.-2026-2027.pdf",
+        "https://consbo.it/wp-content/uploads/2026/05/CALENDARIO-PROVE-DI-AMMISSIONE-DI-CANTO-A.A.-2026-2027-5246-2026.pdf",
+        "https://consbo.it/wp-content/uploads/2026/09/CONVOCAZIONE-PROVE-DI-TEORIA-RIAPERTURA-AMMISSIONI.pdf",
+        "https://consbo.it/wp-content/uploads/2026/09/ESIITI-PROVA-ITALIANO.pdf"
+      ],
       "error": null,
-      "discovered": false
+      "discovered": false,
+      "pdf_local": "data/pdfs/4-bando-di-ammissione-a.a.-2026-2027.pdf",
+      "cached": true,
+      "last_attempt_at": "2026-12-30T15:28:39+01:00",
+      "last_attempt_status": "access_challenge",
+      "last_attempt_http_status": 200,
+      "last_attempt_url": "https://consbo.it/iscriviti/ammissioni/",
+      "note": "官网本次未能读取，以下资料来自上次成功核对。"
     },
     {
       "number": 5,
       "city": "博洛尼亚",
       "school": "Martini — 学年日程与截止",
       "url": "https://consbo.it/didattica/manifesto-degli-studi-tasse-e-regolamenti/a-a-2026-2027/",
-      "checked_at": "2026-12-30T15:28:39+01:00",
+      "checked_at": "2026-12-29T16:08:11+01:00",
       "status": "ok",
       "http_status": 200,
-      "title": "One moment, please...",
-      "deadline_lines": [],
-      "exam_dates": [],
-      "requirements": [],
-      "fallback_lines": [],
-      "documents": [],
+      "title": "A.A. 2026/2027 – Conservatorio di Musica di Bologna Giovan Battista Martini",
+      "deadline_lines": [
+        "iscrizione entro il 31 ottobre 2026",
+        "iscrizione entro il 09 dicembre 2026",
+        "iscrizione entro il 5 aprile 2027"
+      ],
+      "exam_dates": [
+        "Lo studente è tenuto all’iscrizione fuori corso (vedi paragrafo 1.8 e Appendice) nei seguenti casi:"
+      ],
+      "requirements": [
+        "giustificazione documentata, in mancanza della quale non verrà inserito negli elenchi della sessione autunnale. Nel caso si sostengano esami di fine periodo della materia principale, nella sessione autunnale, è necessario procedere all’iscrizione all’anno accademico successivo"
+      ],
+      "fallback_lines": [
+        "ISCRIZIONI ANNI SUCCESSIVI AL PRIMO",
+        "Scadenze Ammissioni, Trasferimenti e Iscrizioni",
+        "Presentazione domande ammissioni AMMISIONI on line – Tutti i corsi e TRASFERIMENTI"
+      ],
+      "documents": [
+        "https://consbo.it/wp-content/uploads/2026/03/Calendario-Accademico-a.a.-2026-2027.pdf"
+      ],
       "error": null,
-      "discovered": false
+      "discovered": false,
+      "cached": true,
+      "last_attempt_at": "2026-12-30T15:28:39+01:00",
+      "last_attempt_status": "access_challenge",
+      "last_attempt_http_status": 200,
+      "last_attempt_url": "https://consbo.it/didattica/manifesto-degli-studi-tasse-e-regolamenti/a-a-2026-2027/",
+      "note": "官网本次未能读取，以下资料来自上次成功核对。"
     },
     {
       "number": 6,
@@ -177,17 +221,35 @@
       "city": "那不勒斯",
       "school": "Conservatorio San Pietro a Majella",
       "url": "https://www.sanpietroamajella.it/calendario-ammissioni-a-a-26-27/",
-      "checked_at": "2026-12-30T15:28:39+01:00",
+      "checked_at": "2026-12-29T16:08:11+01:00",
       "status": "ok",
       "http_status": 200,
-      "title": "One moment, please...",
-      "deadline_lines": [],
-      "exam_dates": [],
+      "title": "Calendario Ammissioni a.a. 26-27. | Conservatorio di Musica San Pietro a Majella",
+      "deadline_lines": [
+        "Proroga nuove immatricolazioni e reiscrizioni, comunicazione per idonei con riserva."
+      ],
+      "exam_dates": [
+        "Per le ammissioni di canto jazz che si svolgeranno il 17 luglio p.v. le audizioni si svolgeranno come segue: Ore 8.30 Dalla lettera A alla lettera D inclusa da Amendola a Dell’Aversano Ore 11.00",
+        "Dalla lettera E alla lettera N inclusa da Esposito a Naclerio Ore 14.00 Dalla lettera P alla lettera inclusa S da Palese a Striano. Biennio: Ore 15 Tutti Propedeutico: Ore 16.30 Tutti."
+      ],
       "requirements": [],
-      "fallback_lines": [],
-      "documents": [],
+      "fallback_lines": [
+        "Calendario Ammissioni a.a. 26-27. | Conservatorio di Musica San Pietro a Majella",
+        "Calendario Ammissioni a.a. 26-27.",
+        "Aggiornato Calendario ammissioni a.a. 2026-2027. Per consultarlo clicca"
+      ],
+      "documents": [
+        "https://www.sanpietroamajella.it/wp-content/uploads/2025/03/Calendario-esami-ammissioni-CP-I-E-II-LIVELLO-agg6-7..pdf",
+        "https://www.sanpietroamajella.it/wp-content/uploads/2026/10/calendario-attivita-didattica-2627.pdf"
+      ],
       "error": null,
-      "discovered": false
+      "discovered": false,
+      "cached": true,
+      "last_attempt_at": "2026-12-30T15:28:39+01:00",
+      "last_attempt_status": "access_challenge",
+      "last_attempt_http_status": 200,
+      "last_attempt_url": "https://www.sanpietroamajella.it/calendario-ammissioni-a-a-26-27/",
+      "note": "官网本次未能读取，以下资料来自上次成功核对。"
     },
     {
       "number": 8,
@@ -306,17 +368,33 @@
       "city": "乌迪内",
       "school": "Conservatorio Jacopo Tomadini",
       "url": "https://www.conservatorio.udine.it/didattica/ammissione-e-iscrizioni.html",
-      "checked_at": "2026-12-30T15:28:39+01:00",
+      "checked_at": "2026-12-29T16:08:11+01:00",
       "status": "ok",
       "http_status": 200,
-      "title": "One moment, please...",
+      "title": "Ammissione e iscrizione",
       "deadline_lines": [],
       "exam_dates": [],
-      "requirements": [],
-      "fallback_lines": [],
+      "requirements": [
+        "Diploma Accademico II Livello (Biennio)",
+        "Diploma Accademico I Livello (Triennio)",
+        "Il corso di diploma accademico di primo livello ha l'obiettivo di assicurare un'adeguata padronanza di metodi e tecniche artistiche, nonché l'acquisizione di specifiche competenze disciplinari e professionali. Si conclude con il conseguimento del Diploma Accademico di I livello;",
+        "Laurea o Diploma Accademico di I Livello",
+        "Altro titolo di studio conseguito all’estero, riconosciuto idoneo.",
+        "Il contributo è riferito all’iscrizione ad un numero di corsi singoli fino al raggiungimento dei crediti ammissibile pari a 40 cf."
+      ],
+      "fallback_lines": [
+        "Diploma Accademico II Livello (Biennio)",
+        "Diploma Accademico I Livello (Triennio)"
+      ],
       "documents": [],
       "error": null,
-      "discovered": false
+      "discovered": false,
+      "cached": true,
+      "last_attempt_at": "2026-12-30T15:28:39+01:00",
+      "last_attempt_status": "access_challenge",
+      "last_attempt_http_status": 200,
+      "last_attempt_url": "https://www.conservatorio.udine.it/didattica/ammissione-e-iscrizioni.html",
+      "note": "官网本次未能读取，以下资料来自上次成功核对。"
     },
     {
       "number": 13,
@@ -608,17 +686,28 @@
       "city": "费尔莫",
       "school": "Conservatorio G.B. Pergolesi",
       "url": "https://conservatorio.net/",
-      "checked_at": "2026-12-30T15:28:39+01:00",
+      "checked_at": "2026-12-29T16:08:11+01:00",
       "status": "ok",
       "http_status": 200,
-      "title": "One moment, please...",
+      "title": "Conservatorio Statale di Musica \"G.B. Pergolesi\" – Istituto di Alta Formazione Artistica e Musicale",
       "deadline_lines": [],
       "exam_dates": [],
-      "requirements": [],
-      "fallback_lines": [],
+      "requirements": [
+        "Erasmus+, il programma dell’UE per l’istruzione, la formazione, la gioventù e lo sport"
+      ],
+      "fallback_lines": [
+        "Ammissioni corsi di Formazione di base VIOLINO a.a. 2026/2027 – Graduatoria",
+        "AMMISSIONI A.A. 2026/2027 – FORMAZIONE DI BASE – GRADUATORIA"
+      ],
       "documents": [],
       "error": null,
-      "discovered": false
+      "discovered": false,
+      "cached": true,
+      "last_attempt_at": "2026-12-30T15:28:39+01:00",
+      "last_attempt_status": "access_challenge",
+      "last_attempt_http_status": 200,
+      "last_attempt_url": "https://conservatorio.net/",
+      "note": "官网本次未能读取，以下资料来自上次成功核对。"
     },
     {
       "number": 25,
@@ -642,17 +731,39 @@
       "city": "福贾",
       "school": "Conservatorio Umberto Giordano",
       "url": "https://conservatoriofoggia.it/",
-      "checked_at": "2026-12-30T15:28:39+01:00",
+      "checked_at": "2026-12-29T16:08:11+01:00",
       "status": "ok",
       "http_status": 200,
-      "title": "One moment, please...",
-      "deadline_lines": [],
-      "exam_dates": [],
+      "title": "Conservatorio di Musica Umberto Giordano - Foggia",
+      "deadline_lines": [
+        "Sono aperti i termini per la presentazione delle domande per sostenere l’ammissione ai Corsi Liberi per l’a.a. 2021/22.Scadenza delle domande 22 gennaio 2022. Avviso e allegati",
+        "RINNOVO ISCRIZIONI A.A. 2021/2022 – PROROGA",
+        "Sono aperti i termini per la presentazione delle domande per sostenere l’ammissione ai Corsi Liberi per l’a.a. 2020/21.Scadenza delle domande 25 gennaio 2021. Avviso e allegati",
+        "Ammissioni a.a. 2020/2021 – proroga termini domande ammissione",
+        "Sono aperti i termini per la presentazione delle domande per sostenere l’ammissione ai Corsi Liberi per l’a.a. 2019/20.Scadenza delle domande 8 febbraio 2020. Avviso e allegati",
+        "Si comunica che dal 1 aprile al 15 maggio 2019 sarà possibile presentare domanda per sostenere l’esame di ammissione per l’a.a.2019/2020. Leggi i dettagli negli avvisi Ammissione triennio Ammissione biennio Ammissione propedeutico e base"
+      ],
+      "exam_dates": [
+        "Si avvisa che gli esami di ammissione della sede di Rodi Garganico previsti per il 20, 21 e 22 settembre, sono rinviati ai giorni 11, 12 e 13 ottobre con gli stessi orari. Disposto Prot. n. 6.149",
+        "Si comunica che il Consiglio Accademico nella riunione del 29 aprile 2019 ha determinato l’innalzamento del limite d’età per l’accesso ai Corsi Propedeutici portandolo a 18 anni, con esclusione di Composizione e Direzione d’orchestra per i quali non sono previsti limiti di età. Il Consiglio ha inoltre determinato che sarà possibile richiedere l’ammissione ad un’annualità […]",
+        "Calendario esami di ammissione Decreto di riapertura delle procedure di ammissioni per l’a.a. 2018/2019. Termine per la presentazione delle domande 20 ottobre 2018. Leggi il decreto",
+        "Audizione studenti Scadenza domande 27 aprile 2018 Leggi l’avviso"
+      ],
       "requirements": [],
-      "fallback_lines": [],
+      "fallback_lines": [
+        "Immatricolazioni Corsi Base a.a. 2026/2027",
+        "Immatricolazioni a.a. 2026/2027",
+        "Immatricolazioni sessione suppletiva a.a. 2026/2027"
+      ],
       "documents": [],
       "error": null,
-      "discovered": false
+      "discovered": false,
+      "cached": true,
+      "last_attempt_at": "2026-12-30T15:28:39+01:00",
+      "last_attempt_status": "access_challenge",
+      "last_attempt_http_status": 200,
+      "last_attempt_url": "https://conservatoriofoggia.it/",
+      "note": "官网本次未能读取，以下资料来自上次成功核对。"
     },
     {
       "number": 27,
@@ -706,17 +817,27 @@
       "city": "拉蒂纳",
       "school": "Conservatorio Ottorino Respighi",
       "url": "https://conslatina.it/",
-      "checked_at": "2026-12-30T15:28:39+01:00",
+      "checked_at": "2026-12-29T16:08:11+01:00",
       "status": "ok",
       "http_status": 200,
-      "title": "One moment, please...",
+      "title": "Conservatorio Statale di Musica | Latina",
       "deadline_lines": [],
       "exam_dates": [],
       "requirements": [],
-      "fallback_lines": [],
+      "fallback_lines": [
+        "AMMISSIONI 2024-25_GRADUATORIE 1a parte",
+        "AMMISSIONI 2024-25_GRADUATORIE 2a parte",
+        "CALENDARI_AMMISSIONI_Contribuzione Studentesca2026"
+      ],
       "documents": [],
       "error": null,
-      "discovered": false
+      "discovered": false,
+      "cached": true,
+      "last_attempt_at": "2026-12-30T15:28:39+01:00",
+      "last_attempt_status": "access_challenge",
+      "last_attempt_http_status": 200,
+      "last_attempt_url": "https://conslatina.it/",
+      "note": "官网本次未能读取，以下资料来自上次成功核对。"
     },
     {
       "number": 30,
@@ -1083,15 +1204,15 @@
       "school": "Conservatorio Francesco Venezze",
       "url": "https://conservatoriorovigo.it/",
       "checked_at": "2026-12-30T15:28:39+01:00",
-      "status": "ok",
+      "status": "access_challenge",
       "http_status": 200,
-      "title": "One moment, please...",
+      "title": "",
       "deadline_lines": [],
       "exam_dates": [],
       "requirements": [],
       "fallback_lines": [],
       "documents": [],
-      "error": null,
+      "error": "Publisher verification page",
       "discovered": false
     },
     {
@@ -1100,15 +1221,15 @@
       "school": "Conservatorio Giuseppe Martucci",
       "url": "https://www.consalerno.it/",
       "checked_at": "2026-12-30T15:28:39+01:00",
-      "status": "ok",
+      "status": "access_challenge",
       "http_status": 200,
-      "title": "One moment, please...",
+      "title": "",
       "deadline_lines": [],
       "exam_dates": [],
       "requirements": [],
       "fallback_lines": [],
       "documents": [],
-      "error": null,
+      "error": "Publisher verification page",
       "discovered": false
     },
     {
@@ -1243,18 +1364,34 @@
       "number": 51,
       "city": "维博瓦伦蒂亚",
       "school": "Conservatorio Fausto Torrefranca",
-      "url": "https://consvv.it/",
-      "checked_at": "2026-12-30T15:28:39+01:00",
+      "url": "https://consvv.it/newscons/ammissione-ai-corsi-2026-27",
+      "checked_at": "2026-12-29T16:08:11+01:00",
       "status": "ok",
       "http_status": 200,
-      "title": "One moment, please...",
+      "title": "Conservatorio Statale di Musica Fausto Torrefranca - Vibo Valentia — Ammissione ai corsi per l'a.a. 2026-27 | Conservatorio Fausto Torrefranca",
       "deadline_lines": [],
       "exam_dates": [],
-      "requirements": [],
-      "fallback_lines": [],
-      "documents": [],
+      "requirements": [
+        "Il pagamento della tassa di ammissione di € 50 deve essere esclusivamente effettuato tramite PAGOPA (vedi: istruzioni per compilare la domanda di ammissione), a pagamento effettuato non è necessario allegare la ricevuta.",
+        "Diploma Accademico, Diploma di Vecchio ordinamento, o singole Licenze, già conseguiti presso un Istituto Superiore di Studi Musicali (Conservatorio o Istituto Musicale Pareggiato) specificando la data e l’Istituto o Conservatorio presso cui è stato conseguito il titolo.",
+        "Certificazione di TEORIA SOLFEGGIO E DETTATO MUSICALE, oppure Certificazione di TEORIA RITMICA E PERCEZIONE MUSICALE di livello Propedeutico (ex livello B), o altro Diploma accademico di primo livello o di previgente ordinamento."
+      ],
+      "fallback_lines": [
+        "Ammissione ai corsi per l'a.a. 2026-27 | Conservatorio Fausto Torrefranca",
+        "Ammissione ai corsi per l’a.a. 2026-27",
+        "Ammissione ai corsi per l’anno accademico 2026-27"
+      ],
+      "documents": [
+        "https://consvv.it/wp-content/uploads/ammissioni_26-27.pdf"
+      ],
       "error": null,
-      "discovered": false
+      "discovered": true,
+      "cached": true,
+      "last_attempt_at": "2026-12-30T15:28:39+01:00",
+      "last_attempt_status": "access_challenge",
+      "last_attempt_http_status": 200,
+      "last_attempt_url": "https://consvv.it/",
+      "note": "官网本次未能读取，以下资料来自上次成功核对。"
     },
     {
       "number": 52,
@@ -1262,15 +1399,15 @@
       "school": "Conservatorio Arrigo Pedrollo",
       "url": "https://consvi.it/",
       "checked_at": "2026-12-30T15:28:39+01:00",
-      "status": "ok",
+      "status": "access_challenge",
       "http_status": 200,
-      "title": "One moment, please...",
+      "title": "",
       "deadline_lines": [],
       "exam_dates": [],
       "requirements": [],
       "fallback_lines": [],
       "documents": [],
-      "error": null,
+      "error": "Publisher verification page",
       "discovered": false
     },
     {

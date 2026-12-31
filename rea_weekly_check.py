@@ -35,7 +35,7 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
-def verify_recovery(previous, merged, incoming, scheduled, receipts):
+def verify_recovery(previous, merged, incoming, scheduled, receipts, confirmed_policies=frozenset()):
     """Independently reconcile the before/after ledger, before any file is written."""
     from urllib.parse import urlsplit
     import re
@@ -49,8 +49,15 @@ def verify_recovery(previous, merged, incoming, scheduled, receipts):
         old = previous[url]
         new = current[url]
         seen = observed[url]
-        require(old["fetch_status"] in {"fetch_error", "robots_unavailable"} and old.get("fetch_error"),
-                "not a recorded failure")
+        policy_only = old["fetch_status"] == "robots_unavailable" and not old.get("fetch_error")
+        if policy_only:
+            require(old.get("final_url") == url and old.get("content_sha256") and old.get("title")
+                    and old.get("robots_status") in {"html_instead_of_robots", "invalid_robots_response",
+                                                    "error_TimeoutError", "error_RemoteDisconnected"}
+                    and not old.get("challenge_pending"), "not a previously readable notice")
+        else:
+            require(old["fetch_status"] in {"fetch_error", "robots_unavailable"} and old.get("fetch_error"),
+                    "not a recorded failure")
         require(new.get("publication_status") == old.get("publication_status") == "not_publishable"
                 and new.get("review_status") == old.get("review_status") == "pending_source_verification",
                 "recovery cannot approve a candidate")
@@ -74,7 +81,11 @@ def verify_recovery(previous, merged, incoming, scheduled, receipts):
                 and new.get("extracted_at") == new["last_seen_at"]
                 and "fetch_error" not in new and "consecutive_failures" not in new,
                 "incomplete recovery evidence")
-        recovered.append({"url": url, "before": old["fetch_error"], "sha256": digest})
+        if policy_only:
+            require(url in confirmed_policies and new["final_url"] == url and not new.get("robots_status"),
+                    "policy recovery requires current permission")
+        recovered.append({"url": url, "before": "robots_unavailable" if policy_only else old["fetch_error"],
+                          "sha256": digest})
     return {"scheduled": len(scheduled), "restored": recovered, "pending": failed}
 
 
@@ -116,11 +127,71 @@ def reconcile_failures(before, after):
             "waiting_for_policy":sum(by_url[u]["fetch_status"] != "fetch_error" for u in new)}
 
 
+def repair_candidates(pages, now):
+    """Trace old 404s to recent same-site evidence. Suggestions never close an incident."""
+    from urllib.parse import urlsplit, unquote
+    import re
+
+    def safe(url, domain):
+        try:
+            u = urlsplit(url)
+        except ValueError:
+            return False
+        return (u.scheme == "https" and domain and u.netloc == u.hostname
+                and u.netloc.removeprefix("www.") == domain and not u.query and not u.fragment
+                and "@" not in unquote(u.path) and "\\" not in unquote(u.path)
+                and "/cdn-cgi/" not in u.path and ".." not in unquote(u.path).split("/"))
+
+    broken = {p["url"]: p for p in pages if p.get("fetch_status") == "fetch_error"
+              and p.get("fetch_error") == "HTTP 404" and safe(p["url"], p.get("source_domain"))}
+    reads, parents = {}, {}
+    for page in pages:
+        domain = page.get("source_domain")
+        url = page["url"]
+        if (page.get("fetch_status") != "ok" or page.get("extraction_status") != "html"
+                or page.get("fetch_error") or page.get("challenge_pending") or page.get("final_url") != url
+                or not safe(url, domain) or not re.fullmatch("[a-f0-9]{64}", page.get("content_sha256", ""))
+                or len((page.get("content_excerpt") or "").strip()) < 70):
+            continue
+        try:
+            if not timedelta(0) <= now - datetime.fromisoformat(page["last_seen_at"]) <= timedelta(days=7):
+                continue
+        except (KeyError, ValueError, TypeError):
+            continue
+        if page.get("monitor_only") and page.get("classification") == "directory_only":
+            reads[url] = page
+        links = list(page.get("pdf_links", []))
+        links.extend(r.get("url") for r in page.get("related_announcement_links", []) if isinstance(r, dict))
+        for target in links:
+            if target in broken and broken[target]["source_domain"] == domain:
+                parents.setdefault(target, set()).add(url)
+
+    result = {}
+    for old in broken:
+        # Only strip a repeated directory prefix. Never change host, slug, year, PDF or ID.
+        u = urlsplit(old)
+        parts = u.path.strip("/").split("/")
+        matches = []
+        if not parts[-1].lower().endswith(".pdf"):
+            for i in range(1, len(parts)-1):
+                if parts[i] == parts[0] and all(x.isdigit() for x in parts[1:i]):
+                    candidate = u._replace(path="/" + "/".join(parts[i:]) +
+                                           ("/" if u.path.endswith("/") else "")).geturl()
+                    if candidate in reads:
+                        matches.append(candidate)
+        if old in parents or len(matches) == 1:
+            result[old] = {"referrers": sorted(parents.get(old, ())),
+                           "directory": matches[0] if len(matches) == 1 else None}
+    return result
+
+
 def fetch_summary(reviews):
     """Keep incident stock, latest batch and access limits on separate denominators."""
     from collections import Counter
     pages = reviews["pages"]
     outstanding = open_failures(pages)
+    policy_outages = {p["url"] for p in pages if p.get("fetch_status") == "robots_unavailable"
+                      and not p.get("fetch_error")}
     text_pending = {p["url"] for p in pages if p.get("fetch_status") == "text_pending"}
     challenges = {p["url"] for p in pages if p.get("challenge_pending")}
     errors = [p for p in pages if p.get("fetch_status") == "fetch_error"]
@@ -128,6 +199,8 @@ def fetch_summary(reviews):
     by_cause = Counter((p.get("fetch_error") or "unknown").split(":")[0] for p in errors)
     return dict(fetch_errors=len(errors), unresolved_reads=len(outstanding),
                 unresolved_in_policy_queue=len(outstanding)-len(errors),
+                policy_outages_without_fetch_error=len(policy_outages),
+                unresolved_including_policy_outages=len(outstanding | challenges | text_pending | policy_outages),
                 text_pending=len(text_pending), unresolved_total=len(outstanding | challenges | text_pending),
                 pending_challenges=len(challenges), unresolved_including_challenges=len(outstanding | challenges),
                 failed_domains=len({p.get("source_domain") for p in errors}),
@@ -218,8 +291,11 @@ if __name__ == '__main__':
         result.update(metrics)
         reviews = json.loads((root/'data/italy_official_page_reviews.json').read_text())
         result.update(fetch_summary(reviews))
+        candidates = repair_candidates(reviews["pages"], now)
+        result["broken_links_with_referrers"] = sum(bool(x["referrers"]) for x in candidates.values())
+        result["alternate_directories"] = sum(bool(x["directory"]) for x in candidates.values())
         result['priority'] = 'check official conflicts' if metrics['held'] else 'check fetch errors'
-        result['decision'] = 'PARTIAL' if metrics['held'] or result['unresolved_including_challenges'] else 'PASS'
+        result['decision'] = 'PARTIAL' if metrics['held'] or result['unresolved_including_policy_outages'] else 'PASS'
     finally:
         result['seconds'] = round(time.monotonic()-start,3)
         output = json.dumps(result,sort_keys=True)

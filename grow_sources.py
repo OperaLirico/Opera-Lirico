@@ -190,8 +190,11 @@ def fetch(url: str):
     text = response.get_all_text(separator="\n") or ""
     lines = [core.clean_line(x) for x in text.splitlines()]
     lines = [x for x in lines if x]
+    if core.challenge_page(title, text, url):
+        return {"status": "access_challenge", "http_status": status, "title": "",
+                "relevant_lines": [], "response": None}
     return {
-        "status": "ok" if status < 400 else "http_error",
+        "status": "ok" if status and status < 400 else "http_error",
         "http_status": status,
         "title": title,
         "relevant_lines": core.rank_relevant_lines(lines),
@@ -339,11 +342,10 @@ def main(discover: bool = False) -> None:
             print(f"[extra] ok {fresh['http_status']} {fresh['source'][:40]}", flush=True)
         else:
             # Keep the last good extract rather than blanking a working source.
-            item["checked_at"] = fresh["checked_at"]
-            item["http_status"] = fresh["http_status"]
-            item["error"] = fresh["error"]
-            item["misses"] = int(item.get("misses", 0)) + 1
-            refreshed.append(item)
+            retained = core.preserve_last_good(item, fresh, fresh["checked_at"])
+            retained = carry_review_metadata(retained, item)
+            retained["misses"] = int(item.get("misses", 0)) + 1
+            refreshed.append(retained)
             print(f"[extra] fail {fresh['http_status']} {item['source'][:40]}", flush=True)
         time.sleep(1.2)
     cursor = (cursor + len(batch)) % max(len(registry), 1)
@@ -367,6 +369,8 @@ def main(discover: bool = False) -> None:
             try:
                 page = fetch(item["url"])
             except Exception:
+                continue
+            if page["status"] != "ok":
                 continue
             hosts = {urlparse(c[1]).netloc.lower().removeprefix("www.") for c in candidates}
             for label, target in harvest_links(page["response"], item["url"]):
