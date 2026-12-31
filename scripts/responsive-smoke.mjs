@@ -751,7 +751,14 @@ await interactionCheck(
       card.locator("a[download]").click()
     ]);
     if (await download.failure() || download.suggestedFilename() !== link.split("/").pop()) return false;
-    await page.uncheck("#musicPdfOnly");
+    await page.selectOption("#musicVoiceFilter","soprano");
+    await page.locator('[data-music-category="piano"]').click();
+    await rows.locator('a[href^="https://archive.org/details/"]').first().waitFor();
+    if (await page.locator("#musicVoiceFilter").isVisible() || await page.locator("#musicPdfOnly").isChecked()
+      || await page.locator("#musicStudyOnly").isVisible() || await page.locator(".score-invite").isVisible()) return false;
+    await page.locator('[data-music-category="all"]').click();
+    if (!await page.locator("#musicVoiceFilter").isVisible() || await page.locator("#musicVoiceFilter").inputValue()!=="all"
+      || !await page.locator(".score-invite").isVisible()) return false;
     await page.locator('[data-music-category="opera"]').click();
     if (await page.locator("#musicVoiceFilter").isVisible()) return false;
     if (await rows.locator('a[href^="data/scores/"]').count()) return false;

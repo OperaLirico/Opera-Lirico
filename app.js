@@ -26,6 +26,7 @@ let archiveLoading = false;
 let archiveFailed = false;
 let archiveCount = 0;
 let musicCategory = 'all';
+let openedPianoLibrary = false;
 let libraryScores = [];
 let libraryLoaded = false;
 let libraryLoading = false;
@@ -639,6 +640,16 @@ function openPanel(name,{scroll=true}={}){
   $$('.panel').forEach(panel=>{panel.hidden=panel!==target;});
   $('#front').hidden=true;
   $('#weekly').hidden=true;
+  if(name==='music-library'&&!location.hash.startsWith('#music-library/')){
+    // Start on the piano catalogue on a change of subject. Keep manual tab choices on return.
+    const piano=Opera.fits({disciplines:['piano']})&&!Opera.fits({disciplines:['vocal']});
+    if(piano!==openedPianoLibrary){
+      openedPianoLibrary=piano;
+      selectMusicCategory(piano?'piano':'all');
+      $('#musicSearchInput').value='';
+      renderMusicSearch('');
+    }
+  }
   if(name==='music-library'){ensureLibrary();ensureArchive();ensureCandidates();}
   if(name==='planner')Opera.renderPlans();
   document.title=target.querySelector('h2').textContent+'｜OperaLab.';
@@ -1451,15 +1462,18 @@ $('#musicSearchForm').addEventListener('submit',event=>{event.preventDefault();r
 function selectMusicCategory(value){
   musicCategory=value;
   $$('[data-music-category]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.musicCategory===value)));
-  const whole=value==='opera';
-  $('#musicVoiceFilter').closest('label').hidden=whole;
-  $('#musicPdfOnly').closest('label').hidden=whole;
+  const piano=value==='piano';
+  const hideVocalFilters=value==='opera'||piano;
+  $('#musicSearchInput').placeholder=piano?'曲名或作曲家':'曲名、作曲家或唱词';
+  for(const block of $$('#music-library .score-invite, #music-library .quick-music'))block.hidden=piano;
+  $('#musicVoiceFilter').closest('label').hidden=hideVocalFilters;
+  $('#musicPdfOnly').closest('label').hidden=hideVocalFilters;
   const study=$('#musicStudyOnly');
   if(study){
-    study.closest('label').hidden=whole;
-    if(whole)study.checked=false;
+    study.closest('label').hidden=hideVocalFilters;
+    if(hideVocalFilters)study.checked=false;
   }
-  if(whole){$('#musicVoiceFilter').value='all';$('#musicPdfOnly').checked=false;}
+  if(hideVocalFilters){$('#musicVoiceFilter').value='all';$('#musicPdfOnly').checked=false;}
 }
 $$('[data-music-category]').forEach(button=>button.addEventListener('click',()=>{
   selectMusicCategory(button.dataset.musicCategory);
