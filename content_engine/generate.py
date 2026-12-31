@@ -52,6 +52,41 @@ def card_svg(title, category, location, deadline, source, url):
 <text x="72" y="1350" font-family="Arial,sans-serif" font-size="22" letter-spacing="2" fill="#173d32">发现机会 · 核对官方公告 · 自主申请</text>
 </svg>"""
 
+def application_windows(item):
+    """Only currently usable tracks. A date without a time stays a civil day."""
+    result = []
+    for track in item.get("tracks") or [{}]:
+        if track.get("registration_status") in {"preview", "closed", "cancelled", "withdrawn"} or track.get("deadline_conflict"):
+            continue
+        opens = track.get("application_open_at") or item.get("application_open_at")
+        raw = (track.get("application_deadline_at") or track.get("application_deadline_date")
+               or item.get("application_deadline_at") or item.get("application_deadline_date"))
+        if not raw or not date_is_current(raw):
+            continue
+        if opens:
+            try:
+                dt = datetime.fromisoformat(opens)
+                if dt.tzinfo is None or dt > datetime.now(dt.tzinfo):
+                    continue
+            except (TypeError, ValueError):
+                continue
+        result.append((raw, track.get("role", "")))
+    return sorted(result)
+
+
+def directions(item):
+    if not any(t.get("application_deadline_at") or t.get("application_deadline_date") for t in item.get("tracks", [])):
+        return []
+    return [f"{role} {format_cutoff(raw)}" for raw, role in application_windows(item)]
+
+
+def format_cutoff(raw):
+    if "T" not in raw:
+        return raw
+    return datetime.fromisoformat(raw).astimezone(ZoneInfo("Europe/Rome")).strftime("%Y-%m-%d %H:%M（意大利时间）")
+
+
+
 def eligible(item, category):
     if not (item.get("publisher_status") == "official" and item.get("review_status") == "verified" and item.get("publication_status") == "published"):
         return False
@@ -61,8 +96,7 @@ def eligible(item, category):
         return False
     if category.endswith("大师班") and not date_is_current(item.get("end_at") or item.get("start_at")):
         return False
-    cutoff = item.get("application_deadline_at") or item.get("application_deadline_date")
-    return bool(cutoff) and date_is_current(cutoff)
+    return bool(application_windows(item))
 
 def catalogue():
     sources = [
@@ -106,7 +140,8 @@ def main():
         used_ids.add(ident)
         title = draft_title(item)
         location = item.get("location", "")
-        deadline_raw = item.get("application_deadline_at") or item.get("application_deadline_date") or ""
+        deadline_raw = application_windows(item)[0][0]
+        tracks = directions(item)
         try:
             deadline_dt = datetime.fromisoformat(str(deadline_raw).replace("Z", "+00:00"))
             deadline = deadline_dt.strftime("%Y-%m-%d %H:%M") if "T" in deadline_raw else deadline_raw
@@ -118,7 +153,8 @@ def main():
         facts = [f"类别：{category}", f"地点：{location or '以官方公告为准'}"]
         if item.get("teacher"): facts.append(f"导师：{item['teacher']}")
         if voices: facts.append(f"声部：{voices}")
-        if deadline: facts.append(f"申请截止：{deadline}（意大利当地时间）")
+        if tracks: facts.extend(f"分组截止：{t}" for t in tracks)
+        elif deadline: facts.append(f"申请截止：{deadline}（意大利当地时间）")
         if item.get("fee_eur") is not None: facts.append(f"报名费用：€{item['fee_eur']}")
         if item.get("start_at"): facts.append(f"活动开始：{str(item['start_at'])[:10]}")
         if item.get("eligibility_summary"): facts.append(f"申请要求：{item['eligibility_summary']}")
@@ -128,7 +164,7 @@ def main():
         facts += [f"最近核验：{item.get('last_verified_at') or item.get('checked_at') or '未记录'}"]
         body = f"# {title}\n\n{category}｜OperaLab. 精选\n\n建议先确认自身条件，再通过官方渠道提交申请。\n\n" + "\n".join(f"- {x}" for x in facts) + "\n\n**申请提醒**：具体资格、曲目、材料与预选安排，请以官方章程为准；信息可能更新，提交前请再次核对官方页面。\n\n更多古典音乐机会见 https://operalab.art/\n\n#古典音乐 #音乐留学"
         (OUT / f"{ident}.md").write_text(body, encoding="utf-8")
-        card_deadline = ("报名截止：" + deadline) if deadline else "具体时间请查看官方公告"
+        card_deadline = "分组截止，详见正文" if tracks else "报名截止：" + deadline
         (OUT / f"{ident}.svg").write_text(card_svg(title, category, location, card_deadline, source, url), encoding="utf-8")
         cairosvg.svg2png(bytestring=(OUT / f"{ident}.svg").read_bytes(), write_to=str(OUT / f"{ident}.png"), output_width=1080, output_height=1440)
         index.append({"id": ident, "category": category, "title": title, "status": "draft", "markdown": f"{ident}.md", "image": f"{ident}.png", "source_svg": f"{ident}.svg", "source_url": url, "application_url": application})

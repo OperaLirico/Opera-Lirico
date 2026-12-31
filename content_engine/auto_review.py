@@ -27,9 +27,9 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 if __package__:
-    from .generate import catalogue, date_is_current, draft_links, draft_title, eligible, safe_id
+    from .generate import catalogue, directions, date_is_current, draft_links, draft_title, eligible, safe_id
 else:
-    from generate import catalogue, date_is_current, draft_links, draft_title, eligible, safe_id
+    from generate import catalogue, directions, date_is_current, draft_links, draft_title, eligible, safe_id
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get("OPS_DASHBOARD_URL", "https://opera-lirico-ops.wl19971007.workers.dev").rstrip("/")
@@ -158,6 +158,8 @@ def disposition(draft, lookup, held, allowed_hosts, approved_captions):
         return "pending_review", ["没有唯一对应的项目"]
     category, item = entry
     cutoff = item.get("application_deadline_at") or item.get("application_deadline_date")
+    if any(t.get("application_deadline_date") or t.get("application_deadline_at") for t in item.get("tracks", [])):
+        cutoff = max(t.get("application_deadline_at") or t.get("application_deadline_date") or cutoff or "" for t in item["tracks"])
     expired = False
     if cutoff and not item.get("deadline_conflict"):
         try:
@@ -170,6 +172,9 @@ def disposition(draft, lookup, held, allowed_hosts, approved_captions):
         return "archived", ["报名已结束或项目已归档"]
     if item["id"] in held or not eligible(item, category):
         return "pending_review", ["项目状态或官方材料需要核实"]
+    tracks = directions(item)
+    if tracks and [line.removeprefix("- 分组截止：") for line in draft.get("caption","").splitlines() if line.startswith("- 分组截止：")] != tracks:
+        return "pending_review", ["请核对各组当前截止日期"]
     source, application = draft_links(item)
     if draft.get("source_url") != source or (draft.get("application_url") or "") != application:
         return "pending_review", ["草稿来源或报名入口与当前简章记录不一致"]

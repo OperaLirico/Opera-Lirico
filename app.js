@@ -1066,9 +1066,19 @@ function consLine(c){
   if(zhRequirements.length)return humanText(zhRequirements[0]).slice(0,60);
   return c.status==='ok'?'本学年的日期请看学校官网。':'官网暂时打不开，请稍后再试。';
 }
+function programLevel(program){
+  if(program.title.includes('本科'))return 'triennio';
+  if(program.title.includes('硕士'))return 'biennio';
+  return '';
+}
+function visiblePrograms(c,level){
+  return (c.programs||[]).filter(p=>Opera.fits(p)&&(level==='all'||level===programLevel(p))&&Opera.safeLink(p.source_url));
+}
 function consCard(c){
+  const courses=visiblePrograms(c,consLevelFilter);
+  const specific=courses.length&&!Opera.fits(c);
   const zh=c.zh||{};
-  const state=schoolState(c);
+  const state=specific?'已开设':schoolState(c);
   const sourceNotice=c.cached&&c.checked_at
     ? '上次读取于 '+formatVerificationDate(c.checked_at)+'，最新安排请以院校官网为准。'
     : c.status==='access_challenge'?'暂未读到最新公告，请直接查看院校官网。':'';
@@ -1104,17 +1114,17 @@ function consCard(c){
      <span class="cons-city">${esc(publicExcerpt(c.city))}</span>
      <span class="cons-school">${esc(publicExcerpt(c.school))}</span>
      <span class="cons-state ${stateClass(state)}">${esc(stateLabel(state))}</span>
-     <span class="cons-line">${esc(consLine(c))}</span>
+     <span class="cons-line">${esc(specific?courses.map(p=>p.title.split('（')[0]).join('、'):consLine(c))}</span>
      <span class="cons-caret" aria-hidden="true">›</span>
    </summary>
    <div class="cons-body">
-     ${c.programs?.length?'<div class="program-links"><strong>已核实开设的专业</strong> · 报名与考试时间请另查招生简章。'+c.programs.filter(p=>Opera.fits(p)&&Opera.safeLink(p.source_url)).map(p=>'<a class="doc-link" href="'+esc(p.source_url)+'" target="_blank" rel="noopener">'+esc(p.title)+' ↗</a>').join('')+'</div>':''}
+     ${courses.length?'<div class="program-links"><strong>已核实开设的专业</strong> · 报名与考试时间请另查招生简章。'+courses.map(p=>'<a class="doc-link" href="'+esc(p.source_url)+'" target="_blank" rel="noopener">'+esc(p.title)+' ↗</a>').join('')+'</div>':''}
      ${sourceNotice?'<p class="opportunity-updated">'+esc(sourceNotice)+'</p>':''}
      ${Opera.saveButton('school:'+c.number)}
      ${state==='报名中'&&Opera.safeLink(manualNotes[c.number]?.application_url)?'<a class="doc-link" target="_blank" rel="noopener noreferrer" href="'+esc(manualNotes[c.number].application_url)+'">官方报名表 ↗</a>':''}
-     ${zhBlocks?`<div class="cons-zh">${zhBlocks}</div>`:''}
+     ${zhBlocks&&!specific?`<div class="cons-zh">${zhBlocks}</div>`:''}
      ${state==='报名中'?'<p><a href="#open-calls/'+encodeURIComponent('school:'+c.number)+'" class="doc-link">报名详情与日历</a></p>':''}
-     ${origBlocks||manualNotes[c.number]?.checked_at||c.last_verified_at?`<details class="cons-orig-wrap"><summary>招生公告原文</summary><div class="cons-orig">${verificationDateNote(manualNotes[c.number]?.checked_at||c.last_verified_at)}${origBlocks}${staleMark(said)}</div></details>`:''}
+     ${origBlocks||manualNotes[c.number]?.checked_at||c.last_verified_at?`<details class="cons-orig-wrap"><summary>${specific?"院校公告原文（未确认适用于该方向）":"招生公告原文"}</summary><div class="cons-orig">${verificationDateNote(manualNotes[c.number]?.checked_at||c.last_verified_at)}${origBlocks}${staleMark(said)}</div></details>`:''}
      ${locals.length||docs.length?'<p class="cons-docs"><span class="docs-key">对应官方文件</span>':'<p class="cons-docs">'}
        ${locals.map((u,i)=>`<a class="doc-link doc-link--local" href="${esc(u)}" target="_blank" rel="noopener">站内文件 ${locals.length>1?i+1:''}</a>`).join('')}
        ${docs.map(d=>`<a class="doc-link" href="${esc(d)}" target="_blank" rel="noopener">${esc(fileLabel(d))}</a>`).join('')}
@@ -1127,7 +1137,14 @@ function filterInstitutionRecords(records,query,dateOnly,levelFilter='all',audie
   const q=normalizeSearch(query);
   return records.filter(c=>{
     const zh=c.zh||{};
-    const searchable=[...(c.programs||[]).filter(p=>Opera.fits(p)).map(p=>p.title+" "+p.source_url),c.city,Opera.cityNames(c.city),c.school,schoolState(c),...visibleCurrentLines(c.deadline_lines),...visibleCurrentLines(c.exam_dates),...visibleCurrentLines(c.requirements),...visibleCurrentLines(c.fallback_lines),...visibleCurrentLines(zh.d),...visibleCurrentLines(zh.x),...visibleCurrentLines(zh.r),...visibleCurrentLines(Array.isArray(zh.notes)?zh.notes:[zh.notes||''])].filter(Boolean).join(' ');
+    const matching=visiblePrograms(c,levelFilter);
+    if(!Opera.fits(c)){
+      // Course catalogues prove availability, never a current exam, audience or application window.
+      if(!matching.length||dateOnly||audienceFilter!=="all")return false;
+      const fields=[c.city,Opera.cityNames(c.city),c.school,...matching.map(p=>p.title+" "+programLevel(p))];
+      return !q||normalizeSearch(fields.join(" ")).includes(q);
+    }
+    const searchable=[...matching.map(p=>p.title+" "+programLevel(p)+" "+p.source_url),c.city,Opera.cityNames(c.city),c.school,schoolState(c),...visibleCurrentLines(c.deadline_lines),...visibleCurrentLines(c.exam_dates),...visibleCurrentLines(c.requirements),...visibleCurrentLines(c.fallback_lines),...visibleCurrentLines(zh.d),...visibleCurrentLines(zh.x),...visibleCurrentLines(zh.r),...visibleCurrentLines(Array.isArray(zh.notes)?zh.notes:[zh.notes||''])].filter(Boolean).join(' ');
     if(q&&!normalizeSearch(searchable).includes(q))return false;
     const sourceText=normalizeSearch(searchable);
     const levelMatch=levelFilter==='all'||
@@ -1174,7 +1191,9 @@ function renderConservatori(){
   const groups=filtered.length?[{title:'公立音乐学院',hint:'Conservatorio',items:filtered}]:[];
   wrap.innerHTML=groups.map(g=>`<section class="cons-group"><div class="cons-group-head"><h3>${g.title}</h3><span>${g.hint} · ${g.items.length} 所</span></div><div class="cons-list">${g.items.map(consCard).join('')}</div></section>`).join('');
   const emptyBox=$('#conservatoriEmpty');
-  if(emptyBox)emptyBox.innerHTML=filtered.length?'':'<div class="empty">没有找到符合条件的公立音乐学院。请更换城市或调整筛选条件。</div>';
+  if(emptyBox)emptyBox.innerHTML=filtered.length?'':(consDateOnly||consAudienceFilter!=='all')&&!Opera.fits({})
+    ?'<div class="empty">暂未核实该方向的报名日期或招生对象。取消日期和申请人群限制，可查看已开设的课程。</div>'
+    :'<div class="empty">没有找到符合条件的公立音乐学院。请更换城市或调整筛选条件。</div>';
   renderTiles();
 }
 function renderAcademies(){

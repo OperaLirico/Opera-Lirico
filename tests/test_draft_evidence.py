@@ -59,3 +59,27 @@ class DraftEvidenceTests(unittest.TestCase):
     def test_identical_source_and_registration_only_appears_once(self):
         self.row['application_url']=self.row['source_url']
         self.assertEqual(generate.draft_links(self.row),(self.row['source_url'],''))
+
+    def test_separate_cutoffs_and_future_opening(self):
+        self.row.update(application_deadline_date="2000-12-17", tracks=[
+            {"role":"常规","application_deadline_date":"2000-12-17"},
+            {"role":"协奏曲","application_deadline_date":"2099-04-15"}])
+        self.assertTrue(generate.eligible(self.row, "音乐机会"))
+        self.assertEqual(generate.directions(self.row),["协奏曲 2099-04-15"])
+        self.assertEqual(self.status(),"pending_review")
+        self.row["application_open_at"]="2099-04-01T10:00:00+02:00"
+        self.assertFalse(generate.eligible(self.row, "音乐机会"))
+
+    def test_operating_report_is_private_and_evidence_based(self):
+        from content_engine import market
+        with patch.object(market,"fetch_bytes_with_robots") as fetch:
+            data=market.build()
+            fetch.assert_not_called()
+            fetch.return_value={"status":"ok","body":b"<html>Loading Anubis</html>","content_type":"text/html"}
+            self.assertIn("受限",market.observe(generate.TODAY, True)["status"])
+        self.assertEqual(len(data["ids"]),len(set(data["ids"])))
+        self.assertEqual(len(data["partners"]),len({x["id"] for x in data["partners"]}))
+        self.assertNotIn("spoleto-libere-audizioni-2027",data["ids"])
+        self.assertNotIn("https://",market.copy_for("空",[]))
+        self.assertTrue(all(x in data["ids"] for x in data["highlights"]))
+        self.assertLess(len(market.json.dumps(data,ensure_ascii=False).encode()),295000)
