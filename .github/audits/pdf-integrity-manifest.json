@@ -1,13 +1,24 @@
 {
-  "generated_at": "2026-12-30T15:30:20+01:00",
+  "generated_at": "2026-12-31T09:28:52+01:00",
   "algorithm": "SHA-256",
   "purpose": "Local byte-integrity manifest for mirrored PDF files",
   "publisher_signature_verification": "not_implemented",
-  "referenced_pdf_count": 5,
-  "valid_pdf_count": 5,
+  "referenced_pdf_count": 7,
+  "valid_pdf_count": 7,
   "invalid_or_missing_pdf_count": 0,
-  "unreferenced_pdf_count": 3,
+  "unreferenced_pdf_count": 2,
   "files": [
+    {
+      "institution": 4,
+      "source_record_number": 4,
+      "local_path": "data/pdfs/4-bando-di-ammissione-a.a.-2026-2027.pdf",
+      "source_url": "https://consbo.it/wp-content/uploads/2026/03/Bando-di-ammissione-a.a.-2026-2027.pdf",
+      "integrity_status": "valid_pdf_bytes",
+      "size_bytes": 428126,
+      "sha256": "99f2b3c65f714cfd7c28b2e16f44414e680b8ba1314a03d88b9286f1f9df7b0d",
+      "publisher_signature_status": "not_verified",
+      "verification_note": "SHA-256 verifies byte consistency only; publisher identity/signature has not been verified."
+    },
     {
       "institution": 37,
       "source_record_number": 37,
@@ -16,6 +27,17 @@
       "integrity_status": "valid_pdf_bytes",
       "size_bytes": 2865012,
       "sha256": "e4d2a7e36155e6fbd7190ad96b03a87de494f9eb80e915d6262a6d3d12719fe7",
+      "publisher_signature_status": "not_verified",
+      "verification_note": "SHA-256 verifies byte consistency only; publisher identity/signature has not been verified."
+    },
+    {
+      "institution": 44,
+      "source_record_number": 44,
+      "local_path": "data/pdfs/44-bando-di-selezione-per-laffidamento-a-studenti-di-incarichi-di-collaborazione-a-",
+      "source_url": "https://conservatoriorovigo.it/wp-content/uploads/2026/12/BANDO-DI-SELEZIONE-PER-LAFFIDAMENTO-A-STUDENTI-DI-INCARICHI-DI-COLLABORAZIONE-A-TEMPO-PARZIALE-ANNO-ACCADEMICO-2026-2027_signed.pdf",
+      "integrity_status": "valid_pdf_bytes",
+      "size_bytes": 679457,
+      "sha256": "0bea6f005e7751f91b84c6f088dd3c5d6378170c5a32bf5d36a76636df638394",
       "publisher_signature_status": "not_verified",
       "verification_note": "SHA-256 verifies byte consistency only; publisher identity/signature has not been verified."
     },
@@ -70,14 +92,6 @@
       "integrity_status": "valid_pdf_bytes",
       "size_bytes": 1648886,
       "sha256": "291c23409e1a450e8210ce2d0d9deb57581744ba3048921ff0a26f51cd47f98a",
-      "publisher_signature_status": "not_verified",
-      "verification_note": "Unreferenced local PDF retained for review; no source identity inferred from filename."
-    },
-    {
-      "local_path": "data/pdfs/4-bando-di-ammissione-a.a.-2026-2027.pdf",
-      "integrity_status": "valid_pdf_bytes",
-      "size_bytes": 428126,
-      "sha256": "99f2b3c65f714cfd7c28b2e16f44414e680b8ba1314a03d88b9286f1f9df7b0d",
       "publisher_signature_status": "not_verified",
       "verification_note": "Unreferenced local PDF retained for review; no source identity inferred from filename."
     },
