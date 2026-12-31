@@ -14,3 +14,15 @@ regexes = [
   '''data-cf-beacon''',
   '''cloudflareWebAnalyticsToken''',
 ]
+
+# Each handle is a public facebook.com link in italian_music_network_seeds.json.
+# Match this exact generated query only, including the JSON field boundaries.
+[[allowlists]]
+targetRules = ["generic-api-key"]
+description = "Verified public Facebook profile batch in the Italy discovery snapshots"
+condition = "AND"
+paths = ['''^data/italy_discovery_(coverage|leads)\.json$''']
+regexTarget = "line"
+regexes = [
+  '''^\s*("(discovery_)?query":\s*)?"social:facebook:profiles:cenacolomusicale,centrodarte\.it,chopinroma,cmaghislieri,colafemminapianocompetition,collegiumphilarmonicum22",?\s*$''',
+]

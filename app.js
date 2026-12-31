@@ -829,6 +829,8 @@ function verificationDateNote(value){
 }
 function renderCalls(){
   const now=Date.now();
+  const showVoices=Opera.fits({disciplines:['vocal']});
+  if($('#query'))$('#query').placeholder=showVoices?'搜索试镜、声部、城市或院校':'搜索岗位、比赛、城市或院校';
   const managedSchoolSources=new Set(opportunities.filter(o=>publishedOpportunity(o)&&['young_artist','conservatory_admission'].includes(o.opportunity_type)).map(o=>o.source_url));
   const derived=conservatoriData.filter(c=>c.manual_status==='open'&&!managedSchoolSources.has(c.manual_source||c.url)).map(c=>{
     const iso=schoolDeadline(c);
@@ -871,7 +873,7 @@ function renderCalls(){
     const deadlineLabel=o.deadlineConflict?'两份简章的截止日期不一致，请先联系主办方':o.deadline?(o.title.includes('早申')?'早申截止：':'报名截止：')+Opera.label(o.deadline)+countdown(Opera.day(o.deadline)):'报名截止日期暂未公布';
     const facts = [
       ['专业',Opera.subjectLabel(o)],
-      ...(Opera.fits(o,'vocal')?[['声部',o.voices?.length?o.voices.join('、'):'请查阅公告']]:[]),
+      ...(showVoices&&Opera.fits(o,'vocal')?[['声部',o.voices?.length?o.voices.join('、'):'请查阅公告']]:[]),
       ...[['岗位',o.record?.role],['材料',o.record?.materials_zh],['待遇',o.record?.benefits_zh]].filter(([,v])=>v),
       ['年龄',o.ageLabel||(o.ageMin!=null&&o.ageMax!=null?o.ageMin+'–'+o.ageMax+' 岁':o.ageMin!=null?o.ageMin+' 岁起':o.ageMax!=null?'至 '+o.ageMax+' 岁':'见报名简章')],
       ['报名费',o.feeLabel||(o.feeEur==null?'见报名简章':o.feeEur===0?'免费':'€'+o.feeEur)],
@@ -903,28 +905,28 @@ function renderCalls(){
       </details>
       <div class="action-row">${link(o.url,'查看主办方公告')}${o.applicationUrl!==o.url?link(o.applicationUrl,'申请入口'):''}${link(o.officialPdfUrl,'下载官方简章 PDF')}${window.calendarLink?.(o.title,o.deadline,o.url,"card-link",session)||""}</div></article>`;
   }).join(''):'<div class="empty">'+(callsFailed?'项目暂时无法读取，请重新加载。':'目前没有开放报名的项目。')+'</div>';
-  wireCallFilters(current);
+  wireCallFilters(current,showVoices);
   renderTiles();
 }
 function resetCalls(){
   if($('#callTabs form')){$('#callTabs form').reset();$('#callTabs form').dispatchEvent(new Event('input'));}
 }
-function wireCallFilters(records){
+function wireCallFilters(records,showVoices){
   const host=$('#callTabs');
   if(!records.length){host.innerHTML='';return;}
-  const options=[...new Set(records.map(r=>r.category))];
+  const options=[...new Set(records.filter(r=>Opera.fits(r)).map(r=>r.category))];
   const voices={soprano:'女高音',mezzo_soprano:'女中音',contralto:'女低音',countertenor:'假声男高音',tenor:'男高音',baritone:'男中音',bass:'男低音'};
   host.innerHTML=`<form class="discovery" role="search">
-    <label>关键词<input id="callQuery" type="search" placeholder="如 30 岁 男高音 比赛" autocomplete="off"></label>
+    <label>关键词<input id="callQuery" type="search" placeholder="${showVoices?'如 30 岁 男高音 比赛':'搜索岗位、主办方或城市'}" autocomplete="off"></label>
     <label>项目类型<select id="callType"><option value="">全部类型</option>${options.map(v=>'<option>'+esc(v)+'</option>').join('')}</select></label>
-    <label>声部<select id="callVoice"><option value="">全部声部</option>${Object.entries(voices).map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('')}</select></label>
+    ${showVoices?`<label>声部<select id="callVoice"><option value="">全部声部</option>${Object.entries(voices).map(([v,n])=>'<option value="'+v+'">'+n+'</option>').join('')}</select></label>`:''}
     <button class="plain" id="resetCalls" type="button">清除筛选</button>
     </form><p id="callResult" class="quiet" role="status"></p>`;
   const form=host.querySelector('form');
   const cards=$$('#opportunities .opportunity-card');
   function filter(){
     const intent=parseOpportunityIntent($('#callQuery').value);
-    const voice=$('#callVoice').value||intent.voice;
+    const voice=showVoices&&($('#callVoice').value||intent.voice);
     const type=$('#callType').value;
     let count=0;
     records.forEach((o,i)=>{
@@ -1509,7 +1511,7 @@ document.addEventListener('disciplinechange',()=>{
   const previous=form?[...form.elements].map(el=>[el.id,el.value]):[];
   renderCalls();
   for(const [id,value] of previous)if(id&&document.getElementById(id))document.getElementById(id).value=value;
-  if(!Opera.fits({disciplines:['vocal']})&&$('#callVoice'))$('#callVoice').value='';
+  if($('#callType')?.selectedIndex===-1)$('#callType').value='';
   $('#callTabs form')?.dispatchEvent(new Event('input'));
   renderConservatori();
   renderAcademies();

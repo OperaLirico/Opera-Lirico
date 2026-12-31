@@ -85,6 +85,26 @@ export function music(i) {
       ['读谱手记 · 偷洒一滴泪',local&&file==='data/scores/una-furtiva-lagrima.pdf'&&'study/lagrima/'],['查唱词与其他版本','#music-library']]};
 }
 
+// A work title is not an edition identifier. Keep the original work name in
+// MusicComposition, but distinguish namesakes in page titles and catalogue links.
+export function distinguishEditions(rows) {
+  const musicRows=rows.filter(row=>row.group==='music');
+  const counts=new Map();
+  for(const row of musicRows)counts.set(row.title,(counts.get(row.title)||0)+1);
+  const namesakes=musicRows.filter(row=>counts.get(row.title)>1);
+  counts.clear();
+  for(const row of namesakes){
+    row.title=join(row.title,row.schema.composer.name);
+    counts.set(row.title,(counts.get(row.title)||0)+1);
+  }
+  for(const row of namesakes){
+    if(counts.get(row.title)<2)continue;
+    const edition='版本 '+row.id;
+    row.title=join(row.title,edition);
+    row.summary=join(edition,row.summary);
+  }
+}
+
 export function records() {
   const rows=[];
   for(const name of ['opportunities','masterclasses']) {
@@ -143,5 +163,6 @@ export function records() {
     }
     const row=music(item); if(row) rows.push(row);
   }
+  distinguishEditions(rows);
   return rows;
 }

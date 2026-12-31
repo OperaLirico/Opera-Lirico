@@ -3,6 +3,21 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
+test('namesakes retain stable links and work names across composers and editions', async () => {
+  const {music,distinguishEditions}=await import('../scripts/public-catalog.mjs');
+  const rows=['F. Ries','F. Schubert','F. Schubert'].map((composer,index)=>
+    music({title:'Wiegenlied',composer,editionId:'score-'+index}));
+  rows.push(music({title:'Lied',composer:'F. Ries',editionId:'only'}));
+  distinguishEditions(rows);
+  assert.equal(rows[0].title,'Wiegenlied · F. Ries');
+  assert.equal(rows[1].title,'Wiegenlied · F. Schubert · 版本 score-1');
+  assert.equal(rows[2].schema.name,'Wiegenlied');
+  assert.equal(rows[2].id,'score-2');
+  assert.equal(rows[3].title,'Lied');
+  assert.equal(new Set(rows.map(r=>r.title)).size,4);
+  assert.equal(new Set(rows.map(r=>r.summary.slice(0,155))).size,4);
+});
+
 function edition(storage = new Map(), query = () => null) {
   const handlers = {};
   const window = { addEventListener() {} };
