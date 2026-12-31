@@ -430,6 +430,56 @@
       "reason": "no single public file",
       "last": "2026-12-30",
       "retry": "2027-02-28"
+    },
+    "mutopia-1001": {
+      "reason": "duplicate edition",
+      "last": "2026-12-31",
+      "retry": "2027-03-01"
+    },
+    "ia-gml-us1860-65-39-gouno-tardi": {
+      "reason": "undated/recent edition",
+      "last": "2026-12-31",
+      "retry": "2027-03-01"
+    },
+    "ia-b10005699": {
+      "reason": "no single public file",
+      "last": "2026-12-31",
+      "retry": "2027-03-01"
+    },
+    "ia-b10007039": {
+      "reason": "no single public file",
+      "last": "2026-12-31",
+      "retry": "2027-03-01"
+    },
+    "ia-chaminade22179silver": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-31",
+      "retry": "2027-03-01"
+    },
+    "ia-chaminade23640silver": {
+      "reason": "insufficient staff evidence",
+      "last": "2026-12-31",
+      "retry": "2027-03-01"
+    },
+    "ia-gml-foster-early-01-foste-maggi": {
+      "reason": "undated/recent edition",
+      "last": "2026-12-31",
+      "retry": "2027-03-01"
+    },
+    "ia-amadisopralgenda00mass_0": {
+      "reason": "no ending evidence",
+      "last": "2026-12-31",
+      "retry": "2027-03-01"
+    },
+    "ia-b61992380": {
+      "reason": "no single public file",
+      "last": "2026-12-31",
+      "retry": "2027-03-01"
+    },
+    "ia-alcestetragediap00gluc_1": {
+      "reason": "print attribution mismatch",
+      "last": "2026-12-31",
+      "retry": "2027-03-01"
     }
   },
   "offsets": {
@@ -438,17 +488,16 @@
     "aria": 0,
     "song": 0
   },
-  "mutopia_start": 300,
+  "mutopia_start": 310,
   "held": {},
   "sources_failed": {},
   "library_rows": 8958,
   "added": [
-    "mutopia-1030",
-    "mutopia-1040",
-    "mutopia-1050",
-    "mutopia-1051",
-    "mutopia-1555",
-    "ia-gml-us1850s-32-verdi-twasn"
+    "mutopia-1544",
+    "mutopia-1557",
+    "mutopia-1582",
+    "mutopia-1583",
+    "ia-tristanundisolde00wagn_2"
   ],
   "archive": {
     "total": 456,
@@ -476,8 +525,8 @@
     },
     "unresolved": 443
   },
-  "archive_start": 180,
-  "run": "2026-12-30",
+  "archive_start": 200,
+  "run": "2026-12-31",
   "study": {
     "inventory": {
       "works": [
@@ -495,6 +544,7 @@
         "27a767b3f4f032d529a2",
         "2df2f007645ceec707af",
         "2f56c2f8e3067d0ef2b4",
+        "3030deeb6dd24c4cc510",
         "35f111ca118ef01ce8f8",
         "36bbc22bc5d28414befd",
         "3a7327d7e3e94f635c8a",
@@ -535,6 +585,7 @@
         "97080fa899d2a517f74d",
         "991fa5031829a19cb940",
         "9ce689ce9498652171a6",
+        "9f7c60c988bfdfc7fc52",
         "a3a2c8b6bf70f4d427c5",
         "a7f7459fea805b23de98",
         "a896e5bc05a978c7b344",
@@ -553,6 +604,8 @@
         "c59004ddd151743217a0",
         "c61f7abd80e69a5c1437",
         "c786db581e5ffff7b7fe",
+        "cbe8763f865bf987cc3d",
+        "ce93751b57d4c59085cd",
         "ce99e8f7ce6a0b8ecf29",
         "d1ecad09eb6e19a652f5",
         "d2ffbc24ad730b54ab78",
@@ -565,6 +618,7 @@
         "e9bda5661d78eda17b1e",
         "ea7bf297621a186e8e41",
         "eb38dc0b908b7c8f9394",
+        "ebb08422a3707efd9655",
         "efe692f54fa94ec9d183",
         "f04b2de86cd394347e66",
         "f9555630ba9181fe364d",
@@ -641,6 +695,7 @@
         "3c3ee39744f0ff22bb1c",
         "3d408fbbb4bad9d825fc",
         "401d0ca86af7ab93e301",
+        "42db3be0a38f5f7317db",
         "42dec1051b280c87dd97",
         "4354aa199dc87e0a57e3",
         "4476d50f340c3c767048",
@@ -651,7 +706,9 @@
         "4f8b069c836d68215876",
         "53e338583fe5e6a70410",
         "55796c840af3b579b096",
+        "5778066b00ed7b75e33e",
         "641abbfbfb304a851bdb",
+        "6717f71296da20b3c86e",
         "6c5896a7d6af9bea3ba9",
         "701227e0086ac450d28c",
         "71b3c52d633f06ef7a2c",
@@ -706,6 +763,8 @@
         "e20a90edd939e8481377",
         "e7fad4f41e7370d72472",
         "e83407ac0f8b6ff83eb8",
+        "e9ea51d14f7b961e14ac",
+        "eabbe71492280b2b81f0",
         "eb23a55ea5ab50b7cc91",
         "ec432cc5f91a03a78e01",
         "f0620eaf13538ce9d174",
@@ -749,25 +808,25 @@
       ]
     },
     "additions": {
-      "works": 6,
+      "works": 5,
       "pdfWorks": 0,
-      "scores": 6,
+      "scores": 5,
       "volumes": 0,
       "terms": 0,
       "lyrics": 0,
       "handouts": 0,
       "sourceHosts": 0
     },
-    "libraryOnly": 69,
+    "libraryOnly": 74,
     "localAndLibrary": [
       "mutopia-368",
       "mutopia-435",
       "mutopia-580"
     ],
     "totals": {
-      "works": 88,
+      "works": 93,
       "pdfWorks": 37,
-      "scores": 106,
+      "scores": 111,
       "volumes": 16,
       "terms": 0,
       "lyrics": 0,
@@ -858,7 +917,7 @@
       "In der Ferne",
       "Bravons la mitraille"
     ],
-    "run": "2026-12-30",
+    "run": "2026-12-31",
     "anchors": {
       "mutopia-1001": {
         "terms": 7,
@@ -1400,8 +1459,8 @@
       }
     },
     "iiif": {
-      "day": "2026-12-30",
-      "checked": "bsb10580550",
+      "day": "2026-12-31",
+      "checked": "bsb10580598",
       "records": {
         "bsb00148461": {
           "attempt": "2026-12-29",
@@ -1420,6 +1479,16 @@
             "title": "Verdi, Giuseppe: Clara di Perth",
             "canvases": 50,
             "sequence": "96d62487f60e6151b23cf83117b14ed8c661a67b9cac5fe75d1a7a09ff973484",
+            "rights": "https://rightsstatements.org/vocab/NoC-NC/1.0/"
+          }
+        },
+        "bsb10580598": {
+          "attempt": "2026-12-31",
+          "status": "check_rights",
+          "baseline": {
+            "title": "Verdi, Giuseppe: Violetta",
+            "canvases": 36,
+            "sequence": "2c3a607886f0d5a3312c60f66b16886f9f177b21d28f330e52add1a78f7e7e8a",
             "rights": "https://rightsstatements.org/vocab/NoC-NC/1.0/"
           }
         }
