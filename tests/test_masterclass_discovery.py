@@ -101,6 +101,36 @@ class MasterclassDiscoveryTests(unittest.TestCase):
         self.assertTrue(is_already_published(candidate, [previous]))
         self.assertFalse(is_already_published(lead("Collaborative Piano Studio, June 12, 2099."), [previous]))
 
+    def test_programme_menu_link_is_not_a_second_edition(self):
+        import discover_masterclasses as dc
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from scrapling.parser import Selector
+        url = 'https://academy.example/pianist-program-ita'
+        page = Selector('<title>Pianist Program</title><a href="#apply">Pianists Program</a>'
+                        '<a href="/summer">Summer Vocal Masterclass</a>')
+        self.assertEqual(dc.extract_page(page, url)[2], [('Summer Vocal Masterclass', 'https://academy.example/summer')])
+        source = dict(self.source, url=url, title_hint='Academy Pianist Program Italy · Summer program')
+        published = dict(title='Academy Pianist Program Italy 2098', source_url=url,
+                         start_at='2098-06-30', end_at='2098-08-01', publisher_status='official',
+                         publication_status='published', review_status='verified')
+        old = dict(candidate_id='entry', source_url=url, discovered_from=url, title_hint='Pianists Program',
+                   review_status='pending_automatic_publication',
+                   date_signals=['2098', 'June 30, 2098', 'August 1, 2098'])
+
+        def refresh(row):
+            with TemporaryDirectory() as tmp, patch.object(dc, 'CANDIDATES_PATH', Path(tmp)/'queue.json'), \
+                    patch.object(dc, 'load_json', side_effect=[{'sources': [source]}, {'items': [row]}, {'items': [published]}]), \
+                    patch.object(dc, 'fetch_allowed', return_value=(None, {'status':'http_error','http_status':403})):
+                result = dc.discover()
+                self.assertEqual(result['fetch_errors'][0]['url'], url)
+                return result['items']
+
+        self.assertEqual(refresh(old), [])
+        self.assertEqual(len(refresh(dict(old, date_signals=['June 30, 2099', 'August 1, 2099']))), 1)
+        self.assertEqual(len(refresh(dict(old, date_signals=['July 11, 2098']))), 1)
+        self.assertEqual(refresh(dict(old, review_status='rejected'))[0]['review_status'], 'rejected')
+
     def test_piano_masterclass_enters_discovery_only(self):
         candidate = make_candidate(
             self.source,

@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - "discover_masterclasses.py"
+      - "scripts/save-masterclass-queue.sh"
+      - "tests/test_masterclass_queue.py"
+      - "disciplines.py"
+      - "robots_policy.py"
       - "data/masterclass_sources.json"
       - ".github/workflows/discover-masterclasses.yml"
       - "requirements.txt"
@@ -13,7 +17,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: masterclass-discovery
@@ -21,6 +25,9 @@ concurrency:
 
 jobs:
   discover:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -37,7 +44,7 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
       - name: Run discovery tests
-        run: python -m unittest tests.test_masterclass_discovery -v
+        run: python -m unittest tests.test_masterclass_discovery tests.test_masterclass_queue -v
       - name: Refresh and safely save review queue
         if: github.event_name != 'pull_request'
         shell: bash
@@ -46,32 +53,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
-          # Rebuild from the newest main on each attempt. Never rebase a stale
-          # generated JSON snapshot over a newer queue, which can lose records.
-          for attempt in 1 2 3; do
-            echo "Discovery write attempt ${attempt}/3"
-            git fetch origin main
-            git reset --hard origin/main
-            python discover_masterclasses.py
-            git add data/masterclass_candidates.json
-
-            if git diff --cached --quiet; then
-              echo "Candidate queue is already up to date."
-              exit 0
-            fi
-
-            git commit -m 'Refresh masterclass discovery queue'
-            if git push origin HEAD:main; then
-              echo "Candidate queue saved successfully."
-              exit 0
-            fi
-
-            echo "::warning::Push race detected on attempt ${attempt}; will rebuild from latest main."
-            sleep $((attempt * 3))
-          done
-
-          echo "::error::Could not save the candidate queue after 3 fresh rebuild attempts."
-          exit 1
+          bash scripts/save-masterclass-queue.sh
       - name: Summarize discovery results
         if: github.event_name != 'pull_request'
         run: |
@@ -89,12 +71,12 @@ jobs:
               f"- New or refreshed this run: {data.get('new_or_refreshed_this_run', 0)}",
               f"- Source fetch errors: {len(errors)}",
               f"- Updated at: {data.get('updated_at', 'unknown')}",
-              "- Queue writes: rebuilt from latest main with up to 3 push attempts",
+              "- Queue writes: rebuild for changed inputs, retry unrelated updates without refetching pages",
           ]
           if errors:
               lines.append("### Sources needing attention")
               for error in errors[:20]:
-                  lines.append(f"- {error.get('source', 'unknown')}: {error.get('status') or error.get('http_status') or error.get('error') or 'fetch error'}")
+                  lines.append(f"- {error.get('source', 'unknown')} {error.get('url', '')}: {error.get('status') or error.get('http_status') or error.get('error') or 'fetch error'}")
           summary = chr(10).join(lines) + chr(10)
           print(summary)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as handle:

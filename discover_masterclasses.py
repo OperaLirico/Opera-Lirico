@@ -79,11 +79,7 @@ def clean(value: str) -> str:
     return re.sub(r"\s+", " ", value or "").strip()
 
 
-def has_future_date(value: str, today: date | None = None) -> bool:
-    # Optional reference date keeps tests deterministic; production uses Rome local date.
-    today = today or datetime.now(ZoneInfo("Europe/Rome")).date()
-    # A year in a navigation link or footer cannot refresh an expired course.
-    # Preserve season-only leads when the page gives no concrete date at all.
+def full_date_parts(value: str) -> list:
     full_dates = []
     for day, month, year in NUMERIC_DATE_RE.findall(value):
         full_dates.append((day, int(month), year))
@@ -93,15 +89,26 @@ def has_future_date(value: str, today: date | None = None) -> bool:
     for name, day, year in MONTH_FIRST_DATE_RE.findall(value):
         if month := MONTHS.get(name.casefold()):
             full_dates.append((day, month, year))
-    if not full_dates:
-        return any(int(year) >= today.year for year in re.findall(r"\b(20\d{2})\b", value))
-    for day, month, year in full_dates:
+    return full_dates
+
+
+def parsed_dates(parts):
+    for day, month, year in parts:
         try:
-            if date(int(year), month, int(day)) >= today:
-                return True
+            yield date(int(year), month, int(day))
         except ValueError:
             continue
-    return False
+
+
+def has_future_date(value: str, today: date | None = None) -> bool:
+    # Optional reference date keeps tests deterministic; production uses Rome local date.
+    today = today or datetime.now(ZoneInfo("Europe/Rome")).date()
+    # A year in a navigation link or footer cannot refresh an expired course.
+    # Preserve season-only leads when the page gives no concrete date at all.
+    full_dates = full_date_parts(value)
+    if not full_dates:
+        return any(int(year) >= today.year for year in re.findall(r"\b(20\d{2})\b", value))
+    return any(day >= today for day in parsed_dates(full_dates))
 
 
 def source_status(origin: str, target: str, status: str) -> str:
@@ -150,7 +157,9 @@ def extract_page(response, url: str) -> tuple[str, str, list[tuple[str, str]]]:
     title = clean(response.css("title::text").get() or "")
     text = clean(response.get_all_text(separator=" ") or "")[:MAX_TEXT]
     links: list[tuple[str, str]] = []
-    seen: set[str] = set()
+    # A menu link back to the current course carries only a navigation label.
+    # Do not let it replace the curated programme title or cost a second fetch.
+    seen: set[str] = {canonical_url(url)}
     for node in response.css("a")[:MAX_LINKS * 4]:
         try:
             label = clean(node.css("::text").get() or "")
@@ -318,6 +327,25 @@ def discover() -> dict:
     old = load_json(CANDIDATES_PATH, {"items": []})
     published = load_json(PUBLISHED_PATH, {"items": []})
     published_items = published.get("items", []) if isinstance(published, dict) else []
+    configured_titles = {canonical_url(s["url"]): s["title_hint"]
+                         for s in config.get("sources", []) if s.get("title_hint")}
+
+    def already_listed(item):
+        if is_already_published(item, published_items):
+            return True
+        # A second listing can lead to this exact course under a short menu
+        # label. Require the same programme URL, both dates and verified season.
+        url = canonical_url(item.get("source_url", ""))
+        title = configured_titles.get(url)
+        if not title or item.get("review_status") not in {"pending_automatic_publication", "pending_manual_review"}:
+            return False
+        signals = " ".join(item.get("date_signals", []))
+        dates = {d.isoformat() for d in parsed_dates(full_date_parts(signals))}
+        return is_already_published(dict(item, title_hint=title), [
+            row for row in published_items if canonical_url(row.get("source_url", "")) == url
+            and all((row.get(k) or "")[:10] in dates for k in ("start_at", "end_at"))
+        ])
+
     old_by_id = {
         item.get("candidate_id"): item
         for item in old.get("items", [])
@@ -325,7 +353,7 @@ def discover() -> dict:
         and "/archivio" not in (item.get("source_url") or "").lower()
         and has_future_date(" ".join(item.get("date_signals", [])))
         and not is_generic_candidate_title(item.get("title_hint", ""), item.get("source_name", ""))
-        and not is_already_published(item, published_items)
+        and not already_listed(item)
     }
     for item in old_by_id.values():
         item["publisher_status"] = source_status(
@@ -340,13 +368,13 @@ def discover() -> dict:
             response, access = fetch_allowed(source["url"])
             status = getattr(response, "status", 0) or 0
             if response is None or not access.get("allowed") or status >= 400:
-                errors.append({"source": source["name"], "status": access.get("status"),
+                errors.append({"source": source["name"], "url": source["url"], "status": access.get("status"),
                                "http_status": status or access.get("http_status")})
                 continue
             page_url = access.get("final_url") or source["url"]
             title, text, links = extract_page(response, page_url)
             candidate = make_candidate(source, page_url, title, text, checked_at)
-            if candidate and not is_already_published(candidate, published_items):
+            if candidate and not already_listed(candidate):
                 found[candidate["candidate_id"]] = candidate
 
             # Follow only clearly labelled masterclass/course links from the
@@ -365,13 +393,13 @@ def discover() -> dict:
                     candidate = make_candidate(
                         source, child_url, child_title, child_text, checked_at, label
                     )
-                    if candidate and not is_already_published(candidate, published_items):
+                    if candidate and not already_listed(candidate):
                         found[candidate["candidate_id"]] = candidate
                 except Exception as exc:
                     errors.append({"source": source["name"], "url": target,
                                    "error": type(exc).__name__})
         except Exception as exc:
-            errors.append({"source": source.get("name", "unknown"),
+            errors.append({"source": source.get("name", "unknown"), "url": source.get("url"),
                            "error": type(exc).__name__})
         print(f"Checked: {source['name']}", flush=True)
         time.sleep(DELAY)
