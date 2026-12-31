@@ -936,6 +936,16 @@ await interactionCheck(
     const ids = new Set(directory.items.map(item => item.id));
     if (total !== directory.total_institutions || total !== directory.items.length || ids.size !== total ||
         !directory.countries.includes("United Kingdom") || !directory.countries.includes("Italy")) return false;
+    const schools=page.locator("#consGroups .cons-card");
+    for(const id of ["opera_coaching","collaborative_piano","piano"]){
+      await page.locator('#conservatori [data-subject="'+id+'"]').click();
+      await page.locator("#consLevelFilter").selectOption("biennio");
+      if(await schools.count()<6||await schools.locator(".cons-state").filter({hasText:"报名中"}).count())return false;
+      const links=await schools.locator(".program-links a").allTextContents();
+      if(links.length<6||links.some(t=>!t.includes("硕士")))return false;
+    }
+    await page.locator('#conservatori [data-subject=""]').click();
+    await page.locator("#consLevelFilter").selectOption("all");
     await page.locator("#europeCountryFilter").selectOption("Germany");
     await page.waitForFunction(
       () => document.querySelectorAll("#europeInstitutions .europe-country-group").length === 1,

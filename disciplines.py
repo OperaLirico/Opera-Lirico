@@ -55,6 +55,24 @@ def last_deadline(record):
                 for t in record.get("tracks", [])), default=common)
 
 
+def notice_dates(record):
+    """Match both the displayed local day and explicit time zones in primary evidence."""
+    days = set()
+    quotes = " ".join(e.get("excerpt", "") for e in record.get("evidence", []))
+    for entry in [record, *record.get("tracks", [])]:
+        cutoff = entry.get("application_deadline_at") or entry.get("application_deadline_date")
+        if not cutoff:
+            continue
+        days.add(cutoff[:10])
+        if "T" not in cutoff:
+            continue
+        value = datetime.fromisoformat(cutoff)
+        for label, zone in (("GMT", "UTC"), ("UTC", "UTC"), ("PDT", "America/Los_Angeles")):
+            if value.tzinfo and re.search(r"\b" + label + r"\b", quotes):
+                days.add(value.astimezone(ZoneInfo(zone)).date().isoformat())
+    return days
+
+
 def past_local_day(record, value, today):
     if not value:
         return False

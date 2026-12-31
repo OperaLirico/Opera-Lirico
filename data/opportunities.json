@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T13:39:35+01:00",
+  "updated_at": "2026-12-31T11:01:52+01:00",
   "items": [
     {
       "id": "aslico-2027-78th-young-singers",
@@ -1675,6 +1675,93 @@
       ],
       "application_deadline_date": "2027-01-24",
       "announcement_url": "https://www.operalucca.org/apply"
+    },
+    {
+      "id": "artepiano-international-2027",
+      "title": "7th International ArtePiano Piano Competition 2027",
+      "title_zh": "第七届 ArtePiano 国际钢琴比赛 · 成人组与少年组",
+      "source_name": "ArtePiano",
+      "source_url": "https://arte-piano.com/international-competition/",
+      "application_url": "https://arte-piano.com/international-competition/#apply",
+      "country": "IT",
+      "city": "Castelnuovo di Farfa",
+      "location": "Castelnuovo di Farfa, Italia",
+      "timezone": "Europe/Rome",
+      "disciplines": [
+        "piano"
+      ],
+      "publisher_status": "official",
+      "review_status": "verified",
+      "publication_status": "published",
+      "checked_at": "2026-12-31T11:01:52+01:00",
+      "last_verified_at": "2026-12-31T11:01:52+01:00",
+      "evidence": [
+        {
+          "url": "https://arte-piano.com/international-competition/",
+          "excerpt": "15 March 2027 (23:59 GMT) … Senior Artist Category Ages 18–32 Application deadline 15 March 2027 Application fee €80 … Junior Concerto Category Ages 11–15 Application deadline 15 April 2027 … 15–16 July 2027",
+          "checked_at": "2026-12-31T11:01:52+01:00"
+        }
+      ],
+      "announcement_url": "https://arte-piano.com/international-competition/",
+      "opportunity_type": "music_competition",
+      "voice_types": [],
+      "application_deadline_at": "2027-03-16T00:59:00+01:00",
+      "performance_start_at": "2027-07-15T00:00:00+02:00",
+      "performance_end_at": "2027-07-16T23:59:59+02:00",
+      "fee_label_zh": "按组别 €50、€55 或 €80",
+      "age_label_zh": "成人组 18–32 岁，另设少年组",
+      "eligibility_summary": "成人组初赛线上，7 月 15–16 日在意大利举行现场轮次。少年独奏组线上评选。章程常规截止为 3 月 15 日 23:59 GMT，换算意大利时间为次日 00:59。仅少年协奏曲组截止至 4 月 15 日。",
+      "materials_zh": "按组别提交单机位视频链接（YouTube 或 Vimeo），未成年人另核对监护人授权要求。",
+      "tracks": [
+        {
+          "role": "成人组 · Senior Artist",
+          "disciplines": [
+            "piano"
+          ],
+          "source_url": "https://arte-piano.com/international-competition/",
+          "fee_label_zh": "€80",
+          "age_label_zh": "3 月 15 日满 18 至 32 岁，低龄申请须特批",
+          "materials_zh": "至少两首作品，总长不超过 17 分钟。",
+          "benefits_zh": "一等奖 €2,000，决赛与乐团合作。",
+          "application_deadline_at": "2027-03-16T00:59:00+01:00"
+        },
+        {
+          "role": "少年独奏 A 组",
+          "disciplines": [
+            "piano"
+          ],
+          "source_url": "https://arte-piano.com/international-competition/",
+          "fee_label_zh": "€50",
+          "age_label_zh": "3 月 15 日不超过 12 岁",
+          "materials_zh": "视频不超过 10 分钟，须监护人签字。",
+          "benefits_zh": "一等奖 €300。",
+          "application_deadline_at": "2027-03-16T00:59:00+01:00"
+        },
+        {
+          "role": "少年独奏 B 组",
+          "disciplines": [
+            "piano"
+          ],
+          "source_url": "https://arte-piano.com/international-competition/",
+          "fee_label_zh": "€55",
+          "age_label_zh": "3 月 15 日为 13–17 岁",
+          "materials_zh": "视频不超过 13 分钟，未满 16 岁须监护人签字。",
+          "benefits_zh": "一等奖 €400。",
+          "application_deadline_at": "2027-03-16T00:59:00+01:00"
+        },
+        {
+          "role": "少年协奏曲组",
+          "disciplines": [
+            "piano"
+          ],
+          "source_url": "https://arte-piano.com/international-competition/",
+          "fee_label_zh": "€50",
+          "age_label_zh": "4 月 15 日为 11–15 岁",
+          "materials_zh": "莫扎特任一钢琴协奏曲第一乐章，第二钢琴或乐队伴奏，须监护人授权。",
+          "benefits_zh": "优胜者获邀与乐团演出。",
+          "application_deadline_date": "2027-04-15"
+        }
+      ]
     }
   ]
 }

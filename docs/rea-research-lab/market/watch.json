@@ -1,0 +1,66 @@
+[
+  {
+    "name": "YAP Tracker",
+    "url": "https://www.yaptracker.com/register",
+    "signals": [
+      "$59",
+      "$99",
+      "free account"
+    ],
+    "decision": "先用免费截止提醒测回访，暂缓付费目录。"
+  },
+  {
+    "name": "Muvac",
+    "url": "https://www.muvac.com/en",
+    "signals": [
+      "auditions",
+      "vacancies"
+    ],
+    "decision": "核实公开职位路径前，不估算岗位覆盖差距。"
+  },
+  {
+    "name": "Musicalchairs",
+    "url": "https://www.musicalchairs.info/piano/competitions",
+    "signals": [
+      "piano",
+      "competitions"
+    ],
+    "decision": "若公开目录仍受限，以主办方公告补缺。"
+  },
+  {
+    "name": "Music Opportunities",
+    "url": "https://musicopportunities.com/post",
+    "signals": [
+      "currently free",
+      "paid features"
+    ],
+    "decision": "先记录主办方更正需求，暂缓推广收费。"
+  },
+  {
+    "name": "Operabase",
+    "url": "https://www.operabase.com/pro/all/en",
+    "signals": [
+      "casting",
+      "agency"
+    ],
+    "decision": "缺少可核实的机构需求时，暂缓机构工具。"
+  },
+  {
+    "name": "WFIMC",
+    "url": "https://www.wfimc.org/member-competitions/application-deadlines",
+    "signals": [
+      "application deadlines",
+      "piano"
+    ],
+    "decision": "分别核验举办日期、组别和截止日，联盟只作发现。"
+  },
+  {
+    "name": "Alink-Argerich Foundation",
+    "url": "https://www.alink-argerich.org/",
+    "signals": [
+      "Calendar",
+      "Catalogues"
+    ],
+    "decision": "先复查钢琴比赛往届官网，测试是否能更早发现新章程。"
+  }
+]

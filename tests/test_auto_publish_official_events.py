@@ -418,6 +418,18 @@ class DisciplineTests(unittest.TestCase):
         self.assertEqual(p.exclude_curated_opportunities([other],[row]),[])
         self.assertEqual(p.exclude_curated_opportunities([{**other,"application_deadline_date":"2028-01-19"}],[row])[0]["id"],"original")
 
+    def test_separate_tracks_and_official_timezone_do_not_split_event(self):
+        from watch_official_catalog import evaluate, MISMATCH
+        record={"review_status":"verified","source_url":"https://school.example/notice",
+                "application_deadline_at":"2027-03-16T00:59:00+01:00",
+                "evidence":[{"excerpt":"15 March 2027 (23:59 GMT)"}],
+                "tracks":[{"application_deadline_date":"2027-04-15"}]}
+        for when in ["2027-03-15","2027-03-16","2027-04-15"]:
+            other={**record,"application_deadline_date":when}
+            self.assertEqual(p.exclude_curated_opportunities([other],[record]),[])
+            self.assertEqual(evaluate(record,[{"signals":{"deadlines":[when]}}]),[])
+        self.assertIn(MISMATCH,evaluate(record,[{"signals":{"deadlines":["2027-04-16"]}}]))
+
     def test_track_cutoffs(self):
         from disciplines import last_deadline
         self.assertEqual(last_deadline({"application_deadline_date":"2027-01-01","tracks":[{},{"application_deadline_date":"2027-02-01"}]}),"2027-02-01")

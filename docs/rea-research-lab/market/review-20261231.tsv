@@ -1,0 +1,16 @@
+case	group	official	disciplines	cutoffs	ruling
+ya15	target	https://www.accademialascala.it/musica/corso-per-cantanti-lirici	vocal	2027-01-27	斯卡拉歌剧演唱，报名截止与选拔及注册分开
+ya23	target	https://www.belcantointuscany.com/	vocal	2026-12-31	主办方 Apply Now 指向该 YAP 表格，截止当日不推断剩余时刻
+ya34	target	https://www.operalucca.org/apply	vocal,opera_coaching,collaborative_piano	2027-01-24	歌唱与钢琴含排练奖学金，共同截止
+mco3	target	https://arte-piano.com/international-competition/	piano	2027-03-16T00:59:00+01:00,2027-04-15	常规组 3 月 15 日 23:59 GMT，少年协奏曲另计
+wf23	hold	https://www.culturaemusica.it/public/wordpress/?page_id=47&lang=en	piano	2027-04-03	官网及章程对出生日期含不含边界冲突
+wf37	hold	https://www.concorsopozzoli.it/	piano		官网仅查到 2025，不能用联盟日期代替新章程
+wf44	hold	https://www.concorsomdcpinerolo.it/en/		2027-09-09	室内乐组别，报名章程返回 202，钢琴编制未明
+org1	supplement	https://arte-piano.com/festival-italy/	piano	2027-02-15T00:59:00+01:00,2027-06-10	从比赛官网关联发现，半额奖学金与常规报名
+org2	control	https://trentinomusicfestival.org/project/collaborative-piano/	collaborative_piano		有申请入口，未确认截止
+org3	control	https://www.ilasummerprogram.com/pianist-program-ita	opera_coaching,collaborative_piano		钢琴与歌剧指导，未确认截止
+org4	control	https://chigiana.digital/c-gap-2027-vocal-arts-and-opera-application/	vocal,opera_coaching,collaborative_piano	2027-04-01	五个钢琴和艺术指导名额
+org5	control	https://chigiana.digital/c-gap-piano-intensive-2027-application/	piano	2027-04-02T08:59:00+02:00	4 月 1 日 23:59 PDT
+org6	closed	https://www.accademialascala.it/musica/corso-per-maestri-collaboratori	opera_coaching,collaborative_piano		本届已在读，未计划下学年选拔
+org7	closed	https://www.accademialascala.it/danza/workshop-accompagnamento-pianistico	collaborative_piano	2026-02-06	报名已截止
+org8	course	https://www.scuolamusicafiesole.it/corsi-accademici-primo-livello/maestro-collaboratore-triennio-laurea-primo-livello/	opera_coaching,collaborative_piano		开设信息不能当成开放

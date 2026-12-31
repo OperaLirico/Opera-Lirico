@@ -29,12 +29,18 @@ def main():
     if not index_path.exists():
         raise SystemExit("Draft index was not generated.")
     index = json.loads(index_path.read_text(encoding="utf-8"))
-    if not index.get("items"):
+    market = OUT / "market.json"
+    if not index.get("items") and not market.exists():
         print("No eligible new content. Nothing to upload.")
         return
     jar = http.cookiejar.CookieJar()
     opener = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(jar))
     request(opener, "/api/login", {"password": PASSWORD})
+    if market.exists():
+        receipt = request(opener, "/api/market/snapshot", json.loads(market.read_text(encoding="utf-8")))
+        if receipt.get("ok") is not True:
+            raise RuntimeError("Private snapshot was not accepted")
+        print("Private operating snapshot accepted.")
     uploaded = refreshed = skipped = 0
     for item in index["items"]:
         image_path = OUT / item["image"]

@@ -57,3 +57,22 @@ class BenchTests(unittest.TestCase):
                     changed = [dict(t) for t in tracks]
                     changed[i]["application_deadline_date"] = "2028-01-01"
                     self.assertFalse(passes(original, dict(current, tracks=changed)))
+
+    def test_market_panel_is_frozen_before_matching(self):
+        import hashlib
+        from content_engine.market_bench import evaluate, PANEL, rows
+        self.assertEqual(hashlib.sha256((PANEL/"panel-20261231.tsv").read_bytes()).hexdigest(),
+                         "99b5b9c8fddbf32f51ad16895871780e86567c86dc6097ea2460051e6b2acd0a")
+        data=evaluate()
+        self.assertEqual(len(data["inventory"]),157)
+        self.assertEqual(len({r["url"] for r in rows("panel")}),157)
+        self.assertEqual(data["by_provider"],{"YAP":34,"MO":67,"WFIMC":56})
+        self.assertEqual(data["quality"]["coverage"][1],4)
+        self.assertIsNone(data["quality"]["discovery_hours"])
+        self.assertIsNone(data["quality"]["chinese_review"])
+        self.assertEqual(set(data["quality"]["pending"]),{"wf23","wf37","wf44"})
+        results={r["case"]:r for r in data["results"]}
+        for key in ["mco3","ya34","org1"]:
+            self.assertEqual(len(results[key]["ids"]),1)
+            self.assertTrue(results[key]["labels"] and results[key]["dates"])
+        self.assertEqual(data["quality"]["negatives"],[3,3])

@@ -8,7 +8,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
-from disciplines import last_deadline
+from disciplines import last_deadline, notice_dates
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
@@ -133,8 +133,9 @@ def evaluate(record, checks):
     when = (record.get("application_deadline_at") or record.get("application_deadline_date") or "")[:10]
     if record.get("deadline_conflict"):
         issues.add(CONFLICT)
+    expected = notice_dates(record)
     observed = [set(x["signals"]["deadlines"]) for x in checks if x.get("signals",{}).get("deadlines") and not x.get("scan")]
-    if len(observed)>1 and all(len(x)==1 for x in observed) and not set.intersection(*observed):
+    if len(observed)>1 and all(len(x)==1 for x in observed) and not set.intersection(*observed) and not all(s <= expected for s in observed):
         issues.add(CONFLICT)
     for check in checks:
         if check.get("error"):
@@ -160,7 +161,7 @@ def evaluate(record, checks):
         dates = facts.get("deadlines", [])
         if facts.get("extension") and (not when or when not in dates):
             issues.add(EXTENDED)
-        if when and len(dates) == 1 and when not in dates and not record.get("deadline_conflict"):
+        if when and len(dates) == 1 and not expected.intersection(dates) and not record.get("deadline_conflict"):
             issues.add(MISMATCH)
         fees = facts.get("fees", [])
         old = check.get("previous_signals", {})

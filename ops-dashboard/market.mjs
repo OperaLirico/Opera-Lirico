@@ -109,12 +109,17 @@ async function snapshot(kv,env,x,getDashboardData){
     frequency[row.kind]=(frequency[row.kind]||0)+1;
   const previousIDs=previous&&new Set(previous.ids);
   const active=x.ids.filter(id=>!previousIDs?.has(id));
+  if(previousIDs&&x.highlights){
+    const fresh=active.map(id=>x.highlights[id]).filter(Boolean);
+    if(fresh.length)x.drafts['本周新增提醒']='社群 · 对照七天前新增的可申请项目，提交前请复查各方向。\n'+fresh.slice(0,5).join('\n\n');
+  }
+  delete x.highlights;
   const recent=partners.rows.filter(r=>r.updated>=date(-7)&&r.updated<date());
   const stats={date:date(),from:date(-7),to:date(-1),usage:usage(traffic),
     signals:measures(events.names,events.complete,date()),feedback:needs.complete?frequency:null,
     priorFeedback:previous?.feedback??null,partnerChanges:partners.complete?recent.length:null,
     added:previousIDs?active:null,priorQuality:previous?.quality??null,ids:x.ids,quality:x.quality,
-    observation:x.observation,revision:x.revision};
+    observation:x.observation,revision:x.revision,disciplines:x.disciplines};
   await kv.put('week:'+date(),JSON.stringify(stats),ttl(70));
   await kv.put('market:latest',JSON.stringify({...x,stats}),ttl(14));
 }
@@ -149,9 +154,9 @@ export async function market(request,env,helpers){
   if(request.method==='GET'&&path==='report'){
     const [latest,needs,partners,history]=await Promise.all([
       kv.get('market:latest','json'),records(kv,'need:',100),records(kv,'partner:',100),list(kv,'week:',100)]);
-    const dates=history.names.slice(-7);
-    const week=await Promise.all(dates.map(name=>kv.get(name,'json')));
-    return json({latest,needs,partners,week:week.filter(Boolean)});
+    const archive=history.names.length?await kv.get(history.names,'json'):new Map();
+    const week=history.names.map(name=>archive.get(name)).filter(Boolean);
+    return json({latest,needs,partners,week});
   }
   if(!sameOrigin(request))return json({},403);
   if(path==='snapshot'&&request.method==='POST'){
@@ -174,7 +179,7 @@ input,select,textarea,button{width:100%;margin:4px 0 10px;padding:10px;font:inhe
 button{color:white;background:#702337;cursor:pointer}label{display:block}button+button{background:#564942}h2{font-size:20px}
 </style><a href="/">← 运营首页</a><h1>每周经营</h1>
 <p id="status" role="status">读取中…</p>
-<section><h2>最近七个完整日 · UTC</h2><pre id="report"></pre></section>
+<section><h2>最近七个完整日 · UTC</h2><select id="asof" aria-label="选择报告日期"></select><pre id="report"></pre></section>
 <section><h2>需求与访谈</h2><p>仅记录匿名问题。不要写姓名、联系方式、链接或私聊原文。网站反馈保留 30 天，内部记录保留 180 天。先验证再排期。</p><div id="needs"></div></section>
 <section><h2>机构合作</h2><p>官网入口仅用于人工核对。所有文案均为草稿，不会发送。</p><select id="institution" aria-label="选择机构"></select><pre id="research"></pre><div id="work"></div><pre id="mail"></pre></section>
 <section><h2>本周选题 · 发布前复查原文和时区</h2><div id="drafts"></div></section>
@@ -186,18 +191,20 @@ const tally=x=>x?Object.entries(x).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+v).
 const rate=x=>x?x.join('/')+'（'+Math.round(100*x[0]/x[1])+'%）':unknown;
 function report(s,week){
   const u=s.usage,m=s.signals,q=s.quality;
-  const watch=new Map(week.map(w=>[w.observation?.name,w.observation]));
+  const current=week.filter(w=>w.date<=s.date&&w.date>s.from);
+  const watch=new Map(current.map(w=>[w.observation?.name,w.observation]));
+  const revisions=[...new Set([...current,s].map(w=>w.revision).filter(Boolean))].join('\n');
   $('report').textContent=[
     s.from+' — '+s.to+'，内容快照 '+s.date,
     '1. 增长 · 独立用户及社群净增 '+unknown+'。上个完整自然周自愿浏览器估计 '+show(m?.distinct)+'。访问 '+show(u.visits)+'，前七日 '+show(u.previous),
     '2. 反馈 · 仍保留的需求 '+tally(s.feedback)+'。上周 '+tally(s.priorFeedback),
     '3. 使用 · 浏览量 '+show(u.views)+'，Buttondown 近七天新增 '+show(u.newSubscriptions)+'。自愿统计按浏览器每天每类一次，pending 仅为待确认。'+(m&&Object.keys(m.counts).length?tally(m.counts):unknown)+'。第 7 天留存 '+rate(m?.d7)+'，第 30 天 '+rate(m?.d30),
-    '4. 公开且可申请的招募及课程 '+s.ids.length+' 项。比七天前新增 '+(s.added?s.added.length+' 项 '+s.added.join('、'):unknown),
-    '5. 固定样本 '+q.panel+' 条，意大利已核实目标命中 '+rate(q.coverage)+'，七天前 '+rate(s.priorQuality?.coverage)+'。'+q.note,
-    '6. 竞争观察 · '+[...watch.values()].filter(Boolean).map(o=>[o.name,o.status,o.decision].join(' · ')).join('\n'),
+    '4. 公开且可申请的招募及课程 '+s.ids.length+' 项。分专业有交叉，'+tally(s.disciplines)+'。比七天前新增 '+(s.added?s.added.length+' 项 '+s.added.join('、'):unknown),
+    '5. 固定样本 '+q.panel+' 条，意大利已核实目标命中 '+rate(q.coverage)+'，七天前 '+rate(s.priorQuality?.coverage)+'。日期 '+rate(q.dates)+'，专业 '+rate(q.labels)+'，未误报开放的反例 '+rate(q.negatives)+'，额外重复记录 '+show(q.duplicates)+'。'+q.note,
+    '6. 竞争观察 · '+[...watch.values()].filter(Boolean).map(o=>[o.name,o.status,o.decision,o.url].join(' · ')).join('\n'),
     '7. 本周有记录变动的机构 '+show(s.partnerChanges)+'，沟通结果见机构记录',
     '8. 运行成本 · 未接入账单，实际金额未知。沿用既有日任务和 KV',
-    '9. 本周产品改进 · '+(s.revision||'未获得合并记录'),
+    '9. 本周产品改进 · '+(revisions||'未获得合并记录'),
     '10. 下周优先核实 '+(q.missing||'待定案例')+'；复核反馈最高频问题；检查报名点击和回访样本量'
   ].join('\n\n');
 }
@@ -232,7 +239,11 @@ fetch('/api/market/report').then(r=>r.json()).then(({latest,needs,partners,week}
   editor($('needs'),{source:'社群访谈',status:'待评估'});
   for(const row of needs.rows)editor($('needs'),row);
   if(!latest)return;
-  report(latest.stats,week);
+  const archive=new Map([...week,latest.stats].map(s=>[s.date,s]));
+  for(const key of [...archive.keys()].sort().reverse())el($('asof'),'option',key);
+  $('asof').onchange=()=>report(archive.get($('asof').value),week);
+  $('asof').value=latest.stats.date;
+  $('asof').onchange();
   for(const [title,copy] of Object.entries(latest.drafts)){
     const d=el($('drafts'),'details');el(d,'summary',title);el(d,'pre',copy);
   }

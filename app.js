@@ -1066,9 +1066,19 @@ function consLine(c){
   if(zhRequirements.length)return humanText(zhRequirements[0]).slice(0,60);
   return c.status==='ok'?'本学年的日期请看学校官网。':'官网暂时打不开，请稍后再试。';
 }
+function programLevel(program){
+  if(program.title.includes('本科'))return 'triennio';
+  if(program.title.includes('硕士'))return 'biennio';
+  return '';
+}
+function visiblePrograms(c,level){
+  return (c.programs||[]).filter(p=>Opera.fits(p)&&(level==='all'||level===programLevel(p))&&Opera.safeLink(p.source_url));
+}
 function consCard(c){
+  const courses=visiblePrograms(c,consLevelFilter);
+  const specific=courses.length&&!Opera.fits(c);
   const zh=c.zh||{};
-  const state=schoolState(c);
+  const state=specific?'已开设':schoolState(c);
   const sourceNotice=c.cached&&c.checked_at
     ? '上次读取于 '+formatVerificationDate(c.checked_at)+'，最新安排请以院校官网为准。'
     : c.status==='access_challenge'?'暂未读到最新公告，请直接查看院校官网。':'';
@@ -1104,11 +1114,11 @@ function consCard(c){
      <span class="cons-city">${esc(publicExcerpt(c.city))}</span>
      <span class="cons-school">${esc(publicExcerpt(c.school))}</span>
      <span class="cons-state ${stateClass(state)}">${esc(stateLabel(state))}</span>
-     <span class="cons-line">${esc(consLine(c))}</span>
+     <span class="cons-line">${esc(specific?courses.map(p=>p.title.split('（')[0]).join('、'):consLine(c))}</span>
      <span class="cons-caret" aria-hidden="true">›</span>
    </summary>
    <div class="cons-body">
-     ${c.programs?.length?'<div class="program-links"><strong>已核实开设的专业</strong> · 报名与考试时间请另查招生简章。'+c.programs.filter(p=>Opera.fits(p)&&Opera.safeLink(p.source_url)).map(p=>'<a class="doc-link" href="'+esc(p.source_url)+'" target="_blank" rel="noopener">'+esc(p.title)+' ↗</a>').join('')+'</div>':''}
+     ${courses.length?'<div class="program-links"><strong>已核实开设的专业</strong> · 报名与考试时间请另查招生简章。'+courses.map(p=>'<a class="doc-link" href="'+esc(p.source_url)+'" target="_blank" rel="noopener">'+esc(p.title)+' ↗</a>').join('')+'</div>':''}
      ${sourceNotice?'<p class="opportunity-updated">'+esc(sourceNotice)+'</p>':''}
      ${Opera.saveButton('school:'+c.number)}
      ${state==='报名中'&&Opera.safeLink(manualNotes[c.number]?.application_url)?'<a class="doc-link" target="_blank" rel="noopener noreferrer" href="'+esc(manualNotes[c.number].application_url)+'">官方报名表 ↗</a>':''}
@@ -1127,7 +1137,9 @@ function filterInstitutionRecords(records,query,dateOnly,levelFilter='all',audie
   const q=normalizeSearch(query);
   return records.filter(c=>{
     const zh=c.zh||{};
-    const searchable=[...(c.programs||[]).filter(p=>Opera.fits(p)).map(p=>p.title+" "+p.source_url),c.city,Opera.cityNames(c.city),c.school,schoolState(c),...visibleCurrentLines(c.deadline_lines),...visibleCurrentLines(c.exam_dates),...visibleCurrentLines(c.requirements),...visibleCurrentLines(c.fallback_lines),...visibleCurrentLines(zh.d),...visibleCurrentLines(zh.x),...visibleCurrentLines(zh.r),...visibleCurrentLines(Array.isArray(zh.notes)?zh.notes:[zh.notes||''])].filter(Boolean).join(' ');
+    const matching=visiblePrograms(c,levelFilter);
+    if(!Opera.fits(c)&&!matching.length)return false;
+    const searchable=[...matching.map(p=>p.title+" "+programLevel(p)+" "+p.source_url),c.city,Opera.cityNames(c.city),c.school,schoolState(c),...visibleCurrentLines(c.deadline_lines),...visibleCurrentLines(c.exam_dates),...visibleCurrentLines(c.requirements),...visibleCurrentLines(c.fallback_lines),...visibleCurrentLines(zh.d),...visibleCurrentLines(zh.x),...visibleCurrentLines(zh.r),...visibleCurrentLines(Array.isArray(zh.notes)?zh.notes:[zh.notes||''])].filter(Boolean).join(' ');
     if(q&&!normalizeSearch(searchable).includes(q))return false;
     const sourceText=normalizeSearch(searchable);
     const levelMatch=levelFilter==='all'||

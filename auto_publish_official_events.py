@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 from discover_masterclasses import canonical_url, is_already_published, is_generic_candidate_title
 from discover_italian_vocal_web import ITALIAN_MONTHS, extract_event_dates
 from social_sources import untrusted_publisher
-from disciplines import disciplines, labels, specialist, last_deadline, past_local_day
+from disciplines import disciplines, labels, specialist, last_deadline, past_local_day, notice_dates
 
 ROOT=Path(__file__).resolve().parent
 MC_CANDIDATES=ROOT/"data/masterclass_candidates.json"
@@ -321,8 +321,9 @@ def opportunity_notice_keys(item, fields=("source_url", "official_pdf_url", "ann
 def exclude_curated_opportunities(candidates, published_items):
     """Do not publish a second listing or overwrite curated deadlines from extraction."""
     curated = set()
-    directions = {(canonical_url(url), x.get("application_deadline_date") or x.get("application_deadline_at","")[:10])
+    directions = {(canonical_url(url), day)
                   for x in published_items if x.get("tracks") and x.get("review_status")=="verified"
+                  for day in notice_dates(x)
                   for url in [x.get("source_url"), x.get("official_pdf_url"), *(e.get("url") for e in x.get("evidence",[])), *(t.get("source_url") for t in x.get("tracks",[]))] if url}
     competition_forms = set()
     for item in published_items:
