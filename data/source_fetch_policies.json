@@ -265,7 +265,9 @@
     {
       "source_id": "source-10",
       "source_name": "Teatro Lirico Sperimentale di Spoleto",
-      "url": "https://www.tls-belli.it/bandi_e_avvisi/",
+      "url": "https://tls-belli.it/bandi/",
+      "previous_url": "https://www.tls-belli.it/bandi_e_avvisi/",
+      "migration_evidence": "2026-12-31. Old path returned 404. The official home page links to /bandi/. The canonical URL, title and HTTP 200 response were independently verified. Historical assessment refers to the previous URL.",
       "current_fetch_method": "scrapling",
       "strategy_status": "assessed_keep_scrapling_with_sitemap_discovery",
       "alternatives_assessed": true,

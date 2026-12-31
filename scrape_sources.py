@@ -27,7 +27,7 @@ SOURCES = [
     (7, "Teatro Comunale di Bologna", "https://www.tcbo.it/amministrazione-trasparente/"),
     (8, "Maggio Musicale Fiorentino", "https://www.maggiofiorentino.com/bandi/"),
     (9, "AsLiCo", "https://aslico.org/edizione-in-corso/"),
-    (10, "Teatro Lirico Sperimentale di Spoleto", "https://www.tls-belli.it/bandi_e_avvisi/"),
+    (10, "Teatro Lirico Sperimentale di Spoleto", "https://tls-belli.it/bandi/"),
     (11, "Fondazione Luciano Pavarotti", "https://www.lucianopavarottifoundation.com/c/news/"),
     (12, "Ente Lirico Italiano - Premio E.L.I.", "https://www.enteliricoitaliano.it/premioeli/bando-concorso-2026/"),
     (13, "Tommaso Traetta Opera Festival", "https://www.traettafestival.it/sito/tof/concorsi/concorso-internazionale-di-canto-lirico-tommaso-traetta/"),
