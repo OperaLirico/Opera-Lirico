@@ -880,7 +880,7 @@
       "regions": [
         "Toscana"
       ],
-      "checked_at": "2026-12-30T21:14:55+01:00",
+      "checked_at": "2026-12-31T21:32:19+01:00",
       "robots_status": "robots_missing_assume_allowed",
       "sitemaps_checked": [
         {
@@ -909,7 +909,7 @@
       "errors": [],
       "candidate_page_count": 2,
       "check_interval_hours": 24,
-      "next_check_at": "2026-12-31T21:14:55+01:00"
+      "next_check_at": "2027-01-01T21:32:19+01:00"
     },
     {
       "domain": "amicidellamusicadicagliari.it",
@@ -6705,7 +6705,7 @@
       "regions": [
         "Sicilia"
       ],
-      "checked_at": "2026-12-30T21:14:55+01:00",
+      "checked_at": "2026-12-31T21:32:19+01:00",
       "robots_status": "robots_missing_assume_allowed",
       "sitemaps_checked": [
         {
@@ -6737,7 +6737,7 @@
       "errors": [],
       "candidate_page_count": 2,
       "check_interval_hours": 24,
-      "next_check_at": "2026-12-31T21:14:55+01:00"
+      "next_check_at": "2027-01-01T21:32:19+01:00"
     },
     {
       "domain": "conservatoriocilea.it",
@@ -14066,39 +14066,18 @@
       "regions": [
         "Lazio"
       ],
-      "checked_at": "2026-12-30T21:14:55+01:00",
-      "robots_status": "robots_loaded",
-      "sitemaps_checked": [
-        {
-          "url": "https://www.europaincanto.com/sitemap.xml",
-          "http_status": 404
-        },
-        {
-          "url": "https://www.europaincanto.com/sitemap_index.xml",
-          "http_status": 404
-        }
-      ],
-      "sitemap_status": "unavailable",
-      "rss_feeds": [
-        "https://www.europaincanto.com/?format=feed&type=atom",
-        "https://www.europaincanto.com/?format=feed&type=rss"
-      ],
-      "candidate_pages": [
-        "https://www.europaincanto.com/ars-in-canto",
-        "https://www.europaincanto.com/audizioni-concorsi",
-        "https://www.europaincanto.com/scuola-incanto"
-      ],
+      "checked_at": "2026-12-31T21:32:19+01:00",
+      "robots_status": "robots_unavailable_html_instead_of_robots",
+      "sitemaps_checked": [],
+      "sitemap_status": "not_checked",
+      "rss_feeds": [],
+      "candidate_pages": [],
       "candidate_page_lastmod": {},
-      "candidate_page_evidence": {
-        "https://www.europaincanto.com/ars-in-canto": "official_homepage",
-        "https://www.europaincanto.com/audizioni-concorsi": "official_homepage",
-        "https://www.europaincanto.com/scuola-incanto": "official_homepage"
-      },
-      "scan_status": "ok",
+      "candidate_page_evidence": {},
+      "scan_status": "robots_unavailable",
       "errors": [],
-      "candidate_page_count": 3,
       "check_interval_hours": 24,
-      "next_check_at": "2026-12-31T21:14:55+01:00"
+      "next_check_at": "2027-01-01T21:32:19+01:00"
     },
     {
       "domain": "fabricaharmonica.it",
@@ -15960,16 +15939,35 @@
       "regions": [
         "Lazio"
       ],
-      "checked_at": "2026-12-30T21:14:55+01:00",
-      "scan_status": "error",
-      "errors": [
-        "URLError: <urlopen error [Errno 101] Network is unreachable>"
+      "checked_at": "2026-12-31T21:32:19+01:00",
+      "robots_status": "robots_loaded",
+      "sitemaps_checked": [
+        {
+          "url": "https://www.iconcertinelparco.it/sitemap.xml",
+          "http_status": 404
+        },
+        {
+          "url": "https://www.iconcertinelparco.it/sitemap_index.xml",
+          "http_status": 404
+        }
       ],
-      "candidate_pages": [],
-      "rss_feeds": [],
-      "sitemaps_checked": [],
+      "sitemap_status": "unavailable",
+      "rss_feeds": [
+        "https://www.iconcertinelparco.it/it/?format=feed&type=atom",
+        "https://www.iconcertinelparco.it/it/?format=feed&type=rss"
+      ],
+      "candidate_pages": [
+        "https://www.iconcertinelparco.it/it/cartellone/artisti.html"
+      ],
+      "candidate_page_lastmod": {},
+      "candidate_page_evidence": {
+        "https://www.iconcertinelparco.it/it/cartellone/artisti.html": "official_homepage"
+      },
+      "scan_status": "ok",
+      "errors": [],
+      "candidate_page_count": 1,
       "check_interval_hours": 24,
-      "next_check_at": "2026-12-31T21:14:55+01:00"
+      "next_check_at": "2027-01-01T21:32:19+01:00"
     },
     {
       "domain": "ifilarmonicidiroma.it",
@@ -16498,53 +16496,18 @@
       "regions": [
         "Lombardia"
       ],
-      "checked_at": "2026-12-30T21:14:55+01:00",
-      "robots_status": "robots_loaded",
-      "sitemaps_checked": [
-        {
-          "url": "https://www.jeunesse.it/sitemap.xml",
-          "http_status": 200
-        },
-        {
-          "url": "https://www.jeunesse.it/post-sitemap.xml",
-          "http_status": 200
-        },
-        {
-          "url": "https://www.jeunesse.it/page-sitemap.xml",
-          "http_status": 200
-        },
-        {
-          "url": "https://www.jeunesse.it/sitemap.rss",
-          "http_status": 200
-        }
-      ],
-      "sitemap_status": "rss_found",
-      "rss_feeds": [
-        "https://www.jeunesse.it/sitemap.rss"
-      ],
-      "candidate_pages": [
-        "https://www.jeunesse.it/2025/10/15/musicacantoparola-2025-26/",
-        "https://www.jeunesse.it/2026/02/11/aozhe-zhang-i-premio-paganini-il-debutto-italiano-promosso-dalla-gioventu-musicale-italia/",
-        "https://www.jeunesse.it/education/ad-amandola-il-progetto-di-alta-formazione-orchestrale/",
-        "https://www.jeunesse.it/2025/07/26/ad-amandola-il-progetto-di-alta-formazione-orchestrale/"
-      ],
-      "candidate_page_lastmod": {
-        "https://www.jeunesse.it/2025/10/15/musicacantoparola-2025-26/": "2025-12-10T14:42:22+00:00",
-        "https://www.jeunesse.it/2026/02/11/aozhe-zhang-i-premio-paganini-il-debutto-italiano-promosso-dalla-gioventu-musicale-italia/": "2026-03-01T13:44:34+00:00",
-        "https://www.jeunesse.it/education/ad-amandola-il-progetto-di-alta-formazione-orchestrale/": "2025-12-18T14:41:08+00:00",
-        "https://www.jeunesse.it/2025/07/26/ad-amandola-il-progetto-di-alta-formazione-orchestrale/": "2025-10-21T15:29:56+00:00"
-      },
-      "candidate_page_evidence": {
-        "https://www.jeunesse.it/2025/10/15/musicacantoparola-2025-26/": "official_sitemap",
-        "https://www.jeunesse.it/2026/02/11/aozhe-zhang-i-premio-paganini-il-debutto-italiano-promosso-dalla-gioventu-musicale-italia/": "official_sitemap",
-        "https://www.jeunesse.it/education/ad-amandola-il-progetto-di-alta-formazione-orchestrale/": "official_sitemap",
-        "https://www.jeunesse.it/2025/07/26/ad-amandola-il-progetto-di-alta-formazione-orchestrale/": "official_sitemap"
-      },
-      "scan_status": "ok",
+      "checked_at": "2026-12-31T21:32:19+01:00",
+      "robots_status": "robots_unavailable_html_instead_of_robots",
+      "sitemaps_checked": [],
+      "sitemap_status": "not_checked",
+      "rss_feeds": [],
+      "candidate_pages": [],
+      "candidate_page_lastmod": {},
+      "candidate_page_evidence": {},
+      "scan_status": "robots_unavailable",
       "errors": [],
-      "candidate_page_count": 4,
       "check_interval_hours": 24,
-      "next_check_at": "2026-12-31T21:14:55+01:00"
+      "next_check_at": "2027-01-01T21:32:19+01:00"
     },
     {
       "domain": "konzertoperaflorence.eu",
@@ -17839,39 +17802,18 @@
       "regions": [
         "Molise"
       ],
-      "checked_at": "2026-12-30T21:14:55+01:00",
-      "robots_status": "robots_loaded",
-      "sitemaps_checked": [
-        {
-          "url": "https://ondeserene.it/sitemap.xml",
-          "http_status": 404
-        },
-        {
-          "url": "https://ondeserene.it/sitemap_index.xml",
-          "http_status": 404
-        }
-      ],
-      "sitemap_status": "unavailable",
-      "rss_feeds": [
-        "https://ondeserene.it/?feed=rss2"
-      ],
-      "candidate_pages": [
-        "https://ondeserene.it/?p=2046",
-        "https://ondeserene.it/?p=2056"
-      ],
-      "candidate_page_lastmod": {
-        "https://ondeserene.it/?p=2046": "Sat, 22 Jun 2024 09:02:56 +0000",
-        "https://ondeserene.it/?p=2056": "Sat, 22 Jun 2024 09:19:51 +0000"
-      },
-      "candidate_page_evidence": {
-        "https://ondeserene.it/?p=2046": "official_rss",
-        "https://ondeserene.it/?p=2056": "official_rss"
-      },
-      "scan_status": "ok",
+      "checked_at": "2026-12-31T21:32:19+01:00",
+      "robots_status": "robots_unavailable_html_instead_of_robots",
+      "sitemaps_checked": [],
+      "sitemap_status": "not_checked",
+      "rss_feeds": [],
+      "candidate_pages": [],
+      "candidate_page_lastmod": {},
+      "candidate_page_evidence": {},
+      "scan_status": "robots_unavailable",
       "errors": [],
-      "candidate_page_count": 2,
       "check_interval_hours": 24,
-      "next_check_at": "2026-12-31T21:14:55+01:00"
+      "next_check_at": "2027-01-01T21:32:19+01:00"
     },
     {
       "domain": "operagiocosa.it",
@@ -18500,7 +18442,7 @@
       "regions": [
         "Emilia-Romagna"
       ],
-      "checked_at": "2026-12-30T21:14:55+01:00",
+      "checked_at": "2026-12-31T21:32:19+01:00",
       "scan_status": "error",
       "errors": [
         "URLError: <urlopen error timed out>"
@@ -18509,7 +18451,7 @@
       "rss_feeds": [],
       "sitemaps_checked": [],
       "check_interval_hours": 24,
-      "next_check_at": "2026-12-31T21:14:55+01:00"
+      "next_check_at": "2027-01-01T21:32:19+01:00"
     },
     {
       "domain": "perugiamusicaclassica.com",
@@ -21887,6 +21829,887 @@
     }
   ],
   "items": [
+    {
+      "url": "http://www.amicidellaliricaborso.it/wp-content/uploads/2026/10/Bando-Premio-Borso-IV_ed_2027.pdf",
+      "source_domain": "amicidellaliricaborso.it",
+      "source_names": [
+        "Associazione Amici della Lirica Umberto Borsò ETS"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-15T22:05:39+01:00",
+      "last_seen_at": "2026-12-31T21:32:19+01:00",
+      "sitemap_lastmod": "",
+      "evidence_type": "official_homepage",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "http://www.amicidellaliricaborso.it/wp-content/uploads/2026/10/English-Bando-Premio-Borso-2027-def.pdf",
+      "source_domain": "amicidellaliricaborso.it",
+      "source_names": [
+        "Associazione Amici della Lirica Umberto Borsò ETS"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-15T22:05:39+01:00",
+      "last_seen_at": "2026-12-31T21:32:19+01:00",
+      "sitemap_lastmod": "",
+      "evidence_type": "official_homepage",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocatania.it/?p=14020",
+      "source_domain": "conservatoriocatania.it",
+      "source_names": [
+        "Conservatorio statale di musica di Catania “Vincenzo Bellini”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-15T11:48:16+01:00",
+      "last_seen_at": "2026-12-31T21:32:19+01:00",
+      "sitemap_lastmod": "Mon, 30 Nov 2026 16:41:01 +0000",
+      "evidence_type": "official_rss",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocatania.it/?p=14157",
+      "source_domain": "conservatoriocatania.it",
+      "source_names": [
+        "Conservatorio statale di musica di Catania “Vincenzo Bellini”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-19T01:28:33+01:00",
+      "last_seen_at": "2026-12-31T21:32:19+01:00",
+      "sitemap_lastmod": "Fri, 18 Dec 2026 15:23:11 +0000",
+      "evidence_type": "official_rss",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.iconcertinelparco.it/it/cartellone/artisti.html",
+      "source_domain": "iconcertinelparco.it",
+      "source_names": [
+        "I concerti del parco"
+      ],
+      "regions": [
+        "Lazio"
+      ],
+      "first_discovered_at": "2026-12-19T11:45:26+01:00",
+      "last_seen_at": "2026-12-31T21:32:19+01:00",
+      "sitemap_lastmod": "",
+      "evidence_type": "official_homepage",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://collegiumpromusica.com/wp-content/uploads/2026/05/Una-Citta-per-tutti_2026.pdf",
+      "source_domain": "collegiumpromusica.com",
+      "source_names": [
+        "Collegium Pro Musica"
+      ],
+      "regions": [
+        "Liguria"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriopotenza.it/wp-content/uploads/2022/05/Bando-Concorso-Lirico-2022.pdf",
+      "source_domain": "conservatoriopotenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Potenza “Gesualdo da Venosa”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriopotenza.it/wp-content/uploads/2022/05/Bando-Concorso-Lirico-2020-.pdf",
+      "source_domain": "conservatoriopotenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Potenza “Gesualdo da Venosa”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriopotenza.it/wp-content/uploads/2022/05/Bando-Concorso-Lirico-2019.pdf",
+      "source_domain": "conservatoriopotenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Potenza “Gesualdo da Venosa”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriopotenza.it/wp-content/uploads/2022/05/Bando-Concorso-Lirico-2018.pdf",
+      "source_domain": "conservatoriopotenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Potenza “Gesualdo da Venosa”"
+      ],
+      "regions": [
+        "Basilicata"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriopalermo.it/wp-content/uploads/2019/09/Piano-di-studio-Triennio-Canto-Jazz.pdf",
+      "source_domain": "conservatoriopalermo.it",
+      "source_names": [
+        "Conservatorio statale di musica di Palermo “Alessandro Scarlatti”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriopalermo.it/wp-content/uploads/2025/09/BANDO-Coro-Voci-Bianche_A4_25-26_DEF.pdf",
+      "source_domain": "conservatoriopalermo.it",
+      "source_names": [
+        "Conservatorio statale di musica di Palermo “Alessandro Scarlatti”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriopalermo.it/wp-content/uploads/2024/09/BANDO_A4-DEF3_2425.pdf",
+      "source_domain": "conservatoriopalermo.it",
+      "source_names": [
+        "Conservatorio statale di musica di Palermo “Alessandro Scarlatti”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriopalermo.it/wp-content/uploads/2024/09/Scheda-di-Iscrizione-voci-Bianche-2024-2025-pdf-.pdf",
+      "source_domain": "conservatoriopalermo.it",
+      "source_names": [
+        "Conservatorio statale di musica di Palermo “Alessandro Scarlatti”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriopalermo.it/wp-content/uploads/2022/09/BANDOvoci-bianche2022.pdf",
+      "source_domain": "conservatoriopalermo.it",
+      "source_names": [
+        "Conservatorio statale di musica di Palermo “Alessandro Scarlatti”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriopalermo.it/wp-content/uploads/2022/09/Scheda-di-partecipazione-Voci-Bianche-2022-2023.pdf",
+      "source_domain": "conservatoriopalermo.it",
+      "source_names": [
+        "Conservatorio statale di musica di Palermo “Alessandro Scarlatti”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2026/10/Avviso-selezione-Presidente-esterno_signedprt.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2026/10/2026-Decreto-approvazione-atti-selezione-componenti-esterni-commissioni_signed-prot.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2026/09/BANDO-COMMISSIONI-VARI-CONCORSI-E-PROFILI-25.09.2026-def.25.09._signed-prot.pdf",
+      "source_domain": "conservatoriocosenza.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
+      ],
+      "regions": [
+        "Calabria"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.madernalettimi.it/sites/default/files/2025-02/locandina-laneri-a4_def.pdf",
+      "source_domain": "madernalettimi.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cesena e Rimini “Bruno Maderna-Giovanni Lettimi”"
+      ],
+      "regions": [
+        "Emilia-Romagna"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conts.it/media/documents/masterclass_Dulbecco_DO1ehgO.pdf",
+      "source_domain": "conts.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trieste “Giuseppe Tartini”"
+      ],
+      "regions": [
+        "Friuli-Venezia Giulia"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomantova.com/media/file/articoli/825/calendario_esami_di_ammissione_anno_accademico_2026_2027.pdf",
+      "source_domain": "conservatoriomantova.com",
+      "source_names": [
+        "Conservatorio statale di musica di Mantova “Lucio Campiani”"
+      ],
+      "regions": [
+        "Lombardia"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomantova.com/media/file/articoli/825/aggiornamento_calendario_ammissioni_seconda_sessione_2026-2027.pdf",
+      "source_domain": "conservatoriomantova.com",
+      "source_names": [
+        "Conservatorio statale di musica di Mantova “Lucio Campiani”"
+      ],
+      "regions": [
+        "Lombardia"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocomo.it/afam/programmi/t-maestro-colaboratore_PEeR-pf.pdf",
+      "source_domain": "conservatoriocomo.it",
+      "source_names": [
+        "Conservatorio statale di musica di Como “Giuseppe Verdi”"
+      ],
+      "regions": [
+        "Lombardia"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.europaincanto.com/multimedia/files/news-press/news/2026_10_04_Corriere_della_Sera_ed._Roma.pdf",
+      "source_domain": "europaincanto.com",
+      "source_names": [
+        "Europa InCanto"
+      ],
+      "regions": [
+        "Lazio"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.europaincanto.com/multimedia/files/news-press/news/2026_10_04_La_Repubblica_ed._Roma.pdf",
+      "source_domain": "europaincanto.com",
+      "source_names": [
+        "Europa InCanto"
+      ],
+      "regions": [
+        "Lazio"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.europaincanto.com/multimedia/files/varie/amministrazione-trasparente.pdf",
+      "source_domain": "europaincanto.com",
+      "source_names": [
+        "Europa InCanto"
+      ],
+      "regions": [
+        "Lazio"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/wp-content/uploads/2024/08/regolamento_didattico2024.pdf",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/wp-content/uploads/2020/02/Regolamento-corsi-base-2.pdf",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/wp-content/uploads/2023/04/Regolamento-corsi-di-primo-livello-corretto-1-1.pdf",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatorio.tn.it/wp-content/uploads/2019/09/Reg.-biennio-definitivo-approvato-16.9.19.pdf",
+      "source_domain": "conservatorio.tn.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
+      ],
+      "regions": [
+        "Trentino-Alto Adige"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatorioverona.it/it/bandi-e-concorsi/",
+      "source_domain": "conservatorioverona.it",
+      "source_names": [
+        "Conservatorio statale di musica di Verona “Evaristo Felice Dall’Abaco”"
+      ],
+      "regions": [
+        "Veneto"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "anchor_text": "Vedi tutte bandi e concorsi",
+      "evidence_type": "official_related_announcement_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://livornomusicfestival.com/it/piano-masterclass/",
+      "source_domain": "livornomusicfestival.com",
+      "source_names": [
+        "Amici della Musica di Livorno"
+      ],
+      "regions": [
+        "Toscana"
+      ],
+      "first_discovered_at": "2026-12-31T19:21:07+01:00",
+      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "anchor_text": "",
+      "evidence_type": "official_related_announcement_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fabricaharmonica.it/wp-content/uploads/2026/03/liberatoria-gm.pdf",
+      "source_domain": "fabricaharmonica.it",
+      "source_names": [
+        "Fabrica Harmonica"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fabricaharmonica.it/wp-content/uploads/2025/04/privacy.pdf",
+      "source_domain": "fabricaharmonica.it",
+      "source_names": [
+        "Fabrica Harmonica"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.fabricaharmonica.it/wp-content/uploads/2025/04/Liberatoria.pdf",
+      "source_domain": "fabricaharmonica.it",
+      "source_names": [
+        "Fabrica Harmonica"
+      ],
+      "regions": [
+        "Umbria"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.constp.it/wp-content/uploads/2026/05/CALENDARIO-ESAMI-DI-AMMISSIONE-SESSIONE-ESTIVA-A.A.-2026.2027.pdf",
+      "source_domain": "constp.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.constp.it/wp-content/uploads/2026/05/6355-CALENDARIO-ESAMI-DI-AMMISSIONE-SESSIONE-ESTIVA-A.A.26_271.pdf",
+      "source_domain": "constp.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.constp.it/wp-content/uploads/2026/05/6228-CALENDARIO-ESAMI-DI-AMMISSIONE-SESSIONE-ESTIVA-A.pdf",
+      "source_domain": "constp.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.constp.it/wp-content/uploads/2026/05/Locandina-Bando-di-selezione-Concorso-Pappalardo.pdf",
+      "source_domain": "constp.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.constp.it/wp-content/uploads/2026/05/Calendario-Audizioni-Concorso-con-Direttori-dorchestra.pdf",
+      "source_domain": "constp.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.constp.it/wp-content/uploads/2026/05/Calendario-Audizioni-Concorso.pdf",
+      "source_domain": "constp.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.constp.it/wp-content/uploads/2025/09/25.-Festival-Scontrino25-Zamora-2509.pdf",
+      "source_domain": "constp.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.constp.it/wp-content/uploads/2025/09/Programma-di-sala-Concerto-finale-Masterclass-di-canto-Zamora.pdf",
+      "source_domain": "constp.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.constp.it/wp-content/uploads/2024/09/Modello-iscrizione-masterclass.docx-3.pdf",
+      "source_domain": "constp.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.constp.it/wp-content/uploads/2024/09/INTEGRAZIONE-CALENDARIO-ESAMI-DI-AMMISSIONE-A.A.-2024.2025-SESSIONE-AUTUNNALE-MODALITA-PRESENZA.-MISTA.pdf",
+      "source_domain": "constp.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conspaganini.it/wp-content/uploads/2026/03/1008_IIESorteggio-Commissione-Concorso-AFAM020_Canto_signed.pdf",
+      "source_domain": "conspaganini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Genova “Nicolò Paganini”"
+      ],
+      "regions": [
+        "Liguria"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conspaganini.it/wp-content/uploads/2026/01/167_VRettifica-Bandi-Reclutamento-TI_AFAM020-e-AFAM032_signed.pdf",
+      "source_domain": "conspaganini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Genova “Nicolò Paganini”"
+      ],
+      "regions": [
+        "Liguria"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.madernalettimi.it/sites/default/files/2025-02/maurizio-baglini.pdf",
+      "source_domain": "madernalettimi.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cesena e Rimini “Bruno Maderna-Giovanni Lettimi”"
+      ],
+      "regions": [
+        "Emilia-Romagna"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomantova.com/media/file/articoli/622/bando_maestro_fabiano_2025-2026.pdf",
+      "source_domain": "conservatoriomantova.com",
+      "source_names": [
+        "Conservatorio statale di musica di Mantova “Lucio Campiani”"
+      ],
+      "regions": [
+        "Lombardia"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriomantova.com/media/file/articoli/622/modello_a_per_fabiano.pdf",
+      "source_domain": "conservatoriomantova.com",
+      "source_names": [
+        "Conservatorio statale di musica di Mantova “Lucio Campiani”"
+      ],
+      "regions": [
+        "Lombardia"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conservatoriocomo.it/afam/amm-b-competenze-mus.pdf",
+      "source_domain": "conservatoriocomo.it",
+      "source_names": [
+        "Conservatorio statale di musica di Como “Giuseppe Verdi”"
+      ],
+      "regions": [
+        "Lombardia"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriosantacecilia.it/wp-content/uploads/2026/02/LOCANDINA-4-5-6-Marzo-Seminario-e-concerto-per-tromba-organo-e-canto.pdf",
+      "source_domain": "conservatoriosantacecilia.it",
+      "source_names": [
+        "Conservatorio statale di musica di Roma “Santa Cecilia”"
+      ],
+      "regions": [
+        "Lazio"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.chopinroma.it/wp-content/uploads/2026/05/bando_roma_piano_2026_sitoweb.pdf",
+      "source_domain": "chopinroma.it",
+      "source_names": [
+        "Associazione Fryderyk Chopin"
+      ],
+      "regions": [
+        "Lazio"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.constp.it/masterclass-erasmus-inglese-per-cantanti/#social-share",
+      "source_domain": "constp.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "anchor_text": "Condividi Condividi",
+      "evidence_type": "official_related_announcement_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.constp.it/integrazione-calendario-esami-di-ammissione-a-a-2024-2025-sessione-autunnale-dipartimento-canto-e-teatro-musicale/#social-share",
+      "source_domain": "constp.it",
+      "source_names": [
+        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
+      ],
+      "regions": [
+        "Sicilia"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "anchor_text": "Condividi Condividi",
+      "evidence_type": "official_related_announcement_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conspaganini.it/evento/masterclass-pianoforte-m-andrea-lucchesini/",
+      "source_domain": "conspaganini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Genova “Nicolò Paganini”"
+      ],
+      "regions": [
+        "Liguria"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "anchor_text": "",
+      "evidence_type": "official_related_announcement_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.conspaganini.it/evento/masterclass-visazione-m-dominique-di-piazza/",
+      "source_domain": "conspaganini.it",
+      "source_names": [
+        "Conservatorio statale di musica di Genova “Nicolò Paganini”"
+      ],
+      "regions": [
+        "Liguria"
+      ],
+      "first_discovered_at": "2026-12-31T19:08:02+01:00",
+      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "anchor_text": "Masterclass Basso e Improvvisazione, M° Dominique Di Piazza",
+      "evidence_type": "official_related_announcement_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
     {
       "url": "https://www.teatrostabileveneto.it/abbonamento-acquisto/1482_829_serata_finale_52__concorso_internazionale_per_cantanti_toti_dal_monte",
       "source_domain": "teatrostabileveneto.it",
@@ -60598,70 +61421,6 @@
       "last_seen_at": "2026-12-30T21:14:55+01:00",
       "sitemap_lastmod": "2026-02-26T10:46:20+00:00",
       "evidence_type": "official_sitemap",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "http://www.amicidellaliricaborso.it/wp-content/uploads/2026/10/Bando-Premio-Borso-IV_ed_2027.pdf",
-      "source_domain": "amicidellaliricaborso.it",
-      "source_names": [
-        "Associazione Amici della Lirica Umberto Borsò ETS"
-      ],
-      "regions": [
-        "Toscana"
-      ],
-      "first_discovered_at": "2026-12-15T22:05:39+01:00",
-      "last_seen_at": "2026-12-30T21:14:55+01:00",
-      "sitemap_lastmod": "",
-      "evidence_type": "official_homepage",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "http://www.amicidellaliricaborso.it/wp-content/uploads/2026/10/English-Bando-Premio-Borso-2027-def.pdf",
-      "source_domain": "amicidellaliricaborso.it",
-      "source_names": [
-        "Associazione Amici della Lirica Umberto Borsò ETS"
-      ],
-      "regions": [
-        "Toscana"
-      ],
-      "first_discovered_at": "2026-12-15T22:05:39+01:00",
-      "last_seen_at": "2026-12-30T21:14:55+01:00",
-      "sitemap_lastmod": "",
-      "evidence_type": "official_homepage",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriocatania.it/?p=14020",
-      "source_domain": "conservatoriocatania.it",
-      "source_names": [
-        "Conservatorio statale di musica di Catania “Vincenzo Bellini”"
-      ],
-      "regions": [
-        "Sicilia"
-      ],
-      "first_discovered_at": "2026-12-15T11:48:16+01:00",
-      "last_seen_at": "2026-12-30T21:14:55+01:00",
-      "sitemap_lastmod": "Mon, 30 Nov 2026 16:41:01 +0000",
-      "evidence_type": "official_rss",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriocatania.it/?p=14157",
-      "source_domain": "conservatoriocatania.it",
-      "source_names": [
-        "Conservatorio statale di musica di Catania “Vincenzo Bellini”"
-      ],
-      "regions": [
-        "Sicilia"
-      ],
-      "first_discovered_at": "2026-12-19T01:28:33+01:00",
-      "last_seen_at": "2026-12-30T21:14:55+01:00",
-      "sitemap_lastmod": "Fri, 18 Dec 2026 15:23:11 +0000",
-      "evidence_type": "official_rss",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
@@ -112631,22 +113390,6 @@
         "Veneto"
       ],
       "first_discovered_at": "2026-12-26T12:41:15+01:00",
-      "last_seen_at": "2026-12-28T02:04:00+01:00",
-      "sitemap_lastmod": "",
-      "evidence_type": "official_homepage",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.iconcertinelparco.it/it/cartellone/artisti.html",
-      "source_domain": "iconcertinelparco.it",
-      "source_names": [
-        "I concerti del parco"
-      ],
-      "regions": [
-        "Lazio"
-      ],
-      "first_discovered_at": "2026-12-19T11:45:26+01:00",
       "last_seen_at": "2026-12-28T02:04:00+01:00",
       "sitemap_lastmod": "",
       "evidence_type": "official_homepage",
@@ -177543,607 +178286,292 @@
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2026/09/IMSFVG_Graduatoria-29092026-Viola-di-fila_signed.pdf",
-      "source_domain": "fvgorchestra.it",
+      "url": "https://www.conservatoriolecce.it/wp-content/uploads/Bando-reclutamento-TI-Musica-da-camera.pdf",
+      "source_domain": "conservatoriolecce.it",
       "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2026/07/FVGO_VIOLA-di-fila-con-obbligo-della-seconda.docx_signed.pdf",
-      "source_domain": "fvgorchestra.it",
-      "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2026/07/FVGO-passi-viola_di_fila2026_rev7.pdf",
-      "source_domain": "fvgorchestra.it",
-      "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2026/11/20261120114601-1.pdf",
-      "source_domain": "fvgorchestra.it",
-      "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2026/07/FVGO_PRIMO-FAGOTTO.docx_signed.pdf",
-      "source_domain": "fvgorchestra.it",
-      "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2026/07/FVGO-passi-primo_fagotto2026_rev1.pdf",
-      "source_domain": "fvgorchestra.it",
-      "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2026/01/FVGO_bando-ispettore-dorchestra_rev2-NP_signed.pdf",
-      "source_domain": "fvgorchestra.it",
-      "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2026/02/FVGO_graduatoria-Ispettore-dOrchestra_signed.pdf",
-      "source_domain": "fvgorchestra.it",
-      "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2025/11/domanda-ammissione_concorsi.pdf",
-      "source_domain": "fvgorchestra.it",
-      "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2026/01/MSFVG_Graduatoria-17012026-CONCERTINO-dei-primi-violini-con-obbligo-della-Spalla-e-della-fila.docx_signed.pdf",
-      "source_domain": "fvgorchestra.it",
-      "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2025/11/FVGO-Concorso-2025_CONCERTINO-copia_signed.pdf",
-      "source_domain": "fvgorchestra.it",
-      "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2025/11/FVGO_passi_concertino-primi-violini2025.pdf",
-      "source_domain": "fvgorchestra.it",
-      "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2026/01/IMSFVG_Graduatoria-17012026-Violino-di-fila.docx_signed.pdf",
-      "source_domain": "fvgorchestra.it",
-      "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2025/11/FVGO-Concorso-2025_VIOLINO-DI-FILA_signed.pdf",
-      "source_domain": "fvgorchestra.it",
-      "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2025/11/FVGO_passi_violino-di-fila2025.pdf",
-      "source_domain": "fvgorchestra.it",
-      "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2026/01/IMSFVG_Graduatoria-09012026-Primo-Flauto-con-obbligo-copia.docx_signed.pdf",
-      "source_domain": "fvgorchestra.it",
-      "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2026/07/07-Bando-AAMI-Conducting-Masterclass-2026_outline.pdf",
-      "source_domain": "fvgorchestra.it",
-      "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2026/07/07.1-Bando-AAMI-Conducting-Masterclass-2026-ENG_outline.pdf",
-      "source_domain": "fvgorchestra.it",
-      "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2026/07/07-Registrazione-Conductin-Masterclass.pdf",
-      "source_domain": "fvgorchestra.it",
-      "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://fvgorchestra.it/wp-content/uploads/2025/10/55-secondi.pdf",
-      "source_domain": "fvgorchestra.it",
-      "source_names": [
-        "Istituzione Musicale e Sinfonica del Friuli Venezia Giulia"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.filarmonicarovereto.it/wp-content/uploads/2026/05/3CPM-Bando.pdf",
-      "source_domain": "filarmonicarovereto.it",
-      "source_names": [
-        "Filarmonica di Rovereto"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.filarmonicarovereto.it/wp-content/uploads/2026/02/2026-AM-bando.pdf",
-      "source_domain": "filarmonicarovereto.it",
-      "source_names": [
-        "Filarmonica di Rovereto"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.filarmonicarovereto.it/wp-content/uploads/2026/01/Allegato-A.pdf",
-      "source_domain": "filarmonicarovereto.it",
-      "source_names": [
-        "Filarmonica di Rovereto"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.filarmonicarovereto.it/wp-content/uploads/2026/01/Modulo-privacy.pdf",
-      "source_domain": "filarmonicarovereto.it",
-      "source_names": [
-        "Filarmonica di Rovereto"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.filarmonicarovereto.it/wp-content/uploads/2026/01/2026-AM-Autorizzazione-minorenni.pdf",
-      "source_domain": "filarmonicarovereto.it",
-      "source_names": [
-        "Filarmonica di Rovereto"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.filarmonica-umbra.com/s/filumbra-2026-27-brochure-masterclass-2j9p.pdf",
-      "source_domain": "filarmonica-umbra.com",
-      "source_names": [
-        "Filarmonica Umbra"
-      ],
-      "regions": [
-        "Umbria"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.filarmonica-umbra.com/s/filumbra-2026-27-brochure-masterclass-mm2y.pdf",
-      "source_domain": "filarmonica-umbra.com",
-      "source_names": [
-        "Filarmonica Umbra"
-      ],
-      "regions": [
-        "Umbria"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.filarmonica-umbra.com/s/filarmonica-umbra-cookie-policy.pdf",
-      "source_domain": "filarmonica-umbra.com",
-      "source_names": [
-        "Filarmonica Umbra"
-      ],
-      "regions": [
-        "Umbria"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.filarmonica-umbra.com/s/filarmonica-umbra-informativa-privacy.pdf",
-      "source_domain": "filarmonica-umbra.com",
-      "source_names": [
-        "Filarmonica Umbra"
-      ],
-      "regions": [
-        "Umbria"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.domenicoscarlatti.it/files/DOMANDA-AMMISSIONE-ASSOCIAZIONE-SCARLATTI.pdf",
-      "source_domain": "domenicoscarlatti.it",
-      "source_names": [
-        "Associazione Domenico Scarlatti"
-      ],
-      "regions": [
-        "Campania"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.domenicoscarlatti.it/files/9_STATUTO-ASSOCIAZIONE-SCARLATTI.pdf",
-      "source_domain": "domenicoscarlatti.it",
-      "source_names": [
-        "Associazione Domenico Scarlatti"
-      ],
-      "regions": [
-        "Campania"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://amicidellamusicataranto.it/wp-content/uploads/2026/04/Regolamento-italiano-2026-1.pdf",
-      "source_domain": "amicidellamusicataranto.it",
-      "source_names": [
-        "Amici della Musica Arcangelo Speranza"
+        "Conservatorio statale di musica di Lecce “Tito Schipa”"
       ],
       "regions": [
         "Puglia"
       ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://amicidellamusicataranto.it/wp-content/uploads/2026/04/Regulations-2026.pdf",
-      "source_domain": "amicidellamusicataranto.it",
+      "url": "https://conservatoriocagliari.it/download/p1dpkr8j3m1n1q5h91crr15i7dla3.pdf",
+      "source_domain": "conservatoriocagliari.it",
       "source_names": [
-        "Amici della Musica Arcangelo Speranza"
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
       ],
       "regions": [
-        "Puglia"
+        "Sardegna"
       ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://amicidellamusicataranto.it/wp-content/uploads/2022/09/Paisiello-sonate-per-cembalo-amici-della-musica-taranto.pdf",
-      "source_domain": "amicidellamusicataranto.it",
+      "url": "https://conservatoriocagliari.it/download/p1fquehbdnj5f1pmr9g65pn1iq73.pdf",
+      "source_domain": "conservatoriocagliari.it",
       "source_names": [
-        "Amici della Musica Arcangelo Speranza"
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
       ],
       "regions": [
-        "Puglia"
+        "Sardegna"
       ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.colafemminapianocompetition.it/wp-content/uploads/2026/09/Regolamento_Premio-Colafemmina_2026_ITA.pdf",
-      "source_domain": "colafemminapianocompetition.it",
+      "url": "https://conservatoriocagliari.it/download/p1i73ng09112351mp91n6teess6g3.pdf",
+      "source_domain": "conservatoriocagliari.it",
       "source_names": [
-        "Associazione Giovanni Colafemmina"
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
       ],
       "regions": [
-        "Puglia"
+        "Sardegna"
       ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.colafemminapianocompetition.it/wp-content/uploads/2026/09/Regolamento_Premio-Colafemmina_2026_ENG.pdf",
-      "source_domain": "colafemminapianocompetition.it",
+      "url": "https://conservatoriocagliari.it/download/p1eib0s7dvvaf1a8p1tu2rkn11833.pdf",
+      "source_domain": "conservatoriocagliari.it",
       "source_names": [
-        "Associazione Giovanni Colafemmina"
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
       ],
       "regions": [
-        "Puglia"
+        "Sardegna"
       ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.colafemminapianocompetition.it/wp-content/uploads/2026/11/Regolamento_Premio-Giovani-Pianisti_2026_ITA_agg.pdf",
-      "source_domain": "colafemminapianocompetition.it",
+      "url": "https://conservatoriocagliari.it/download/p1e1u6gpqpsu21dvl15871uio1c333.pdf",
+      "source_domain": "conservatoriocagliari.it",
       "source_names": [
-        "Associazione Giovanni Colafemmina"
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
       ],
       "regions": [
-        "Puglia"
+        "Sardegna"
       ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.colafemminapianocompetition.it/wp-content/uploads/2026/11/Regolamento_Premio-Giovani-Pianisti_2026_ENG_agg.pdf",
-      "source_domain": "colafemminapianocompetition.it",
+      "url": "https://conservatoriocagliari.it/download/p1inqvrrju1oel1g971s9ba5g9fq3.pdf",
+      "source_domain": "conservatoriocagliari.it",
       "source_names": [
-        "Associazione Giovanni Colafemmina"
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
       ],
       "regions": [
-        "Puglia"
+        "Sardegna"
       ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriope.it/wp-content/uploads/2025/05/MOD_Iscrizione-esame-finale-deposito-tesi-e-rilascio-pergamena.pdf",
-      "source_domain": "conservatoriope.it",
+      "url": "https://conservatoriocagliari.it/download/p1gcu2ehf31bgk4sp1r5k9hm1ppq3.pdf",
+      "source_domain": "conservatoriocagliari.it",
       "source_names": [
-        "Conservatorio statale di musica di Pescara “Luisa d’Annunzio”"
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
       ],
       "regions": [
-        "Abruzzo"
+        "Sardegna"
       ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.consme.it/images/albo_pretorio/albo_2026/VERBALE_COMMISSIONE_BANDO_ATTIVITA_DI_TUTORATO_ALLA_PARI_-_Oscurato_anni._acc._2025-2026_e_2026-2027_0001.pdf",
-      "source_domain": "consme.it",
+      "url": "https://conservatoriocagliari.it/download/p1gcu2f64eoq4ruq1ks8suid8r3.pdf",
+      "source_domain": "conservatoriocagliari.it",
       "source_names": [
-        "Conservatorio statale di musica di Messina “Arcangelo Corelli”"
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
       ],
       "regions": [
-        "Sicilia"
+        "Sardegna"
       ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.madernalettimi.it/didattica/musica-antica/canto-rinascimentale-e-barocco-propedeutico#presentazione",
+      "url": "https://conservatoriocagliari.it/download/p1gcu2gac216ad131g1lsb114cpkb3.pdf",
+      "source_domain": "conservatoriocagliari.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriocagliari.it/download/p1gcu2gp1rl2q1pbonj41aqm1g7f3.pdf",
+      "source_domain": "conservatoriocagliari.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriocagliari.it/download/p1dmmadq32i811et8p6n18t210413.pdf",
+      "source_domain": "conservatoriocagliari.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriocagliari.it/download/p1hrjsmc2hgp31nd611vhkg91ndh3.pdf",
+      "source_domain": "conservatoriocagliari.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriocagliari.it/download/p1hrjsmc2h2201h621gj8b3h15do4.pdf",
+      "source_domain": "conservatoriocagliari.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriocagliari.it/download/p1dmmafgn7h111aln73h1t1j1da83.pdf",
+      "source_domain": "conservatoriocagliari.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriocagliari.it/download/p1j4kbi7j1lth1qvkvbh164m1dbt3.pdf",
+      "source_domain": "conservatoriocagliari.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriocagliari.it/download/p1gmo29br6scm7uh1vfbh4n1efk3.pdf",
+      "source_domain": "conservatoriocagliari.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriocagliari.it/download/p1j4g37mvb15ir11no1u90147k1dca3.pdf",
+      "source_domain": "conservatoriocagliari.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://conservatoriocagliari.it/download/p1ihhsr131ha0dvh1l415q885l3.pdf",
+      "source_domain": "conservatoriocagliari.it",
+      "source_names": [
+        "Conservatorio statale di musica di Cagliari “Pierluigi da Palestrina”"
+      ],
+      "regions": [
+        "Sardegna"
+      ],
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
+      "evidence_type": "official_page_pdf_link",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.madernalettimi.it/sites/default/files/2025-02/roberto-plano.pdf",
       "source_domain": "madernalettimi.it",
       "source_names": [
         "Conservatorio statale di musica di Cesena e Rimini “Bruno Maderna-Giovanni Lettimi”"
@@ -178151,447 +178579,14 @@
       "regions": [
         "Emilia-Romagna"
       ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "anchor_text": "Presentazione e criteri di ammissione",
-      "evidence_type": "official_related_announcement_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.madernalettimi.it/didattica/canto-e-musica-di-insieme/musica-d-insieme-indirizzo-musica-da-camera-biennio#presentazione",
-      "source_domain": "madernalettimi.it",
-      "source_names": [
-        "Conservatorio statale di musica di Cesena e Rimini “Bruno Maderna-Giovanni Lettimi”"
-      ],
-      "regions": [
-        "Emilia-Romagna"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "anchor_text": "Presentazione e criteri di ammissione",
-      "evidence_type": "official_related_announcement_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.madernalettimi.it/didattica/canto-e-musica-di-insieme/musica-d-insieme-indirizzo-per-voci-e-strumenti-antichi-biennio#presentazione",
-      "source_domain": "madernalettimi.it",
-      "source_names": [
-        "Conservatorio statale di musica di Cesena e Rimini “Bruno Maderna-Giovanni Lettimi”"
-      ],
-      "regions": [
-        "Emilia-Romagna"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "anchor_text": "Presentazione e criteri di ammissione",
-      "evidence_type": "official_related_announcement_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatoriocimarosa.org/archivio-ammissioni",
-      "source_domain": "conservatoriocimarosa.org",
-      "source_names": [
-        "Conservatorio statale di musica di Avellino “Domenico Cimarosa”"
-      ],
-      "regions": [
-        "Campania"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "anchor_text": "Archivio Ammissioni",
-      "evidence_type": "official_related_announcement_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatorioverona.it/it/bandi-e-concorsi/bandi-e-concorsi/bando-di-collaborazione-degli-studenti-2026-2027/",
-      "source_domain": "conservatorioverona.it",
-      "source_names": [
-        "Conservatorio statale di musica di Verona “Evaristo Felice Dall’Abaco”"
-      ],
-      "regions": [
-        "Veneto"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "anchor_text": "Bando di collaborazione degli studenti 2026-2027",
-      "evidence_type": "official_related_announcement_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatorioverona.it/it/bandi-e-concorsi/bandi-e-concorsi/borse-di-studio-esu-2026-2027/",
-      "source_domain": "conservatorioverona.it",
-      "source_names": [
-        "Conservatorio statale di musica di Verona “Evaristo Felice Dall’Abaco”"
-      ],
-      "regions": [
-        "Veneto"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "anchor_text": "Borse di studio ESU 2026/2027",
-      "evidence_type": "official_related_announcement_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatorioverona.it/it/bandi-e-concorsi/bandi-e-concorsi/procedura-selettiva-per-la-formazione-di-una-graduatoria-utile-allattribuzione-di-incarichi-nei-corsi-di-base/",
-      "source_domain": "conservatorioverona.it",
-      "source_names": [
-        "Conservatorio statale di musica di Verona “Evaristo Felice Dall’Abaco”"
-      ],
-      "regions": [
-        "Veneto"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "anchor_text": "Procedura selettiva per la formazione di una graduatoria utile all'attribuzione di incarichi nei Corsi di Base",
-      "evidence_type": "official_related_announcement_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://tls-belli.it/form/modulo-ammissione-81-concorso-int-di-canto/",
-      "source_domain": "tls-belli.it",
-      "source_names": [
-        "Teatro Lirico Sperimentale di Spoleto A. Belli"
-      ],
-      "regions": [
-        "Umbria"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "anchor_text": "INVIA CANDIDATURA modulo-iscrizione-concorso-di-canto/",
-      "evidence_type": "official_related_announcement_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.madernalettimi.it/didattica/jazz/canto-jazz-propedeutico#presentazione",
-      "source_domain": "madernalettimi.it",
-      "source_names": [
-        "Conservatorio statale di musica di Cesena e Rimini “Bruno Maderna-Giovanni Lettimi”"
-      ],
-      "regions": [
-        "Emilia-Romagna"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "anchor_text": "Presentazione e criteri di ammissione",
-      "evidence_type": "official_related_announcement_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://issmpuccinigallarate.it/trasparenza/bandi-di-concorso/",
-      "source_domain": "issmpuccinigallarate.it",
-      "source_names": [
-        "Conservatorio statale di musica di Gallarate “Giacomo Puccini”"
-      ],
-      "regions": [
-        "Lombardia"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "anchor_text": "BANDI",
-      "evidence_type": "official_related_announcement_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://r3o.org/concerti-26-27/young-artists-piano-solo-series-2026-2027-jacopo-petrucci/",
-      "source_domain": "r3o.org",
-      "source_names": [
-        "Roma Tre Orchestra"
-      ],
-      "regions": [
-        "Lazio"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "anchor_text": "Scopri",
-      "evidence_type": "official_related_announcement_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://r3o.org/progetti/young-artists-piano-solo-series/",
-      "source_domain": "r3o.org",
-      "source_names": [
-        "Roma Tre Orchestra"
-      ],
-      "regions": [
-        "Lazio"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "anchor_text": "Young Artists Piano Solo Series",
-      "evidence_type": "official_related_announcement_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.orchestradacamerafiorentina.it/lorchestra/",
-      "source_domain": "orchestradacamerafiorentina.it",
-      "source_names": [
-        "Orchestra da Camera Fiorentina"
-      ],
-      "regions": [
-        "Toscana"
-      ],
-      "first_discovered_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-15T22:34:45+01:00",
-      "anchor_text": "La Bottega del Suono – Masterclass di composizione",
-      "evidence_type": "official_related_announcement_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.fabricaharmonica.it/wp-content/uploads/2026/03/liberatoria-gm.pdf",
-      "source_domain": "fabricaharmonica.it",
-      "source_names": [
-        "Fabrica Harmonica"
-      ],
-      "regions": [
-        "Umbria"
-      ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.fabricaharmonica.it/wp-content/uploads/2025/04/privacy.pdf",
-      "source_domain": "fabricaharmonica.it",
-      "source_names": [
-        "Fabrica Harmonica"
-      ],
-      "regions": [
-        "Umbria"
-      ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.fabricaharmonica.it/wp-content/uploads/2025/04/Liberatoria.pdf",
-      "source_domain": "fabricaharmonica.it",
-      "source_names": [
-        "Fabrica Harmonica"
-      ],
-      "regions": [
-        "Umbria"
-      ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.constp.it/wp-content/uploads/2026/05/CALENDARIO-ESAMI-DI-AMMISSIONE-SESSIONE-ESTIVA-A.A.-2026.2027.pdf",
-      "source_domain": "constp.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
-      ],
-      "regions": [
-        "Sicilia"
-      ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.constp.it/wp-content/uploads/2026/05/6355-CALENDARIO-ESAMI-DI-AMMISSIONE-SESSIONE-ESTIVA-A.A.26_271.pdf",
-      "source_domain": "constp.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
-      ],
-      "regions": [
-        "Sicilia"
-      ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.constp.it/wp-content/uploads/2026/05/6228-CALENDARIO-ESAMI-DI-AMMISSIONE-SESSIONE-ESTIVA-A.pdf",
-      "source_domain": "constp.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
-      ],
-      "regions": [
-        "Sicilia"
-      ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.constp.it/wp-content/uploads/2026/05/Locandina-Bando-di-selezione-Concorso-Pappalardo.pdf",
-      "source_domain": "constp.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
-      ],
-      "regions": [
-        "Sicilia"
-      ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.constp.it/wp-content/uploads/2026/05/Calendario-Audizioni-Concorso-con-Direttori-dorchestra.pdf",
-      "source_domain": "constp.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
-      ],
-      "regions": [
-        "Sicilia"
-      ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.constp.it/wp-content/uploads/2026/05/Calendario-Audizioni-Concorso.pdf",
-      "source_domain": "constp.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
-      ],
-      "regions": [
-        "Sicilia"
-      ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.constp.it/wp-content/uploads/2025/09/25.-Festival-Scontrino25-Zamora-2509.pdf",
-      "source_domain": "constp.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
-      ],
-      "regions": [
-        "Sicilia"
-      ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.constp.it/wp-content/uploads/2025/09/Programma-di-sala-Concerto-finale-Masterclass-di-canto-Zamora.pdf",
-      "source_domain": "constp.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
-      ],
-      "regions": [
-        "Sicilia"
-      ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.constp.it/wp-content/uploads/2024/09/Modello-iscrizione-masterclass.docx-3.pdf",
-      "source_domain": "constp.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
-      ],
-      "regions": [
-        "Sicilia"
-      ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.constp.it/wp-content/uploads/2024/09/INTEGRAZIONE-CALENDARIO-ESAMI-DI-AMMISSIONE-A.A.-2024.2025-SESSIONE-AUTUNNALE-MODALITA-PRESENZA.-MISTA.pdf",
-      "source_domain": "constp.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
-      ],
-      "regions": [
-        "Sicilia"
-      ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conspaganini.it/wp-content/uploads/2026/03/1008_IIESorteggio-Commissione-Concorso-AFAM020_Canto_signed.pdf",
-      "source_domain": "conspaganini.it",
-      "source_names": [
-        "Conservatorio statale di musica di Genova “Nicolò Paganini”"
-      ],
-      "regions": [
-        "Liguria"
-      ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conspaganini.it/wp-content/uploads/2026/01/167_VRettifica-Bandi-Reclutamento-TI_AFAM020-e-AFAM032_signed.pdf",
-      "source_domain": "conspaganini.it",
-      "source_names": [
-        "Conservatorio statale di musica di Genova “Nicolò Paganini”"
-      ],
-      "regions": [
-        "Liguria"
-      ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.madernalettimi.it/sites/default/files/2025-02/maurizio-baglini.pdf",
-      "source_domain": "madernalettimi.it",
-      "source_names": [
-        "Conservatorio statale di musica di Cesena e Rimini “Bruno Maderna-Giovanni Lettimi”"
-      ],
-      "regions": [
-        "Emilia-Romagna"
-      ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomantova.com/media/file/articoli/622/bando_maestro_fabiano_2025-2026.pdf",
+      "url": "https://www.conservatoriomantova.com/media/file/articoli/793/calendario_esami_di_ammissione_a.a._2026-2027-prima_sessione.pdf",
       "source_domain": "conservatoriomantova.com",
       "source_names": [
         "Conservatorio statale di musica di Mantova “Lucio Campiani”"
@@ -178599,544 +178594,91 @@
       "regions": [
         "Lombardia"
       ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriomantova.com/media/file/articoli/622/modello_a_per_fabiano.pdf",
-      "source_domain": "conservatoriomantova.com",
+      "url": "https://conservatoriodimonopoli.org/wp-content/uploads/amministrazione-trasparente/images/basso_tuba.pdf",
+      "source_domain": "conservatoriodimonopoli.org",
       "source_names": [
-        "Conservatorio statale di musica di Mantova “Lucio Campiani”"
+        "Conservatorio statale di musica di Monopoli “Nino Rota”"
       ],
       "regions": [
-        "Lombardia"
+        "Puglia"
       ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conservatoriocomo.it/afam/amm-b-competenze-mus.pdf",
-      "source_domain": "conservatoriocomo.it",
+      "url": "https://www.consaosta.it/wp-content/uploads/2026/09/StefanTischler-biografia.pdf",
+      "source_domain": "consaosta.it",
       "source_names": [
-        "Conservatorio statale di musica di Como “Giuseppe Verdi”"
+        "Conservatoire de la Vallée d’Aoste"
       ],
       "regions": [
-        "Lombardia"
+        "Valle d'Aosta"
       ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://conservatoriosantacecilia.it/wp-content/uploads/2026/02/LOCANDINA-4-5-6-Marzo-Seminario-e-concerto-per-tromba-organo-e-canto.pdf",
-      "source_domain": "conservatoriosantacecilia.it",
+      "url": "https://www.conservatoriovivaldi.it/WIP/wp-content/uploads/masterclass_gullotto_immagine_ingrandita-2.pdf",
+      "source_domain": "conservatoriovivaldi.it",
       "source_names": [
-        "Conservatorio statale di musica di Roma “Santa Cecilia”"
+        "Conservatorio statale di musica di Alessandria “Antonio Vivaldi”"
       ],
       "regions": [
-        "Lazio"
+        "Piemonte"
       ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
       "evidence_type": "official_page_pdf_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.chopinroma.it/wp-content/uploads/2026/05/bando_roma_piano_2026_sitoweb.pdf",
-      "source_domain": "chopinroma.it",
+      "url": "https://www.conservatoriolecce.it/bando-per-la-stipula-di-contratti-di-collaborazione-degli-studenti-a-a-25-26_pianisti-accompagnatori/#social-share",
+      "source_domain": "conservatoriolecce.it",
       "source_names": [
-        "Associazione Fryderyk Chopin"
+        "Conservatorio statale di musica di Lecce “Tito Schipa”"
       ],
       "regions": [
-        "Lazio"
+        "Puglia"
       ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.constp.it/masterclass-erasmus-inglese-per-cantanti/#social-share",
-      "source_domain": "constp.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
-      ],
-      "regions": [
-        "Sicilia"
-      ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
       "anchor_text": "Condividi Condividi",
       "evidence_type": "official_related_announcement_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.constp.it/integrazione-calendario-esami-di-ammissione-a-a-2024-2025-sessione-autunnale-dipartimento-canto-e-teatro-musicale/#social-share",
-      "source_domain": "constp.it",
+      "url": "https://www.conservatoriolecce.it/bando-per-il-reclutamento-a-tempo-ind-profilo-docente-a-a-2026-2027-musica-da-camera-strumentale-e-vocale-afam034-ex-musica-da-camera-comi-03/#social-share",
+      "source_domain": "conservatoriolecce.it",
       "source_names": [
-        "Conservatorio statale di musica di Trapani “Antonio Scontrino”"
+        "Conservatorio statale di musica di Lecce “Tito Schipa”"
       ],
       "regions": [
-        "Sicilia"
+        "Puglia"
       ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
       "anchor_text": "Condividi Condividi",
       "evidence_type": "official_related_announcement_link",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
     },
     {
-      "url": "https://www.conspaganini.it/evento/masterclass-pianoforte-m-andrea-lucchesini/",
-      "source_domain": "conspaganini.it",
-      "source_names": [
-        "Conservatorio statale di musica di Genova “Nicolò Paganini”"
-      ],
-      "regions": [
-        "Liguria"
-      ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
-      "anchor_text": "",
-      "evidence_type": "official_related_announcement_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conspaganini.it/evento/masterclass-visazione-m-dominique-di-piazza/",
-      "source_domain": "conspaganini.it",
-      "source_names": [
-        "Conservatorio statale di musica di Genova “Nicolò Paganini”"
-      ],
-      "regions": [
-        "Liguria"
-      ],
-      "first_discovered_at": "2026-12-31T19:08:02+01:00",
-      "last_seen_at": "2026-12-31T19:08:02+01:00",
-      "anchor_text": "Masterclass Basso e Improvvisazione, M° Dominique Di Piazza",
-      "evidence_type": "official_related_announcement_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://collegiumpromusica.com/wp-content/uploads/2026/05/Una-Citta-per-tutti_2026.pdf",
-      "source_domain": "collegiumpromusica.com",
-      "source_names": [
-        "Collegium Pro Musica"
-      ],
-      "regions": [
-        "Liguria"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriopotenza.it/wp-content/uploads/2022/05/Bando-Concorso-Lirico-2022.pdf",
-      "source_domain": "conservatoriopotenza.it",
-      "source_names": [
-        "Conservatorio statale di musica di Potenza “Gesualdo da Venosa”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriopotenza.it/wp-content/uploads/2022/05/Bando-Concorso-Lirico-2020-.pdf",
-      "source_domain": "conservatoriopotenza.it",
-      "source_names": [
-        "Conservatorio statale di musica di Potenza “Gesualdo da Venosa”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriopotenza.it/wp-content/uploads/2022/05/Bando-Concorso-Lirico-2019.pdf",
-      "source_domain": "conservatoriopotenza.it",
-      "source_names": [
-        "Conservatorio statale di musica di Potenza “Gesualdo da Venosa”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriopotenza.it/wp-content/uploads/2022/05/Bando-Concorso-Lirico-2018.pdf",
-      "source_domain": "conservatoriopotenza.it",
-      "source_names": [
-        "Conservatorio statale di musica di Potenza “Gesualdo da Venosa”"
-      ],
-      "regions": [
-        "Basilicata"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatoriopalermo.it/wp-content/uploads/2019/09/Piano-di-studio-Triennio-Canto-Jazz.pdf",
-      "source_domain": "conservatoriopalermo.it",
-      "source_names": [
-        "Conservatorio statale di musica di Palermo “Alessandro Scarlatti”"
-      ],
-      "regions": [
-        "Sicilia"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatoriopalermo.it/wp-content/uploads/2025/09/BANDO-Coro-Voci-Bianche_A4_25-26_DEF.pdf",
-      "source_domain": "conservatoriopalermo.it",
-      "source_names": [
-        "Conservatorio statale di musica di Palermo “Alessandro Scarlatti”"
-      ],
-      "regions": [
-        "Sicilia"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatoriopalermo.it/wp-content/uploads/2024/09/BANDO_A4-DEF3_2425.pdf",
-      "source_domain": "conservatoriopalermo.it",
-      "source_names": [
-        "Conservatorio statale di musica di Palermo “Alessandro Scarlatti”"
-      ],
-      "regions": [
-        "Sicilia"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatoriopalermo.it/wp-content/uploads/2024/09/Scheda-di-Iscrizione-voci-Bianche-2024-2025-pdf-.pdf",
-      "source_domain": "conservatoriopalermo.it",
-      "source_names": [
-        "Conservatorio statale di musica di Palermo “Alessandro Scarlatti”"
-      ],
-      "regions": [
-        "Sicilia"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatoriopalermo.it/wp-content/uploads/2022/09/BANDOvoci-bianche2022.pdf",
-      "source_domain": "conservatoriopalermo.it",
-      "source_names": [
-        "Conservatorio statale di musica di Palermo “Alessandro Scarlatti”"
-      ],
-      "regions": [
-        "Sicilia"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatoriopalermo.it/wp-content/uploads/2022/09/Scheda-di-partecipazione-Voci-Bianche-2022-2023.pdf",
-      "source_domain": "conservatoriopalermo.it",
-      "source_names": [
-        "Conservatorio statale di musica di Palermo “Alessandro Scarlatti”"
-      ],
-      "regions": [
-        "Sicilia"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2026/10/Avviso-selezione-Presidente-esterno_signedprt.pdf",
-      "source_domain": "conservatoriocosenza.it",
-      "source_names": [
-        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
-      ],
-      "regions": [
-        "Calabria"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2026/10/2026-Decreto-approvazione-atti-selezione-componenti-esterni-commissioni_signed-prot.pdf",
-      "source_domain": "conservatoriocosenza.it",
-      "source_names": [
-        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
-      ],
-      "regions": [
-        "Calabria"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriocosenza.it/wp-content/uploads/2026/09/BANDO-COMMISSIONI-VARI-CONCORSI-E-PROFILI-25.09.2026-def.25.09._signed-prot.pdf",
-      "source_domain": "conservatoriocosenza.it",
-      "source_names": [
-        "Conservatorio statale di musica di Cosenza “Stanislao Giacomantonio”"
-      ],
-      "regions": [
-        "Calabria"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.madernalettimi.it/sites/default/files/2025-02/locandina-laneri-a4_def.pdf",
-      "source_domain": "madernalettimi.it",
-      "source_names": [
-        "Conservatorio statale di musica di Cesena e Rimini “Bruno Maderna-Giovanni Lettimi”"
-      ],
-      "regions": [
-        "Emilia-Romagna"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conts.it/media/documents/masterclass_Dulbecco_DO1ehgO.pdf",
-      "source_domain": "conts.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trieste “Giuseppe Tartini”"
-      ],
-      "regions": [
-        "Friuli-Venezia Giulia"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomantova.com/media/file/articoli/825/calendario_esami_di_ammissione_anno_accademico_2026_2027.pdf",
-      "source_domain": "conservatoriomantova.com",
-      "source_names": [
-        "Conservatorio statale di musica di Mantova “Lucio Campiani”"
-      ],
-      "regions": [
-        "Lombardia"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriomantova.com/media/file/articoli/825/aggiornamento_calendario_ammissioni_seconda_sessione_2026-2027.pdf",
-      "source_domain": "conservatoriomantova.com",
-      "source_names": [
-        "Conservatorio statale di musica di Mantova “Lucio Campiani”"
-      ],
-      "regions": [
-        "Lombardia"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatoriocomo.it/afam/programmi/t-maestro-colaboratore_PEeR-pf.pdf",
-      "source_domain": "conservatoriocomo.it",
-      "source_names": [
-        "Conservatorio statale di musica di Como “Giuseppe Verdi”"
-      ],
-      "regions": [
-        "Lombardia"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.europaincanto.com/multimedia/files/news-press/news/2026_10_04_Corriere_della_Sera_ed._Roma.pdf",
-      "source_domain": "europaincanto.com",
-      "source_names": [
-        "Europa InCanto"
-      ],
-      "regions": [
-        "Lazio"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.europaincanto.com/multimedia/files/news-press/news/2026_10_04_La_Repubblica_ed._Roma.pdf",
-      "source_domain": "europaincanto.com",
-      "source_names": [
-        "Europa InCanto"
-      ],
-      "regions": [
-        "Lazio"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.europaincanto.com/multimedia/files/varie/amministrazione-trasparente.pdf",
-      "source_domain": "europaincanto.com",
-      "source_names": [
-        "Europa InCanto"
-      ],
-      "regions": [
-        "Lazio"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/wp-content/uploads/2024/08/regolamento_didattico2024.pdf",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/wp-content/uploads/2020/02/Regolamento-corsi-base-2.pdf",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/wp-content/uploads/2023/04/Regolamento-corsi-di-primo-livello-corretto-1-1.pdf",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://conservatorio.tn.it/wp-content/uploads/2019/09/Reg.-biennio-definitivo-approvato-16.9.19.pdf",
-      "source_domain": "conservatorio.tn.it",
-      "source_names": [
-        "Conservatorio statale di musica di Trento “Francesco Antonio Bonporti”"
-      ],
-      "regions": [
-        "Trentino-Alto Adige"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "evidence_type": "official_page_pdf_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://www.conservatorioverona.it/it/bandi-e-concorsi/",
-      "source_domain": "conservatorioverona.it",
-      "source_names": [
-        "Conservatorio statale di musica di Verona “Evaristo Felice Dall’Abaco”"
-      ],
-      "regions": [
-        "Veneto"
-      ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
-      "anchor_text": "Vedi tutte bandi e concorsi",
-      "evidence_type": "official_related_announcement_link",
-      "verification_status": "pending_official_page_review",
-      "publication_status": "not_publishable"
-    },
-    {
-      "url": "https://livornomusicfestival.com/it/piano-masterclass/",
+      "url": "https://livornomusicfestival.com/wp-content/uploads/2024/04/masterclass-pianoforte-livorno-music-festival-2024-Louis-Lortie-Alessandro-Deljavan-Davide-Cabassi-e-Tatiana-Larionova-Maurizio-Baglini-Chong-Park.jpg",
       "source_domain": "livornomusicfestival.com",
       "source_names": [
         "Amici della Musica di Livorno"
@@ -179144,8 +178686,8 @@
       "regions": [
         "Toscana"
       ],
-      "first_discovered_at": "2026-12-31T19:21:07+01:00",
-      "last_seen_at": "2026-12-31T19:21:07+01:00",
+      "first_discovered_at": "2026-12-31T21:33:00+01:00",
+      "last_seen_at": "2026-12-31T21:33:00+01:00",
       "anchor_text": "",
       "evidence_type": "official_related_announcement_link",
       "verification_status": "pending_official_page_review",
@@ -179153,6 +178695,29 @@
     }
   ],
   "runs": [
+    {
+      "started_at": "2026-12-31T21:32:19+01:00",
+      "sources_available": 251,
+      "due_sources_available": 7,
+      "sources_checked": 7,
+      "captured_notices_added": 0,
+      "domains_checked": [
+        "europaincanto.com",
+        "amicidellaliricaborso.it",
+        "conservatoriocatania.it",
+        "iconcertinelparco.it",
+        "jeunesse.it",
+        "ondeserene.it",
+        "peri-merulo.it"
+      ],
+      "sitemaps_found": 0,
+      "rss_feeds_found": 4,
+      "candidate_pages_seen": 5,
+      "errors": [
+        "URLError: <urlopen error timed out>"
+      ],
+      "blocked_or_unavailable": 4
+    },
     {
       "started_at": "2026-12-31T19:07:06+01:00",
       "sources_available": 251,
@@ -181760,30 +181325,9 @@
         "sitemap_parse:ParseError:not well-formed (invalid token): line 35, column 14"
       ],
       "blocked_or_unavailable": 0
-    },
-    {
-      "started_at": "2026-12-03T23:41:28+01:00",
-      "sources_available": 102,
-      "due_sources_available": 102,
-      "sources_checked": 6,
-      "domains_checked": [
-        "accademia-di-santa-sofia.webnode.it",
-        "associazionefenaroli.it",
-        "associazionescarlatti.it",
-        "associazionestravinsky.it",
-        "barattelli.it",
-        "benedettomarcello.it"
-      ],
-      "sitemaps_found": 6,
-      "rss_feeds_found": 0,
-      "candidate_pages_seen": 80,
-      "errors": [
-        "sitemap_parse:ValueError:unsupported sitemap root: rss"
-      ],
-      "blocked_or_unavailable": 0
     }
   ],
-  "updated_at": "2026-12-31T19:23:58+01:00",
+  "updated_at": "2026-12-31T21:34:52+01:00",
   "source_count": 251,
-  "next_source_index": 59
+  "next_source_index": 66
 }
