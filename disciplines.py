@@ -7,9 +7,9 @@ import unicodedata
 LABELS = {"vocal": "声乐", "opera_coaching": "艺术指导", "collaborative_piano": "合作钢琴", "piano": "钢琴"}
 # Prefer the specific title/role to page-wide mentions of repertoire, staff or prerequisites.
 RULES = {
-    "opera_coaching": r"maestr[ae] (?:collaboratric[ei]|sostitut[ae]|preparatric[ei])|maestr[oi] (?:collaborator[ei](?! pianistic)|sostitut[oi])|repetiteurs?|(?:opera|vocal) coach(?:es|ing)?|maestr[oi] preparator[ei]",
+    "opera_coaching": r"maestr[ae] (?:collaboratric[ei](?! pianistic)|sostitut[ae]|preparatric[ei])|maestr[oi] (?:collaborator[ei](?! pianistic)|sostitut[oi])|repetiteurs?|(?:opera|vocal) coach(?:es|ing)?|maestr[oi] preparator[ei]",
     "collaborative_piano": r"pianist[aei] (?:accompagnator[ei]|collaborator[ei]|accompagnatric[ei]|collaboratric[ei])|collaboratric[ei] pianistic(?:a|he)|pianist[aei] di accompagnamento|collaborator[ei] pianistic[oi]|accompagnamento pianistico|accompagnator[ei] al pianoforte|collaborative pianist[s]?|collaborative piano|accompanists?|staff pianists?|pianoforte (?:a )?(?:4|quattro) mani",
-    "piano": r"pianoforte|pianist[aei] solist[aei]|recital pianistic[oi]|corsi? pianistic[oi]|piano intensive|concors[oi] (?:internazional[ei] )?pianistic[oi]|perfezionamento pianistico|accademia pianistica|piano (?:solo|competition|master ?class|academy|festival|program(?:me)?|performance)|young pianist[s]? program(?:me)?|solo piano|master ?class (?:for |di )?piano",
+    "piano": r"pianoforte|pianist[aei] solist[aei]|recital pianistic[oi]|cors[oi] pianistic[oi]|piano intensive|concors[oi] (?:internazional[ei] )?pianistic[oi]|perfezionamento pianistico|accademia pianistica|piano (?:solo|competition|master ?class|academy|festival|program(?:me)?|performance)|young pianist[s]? program(?:me)?|solo piano|master ?class (?:for |di )?piano",
     "vocal": r"cantant[ei]|singers?|canto(?: lirico)?|singing|vocal(?:ists?)?|voice|artisti del coro|sopran[oi]s?|mezzosopran[oi]|contralt[oi]|tenor[ei]?s?|bariton[oe]s?|bass[oi]",
 }
 PATTERNS = {key: re.compile(r"\b(?:" + rule + r")\b") for key, rule in RULES.items()}

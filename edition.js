@@ -249,9 +249,9 @@
   // A role query must match an applicant discipline, even if a different
   // programme mentions the instrument in its accompaniment or prerequisites.
   const subjectQueries = [
-    ['opera_coaching', /声乐艺术指导|钢琴艺术指导|艺术指导|艺指|排练钢琴|\b(?:maestr[oi] (?:collaborator[ei](?! pianistic)|preparator[ei]|sostitut[oi])|maestr[ae] (?:collaboratric[ei]|preparatric[ei]|sostitut[ae])|repetiteurs?|(?:opera|vocal) coach(?:es)?)\b/],
-    ['collaborative_piano', /钢琴伴奏|钢伴|钢琴合作|合作钢琴|\b(?:pianist[aei] (?:accompagnator[ei]|accompagnatric[ei]|collaborator[ei]|collaboratric[ei]|di accompagnamento)|collaborator[ei] pianistic[oi]|collaboratric[ei] pianistic(?:a|he)|accompagnamento pianistico|collaborative pian(?:o|ists?)|accompanists?)\b/],
-    ['piano', /钢琴独奏|钢琴|\b(?:pianoforte|piano solo|solo piano|pianist[aei] solist[aei]|piano|pianists?)\b/],
+    ['opera_coaching', /声乐艺术指导|钢琴艺术指导|艺术指导|艺指|排练钢琴|\b(?:maestr[oi] (?:collaborator[ei](?! pianistic)|preparator[ei]|sostitut[oi])|maestr[ae] (?:collaboratric[ei](?! pianistic)|preparatric[ei]|sostitut[ae])|repetiteurs?|(?:opera|vocal) coach(?:es)?)\b/],
+    ['collaborative_piano', /钢琴伴奏|钢伴|钢琴合作|合作钢琴|\b(?:pianist[aei] (?:accompagnator[ei]|accompagnatric[ei]|collaborator[ei]|collaboratric[ei]|di accompagnamento)|(?:maestr[oi] )?collaborator[ei] pianistic[oi]|(?:maestr[ae] )?collaboratric[ei] pianistic(?:a|he)|accompagnamento pianistico|collaborative pian(?:o|ists?)|accompanists?)\b/],
+    ['piano', /钢琴独奏|钢琴|\b(?:pianoforte|cors[oi] pianistic[oi]|piano solo|solo piano|pianist[aei] solist[aei]|piano|pianists?)\b/],
     ['vocal', /声乐/]
   ];
   function subjectQuery(value) {

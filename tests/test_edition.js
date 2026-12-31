@@ -217,6 +217,11 @@ test('searching for artists uses application data rather than offered accompanim
   for(const q of ['声乐艺术指导','排练钢琴','maestro collaboratore','maestra sostituta','répétiteur']){
     assert.equal(api.subjectQuery(q).id,'opera_coaching',q);
   }
+  for(const name of ['maestra collaboratrice pianistica','maestro collaboratore pianistico']) {
+    assert.equal(api.subjectQuery(name).id,'collaborative_piano',name);
+    assert.equal(api.subjectQuery(name).text,'',name);
+  }
+  assert.equal(api.subjectQuery('corso pianistico').id,'piano');
   assert.equal(api.subjectQuery('钢琴比赛').text,'比赛');
   assert.equal(api.subjectQuery('pianoforte').id,'piano');
   assert.equal(api.subjectQuery('pianosa').id,'');

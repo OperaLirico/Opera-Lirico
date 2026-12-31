@@ -383,9 +383,11 @@ class DisciplineTests(unittest.TestCase):
         from disciplines import identify
         for title in ['Maestra collaboratrice', 'Maestre sostitute', 'Maestro preparatore']:
             self.assertEqual(identify(title), ['opera_coaching'])
-        for title in ['Pianista accompagnatrice', 'Pianisti di accompagnamento', 'Collaboratrice pianistica']:
+        for title in ['Pianista accompagnatrice', 'Pianisti di accompagnamento', 'Collaboratrice pianistica',
+                      'Maestra collaboratrice pianistica', 'Maestro collaboratore pianistico']:
             self.assertEqual(identify(title), ['collaborative_piano'])
-        self.assertEqual(identify('Audizione per pianisti solisti'), ['piano'])
+        for title in ['Audizione per pianisti solisti', 'Corso pianistico', 'Corsi pianistici']:
+            self.assertEqual(identify(title), ['piano'], title)
         for note in ['pianista accompagnatore messo a disposizione', 'con accompagnamento pianistico',
                      'pianista accompagnatrice fornita', 'accompagnamento pianistico incluso']:
             self.assertEqual(identify('Concorso di canto lirico, '+note), ['vocal'], note)
