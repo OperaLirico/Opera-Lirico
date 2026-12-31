@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T09:38:06+01:00",
-  "requests": 6,
+  "generated_at": "2026-12-31T14:05:18+01:00",
+  "requests": 4,
   "records": [
     {
       "verified_scans": {},
@@ -157,7 +157,7 @@
       "issues": [],
       "hold": false,
       "readable": 1,
-      "last_success": "2026-12-30T13:49:38+01:00"
+      "last_success": "2026-12-31T14:05:18+01:00"
     },
     {
       "verified_scans": {},
@@ -315,7 +315,7 @@
       "issues": [],
       "hold": false,
       "readable": 3,
-      "last_success": "2026-12-30T14:04:14+01:00"
+      "last_success": "2026-12-31T14:05:18+01:00"
     },
     {
       "verified_scans": {},
@@ -882,9 +882,9 @@
       "signal_version": 4
     },
     "https://www.operalucca.org/apply": {
-      "last_seen_at": "2026-12-30T14:04:14+01:00",
+      "last_seen_at": "2026-12-31T14:05:18+01:00",
       "url": "https://www.operalucca.org/apply",
-      "last_success": "2026-12-30T14:04:14+01:00",
+      "last_success": "2026-12-31T14:05:18+01:00",
       "signals": {
         "deadlines": [
           "2027-01-24"
@@ -894,13 +894,13 @@
         "extension": false
       },
       "scan": false,
-      "digest": "6abea0a8c4328924bfcf36b1fc80222605a0407f1012940151bdcb2d770e0b2f",
+      "digest": "deb5e6f3db8e32b6188f5e6276961cffdbfe7def059a683d784fbf187cb4aa4e",
       "signal_version": 4
     },
     "https://www.operalucca.org/programs/piano": {
-      "last_seen_at": "2026-12-30T14:04:14+01:00",
+      "last_seen_at": "2026-12-31T14:05:18+01:00",
       "url": "https://www.operalucca.org/programs/piano",
-      "last_success": "2026-12-30T14:04:14+01:00",
+      "last_success": "2026-12-31T14:05:18+01:00",
       "signals": {
         "deadlines": [],
         "fees": [],
@@ -908,13 +908,13 @@
         "extension": false
       },
       "scan": false,
-      "digest": "39d61a2992eb98958379fa2ae425c3d061e58efe975061a17e339d2cc82225cc",
+      "digest": "2e7ef5cafac785d6e617931473b4611c5de119f1054238e64bac3b9ddde7f739",
       "signal_version": 4
     },
     "https://www.operalucca.org/": {
-      "last_seen_at": "2026-12-30T14:04:14+01:00",
+      "last_seen_at": "2026-12-31T14:05:18+01:00",
       "url": "https://www.operalucca.org/",
-      "last_success": "2026-12-30T14:04:14+01:00",
+      "last_success": "2026-12-31T14:05:18+01:00",
       "signals": {
         "deadlines": [
           "2027-01-24"
@@ -924,7 +924,7 @@
         "extension": false
       },
       "scan": false,
-      "digest": "c0e42cb313f4c90fa57c5df722a03d164b1ba248e2e30b4b8589a20efd5b4ea0",
+      "digest": "47bbeda5b8391c9b9ff6c5affd0a6f2bc1b781c8c9c79be27861b95bbe74e446",
       "signal_version": 4
     },
     "https://www.regiumlepidi.com/en/academy/masterclasses": {
@@ -961,9 +961,9 @@
       "signal_version": 4
     },
     "https://www.cantoalato.it/masterclass-con-gregory-kunde-2/": {
-      "last_seen_at": "2026-12-30T13:49:38+01:00",
+      "last_seen_at": "2026-12-31T14:05:18+01:00",
       "url": "https://www.cantoalato.it/masterclass-con-gregory-kunde-2/",
-      "last_success": "2026-12-30T13:49:38+01:00",
+      "last_success": "2026-12-31T14:05:18+01:00",
       "signals": {
         "deadlines": [
           "2027-01-22"
@@ -976,8 +976,8 @@
         "extension": false
       },
       "scan": false,
-      "digest": "d0ac07d303a940106269f394e0c43b489a7c90429d07a0bce97b24a1f8cd71db",
-      "signal_version": 3
+      "digest": "768eda9db7c4ede58ba4edde4ca61e82f1d928642d84bc75dc159e2cafa6cf18",
+      "signal_version": 4
     },
     "https://www.cantoalato.it/masterclass-di-canto-con-leo-nucci-nabucco-macbeth-ernani/": {
       "last_seen_at": "2026-12-31T09:27:00+01:00",
