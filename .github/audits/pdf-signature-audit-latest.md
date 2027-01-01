@@ -1,6 +1,6 @@
 # PDF signature evidence audit
 
-- Generated: 2026-12-01T12:07:53+01:00
+- Generated: 2027-01-01T10:38:36+01:00
 - Tool: Poppler pdfsig
 - Files inspected: 6
 - Files with signature fields: 1
@@ -25,4 +25,4 @@
 | data/pdfs/306-bandoaccademialirica_2026_tm.pdf | not_detected | — | — | not_verified |
 | data/pdfs/307-bando-accademia-tcf_261110.pdf | not_detected | — | — | not_verified |
 
-Manifest SHA-256: f014c28a62500de74ad1a03db3420c0a3f371a23cce6ec8a697ebe3744609179
+Manifest SHA-256: a4e1cc3acec962873b6f341426df9f439448ad6e89426038b0d7ce3495a4b861
