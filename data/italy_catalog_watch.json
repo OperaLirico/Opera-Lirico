@@ -1,7 +1,23 @@
 {
-  "generated_at": "2027-01-01T19:18:23+01:00",
-  "requests": 5,
+  "generated_at": "2027-01-01T19:25:25+01:00",
+  "requests": 30,
   "records": [
+    {
+      "verified_scans": {},
+      "id": "agora-lyric-world-competition-2027",
+      "name": "Agorà Lyric World 国际声乐比赛（2027）",
+      "urgent": false,
+      "urls": [
+        "https://www.agoralyricworld.com/competition",
+        "https://www.agoralyricworld.com/_files/ugd/51fee6_24bd807e89544d648e8ffec08d7e841b.pdf"
+      ],
+      "issues": [
+        "报名费用有变化"
+      ],
+      "hold": true,
+      "readable": 2,
+      "last_success": "2027-01-01T19:25:25+01:00"
+    },
     {
       "verified_scans": {},
       "id": "spoleto-libere-audizioni-2027",
@@ -37,6 +53,19 @@
     },
     {
       "verified_scans": {},
+      "id": "dijon-choeur-2027",
+      "name": "第戎歌剧院合唱团 · 四个声部招聘",
+      "urgent": true,
+      "urls": [
+        "https://opera-dijon.fr/fr/recrutement/"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 1,
+      "last_success": "2027-01-01T19:25:25+01:00"
+    },
+    {
+      "verified_scans": {},
       "id": "chigiana-cgap-opera-2027",
       "name": "基贾纳音乐学院 · 歌剧演唱、艺术指导与合作钢琴",
       "urgent": false,
@@ -67,20 +96,6 @@
     },
     {
       "verified_scans": {},
-      "id": "agora-lyric-world-competition-2027",
-      "name": "Agorà Lyric World 国际声乐比赛（2027）",
-      "urgent": false,
-      "urls": [
-        "https://www.agoralyricworld.com/competition",
-        "https://www.agoralyricworld.com/_files/ugd/51fee6_24bd807e89544d648e8ffec08d7e841b.pdf"
-      ],
-      "issues": [],
-      "hold": false,
-      "readable": 2,
-      "last_success": "2027-01-01T12:13:27+01:00"
-    },
-    {
-      "verified_scans": {},
       "id": "amigdala-xvi-opera-singing-online-2027",
       "name": "第16届 Amigdala 国际音乐比赛 · 线上赛（声乐、钢琴与室内乐）",
       "urgent": false,
@@ -104,7 +119,7 @@
       "issues": [],
       "hold": false,
       "readable": 1,
-      "last_success": "2027-01-01T02:55:04+01:00"
+      "last_success": "2027-01-01T19:25:25+01:00"
     },
     {
       "verified_scans": {},
@@ -117,7 +132,7 @@
       "issues": [],
       "hold": false,
       "readable": 1,
-      "last_success": "2026-12-31T19:21:04+01:00"
+      "last_success": "2027-01-01T19:25:25+01:00"
     },
     {
       "verified_scans": {},
@@ -146,6 +161,20 @@
       "hold": false,
       "readable": 3,
       "last_success": "2026-12-31T09:27:00+01:00"
+    },
+    {
+      "verified_scans": {},
+      "id": "boulanger-chant-piano-2027",
+      "name": "第 14 届布朗热姐妹国际声乐与钢琴二重奏比赛",
+      "urgent": false,
+      "urls": [
+        "https://cnlb.fr/presentation/edition-2027/",
+        "https://cnlb.fr/wp-content/uploads/2026/12/Reglement_concours-27.pdf"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 2,
+      "last_success": "2027-01-01T19:25:25+01:00"
     },
     {
       "verified_scans": {},
@@ -300,7 +329,7 @@
       "issues": [],
       "hold": false,
       "readable": 1,
-      "last_success": "2027-01-01T12:13:22+01:00"
+      "last_success": "2027-01-01T19:25:25+01:00"
     },
     {
       "verified_scans": {},
@@ -318,6 +347,20 @@
     },
     {
       "verified_scans": {},
+      "id": "ile-de-france-piano-2027",
+      "name": "法兰西岛国际钢琴比赛 · 五个组别",
+      "urgent": false,
+      "urls": [
+        "https://concoursdepiano.com/edition-2027/",
+        "https://concoursdepiano.com/wp-content/uploads/2026/11/2027-Reglement-concours_billingue.pdf"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 2,
+      "last_success": "2027-01-01T19:25:25+01:00"
+    },
+    {
+      "verified_scans": {},
       "id": "jackdaws-tanner-piano-2027",
       "name": "英国萨默塞特 · Mark Tanner 中级钢琴暑期班",
       "urgent": false,
@@ -327,7 +370,7 @@
       "issues": [],
       "hold": false,
       "readable": 1,
-      "last_success": "2027-01-01T12:13:22+01:00"
+      "last_success": "2027-01-01T19:25:25+01:00"
     },
     {
       "verified_scans": {},
@@ -344,6 +387,35 @@
     },
     {
       "verified_scans": {},
+      "id": "kathleen-ferrier-awards-2027",
+      "name": "第 72 届凯瑟琳·费里尔声乐奖及钢琴伴奏奖",
+      "urgent": false,
+      "urls": [
+        "https://ferrierawards.org.uk/2027-competition-72nd-details/",
+        "https://ferrierawards.org.uk/wp-content/uploads/2026/10/Ferrier-Application-Rules-Regs-2027-1.pdf",
+        "https://ferrierawards.org.uk/wp-content/uploads/2026/10/Ferrier-Singer-Application-Form-2027-1.pdf"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 3,
+      "last_success": "2027-01-01T19:25:25+01:00"
+    },
+    {
+      "verified_scans": {},
+      "id": "kronberg-young-pianists-2027",
+      "name": "第 3 届克龙贝格国际青少年钢琴比赛",
+      "urgent": false,
+      "urls": [
+        "https://piano-competition-kronberg.de/anmeldung/",
+        "https://piano-competition-kronberg.de/wettbewerb/"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 2,
+      "last_success": "2027-01-01T19:25:25+01:00"
+    },
+    {
+      "verified_scans": {},
       "id": "la-reole-chant-baroque-2027",
       "name": "法国拉雷奥勒古乐学院 · 巴洛克声乐大师班",
       "urgent": false,
@@ -353,7 +425,7 @@
       "issues": [],
       "hold": false,
       "readable": 1,
-      "last_success": "2027-01-01T12:13:22+01:00"
+      "last_success": "2027-01-01T19:25:25+01:00"
     },
     {
       "verified_scans": {},
@@ -366,7 +438,7 @@
       "issues": [],
       "hold": false,
       "readable": 1,
-      "last_success": "2027-01-01T12:13:27+01:00"
+      "last_success": "2027-01-01T19:25:25+01:00"
     },
     {
       "verified_scans": {},
@@ -379,7 +451,7 @@
       "issues": [],
       "hold": false,
       "readable": 1,
-      "last_success": "2027-01-01T12:13:27+01:00"
+      "last_success": "2027-01-01T19:25:25+01:00"
     },
     {
       "verified_scans": {},
@@ -392,7 +464,7 @@
       "issues": [],
       "hold": false,
       "readable": 1,
-      "last_success": "2027-01-01T12:13:27+01:00"
+      "last_success": "2027-01-01T19:25:25+01:00"
     },
     {
       "verified_scans": {},
@@ -405,7 +477,7 @@
       "issues": [],
       "hold": false,
       "readable": 1,
-      "last_success": "2027-01-01T12:13:27+01:00"
+      "last_success": "2027-01-01T19:25:25+01:00"
     },
     {
       "verified_scans": {},
@@ -418,7 +490,7 @@
       "issues": [],
       "hold": false,
       "readable": 1,
-      "last_success": "2027-01-01T12:13:27+01:00"
+      "last_success": "2027-01-01T19:25:25+01:00"
     },
     {
       "verified_scans": {},
@@ -447,6 +519,26 @@
       "last_success": "2026-12-30T14:04:14+01:00"
     },
     {
+      "verified_scans": {
+        "https://opera-nancy.fr/sites/operanancy/files/2026-11/en_pianist_and_vocal_coach_audition_01.2027-_application_-_procedure.pdf": {
+          "date": "2027-01-14",
+          "page": 2,
+          "digest": "436532c56b0da6053695b1e84a6dac9f655c836eb1e2fe0f24855eb9d58c33e9"
+        }
+      },
+      "id": "nancy-chef-de-chant-2027",
+      "name": "南锡国家歌剧院 · 声乐艺术指导",
+      "urgent": false,
+      "urls": [
+        "https://opera-nancy.fr/nous-rejoindre/concours",
+        "https://opera-nancy.fr/sites/operanancy/files/2026-11/en_pianist_and_vocal_coach_audition_01.2027-_application_-_procedure.pdf"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 1,
+      "last_success": "2027-01-01T19:25:25+01:00"
+    },
+    {
       "verified_scans": {},
       "id": "opera-lucca-summer-2027",
       "name": "卢卡歌剧暑期项目 · 歌唱、合作钢琴与艺术指导奖学金",
@@ -459,7 +551,7 @@
       "issues": [],
       "hold": false,
       "readable": 3,
-      "last_success": "2027-01-01T12:09:09+01:00"
+      "last_success": "2027-01-01T19:25:25+01:00"
     },
     {
       "verified_scans": {},
@@ -473,6 +565,32 @@
       "hold": false,
       "readable": 1,
       "last_success": "2026-12-30T21:16:09+01:00"
+    },
+    {
+      "verified_scans": {},
+      "id": "paris-opera-basse-2027",
+      "name": "巴黎国家歌剧院合唱团 · 男低音二部",
+      "urgent": false,
+      "urls": [
+        "https://www.operadeparis.fr/artistes/concours-et-auditions/choeurs2"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 1,
+      "last_success": "2027-01-01T19:25:25+01:00"
+    },
+    {
+      "verified_scans": {},
+      "id": "ram-opera-repetiteur-2027",
+      "name": "英国皇家音乐学院 · 歌剧艺术指导高级文凭",
+      "urgent": false,
+      "urls": [
+        "https://www.ram.ac.uk/courses/opera-repetiteur-advanced-professional-diploma"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 1,
+      "last_success": "2027-01-01T19:25:25+01:00"
     },
     {
       "verified_scans": {},
@@ -527,7 +645,7 @@
       "issues": [],
       "hold": false,
       "readable": 2,
-      "last_success": "2027-01-01T02:55:04+01:00"
+      "last_success": "2027-01-01T19:25:25+01:00"
     },
     {
       "verified_scans": {},
@@ -559,6 +677,19 @@
     },
     {
       "verified_scans": {},
+      "id": "wien-otto-edelmann-2027",
+      "name": "维也纳第 9 届奥托·埃德尔曼国际声乐比赛",
+      "urgent": false,
+      "urls": [
+        "https://www.ottoedelmannsingingcompetition-vienna.at/?PageId=3667"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 1,
+      "last_success": "2027-01-01T19:25:25+01:00"
+    },
+    {
+      "verified_scans": {},
       "id": "wiener-musikseminar-winter-2027",
       "name": "奥地利维也纳冬季大师班 · 声乐与钢琴",
       "urgent": false,
@@ -570,7 +701,7 @@
       "issues": [],
       "hold": false,
       "readable": 3,
-      "last_success": "2027-01-01T12:13:22+01:00"
+      "last_success": "2027-01-01T19:25:25+01:00"
     },
     {
       "verified_scans": {},
@@ -622,10 +753,22 @@
       "signal_version": 4
     },
     "https://www.agoralyricworld.com/competition": {
-      "last_seen_at": "2027-01-01T02:55:04+01:00",
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
       "url": "https://www.agoralyricworld.com/competition",
-      "last_success": "2027-01-01T02:55:04+01:00",
+      "last_success": "2027-01-01T19:25:25+01:00",
       "signals": {
+        "deadlines": [],
+        "fees": [
+          150.0
+        ],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "d3b74ff3c9fc8b781a552f6a3ff2ab1ecbb0bf59c48e910d754172ea724191ff",
+      "signal_version": 6,
+      "dated_tracks": false,
+      "previous_signals": {
         "deadlines": [],
         "fees": [
           100.0
@@ -633,10 +776,7 @@
         "cancelled": false,
         "extension": false
       },
-      "scan": false,
-      "digest": "c1a17286a5ca83cd323be5a5a45d1146799ff9170e294acad65184b1c549e981",
-      "signal_version": 5,
-      "dated_tracks": false
+      "changed_at": "2027-01-01T19:25:25+01:00"
     },
     "https://www.agoralyricworld.com/_files/ugd/51fee6_24bd807e89544d648e8ffec08d7e841b.pdf": {
       "last_seen_at": "2027-01-01T12:13:27+01:00",
@@ -1036,9 +1176,9 @@
       "signal_version": 4
     },
     "https://tls-belli.it/lavora-con-noi/": {
-      "last_seen_at": "2027-01-01T02:55:04+01:00",
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
       "url": "https://tls-belli.it/lavora-con-noi/",
-      "last_success": "2027-01-01T02:55:04+01:00",
+      "last_success": "2027-01-01T19:25:25+01:00",
       "signals": {
         "deadlines": [],
         "fees": [],
@@ -1046,8 +1186,8 @@
         "extension": false
       },
       "scan": false,
-      "digest": "a783f5da351947dc9125f86862b3ec730fc84887baa441daae9ac76d5ec19a62",
-      "signal_version": 5,
+      "digest": "3e7403f49db228d967969011208185cef749e3ec3cc1eb50cb713f3bc9c90f28",
+      "signal_version": 6,
       "dated_tracks": false
     },
     "https://tls-belli.it/wp-content/uploads/2026/12/Pianisti_avviso_sel_def.pdf": {
@@ -1085,9 +1225,9 @@
       "dated_tracks": false
     },
     "https://www.operalucca.org/programs/piano": {
-      "last_seen_at": "2027-01-01T12:09:09+01:00",
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
       "url": "https://www.operalucca.org/programs/piano",
-      "last_success": "2027-01-01T12:09:09+01:00",
+      "last_success": "2027-01-01T19:25:25+01:00",
       "signals": {
         "deadlines": [],
         "fees": [],
@@ -1095,8 +1235,8 @@
         "extension": false
       },
       "scan": false,
-      "digest": "2e7ef5cafac785d6e617931473b4611c5de119f1054238e64bac3b9ddde7f739",
-      "signal_version": 5,
+      "digest": "4052c53ee9078d1059b52ffbd937292d0b12cce90225ce4ded254380c6f5ae0d",
+      "signal_version": 6,
       "dated_tracks": false
     },
     "https://www.operalucca.org/": {
@@ -1117,9 +1257,9 @@
       "dated_tracks": false
     },
     "https://arte-piano.com/international-competition/": {
-      "last_seen_at": "2027-01-01T02:55:04+01:00",
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
       "url": "https://arte-piano.com/international-competition/",
-      "last_success": "2027-01-01T02:55:04+01:00",
+      "last_success": "2027-01-01T19:25:25+01:00",
       "signals": {
         "deadlines": [
           "2027-03-15",
@@ -1134,8 +1274,8 @@
         "extension": false
       },
       "scan": false,
-      "digest": "1f047fa7d1c1a441530cc5603a67347fe4c01478b6bf1617cccca0323c4f4d93",
-      "signal_version": 5,
+      "digest": "af285986cf947b397ed8f435fb6d7fa05da2bebd2940f6967158958a312cd6e9",
+      "signal_version": 6,
       "dated_tracks": true
     },
     "https://concorsogaetanozinetti.it/futuri-interpreti/": {
@@ -1429,9 +1569,9 @@
       "signal_version": 4
     },
     "https://arte-piano.com/festival-italy/": {
-      "last_seen_at": "2026-12-31T19:21:04+01:00",
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
       "url": "https://arte-piano.com/festival-italy/",
-      "last_success": "2026-12-31T19:21:04+01:00",
+      "last_success": "2027-01-01T19:25:25+01:00",
       "signals": {
         "deadlines": [
           "2027-02-14",
@@ -1442,8 +1582,8 @@
         "extension": false
       },
       "scan": false,
-      "digest": "04a278b0e8678789007ce2a90acf1a286492f052b6a82e5add277ee6ee519945",
-      "signal_version": 5,
+      "digest": "a9a50625c4cb494093832f2467044935adcd8f91caf6aef8ddae674e30019091",
+      "signal_version": 6,
       "previous_signals": {
         "deadlines": [
           "2027-02-14",
@@ -1474,9 +1614,9 @@
       "dated_tracks": false
     },
     "https://www.sawallisch-stiftung.de/termin/meisterkurs-klavier-bellheim/": {
-      "last_seen_at": "2027-01-01T12:13:22+01:00",
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
       "url": "https://www.sawallisch-stiftung.de/termin/meisterkurs-klavier-bellheim/",
-      "last_success": "2027-01-01T12:13:22+01:00",
+      "last_success": "2027-01-01T19:25:25+01:00",
       "signals": {
         "deadlines": [],
         "fees": [],
@@ -1484,14 +1624,14 @@
         "extension": false
       },
       "scan": false,
-      "digest": "9b17efab4e85b99d88dbee24a94062d96cb9f7e2b1c94fb1e1c61773f22553f5",
-      "signal_version": 5,
+      "digest": "b5639ed4ff87aad8b771867412230c86e230f5e924ffc0521241e12d1a538a54",
+      "signal_version": 6,
       "dated_tracks": false
     },
     "https://www.musikseminar.at/de/masterclasses-winter/schedule": {
-      "last_seen_at": "2027-01-01T12:13:22+01:00",
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
       "url": "https://www.musikseminar.at/de/masterclasses-winter/schedule",
-      "last_success": "2027-01-01T12:13:22+01:00",
+      "last_success": "2027-01-01T19:25:25+01:00",
       "signals": {
         "deadlines": [],
         "fees": [],
@@ -1500,7 +1640,7 @@
       },
       "scan": false,
       "digest": "dec3f0b7c6d000c18698022ada03cbe18981da13cf45031d4f4aa7f022129f46",
-      "signal_version": 5,
+      "signal_version": 6,
       "dated_tracks": false
     },
     "https://www.musikseminar.at/de/masterclasses-winter/information": {
@@ -1521,24 +1661,33 @@
       "dated_tracks": false
     },
     "https://www.musikseminar.at/de/masterclasses-winter/information/fees": {
-      "last_seen_at": "2027-01-01T12:13:22+01:00",
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
       "url": "https://www.musikseminar.at/de/masterclasses-winter/information/fees",
-      "last_success": "2027-01-01T12:13:22+01:00",
+      "last_success": "2027-01-01T19:25:25+01:00",
       "signals": {
         "deadlines": [],
-        "fees": [],
+        "fees": [
+          223.0
+        ],
         "cancelled": false,
         "extension": false
       },
       "scan": false,
       "digest": "c18a0b32bff87f1a9b9c49114165edd949aedb750c980c8a3da3fdf19043358d",
-      "signal_version": 5,
-      "dated_tracks": false
+      "signal_version": 6,
+      "dated_tracks": false,
+      "previous_signals": {
+        "deadlines": [],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "changed_at": "2027-01-01T19:25:25+01:00"
     },
     "https://www.lesrichesheuresdelareole.fr/academie": {
-      "last_seen_at": "2027-01-01T12:13:22+01:00",
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
       "url": "https://www.lesrichesheuresdelareole.fr/academie",
-      "last_success": "2027-01-01T12:13:22+01:00",
+      "last_success": "2027-01-01T19:25:25+01:00",
       "signals": {
         "deadlines": [],
         "fees": [],
@@ -1546,14 +1695,14 @@
         "extension": false
       },
       "scan": false,
-      "digest": "45096a65105a7fcb84a7fde8ef9a0d508b433bf052264c40883f1581206ec0a6",
-      "signal_version": 5,
+      "digest": "b28e48277d459f2bc89ae4f157efae8eb6eb945ec45d4425c1997569f0f87cc0",
+      "signal_version": 6,
       "dated_tracks": false
     },
     "https://www.jackdaws.org.uk/events/3796/": {
-      "last_seen_at": "2027-01-01T12:13:22+01:00",
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
       "url": "https://www.jackdaws.org.uk/events/3796/",
-      "last_success": "2027-01-01T12:13:22+01:00",
+      "last_success": "2027-01-01T19:25:25+01:00",
       "signals": {
         "deadlines": [],
         "fees": [],
@@ -1561,17 +1710,17 @@
         "extension": false
       },
       "scan": false,
-      "digest": "29040988d68c070e11c1666f3c9e0833f0b3fae550e40b8c32da0e6739d01c4d",
-      "signal_version": 5,
+      "digest": "cc73cb9a1d3969ad5babc49726de63ebf46d67c4ac9d0541bc47f5e085e278c1",
+      "signal_version": 6,
       "dated_tracks": false
     },
     "https://www.mdw.ac.at/1289/": {
-      "last_seen_at": "2027-01-01T12:13:27+01:00",
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
       "url": "https://www.mdw.ac.at/1289/",
       "windows": {
         "11. Jänner 2027 – 17. Februar 2027 (Studienbeginn Wintersemester 2027/28)": true
       },
-      "last_success": "2027-01-01T12:13:27+01:00",
+      "last_success": "2027-01-01T19:25:25+01:00",
       "signals": {
         "deadlines": [],
         "fees": [],
@@ -1580,16 +1729,16 @@
       },
       "scan": false,
       "digest": "6205a621820bd4252b1e69d7539ac13792621dd9452de7f791b646e3c2fcb16b",
-      "signal_version": 5,
+      "signal_version": 6,
       "dated_tracks": false
     },
     "https://www.mdw.ac.at/1266/": {
-      "last_seen_at": "2027-01-01T12:13:27+01:00",
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
       "url": "https://www.mdw.ac.at/1266/",
       "windows": {
         "15. Februar 2027 – 07. April 2027 (Studienbeginn Wintersemester 2027/28)": true
       },
-      "last_success": "2027-01-01T12:13:27+01:00",
+      "last_success": "2027-01-01T19:25:25+01:00",
       "signals": {
         "deadlines": [],
         "fees": [],
@@ -1598,16 +1747,16 @@
       },
       "scan": false,
       "digest": "390ad65a0911022758849b761410d4b76c600bb1bd19ce1effacc06353af6940",
-      "signal_version": 5,
+      "signal_version": 6,
       "dated_tracks": false
     },
     "https://www.mdw.ac.at/1265/": {
-      "last_seen_at": "2027-01-01T12:13:27+01:00",
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
       "url": "https://www.mdw.ac.at/1265/",
       "windows": {
         "15. Februar 2027 – 07. April 2027 (Studienbeginn Wintersemester 2027/28)": true
       },
-      "last_success": "2027-01-01T12:13:27+01:00",
+      "last_success": "2027-01-01T19:25:25+01:00",
       "signals": {
         "deadlines": [],
         "fees": [],
@@ -1616,16 +1765,16 @@
       },
       "scan": false,
       "digest": "e39e9bebd9d94439b0979c1691d403c53115632ef218e9c74a7879434795499c",
-      "signal_version": 5,
+      "signal_version": 6,
       "dated_tracks": false
     },
     "https://www.mdw.ac.at/1264/": {
-      "last_seen_at": "2027-01-01T12:13:27+01:00",
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
       "url": "https://www.mdw.ac.at/1264/",
       "windows": {
         "15. Februar 2027 – 07. April 2027 (Studienbeginn Wintersemester 2027/28)": true
       },
-      "last_success": "2027-01-01T12:13:27+01:00",
+      "last_success": "2027-01-01T19:25:25+01:00",
       "signals": {
         "deadlines": [],
         "fees": [],
@@ -1634,16 +1783,16 @@
       },
       "scan": false,
       "digest": "c5739fa79f56d2b71dddd65d81477de4085607bd64802c89e347128b1e277255",
-      "signal_version": 5,
+      "signal_version": 6,
       "dated_tracks": false
     },
     "https://www.mdw.ac.at/1263/": {
-      "last_seen_at": "2027-01-01T12:13:27+01:00",
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
       "url": "https://www.mdw.ac.at/1263/",
       "windows": {
         "15. Februar 2027 – 07. April 2027 (Studienbeginn Wintersemester 2027/28)": true
       },
-      "last_success": "2027-01-01T12:13:27+01:00",
+      "last_success": "2027-01-01T19:25:25+01:00",
       "signals": {
         "deadlines": [],
         "fees": [],
@@ -1652,7 +1801,253 @@
       },
       "scan": false,
       "digest": "9ffa8c985d5f181193f5ecc260c8a549aa7c570cb8290849db28ec08f966942d",
-      "signal_version": 5,
+      "signal_version": 6,
+      "dated_tracks": false
+    },
+    "https://opera-dijon.fr/fr/recrutement/": {
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
+      "url": "https://opera-dijon.fr/fr/recrutement/",
+      "last_success": "2027-01-01T19:25:25+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-01-08"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "7b122e0b4c2d8dc69d4b099d64d8f119cdc353c5f01f3aa1ca0d8d5f09441bcf",
+      "signal_version": 6,
+      "dated_tracks": false
+    },
+    "https://www.ram.ac.uk/courses/opera-repetiteur-advanced-professional-diploma": {
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
+      "url": "https://www.ram.ac.uk/courses/opera-repetiteur-advanced-professional-diploma",
+      "last_success": "2027-01-01T19:25:25+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-01-13"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "81132d1d45f1c3fc7fda0dcd10b4b91f7041b2c6d772f0af22144cf98d0941f4",
+      "signal_version": 6,
+      "dated_tracks": false
+    },
+    "https://opera-nancy.fr/nous-rejoindre/concours": {
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
+      "url": "https://opera-nancy.fr/nous-rejoindre/concours",
+      "last_success": "2027-01-01T19:25:25+01:00",
+      "signals": {
+        "deadlines": [
+          "2026-11-17",
+          "2027-01-14"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "8f5435a9baa0ad8acdad77f298824560975f4bc27f0788d8ea493cc383f5cbee",
+      "signal_version": 6,
+      "dated_tracks": false
+    },
+    "https://opera-nancy.fr/sites/operanancy/files/2026-11/en_pianist_and_vocal_coach_audition_01.2027-_application_-_procedure.pdf": {
+      "url": "https://opera-nancy.fr/sites/operanancy/files/2026-11/en_pianist_and_vocal_coach_audition_01.2027-_application_-_procedure.pdf",
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
+      "last_success": "2027-01-01T19:25:25+01:00",
+      "digest": "436532c56b0da6053695b1e84a6dac9f655c836eb1e2fe0f24855eb9d58c33e9",
+      "scan": true,
+      "signals": {},
+      "signal_version": 6
+    },
+    "https://piano-competition-kronberg.de/anmeldung/": {
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
+      "url": "https://piano-competition-kronberg.de/anmeldung/",
+      "last_success": "2027-01-01T19:25:25+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-01-16"
+        ],
+        "fees": [
+          30.0
+        ],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "59a60cd90cb3855c3811fe18bb20983f0c1a04e9fea4af1a96ebd3cb4427d64f",
+      "signal_version": 6,
+      "dated_tracks": false
+    },
+    "https://piano-competition-kronberg.de/wettbewerb/": {
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
+      "url": "https://piano-competition-kronberg.de/wettbewerb/",
+      "last_success": "2027-01-01T19:25:25+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-01-16"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "987f46e68b66a75d854d09333592fda345dd88731c25321f76cd46089c67d60f",
+      "signal_version": 6,
+      "dated_tracks": false
+    },
+    "https://www.ottoedelmannsingingcompetition-vienna.at/?PageId=3667": {
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
+      "url": "https://www.ottoedelmannsingingcompetition-vienna.at/?PageId=3667",
+      "last_success": "2027-01-01T19:25:25+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-01-17"
+        ],
+        "fees": [
+          105.0
+        ],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "8bd5643ba33f89f4975a4ed690364a360be08a3b06e1fdcd9531614e778f8fe3",
+      "signal_version": 6,
+      "dated_tracks": false
+    },
+    "https://www.operadeparis.fr/artistes/concours-et-auditions/choeurs2": {
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
+      "url": "https://www.operadeparis.fr/artistes/concours-et-auditions/choeurs2",
+      "last_success": "2027-01-01T19:25:25+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-01-24"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "51d43aabb7ec0a82087968e848b276b5f434ccc82bf13d9f0e6a34f7c01738bf",
+      "signal_version": 6,
+      "dated_tracks": false
+    },
+    "https://ferrierawards.org.uk/2027-competition-72nd-details/": {
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
+      "url": "https://ferrierawards.org.uk/2027-competition-72nd-details/",
+      "last_success": "2027-01-01T19:25:25+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-01-24"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "e6d8820ba762a183db69024faf6fa968b7dc2336b48f8384fa4d22451270eb59",
+      "signal_version": 6,
+      "dated_tracks": false
+    },
+    "https://ferrierawards.org.uk/wp-content/uploads/2026/10/Ferrier-Application-Rules-Regs-2027-1.pdf": {
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
+      "url": "https://ferrierawards.org.uk/wp-content/uploads/2026/10/Ferrier-Application-Rules-Regs-2027-1.pdf",
+      "last_success": "2027-01-01T19:25:25+01:00",
+      "signals": {
+        "deadlines": [],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "5fe55f5399c43bd03b725e895656c875da41913a22e87761419563ccabafd339",
+      "signal_version": 6,
+      "dated_tracks": false
+    },
+    "https://ferrierawards.org.uk/wp-content/uploads/2026/10/Ferrier-Singer-Application-Form-2027-1.pdf": {
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
+      "url": "https://ferrierawards.org.uk/wp-content/uploads/2026/10/Ferrier-Singer-Application-Form-2027-1.pdf",
+      "last_success": "2027-01-01T19:25:25+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-01-24"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "20b2272e380f448040bf7b359ed10b7b7cf56bc3a9a5a8d8f7c3948cb665af81",
+      "signal_version": 6,
+      "dated_tracks": false
+    },
+    "https://concoursdepiano.com/edition-2027/": {
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
+      "url": "https://concoursdepiano.com/edition-2027/",
+      "last_success": "2027-01-01T19:25:25+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-04-18"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "718df0b4a4629c88cb9871421960cb705f926ed224de8cbb2a9ca0560add8dfa",
+      "signal_version": 6,
+      "dated_tracks": false
+    },
+    "https://concoursdepiano.com/wp-content/uploads/2026/11/2027-Reglement-concours_billingue.pdf": {
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
+      "url": "https://concoursdepiano.com/wp-content/uploads/2026/11/2027-Reglement-concours_billingue.pdf",
+      "last_success": "2027-01-01T19:25:25+01:00",
+      "signals": {
+        "deadlines": [],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "a4ec89677dadef35a74253ea9da9b19b766caa21cb6d4ce4a4a365b76136d54b",
+      "signal_version": 6,
+      "dated_tracks": false
+    },
+    "https://cnlb.fr/presentation/edition-2027/": {
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
+      "url": "https://cnlb.fr/presentation/edition-2027/",
+      "last_success": "2027-01-01T19:25:25+01:00",
+      "signals": {
+        "deadlines": [],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "9a7f187fbd2953d7a11e1720b1b97f5b1062c57f49b65b15866f8fea6a527fb6",
+      "signal_version": 6,
+      "dated_tracks": false
+    },
+    "https://cnlb.fr/wp-content/uploads/2026/12/Reglement_concours-27.pdf": {
+      "last_seen_at": "2027-01-01T19:25:25+01:00",
+      "url": "https://cnlb.fr/wp-content/uploads/2026/12/Reglement_concours-27.pdf",
+      "last_success": "2027-01-01T19:25:25+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-07-08"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "810f653a222a5493c8974ebb1c3be5e0ba8319834407c16d1412a7b9fe6c950c",
+      "signal_version": 6,
       "dated_tracks": false
     }
   }
