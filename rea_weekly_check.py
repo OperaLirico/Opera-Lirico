@@ -57,7 +57,75 @@ def repeated_excerpts(pages):
     return {url for group in groups.values() if len(set(group.values())) >= 3 for url in group}
 
 
-def verify_recovery(previous, merged, incoming, scheduled, receipts, confirmed_policies=frozenset()):
+def document_referrers(pages):
+    """Only trust stored, directly read same-origin HTML articles and explicit links."""
+    from urllib.parse import urlsplit, unquote
+    import re
+    links = {}
+    for row in pages:
+        url = row.get("url", "")
+        if (row.get("fetch_status") != "ok" or row.get("final_url") != url
+                or row.get("extraction_status") != "html" or row.get("fetch_error")
+                or row.get("cached") or row.get("stale") or row.get("challenge_pending") or row.get("robots_status")
+                or not re.fullmatch("[0-9a-f]{64}", row.get("content_sha256") or "")
+                or len((row.get("content_excerpt") or "").strip()) < 70):
+            continue
+        try:
+            src = urlsplit(url)
+        except ValueError:
+            continue
+        if (src.scheme != "https" or not src.hostname or src.netloc != src.hostname or src.query or src.fragment
+                or src.hostname.removeprefix("www.") != row.get("source_domain")):
+            continue
+        for link in row.get("pdf_links") or []:
+            if not isinstance(link, str):
+                continue
+            try:
+                dst = urlsplit(link)
+            except ValueError:
+                continue
+            path = unquote(dst.path)
+            if (dst.scheme == "https" and dst.netloc == src.netloc and not dst.query and not dst.fragment
+                    and not re.search(r"[@\\\x00-\x1f]", path) and ".." not in path.split("/")
+                    and path.lower().endswith(".pdf")):
+                links.setdefault(link, set()).add(url)
+    return links
+
+
+def confirm_document(body, url, excerpt, limit=10):
+    """Independently compare Poppler's first page with the extractor and the linked filename."""
+    from urllib.parse import urlsplit, unquote
+    import re
+    import subprocess
+    if not body.startswith(b"%PDF-") or not body.rstrip().endswith(b"%%EOF"):
+        return None
+    try:
+        proc = subprocess.run(["pdftotext", "-f", "1", "-l", str(limit + 1), "-layout", "-enc", "UTF-8", "-", "-"],
+                              input=body, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=12, check=True)
+        # Poppler emits a form feed for each page, including a final image-only page.
+        pages = proc.stdout.decode("utf-8").split("\f")
+        if len(pages) < 2 or pages.pop().strip():
+            return None
+    except (OSError, UnicodeError, subprocess.SubprocessError):
+        return None
+
+    def words(value):
+        return set(re.findall(r"[a-z0-9]{4,}", value.casefold()))
+
+    filename = unquote(urlsplit(url).path.rsplit("/", 1)[-1])
+    identifiers = words(filename)
+    front = words(pages[0])
+    observed = words(excerpt)
+    # A generic filename or a matching institutional header is insufficient.
+    if (len(identifiers) < 3 or not identifiers <= front or len(identifiers & observed) < 2
+            or len(observed) < 20 or len(front & observed) < 0.8 * len(observed)):
+        return None
+    return {"checked": min(len(pages), limit), "more": len(pages) > limit,
+            "without_text": [i for i, text in enumerate(pages[:limit], 1) if not text.strip()]}
+
+
+def verify_recovery(previous, merged, incoming, scheduled, receipts, confirmed_policies=frozenset(),
+                    document_checks=None):
     """Independently reconcile the before/after ledger, before any file is written."""
     from urllib.parse import urlsplit
     import re
@@ -69,6 +137,8 @@ def verify_recovery(previous, merged, incoming, scheduled, receipts, confirmed_p
     failed = []
     repeated = repeated_excerpts(previous.values()) if any(
         previous[url].get("fetch_status") == "ok" for url in scheduled) else set()
+    document_checks = document_checks or {}
+    parents = document_referrers(previous.values()) if document_checks else {}
     for url in sorted(scheduled):
         old = previous[url]
         new = current[url]
@@ -99,9 +169,21 @@ def verify_recovery(previous, merged, incoming, scheduled, receipts, confirmed_p
                 and urlsplit(new["final_url"]).netloc == urlsplit(url).netloc
                 and urlsplit(new["final_url"]).scheme == "https", "unverified recovery target")
         digest = seen.get("content_sha256", "")
+        if url.lower().endswith(".pdf"):
+            require(url in confirmed_policies and old.get("fetch_error") in {"HTTP 200", "empty_body", "incomplete_body", "unconfirmed_document"}
+                    and old.get("fetch_status") == "fetch_error" and not old.get("challenge_pending")
+                    and not old.get("robots_status") and not old.get("monitor_only")
+                    and any(previous[parent]["source_domain"] == old["source_domain"] for parent in parents.get(url, ()))
+                    and seen.get("extraction_status") == "pdf_text" and seen.get("final_url") == url
+                    and new.get("pdf_text_check") and new["pdf_text_check"] == seen.get("pdf_text_check")
+                    and document_checks.get(url) == (digest, seen.get("content_excerpt"), new["pdf_text_check"])
+                    and new.get("extraction_status") == "pdf_text" and not new.get("robots_status")
+                    and new.get("content_type", "").partition(";")[0].strip().lower() == "application/pdf",
+                    "missing independent document evidence")
+        else:
+            require(seen.get("extraction_status") == "html" and seen.get("title"), "missing HTML title")
         require(receipts.get(url) == (new["final_url"], digest)
                 and re.fullmatch(r"[a-f0-9]{64}", digest) and new.get("content_sha256") == digest
-                and seen.get("extraction_status") == "html" and seen.get("title")
                 and new.get("content_excerpt") == seen.get("content_excerpt", "")[:700]
                 and len(new.get("content_excerpt", "").strip()) >= 70
                 and new.get("extracted_at") == new["last_seen_at"]
@@ -176,7 +258,7 @@ def repair_candidates(pages, now):
 
     broken = {p["url"]: p for p in pages if p.get("fetch_status") == "fetch_error"
               and p.get("fetch_error") == "HTTP 404" and safe(p["url"], p.get("source_domain"))}
-    reads, parents = {}, {}
+    reads, parents, articles = {}, {}, set()
     for page in pages:
         domain = page.get("source_domain")
         url = page["url"]
@@ -192,6 +274,9 @@ def repair_candidates(pages, now):
             continue
         if page.get("monitor_only") and page.get("classification") == "directory_only":
             reads[url] = page
+        elif (not page.get("monitor_only") and not page.get("robots_status") and page.get("title")
+              and not page.get("cached") and not page.get("stale") and page.get("review_status") != "rejected"):
+            articles.add(url)
         links = list(page.get("pdf_links", []))
         links.extend(r.get("url") for r in page.get("related_announcement_links", []) if isinstance(r, dict))
         for target in links:
@@ -211,9 +296,21 @@ def repair_candidates(pages, now):
                                            ("/" if u.path.endswith("/") else "")).geturl()
                     if candidate in reads:
                         matches.append(candidate)
-        if old in parents or len(matches) == 1:
+        # Archives sometimes drop a YYYY/MM/DD prefix. Only suggest an already-read
+        # exact slug. Check the original publication day separately, never an event date.
+        suggestion = {}
+        dated = re.fullmatch(r"/([0-9]{4}/[0-9]{2}/[0-9]{2})/([a-z0-9]+(?:-[a-z0-9]+)+/?)", u.path)
+        if dated and broken[old].get("review_status") == "pending_source_verification":
+            target = u._replace(path="/" + dated[2]).geturl()
+            try:
+                day = datetime.strptime(dated[1], "%Y/%m/%d").date()
+            except ValueError:
+                day = None
+            if target in articles and day and day <= now.date():
+                suggestion = {"dated_article_candidate": target, "expected_publication_day": day.isoformat()}
+        if old in parents or len(matches) == 1 or suggestion:
             result[old] = {"referrers": sorted(parents.get(old, ())),
-                           "directory": matches[0] if len(matches) == 1 else None}
+                           "directory": matches[0] if len(matches) == 1 else None, **suggestion}
     return result
 
 
@@ -294,7 +391,10 @@ def fetch_summary(reviews):
     errors = [p for p in pages if p.get("fetch_status") == "fetch_error"]
     run = next(iter(reviews.get("runs", [])), {})
     by_cause = Counter((p.get("fetch_error") or "unknown").split(":")[0] for p in errors)
+    checks = [p["pdf_text_check"] for p in pages if p.get("pdf_text_check") and p["fetch_status"] == "ok"]
     return dict(fetch_errors=len(errors), unresolved_reads=len(outstanding),
+                document_rechecks_with_page_counts=len(checks),
+                document_rechecks_needing_page_review=sum(bool(c["without_text"] or c["more"]) for c in checks),
                 unresolved_in_policy_queue=len(outstanding)-len(errors),
                 policy_outages_without_fetch_error=len(policy_outages),
                 unresolved_including_policy_outages=len(outstanding | challenges | text_pending | policy_outages),
@@ -396,6 +496,7 @@ if __name__ == '__main__':
         candidates = repair_candidates(reviews["pages"], now)
         result["broken_links_with_referrers"] = sum(bool(x["referrers"]) for x in candidates.values())
         result["alternate_directories"] = sum(bool(x["directory"]) for x in candidates.values())
+        result["dated_article_candidates"] = sum("dated_article_candidate" in x for x in candidates.values())
         result['priority'] = 'check official conflicts' if metrics['held'] else 'check fetch errors'
         result['decision'] = 'PARTIAL' if (metrics['held'] or sample['remaining'] or repeated
                                             or result['unresolved_including_policy_outages']) else 'PASS'

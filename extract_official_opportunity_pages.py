@@ -7,7 +7,8 @@ from scripts.robots_evidence import InvalidPolicy, policy_text, require_complete
 
 import argparse
 from social_sources import priority_domains
-from rea_weekly_check import verify_recovery, reconcile_failures, verify_readable_batch, repeated_excerpts
+from rea_weekly_check import (confirm_document, document_referrers, verify_recovery, reconcile_failures,
+                              verify_readable_batch, repeated_excerpts)
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
@@ -362,17 +363,28 @@ def classify_date_mentions(text: str) -> list[dict]:
     return mentions
 
 
+MIXED_VOICE_CALL = re.compile(
+    r"\bgruppi\s*,\s*solisti\s+e\s+voci\b\s*[:–-]?\s*(?:bando|concorso)\b", re.I)
+RESULT_NOTICE = re.compile(
+    r"\bcandidat[ei]\s+ammess[ei]\s+alla\s+seconda\s+prova\s+in\s+presenza\b|"
+    r"\bcomunicato stampa\s+con la scadenza del termine per le iscrizioni,\s+si è conclus[ao]\b", re.I)
+REOPENED = re.compile(r"\b(?:riapert\w*|prorogat\w*|nuov[oe] band[oi]|iscrizioni aperte)\b", re.I)
+
+
 def classify_page(title: str, description: str, text: str, url: str) -> dict:
     primary_text = text if len(clean_text(text)) >= 80 else clean_text(description + " " + text)
     combined = " ".join((title, primary_text[:MAX_TEXT]))
     choir_call = bool(CHOIR_CALL_RE.search(title))
-    has_voice = choir_call or bool(VOICE_RE.search(combined) or "vocal" in identify(title))
-    has_singer_specific = choir_call or bool(SINGER_SPECIFIC_RE.search(combined))
+    mixed_call = bool(MIXED_VOICE_CALL.search(combined[:700]))
+    has_voice = choir_call or mixed_call or bool(VOICE_RE.search(combined) or "vocal" in identify(title))
+    has_singer_specific = choir_call or mixed_call or bool(SINGER_SPECIFIC_RE.search(combined))
     has_opportunity = bool(OPPORTUNITY_RE.search(combined))
     is_faculty_admin = bool(FACULTY_ADMIN_RE.search(combined))
     orchestra_only = bool(ORCHESTRA_RE.search(combined)) and not has_singer_specific
     instrumental_only = (bool(INSTRUMENTAL_ONLY_RE.search(combined)) and not has_voice) or orchestra_only
-    if choir_call and re.search(r"\b(?:sono convocat[ei]|hanno presentato domanda|elenco (?:degli )?idonei)\b", primary_text, re.I):
+    if has_voice and not is_faculty_admin and RESULT_NOTICE.search(combined[:700]) and not REOPENED.search(combined):
+        classification = "vocal_reference"
+    elif choir_call and re.search(r"\b(?:sono convocat[ei]|hanno presentato domanda|elenco (?:degli )?idonei)\b", primary_text, re.I):
         classification = "vocal_reference"
     elif re.search(r"\b(?:graduatorie?|graduatoria|verbale|elenco (?:degli )?ammessi)\b", title, re.I):
         classification = "vocal_reference" if has_voice else "not_vocal"
@@ -528,7 +540,7 @@ def scan_pdf(data: bytes) -> tuple[str, str]:
         return "", "pdf_ocr_error:" + type(error).__name__
 
 
-def extract_pdf(data: bytes) -> tuple[str, str]:
+def extract_pdf(data: bytes, *, allow_ocr=True) -> tuple[str, str]:
     try:
         from pypdf import PdfReader
     except ImportError:
@@ -539,18 +551,18 @@ def extract_pdf(data: bytes) -> tuple[str, str]:
         cleaned = clean_text(text)
         if len(re.sub(r"[^a-zA-Z]", "", cleaned)) < 60:
             # Scans frequently have only a running footer in the embedded text layer.
-            return scan_pdf(data)
+            return scan_pdf(data) if allow_ocr else ("", "pdf_scan_pending")
         return cleaned[:MAX_TEXT], "pdf_text"
     except Exception as exc:
-        if data.startswith(b"%PDF-"):
+        if allow_ocr and data.startswith(b"%PDF-"):
             return scan_pdf(data)
         return "", f"pdf_parse_error:{type(exc).__name__}"
 
 
-def page_text(body: bytes, content_type: str, url: str, *, html_limit: int = MAX_TEXT) -> tuple[dict, str]:
+def page_text(body: bytes, content_type: str, url: str, *, html_limit: int = MAX_TEXT, allow_ocr=True) -> tuple[dict, str]:
     is_pdf = "pdf" in content_type.casefold() or url.casefold().endswith(".pdf") or body.startswith(b"%PDF-")
     if is_pdf:
-        text, status = extract_pdf(body)
+        text, status = extract_pdf(body, allow_ocr=allow_ocr)
         return {
             "title": "",
             "heading": "",
@@ -705,6 +717,8 @@ def merge_page_reviews(existing: list[dict], incoming: list[dict]) -> list[dict]
             if "pending_attachments" not in row:
                 item.pop("pending_attachments", None)
         if row.get("fetch_status") == "ok":
+            if not row.get("pdf_text_check") and row.get("content_sha256") != prior.get("content_sha256"):
+                item.pop("pdf_text_check", None)
             if not row.get("article_scoped"):
                 item.pop("article_scoped", None)
             item.pop("challenge_pending", None)
@@ -870,6 +884,47 @@ def recovery_batch(previous, candidates, sources, now, limit):
     lanes = [sorted(rows, key=lambda x: (x[0], x[1]["url"]))[:8] for rows in by_domain.values()]
     lanes.sort(key=lambda rows: rows[0][0])
     return [lane[i][1] for i in range(8) for lane in lanes if i < len(lane)][:limit]
+
+
+def document_rechecks(previous, sources, now, reserved, budget):
+    """Retry explicit notice links that used to return a nominal 200 without readable bytes."""
+    import importlib.util
+    import shutil
+    remaining = min(2, budget - len(reserved))
+    if remaining <= 0 or not shutil.which("pdftotext") or not importlib.util.find_spec("pypdf"):
+        return []
+    used = {item["source_domain"] for item in reserved}
+    eligible = []
+    for row in previous.values():
+        url = row.get("url", "")
+        host = row.get("source_domain")
+        if (row.get("fetch_status") != "fetch_error" or host not in sources or host in used
+                or row.get("fetch_error") not in {"HTTP 200", "empty_body", "incomplete_body", "unconfirmed_document"}
+                or row.get("review_status") != "pending_source_verification"
+                or row.get("publication_status") != "not_publishable" or row.get("monitor_only")
+                or row.get("challenge_pending") or row.get("robots_status") or row.get("stale") or row.get("cached")
+                or row.get("consecutive_failures", 1) >= 4 or cooling(row, now)
+                or not 0 <= age_hours(row, now) < float("inf") or not url.lower().endswith(".pdf")):
+            continue
+        name = urllib.parse.unquote(url.rsplit("/", 1)[-1])
+        if (re.match(r"^(?:verbale|regolamento|bando|avviso)[\W_]", name, re.I)
+                and len(set(re.findall(r"[a-z0-9]{4,}", name.lower()))) >= 3):
+            eligible.append((row["last_seen_at"], url))
+    if not eligible:
+        return []
+    refs = document_referrers(previous.values())
+    result = []
+    for _, url in sorted(eligible):
+        row = previous[url]
+        host = row["source_domain"]
+        if (host in used or not any(previous[parent]["source_domain"] == host for parent in refs.get(url, ()))):
+            continue
+        item = {key: row[key] for key in ("url", "source_domain", "source_names", "regions") if key in row}
+        result.append(dict(item, _recheck=True, _policy_retry=True, _document_retry=True))
+        used.add(host)
+        if len(result) == remaining:
+            break
+    return result
 
 
 def policy_rechecks(previous, active, now, reserved, budget):
@@ -1040,7 +1095,7 @@ def fetch_domain(rows):
             if root not in robots:
                 robots[root] = get_robots(url)
             robot, status = robots[root]
-            if x.get("_template_retry") and robot and status == "loaded":
+            if (x.get("_template_retry") or x.get("_document_retry")) and robot and status == "loaded":
                 rate = robot.request_rate(USER_AGENT)
                 delay = max(1.5, robot.crawl_delay(USER_AGENT) or 0,
                             rate.seconds / max(1, rate.requests) if rate else 0)
@@ -1109,6 +1164,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     registered = (x for x in active if x.get("source_domain") in sources)
     repairs.extend(policy_rechecks(previous, registered, now, repairs, budget))
     repairs.extend(template_rechecks(previous, candidates_by_url, sources, now, repairs, budget))
+    repairs.extend(document_rechecks(previous, sources, now, repairs, budget))
     repair_urls = {x["url"] for x in repairs}
     if recovery_only and not repairs:
         return {"pages_checked": 0, "skipped_reason": "no_due_rechecks"}
@@ -1168,10 +1224,12 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     with ThreadPoolExecutor(max_workers=8) as pool:
         fetched = {url: result for group in pool.map(fetch_domain, groups.values()) for url, result in group.items()}
     receipts = {}
+    document_checks = {}
     confirmed_policies = set()
     for url in repair_urls:
         robot, status, _ = fetched[url]
-        if status == "loaded" and robot and not previous[url].get("fetch_error") and robot.can_fetch(USER_AGENT, url):
+        if (status == "loaded" and robot and (not previous[url].get("fetch_error") or url.lower().endswith(".pdf"))
+                and robot.can_fetch(USER_AGENT, url)):
             confirmed_policies.add(url)
         response = fetched[url][2]
         if response and response[1] == 200 and response[0]:
@@ -1215,13 +1273,26 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
         elif (domain not in ARTICLE_BLOCKS and not candidate.get("monitor_only") and not trento_notice(final_url)
               and (prior := previous.get(candidate["url"])) and prior.get("fetch_status") == "ok"
               and not CHOIR_CALL_RE.search(prior.get("title") or "") and (prior.get("content_excerpt") or "").strip()
+              and not MIXED_VOICE_CALL.search(prior["content_excerpt"][:700])
+              and not RESULT_NOTICE.search(prior["content_excerpt"][:700])
               and prior.get("content_sha256") == sha256(body).hexdigest()
               and prior.get("extractor_version") == EXTRACTOR_VERSION and prior.get("final_url") == final_url
               and prior.get("extraction_status") in ("html", "pdf_text")):
             incoming.append({**prior, "last_seen_at": extracted_at, "fetch_status": "ok"})
         else:
             try:
-                extracted, extraction_status = page_text(body, content_type, final_url)
+                extracted = {}
+                if (not candidate.get("_document_retry")
+                        and previous.get(candidate["url"], {}).get("fetch_error") == "unconfirmed_document"):
+                    # An ordinary rotation cannot overturn a previously failed identity check.
+                    raise IncompleteRecovery("unconfirmed_document")
+                if candidate.get("_document_retry") and (
+                        final_url != candidate["url"] or final_url not in confirmed_policies
+                        or content_type.partition(";")[0].strip().lower() != "application/pdf"
+                        or not body.startswith(b"%PDF-") or not body.rstrip().endswith(b"%%EOF")):
+                    raise IncompleteRecovery("unconfirmed_document")
+                extracted, extraction_status = page_text(body, content_type, final_url,
+                                                        allow_ocr=not candidate.get("_document_retry"))
                 prior = previous.get(candidate["url"], {})
                 if extraction_status == "html" and challenge_page(extracted["title"], extracted["text"], final_url):
                     login = login_form(extracted["title"], extracted["text"], final_url)
@@ -1237,7 +1308,14 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                     raise IncompleteRecovery("missing_article")
                 if not extracted["text"].strip() and prior.get("fetch_error"):
                     raise IncompleteRecovery("empty_body")
-                if candidate.get("_recheck") or prior.get("fetch_error") in {"unconfirmed_content","missing_article"}:
+                if candidate.get("_document_retry"):
+                    excerpt = extracted["text"][:450].strip()
+                    check = (confirm_document(body, final_url, excerpt, MAX_PDF_PAGES)
+                             if extraction_status == "pdf_text" else None)
+                    if not check:
+                        raise IncompleteRecovery("unconfirmed_document")
+                    document_checks[final_url] = (sha256(body).hexdigest(), excerpt, check)
+                elif candidate.get("_recheck") or prior.get("fetch_error") in {"unconfirmed_content","missing_article"}:
                     if not readable_recovery(prior, extracted, final_url, extraction_status):
                         raise IncompleteRecovery
                 if candidate.get("_template_retry") and (
@@ -1245,6 +1323,10 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                         or extracted["text"][:700].strip() == prior.get("content_excerpt", "").strip()):
                     raise IncompleteRecovery("missing_article")
                 classification = classify_page(extracted["title"] or extracted["heading"], extracted["meta_description"], extracted["text"], final_url)
+                if candidate.get("_document_retry") and classification["classification"] == "excluded_faculty_admin":
+                    # Retain dates, not the names of committee members adjacent to them.
+                    for mention in classification["date_mentions"]:
+                        mention["evidence"] = mention["date"]
                 directory = candidate.get("monitor_only") or re.fullmatch(
                     r"(?:bandi|ammissioni|avvisi|audizioni|concorsi|master-?classes?|selezioni|lavora-con-noi|news)",
                     urllib.parse.urlsplit(final_url).path.rstrip("/").split("/")[-1], re.I)
@@ -1281,7 +1363,9 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                 "extraction_status": extraction_status, "monitor_only": bool(candidate.get("monitor_only")),
                 "title": extracted["title"] or extracted["heading"],
                 "meta_description": extracted["meta_description"],
-                "content_excerpt": extracted["text"][:2500],
+                "content_excerpt": (document_checks[final_url][1] if candidate.get("_document_retry")
+                                    else extracted["text"][:2500]),
+                **({"pdf_text_check": document_checks[final_url][2]} if candidate.get("_document_retry") else {}),
                 **({"article_scoped": True} if extracted.get("article_scoped") else {}),
                 "pdf_links": extracted.get("pdf_links", []),
                 "related_announcement_links": extracted.get("related_announcement_links", []),
@@ -1305,7 +1389,8 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     else:
         merged = merge_page_reviews(data.get("pages", []), incoming)
     flow = reconcile_failures(data["pages"], merged)
-    recovery = verify_recovery(previous, merged, incoming, repair_urls, receipts, confirmed_policies)
+    recovery = verify_recovery(previous, merged, incoming, repair_urls, receipts,
+                               confirmed_policies, document_checks)
     discovered_pdf_items = []
     discovered_related_items = []
     known_urls = {row.get("url") for row in endpoint_doc.get("items", [])}
