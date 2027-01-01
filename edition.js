@@ -17,7 +17,7 @@
   const translated = place=>Object.entries(cities).filter(([city])=>canon(place).includes(canon(city))).map(([,name])=>name).join(' ');
   // Keep directory matches separate from applications and their calendar.
   const places = {
-    ...cities, Rome:'罗马', Milan:'米兰', Bologna:'博洛尼亚', Venezia:'威尼斯', Napoli:'那不勒斯',
+    ...cities, Kassel:'卡塞尔', Grassau:'格拉绍', 'La Réole':'拉雷奥勒', 'Great Elm':'大埃尔姆', Rome:'罗马', Milan:'米兰', Bologna:'博洛尼亚', Venezia:'威尼斯', Napoli:'那不勒斯',
     Florence:'佛罗伦萨', Venice:'威尼斯', Turin:'都灵', Genoa:'热那亚', Naples:'那不勒斯',
     Paris:'巴黎', Lyon:'里昂', Berlin:'柏林', Wien:'维也纳', Vienna:'维也纳', Salzburg:'萨尔茨堡',
     München:'慕尼黑', Munich:'慕尼黑', Leipzig:'莱比锡', Köln:'科隆', London:'伦敦',
@@ -28,6 +28,14 @@
   function cityNames(city) {
     const name=names.get(canon(city))||city;
     return [name,...Object.keys(places).filter(key=>places[key]===name)].join(' ');
+  }
+  const countries = {
+    IT:'意大利 Italia Italy Italien Italie', DE:'德国 Deutschland Germany Allemagne Germania',
+    AT:'奥地利 Österreich Oesterreich Austria Autriche', FR:'法国 France Frankreich Francia',
+    GB:'英国 United Kingdom UK Great Britain England Royaume-Uni Großbritannien Regno Unito'
+  };
+  function coursePlace(x){
+    return [countries[x.country||'IT'],cityNames(x.city||'')].filter(Boolean).join(' ');
   }
   const synonyms = {
     soprano:'女高音', mezzosoprano:'女中音', contralto:'女低音', countertenor:'假声男高音',
@@ -249,17 +257,17 @@
   // A role query must match an applicant discipline, even if a different
   // programme mentions the instrument in its accompaniment or prerequisites.
   const subjectQueries = [
-    ['opera_coaching', /声乐艺术指导|钢琴艺术指导|艺术指导|艺指|排练钢琴|\b(?:maestr[oi] (?:collaborator[ei](?! pianistic)|preparator[ei]|sostitut[oi])|maestr[ae] (?:collaboratric[ei](?! pianistic)|preparatric[ei]|sostitut[ae])|repetiteurs?|(?:opera|vocal) coach(?:es)?)\b/],
-    ['collaborative_piano', /钢琴伴奏|钢伴|钢琴合作|合作钢琴|\b(?:pianist[aei] (?:accompagnator[ei]|accompagnatric[ei]|collaborator[ei]|collaboratric[ei]|di accompagnamento)|(?:maestr[oi] )?collaborator[ei] pianistic[oi]|(?:maestr[ae] )?collaboratric[ei] pianistic(?:a|he)|accompagnamento pianistico|collaborative pian(?:o|ists?)|accompanists?)\b/],
-    ['piano', /钢琴独奏|钢琴|\b(?:pianoforte|cors[oi] pianistic[oi]|piano solo|solo piano|pianist[aei] solist[aei]|piano|pianists?)\b/],
-    ['vocal', /声乐/]
+    ['opera_coaching', /声乐艺术指导|钢琴艺术指导|艺术指导|艺指|排练钢琴|\b(?:maestr[oi] (?:collaborator[ei](?! pianistic)|preparator[ei]|sostitut[oi])|maestr[ae] (?:collaboratric[ei](?! pianistic)|preparatric[ei]|sostitut[ae])|repetiteurs?|(?:opera|vocal) coach(?:es|ing)?|korrepetition|korrepetitor(?:in|en|innen)?|solorepetitor(?:in|en|innen)?|chefs? de chant|rehearsal pianists?)\b/],
+    ['collaborative_piano', /钢琴伴奏|钢伴|钢琴合作|合作钢琴|\b(?:pianist[aei] (?:accompagnator[ei]|accompagnatric[ei]|collaborator[ei]|collaboratric[ei]|di accompagnamento)|(?:maestr[oi] )?collaborator[ei] pianistic[oi]|(?:maestr[ae] )?collaboratric[ei] pianistic(?:a|he)|accompagnamento pianistico|collaborative pian(?:o|ists?)|accompanists?|pianistes? accompagnat(?:eurs?|rices?)|accompagnement (?:au piano|pianistique)|liedbegleitung|liedbegleiter(?:in|innen)?|liedduos?|klavierbegleiter(?:in|innen)?|piano accompaniment|accompanying pianists?)\b/],
+    ['piano', /钢琴独奏|钢琴|\b(?:pianoforte|cors[oi] pianistic[oi]|piano solo|solo piano|pianist[aei] solist[aei]|piano|pianists?|klavier(?:solo)?|klaviermeisterkurse?)\b/],
+    ['vocal', /声乐|\b(?:gesang|gesangsmeisterkurs|operngesang|sanger(?:in|innen)?|chant(?: lyrique| baroque)?|chanteu(?:rs?|ses?)|canto(?: lirico)?|singers?|singing|voice|vocal)\b/]
   ];
   function subjectQuery(value) {
-    const text=canon(value);
+    const text=canon(value).replace(/\b(?:meisterkurse?|meisterklassen?|master ?classes|master ?class|stage de|cours de maitre)(?: (?:fur|de|di|for|pour))?\b/g,' 大师班 ');
     for(const [id,pattern] of subjectQueries){
       if(pattern.test(text))return {id,text:text.replace(pattern,' ').replace(/\s+/g,' ').trim()};
     }
-    return {id:'',text};
+    return {id:'',text:text.trim()};
   }
   function selectSubject(id){
     if(id===selectedSubject)return;
@@ -324,7 +332,7 @@
   }
   const filterApi={subjectQuery,subjectIds,subjectLabel,fits,selectSubject,localDay,directions,directionText,application,statusLabel};
   // The static publisher uses the same source, date and evidence checks as the browser.
-  if (typeof document === 'undefined') return {...filterApi,trusted, day, safeLink, auditionText, parseBackup, backupText, studyLink, readStudy};
+  if (typeof document === 'undefined') return {...filterApi,trusted, day, courseDay, safeLink, auditionText, parseBackup, backupText, studyLink, readStudy};
   function showBoardUpdate(stamps) {
     const time=$('#boardUpdated');
     if(!time)return;
@@ -349,9 +357,9 @@
     time.textContent=(reviewOnly?'最近检查 ':'更新于 ')+dateText+' · 意大利时间';
     time.hidden=false;
   }
-  function upcoming(raw) {
+  function upcoming(raw,item={}) {
     if(!raw) return false;
-    if(/^\d{4}-\d{2}-\d{2}$/.test(raw)) return validDate(raw) && raw >= day();
+    if(/^\d{4}-\d{2}-\d{2}$/.test(raw)) return validDate(raw) && raw >= localDay(item);
     return exact(raw) && Date.parse(raw) >= Date.now();
   }
   function label(raw) {
@@ -371,9 +379,13 @@
     const [ey,em,ed]=last.split('-').map(Number);
     return text+'—'+(ey!==y?ey+'年':'')+(ey!==y||em!==m?em+'月':'')+ed+'日';
   }
+  function courseDay(x,raw){
+    if(!raw || !raw.includes('T') || !x.timezone || !Number.isFinite(Date.parse(raw)))return day(raw||'');
+    return localDay(x,new Date(raw));
+  }
   function courseDates(x) {
     if(x.date_label_zh?.startsWith('两期选一'))return x.date_label_zh;
-    const dates=dateRange(x.start_at,x.end_at);
+    const dates=dateRange(courseDay(x,x.start_at),courseDay(x,x.end_at));
     if(dates)return dates;
     return String(x.date_label_zh||'').split(/[；;（(]/)[0].trim();
   }
@@ -395,7 +407,7 @@
   function add(record) {
     const group=record.kind==='歌剧院培训'?'培训':categories[record.type]||record.kind;
     const session=sessionOf(record);
-    const search=canon([subjectLabel(record),...(record.tracks||[]).filter(t=>fits(t)).map(t=>[t.role,t.materials_zh].join(' ')),record.title,record.originalTitle,record.teacher,record.place,translated(record.place),cityNames(record.place),record.summary,record.source,record.voices?.join(" "),record.kind,group,session,record.repertoire,['opera_role','choir'].includes(record.type)?'试镜 audition audizione casting':''].join(' '));
+    const search=canon([subjectLabel(record),...(record.tracks||[]).filter(t=>fits(t)).map(t=>[t.role,t.materials_zh].join(' ')),record.title,record.originalTitle,record.teacher,record.place,record.placeAliases,translated(record.place),cityNames(record.place),record.summary,record.source,record.voices?.join(" "),record.kind,group,session,record.repertoire,['opera_role','choir'].includes(record.type)?'试镜 audition audizione casting':''].join(' '));
     catalog.set(record.id,{...record,group,session,search,url:safeLink(record.url)});
     return record.id;
   }
@@ -407,7 +419,7 @@
   }
   function course(x, state) {
     return add({disciplines:subjectIds(x),tracks:x.tracks,id:'course:'+x.id, title:auditionText(x.title_zh||x.title), kind:'大师班',type:'master',originalTitle:x.title,teacher:x.teacher,verificationCheckedAt:x.last_verified_at||x.checked_at,feeLabel:x.fee_label_zh,summary:x.description_zh,source:x.source_name,url:x.source_url,
-      courseDates:courseDates(x),repertoire:x.focus_zh?.includes('《')?x.focus_zh:'',
+      courseDates:courseDates(x),timezone:x.timezone,placeAliases:coursePlace(x),repertoire:x.focus_zh?.includes('《')?x.focus_zh:'',
       path:'masterclasses.html?id='+encodeURIComponent(x.id)+'#masterList', place:x.location,
       deadline:x.application_deadline_at||x.application_deadline_date||'',state});
   }
@@ -699,5 +711,5 @@
   window.addEventListener('pageshow',()=>{if(!memory)saved=read();sync();renderPlans();});
   sync();
   mountSubjects();
-  return {...filterApi,setDirectory,termsFor,cityNames,canon,trusted,validDate,auditionText,add,course,courseDates,saveButton,day,upcoming,label,showBoardUpdate,diary,renderPlans,safeLink,get,catalog,importBookmarks,translated,studyLink,readStudy};
+  return {...filterApi,setDirectory,termsFor,cityNames,canon,trusted,validDate,auditionText,add,course,courseDates,courseDay,coursePlace,saveButton,day,upcoming,label,showBoardUpdate,diary,renderPlans,safeLink,get,catalog,importBookmarks,translated,studyLink,readStudy};
 })();

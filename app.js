@@ -1247,7 +1247,7 @@ async function loadMasterclassCount(){
     });
     for(const [id] of Opera.catalog)if(id.startsWith('course:'))Opera.catalog.delete(id);
     for(const item of items){
-      const onTime=item.application_deadline_at?Opera.upcoming(item.application_deadline_at):item.application_deadline_date>=romeTodayDate();
+      const onTime=item.application_deadline_at?Opera.upcoming(item.application_deadline_at):item.application_deadline_date>=Opera.localDay(item);
       const state=item.registration_status==='closed'?'closed':item.registration_status==='preview'||Date.parse(item.application_open_at)>Date.now()||(!item.application_deadline_at&&!item.application_deadline_date)?'preview':onTime?'open':'closed';
       Opera.course(item,state);
     }
