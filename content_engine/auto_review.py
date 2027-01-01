@@ -209,7 +209,7 @@ def main() -> int:
     allowed_hosts = official_hosts()
     lookup = catalogue_by_id()
     watch = json.loads((ROOT / "data/italy_catalog_watch.json").read_text(encoding="utf-8"))
-    held = {record["id"] for record in watch["records"] if record.get("hold")}
+    held = {record["id"] for record in watch["records"] if record.get("hold") or record.get("needs_confirmation")}
     approved_captions = {
         normalize(str(item.get("caption") or ""))[:120]
         for item in drafts

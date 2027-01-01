@@ -35,7 +35,7 @@
       </form>
     </details>
     <details class="ol-input"><summary>可选的使用统计</summary>
-      <p>同意后，本机记录首次使用日期和当天已计项目，向 Cloudflare 发送页面类别、专业筛选、报名点击、看谱、简报提交和回访事件。每类每天最多一次，不含身份标识或搜索词。事件保留 45 天，可随时取消并清除本机记录。</p>
+      <p>同意后，本机记录首次使用日期和当天已计项目，向 Cloudflare 发送页面类别、专业筛选、搜索有无结果、加入清单、报名点击、看谱、简报提交和回访事件。每类每天最多一次，不含身份标识、清单内容或搜索词。事件保留 45 天，可随时取消并清除本机记录。</p>
       <label><input type="checkbox" id="ol-measure"> 允许使用统计</label><p role="status"></p>
     </details>
     <figure><img alt="OperaLab 客服微信二维码" width="888" height="1131">
@@ -68,11 +68,11 @@
   const opt=dialog.querySelector('#ol-measure'), storage='operalab.voluntary.v1';
   const notice=opt.parentElement.nextElementSibling;
   const blocked=navigator.globalPrivacyControl||navigator.doNotTrack==='1';
-  function measure(event){
+  function measure(event,extended=false){
     if(blocked)return;
     try{
       const state=JSON.parse(localStorage.getItem(storage));
-      if(!state||!Number.isInteger(state.first))return;
+      if(!state||!Number.isInteger(state.first)||(extended&&!state.actions))return;
       const today=Math.floor(Date.now()/86400000);
       if(state.day!==today){state.day=today;state.flags=[];}
       const age=today-state.first;
@@ -106,7 +106,7 @@
   opt.addEventListener('change',()=>{
     try{
       if(!opt.checked){localStorage.removeItem(storage);return;}
-      localStorage.setItem(storage,JSON.stringify({first:Math.floor(Date.now()/86400000)}));
+      localStorage.setItem(storage,JSON.stringify({first:Math.floor(Date.now()/86400000),actions:true}));
       pageView();
     }catch{disable();}
   });
@@ -124,6 +124,10 @@
   },true);
   document.addEventListener('submit',e=>{if(e.target.id==='newsletterForm')measure('subscribe');},true);
   document.addEventListener('operalab-pending',()=>measure('pending'));
+  // Only new consent after these categories were disclosed covers these events.
+  for(const key of ['search-hit','search-empty','saved']){
+    document.addEventListener('operalab-'+key,()=>measure(key,true));
+  }
 
   const img = dialog.querySelector('img'), save = dialog.querySelector('a');
   const hint = dialog.querySelector('.ol-hint'), close = dialog.querySelector('.ol-x');
@@ -154,9 +158,22 @@
     dialog.classList.add('ol-leaving');
     timer = setTimeout(finish, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 140);
   }
-  button.addEventListener('click', () => {
+  document.addEventListener('click', e => {
+    const trigger=e.target.closest?.('#ol-contact,[data-feedback]');
+    if(!trigger)return;
     if (restore) return;
     if (!dialog.isConnected) document.body.append(dialog);
+    if(trigger.dataset.feedback){
+      form.closest('details').open=true;
+      if(!form.elements.problem.value.trim()){
+        form.reset();
+        form.elements.kind.value=trigger.dataset.feedback;
+        form.elements.subject.value=document.querySelector('[data-subject][aria-pressed=true]')?.dataset.subject||'all';
+        form.elements.problem.placeholder=trigger.dataset.feedback==='专业需求'?
+          '希望收到哪个专业、哪类机会的提醒？这是需求反馈，不会订阅邮件。':'请填写遗漏的院校或项目名称。不会附带搜索词。';
+        form.querySelector('[role=status]').textContent='';
+      }
+    }
     const {scrollX:x,scrollY:y}=window;
     const body=document.body, html=document.documentElement;
     const previous=body.getAttribute('style'), overflow=html.style.overflow;
@@ -167,7 +184,7 @@
       if (previous===null) body.removeAttribute('style');
       else body.setAttribute('style', previous);
       html.style.overflow=overflow;
-      button.focus({preventScroll:true});
+      (trigger.isConnected?trigger:button).focus({preventScroll:true});
       window.scrollTo({left:x,top:y,behavior:'instant'});
     };
     Object.assign(body.style,{position:'fixed',top:-y+'px',left:-x+'px',width:body.clientWidth+'px'});

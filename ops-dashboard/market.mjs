@@ -3,7 +3,7 @@ const day = 86400000;
 const date = (offset=0) => new Date(Date.now()+offset*day).toISOString().slice(0,10);
 const subjects = ['all','vocal','opera_coaching','collaborative_piano','piano'];
 const kinds = ['专业需求','信息遗漏','信息错误','功能建议','使用体验','成功案例'];
-const events = new Set(['distinct','new','return','d7','d30','apply','score','subscribe','pending',
+const events = new Set(['distinct','new','return','d7','d30','apply','score','subscribe','pending','search-hit','search-empty','saved',
   ...subjects.map(s=>'filter_'+s), ...['home','calls','schools','courses','training','music','voice','other'].map(s=>'page_'+s)]);
 const attempts = new Map();
 const ttl = days=>({expirationTtl:days*86400});
@@ -199,6 +199,7 @@ function report(s,week){
     '1. 增长 · 独立用户及社群净增 '+unknown+'。上个完整自然周自愿浏览器估计 '+show(m?.distinct)+'。访问 '+show(u.visits)+'，前七日 '+show(u.previous),
     '2. 反馈 · 仍保留的需求 '+tally(s.feedback)+'。上周 '+tally(s.priorFeedback),
     '3. 使用 · 浏览量 '+show(u.views)+'，Buttondown 近七天新增 '+show(u.newSubscriptions)+'。自愿统计按浏览器每天每类一次，pending 仅为待确认。'+(m&&Object.keys(m.counts).length?tally(m.counts):unknown)+'。第 7 天留存 '+rate(m?.d7)+'，第 30 天 '+rate(m?.d30),
+    '   搜索有结果 '+show(m?.counts?.['search-hit'])+'，无结果 '+show(m?.counts?.['search-empty'])+'，加入清单 '+show(m?.counts?.saved)+'。同一浏览器可同时命中多类，不能推算逐次搜索比例或报名人数。',
     '4. 公开且可申请的招募及课程 '+s.ids.length+' 项。分专业有交叉，'+tally(s.disciplines)+'。比七天前新增 '+(s.added?s.added.length+' 项 '+s.added.join('、'):unknown),
     '5. 固定样本 '+q.panel+' 条，意大利已核实目标命中 '+rate(q.coverage)+'，七天前 '+rate(s.priorQuality?.coverage)+'。日期 '+rate(q.dates)+'，专业 '+rate(q.labels)+'，未误报开放的反例 '+rate(q.negatives)+'，额外重复记录 '+show(q.duplicates)+'。'+q.note,
     '6. 竞争观察 · '+[...watch.values()].filter(Boolean).map(o=>[o.name,o.status,o.decision,o.url].join(' · ')).join('\n'),

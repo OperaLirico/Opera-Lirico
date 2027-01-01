@@ -124,10 +124,9 @@ def institutions():
 
 
 def active():
-    held = {r["id"] for r in feed("italy_catalog_watch")["records"] if r.get("hold")}
     data = {}
     for _, item in generate.records():
-        if item["id"] in held or not item.get("evidence") or not item.get("last_verified_at"):
+        if not item.get("evidence") or not item.get("last_verified_at"):
             continue
         if not host(item["source_url"]) or not item.get("title_zh"):
             continue
@@ -175,7 +174,14 @@ def drafts(items, today):
         f"{r['city']} · {institutions_by_number[r['number']]} · {r['notes'][0]}\n{r['source_url']}" for r in school["items"]
         if r.get("status") == "open" and r.get("notes") and r.get("application_deadline_date","") >= today.isoformat()
     ] + [f"{institutions_by_number[p['number']]} 已开设 · {p['title']}，本页不代表正在报名。\n{p['source_url']}" for p in school["programs"]
-         if "collaborative_piano" in p["disciplines"]])
+         if p.get("number") in institutions_by_number and "collaborative_piano" in p["disciplines"]])
+    europe = {r["id"]:r["institution"] for r in feed("europe_institutions")["items"]}
+    blocked = {r["id"] for r in feed("italy_catalog_watch")["records"] if r.get("hold") or r.get("needs_confirmation")}
+    out["欧洲入学考试报名预告"] = copy_for("欧洲入学考试报名预告", [
+        f"{europe[p['institution_id']]} · {p['title']} · {p['intake']}\n"
+        f"入学考试报名 {p['application_open_date']} 至 {p['application_deadline_date']}（当地日期）\n{p['source_url']}"
+        for p in school["programs"] if p.get("institution_id") in europe
+        and p.get("id") not in blocked and p.get("application_open_date","") > today.isoformat() and p.get("application_deadline_date")])
     music = [r for r in feed("vocal_scores")["items"] if r["editionId"].startswith("mutopia-") and
              r.get("score",{}).get("rights_checked_at") and r["score"].get("access_mode") == "external_link"]
     out["乐谱与曲目"] = copy_for("乐谱与曲目", [

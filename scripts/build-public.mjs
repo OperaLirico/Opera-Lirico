@@ -2,7 +2,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, cpSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
-import { base, sourceBase, records, sections } from './public-catalog.mjs';
+import { base, sourceBase, records, sections, listingFeed } from './public-catalog.mjs';
 
 import { isGoogleProof } from './site-verification.mjs';
 
@@ -36,7 +36,8 @@ for (const path of ['assets','study/lagrima','research/evidence.json','data/pdfs
    'manifest.webmanifest','og-image.png','og-image.svg','og-image-wine.svg','icon.svg',
    'app.js','score-study.js','data/study/index.json','edition.js','site-config.js','deadline-calendar.js','social-submit.js','subscribe.js','analytics.js','service-worker.js',
    ...readdirSync('.').filter(p=>/^[a-z0-9-]+\.css$/.test(p))]) copy(path);
-for(const feed of ['conservatori','conservatori_manual','conservatori_zh','europe_institutions','masterclasses','opportunities','repertoire','repertoire_archive','vocal_scores','voice-structures']) copy('data/'+feed+'.json');
+for(const feed of ['conservatori','conservatori_zh','europe_institutions','repertoire','repertoire_archive','vocal_scores','voice-structures']) copy('data/'+feed+'.json');
+for(const feed of ['opportunities','masterclasses','conservatori_manual']) put('data/'+feed+'.json',JSON.stringify(listingFeed(feed)));
 // Publish only the validated index and its referenced page images. The review file stays outside _site.
 for (const edition of JSON.parse(read('data/study/index.json')).editions) {
   for (const {image,sha256} of edition.pages) {

@@ -101,7 +101,7 @@ def catalog(directory, watch, now, pages=None, sources=None):
             rows.append(dict(org=org, title=words(item.get("title")) - org, date=cutoff[:10],
                              session=session, name=item.get("title_zh") or item.get("title"),
                              fee=item.get("fee_eur"), url=proof or item["source_url"],
-                             hold=bool(row.get("hold") or item.get("deadline_conflict")),
+                             hold=bool(row.get("hold") or row.get("needs_confirmation") or item.get("deadline_conflict")),
                              confirmed=bool(row and proof and not row.get("issues"))))
     # Direct new leads to a relevant official notice before it enters the catalog.
     # An unlisted page is never "matched" and the publisher still evaluates it independently.

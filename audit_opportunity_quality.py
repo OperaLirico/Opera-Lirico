@@ -152,7 +152,7 @@ def apply_catalog_holds(items, directory):
     if not path.exists():
         return items
     records = json.loads(path.read_text(encoding="utf-8"))["records"]
-    held = {r["id"] for r in records if r.get("hold")}
+    held = {r["id"] for r in records if r.get("hold") or r.get("needs_confirmation")}
     return [dict(row, hold=True) if row.get("id") in held else row for row in items]
 
 

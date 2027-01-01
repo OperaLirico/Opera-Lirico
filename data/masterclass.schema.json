@@ -17,6 +17,8 @@
     "description_zh"
   ],
   "properties": {
+    "confirmation_required": {"type":"boolean"},
+    "source_warning_zh": {"type":"string"},
     "id": {
       "type": "string",
       "minLength": 1
