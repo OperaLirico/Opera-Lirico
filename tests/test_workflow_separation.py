@@ -40,6 +40,9 @@ class WorkflowSeparationTests(unittest.TestCase):
 
     def test_auto_publisher_waits_until_its_pages_artifact_is_visible(self):
         workflow = (ROOT / ".github/workflows/auto-publish-official-events.yml").read_text(encoding="utf-8")
+        self.assertLess(workflow.index("git rebase origin/main"), workflow.index("node scripts/build-public.mjs"))
+        self.assertLess(workflow.index("node scripts/build-public.mjs"), workflow.index("node scripts/check-public.mjs"))
+        self.assertLess(workflow.index("node scripts/check-public.mjs"), workflow.index("git push origin HEAD:main"))
         self.assertIn("Upload website", workflow)
         self.assertIn("Wait for Pages artifact metadata", workflow)
         self.assertIn('select(.name == "github-pages" and .expired == false)', workflow)

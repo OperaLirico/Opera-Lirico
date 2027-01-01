@@ -61,6 +61,10 @@ jobs:
           for attempt in 1 2 3; do
             git fetch origin main
             git rebase origin/main
+            # Validate the exact candidate tree before any public catalog write.
+            # The normal Pages build below also adds verification and IndexNow files.
+            PUBLIC_DIR="$RUNNER_TEMP/catalog-check-$attempt" node scripts/build-public.mjs --production
+            PUBLIC_DIR="$RUNNER_TEMP/catalog-check-$attempt" node scripts/check-public.mjs
             if git push origin HEAD:main; then
               echo "changed=true" >> "$GITHUB_OUTPUT"
               exit 0

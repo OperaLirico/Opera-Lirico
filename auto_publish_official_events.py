@@ -323,6 +323,18 @@ def opportunity_notice_keys(item, fields=("source_url", "official_pdf_url", "ann
     return keys
 
 
+def competition_form_key(key):
+    """Unify localized routes for the same specific form, retaining its section and query."""
+    parts = urlsplit(key)
+    path = parts.path.rstrip("/")
+    if path.startswith("/en/"):
+        # Italian organizers also mark the English slug with -ing (inglese).
+        path = re.sub(r"-(?:ing|eng|en)$", "", path[3:])
+    elif path.startswith("/it/"):
+        path = path[3:]
+    return urlunsplit(parts._replace(path=path))
+
+
 def exclude_curated_opportunities(candidates, published_items):
     """Do not publish a second listing or overwrite curated deadlines from extraction."""
     curated = set()
@@ -339,11 +351,11 @@ def exclude_curated_opportunities(candidates, published_items):
         kind = item.get("opportunity_type")
         curated.update((kind, key) for key in opportunity_notice_keys(item))
         deadline = item.get("application_deadline_date") or (item.get("application_deadline_at") or "")[:10]
-        if kind == "vocal_competition" and deadline:
+        if kind in {"vocal_competition", "music_competition"} and deadline:
             for key in opportunity_notice_keys(item, ("application_url",)):
                 if re.search(r"(?:domanda-di-ammissione|entry-form|application-form|modulo-di-iscrizione)",
                              urlsplit(key).path, re.I):
-                    competition_forms.add((key, deadline))
+                    competition_forms.add((kind, competition_form_key(key), deadline))
 
     def is_duplicate(item):
         if (canonical_url(item["source_url"]),item.get("application_deadline_date")) in directions:
@@ -353,8 +365,8 @@ def exclude_curated_opportunities(candidates, published_items):
         keys = opportunity_notice_keys(item, ("source_url",))
         # A specific entry form is not a second competition. Generic sign-up
         # pages, shared forms for different sections and later editions stay independent.
-        if (item.get("opportunity_type") == "vocal_competition"
-                and any((key, item.get("application_deadline_date")) in competition_forms for key in keys)):
+        if any((item.get("opportunity_type"), competition_form_key(key),
+                item.get("application_deadline_date")) in competition_forms for key in keys):
             return True
         primary = clean(item.get("source_url"))
         if keys and urlsplit(primary).path.lower().endswith(".pdf"):
