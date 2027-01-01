@@ -9,6 +9,7 @@ import json
 from pathlib import Path
 import re
 from disciplines import last_deadline, notice_dates
+from notice_dates import CANCELLED_RE as CANCEL
 from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
@@ -19,9 +20,11 @@ ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
 OUTPUT = DATA / "italy_catalog_watch.json"
 ROME = ZoneInfo("Europe/Rome")
-CANCEL = re.compile(r"\b(?:audizione annullata|audizioni annullate|concorso annullato|bando revocato|masterclass annullata|evento annullato|(?:event|competition|audition|masterclass) (?:has been |is )?cancell?ed)\b", re.I)
-EXTEND = re.compile(r"prorog[ah]|scadenza (?:posticipata|modificata)|deadline (?:has been |is )?extended|new application deadline|riapertura (?:delle )?(?:iscrizioni|ammissioni)", re.I)
-FEE = re.compile(r"(?:quota (?:di |d[’'])?(?:iscrizione|partecipazione)|tassa (?:di |d[’'])?iscrizione|registration fee|application fee|entry fee|iscrizione)\b.{0,55}?(?:€|eur(?:o)?\.?)\s*(\d{1,4}(?:[.,]\d{2})?)(?!\d)", re.I)
+EXTEND = re.compile(
+    r"(?:anmeldeschluss|anmeldefrist|bewerbungsfrist) (?:wurde |ist )?(?:verlängert|verschoben)|"
+    r"(?:date limite d['’]inscription|inscriptions?|délai de candidature) (?:est |sont )?(?:prolongé|reporté)|"
+    r"prorog[ah]|scadenza (?:posticipata|modificata)|deadline (?:has been |is )?extended|new application deadline|riapertura (?:delle )?(?:iscrizioni|ammissioni)", re.I)
+FEE = re.compile(r"(?:quota (?:di |d[’'])?(?:iscrizione|partecipazione)|tassa (?:di |d[’'])?iscrizione|anmeld(?:e|ungs?)gebühr|teilnahmegebühr|droits? d[’']inscription|frais d[’']inscription|registration fee|application fee|entry fee|iscrizione)\b.{0,55}?(?:€|eur(?:o)?\.?)\s*(\d{1,4}(?:[.,]\d{2})?)(?!\d)", re.I)
 ERROR = "未读到有效原文"
 SCAN = "扫描件需核对"
 MISMATCH = "截止日期与原文不一致"
@@ -45,7 +48,7 @@ def target_urls(record):
     return list(dict.fromkeys(u for u in urls if u and u.startswith("https://") and host(u)))
 
 
-SIGNAL_VERSION = 5
+SIGNAL_VERSION = 6
 # Programmes with separately dated tracks can put registration after long faculty bios.
 # No extra download, no larger stored excerpts or expansion of discovery candidates.
 TRACK_TEXT_LIMIT = 120_000
@@ -76,11 +79,14 @@ def signals(text):
     fees = sorted({float(f.replace(",", ".")) for f in fee_tokens})
     # "Salvo proroghe" after the employment period is not a change to the call.
     notices = re.sub(r"\bsalvo\s+(?:eventuali\s+)?proroghe\b", "", text, flags=re.I)
-    return {"deadlines": dates[-10:], "fees": fees[:10], "cancelled": bool(CANCEL.search(text)),
+    # A conditional refund clause is not a cancellation announcement.
+    notices = re.sub(r"\bif (?:such an?|the|an?) (?:event|competition|audition|masterclass) is cancell?ed\b",
+                     "", notices, flags=re.I)
+    return {"deadlines": dates[-10:], "fees": fees[:10], "cancelled": bool(CANCEL.search(notices)),
             "extension": bool(EXTEND.search(notices))}
 
 
-def inspect_response(url, fetched, previous, now, *, dated_tracks=False, windows=()):
+def inspect_response(url, fetched, previous, now, *, dated_tracks=False, windows=(), reviewed_scan=False):
     robot, status, response = fetched
     stamp = now.isoformat(timespec="seconds")
     result = {**previous, "last_seen_at": stamp, "url": url}
@@ -92,6 +98,11 @@ def inspect_response(url, fetched, previous, now, *, dated_tracks=False, windows
     if host(final_url) != host(url) or (urlsplit(url).path.strip("/") and not urlsplit(final_url).path.strip("/")):
         return dict(result, error="redirect")
     digest = hashlib.sha256(body).hexdigest()
+    # Reviewed scans already have page-specific evidence. Compare the actual
+    # bytes in evaluate instead of depending on fallible OCR on every refresh.
+    if reviewed_scan and body.startswith(b"%PDF-"):
+        return dict(url=url, last_seen_at=stamp, last_success=stamp, digest=digest,
+                    scan=True, signals={}, signal_version=SIGNAL_VERSION)
     if (digest == previous.get("digest") and previous.get("signals") and not previous.get("scan")
             and previous.get("signal_version") == SIGNAL_VERSION
             and previous.get("dated_tracks", False) == dated_tracks
@@ -125,17 +136,21 @@ def inspect_response(url, fetched, previous, now, *, dated_tracks=False, windows
 
 def verified_deadline(record, check):
     # A shared PDF may have different closing dates for each voice. A review is
-    # specific to the bytes, source, voice and exact deadline, never the URL alone.
+    # specific to the file, advertised role and published date or exact deadline.
     if check.get("error") or not check.get("digest"):
         return None
     for item in reversed(record.get("evidence", [])):
         if (item.get("url") == check.get("url") == record.get("official_pdf_url")
-                and item.get("content_sha256") and item.get("verified_deadline_at")):
+                and item.get("content_sha256") and item.get("page")
+                and (item.get("verified_deadline_at") or item.get("verified_deadline_date"))):
             if (item["content_sha256"] != check["digest"]
-                    or item["verified_deadline_at"] != record.get("application_deadline_at")
+                    or item.get("verified_deadline_at") != record.get("application_deadline_at")
+                    or (item.get("verified_deadline_date") and (
+                        item["verified_deadline_date"] != record.get("application_deadline_date")
+                        or not item.get("disciplines") or item["disciplines"] != record.get("disciplines")))
                     or item.get("voice_types") != record.get("voice_types")):
                 return False
-            return {"date":item["verified_deadline_at"][:10], "page":item["page"], "digest":check["digest"]}
+            return {"date":(item.get("verified_deadline_at") or item["verified_deadline_date"])[:10], "page":item["page"], "digest":check["digest"]}
     return None
 
 
@@ -236,6 +251,7 @@ def run(data=DATA, now=None, limit=48):
     extractor.OCR_END = time.monotonic() + 100
     records = []
     track_urls = set()
+    scan_reviews = {}
     windows = {}
     due = {}
     for record in monitored_records(data):
@@ -248,6 +264,11 @@ def run(data=DATA, now=None, limit=48):
                for t in record.get("tracks", [])):
             track_urls.update(urls)
         for url in urls:
+            # Shared PDFs must not bypass parsing for another unreviewed listing.
+            pinned = any(e.get("url") == url == record.get("official_pdf_url") and e.get("page")
+                         and e.get("content_sha256") and e.get("verified_deadline_date")
+                         for e in record.get("evidence", []))
+            scan_reviews[url] = scan_reviews.get(url, True) and pinned
             prior = prev.get(url,{})
             if record.get("window_evidence"):
                 windows.setdefault(url, set()).add(record["window_evidence"])
@@ -277,7 +298,8 @@ def run(data=DATA, now=None, limit=48):
         for fetched in pool.map(fetch_domain, groups.values()):
             for url, response in fetched.items():
                 checks[url] = inspect_response(url, response, checks.get(url,{}), now,
-                                               dated_tracks=url in track_urls, windows=windows.get(url, ()))
+                                               dated_tracks=url in track_urls, windows=windows.get(url, ()),
+                                               reviewed_scan=scan_reviews[url])
     summary = []
     for record, days, urls in records:
         evidence = [checks[u] for u in urls if u in checks]

@@ -318,3 +318,36 @@ test('course pages and the calendar share venue dates around midnight', async ()
   const example=JSON.parse(fs.readFileSync('data/masterclasses.json')).items.find(x=>x.publication_status==='published');
   assert.match(event({...example,...london},true).summary,/2027-07-19 至 2027-07-22/);
 });
+
+test('European calls match application disciplines across languages',()=>{
+  const {api}=edition();
+  for(const [text,subject,rest] of [
+    ['Nancy pianiste - chef·fe de chant','opera_coaching','nancy'],
+    ['Österreich Gesangswettbewerb','vocal','osterreich 比赛'],
+    ['Deutschland Klavierwettbewerb','piano','deutschland 比赛'],
+    ['Paris concours de chant-piano','collaborative_piano','paris 比赛'],
+    ['Concours international de piano','piano','比赛']
+  ]){
+    const q=api.subjectQuery(text);
+    assert.equal(q.id,subject,text);
+    assert.equal(q.text,rest,text);
+  }
+  assert.match(api.coursePlace({country:'AT',city:'Wien'}),/Vienna/);
+});
+
+test('UK deadlines keep one instant across local days, plans and public pages',async()=>{
+  const {Opera}=require('../edition.js');
+  const {event}=await import('../scripts/public-catalog.mjs');
+  const raw='2027-01-25T00:59:00+01:00';
+  const record={timezone:'Europe/London'};
+  assert.equal(Opera.localCutoff(record,raw),'英国时间 1月24日 23:59');
+  assert.match(Opera.deadlineLabel(record,raw),/25 日 00:59（意大利时间） · 英国时间 1月24日 23:59/);
+  assert.equal(Opera.localCutoff(record,'2027-07-14T01:00:00+02:00'),'英国时间 7月14日 00:00');
+  assert.equal(Opera.localCutoff(record,'2027-01-25'),'');
+  assert.equal(Opera.localCutoff({timezone:'Europe/Paris'},raw),'');
+  const sample=require('../data/opportunities.json').items.find(i=>i.id==='kathleen-ferrier-awards-2027');
+  assert.equal(Date.parse(sample.application_deadline_at),Date.parse('2027-01-24T23:59:00Z'));
+  const detail=event({...sample,publication_status:'published'});
+  assert.match(detail.facts.find(([k])=>k==='报名截止')[1],/英国时间 1月24日 23:59/);
+  assert.equal(detail.facts.filter(([k])=>k==='申请方向').length,2);
+});

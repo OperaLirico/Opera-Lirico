@@ -16,7 +16,7 @@ for names in (
     "gen feb mar apr mag giu lug ago set ott nov dic",
 ):
     MONTHS.update({m: i for i, m in enumerate(names.split(), 1)})
-MONTHS.update(maerz=3, marz=3, fevrier=2, fevr=2, aout=8, decembre=12)
+MONTHS.update(jänner=1, jaenner=1, maerz=3, marz=3, fevrier=2, fevr=2, aout=8, decembre=12)
 MONTH = "(?:" + "|".join(sorted(MONTHS, key=len, reverse=True)) + ")"
 _DAY = r"\d{1,2}(?:er|st|nd|rd|th|\.)?"
 _YEAR = r"20\d{2}"
@@ -69,6 +69,12 @@ def extract_event_dates(text):
     return sorted({day.isoformat() for day in parsed_dates(full_date_parts(text))})
 
 
+# A second fully specified date can close a German registration window.
+# Keep the introductory clause local, so course dates after it do not qualify.
+REGISTRATION_WINDOW_RE = re.compile(
+    rf"\b(?:anmeldung|bewerbung)(?: ist)?(?: (?:geöffnet|möglich))? (?:vom|von|ab) "
+    rf"{DATE_MENTION_RE.pattern}\s+bis(?: zum)?\s*$", re.I)
+
 APPLICATION_RE = re.compile(
     r"\b(?:anmelde(?:schluss|schluß|frist)|bewerbungs(?:schluss|schluß|frist)|einsendeschluss|"
     r"(?:anmeld\w*|bewerb\w*|einreich\w*)[^.;!?]{0,50}?\bbis(?: zum)?|"
@@ -86,7 +92,7 @@ OPENING_RE = re.compile(
     r"inscriptions? à partir du|applications? open)\b", re.I)
 
 CANCELLED_RE = re.compile(
-    r"\b(?:evento annullato|audizione annullata|concorso annullato|bando revocato|masterclass annullata|"
-    r"(?:event|audition|course|master ?class|summer school) (?:has been |is )?cancell?ed|"
-    r"(?:meisterkurs|kurs|meisterklasse) (?:ist |wurde )?(?:abgesagt|fällt aus)|"
-    r"(?:stage|académie|master ?class|concours) (?:est )?annulée?)\b", re.I)
+    r"\b(?:evento annullato|audizione annullata|audizioni annullate|concorso annullato|bando revocato|masterclass annullata|"
+    r"(?:event|competition|audition|course|master ?class|summer school) (?:has been |is )?cancell?ed|"
+    r"(?:meisterkurs|kurs|meisterklasse|(?:klavier|gesangs)?wettbewerb|vorsingen) (?:ist |wurde )?(?:abgesagt|fällt aus)|"
+    r"(?:stage|académie|master ?class|concours|auditions?) (?:est |sont |a été |ont été )?annulée?s?)\b", re.I)

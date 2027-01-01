@@ -16,10 +16,10 @@ RULES = {
 # Liedbegleitung identifies a pianist working in a song duo.
 RULES["opera_coaching"] += (
     r"|korrepetition|korrepetitor(?:in|en|innen)?|solorepetitor(?:in|en|innen)?|"
-    r"chefs? de chant|vocal coaching|opera repetiteurs?|rehearsal pianists?")
+    r"chef(?:fe|·fe)?s? de chant|vocal coaching|opera repetiteurs?|rehearsal pianists?")
 RULES["collaborative_piano"] += (
     r"|liedbegleitung|liedbegleiter(?:in|innen)?|klavierbegleiter(?:in|innen)?|"
-    r"liedduos?|gesang und klavier im duo|pianistes? accompagnat(?:eurs?|rices?)|"
+    r"chant piano|liedduos?|gesang und klavier im duo|pianistes? accompagnat(?:eurs?|rices?)|"
     r"accompagnement (?:au piano|pianistique)|piano accompaniment|accompanying pianists?")
 RULES["piano"] += (
     r"|klavier|klaviersolo|klaviermeisterkurs(?:e)?|klavierwettbewerb(?:e)?|"
@@ -27,7 +27,7 @@ RULES["piano"] += (
     r"piano (?:summer school|course|concerto competition)|summer school for pianists")
 RULES["vocal"] += (
     r"|gesang|gesangs(?:kurs|wettbewerb|meisterkurs)|opern?gesang|sanger(?:in|innen)?|sanger[:*]innen|"
-    r"chant(?: lyrique| baroque)?|chanteu(?:rs?|ses?)|artistes? lyriques?|song recital")
+    r"chant(?: lyrique| baroque)?|chanteu(?:rs?|ses?)|artistes? (?:lyriques?|des ch(?:œ|oe)urs)|barytons?|song recital")
 COURSE_TERMS = r"meisterkurse?|meisterklasse[n]?|sommerakademie|klaviermeisterkurs|gesangsmeisterkurs|stage de (?:piano|chant)|cours de ma[iî]tre|acad[eé]mie de (?:chant|piano)|(?:piano )?summer school"
 CALL_TERMS = r"vorsingen|wettbewerb|ausschreibung|bewerbungsschluss|anmeldeschluss|concours|candidatures?|inscriptions?|auditions?"
 SUPPLIED = re.compile(
@@ -49,7 +49,9 @@ def identify(label):
     text = re.sub(r"\b(liedduos? aus gesang und )klavier\b", r"\1", text)
     if re.search(r"\bcantanti esterni\b",text) and "supporto della didattica" in text:
         return ["vocal"]
-    found = set()
+    # Chant-piano names both members of the duo. Consume the phrase
+    # before the piano rule sees the instrument as a solo opening.
+    found = {"vocal"} if re.search(r"\bchant piano\b", text) else set()
     for key, pattern in PATTERNS.items():
         if pattern.search(text):
             found.add(key)

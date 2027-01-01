@@ -147,6 +147,20 @@ class MaintenanceTests(unittest.TestCase):
         rows=merge_page_reviews(rows,[error])
         self.assertTrue(cooling(rows[0],now+timedelta(hours=73)))
         self.assertNotIn("consecutive_failures",merge_page_reviews(rows,[dict(error,fetch_status="ok")])[0])
+    def test_scanned_notice_binds_date_only_review_to_discipline_and_bytes(self):
+        pdf = "https://school.example/coach.pdf"
+        def inspect(body):
+            return watch.inspect_response(pdf, (True, "ok", (body, 200, "application/pdf", pdf, "")),
+                                          {}, self.now, reviewed_scan=True)
+        check = inspect(b"%PDF-reviewed")
+        entry = dict(url=pdf, content_sha256=check["digest"], page=2, voice_types=[],
+                     disciplines=["opera_coaching"], verified_deadline_date="2026-12-20")
+        row = dict(self.item, official_pdf_url=pdf, voice_types=[], disciplines=entry["disciplines"], evidence=[entry])
+        self.assertEqual(watch.evaluate(row, [check]), [])
+        self.assertIn(watch.REPLACED, watch.evaluate(row, [inspect(b"%PDF-replaced")]))
+        for different in (dict(row, disciplines=["piano"]), dict(row, application_deadline_date="2026-12-21")):
+            self.assertIn(watch.REPLACED, watch.evaluate(different, [check]))
+
     def test_scanned_table_verification_is_bound_to_file_voice_and_deadline(self):
         pdf = "https://school.example/choir.pdf"
         entry = dict(url=pdf, content_sha256="hash", verified_deadline_at="2027-01-28T23:59:00+01:00",

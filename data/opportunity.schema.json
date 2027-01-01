@@ -124,6 +124,8 @@
       "type": "string",
       "format": "date-time"
     },
+    "audition_start_date": {"type":"string","format":"date"},
+    "audition_end_date": {"type":"string","format":"date"},
     "performance_start_date": {"type":"string","format":"date"},
     "performance_end_date": {"type":"string","format":"date"},
     "performance_start_at": {
@@ -189,6 +191,8 @@
           "page_title": {"type": "string"},
           "content_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
           "page": {"type": "integer", "minimum": 1},
+          "verified_deadline_date": {"type":"string","format":"date"},
+          "disciplines": {"$ref": "#/properties/disciplines"},
           "verified_deadline_at": {"type": "string", "format": "date-time"},
           "voice_types": {"$ref": "#/properties/voice_types"},
           "pdf_page": {

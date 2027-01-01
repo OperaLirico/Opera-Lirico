@@ -60,14 +60,14 @@ export function event(i, course=false) {
   const deadline = i.deadline_conflict ? null : i.application_deadline_at || i.application_deadline_date;
   const closed = i.registration_status==='closed' || (deadline && (deadline.includes('T')? Date.parse(deadline)<Date.now(): deadline<edition.Opera.localDay(i)));
   const preview = i.registration_status==='preview' || Date.parse(i.application_open_at)>Date.now();
-  const field = course ? 'start' : i.audition_start_at ? 'audition_start' : 'performance_start';
+  const field = course ? 'start' : (i.audition_start_at||i.audition_start_date) ? 'audition_start' : 'performance_start';
   const endField=field.replace('start','end');
   const start = i[field+'_at']||i[field+'_date'], end = i[endField+'_at']||i[endField+'_date'];
   const dateOf = raw => course ? edition.Opera.courseDay(i,raw) : day(raw);
   const past = (end||start) && dateOf(end||start)<(course?edition.Opera.localDay(i):day());
   const archived = Boolean(past || (!course && closed));
   const dates = start && dateOf(start)+(end && dateOf(end)!==dateOf(start) ? ' 至 '+dateOf(end) : '');
-  const deadlineText = i.deadline_conflict?'简章中的截止日期不一致，请向主办方核实':dateLabel(deadline);
+  const deadlineText = i.deadline_conflict?'简章中的截止日期不一致，请向主办方核实':join(dateLabel(deadline),edition.Opera.localCutoff(i,deadline))||null;
   const info = auditionText(i.description_zh || i.eligibility_summary || i.focus_zh || '');
   const title = join(archived?'往期资料':preview?'预告':null, name, course && start && dateOf(start));
   const schema = start && !archived && i.location && (!end || Date.parse(end)>=Date.parse(start)) ? {
@@ -84,9 +84,9 @@ export function event(i, course=false) {
       ['声部',(i.voice_types||[]).map(v=>voices[v]).filter(Boolean).join('、')],
       [course?'课程日期':i.opportunity_type==='young_artist'?'培训日期':category.includes('比赛')?'比赛日期':field==='performance_start'?'演出日期':'试镜日期',dates],
       ['时间说明',i.date_label_zh],[uncertain?'原公告截止':'报名截止',deadlineText],['报名状态',closed?'已截止':preview?'预告':uncertain?'待确认':null],
-      ['费用',fee(i)],['上次核对',day(i.last_verified_at||i.checked_at)]],
+      ['年龄',i.age_label_zh],['费用',fee(i)],['上次核对',day(i.last_verified_at||i.checked_at)]],
     note:join(info,i.source_warning_zh,'报名前请查看主办方最新简章。'),
-    links:[['主办方公告',url],['官方简章 PDF',i.official_pdf_url],['报名页面',!uncertain&&!closed&&!preview&&i.application_url],
+    links:[['主办方公告',url],['官方简章 PDF',i.official_pdf_url],['报名页面',!uncertain&&!closed&&!preview&&i.application_url!==url&&i.application_url],
       [course?'查看完整课程与申请清单':'按专业查找机会',course?'masterclasses.html?id='+encodeURIComponent(i.id):'#open-calls']]};
 }
 
