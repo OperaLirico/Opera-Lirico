@@ -3,11 +3,11 @@
 from __future__ import annotations
 
 from scripts.page_evidence import challenge_page, clean_text, login_form
-from scripts.robots_evidence import InvalidPolicy, policy_text
+from scripts.robots_evidence import InvalidPolicy, policy_text, require_complete
 
 import argparse
 from social_sources import priority_domains
-from rea_weekly_check import verify_recovery, reconcile_failures, verify_readable_batch
+from rea_weekly_check import verify_recovery, reconcile_failures, verify_readable_batch, repeated_excerpts
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
@@ -45,6 +45,10 @@ VOICE_RE = re.compile(
     r"canto lirico|canto|cantant|soprano|mezzosoprano|contralto|tenore|tenor|baritono|basso|"
     r"vocal|voice|opera singer|opera studio|cantante liric",
     re.I,
+)
+CHOIR_CALL_RE = re.compile(
+    r"\b(?:audizion[ei]|selezion[ei]|ammission[ei])\s+(?:(?:al|del|per il|di|per)\s+)?"
+    r"(?:corist[aei]|coro|voci bianche)\b|\bcorist[aei]\s*[-–:]?\s*(?:audizion[ei]|selezion[ei])\b", re.I,
 )
 OPPORTUNITY_RE = re.compile(
     r"bando|assunzione|audizion|audition|casting|selezion|concorso|competition|open call|"
@@ -110,6 +114,11 @@ def now_iso() -> str:
     return datetime.now(ZoneInfo("Europe/Rome")).isoformat(timespec="seconds")
 
 
+# On these sites <article> may be a teaser for an unrelated announcement.
+ARTICLE_BLOCKS = {"fondazioneguidodarezzo.com": "elementor-widget-theme-post-content",
+                  "turchini.it": "text-wrapper"}
+
+
 class PageParser(HTMLParser):
     VOID_TAGS = set("area base br col embed hr img input link meta param source track wbr".split())
     SKIP_TAGS = {"script", "style", "noscript", "svg", "nav", "footer", "header", "aside"}
@@ -120,8 +129,12 @@ class PageParser(HTMLParser):
         "page-content", "site-main", "content-area", "primary-content", "primary",
     }
 
-    def __init__(self) -> None:
+    def __init__(self, article_class=None) -> None:
         super().__init__(convert_charrefs=True)
+        self.article_class = article_class
+        self.article_count = 0
+        self.og_urls = []
+        self.og_types = []
         self.title_parts: list[str] = []
         self.content_heading_parts: list[str] = []
         self.fallback_heading_parts: list[str] = []
@@ -145,7 +158,14 @@ class PageParser(HTMLParser):
         identifiers = set(values.get("id", "").casefold().split())
         is_skip = tag in self.SKIP_TAGS or bool(classes & self.SKIP_CLASSES) or bool(identifiers & self.SKIP_IDS)
         is_content = tag in {"main", "article"} or bool((classes | identifiers) & self.CONTENT_CLASSES)
+        if self.article_class:
+            is_content = self.article_class in classes and not self.skip_depth and not is_skip
+            self.article_count += int(is_content)
         if tag in self.VOID_TAGS:
+            if tag == "meta" and values.get("property") == "og:url":
+                self.og_urls.append(values.get("content"))
+            if tag == "meta" and values.get("property") == "og:type":
+                self.og_types.append(values.get("content"))
             if tag == "base" and self.base is None and "href" in values:
                 self.base = values["href"]
             if tag == "link" and "canonical" in values.get("rel", "").lower().split():
@@ -229,6 +249,17 @@ def extract_html_page(html: str, base_url: str = "", *, text_limit: int = MAX_TE
         # A prize mentioned there must not turn a lesson timetable into a call.
         parser.SKIP_CLASSES = parser.SKIP_CLASSES | {"block-students", "block-sedi"}
     parser.feed(html)
+    block = ARTICLE_BLOCKS.get((urllib.parse.urlsplit(base_url).hostname or "").removeprefix("www."))
+    scoped = bool(block and parser.og_urls == [base_url] and parser.og_types == ["article"])
+    if scoped:
+        parser = PageParser(block)
+        parser.feed(html)
+        if parser.article_count != 1:
+            parser.content_text_parts = []
+            parser.links = []
+        # With a declared article, never fall back to the sidebar or neighbouring posts.
+        parser.fallback_text_parts = []
+        parser.links = [link for link in parser.links if link["in_content"]]
     link_base = queue.document_base(base_url, parser.base)
     content_text = parser.content_text_parts or parser.fallback_text_parts
     content_headings = parser.content_heading_parts or parser.fallback_heading_parts
@@ -267,6 +298,7 @@ def extract_html_page(html: str, base_url: str = "", *, text_limit: int = MAX_TE
             if href not in {row["url"] for row in related_announcement_links}:
                 related_announcement_links.append({"url": href, "anchor_text": clean_text(anchor_label)[:240]})
     return {
+        "article_scoped": scoped and parser.article_count == 1,
         "canonicals": [urllib.parse.urljoin(link_base, href) if href else "" for href in parser.canonicals],
         "title": clean_text(" ".join(parser.title_parts))[:500],
         "heading": clean_text(" ".join(content_headings))[:500],
@@ -335,13 +367,16 @@ def classify_date_mentions(text: str) -> list[dict]:
 def classify_page(title: str, description: str, text: str, url: str) -> dict:
     primary_text = text if len(clean_text(text)) >= 80 else clean_text(description + " " + text)
     combined = " ".join((title, primary_text[:MAX_TEXT]))
-    has_voice = bool(VOICE_RE.search(combined))
-    has_singer_specific = bool(SINGER_SPECIFIC_RE.search(combined))
+    choir_call = bool(CHOIR_CALL_RE.search(title))
+    has_voice = choir_call or bool(VOICE_RE.search(combined))
+    has_singer_specific = choir_call or bool(SINGER_SPECIFIC_RE.search(combined))
     has_opportunity = bool(OPPORTUNITY_RE.search(combined))
     is_faculty_admin = bool(FACULTY_ADMIN_RE.search(combined))
     orchestra_only = bool(ORCHESTRA_RE.search(combined)) and not has_singer_specific
     instrumental_only = (bool(INSTRUMENTAL_ONLY_RE.search(combined)) and not has_voice) or orchestra_only
-    if re.search(r"\b(?:graduatorie?|graduatoria|verbale|elenco (?:degli )?ammessi)\b", title, re.I):
+    if choir_call and re.search(r"\b(?:sono convocat[ei]|hanno presentato domanda|elenco (?:degli )?idonei)\b", primary_text, re.I):
+        classification = "vocal_reference"
+    elif re.search(r"\b(?:graduatorie?|graduatoria|verbale|elenco (?:degli )?ammessi)\b", title, re.I):
         classification = "vocal_reference" if has_voice else "not_vocal"
     elif (re.match(r"^presentazione (?:del|di un) (?:libro|volume)\b", clean_text(title), re.I)
           and not re.search(r"\b(?:audizion\w*|bando|candidatur\w*|master ?class|selezion\w*)\b", title, re.I)):
@@ -391,6 +426,7 @@ def get_robots(root: str) -> tuple[urllib.robotparser.RobotFileParser | None, st
                 return None, f"http_{response.status}"
             if len(raw) > 500_000:
                 return None, "oversize_robots"
+            require_complete(raw, getattr(response, "headers", {}))
             text = policy_text(raw.decode("utf-8", errors="replace"))
         parser = urllib.robotparser.RobotFileParser()
         parser.set_url(robots_url)
@@ -671,6 +707,8 @@ def merge_page_reviews(existing: list[dict], incoming: list[dict]) -> list[dict]
             if "pending_attachments" not in row:
                 item.pop("pending_attachments", None)
         if row.get("fetch_status") == "ok":
+            if not row.get("article_scoped"):
+                item.pop("article_scoped", None)
             item.pop("challenge_pending", None)
             item.pop("challenge_kind", None)
             item.pop("consecutive_failures", None)
@@ -880,6 +918,46 @@ def policy_rechecks(previous, active, now, reserved, budget):
             for _, _, item in ranked[:remaining]]
 
 
+def template_rechecks(previous, candidates, sources, now, reserved, budget):
+    """Use spare capacity after failures and access-policy rechecks, never a new sweep."""
+    if len(reserved) >= budget:
+        return []
+    used = {}
+    for row in reserved:
+        host = row["source_domain"]
+        used[host] = used.get(host, 0) + 1
+    choices = []
+    for url in repeated_excerpts(previous.values()):
+        row = previous[url]
+        host = row["source_domain"]
+        item = candidates.get(url)
+        if (host not in ARTICLE_BLOCKS or host not in sources or not item or item.get("source_domain") != host
+                or item.get("monitor_only") or row.get("robots_status") or cooling(row, now)
+                or not 8 <= age_hours(row, now) < float("inf")):
+            continue
+        parts = urllib.parse.urlsplit(url)
+        if (parts.scheme != "https" or parts.netloc not in {host, "www." + host} or parts.query
+                or parts.fragment or not parts.path.strip("/") or email_link(url)
+                or "." in urllib.parse.unquote(parts.path).rstrip("/").split("/")[-1]):
+            continue
+        label = row["title"] + " " + parts.path
+        opportunity = bool(re.search(r"selezion|audizion|bando|master.?class", label, re.I))
+        vocal = bool(specialist(label) or VOICE_RE.search(label)
+                     or re.search(r"corist|cor[oi]\b|polifonic", label, re.I))
+        choices.append((not vocal, not opportunity, row["last_seen_at"], url))
+    result = []
+    for _, _, _, url in sorted(choices):
+        host = previous[url]["source_domain"]
+        if used.get(host, 0) >= 8:
+            continue
+        used[host] = used.get(host, 0) + 1
+        result.append(dict(candidates[url], _recheck=True, _policy_retry=True,
+                           _template_retry=True, _expected=url))
+        if len(result) >= budget - len(reserved):
+            break
+    return result
+
+
 class IncompleteRecovery(ValueError):
     """Publisher identity or readable notice text is missing."""
 
@@ -931,12 +1009,15 @@ def has_article_text(title, text):
 def readable_recovery(prior, page, final_url, kind):
     """An HTTP 200 on an empty shell, challenge or different page is not a repair."""
     url = prior["url"]
-    if kind != "html" or final_url not in {url, prior.get("final_url")}:
-        return False
-    if urllib.parse.urlsplit(final_url).netloc != urllib.parse.urlsplit(url).netloc:
+    if kind != "html" or final_url != url:
         return False
     if page["canonicals"] and page["canonicals"] != [final_url]:
-        return False
+        # A duplicate alone still fails. Turchini emits two identical tags.
+        # Require a matching stored identity, one scoped article and its own OG URL as well.
+        if not (page["canonicals"] == [url, url] and url == final_url == prior.get("final_url")
+                and prior.get("content_sha256") and page.get("article_scoped")
+                and page.get("title") == prior.get("title")):
+            return False
     title = page["title"] or page["heading"]
     if not title or not has_article_text(title, page["text"]):
         return False
@@ -961,6 +1042,14 @@ def fetch_domain(rows):
             if root not in robots:
                 robots[root] = get_robots(url)
             robot, status = robots[root]
+            if x.get("_template_retry") and robot and status == "loaded":
+                rate = robot.request_rate(USER_AGENT)
+                delay = max(1.5, robot.crawl_delay(USER_AGENT) or 0,
+                            rate.seconds / max(1, rate.requests) if rate else 0)
+                if delay > 15:
+                    results[url] = (None, "deferred_by_policy", None)
+                    continue
+                time.sleep(delay)
             if x.get("_policy_retry") and robot is not None and status != "loaded":
                 results[url] = (None, "no_confirmed_policy", None)
                 continue
@@ -1021,6 +1110,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     repairs = recovery_batch(previous, candidates_by_url, sources, now, budget)
     registered = (x for x in active if x.get("source_domain") in sources)
     repairs.extend(policy_rechecks(previous, registered, now, repairs, budget))
+    repairs.extend(template_rechecks(previous, candidates_by_url, sources, now, repairs, budget))
     repair_urls = {x["url"] for x in repairs}
     if recovery_only and not repairs:
         return {"pages_checked": 0, "skipped_reason": "no_due_rechecks"}
@@ -1124,7 +1214,12 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                 until = next_retry(last_modified, now)
                 if until:
                     incoming[-1]["retry_after"] = until
-        elif not candidate.get("monitor_only") and not trento_notice(final_url) and (prior := previous.get(candidate["url"])) and prior.get("fetch_status") == "ok" and (prior.get("content_excerpt") or "").strip() and prior.get("content_sha256") == sha256(body).hexdigest() and prior.get("extractor_version") == EXTRACTOR_VERSION and prior.get("final_url") == final_url and prior.get("extraction_status") in ("html", "pdf_text"):
+        elif (domain not in ARTICLE_BLOCKS and not candidate.get("monitor_only") and not trento_notice(final_url)
+              and (prior := previous.get(candidate["url"])) and prior.get("fetch_status") == "ok"
+              and not CHOIR_CALL_RE.search(prior.get("title") or "") and (prior.get("content_excerpt") or "").strip()
+              and prior.get("content_sha256") == sha256(body).hexdigest()
+              and prior.get("extractor_version") == EXTRACTOR_VERSION and prior.get("final_url") == final_url
+              and prior.get("extraction_status") in ("html", "pdf_text")):
             incoming.append({**prior, "last_seen_at": extracted_at, "fetch_status": "ok"})
         else:
             try:
@@ -1147,6 +1242,10 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                 if candidate.get("_recheck") or prior.get("fetch_error") in {"unconfirmed_content","missing_article"}:
                     if not readable_recovery(prior, extracted, final_url, extraction_status):
                         raise IncompleteRecovery
+                if candidate.get("_template_retry") and (
+                        not extracted.get("article_scoped") or extracted["title"] != prior.get("title")
+                        or extracted["text"][:700].strip() == prior.get("content_excerpt", "").strip()):
+                    raise IncompleteRecovery("missing_article")
                 classification = classify_page(extracted["title"] or extracted["heading"], extracted["meta_description"], extracted["text"], final_url)
                 directory = candidate.get("monitor_only") or re.fullmatch(
                     r"(?:bandi|ammissioni|avvisi|audizioni|concorsi|master-?classes?|selezioni|lavora-con-noi|news)",
@@ -1185,6 +1284,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                 "title": extracted["title"] or extracted["heading"],
                 "meta_description": extracted["meta_description"],
                 "content_excerpt": extracted["text"][:2500],
+                **({"article_scoped": True} if extracted.get("article_scoped") else {}),
                 "pdf_links": extracted.get("pdf_links", []),
                 "related_announcement_links": extracted.get("related_announcement_links", []),
                 "content_sha256": sha256(body).hexdigest(),

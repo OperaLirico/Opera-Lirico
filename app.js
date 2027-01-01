@@ -980,30 +980,41 @@ function staleMark(text){
 }
 function isExpiredAcademicSnippet(text){
   const value=String(text||'');
-  const years=(value.match(/\b20\d{2}\b/g)||[]).map(Number);
-  if(!years.length)return false;
   const currentYear=currentRomeYear();
-  // Keep a current status note that explicitly says no new intake has been found.
   if(/目前|尚未|未找到|未公布|暂无|没有新一季|新一轮招生信息尚未/i.test(value))return false;
-  const ranges=[...value.matchAll(/\b(20\d{2})\s*[-/–]\s*(?:(20)?(\d{2}))\b/g)];
-  if(ranges.length){
-    // Keep a multi-year programme if its stated range extends into 2027 or later.
-    const hasCurrentOrFutureRange=ranges.some(match=>{
-      const endYear=match[2]?Number(match[2]+match[3]):Number(match[1].slice(0,2)+match[3]);
-      return endYear>=currentYear+1;
-    });
-    return !hasCurrentOrFutureRange;
-  }
-  if(years.some(year=>year<currentYear)&&/ammission|admission|bando|selezione|iscrizion|audizion|报名|截止|试镜|试唱|考试|招募/i.test(value))return true;
-  return Math.max(...years)<currentYear;
+  const {ends,years}=academicYears(value);
+  if(!ends.length&&!years.length)return false;
+  if(/\bno new 20\d\d intake has been announced\b/i.test(value)&&Math.max(...years)>=currentYear-1)return false;
+  // A programme can span New Year. Its old deadlines do not carry over.
+  if(years.length&&Math.max(...years)<currentYear)return true;
+  if(ends.length)return Math.max(...ends)<academicDisplayYear();
+  return years.some(year=>year<currentYear)&&/ammission|admission|bando|selezione|iscrizion|audizion|报名|截止|试镜|试唱|考试|招募/i.test(value);
+}
+function academicDisplayYear(){
+  // AFAM study-year context for excerpts and files only. Opening dates use schoolDeadline.
+  const today=romeTodayDate();
+  return Number(today.slice(0,4))+(Number(today.slice(5,7))>=11?1:0);
+}
+function academicYears(value){
+  const ends=[];
+  const rest=value.replace(/(?<!\d)(20\d{2})\s*[-–—/_]\s*(20\d{2}|\d{2})(?!\d)/g,(whole,start,suffix)=>{
+    const end=Number(suffix.length===2?'20'+suffix:suffix);
+    // Do not interpret ISO dates, years followed by a month or document IDs as programmes.
+    if(end<=Number(start)||end-Number(start)>6)return whole;
+    ends.push(end);
+    return ' ';
+  });
+  return {ends,years:(rest.match(/(?<!\d)20\d{2}(?!\d)/g)||[]).map(Number)};
 }
 function visibleCurrentLines(lines){
   return (lines||[]).filter(line=>!isExpiredAcademicSnippet(line));
 }
 function currentDocs(list){
   return (list||[]).filter(url=>{
-    const years=(String(url).match(/20\d{2}/g)||[]).map(Number);
-    return !years.length || Math.max(...years)>=2026 && Math.max(...years)>=currentRomeYear();
+    const {ends,years}=academicYears(String(url));
+    // An academic year in the filename takes precedence over the upload folder.
+    if(ends.length)return Math.max(...ends)>=academicDisplayYear();
+    return !years.length||Math.max(...years)>=2026 && Math.max(...years)>=currentRomeYear();
   });
 }
 function pickDocs(list){
@@ -1048,15 +1059,21 @@ function schoolState(c){
   if(c.manual_status==='open'&&deadline)return '报名中';
   return c.zh?.state||'日期待核实';
 }
+function academicDates(c){
+  const zh=c.zh||{};
+  function date(explicit,original,translated){
+    return currentOrFutureAcademicDate(explicit)||
+      currentOrFutureAcademicDate(isoFromText(visibleCurrentLines(original).join(' ')))||
+      currentOrFutureAcademicDate(zhIsoFromText(visibleCurrentLines(translated).join(' ')));
+  }
+  return {deadline:date(zh.deadline_iso,c.deadline_lines,zh.d),exam:date(zh.exam_iso,c.exam_dates,zh.x)};
+}
 function consLine(c){
   const zh=c.zh||{};
-  const deadlineLines=visibleCurrentLines(c.deadline_lines);
-  const examDates=visibleCurrentLines(c.exam_dates);
   const zhDeadlines=visibleCurrentLines(zh.d);
   const zhExamDates=visibleCurrentLines(zh.x);
   const zhRequirements=visibleCurrentLines(zh.r);
-  const dl=currentOrFutureAcademicDate(zh.deadline_iso)||isoFromText(deadlineLines.join(' '))||zhIsoFromText(zhDeadlines.join(' '));
-  const ex=currentOrFutureAcademicDate(zh.exam_iso)||isoFromText(examDates.join(' '))||zhIsoFromText(zhExamDates.join(' '));
+  const {deadline:dl,exam:ex}=academicDates(c);
   const bits=[];
   if(dl)bits.push(`报名截止：${zhDate(dl)}${daysUntil(dl)<0?'（已截止）':countdown(dl).replace(/^ · /,'（') + '）'}`);
   if(ex)bits.push(`考试日期：${zhDate(ex)}`);
@@ -1155,22 +1172,14 @@ function filterInstitutionRecords(records,query,dateOnly,levelFilter='all',audie
     const internationalMatch=/国际生|国际学生|studenti stranieri|studenti internazionali|international students|extra ue|non eu|non-eu|international applicants/.test(sourceText);
     if(audienceFilter==='international'&&!internationalMatch)return false;
     if(dateOnly){
-      const z=c.zh||{};
-      const hasDate=Boolean(isoFromText(visibleCurrentLines(c.deadline_lines).join(' '))||isoFromText(visibleCurrentLines(c.exam_dates).join(' '))||zhIsoFromText(visibleCurrentLines(z.d).join(' '))||zhIsoFromText(visibleCurrentLines(z.x).join(' ')));
-      if(!hasDate)return false;
+      const {deadline,exam}=academicDates(c);
+      if(!deadline&&!exam)return false;
     }
     return true;
   }).sort((a,b)=>{
-    const dates=record=>{
-      const zh=record.zh||{};
-      const exam=isoFromText(visibleCurrentLines(record.exam_dates).join(' '))||
-        zhIsoFromText(visibleCurrentLines(zh.x).join(' '));
-      const deadline=record.deadline||isoFromText(visibleCurrentLines(record.deadline_lines).join(' '))||
-        zhIsoFromText(visibleCurrentLines(zh.d).join(' '));
-      return {exam,deadline};
-    };
     const rank=record=>{
-      const d=dates(record);
+      const d=academicDates(record);
+      d.deadline=currentOrFutureAcademicDate(record.deadline)||d.deadline;
       if(d.exam&&d.exam>=romeTodayDate())return {group:0,date:d.exam};
       if(d.deadline&&d.deadline>=romeTodayDate())return {group:1,date:d.deadline};
       if(d.exam||d.deadline)return {group:2,date:d.exam||d.deadline};
