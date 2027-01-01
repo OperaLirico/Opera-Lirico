@@ -142,6 +142,23 @@ for (const path of pages) {
           failures.push('Cover switch, keyboard navigation or fixed search failed at '+viewport.width);
         }
         await scenes.first().click();
+        await page.waitForSelector('#boardSearch[data-ready][data-directory]');
+        for(const [text,match] of [['艺术指导 硕士','/school:3'],['钢琴 硕士','/school:3'],
+          ['罗马 钢琴','/school:3'],['维也纳 Opernkorrepetition','performing-arts-vienna'],
+          ['慕尼黑 合作钢琴','theater-munchen']]){
+          await page.fill('#query',text);
+          const hits=page.locator('#directoryHits a');
+          const paths=await hits.evaluateAll(links=>links.map(a=>a.getAttribute('href')));
+          if(!paths.some(path=>path.endsWith(match))||new Set(paths).size!==paths.length||
+            !await page.locator('#directoryHits').isVisible()||await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2)){
+            failures.push('Programme search failed '+text+' '+viewport.width);
+          }
+        }
+        await page.fill('#query','罗马 钢琴');
+        await page.locator('#query').press('Enter');
+        if(await page.locator('#dates [data-day]').count())failures.push('Directory-only match on calendar');
+        await page.screenshot({path:'artifacts/programme-'+viewport.width+'.png',animations:'disabled'});
+        await page.locator('#showMore').click();
         // Exercise the current catalog without hard-coding a particular season.
         const target = await page.evaluate(() => {
           const {catalog,day,upcoming}=window.Opera;
@@ -801,6 +818,11 @@ await interactionCheck(
     const evidenceOpened = await page.locator("#masterCards .master-evidence[open]").count();
     await page.locator("#masterClear").click();
     const cleared = await page.locator("#masterSearch").inputValue();
+    await page.locator("#courseState").selectOption("unconfirmed");
+    const pending = page.locator("#masterCards .master-card");
+    if(await pending.locator('.master-link-primary,[download]').count()||
+       (await pending.allInnerTexts()).some(t=>!t.includes("报名待确认")||!t.includes("原公告截止")))return false;
+    await page.locator("#masterClear").click();
     const cityOption = page.locator("#masterCity option").nth(1);
     const cityValue = await cityOption.getAttribute("value");
     if (!cityValue) return false;
@@ -984,6 +1006,20 @@ await interactionCheck(
     await modal.locator("summary").last().click();
     await modal.locator("#ol-measure").check();
     if(!await page.evaluate(()=>window.marketPosts.some(x=>x.event==="new")))return false;
+    await page.keyboard.press("Escape");
+    await modal.waitFor({state:"hidden"});
+    await page.waitForSelector('#boardSearch[data-ready][data-directory]');
+    await page.locator('#nextList [data-bookmark]').first().click();
+    for(const text of ['罗马 钢琴','无此项目4567','无此项目4567']){
+      await page.fill('#query',text);
+      await page.locator('#query').press('Enter');
+    }
+    const events=await page.evaluate(()=>window.marketPosts.filter(x=>x.event));
+    if(['search-empty','search-hit','saved'].some(key=>events.filter(x=>x.event===key).length!==1)||
+      events.some(x=>Object.keys(x).sort().join()!=='consent,event'))return false;
+    await page.locator('[data-feedback="信息遗漏"]').click();
+    if(await modal.locator('[name=kind]').inputValue()!=='信息遗漏'||await modal.locator('textarea').inputValue())return false;
+    await modal.locator("summary").first().click();
     await modal.locator("#ol-measure").uncheck();
     if(await page.evaluate(()=>localStorage.getItem('operalab.voluntary.v1')))return false;
     await modal.locator("summary").last().click();
@@ -991,7 +1027,7 @@ await interactionCheck(
     if(!fs.readFileSync(await download.path()).equals(fs.readFileSync("assets/wechat-contact.jpg"))) return false;
     await page.keyboard.press("Escape");
     await modal.waitFor({state:"hidden"});
-    if(!await page.evaluate(()=>document.activeElement.id==="ol-contact")) return false;
+    if(!await page.evaluate(()=>document.activeElement.dataset.feedback==="信息遗漏")) return false;
     await page.locator("#ol-contact").click();
     await page.mouse.click(2,2);
     await modal.waitFor({state:"hidden"});

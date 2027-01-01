@@ -9,6 +9,29 @@ export const base = readFileSync(new URL('../public-base.txt', import.meta.url),
 if (![sourceBase, 'https://operalab.art/'].includes(base)) throw Error('Unexpected public base URL');
 const { trusted, safeLink, day, auditionText } = edition.Opera;
 const feed = name => JSON.parse(readFileSync('data/'+name+'.json', 'utf8'));
+// Only project the user-facing decision. Never publish raw watcher records or diagnostics.
+const checks = new Map(feed('italy_catalog_watch').records.map(r=>[r.id,r]));
+export function listingFeed(name) {
+  const data=feed(name);
+  if(name==='conservatori_manual'){
+    for(const p of data.programs||[]){
+      const check=checks.get(p.id);
+      if(check?.hold||check?.needs_confirmation)p.confirmation_required=true;
+    }
+    return data;
+  }
+  for (const item of data.items) {
+    const watch=checks.get(item.id);
+    if(item.deadline_conflict || item.publication_status!=='published')continue;
+    if(watch?.hold || watch?.needs_confirmation){
+      item.confirmation_required=true;
+      item.source_warning_zh=join(item.source_warning_zh,watch.hold?
+        '公告内容可能有变，申请前请向主办方核实。':
+        '暂未确认最新报名状态。原公告核对于 '+day(item.last_verified_at||item.checked_at)+'，请先查看官网或联系主办方。');
+    }
+  }
+  return data;
+}
 export const sections = {
   calls: ['歌剧试镜、剧院招聘与音乐比赛', '#open-calls', 'Opera Auditions'],
   courses: ['大师班与进修', 'masterclasses.html', 'Masterclasses'],
@@ -38,7 +61,8 @@ export function event(i, course=false) {
   const closed = i.registration_status==='closed' || (deadline && (deadline.includes('T')? Date.parse(deadline)<Date.now(): deadline<edition.Opera.localDay(i)));
   const preview = i.registration_status==='preview' || Date.parse(i.application_open_at)>Date.now();
   const field = course ? 'start' : i.audition_start_at ? 'audition_start' : 'performance_start';
-  const start = i[field+'_at'], end = i[field.replace('start','end')+'_at'];
+  const endField=field.replace('start','end');
+  const start = i[field+'_at']||i[field+'_date'], end = i[endField+'_at']||i[endField+'_date'];
   const past = (end||start) && day(end||start)<day();
   const archived = Boolean(past || (!course && closed));
   const dates = start && day(start)+(end && day(end)!==day(start) ? ' 至 '+day(end) : '');
@@ -50,17 +74,18 @@ export function event(i, course=false) {
     location:{'@type':'Place',name:i.location}, description:info || name,
     organizer:i.source_name?{'@type':'Organization',name:i.source_name,url:i.source_url}:undefined
   } : null;
-  return {group, id:slug(i.id), title, category, archived, schema, deadline:archived||closed||preview?null:deadline,
-    summary:join(category,i.location,i.teacher,dates,deadlineText&&'报名截止 '+deadlineText, info),
+  const uncertain=i.confirmation_required||i.deadline_conflict;
+  return {group, id:slug(i.id), title, category, archived, schema:uncertain?null:schema, deadline:archived||closed||preview||uncertain?null:deadline,
+    summary:join(category,i.location,i.teacher,dates,uncertain?'报名待确认':deadlineText&&'报名截止 '+deadlineText, info),
     facts:[['原文', i.title!==name && i.title],['公告来源',i.source_name],['地点',i.location],['导师',i.teacher],
       ['专业',edition.Opera.subjectLabel(i)],['岗位',i.role],['申请材料',i.materials_zh],['待遇',i.benefits_zh],
       ...edition.Opera.directions(i).map(t=>['申请方向',edition.Opera.directionText(t)]),
       ['声部',(i.voice_types||[]).map(v=>voices[v]).filter(Boolean).join('、')],
-      [course?'课程日期':i.opportunity_type==='young_artist'?'培训日期':field==='performance_start'?'演出日期':category.includes('比赛')?'比赛日期':'试镜日期',dates],
-      ['时间说明',i.date_label_zh],['报名截止',deadlineText],['报名状态',closed?'已截止':preview?'预告':null],
+      [course?'课程日期':i.opportunity_type==='young_artist'?'培训日期':category.includes('比赛')?'比赛日期':field==='performance_start'?'演出日期':'试镜日期',dates],
+      ['时间说明',i.date_label_zh],[uncertain?'原公告截止':'报名截止',deadlineText],['报名状态',closed?'已截止':preview?'预告':uncertain?'待确认':null],
       ['费用',fee(i)],['上次核对',day(i.last_verified_at||i.checked_at)]],
     note:join(info,i.source_warning_zh,'报名前请查看主办方最新简章。'),
-    links:[['主办方公告',url],['官方简章 PDF',i.official_pdf_url],['报名页面',!closed&&!preview&&i.application_url],
+    links:[['主办方公告',url],['官方简章 PDF',i.official_pdf_url],['报名页面',!uncertain&&!closed&&!preview&&i.application_url],
       [course?'查看完整课程与申请清单':'按专业查找机会',course?'masterclasses.html?id='+encodeURIComponent(i.id):'#open-calls']]};
 }
 
@@ -108,7 +133,7 @@ export function distinguishEditions(rows) {
 export function records() {
   const rows=[];
   for(const name of ['opportunities','masterclasses']) {
-    for(const i of feed(name).items) {
+    for(const i of listingFeed(name).items) {
       // Retain links for formerly published, verified records. Never advertise archives.
       const archived=i.publication_status==='archived';
       const row=event(archived?{...i,publication_status:'published',registration_status:'closed'}:i,name==='masterclasses');

@@ -403,7 +403,7 @@ def merge(path,incoming,keyfn,today=None,cancelled=()):
     if today:
         for row in items:
             if row.get("publication_status")!="published": continue
-            end=row.get("end_at") or row.get("performance_end_at") or row.get("audition_end_at")
+            end=row.get("end_at") or row.get("performance_end_at") or row.get("performance_end_date") or row.get("audition_end_at")
             deadline=last_deadline(row)
             if "opportunity_type" not in row:
                 # A dated course remains visible after registration closes.
@@ -438,7 +438,7 @@ def run(today=None):
     existing_opportunities=json.loads(OPPORTUNITIES.read_text(encoding="utf-8")).get("items",[])
     watch = PAGE_REVIEWS.with_name("italy_catalog_watch.json")
     alerts = json.loads(watch.read_text(encoding="utf-8")).get("records",[]) if watch.exists() else []
-    held_urls = {canonical_url(url) for row in alerts if row.get("hold") for url in row.get("urls",[])}
+    held_urls = {canonical_url(url) for row in alerts if row.get("hold") or row.get("needs_confirmation") for url in row.get("urls",[])}
     # Ambiguous evidence is a review task, not authorization to rewrite or cancel a listing.
     mcs = [row for row in mcs if canonical_url(row["source_url"]) not in held_urls]
     extracted=[r for p in reviews.get("pages",[]) if (r:=opportunity(p,domains,today,stamp))]

@@ -14,7 +14,7 @@ class ExpiredAdmissionSnippetTests(unittest.TestCase):
         end = app.index("\nfunction visibleCurrentLines", start)
         function_source = app[start:end]
         script = """
-function currentRomeYear(){return Number(new Intl.DateTimeFormat('en',{timeZone:'Europe/Rome',year:'numeric'}).format(new Date()));}
+function currentRomeYear(){return 2027;}
 """ + function_source + """
 const samples = [
   ["2024–25 admission notice", true],
@@ -24,7 +24,7 @@ const samples = [
   ["No new 2026 intake has been announced", false],
   ["2025 admission deadline", true]
 ];
-const year = Number(new Intl.DateTimeFormat('en', {timeZone:'Europe/Rome', year:'numeric'}).format(new Date()));
+const year = currentRomeYear();
 samples.push([`${year - 1} admission deadline`, true]);
 samples.push([`${year} admission`, false]);
 samples.push([`${year}/${String(year + 1).slice(-2)} admission`, false]);

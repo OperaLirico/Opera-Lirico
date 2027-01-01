@@ -80,6 +80,9 @@ class DraftEvidenceTests(unittest.TestCase):
         self.assertEqual(len(data["ids"]),len(set(data["ids"])))
         self.assertEqual(len(data["partners"]),len({x["id"] for x in data["partners"]}))
         self.assertNotIn("spoleto-libere-audizioni-2027",data["ids"])
+        held={r["id"] for r in market.feed("italy_catalog_watch")["records"] if r.get("hold") or r.get("needs_confirmation")}
+        self.assertFalse(held.intersection(data["ids"]))
+        self.assertFalse(held.intersection(data["highlights"]))
         self.assertNotIn("https://",market.copy_for("空",[]))
         self.assertTrue(all(x in data["ids"] for x in data["highlights"]))
         self.assertLess(len(market.json.dumps(data,ensure_ascii=False).encode()),295000)

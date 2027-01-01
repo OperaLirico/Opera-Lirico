@@ -80,7 +80,7 @@ def signals(text):
             "extension": bool(EXTEND.search(notices))}
 
 
-def inspect_response(url, fetched, previous, now, *, dated_tracks=False):
+def inspect_response(url, fetched, previous, now, *, dated_tracks=False, windows=()):
     robot, status, response = fetched
     stamp = now.isoformat(timespec="seconds")
     result = {**previous, "last_seen_at": stamp, "url": url}
@@ -94,7 +94,8 @@ def inspect_response(url, fetched, previous, now, *, dated_tracks=False):
     digest = hashlib.sha256(body).hexdigest()
     if (digest == previous.get("digest") and previous.get("signals") and not previous.get("scan")
             and previous.get("signal_version") == SIGNAL_VERSION
-            and previous.get("dated_tracks", False) == dated_tracks):
+            and previous.get("dated_tracks", False) == dated_tracks
+            and set(previous.get("windows", {})) == set(windows)):
         result.pop("error", None)
         return dict(result, last_success=stamp)
     try:
@@ -106,6 +107,10 @@ def inspect_response(url, fetched, previous, now, *, dated_tracks=False):
                 or re.search("just a moment|access denied|verify you are human", text[:180], re.I)):
             return dict(result, error="empty or unreadable")
         facts = signals(text)
+        if windows:
+            normalized = lambda s: re.sub(r"[\s–—-]+", "", s.casefold())
+            visible = normalized(text)
+            result["windows"] = {quote: normalized(quote) in visible for quote in sorted(windows)}
     except Exception as exc:
         return dict(result, error=type(exc).__name__)
     scan = kind.startswith("pdf_ocr")
@@ -136,6 +141,11 @@ def verified_deadline(record, check):
 
 def evaluate(record, checks):
     issues = set()
+    if record.get("window_evidence"):
+        # The catalogue quotes the reviewed exam registration period, not the exam date.
+        if not checks or any(c.get("error") for c in checks):
+            return [ERROR]
+        return [] if any(c.get("windows", {}).get(record["window_evidence"]) for c in checks) else [REPLACED]
     when = (record.get("application_deadline_at") or record.get("application_deadline_date") or "")[:10]
     if record.get("deadline_conflict"):
         issues.add(CONFLICT)
@@ -178,6 +188,45 @@ def evaluate(record, checks):
     return sorted(issues)
 
 
+def days_until_application(record, now):
+    """Prioritize the next remaining direction, including scholarship rounds."""
+    zone = ZoneInfo(record.get("timezone") or "Europe/Rome")
+    today = now.astimezone(zone).date()
+    common = record.get("application_deadline_at") or record.get("application_deadline_date")
+    days = []
+    for track in record.get("tracks") or [{}]:
+        value = track.get("application_deadline_at") or track.get("application_deadline_date") or common
+        if not value:
+            continue
+        dt = datetime.fromisoformat(value)
+        if dt.tzinfo:
+            if dt < now:
+                continue
+            dt = dt.astimezone(zone)
+        if dt.date() >= today:
+            days.append((dt.date() - today).days)
+    return min(days) if days else (-1 if last_deadline(record) else 999)
+
+
+def needs_confirmation(record, now, days, readable, verified_scans):
+    if days > 7 or readable or verified_scans:
+        return False
+    verified = record.get("last_verified_at") or record.get("checked_at")
+    return not verified or (now - datetime.fromisoformat(verified)).total_seconds() > 48 * 3600
+
+
+def monitored_records(data):
+    for name in ("opportunities","masterclasses"):
+        for item in json.loads((data / (name+".json")).read_text(encoding="utf-8"))["items"]:
+            if (item.get("publication_status"), item.get("review_status"), item.get("publisher_status")) == ("published","verified","official"):
+                yield item
+    manual = data / "conservatori_manual.json"
+    if manual.exists():
+        for program in json.loads(manual.read_text(encoding="utf-8")).get("programs", []):
+            if all(program.get(k) for k in ("id","institution_id","window_evidence","application_deadline_date","source_url")):
+                yield program
+
+
 def run(data=DATA, now=None, limit=48):
     now = now or datetime.now(ROME)
     path = data / OUTPUT.name
@@ -187,40 +236,39 @@ def run(data=DATA, now=None, limit=48):
     extractor.OCR_END = time.monotonic() + 100
     records = []
     track_urls = set()
+    windows = {}
     due = {}
-    for catalog in ("opportunities","masterclasses"):
-        for record in json.loads((data / (catalog + ".json")).read_text(encoding="utf-8"))["items"]:
-            if (record.get("publication_status"), record.get("review_status"), record.get("publisher_status")) != ("published","verified","official"):
-                continue
-            cutoff = last_deadline(record)
-            days = (datetime.fromisoformat(cutoff).date() - now.date()).days if cutoff else 999
-            if days < 0:
-                continue
-            urls = target_urls(record)
-            records.append((record, days, urls))
-            if any(t.get("application_deadline_at") or t.get("application_deadline_date")
-                   for t in record.get("tracks", [])):
-                track_urls.update(urls)
-            for url in urls:
-                prior = prev.get(url,{})
-                interval = 6 if days <= 7 else 20 if days <= 30 else 48
-                if prior.get("error") in {"robots:blocked","robots:http_403","HTTP 403","HTTP 404"}:
-                    interval = 72
-                age = age_hours(prior, now)
-                # Revisit failed reads and unparsed evidence after an extractor change.
-                outdated = (prior.get("signal_version") != SIGNAL_VERSION and age >= 6
-                            and (prior.get("signal_version") != 4 or url in track_urls)
-                            and (prior.get("error") in {"empty or unreadable", "unavailable"}
-                                 or (not prior.get("error") and not prior.get("scan")
-                                     and (url in track_urls or not prior.get("signals", {}).get("deadlines")))))
-                # Once per parser revision, repair a successful but incomplete
-                # multi-date read. Keep failed hosts on their normal backoff.
-                old_dates = prior.get("signals", {}).get("deadlines", [])
-                repair = (url in track_urls and prior.get("signal_version") != SIGNAL_VERSION
-                          and not prior.get("error") and not prior.get("scan")
-                          and len(old_dates) > 1 and not set(old_dates) <= notice_dates(record))
-                if age >= interval or outdated or repair:
-                    due[url] = min(due.get(url, (1000,0)), (days, -age))
+    for record in monitored_records(data):
+        days = days_until_application(record, now)
+        if days < 0:
+            continue
+        urls = target_urls(record)
+        records.append((record, days, urls))
+        if any(t.get("application_deadline_at") or t.get("application_deadline_date")
+               for t in record.get("tracks", [])):
+            track_urls.update(urls)
+        for url in urls:
+            prior = prev.get(url,{})
+            if record.get("window_evidence"):
+                windows.setdefault(url, set()).add(record["window_evidence"])
+            interval = 6 if days <= 7 else 24 if days <= 30 else 72 if days <= 60 else 168
+            if prior.get("error") in {"robots:blocked","robots:http_403","HTTP 403","HTTP 404"}:
+                interval = 72
+            age = age_hours(prior, now)
+            # Revisit failed reads and unparsed evidence after an extractor change.
+            outdated = (prior.get("signal_version") != SIGNAL_VERSION and age >= 6
+                        and (prior.get("signal_version") != 4 or url in track_urls)
+                        and (prior.get("error") in {"empty or unreadable", "unavailable"}
+                             or (not prior.get("error") and not prior.get("scan")
+                                 and (url in track_urls or not prior.get("signals", {}).get("deadlines")))))
+            # Once per parser revision, repair a successful but incomplete
+            # multi-date read. Keep failed hosts on their normal backoff.
+            old_dates = prior.get("signals", {}).get("deadlines", [])
+            repair = (url in track_urls and prior.get("signal_version") != SIGNAL_VERSION
+                      and not prior.get("error") and not prior.get("scan")
+                      and len(old_dates) > 1 and not set(old_dates) <= notice_dates(record))
+            if age >= interval or outdated or repair:
+                due[url] = min(due.get(url, (1000,0)), (days, -age))
     groups = {}
     for url in sorted(due, key=due.get)[:limit]:
         groups.setdefault(host(url), []).append({"url":url})
@@ -228,7 +276,8 @@ def run(data=DATA, now=None, limit=48):
     with ThreadPoolExecutor(max_workers=6) as pool:
         for fetched in pool.map(fetch_domain, groups.values()):
             for url, response in fetched.items():
-                checks[url] = inspect_response(url, response, checks.get(url,{}), now, dated_tracks=url in track_urls)
+                checks[url] = inspect_response(url, response, checks.get(url,{}), now,
+                                               dated_tracks=url in track_urls, windows=windows.get(url, ()))
     summary = []
     for record, days, urls in records:
         evidence = [checks[u] for u in urls if u in checks]
@@ -240,6 +289,7 @@ def run(data=DATA, now=None, limit=48):
             issues[issues.index(ERROR)] = "部分来源暂时无法访问"
         confirmed = {e["url"]:v for e in evidence if (v := verified_deadline(record, e))}
         summary.append({"verified_scans":confirmed, "id":record["id"], "name":record.get("title_zh") or record["title"], "urgent":days<=7,
+                        **({"needs_confirmation":True} if needs_confirmation(record, now, days, ok, confirmed) else {}),
                         "urls":urls, "issues":issues, "hold":bool(HARD.intersection(issues)),
                         "readable":len(ok), "last_success":max((e["last_success"] for e in ok), default=None)})
     report = {"generated_at": now.isoformat(timespec="seconds"),"requests":sum(map(len,groups.values())),

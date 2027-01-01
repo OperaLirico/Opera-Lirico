@@ -112,8 +112,10 @@ def catalogue():
 
 
 def records():
+    checks = load(ROOT / "data" / "italy_catalog_watch.json", {"records":[]})
+    held = {r["id"] for r in checks["records"] if r.get("hold") or r.get("needs_confirmation")}
     for category, item in catalogue():
-        if eligible(item, category):
+        if item.get("id") not in held and eligible(item, category):
             yield category, item
 
 

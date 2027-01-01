@@ -124,6 +124,8 @@
       "type": "string",
       "format": "date-time"
     },
+    "performance_start_date": {"type":"string","format":"date"},
+    "performance_end_date": {"type":"string","format":"date"},
     "performance_start_at": {
       "type": "string",
       "format": "date-time"
@@ -199,6 +201,8 @@
     "notes": {
       "type": "string"
     },
+    "confirmation_required": {"type":"boolean"},
+    "source_warning_zh": {"type":"string"},
     "title_zh": {
       "type": "string",
       "minLength": 1

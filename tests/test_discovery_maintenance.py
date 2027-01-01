@@ -96,6 +96,33 @@ class MaintenanceTests(unittest.TestCase):
         self.assertNotIn("error",updated)
         self.assertIn(watch.CHANGED,watch.evaluate(self.item,[updated]))
 
+    def test_next_direction_drives_watch_and_unreadable_is_reversible(self):
+        record = dict(self.item, tracks=[
+            {"application_deadline_at":"2026-12-16T10:00:00+01:00"},
+            {"application_deadline_date":"2026-12-18"},
+            {"application_deadline_date":"2027-03-01"}])
+        self.assertEqual(watch.days_until_application(record,self.now),2)
+        self.assertTrue(watch.needs_confirmation(record,self.now,2,[],{}))
+        self.assertFalse(watch.needs_confirmation(record,self.now,2,[{}],{}))
+        self.assertFalse(watch.needs_confirmation(record,self.now,2,[],{"pdf":True}))
+        self.assertFalse(watch.needs_confirmation(record,self.now,8,[],{}))
+        recent=dict(record,last_verified_at=self.now.isoformat())
+        self.assertFalse(watch.needs_confirmation(recent,self.now,2,[],{}))
+        evening=datetime(2026,12,17,1,tzinfo=watch.ROME)
+        self.assertEqual(watch.days_until_application(dict(self.item,timezone="America/New_York"),evening),4)
+
+    def test_application_window_requires_same_reviewed_intake(self):
+        phrase="11. Jänner 2027 – 17. Februar 2027 (Studienbeginn Wintersemester 2027/28)"
+        row=dict(self.item,window_evidence=phrase)
+        url=row["source_url"]
+        def check(text):
+            body=("<main>Opernkorrepetition – Anmeldezeitraum für die Zulassungsprüfung: "+text+"</main>").encode()
+            return watch.inspect_response(url,(True,"ok",(body,200,"text/html; charset=UTF-8",url,"")),
+                                          {},self.now,windows=[phrase])
+        self.assertEqual(watch.evaluate(row,[check(phrase)]),[])
+        self.assertIn(watch.REPLACED,watch.evaluate(row,[check(phrase.replace("17.","16."))]))
+        self.assertIn(watch.REPLACED,watch.evaluate(row,[check(phrase.replace("2027/28","2028/29"))]))
+
     def test_near_deadlines_rechecked_without_hammering_hosts(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)

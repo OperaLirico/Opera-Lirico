@@ -37,6 +37,68 @@ function edition(storage = new Map(), query = () => null) {
 }
 const key='operalab.applications.v1';
 
+test('one verified programme must match city, degree and discipline together',()=>{
+  const {api}=edition();
+  const rows=[{search:'罗马 roma',programs:[
+    {title:'钢琴 · 本科',disciplines:['piano']},
+    {title:'歌剧艺术指导 · 硕士',disciplines:['opera_coaching']},
+    {title:'艺术指导 · 硕士',disciplines:['opera_coaching']}]},{search:'罗马 硕士'}];
+  const query=(text,filter='')=>{
+    const {id,text:rest}=api.subjectQuery(text);
+    return api.directoryMatches(rows,api.termsFor(rest),id,filter);
+  };
+  assert.equal(query('钢琴 硕士').length,0);
+  assert.equal(query('艺术指导 硕士').length,1);
+  assert.equal(query('艺术指导 硕士','piano').length,0);
+  assert.equal(query('罗马钢琴本科').length,1);
+  assert.equal(query('Pianoforte triennio').length,1);
+  assert.equal(query('Milano 艺术指导').length,0);
+  assert.equal(query('艺术指导').length,1);
+  assert.equal(query('').length,0);
+  assert.equal(api.subjectQuery('Opernkorrepetition').id,'opera_coaching');
+  assert.equal(api.subjectQuery('Liedgestaltung für Klavier').id,'collaborative_piano');
+});
+
+test('programme listings, confirmed deadlines and uncertain applications stay distinct',()=>{
+  const {api}=edition();
+  const p={application_open_date:'2027-01-11',application_deadline_date:'2027-02-17'};
+  assert.match(api.programStatus({},'2027-01-11'),/已开设/);
+  assert.match(api.programStatus(p,'2027-01-10'),/预告/);
+  assert.match(api.programStatus(p,'2027-01-11'),/报名期内/);
+  assert.match(api.programStatus(p,'2027-02-18'),/已截止/);
+  const item={confirmation_required:true,application_deadline_date:'2099-12-31',tracks:[{role:'钢琴'}]};
+  assert.equal(api.statusLabel(item),'报名待确认');
+  assert.equal(api.directions(item)[0].state,'待确认');
+  assert.equal(api.statusLabel({...item,application_deadline_date:'2000-01-01'}),'报名截止');
+  assert.equal(api.funding({benefits_zh:'税前日薪 60 欧元'}),'有薪岗位');
+  assert.equal(api.funding({fee_eur:0}),'');
+  const piano={disciplines:['piano'],benefits_zh:'有奖学金',application_deadline_date:'2099-12-31'};
+  assert.equal(api.funding({tracks:[piano]},'vocal'),'');
+  assert.equal(api.funding({tracks:[piano]},'piano'),'可申请奖学金');
+  assert.equal(api.funding({tracks:[{...piano,application_deadline_date:'2000-01-01'}]}),'');
+});
+
+test('verified cross-border programmes stay separate from the Italian admission pool',()=>{
+  const {Opera}=require('../edition.js');
+  const read=name=>JSON.parse(fs.readFileSync('data/'+name+'.json','utf8'));
+  const ids=new Set(read('europe_institutions').items.map(i=>i.id));
+  const programs=read('conservatori_manual').programs.filter(p=>p.institution_id);
+  assert.ok(programs.length>=8);
+  for(const p of programs){
+    assert.ok(ids.has(p.institution_id));
+    assert.ok(!p.number&&Opera.safeLink(p.source_url).startsWith('https://'));
+    if(p.application_deadline_date)assert.ok(p.id&&p.window_evidence&&p.timezone);
+  }
+  const windows=programs.filter(p=>p.intake==='2027/28 冬季学期');
+  assert.equal(windows.find(p=>p.disciplines.includes('opera_coaching')).application_deadline_date,'2027-02-17');
+  assert.equal(windows.find(p=>p.disciplines.includes('piano')).application_deadline_date,'2027-04-07');
+  const entries=read('opportunities').items.filter(i=>i.id==='zinetti-futuri-interpreti-2027');
+  assert.equal(entries.length,1);
+  assert.deepEqual(entries[0].disciplines,['piano']);
+  assert.equal(entries[0].tracks.length,2);
+  assert.equal(entries[0].application_deadline_date,'2027-04-02');
+});
+
 test('Rome date conversions respect winter, summer and date-only announcements', () => {
   const {api} = edition();
   assert.equal(api.day('2027-01-18T23:15:00Z'),'2027-01-19');

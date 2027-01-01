@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-01T02:55:04+01:00",
-  "requests": 9,
+  "generated_at": "2027-01-01T12:13:27+01:00",
+  "requests": 10,
   "records": [
     {
       "verified_scans": {},
@@ -24,6 +24,7 @@
       "id": "accademia-lirica-osimo-masterclasses-2026-27",
       "name": "Accademia Lirica Osimo：2026–2027声乐大师班计划",
       "urgent": true,
+      "needs_confirmation": true,
       "urls": [
         "https://www.accademialiricaosimo.com/en/master-class/"
       ],
@@ -76,7 +77,7 @@
       "issues": [],
       "hold": false,
       "readable": 2,
-      "last_success": "2027-01-01T02:55:04+01:00"
+      "last_success": "2027-01-01T12:13:27+01:00"
     },
     {
       "verified_scans": {},
@@ -304,6 +305,71 @@
     },
     {
       "verified_scans": {},
+      "id": "mdw-1263-2027-28",
+      "name": "钢琴演奏 · 本科（Klavier）",
+      "urgent": false,
+      "urls": [
+        "https://www.mdw.ac.at/1263/"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 1,
+      "last_success": "2027-01-01T12:13:27+01:00"
+    },
+    {
+      "verified_scans": {},
+      "id": "mdw-1264-2027-28",
+      "name": "钢琴演奏 · 硕士（Klavier）",
+      "urgent": false,
+      "urls": [
+        "https://www.mdw.ac.at/1264/"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 1,
+      "last_success": "2027-01-01T12:13:27+01:00"
+    },
+    {
+      "verified_scans": {},
+      "id": "mdw-1265-2027-28",
+      "name": "艺术歌曲合作钢琴 · 本科（Liedgestaltung Klavier）",
+      "urgent": false,
+      "urls": [
+        "https://www.mdw.ac.at/1265/"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 1,
+      "last_success": "2027-01-01T12:13:27+01:00"
+    },
+    {
+      "verified_scans": {},
+      "id": "mdw-1266-2027-28",
+      "name": "艺术歌曲合作钢琴 · 硕士（Liedgestaltung Klavier）",
+      "urgent": false,
+      "urls": [
+        "https://www.mdw.ac.at/1266/"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 1,
+      "last_success": "2027-01-01T12:13:27+01:00"
+    },
+    {
+      "verified_scans": {},
+      "id": "mdw-1289-2027-28",
+      "name": "歌剧艺术指导 · 硕士（Opernkorrepetition）",
+      "urgent": false,
+      "urls": [
+        "https://www.mdw.ac.at/1289/"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 1,
+      "last_success": "2027-01-01T12:13:27+01:00"
+    },
+    {
+      "verified_scans": {},
       "id": "music-fest-perugia-opera-gala-2027",
       "name": "佩鲁贾音乐节｜歌剧晚会演出申请",
       "urgent": false,
@@ -438,6 +504,21 @@
       "hold": false,
       "readable": 2,
       "last_success": "2027-01-01T02:55:04+01:00"
+    },
+    {
+      "verified_scans": {},
+      "id": "zinetti-futuri-interpreti-2027",
+      "name": "Zinetti「未来演奏家」国际比赛 · 钢琴独奏与四手联弹",
+      "urgent": false,
+      "urls": [
+        "https://concorsogaetanozinetti.it/futuri-interpreti/",
+        "https://concorsogaetanozinetti.it/wp-content/uploads/2026/11/Regolamento-Futuri-Interpreti-2027-v13nov.pdf",
+        "https://concorsogaetanozinetti.it/domanda-futuri-interpreti/"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 3,
+      "last_success": "2027-01-01T12:13:27+01:00"
     }
   ],
   "checks": {
@@ -491,9 +572,9 @@
       "dated_tracks": false
     },
     "https://www.agoralyricworld.com/_files/ugd/51fee6_24bd807e89544d648e8ffec08d7e841b.pdf": {
-      "last_seen_at": "2026-12-31T09:27:00+01:00",
+      "last_seen_at": "2027-01-01T12:13:27+01:00",
       "url": "https://www.agoralyricworld.com/_files/ugd/51fee6_24bd807e89544d648e8ffec08d7e841b.pdf",
-      "last_success": "2026-12-31T09:27:00+01:00",
+      "last_success": "2027-01-01T12:13:27+01:00",
       "signals": {
         "deadlines": [
           "2027-01-31"
@@ -504,7 +585,8 @@
       },
       "scan": false,
       "digest": "279682941d28d5e0768b739283cfe91708007c2e926e7e2fc58402f85e78d57c",
-      "signal_version": 4
+      "signal_version": 5,
+      "dated_tracks": false
     },
     "https://concorsogaetanozinetti.it/premio-zinetti-lirico/": {
       "last_seen_at": "2026-12-30T21:16:09+01:00",
@@ -1100,7 +1182,7 @@
       "signal_version": 4
     },
     "https://www.accademialiricaosimo.com/en/master-class/": {
-      "last_seen_at": "2027-01-01T02:55:04+01:00",
+      "last_seen_at": "2027-01-01T12:13:27+01:00",
       "url": "https://www.accademialiricaosimo.com/en/master-class/",
       "last_success": "2026-12-30T02:53:06+01:00",
       "signals": {
@@ -1247,6 +1329,147 @@
       },
       "changed_at": "2026-12-31T19:21:04+01:00",
       "dated_tracks": true
+    },
+    "https://www.mdw.ac.at/1289/": {
+      "last_seen_at": "2027-01-01T12:13:27+01:00",
+      "url": "https://www.mdw.ac.at/1289/",
+      "windows": {
+        "11. Jänner 2027 – 17. Februar 2027 (Studienbeginn Wintersemester 2027/28)": true
+      },
+      "last_success": "2027-01-01T12:13:27+01:00",
+      "signals": {
+        "deadlines": [],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "6205a621820bd4252b1e69d7539ac13792621dd9452de7f791b646e3c2fcb16b",
+      "signal_version": 5,
+      "dated_tracks": false
+    },
+    "https://www.mdw.ac.at/1266/": {
+      "last_seen_at": "2027-01-01T12:13:27+01:00",
+      "url": "https://www.mdw.ac.at/1266/",
+      "windows": {
+        "15. Februar 2027 – 07. April 2027 (Studienbeginn Wintersemester 2027/28)": true
+      },
+      "last_success": "2027-01-01T12:13:27+01:00",
+      "signals": {
+        "deadlines": [],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "390ad65a0911022758849b761410d4b76c600bb1bd19ce1effacc06353af6940",
+      "signal_version": 5,
+      "dated_tracks": false
+    },
+    "https://www.mdw.ac.at/1265/": {
+      "last_seen_at": "2027-01-01T12:13:27+01:00",
+      "url": "https://www.mdw.ac.at/1265/",
+      "windows": {
+        "15. Februar 2027 – 07. April 2027 (Studienbeginn Wintersemester 2027/28)": true
+      },
+      "last_success": "2027-01-01T12:13:27+01:00",
+      "signals": {
+        "deadlines": [],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "e39e9bebd9d94439b0979c1691d403c53115632ef218e9c74a7879434795499c",
+      "signal_version": 5,
+      "dated_tracks": false
+    },
+    "https://www.mdw.ac.at/1264/": {
+      "last_seen_at": "2027-01-01T12:13:27+01:00",
+      "url": "https://www.mdw.ac.at/1264/",
+      "windows": {
+        "15. Februar 2027 – 07. April 2027 (Studienbeginn Wintersemester 2027/28)": true
+      },
+      "last_success": "2027-01-01T12:13:27+01:00",
+      "signals": {
+        "deadlines": [],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "c5739fa79f56d2b71dddd65d81477de4085607bd64802c89e347128b1e277255",
+      "signal_version": 5,
+      "dated_tracks": false
+    },
+    "https://www.mdw.ac.at/1263/": {
+      "last_seen_at": "2027-01-01T12:13:27+01:00",
+      "url": "https://www.mdw.ac.at/1263/",
+      "windows": {
+        "15. Februar 2027 – 07. April 2027 (Studienbeginn Wintersemester 2027/28)": true
+      },
+      "last_success": "2027-01-01T12:13:27+01:00",
+      "signals": {
+        "deadlines": [],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "9ffa8c985d5f181193f5ecc260c8a549aa7c570cb8290849db28ec08f966942d",
+      "signal_version": 5,
+      "dated_tracks": false
+    },
+    "https://concorsogaetanozinetti.it/futuri-interpreti/": {
+      "last_seen_at": "2027-01-01T12:13:27+01:00",
+      "url": "https://concorsogaetanozinetti.it/futuri-interpreti/",
+      "last_success": "2027-01-01T12:13:27+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-04-02"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "a96d1d11935b75fa2d4d9f52342c13b291cf086facd9dcad32cb2aeff1dd451b",
+      "signal_version": 5,
+      "dated_tracks": false
+    },
+    "https://concorsogaetanozinetti.it/wp-content/uploads/2026/11/Regolamento-Futuri-Interpreti-2027-v13nov.pdf": {
+      "last_seen_at": "2027-01-01T12:13:27+01:00",
+      "url": "https://concorsogaetanozinetti.it/wp-content/uploads/2026/11/Regolamento-Futuri-Interpreti-2027-v13nov.pdf",
+      "last_success": "2027-01-01T12:13:27+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-04-02"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "7036d8243121812d21b4fa391adb8ba1b72b90617a1516a5f045950e8491e73d",
+      "signal_version": 5,
+      "dated_tracks": false
+    },
+    "https://concorsogaetanozinetti.it/domanda-futuri-interpreti/": {
+      "last_seen_at": "2027-01-01T12:13:27+01:00",
+      "url": "https://concorsogaetanozinetti.it/domanda-futuri-interpreti/",
+      "last_success": "2027-01-01T12:13:27+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-04-02"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "6dec4f5a5deba13326479231ffcfc36db5d24beca12fa0d2de1b4a882ec0c173",
+      "signal_version": 5,
+      "dated_tracks": false
     }
   }
 }
