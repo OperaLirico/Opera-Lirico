@@ -242,6 +242,25 @@ class AutoPublishTests(unittest.TestCase):
         shared = dict(curated, application_url=other[-1]["source_url"])
         self.assertEqual(p.exclude_curated_opportunities([other[-1]],[shared]),[other[-1]])
 
+    def test_translated_form_is_not_a_second_zinetti_competition(self):
+        root = "https://concorsogaetanozinetti.it/"
+        slug = "domanda-di-ammissione-concorso-lirico"
+        official = dict(id="zinetti", opportunity_type="vocal_competition",
+                        publisher_status="official", review_status="verified",
+                        publication_status="published", application_url=root+slug+"/",
+                        application_deadline_date="2027-03-22")
+        url = root+"en/"+slug+"-ing/"
+        form = dict(id="auto-en", source_url=url, opportunity_type="vocal_competition",
+                    application_deadline_date="2027-03-22")
+        aliases = [form, dict(form, source_url=url+"?utm_source=ig"),
+                   dict(form, source_url=root+"en/"+slug)]
+        distinct = [dict(form, application_deadline_date="2028-03-22"),
+                    dict(form, source_url=url.replace("lirico", "pianistico")),
+                    dict(form, source_url=url.replace(root, "https://example.it/")),
+                    dict(form, source_url=url+"?section=two"),
+                    dict(form, opportunity_type="music_competition")]
+        self.assertEqual(p.exclude_curated_opportunities(aliases+distinct, [official]), distinct)
+
     def test_competition_across_months_does_not_collapse_to_last_day(self):
         page = self.page(title="Concorso di canto lirico", content_excerpt=(
             "Sez. 8 Canto Lirico (solisti e gruppi max 4 elementi). Scadenza iscrizioni 15 Maggio 2027 "
