@@ -35,6 +35,28 @@ def require(condition, reason):
         raise ValueError(reason)
 
 
+def repeated_excerpts(pages):
+    """Report identical nonempty excerpts on distinct unreviewed articles.
+
+    A shared introduction alone does not establish a fault. Only schedule
+    automatic repairs where we know the publisher's article structure.
+    """
+    groups = {}
+    for page in pages:
+        if (page.get("fetch_status") != "ok" or page.get("extraction_status") != "html"
+                or page.get("review_status") != "pending_source_verification"
+                or page.get("publication_status") != "not_publishable"
+                or page.get("monitor_only") or page.get("fetch_error") or page.get("challenge_pending")
+                or not page.get("url") or page.get("url") != page.get("final_url")
+                or not page.get("content_sha256") or not page.get("source_domain")):
+            continue
+        text = (page.get("content_excerpt") or "").strip()
+        title = (page.get("title") or "").strip()
+        if len(text) >= 70 and title and title.casefold() not in text.casefold():
+            groups.setdefault((page["source_domain"], text), {})[page["url"]] = title.casefold()
+    return {url for group in groups.values() if len(set(group.values())) >= 3 for url in group}
+
+
 def verify_recovery(previous, merged, incoming, scheduled, receipts, confirmed_policies=frozenset()):
     """Independently reconcile the before/after ledger, before any file is written."""
     from urllib.parse import urlsplit
@@ -45,12 +67,16 @@ def verify_recovery(previous, merged, incoming, scheduled, receipts, confirmed_p
     require(scheduled <= observed.keys(), "missing scheduled recheck")
     recovered = []
     failed = []
+    repeated = repeated_excerpts(previous.values()) if any(
+        previous[url].get("fetch_status") == "ok" for url in scheduled) else set()
     for url in sorted(scheduled):
         old = previous[url]
         new = current[url]
         seen = observed[url]
         policy_only = old["fetch_status"] == "robots_unavailable" and not old.get("fetch_error")
-        if policy_only:
+        if url in repeated:
+            require(old.get("final_url") == url and not old.get("robots_status"), "invalid previous template")
+        elif policy_only:
             require(old.get("final_url") == url and old.get("content_sha256") and old.get("title")
                     and old.get("robots_status") in {"html_instead_of_robots", "invalid_robots_response",
                                                     "error_TimeoutError", "error_RemoteDisconnected"}
@@ -69,7 +95,7 @@ def verify_recovery(previous, merged, incoming, scheduled, receipts, confirmed_p
             require(new.get("content_sha256") == old.get("content_sha256"), "lost last known evidence")
             failed.append({"url": url, "result": seen.get("fetch_error") or seen["fetch_status"]})
             continue
-        require(new.get("final_url") in {url, old.get("final_url")}
+        require(new.get("final_url") == url
                 and urlsplit(new["final_url"]).netloc == urlsplit(url).netloc
                 and urlsplit(new["final_url"]).scheme == "https", "unverified recovery target")
         digest = seen.get("content_sha256", "")
@@ -81,10 +107,16 @@ def verify_recovery(previous, merged, incoming, scheduled, receipts, confirmed_p
                 and new.get("extracted_at") == new["last_seen_at"]
                 and "fetch_error" not in new and "consecutive_failures" not in new,
                 "incomplete recovery evidence")
+        if url in repeated:
+            require(url in confirmed_policies and new["final_url"] == url and not new.get("robots_status")
+                    and new["content_excerpt"].strip() != old["content_excerpt"].strip()
+                    and new["title"] == old["title"] and seen.get("article_scoped") is True,
+                    "template recheck lacks distinct article evidence")
         if policy_only:
             require(url in confirmed_policies and new["final_url"] == url and not new.get("robots_status"),
                     "policy recovery requires current permission")
-        recovered.append({"url": url, "before": "robots_unavailable" if policy_only else old["fetch_error"],
+        cause = "repeated_excerpt" if url in repeated else "robots_unavailable" if policy_only else old["fetch_error"]
+        recovered.append({"url": url, "before": cause,
                           "sha256": digest})
     return {"scheduled": len(scheduled), "restored": recovered, "pending": failed}
 
@@ -359,11 +391,13 @@ if __name__ == '__main__':
         sample = follow_failures(reviews["pages"], fixed_reference(),
                                  datetime.fromisoformat("2026-12-29T04:43:22+01:00"), now)
         result["original_failures"] = sample
+        repeated = repeated_excerpts(reviews["pages"])
+        result["repeated_excerpt_candidates"] = len(repeated)
         candidates = repair_candidates(reviews["pages"], now)
         result["broken_links_with_referrers"] = sum(bool(x["referrers"]) for x in candidates.values())
         result["alternate_directories"] = sum(bool(x["directory"]) for x in candidates.values())
         result['priority'] = 'check official conflicts' if metrics['held'] else 'check fetch errors'
-        result['decision'] = 'PARTIAL' if (metrics['held'] or sample['remaining']
+        result['decision'] = 'PARTIAL' if (metrics['held'] or sample['remaining'] or repeated
                                             or result['unresolved_including_policy_outages']) else 'PASS'
     finally:
         result['seconds'] = round(time.monotonic()-start,3)

@@ -6,7 +6,7 @@ until the destination host's robots.txt has been checked.
 """
 from __future__ import annotations
 
-from scripts.robots_evidence import InvalidPolicy, policy_text
+from scripts.robots_evidence import InvalidPolicy, policy_text, require_complete
 
 import re
 import time
@@ -101,6 +101,7 @@ def fetch_robots(origin: str) -> dict:
             if response.status != 200:
                 return {"status": "unavailable", "http_status": response.status,
                         "robots_url": robots_url, "reason": "unexpected_status"}
+            require_complete(body, getattr(response, "headers", {}))
             return {"status": "ok", "http_status": response.status,
                     "robots_url": response.geturl(),
                     "text": policy_text(body.decode("utf-8", "replace"))}

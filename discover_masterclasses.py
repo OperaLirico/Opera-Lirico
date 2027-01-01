@@ -10,7 +10,10 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from disciplines import specialist, identify
+from disciplines import identify, COURSE_TERMS
+from notice_dates import SIGNAL_RE as DATE_RE, full_date_parts, parsed_dates
+from notice_dates import extract_event_dates, CANCELLED_RE
+from extract_official_opportunity_pages import classify_date_mentions
 import time
 from datetime import date, datetime
 from pathlib import Path
@@ -28,7 +31,7 @@ PUBLISHED_PATH = ROOT / "data" / "masterclasses.json"
 TIMEOUT = 15
 DELAY = 1.0
 MASTERCLASS_RE = re.compile(
-    r"master.?class|masterclass|corso(?:\s+di)?\s+perfezionamento|"
+    COURSE_TERMS + r"|master.?class|masterclass|corso(?:\s+di)?\s+perfezionamento|"
     r"corsi?\s+di\s+canto|vocal\s+(?:course|intensive|coaching)|"
     r"collaborative piano studio|piano intensive|pianists? program(?:me)?|"
     r"corso (?:per|di) (?:maestr[io] collaborator[ei]|accompagnamento pianistico|pianoforte)|"
@@ -44,29 +47,6 @@ VOICE_RE = re.compile(
 NOISE_RE = re.compile(r"privacy|cookie|facebook|instagram|linkedin|youtube|newsletter", re.I)
 GENERIC_NAV_RE = re.compile(r"^(?:skip to (?:main )?content|salta al contenuto|vai al contenuto|home|menu|conservatorio|istituzione)$", re.I)
 GENERIC_LISTING_RE = re.compile(r"^(?:master.?class(?:es)?(?:\s*[-|–—:]\s*.+)?|corsi e master.?class(?:es)?\b.*|courses?\s*[|–-]\s*voice)$", re.I)
-NUMERIC_DATE_RE = re.compile(r"\b(\d{1,2})[./-](\d{1,2})[./-](20\d{2})\b")
-WORD_DATE_RE = re.compile(r"\b(\d{1,2})\s+([a-zà-ÿ]+)\s+(20\d{2})\b", re.I)
-MONTH_FIRST_DATE_RE = re.compile(r"\b([a-zà-ÿ]+)\s+(\d{1,2}),?\s+(20\d{2})\b", re.I)
-MONTHS = {
-    "jan": 1, "january": 1, "gennaio": 1,
-    "feb": 2, "february": 2, "febbraio": 2,
-    "mar": 3, "march": 3, "marzo": 3,
-    "apr": 4, "april": 4, "aprile": 4,
-    "may": 5, "maggio": 5,
-    "jun": 6, "june": 6, "giugno": 6,
-    "jul": 7, "july": 7, "luglio": 7,
-    "aug": 8, "august": 8, "agosto": 8,
-    "sep": 9, "sept": 9, "september": 9, "settembre": 9,
-    "oct": 10, "october": 10, "ottobre": 10,
-    "nov": 11, "november": 11, "novembre": 11,
-    "dec": 12, "december": 12, "dicembre": 12,
-}
-DATE_RE = re.compile(
-    r"\b(?:\d{1,2}[./-]\d{1,2}[./-]20\d{2}|"
-    r"\d{1,2}\s+[a-zà-ÿ]+\s+20\d{2}|"
-    r"[a-zà-ÿ]+\s+\d{1,2},?\s+20\d{2}|20\d{2})\b",
-    re.I,
-)
 MAX_TEXT = 30000
 MAX_LINKS = 8
 
@@ -77,27 +57,6 @@ def now_iso() -> str:
 
 def clean(value: str) -> str:
     return re.sub(r"\s+", " ", value or "").strip()
-
-
-def full_date_parts(value: str) -> list:
-    full_dates = []
-    for day, month, year in NUMERIC_DATE_RE.findall(value):
-        full_dates.append((day, int(month), year))
-    for day, name, year in WORD_DATE_RE.findall(value):
-        if month := MONTHS.get(name.casefold()):
-            full_dates.append((day, month, year))
-    for name, day, year in MONTH_FIRST_DATE_RE.findall(value):
-        if month := MONTHS.get(name.casefold()):
-            full_dates.append((day, month, year))
-    return full_dates
-
-
-def parsed_dates(parts):
-    for day, month, year in parts:
-        try:
-            yield date(int(year), month, int(day))
-        except ValueError:
-            continue
 
 
 def has_future_date(value: str, today: date | None = None) -> bool:
@@ -181,7 +140,7 @@ def extract_page(response, url: str) -> tuple[str, str, list[tuple[str, str]]]:
 
 
 def make_candidate(source: dict, url: str, title: str, text: str, checked_at: str,
-                   discovery_label: str = "") -> dict | None:
+                   discovery_label: str = "", *, registration_text: str = "") -> dict | None:
     configured_title = clean(source.get("title_hint", ""))
     blob = " ".join((title, discovery_label, configured_title, text))
     if is_generic_candidate_title(title, source.get("name", "")) and not discovery_label and not configured_title:
@@ -190,8 +149,16 @@ def make_candidate(source: dict, url: str, title: str, text: str, checked_at: st
     # page whose browser title is generic (for example, "Master Class").
     if not MASTERCLASS_RE.search(" ".join((title, discovery_label, configured_title))):
         return None
-    if not VOICE_RE.search(text) and not (specialist(discovery_label or configured_title or title) and specialist(text)):
+    if not VOICE_RE.search(text) and not (set(identify(discovery_label or configured_title or title)) & set(identify(text))):
         return None
+    international = source.get("country", "IT") != "IT"
+    if international:
+        # Never let a configured season or navigation label provide evidence.
+        blob = " ".join((title, text))
+        session_dates = extract_event_dates(blob)
+        if not session_dates:
+            return None
+        blob += "\n" + registration_text
     date_signals = DATE_RE.findall(blob)
     if not date_signals or not has_future_date(blob):
         return None
@@ -209,6 +176,13 @@ def make_candidate(source: dict, url: str, title: str, text: str, checked_at: st
     identity = hashlib.sha256((source["id"] + "|" + normalized_url).encode()).hexdigest()[:12]
     return {
         "candidate_id": identity,
+        **{k: source[k] for k in ("country", "timezone", "source_language") if source.get(k)},
+        **({
+            "explicit_dates": session_dates,
+            "application_deadline_candidates": sorted({m["date"] for m in classify_date_mentions(blob)
+                                                      if m["role"] == "application_deadline"}),
+            "cancellation_signal": bool(CANCELLED_RE.search(blob)),
+        } if international else {}),
         "disciplines": identify(candidate_title),
         "title_hint": candidate_title[:240],
         "source_name": source["name"],
@@ -218,7 +192,8 @@ def make_candidate(source: dict, url: str, title: str, text: str, checked_at: st
         "discovered_from": source["url"],
         "checked_at": checked_at,
         "discovery_status": "candidate_found",
-        "review_status": "pending_automatic_publication",
+        "review_status": ("pending_manual_review" if source.get("country", "IT") != "IT"
+                          else "pending_automatic_publication"),
         "publication_status": "not_published",
         "date_signals": date_signals[:12],
         "date_context": [
@@ -227,7 +202,8 @@ def make_candidate(source: dict, url: str, title: str, text: str, checked_at: st
         ],
         "evidence_excerpt": excerpt,
         "verification_note": (
-            "Discovery signal. Automatic publication requires an organiser-owned source, discipline relevance, future dates and retained page evidence."
+            "International source. Compare dates and eligibility with the original notice before publication."
+            if international else "Discovery signal. Automatic publication requires an organiser-owned source, discipline relevance, future dates and retained page evidence."
         ),
     }
 
@@ -255,6 +231,16 @@ def is_already_published(candidate: dict, published_items: list[dict]) -> bool:
                 or item.get("publication_status") != "published"):
             continue
         if canonical_url(item.get("source_url", "")) != candidate_url:
+            continue
+        if item.get("country", "IT") != "IT" or candidate.get("country", "IT") != "IT":
+            if candidate.get("country") != item.get("country") or candidate.get("cancellation_signal"):
+                continue
+            dates = set(candidate.get("explicit_dates", []))
+            expected = {(item.get(key) or "")[:10] for key in ("start_at", "end_at")}
+            deadline = (item.get("application_deadline_date") or item.get("application_deadline_at") or "")[:10]
+            if (expected <= dates and max(dates)[:4] <= max(expected)[:4]
+                    and set(candidate.get("application_deadline_candidates", [])) == ({deadline} if deadline else set())):
+                return True
             continue
         teacher_names = [clean(part).casefold() for part in (item.get("teacher") or "").split(";")]
         if any(name and name in candidate_evidence for name in teacher_names):
@@ -313,10 +299,13 @@ def deduplicate_candidates(items: list[dict]) -> list[dict]:
 
 def preserve_review_state(fresh: dict, previous: dict, checked_at: str) -> dict:
     """Keep first-seen metadata and compatible legacy decisions across refreshes."""
+    review = previous.get("review_status", fresh.get("review_status", "pending_automatic_publication"))
+    if review in {"pending_manual_review", "pending_automatic_publication"}:
+        review = "pending_manual_review" if fresh.get("country", "IT") != "IT" else "pending_automatic_publication"
     return {
         **fresh,
         "first_seen_at": previous.get("first_seen_at", checked_at),
-        "review_status": ("pending_automatic_publication" if previous.get("review_status") == "pending_manual_review" else previous.get("review_status", "pending_automatic_publication")),
+        "review_status": review,
         "review_notes": previous.get("review_notes", ""),
         "reviewed_at": previous.get("reviewed_at", ""),
     }
@@ -363,7 +352,12 @@ def discover() -> dict:
     found: dict[str, dict] = {}
     errors: list[dict] = []
 
+    checks = []
     for source in config.get("sources", []):
+        international = source.get("country", "IT") != "IT"
+        if international:
+            check = {"id": source["id"], "country": source["country"], "status": "unavailable"}
+            checks.append(check)
         try:
             response, access = fetch_allowed(source["url"])
             status = getattr(response, "status", 0) or 0
@@ -373,8 +367,28 @@ def discover() -> dict:
                 continue
             page_url = access.get("final_url") or source["url"]
             title, text, links = extract_page(response, page_url)
-            candidate = make_candidate(source, page_url, title, text, checked_at)
-            if candidate and not already_listed(candidate):
+            registration_text = ""
+            if international:
+                # Single programme pages only. A second page can contain the
+                # registration terms, but it may not cross organiser domains.
+                links = []
+                terms_url = source.get("deadline_url")
+                if terms_url:
+                    if source_status(page_url, terms_url, "official") != "official":
+                        raise ValueError("Invalid terms host")
+                    terms, policy = fetch_allowed(terms_url)
+                    if (terms is None or not policy.get("allowed") or getattr(terms, "status", 0) != 200
+                            or source_status(page_url, policy.get("final_url") or terms_url, "official") != "official"):
+                        errors.append({"source": source["name"], "url": terms_url, "status": "terms_unavailable"})
+                        continue
+                    registration_text = extract_page(terms, terms_url)[1]
+            candidate = make_candidate(source, page_url, title, text, checked_at, registration_text=registration_text)
+            listed = bool(candidate and already_listed(candidate))
+            if international:
+                check["status"] = "dates_matched" if listed else "review_required"
+                if candidate:
+                    check["deadlines"] = candidate["application_deadline_candidates"]
+            if candidate and not listed:
                 found[candidate["candidate_id"]] = candidate
 
             # Follow only clearly labelled masterclass/course links from the
@@ -416,6 +430,7 @@ def discover() -> dict:
         "candidate_count": len(deduplicated),
         "new_or_refreshed_this_run": len(found),
         "fetch_errors": errors,
+        "international_checks": checks,
         "items": deduplicated,
     }
     CANDIDATES_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

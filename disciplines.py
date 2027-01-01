@@ -12,6 +12,29 @@ RULES = {
     "piano": r"pianoforte|pianist[aei] solist[aei]|recital pianistic[oi]|cors[oi] pianistic[oi]|piano intensive|concors[oi] (?:internazional[ei] )?pianistic[oi]|perfezionamento pianistico|accademia pianistica|piano (?:solo|competition|master ?class|academy|festival|program(?:me)?|performance)|young pianist[s]? program(?:me)?|solo piano|master ?class (?:for |di )?piano",
     "vocal": r"cantant[ei]|singers?|canto(?: lirico)?|singing|vocal(?:ists?)?|voice|artisti del coro|sopran[oi]s?|mezzosopran[oi]|contralt[oi]|tenor[ei]?s?|bariton[oe]s?|bass[oi]",
 }
+# Match the advertised role first. Korrepetition denotes coaching, while
+# Liedbegleitung identifies a pianist working in a song duo.
+RULES["opera_coaching"] += (
+    r"|korrepetition|korrepetitor(?:in|en|innen)?|solorepetitor(?:in|en|innen)?|"
+    r"chefs? de chant|vocal coaching|opera repetiteurs?|rehearsal pianists?")
+RULES["collaborative_piano"] += (
+    r"|liedbegleitung|liedbegleiter(?:in|innen)?|klavierbegleiter(?:in|innen)?|"
+    r"liedduos?|gesang und klavier im duo|pianistes? accompagnat(?:eurs?|rices?)|"
+    r"accompagnement (?:au piano|pianistique)|piano accompaniment|accompanying pianists?")
+RULES["piano"] += (
+    r"|klavier|klaviersolo|klaviermeisterkurs(?:e)?|klavierwettbewerb(?:e)?|"
+    r"(?:master ?class|stage|concours|cours|academie)(?: international[e]?)? (?:de |pour )?piano|"
+    r"piano (?:summer school|course|concerto competition)|summer school for pianists")
+RULES["vocal"] += (
+    r"|gesang|gesangs(?:kurs|wettbewerb|meisterkurs)|opern?gesang|sanger(?:in|innen)?|sanger[:*]innen|"
+    r"chant(?: lyrique| baroque)?|chanteu(?:rs?|ses?)|artistes? lyriques?|song recital")
+COURSE_TERMS = r"meisterkurse?|meisterklasse[n]?|sommerakademie|klaviermeisterkurs|gesangsmeisterkurs|stage de (?:piano|chant)|cours de ma[iî]tre|acad[eé]mie de (?:chant|piano)|(?:piano )?summer school"
+CALL_TERMS = r"vorsingen|wettbewerb|ausschreibung|bewerbungsschluss|anmeldeschluss|concours|candidatures?|inscriptions?|auditions?"
+SUPPLIED = re.compile(
+    r"\b(?:mit (?:klavierbegleitung|korrepetition)|avec (?:un[e]? )?(?:pianiste accompagnat(?:eur|rice)|accompagnement au piano)|"
+    r"(?:klavierbegleiter(?:in)?|korrepetitor(?:in)?|korrepetition) (?:wird gestellt|vorhanden|steht zur verfugung)|"
+    r"pianiste accompagnat(?:eur|rice) (?:est |sera )?(?:fourni[e]?|mis[e]? a disposition)|"
+    r"(?:collaborative|accompanying) pianist (?:will be |is )?(?:provided|available))\b")
 PATTERNS = {key: re.compile(r"\b(?:" + rule + r")\b") for key, rule in RULES.items()}
 SUPPORT = re.compile(r"\b(?:con|incluso|compreso|fornito|disponibile|previsto|a disposizione) (?:un[ao]? )?(?:pianist[aei] accompagnat(?:or[ei]|ric[ei])|accompagnamento pianistico)\b|"
                      r"\b(?:pianist[aei] accompagnat(?:or[ei]|ric[ei])|accompagnamento pianistico) (?:e |sara |viene )?(?:fornit[oa]|mess[oa] a disposizione|a disposizione|inclus[oa]|compres[oa]|disponibile|su richiesta)\b|"
@@ -22,7 +45,8 @@ SUPPORT = re.compile(r"\b(?:con|incluso|compreso|fornito|disponibile|previsto|a 
 
 def identify(label):
     text = ''.join(c for c in unicodedata.normalize("NFKD", label.casefold()) if not unicodedata.combining(c))
-    text = SUPPORT.sub(" ", re.sub(r"[-_\s]+", " ", text))
+    text = SUPPORT.sub(" ", SUPPLIED.sub(" ", re.sub(r"[-_\s]+", " ", text)))
+    text = re.sub(r"\b(liedduos? aus gesang und )klavier\b", r"\1", text)
     if re.search(r"\bcantanti esterni\b",text) and "supporto della didattica" in text:
         return ["vocal"]
     found = set()

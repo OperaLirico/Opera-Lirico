@@ -5,6 +5,11 @@ on:
     branches: [main]
     paths:
       - "discover_masterclasses.py"
+      - "notice_dates.py"
+      - "tests/test_multilingual_notices.py"
+      - "extract_official_opportunity_pages.py"
+      - "discover_italian_vocal_web.py"
+      - "social_sources.py"
       - "scripts/save-masterclass-queue.sh"
       - "tests/test_masterclass_queue.py"
       - "disciplines.py"
@@ -44,7 +49,7 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
       - name: Run discovery tests
-        run: python -m unittest tests.test_masterclass_discovery tests.test_masterclass_queue -v
+        run: python -m unittest tests.test_masterclass_discovery tests.test_masterclass_queue tests.test_multilingual_notices -v
       - name: Refresh and safely save review queue
         if: github.event_name != 'pull_request'
         shell: bash
@@ -73,6 +78,14 @@ jobs:
               f"- Updated at: {data.get('updated_at', 'unknown')}",
               "- Queue writes: rebuild for changed inputs, retry unrelated updates without refetching pages",
           ]
+          checks = data.get("international_checks", [])
+          matched = sum(row["status"] == "dates_matched" for row in checks)
+          lines.append(f"- International date checks: {matched}/{len(checks)} matched")
+          for row in checks:
+              if row["status"] != "dates_matched":
+                  message = f"{row['id']} ({row['country']}): {row['status']}"
+                  lines.append("- " + message)
+                  print("::warning::" + message)
           if errors:
               lines.append("### Sources needing attention")
               for error in errors[:20]:

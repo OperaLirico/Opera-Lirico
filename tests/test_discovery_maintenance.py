@@ -236,6 +236,9 @@ class OfficialRecoveryTests(unittest.TestCase):
                        {"canonicals":[self.url]*2}, {"canonicals":["https://school.example/"]}):
             self.assertFalse(readable_recovery(self.old, page | change, self.url, "html"))
         self.assertFalse(readable_recovery(self.old, page, "https://other.example/", "html"))
+        other = self.url + "different-notice/"
+        self.assertFalse(readable_recovery(self.old | dict(final_url=other),
+                                           page | dict(canonicals=[other]), other, "html"))
         self.assertFalse(readable_recovery(self.old, page, self.url, "pdf_no_text"))
 
     def test_receipt_rejects_rewrites_missing_items_and_approval(self):
@@ -388,6 +391,93 @@ class OfficialRecoveryTests(unittest.TestCase):
             response.read.return_value = body
             with patch.object(m.urllib.request,"urlopen",return_value=response):
                 self.assertEqual(m.get_robots(self.url),(None,expected))
+
+    def test_chorus_audition_does_not_require_a_named_voice_type(self):
+        from extract_official_opportunity_pages import classify_page
+        def kind(title, text=""):
+            return classify_page(title, "", text, self.url)["classification"]
+        self.assertEqual(kind("Selezione di coristi per la formazione del Coro", "Coro e orchestra"),
+                         "potential_vocal_opportunity")
+        self.assertEqual(kind("Domanda di Partecipazione alla Selezione del Coro di Voci Bianche"),
+                         "potential_vocal_opportunity")
+        self.assertEqual(kind("Audizioni coro di voci bianche", "I bambini che hanno presentato domanda sono convocati"),
+                         "vocal_reference")
+        self.assertEqual(kind("Graduatoria audizioni coro"), "vocal_reference")
+        for other in ("Ammissione direzione di coro", "Bando di concorso per maestro del coro",
+                      "Bando per pianoforte", "Concorso di composizione per coro"):
+            self.assertNotEqual(kind(other),"potential_vocal_opportunity")
+
+    def test_sidebar_markers_are_not_an_article_or_its_attachments(self):
+        import extract_official_opportunity_pages as m
+        url = "https://www.fondazioneguidodarezzo.com/chorus/"
+        head = (f'<meta property="og:url" content="{url}"><meta property="og:type" content="article">'
+                '<link rel="canonical" href="/chorus/"><title>Coro</title>')
+        body = ('<div class="elementor-widget-theme-post-content"><p>Selezione coristi. '
+                + "Documenti necessari per partecipare alla selezione. " * 3
+                + '<a href="/domanda.pdf">Domanda</a></p></div>')
+        teaser = '<article>Notizie di Natale <a href="/altro.pdf">Altro</a></article>'
+        page = m.extract_html_page(head + body + teaser, url)
+        self.assertTrue(page["article_scoped"])
+        self.assertIn("Selezione coristi", page["text"])
+        self.assertNotIn("Natale",page["text"])
+        self.assertEqual(page["pdf_links"],["https://www.fondazioneguidodarezzo.com/domanda.pdf"])
+        for markup in (head + teaser, head + body + body + teaser):
+            missing = m.extract_html_page(markup, url)
+            self.assertFalse(missing["article_scoped"])
+            self.assertFalse(missing["text"])
+            self.assertFalse(m.readable_recovery(dict(url=url), missing, url, "html"))
+        self.assertIn("Natale",m.extract_html_page(teaser,url)["text"])
+
+    def test_second_canonical_needs_independent_article_identity(self):
+        import extract_official_opportunity_pages as m
+        url = "https://www.turchini.it/singing/"
+        old = dict(url=url, final_url=url, title="Canto", content_sha256="b"*64)
+        raw = (f'<meta property="og:url" content="{url}"><meta property="og:type" content="article">'
+               '<title>Canto</title>' + '<link rel="canonical" href="/singing/">'*2
+               + '<div class="text-wrapper">' + "Audizioni di canto barocco. "*5 + '</div>')
+        page = m.extract_html_page(raw,url)
+        self.assertTrue(m.readable_recovery(old,page,url,"html"))
+        for change in (dict(title="Other"),dict(content_sha256=""),dict(final_url=url+"next/")):
+            self.assertFalse(m.readable_recovery(old|change,page,url,"html"))
+        for changed in (raw.replace('og:url','og:foo'), raw.replace('text-wrapper','other'),
+                        raw.replace('/singing/"','/other/"',1), raw+'<link rel="canonical" href="/">'):
+            self.assertFalse(m.readable_recovery(old,m.extract_html_page(changed,url),url,"html"))
+
+    def test_repeated_excerpt_budget_and_independent_receipt(self):
+        from rea_weekly_check import repeated_excerpts, verify_recovery
+        from extract_official_opportunity_pages import template_rechecks
+        domain = "fondazioneguidodarezzo.com"
+        urls = [f"https://www.{domain}/coro-{i}/" for i in range(12)]
+        pages = {u:dict(url=u, final_url=u, title=f"Coro {i}", content_excerpt="Altre notizie "*10,
+                        source_domain=domain, extraction_status="html", fetch_status="ok",
+                        content_sha256="b"*64, last_seen_at=self.old["last_seen_at"],
+                        publication_status="not_publishable", review_status="pending_source_verification")
+                 for i,u in enumerate(urls)}
+        def picks(budget, reserved=()):
+            return template_rechecks(pages,pages,{domain:{}},self.now,reserved,budget)
+        self.assertFalse(repeated_excerpts(list(pages.values())[:2]))
+        self.assertEqual(repeated_excerpts(pages.values()),set(urls))
+        self.assertEqual(len(picks(24)),8)
+        self.assertEqual(len(picks(24,[{"source_domain":domain}]*7)),1)
+        self.assertFalse(picks(1,[{"source_domain":domain}]))
+        u=urls[0]
+        for change in (dict(review_status="verified"),dict(monitor_only=True),dict(final_url=u+"another"),
+                       dict(last_seen_at=self.now.isoformat()),dict(robots_status="http_403")):
+            old=pages[u]
+            pages[u]=old|change
+            self.assertNotIn(u,{r["url"] for r in picks(24)})
+            pages[u]=old
+        result=pages[u]|dict(content_excerpt="Voci richieste "*10,article_scoped=True,content_sha256="c"*64,
+                             last_seen_at=self.now.isoformat(),extracted_at=self.now.isoformat())
+        def check(value, confirmed):
+            return verify_recovery(pages,[value],[value],{u},{u:(u,"c"*64)},confirmed)
+        self.assertEqual(check(result,{u})["restored"][0]["before"],"repeated_excerpt")
+        for change in (dict(title="Another"),dict(article_scoped=False),
+                       dict(content_excerpt=pages[u]["content_excerpt"])):
+            with self.assertRaises(ValueError):
+                check(result|change,{u})
+        with self.assertRaises(ValueError):
+            check(result,set())
 
     def test_poster_and_navigation_are_not_application_text(self):
         from extract_official_opportunity_pages import has_article_text

@@ -3,7 +3,8 @@
 set -euo pipefail
 queue=data/masterclass_candidates.json
 sources=(data/masterclass_sources.json data/masterclasses.json "$queue")
-code=(discover_masterclasses.py robots_policy.py disciplines.py requirements.txt
+code=(discover_masterclasses.py robots_policy.py disciplines.py notice_dates.py requirements.txt
+      extract_official_opportunity_pages.py discover_italian_vocal_web.py social_sources.py
       scripts/save-masterclass-queue.sh .github/workflows/discover-masterclasses.yml)
 
 git diff --quiet && git diff --cached --quiet || { echo "Expected clean tracked files" >&2; exit 1; }

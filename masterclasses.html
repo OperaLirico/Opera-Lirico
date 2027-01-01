@@ -34,7 +34,7 @@
 
 
 <link rel="stylesheet" href="assets/site-system.css?v=edition4">
-<script src="edition.js?v=14" defer></script>
+<script src="edition.js?v=15" defer></script>
 </head>
 <body class="master-page">
 <header class="topbar nav">
@@ -62,13 +62,13 @@
   <div class="master-head-inner">
     <div class="eyebrow">Corsi di perfezionamento</div>
     <h1 id="master-title">大师班与进修</h1>
-    <p class="master-description" data-moment="word-highlight">按导师、城市或开课时间找课。</p>
+    <p class="master-description" role="note" data-moment="word-highlight">按国家、城市或导师找课，也可以用原文搜索。</p>
     <span id="masterCountHero" role="status" hidden></span>
     <a class="master-hero-cta" href="#masterList">查看近期课程</a>
   </div>
 </section>
-<section id="masterList" class="master-list-section wrap" aria-labelledby="master-list-title"><div class="master-list-inner"><div class="master-list-overview"><div class="master-list-head"><div><span id="masterEyebrow" hidden>Corsi</span><h2 id="master-list-title">近期课程</h2><p id="masterListDescription">日期按意大利当地时间显示。</p></div><span id="masterCount" class="master-count">正在载入…</span></div></div><a id="masterDetailBack" class="master-detail-back" href="masterclasses.html#masterList" hidden>返回课程列表</a><div data-disciplines></div><form id="masterFilters" class="master-filters" role="search" aria-label="搜索和筛选大师班">
-  <label class="master-search">关键词<input id="masterSearch" type="search" placeholder="专业、导师或城市" autocomplete="off"></label>
+<section id="masterList" class="master-list-section wrap" aria-labelledby="master-list-title"><div class="master-list-inner"><div class="master-list-overview"><div class="master-list-head"><div><span id="masterEyebrow" hidden>Corsi</span><h2 id="master-list-title">近期课程</h2><p id="masterListDescription">课程日期按举办地当地时间显示。</p></div><span id="masterCount" class="master-count">正在载入…</span></div></div><a id="masterDetailBack" class="master-detail-back" href="masterclasses.html#masterList" hidden>返回课程列表</a><div data-disciplines></div><form id="masterFilters" class="master-filters" role="search" aria-label="搜索和筛选大师班">
+  <label class="master-search">关键词<input id="masterSearch" type="search" placeholder="如 卡塞尔钢伴、Klavier" autocomplete="off"></label>
   <label>城市<select id="masterCity"><option value="all">全部城市</option></select></label>
   <label>报名截止<select id="masterDeadline"><option value="all">全部安排</option><option value="known">截止日期已确认</option><option value="unknown">日期未公布或待确认</option></select></label>
   <label>报名状态<select id="courseState"><option value="">全部状态</option><option value="open">开放报名</option><option value="preview">课程预告</option><option value="unconfirmed">报名待确认</option><option value="closed">已截止</option></select></label>
@@ -83,7 +83,6 @@
 const esc=s=>String(s??"").replace(/[&<>\"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=s=>Opera.safeLink(s);
 const fmt=s=>{if(!s)return "";const d=new Date(s);return Number.isNaN(d.getTime())?"":new Intl.DateTimeFormat("zh-CN",{timeZone:"Europe/Rome",year:"numeric",month:"long",day:"numeric"}).format(d)};
-const romeTodayDate=()=>{const parts=new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Rome",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const values=Object.fromEntries(parts.filter(part=>part.type!=="literal").map(part=>[part.type,part.value]));return values.year+"-"+values.month+"-"+values.day};
 const teacherLabel=s=>String(s||"").split(";").map(v=>v.trim()).filter(Boolean).map(v=>v.replace(/^accompagnamento pianistico\s*:\s*/i,"钢琴合作：").replace(/^pianista e concertatore\s*:\s*/i,"钢琴合作与音乐指导：")).join("；");
 const formatLocation=s=>String(s||"").replace(/\b\d{5}\b\s*/g,"").replace(/\b(Via|Viale|Piazza|Piazzale|Corso|Largo|Strada|Vicolo|Rue|Street|Avenue)\s+([^,]+?)\s+\d+[A-Za-z]?(?=,|$)/gi,"$1 $2").replace(/\s*,\s*,/g,",").replace(/\s{2,}/g," ").replace(/^,\s*|,\s*$/g,"").trim();
 function registrationState(item){
@@ -98,7 +97,7 @@ function renderCard(x){
  const source=safeUrl(x.source_url),apply=safeUrl(x.application_url);
  const deadlineRaw=x.application_deadline_at||x.application_deadline_date||"";
  const deadline=x.application_deadline_at?Opera.label(x.application_deadline_at):deadlineRaw?fmt(deadlineRaw):"";
- const deadlinePassed=deadlineRaw&&String(deadlineRaw).slice(0,10)<romeTodayDate();
+ const deadlinePassed=deadlineRaw&&String(deadlineRaw).slice(0,10)<Opera.localDay(x);
  const statusKey=registrationState(x);
  const statusLabel=statusKey==="closed"?"已截止":statusKey==="preview"?"课程预告":Opera.statusLabel(x);
 
@@ -119,7 +118,7 @@ function renderCard(x){
   x.fee_label_zh?["费用",x.fee_label_zh.replace(/^费用(?=尚未公布)/,"")]:(x.fee_eur!=null?["费用",x.fee_eur===0?"免费":"€"+x.fee_eur]:["费用","尚未公布"]),
   x.language?["授课语言",x.language]:null,
   statusKey==="preview"&&Date.parse(x.application_open_at)>Date.now()?["开始报名",Opera.label(x.application_open_at)]:null,
-  deadline?[x.confirmation_required?"原公告截止":"报名截止",deadline]:statusKey==="closed"?null:x.tracks?.length?["报名截止","请向主办方确认"]:["报名时间","尚未公布"]
+  deadline?[x.confirmation_required?"原公告截止":"报名截止",deadline]:statusKey==="closed"?null:x.tracks?.length?["报名截止","请向主办方确认"]:x.country&&x.country!=="IT"?["报名截止","官网未列出截止日"]:["报名时间","尚未公布"]
  ].filter(Boolean);
 
  const factsHtml=facts.map(([label,value])=>'<div class="master-fact"><dt>'+esc(label)+'</dt><dd class="'+(label==="费用"?"master-fee":"")+'">'+esc(value)+'</dd></div>').join("");
@@ -157,7 +156,7 @@ async function init(){
     if(/^(puglia|marche|lombardia|veneto|emilia-romagna|piemonte|toscana|umbria|lazio|liguria|sicilia|sardegna|campania)$/i.test(parts.at(-1)))parts.pop();
     return parts.length===1 && /academy|accademia|teatro|scuola/i.test(parts[0])?"":parts.at(-1)||"";
   };
-  [...new Set(items.map(item=>cityOf(item.location)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh")).forEach(value=>city.add(new Option(value,value)));
+  [...new Set(items.map(item=>item.city||cityOf(item.location)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh")).forEach(value=>city.add(new Option(value,value)));
   const render=()=>{
     const detail=detailId?items.find(item=>String(item.id)===detailId):null;
     if(detailId){
@@ -167,7 +166,7 @@ async function init(){
       document.getElementById("master-list-title").setAttribute("aria-level","1");
       document.getElementById("masterEyebrow").textContent="Corso";
       document.getElementById("master-list-title").textContent="课程详情";
-      document.getElementById("masterListDescription").textContent=detail?"时间按意大利当地时间显示。":"这门课已不在近期课程里。";
+      document.getElementById("masterListDescription").textContent=detail?"课程日期按举办地当地时间显示。":"这门课已不在近期课程里。";
       document.getElementById("masterFilters").hidden=true;status.hidden=true;detailBack.hidden=false;
       root.innerHTML=detail?renderCard(detail):'<div class="master-empty">请返回课程列表查看其他课程。</div>';
       document.getElementById("masterCount").textContent=detail?"1 门课":"未找到课程";
@@ -184,12 +183,12 @@ async function init(){
       if(!exactTitle&&!Opera.fits(item,subject.id))return false;
       const tracks=(item.tracks||[]).filter(t=>Opera.fits(t)).map(t=>[t.role,t.materials_zh].join(" "));
       const text=Opera.canon([Opera.subjectLabel(item),...tracks,item.title,title,item.teacher,
-        Opera.funding(item),item.location,Opera.translated(item.location),item.focus_zh,Opera.courseDates(item),
+        Opera.funding(item),item.location,Opera.coursePlace(item),item.source_name,"大师班",Opera.translated(item.location),item.focus_zh,Opera.courseDates(item),
         item.instrument_or_voice,Opera.auditionText(item.description_zh)].filter(Boolean).join(" "));
       const hasDeadline=!item.confirmation_required&&Boolean(item.application_deadline_at||item.application_deadline_date);
       return (!stateFilter.value||registrationState(item)===stateFilter.value)
-        && (exactTitle||!subject.text||text.includes(subject.text))
-        && (selectedCity==="all"||cityOf(item.location)===selectedCity)
+        && (exactTitle||!subject.text||subject.text.split(/\s+/).every(word=>text.includes(word)))
+        && (selectedCity==="all"||(item.city||cityOf(item.location))===selectedCity)
         && (selectedDeadline==="all"||(selectedDeadline==="known"?hasDeadline:!hasDeadline));
     });
     const deadlineValue=item=>item.application_deadline_at||item.application_deadline_date||"9999-12-31";
