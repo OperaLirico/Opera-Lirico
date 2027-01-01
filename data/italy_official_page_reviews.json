@@ -64056,7 +64056,7 @@
         "Fondazione Pietà de’ Turchini"
       ],
       "extracted_at": "2026-12-19T18:38:11+01:00",
-      "last_seen_at": "2027-01-01T02:55:30+01:00",
+      "last_seen_at": "2027-01-01T19:05:48+01:00",
       "last_modified": "",
       "fetch_status": "fetch_error",
       "content_type": "text/html; charset=UTF-8",
@@ -64089,8 +64089,8 @@
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_seen_at": "2026-12-19T18:38:11+01:00",
-      "consecutive_failures": 2,
-      "fetch_error": "unconfirmed_content"
+      "consecutive_failures": 3,
+      "fetch_error": "HTTP 503"
     },
     {
       "url": "https://conservatorio.net/ammissioni-a-a-26-27-sessione-autunnale-corsi-di-formazione-di-base/",
@@ -306834,9 +306834,9 @@
       "pdf_links": [],
       "related_announcement_links": [],
       "content_sha256": "9a58bf384fc85681e337645dcff96d5a97fd213b1f9d94778ea46043755bc300",
-      "classification": "excluded_instrumental_only",
-      "has_voice_signal": false,
-      "has_singer_specific_signal": false,
+      "classification": "potential_vocal_opportunity",
+      "has_voice_signal": true,
+      "has_singer_specific_signal": true,
       "has_opportunity_signal": true,
       "event_date_candidates": [
         "2000-12-28",
@@ -495289,15 +495289,67 @@
       "source_names": [
         "Conservatorio statale di musica di Rovigo “Francesco Venezze”"
       ],
-      "extracted_at": "2026-12-14T10:31:45+01:00",
-      "last_seen_at": "2026-12-14T10:31:45+01:00",
-      "fetch_status": "fetch_error",
-      "fetch_error": "HTTP 200",
-      "extractor_version": 4,
-      "classification": "not_reviewed",
+      "extracted_at": "2027-01-01T19:05:48+01:00",
+      "last_seen_at": "2027-01-01T19:05:48+01:00",
+      "fetch_status": "ok",
+      "extractor_version": 6,
+      "classification": "excluded_faculty_admin",
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
-      "first_seen_at": "2026-12-09T12:11:44+01:00"
+      "first_seen_at": "2026-12-09T12:11:44+01:00",
+      "final_url": "https://conservatoriorovigo.it/wp-content/uploads/2026/09/Verbale-n.-1-criteri-di-valutazione-Bibliografia-AFAM040.pdf",
+      "last_modified": "Fri, 18 Sep 2026 07:41:54 GMT",
+      "content_type": "application/pdf",
+      "extraction_status": "pdf_text",
+      "monitor_only": false,
+      "title": "",
+      "meta_description": "",
+      "content_excerpt": "1. Conservatorio di Musica “F. Venezze” di Rovigo - Corso del Popolo, 241 - 45100 Rovigo CF 80008520290 Tel: 0425 22273 PEC: conservatoriorovigo@pcert.postecert.it www.conservatoriorovigo.it VERBALE N. 1 BANDO PER IL RECLUTAMENTO A TEMPO DETERMINATO DI DOCENTI NEI CONSERVATORI DI MUSICA AFAM040 Musicologia e storia della musica -profilo: Bibliografia e biblioteconomia musicale ex CODM/01, Prot. n. 7662/DC3 del 13/07/2026 - insediamento della comm",
+      "pdf_text_check": {
+        "checked": 5,
+        "more": false,
+        "without_text": [
+          5
+        ]
+      },
+      "pdf_links": [],
+      "related_announcement_links": [],
+      "content_sha256": "f3979b6d2c7b71e64b74accda6d7154ee380bd3309092a91eb92b743c8bec6c7",
+      "disciplines": [],
+      "has_voice_signal": false,
+      "has_singer_specific_signal": false,
+      "has_opportunity_signal": true,
+      "event_date_candidates": [
+        "2026-07-13",
+        "2026-09-04",
+        "2026-09-15",
+        "2026-10-01"
+      ],
+      "application_deadline_candidates": [],
+      "classified_event_date_candidates": [],
+      "date_mentions": [
+        {
+          "date": "2026-07-13",
+          "role": "unknown",
+          "evidence": "2026-07-13"
+        },
+        {
+          "date": "2026-09-15",
+          "role": "unknown",
+          "evidence": "2026-09-15"
+        },
+        {
+          "date": "2026-09-04",
+          "role": "unknown",
+          "evidence": "2026-09-04"
+        },
+        {
+          "date": "2026-10-01",
+          "role": "unknown",
+          "evidence": "2026-10-01"
+        }
+      ],
+      "event_date_status": "past_dates_only"
     },
     {
       "url": "https://www.fondazioneguidodarezzo.com/wp-content/uploads/2026/12/Elenco-ammessi-e-calendario-prove.pdf",
@@ -531412,96 +531464,56 @@
   "next_page_index": 5118,
   "extractor_version": 6,
   "last_targeted_recheck": {
-    "started_at": "2027-01-01T11:58:25+01:00",
-    "candidate_pages_available": 10036,
+    "started_at": "2027-01-01T19:05:48+01:00",
+    "candidate_pages_available": 10112,
     "backlog_before": {
-      "instrumental": 525,
-      "results_or_admin": 977,
-      "historic": 1868,
-      "active": 506,
-      "duplicate": 52
+      "active": 434,
+      "results_or_admin": 981,
+      "historic": 1874,
+      "duplicate": 55,
+      "instrumental": 527
     },
-    "new_reads": 1,
-    "pages_checked": 10,
-    "pages_read": 9,
+    "new_reads": 0,
+    "pages_checked": 2,
+    "pages_read": 1,
     "text_pending": 0,
     "access_limited": 0,
     "additional_sources": 0,
-    "successful_domains": 2,
+    "successful_domains": 1,
     "directory_reads": 0,
-    "potential_vocal_opportunities": 7,
-    "vocal_references": 1,
-    "pdf_pages": 0,
+    "potential_vocal_opportunities": 0,
+    "vocal_references": 0,
+    "pdf_pages": 1,
     "fetch_errors": 1,
     "recovery": {
-      "scheduled": 10,
+      "scheduled": 2,
       "restored": [
         {
-          "url": "https://www.fondazioneguidodarezzo.com/41-concorso-polifonico-nazionale-guido-darezzo/",
-          "before": "repeated_excerpt",
-          "sha256": "cc74ebdec1ebddf8c4fdc88727cbece283e4117b86f2fcb705622780c1d251b1"
-        },
-        {
-          "url": "https://www.fondazioneguidodarezzo.com/70-concorso-polifonico-internazionale-guido-darezzo/",
-          "before": "repeated_excerpt",
-          "sha256": "ecff22dbf2d8583b5dcaeef1e0b9d756cfddf55c4b31b99f94468d40e808a521"
-        },
-        {
-          "url": "https://www.fondazioneguidodarezzo.com/bando-del-71-concorso-polifonico-internazionale-guido-darezzo/",
-          "before": "repeated_excerpt",
-          "sha256": "1196528d3c3d6ffaeb772eb728533faf1b86026e713bd84923b82637b99f05b8"
-        },
-        {
-          "url": "https://www.fondazioneguidodarezzo.com/concorso-polifonico-internazionale-2/",
-          "before": "repeated_excerpt",
-          "sha256": "4d0ea5d1cecc22cd57d7d8e78409afb60960dfa0e7001a2df8e0b3227a7ec21e"
-        },
-        {
-          "url": "https://www.fondazioneguidodarezzo.com/concorso-polifonico-internazionale/",
-          "before": "repeated_excerpt",
-          "sha256": "2c4c8cbf5e969dc59d93a325d318bda6036ea6916aa303a717c16483518f5218"
-        },
-        {
-          "url": "https://www.fondazioneguidodarezzo.com/il-concorso-polifonico-nazionale-guido-darezzo/",
-          "before": "repeated_excerpt",
-          "sha256": "0c6a2f5ac18a4469319c4875440ba9ffdb35d43b3f51256a81a4e5d151fc223a"
-        },
-        {
-          "url": "https://www.fondazioneguidodarezzo.com/il-coro-della-fondazione-guido-darezzo-e-gli-allievi-della-scuola-superiore-per-direttori-di-coro-protagonisti-del-concerto-finale-della-masterclass-sul-repertorio-corale-romantico-tedesco/",
-          "before": "repeated_excerpt",
-          "sha256": "39e664ea3d6f402d3574955422b332676a5c3ef322161f743d42b51ef77214c0"
-        },
-        {
-          "url": "https://www.fondazioneguidodarezzo.com/selezione-di-coristi-per-la-formazione-del-coro-della-fondazione-guido-darezzo/",
-          "before": "repeated_excerpt",
-          "sha256": "96b1482e5914009f13688b76a8015bd6bbf3ba89e9993d4dfb12341443063a86"
-        },
-        {
-          "url": "https://www.turchini.it/corso-di-canto-gregoriano-a-cura-di-lanfranco-menga/",
-          "before": "robots_unavailable",
-          "sha256": "e2b5e1d679c8f20b4748e292b2cd11cddfc66da8ca3f13a60c3d0552d1930272"
+          "url": "https://conservatoriorovigo.it/wp-content/uploads/2026/09/Verbale-n.-1-criteri-di-valutazione-Bibliografia-AFAM040.pdf",
+          "before": "HTTP 200",
+          "sha256": "f3979b6d2c7b71e64b74accda6d7154ee380bd3309092a91eb92b743c8bec6c7"
         }
       ],
       "pending": [
         {
-          "url": "https://www.turchini.it/canto-barocco/",
+          "url": "https://www.turchini.it/mandolin-canto-concerto/",
           "result": "HTTP 503"
         }
       ]
     },
     "failure_balance": {
-      "before": 163,
-      "added": 1,
-      "read": 0,
+      "before": 169,
+      "added": 0,
+      "read": 1,
       "missing": 0,
-      "after": 164,
-      "waiting_for_policy": 6
+      "after": 168,
+      "waiting_for_policy": 4
     },
-    "pdf_links_discovered": 3,
+    "pdf_links_discovered": 0,
     "related_announcement_links_discovered": 0,
     "errors": [
       {
-        "url": "https://www.turchini.it/canto-barocco/",
+        "url": "https://www.turchini.it/mandolin-canto-concerto/",
         "error": "HTTP 503"
       }
     ]

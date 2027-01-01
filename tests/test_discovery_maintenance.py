@@ -635,6 +635,149 @@ class OfficialRecoveryTests(unittest.TestCase):
             self.assertFalse(repair_candidates([dict(bad,url=path),target],self.now))
 
 
+    def document_case(self):
+        url = self.url + "Bando-selezione-canto.pdf"
+        parent = dict(self.old, fetch_status="ok", final_url=self.url, extraction_status="html",
+                      content_sha256="b"*64, content_excerpt="Official Conservatory department. "*4, pdf_links=[url])
+        parent.pop("fetch_error")
+        return url, parent, dict(self.old, url=url, fetch_error="HTTP 200")
+
+    @patch("shutil.which", return_value="/usr/bin/pdftotext")
+    @patch("importlib.util.find_spec", return_value=True)
+    def test_document_recovery_only_uses_spare_slots_and_explicit_links(self, parser, poppler):
+        from extract_official_opportunity_pages import document_rechecks
+        url, parent, old = self.document_case()
+        def select(link=parent, failure=old, reserved=(), budget=2, sources=("school.example",)):
+            return document_rechecks({link["url"]:link, failure["url"]:failure}, sources, self.now, reserved, budget)
+        self.assertEqual([x["url"] for x in select()], [url])
+        self.assertTrue(select(failure=dict(old,fetch_error="unconfirmed_document"))[0]["_document_retry"])
+        self.assertFalse(select(budget=0))
+        self.assertFalse(select(reserved=[old]))
+        self.assertFalse(select(sources=()))
+        for change in (dict(fetch_error="HTTP 403"), dict(fetch_error="HTTP 404"), dict(fetch_error="too_large"),
+                       dict(consecutive_failures=4), dict(last_seen_at=self.now.isoformat()), dict(monitor_only=True),
+                       dict(review_status="rejected"), dict(challenge_pending=True), dict(robots_status="http_202"),
+                       dict(stale=True), dict(cached=True)):
+            self.assertFalse(select(failure=dict(old, **change)), change)
+        for change in (dict(pdf_links=[]), dict(content_sha256=""), dict(stale=True), dict(fetch_status="fetch_error"),
+                       dict(final_url=self.url+"next/"), dict(extraction_status="pdf_text")):
+            self.assertFalse(select(link=dict(parent, **change)), change)
+        for other in (url+"?id=1", url.replace("school.", "other."), url.replace("admission", "%2e%2e"),
+                      url.replace("Bando-selezione-canto", "list"), url.replace("https:", "http:")):
+            self.assertFalse(select(dict(parent, pdf_links=[other]), dict(old, url=other)), other)
+        parser.return_value = None
+        self.assertFalse(select())
+        parser.return_value, poppler.return_value = True, None
+        self.assertFalse(select())
+
+    @patch("subprocess.run")
+    def test_document_needs_independent_first_page_and_filename(self, process):
+        import subprocess
+        from rea_weekly_check import confirm_document
+        url, _, _ = self.document_case()
+        body = b"%PDF-1.6\nnotice\n%%EOF\n"
+        excerpt = "Bando selezione canto " + " ".join("term%d" % i for i in range(23))
+        process.return_value.stdout = excerpt.encode() + b"\f"
+        self.assertTrue(confirm_document(body, url, excerpt))
+        self.assertEqual(process.call_args.kwargs["input"], body)
+        self.assertFalse(confirm_document(body, url.replace("canto", "flauto"), excerpt))
+        self.assertFalse(confirm_document(body, url, "Bando selezione canto"))
+        self.assertFalse(confirm_document(body, url, excerpt.replace("term", "different")))
+        self.assertFalse(confirm_document(body[:-7], url, excerpt))
+        self.assertFalse(confirm_document(b"<html>%%EOF", url, excerpt))
+        process.return_value.stdout = excerpt.encode() + b"\fSecond\f\f"
+        self.assertEqual(confirm_document(body, url, excerpt), dict(checked=3, more=False, without_text=[3]))
+        self.assertEqual(confirm_document(body, url, excerpt, 2), dict(checked=2, more=True, without_text=[]))
+        process.return_value.stdout = excerpt.encode()
+        self.assertFalse(confirm_document(body, url, excerpt))
+        process.side_effect = subprocess.TimeoutExpired("pdftotext", 12)
+        self.assertFalse(confirm_document(body, url, excerpt))
+
+    def test_document_receipt_cannot_be_substituted_or_publish_a_candidate(self):
+        from rea_weekly_check import verify_recovery
+        url, parent, old = self.document_case()
+        new = dict(old, extraction_status="pdf_text", fetch_status="ok", content_sha256="a"*64, final_url=url,
+                   content_excerpt="An official competition announcement. "*4, content_type="application/pdf",
+                   extracted_at=self.now.isoformat(), last_seen_at=self.now.isoformat())
+        new.pop("fetch_error")
+        prior = {url:old, self.url:parent}
+        new["pdf_text_check"] = dict(checked=2, more=False, without_text=[2])
+        evidence = {url:(new["content_sha256"], new["content_excerpt"], new["pdf_text_check"])}
+        def verify(row=new, observed=new, documents=evidence, policy=(url,), before=prior):
+            return verify_recovery(before, [row,parent], [observed], {url},
+                                   {url:(url,new["content_sha256"])}, policy, documents)
+        self.assertEqual(len(verify()["restored"]), 1)
+        for case in (dict(documents={}), dict(documents={url:("c"*64,new["content_excerpt"])}),
+                     dict(policy=()), dict(row=dict(new,pdf_text_check={})), dict(before={url:old}), dict(row=dict(new,content_type="text/html")),
+                     dict(observed=dict(new,title="Notice",extraction_status="html")),
+                     dict(row=dict(new,review_status="approved")), dict(row=dict(new,publication_status="published"))):
+            with self.assertRaises(ValueError):
+                verify(**case)
+
+    def test_document_recovery_keeps_failed_checks_out_of_the_ledger(self):
+        import extract_official_opportunity_pages as m
+        import urllib.robotparser
+        url, parent, old = self.document_case()
+        robot = urllib.robotparser.RobotFileParser()
+        robot.parse(["User-agent: *","Allow: /"])
+        body = b"%PDF-1.6\nnotice\n%%EOF"
+        text = "Bando per reclutamento docenti, verbale del 15/09/2026. " + "Administrative record. "*20
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            catalog, ledger = root/"links", root/"pages"
+            snapshot = {"pages":[parent,old], "next_page_index":7, "runs":[]}
+            ledger.write_text(json.dumps(snapshot))
+            catalog.write_text(json.dumps({"sources":[{"domain":"school.example"}],"items":[]}))
+            with patch.multiple(m, ROOT=root, ENDPOINTS=catalog, OUTPUT=ledger, OPPORTUNITY_SEED_FILE=root/"absent",
+                                now_iso=lambda:self.now.isoformat()), patch.object(m,"get_robots") as policy, \
+                    patch.object(m,"fetch_page") as fetch, patch.object(m,"extract_pdf") as parse, \
+                    patch.object(m,"confirm_document") as agree, patch("time.sleep"), \
+                    patch("shutil.which",return_value="pdftotext"), patch("importlib.util.find_spec",return_value=True):
+                policy.return_value = (robot,"fallback")
+                with self.assertRaises(RuntimeError):
+                    m.run_extraction(recovery_only=True)
+                fetch.assert_not_called()
+                policy.return_value = (robot,"loaded")
+                parse.return_value = (text, "pdf_text")
+                for mime, data, final, match in (("text/html",body,url,True), ("application/pdf",body[:-6],url,True),
+                        ("application/pdf",body,url+"-other",True), ("application/pdf",body,url,False)):
+                    fetch.return_value = (data,200,mime,final,"")
+                    agree.return_value = match
+                    with self.assertRaises(RuntimeError):
+                        m.run_extraction(recovery_only=True)
+                    self.assertEqual(json.loads(ledger.read_text()), snapshot)
+                agree.return_value = dict(checked=2, more=False, without_text=[2])
+                self.assertEqual(m.run_extraction(recovery_only=True)["failure_balance"]["read"], 1)
+                parse.assert_called_with(body, allow_ocr=False)
+                doc = json.loads(ledger.read_text())
+                self.assertEqual(doc["next_page_index"], 7)
+                self.assertEqual(doc["pages"][0], parent)
+                result = doc["pages"][1]
+                self.assertEqual(result["classification"], "excluded_faculty_admin")
+                self.assertTrue(result["date_mentions"])
+                from rea_weekly_check import fetch_summary
+                self.assertEqual(fetch_summary(doc)["document_rechecks_needing_page_review"], 1)
+                changed = dict(result, content_sha256="b"*64)
+                changed.pop("pdf_text_check")
+                self.assertNotIn("pdf_text_check", merge_page_reviews([result], [changed])[0])
+                self.assertTrue(all(d["date"] == d["evidence"] for d in result["date_mentions"]))
+                self.assertEqual(result["publication_status"], "not_publishable")
+
+    def test_mixed_voice_category_and_closed_competition_notices(self):
+        from extract_official_opportunity_pages import classify_page
+        def classify(text):
+            return classify_page("", "", text, self.url)["classification"]
+        self.assertEqual(classify("Premio nazionale GRUPPI, SOLISTI E VOCI BANDO orchestra, pianoforte"),
+                         "potential_vocal_opportunity")
+        self.assertEqual(classify("Premio nazionale GRUPPI, SOLISTI E ORCHESTRA BANDO pianoforte"),
+                         "excluded_instrumental_only")
+        self.assertEqual(classify("Canto. Premio. Candidati ammessi alla seconda prova in presenza"), "vocal_reference")
+        press = "Concorso cantanti COMUNICATO STAMPA Con la scadenza del termine per le iscrizioni, si è conclusa la fase."
+        self.assertEqual(classify(press), "vocal_reference")
+        self.assertEqual(classify(press+" Riapertura delle iscrizioni."), "potential_vocal_opportunity")
+        self.assertEqual(classify("Bando docenti GRUPPI, SOLISTI E VOCI BANDO"), "excluded_faculty_admin")
+
+
 class FixedReferenceTests(unittest.TestCase):
     def setUp(self):
         from hashlib import sha256
