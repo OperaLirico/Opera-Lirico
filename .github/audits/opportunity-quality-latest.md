@@ -1,15 +1,15 @@
 # Daily opportunity data quality
 
-- Generated: 2027-01-01T16:05:37+01:00 (Europe/Rome)
-- Records in file: 33
-- Published records in file: 17
+- Generated: 2027-01-01T19:28:36+01:00 (Europe/Rome)
+- Records in file: 42
+- Published records in file: 26
 - Conflicting deadlines (excluded from open count): 1
-- Currently open and publication-eligible: 16
-- Deadline within 7 days: 0
-- Deadline within 30 days: 6
+- Currently open and publication-eligible: 25
+- Deadline within 7 days: 1
+- Deadline within 30 days: 13
 - Expired but still present as published: 0
-- Missing application URL: 1
-- Missing official PDF: 6
+- Missing application URL: 3
+- Missing official PDF: 11
 - Missing both application URL and PDF: 0
 - Missing deadline: 0
 - Missing source URL: 0
@@ -32,7 +32,7 @@ No issues.
 
 ## Deadlines within 7 days
 
-No issues.
+- Chœur de l’Opéra de Dijon · Alto, Soprano 2, Ténor 2 et Baryton-Basse — 2027-01-08
 
 ## Deadlines within 30 days
 
@@ -42,6 +42,13 @@ No issues.
 - Audizione per Artisti del Coro — Tenori 2027 — 2027-01-28T23:59:00+01:00
 - Audizione e concorso Internazionale per Artisti del Coro — Contralti e Soprani 2027 — 2027-01-14T23:59:00+01:00
 - Opera Lucca 2027 · Singers & Pianists — 2027-01-24
+- Chœur de l’Opéra de Dijon · Alto, Soprano 2, Ténor 2 et Baryton-Basse — 2027-01-08
+- Pianiste - chef·fe de chant — 2027-01-14
+- Artistes des Chœurs · Basse (B2) - 3 Postes permanents — 2027-01-24
+- 3. Internationaler Klavierwettbewerb für Junge PianistInnen Kronberg — 2027-01-16
+- 9. International Otto Edelmann Singing Competition – Vienna — 2027-01-17
+- Répétiteur – Advanced Diploma — 2027-01-13T19:00:00+01:00
+- The Kathleen Ferrier Awards 2027 · 72nd Competition — 2027-01-25T00:59:00+01:00
 
 ## Expired records still in file
 
