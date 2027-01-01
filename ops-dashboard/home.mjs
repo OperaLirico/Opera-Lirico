@@ -3,7 +3,7 @@
 export {editorHTML} from './home-editor.mjs';
 const pictures=['teatro.webp','piano.webp','arena.webp'];
 const defaults={
-  title:'意大利古典音乐机会', subtitle:'', placeholder:'搜索试镜、声部、城市或院校',
+  title:'欧洲古典音乐机会', subtitle:'', placeholder:'搜索试镜、声部、城市或院校',
   slides:pictures.map((image,i)=>({image,name:['剧院舞台','晨光中的琴房','露天歌剧之夜'][i],
     title:'',subtitle:'',focus:[77,67,77][i]}))
 };

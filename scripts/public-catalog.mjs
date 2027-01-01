@@ -39,12 +39,13 @@ export function event(i, course=false) {
   const preview = i.registration_status==='preview' || Date.parse(i.application_open_at)>Date.now();
   const field = course ? 'start' : i.audition_start_at ? 'audition_start' : 'performance_start';
   const start = i[field+'_at'], end = i[field.replace('start','end')+'_at'];
-  const past = (end||start) && day(end||start)<day();
+  const dateOf = raw => course ? edition.Opera.courseDay(i,raw) : day(raw);
+  const past = (end||start) && dateOf(end||start)<(course?edition.Opera.localDay(i):day());
   const archived = Boolean(past || (!course && closed));
-  const dates = start && day(start)+(end && day(end)!==day(start) ? ' 至 '+day(end) : '');
+  const dates = start && dateOf(start)+(end && dateOf(end)!==dateOf(start) ? ' 至 '+dateOf(end) : '');
   const deadlineText = i.deadline_conflict?'简章中的截止日期不一致，请向主办方核实':dateLabel(deadline);
   const info = auditionText(i.description_zh || i.eligibility_summary || i.focus_zh || '');
-  const title = join(archived?'往期资料':preview?'预告':null, name, course && start && day(start));
+  const title = join(archived?'往期资料':preview?'预告':null, name, course && start && dateOf(start));
   const schema = start && !archived && i.location && (!end || Date.parse(end)>=Date.parse(start)) ? {
     '@type':'Event',name,startDate:start,endDate:end || undefined,
     location:{'@type':'Place',name:i.location}, description:info || name,

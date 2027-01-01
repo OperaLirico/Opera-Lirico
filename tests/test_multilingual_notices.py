@@ -1,0 +1,105 @@
+import unittest
+from datetime import date
+
+from auto_publish_official_events import masterclass, course_dates
+from disciplines import identify
+from discover_masterclasses import (
+    has_future_date, is_already_published, make_candidate, preserve_review_state,
+)
+from discover_italian_vocal_web import parse_feed
+from extract_official_opportunity_pages import classify_date_mentions, classify_page
+from notice_dates import extract_event_dates
+
+
+class MultilingualNotices(unittest.TestCase):
+    def test_international_titles_and_dates(self):
+        for label, when, subject in [
+            ("Masterclass di pianoforte", "15 aprile", "piano"),
+            ("Piano Masterclass", "April 15,", "piano"),
+            ("Meisterkurs für Klavier", "15. April", "piano"),
+            ("Masterclass de piano", "15 avril", "piano"),
+            ("Meisterkurs für Gesang", "15. März", "vocal"),
+            ("Masterclass de chant", "15 février", "vocal"),
+            ("Meisterkurs für Korrepetition", "15. Mai", "opera_coaching"),
+            ("Collaborative Piano Studio", "15 May", "collaborative_piano"),
+        ]:
+            with self.subTest(label=label):
+                source = dict(id='test', name='School', url='https://example.org/course', country='DE')
+                candidate = make_candidate(source, source["url"], label, f"{label} {when} 2097", "2096")
+                self.assertEqual(candidate["disciplines"], [subject])
+                self.assertEqual(len(candidate["explicit_dates"]), 1)
+
+    def test_working_languages_and_supplied_accompaniment(self):
+        for label, subjects in [
+            ("Gesang mit Klavierbegleitung", ["vocal"]),
+            ("Masterclass de chant avec une pianiste accompagnatrice", ["vocal"]),
+            ("Vocal masterclass, collaborative pianist provided", ["vocal"]),
+            ("Liedduos aus Gesang und Klavier", ["vocal", "collaborative_piano"]),
+            ("Korrepetitorin", ["opera_coaching"]), ("Chef de chant", ["opera_coaching"]),
+            ("Liedbegleitung", ["collaborative_piano"]),
+            ("Pianiste accompagnateur", ["collaborative_piano"]),
+            ("Stage de piano", ["piano"]),
+        ]:
+            self.assertEqual(identify(label), subjects, label)
+
+    def test_date_ranges_and_expiry(self):
+        for label, begin, end in [
+            ("13. – 15. April 2027", "04-13", "04-15"),
+            ("15.02.-24.02.2027", "02-15", "02-24"),
+            ("26 juillet - 1er août 2027", "07-26", "08-01"),
+            ("8th – 14th August, 2027", "08-08", "08-14"),
+            ("July 19–22, 2027", "07-19", "07-22"),
+            ("7.–13. März 2027", "03-07", "03-13"),
+            ("dal 3 al 4 dicembre 2027", "12-03", "12-04"),
+        ]:
+            self.assertEqual(extract_event_dates(label), ["2027-"+begin, "2027-"+end], label)
+            self.assertFalse(has_future_date(label + " © 2029", date(2028, 1, 1)))
+        for text in ("February 30, 2027", "13. – 15. April", "30 décembre – 3 janvier 2027"):
+            self.assertEqual(extract_event_dates(text), [], text)
+
+    def test_registration_not_results_discounts_or_course_days(self):
+        for text in [
+            "Anmeldebeginn 1. Januar 2027. Bewerbung bis 31. Januar 2027. Kursbeginn 1. März 2027",
+            "Frühbucher-Rabatt bis 1. Januar 2027. Anmeldeschluss: 31. Januar 2027. Zahlung bis 4. März 2027",
+            "Ouverture des inscriptions le 1er janvier 2027. Date limite d’inscription : le 31 janvier 2027. Résultats le 10 février 2027.",
+            "Tarif réduit jusqu’au 1 janvier 2027. Inscriptions jusqu’au 31 janvier 2027. Paiement avant le 4 février 2027.",
+            "Early bird registration deadline January 1, 2027. Apply by January 31, 2027. Payment deadline February 4, 2027.",
+            "Applications open January 1, 2027. Applications close January 31, 2027. Course dates July 19–22, 2027.",
+        ]:
+            deadlines = [m["date"] for m in classify_date_mentions(text) if m["role"] == "application_deadline"]
+            self.assertEqual(deadlines, ["2027-01-31"], text)
+        self.assertEqual(course_dates(["Anmeldeschluss: 31. Januar 2027"]), [])
+
+    def test_discovery_and_page_review_agree_on_roles(self):
+        for title, role in [("Concours de chant lyrique", "vocal"), ("Gesangswettbewerb", "vocal"),
+                            ("Klavierwettbewerb", "piano"), ("Auditions pour chef de chant", "opera_coaching")]:
+            feed = f"<rss><channel><item><title>{title}</title><link>https://example.org/c</link></item></channel></rss>"
+            lead, = parse_feed(feed, "EU", "test", "2096-01-01")
+            self.assertEqual(lead["category"], "audition_or_competition")
+            self.assertEqual(lead["disciplines"], [role])
+            page = classify_page(title, "", "Bewerbung bis 31. Januar 2097", "https://example.org/c")
+            self.assertEqual(page["disciplines"], [role])
+            self.assertTrue(page["classification"].startswith("potential_"))
+
+    def test_recurring_programme_requires_matching_evidence_and_manual_release(self):
+        url = 'https://example.org/course'
+        source = dict(id='example', name='School', url=url, country='DE', timezone='Europe/Berlin',
+                      publisher_status='official', title_hint='Meisterkurs Klavier 2097')
+        published = [dict(country='DE', publisher_status='official', review_status='verified',
+                          publication_status='published', source_url=url, title=source["title_hint"],
+                          start_at='2097-03-07', end_at='2097-03-13', application_deadline_date='2097-01-31')]
+        def candidate(body):
+            return make_candidate(source, url, 'Meisterkurs Klavier', body, "2096")
+        text = "Meisterkurs Klavier 7.–13. März 2097. Bewerbung bis 31. Januar 2097."
+        fresh = candidate(text)
+        self.assertTrue(is_already_published(fresh, published))
+        self.assertIsNone(candidate("Meisterkurs Klavier"))
+        # A terms page can establish a cutoff but cannot supply lost course dates.
+        different = make_candidate(source, url, "Meisterkurs Klavier", "Meisterkurs Klavier 7.–14. März 2097",
+                                   "2096", registration_text=text)
+        self.assertFalse(is_already_published(different, published))
+        self.assertIsNone(masterclass(fresh, date(2096, 1, 1), "2096"))
+        self.assertEqual(preserve_review_state(fresh, {}, "2096")["review_status"], "pending_manual_review")
+        for changed in [text.replace("31.", "30."), text.replace("13.", "14."), text+" Kurs abgesagt",
+                        text+" Neuer Termin 7.–13. März 2098"]:
+            self.assertFalse(is_already_published(candidate(changed), published))

@@ -10,7 +10,8 @@ import argparse
 import unicodedata
 from collections import Counter
 import social_sources
-from disciplines import identify, specialist
+from disciplines import identify, COURSE_TERMS, CALL_TERMS
+from notice_dates import ITALIAN_MONTHS, extract_event_dates
 from email.utils import parsedate_to_datetime
 import json
 import re
@@ -93,8 +94,9 @@ INSTRUMENTAL_ONLY_RE = re.compile(
 )
 MASTERCLASS_RE = re.compile(r"master.?class|corso di canto|perfezionamento|vocal course|voice intensive|workshop|stage di canto|laboratorio vocale", re.I)
 AUDITION_RE = re.compile(r"ricerca cantanti|sostituzione urgente|audizion|audition|casting|selezion|concorso|competition|open call", re.I)
-OPPORTUNITY_SIGNAL_RE = re.compile(r"ricerca cantanti|sostituzione urgente|assunzione|bando|ammission|iscrizion|audizion|audition|casting|selezion|concorso|competition|open call|master.?class|master on line|workshop|stage di canto|laboratorio vocale|vocal workshop|borsa|premio|prova di ammissione|esame di ammissione", re.I)
-ITALIAN_MONTHS = {name: index for index, name in enumerate(("gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"), start=1)}
+OPPORTUNITY_SIGNAL_RE = re.compile(COURSE_TERMS + "|" + CALL_TERMS + r"|ricerca cantanti|sostituzione urgente|assunzione|bando|ammission|iscrizion|audizion|audition|casting|selezion|concorso|competition|open call|master.?class|master on line|workshop|stage di canto|laboratorio vocale|vocal workshop|borsa|premio|prova di ammissione|esame di ammissione", re.I)
+
+
 FACULTY_ADMIN_RE = re.compile(r"graduatoria d[’\u0027]istituto|docenza|incarico di insegnamento|personale docente|bando docenti|concorso pubblico.{0,100}docent|docente AFAM|profilo di docente|reclutamento.{0,80}docent|posti?.{0,40}docent", re.I)
 SOCIAL_HOST_RE = re.compile(r"(^|\.)instagram\.com$|(^|\.)facebook\.com$|(^|\.)tiktok\.com$", re.I)
 BROADCAST_TV_RE = re.compile(
@@ -148,9 +150,9 @@ def classify(title: str, description: str, source_url: str) -> tuple[str, str]:
     text = f"{title} {description}"
     host = host_of(source_url)
     publisher_type = "social_media" if SOCIAL_HOST_RE.search(host) else "web"
-    if MASTERCLASS_RE.search(text):
+    if MASTERCLASS_RE.search(text) or re.search(COURSE_TERMS, text, re.I):
         return "masterclass", publisher_type
-    if AUDITION_RE.search(text):
+    if AUDITION_RE.search(text) or re.search(r"vorsingen|wettbewerb|concours", text, re.I):
         return "audition_or_competition", publisher_type
     return "vocal_opportunity_or_event", publisher_type
 
@@ -166,34 +168,6 @@ def freshness_status(published_at: str) -> str:
         return "stale" if age > timedelta(days=365) else "recent"
     except (TypeError, ValueError, OverflowError):
         return "unknown"
-
-
-def extract_event_dates(text: str) -> list[str]:
-    """Extract explicit Italian/numeric dates from a result title and snippet."""
-    found: set[str] = set()
-    for match in re.finditer(r"(?<!\d)(20\d{2})-(0?[1-9]|1[0-2])-([0-2]?\d|3[01])(?!\d)", text or ""):
-        try:
-            found.add(date(int(match.group(1)), int(match.group(2)), int(match.group(3))).isoformat())
-        except ValueError:
-            continue
-    for match in re.finditer(r"(?<!\d)([0-3]?\d)[./-]([01]?\d)[./-](20\d{2})(?!\d)", text or ""):
-        try:
-            found.add(date(int(match.group(3)), int(match.group(2)), int(match.group(1))).isoformat())
-        except ValueError:
-            continue
-    month_pattern = "|".join(ITALIAN_MONTHS)
-    pattern = rf"(?<!\d)([0-3]?\d)(?:\s*(?:e|al|,|/|–|-)\s*([0-3]?\d))?\s+(?:di\s+)?({month_pattern})\s+(20\d{{2}})(?!\d)"
-    for match in re.finditer(pattern, text or "", re.I):
-        month = ITALIAN_MONTHS[match.group(3).casefold()]
-        year = int(match.group(4))
-        for day_value in (match.group(1), match.group(2)):
-            if not day_value:
-                continue
-            try:
-                found.add(date(year, month, int(day_value)).isoformat())
-            except ValueError:
-                continue
-    return sorted(found)
 
 
 def event_date_status(event_dates: list[str], today: date | None = None) -> str:
@@ -229,16 +203,17 @@ def parse_feed(xml_text: str, region: str, query_label: str, discovered_at: str)
             title = unicodedata.normalize("NFKC", title)
             description = unicodedata.normalize("NFKC", description)
         combined_text = f"{title} {description}"
-        target = specialist(title)
-        if not title or not article_url or not (target or VOCAL_RE.search(combined_text)):
+        roles = identify(title)
+        target = any(d != "vocal" for d in roles)
+        if not title or not article_url or not (roles or VOCAL_RE.search(combined_text)):
             continue
         # Exclude entertainment-show clips and generic hearings misread as singer auditions.
         if BROADCAST_TV_RE.search(combined_text):
             continue
-        if AUDITION_RE.search(combined_text) and not target and not EXPLICIT_VOICE_RE.search(combined_text):
+        if AUDITION_RE.search(combined_text) and not roles and not EXPLICIT_VOICE_RE.search(combined_text):
             continue
         # A generic masterclass label must not pull in instrumental-only courses.
-        if INSTRUMENTAL_ONLY_RE.search(combined_text) and not target and not EXPLICIT_VOICE_RE.search(combined_text):
+        if INSTRUMENTAL_ONLY_RE.search(combined_text) and not roles and not EXPLICIT_VOICE_RE.search(combined_text):
             continue
         category, publisher_type = classify(title, description, source_url)
         if target and category == "vocal_opportunity_or_event":
@@ -259,7 +234,7 @@ def parse_feed(xml_text: str, region: str, query_label: str, discovered_at: str)
         event_region, region_confidence = resolve_region(title, description)
         event_dates = extract_event_dates(combined_text)
         items.append({
-            "disciplines": identify(title),
+            "disciplines": roles,
             "title": title,
             "description": description[:1200],
             "region": event_region,

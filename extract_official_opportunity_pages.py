@@ -16,7 +16,7 @@ from html.parser import HTMLParser
 from io import BytesIO
 import json
 import re
-from disciplines import identify, specialist
+from disciplines import identify, specialist, COURSE_TERMS, CALL_TERMS
 import time
 import discovery_queue as queue
 import urllib.error
@@ -26,7 +26,8 @@ import urllib.robotparser
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from discover_italian_vocal_web import ITALIAN_MONTHS, extract_event_dates, event_date_status
+from notice_dates import DATE_MENTION_RE, APPLICATION_RE, NON_APPLICATION_RE, OPENING_RE
+from discover_italian_vocal_web import extract_event_dates, event_date_status
 
 ROOT = Path(__file__).resolve().parent
 ENDPOINTS = ROOT / "data" / "italy_official_source_endpoints.json"
@@ -51,7 +52,7 @@ CHOIR_CALL_RE = re.compile(
     r"(?:corist[aei]|coro|voci bianche)\b|\bcorist[aei]\s*[-–:]?\s*(?:audizion[ei]|selezion[ei])\b", re.I,
 )
 OPPORTUNITY_RE = re.compile(
-    r"bando|assunzione|audizion|audition|casting|selezion|concorso|competition|open call|"
+    COURSE_TERMS + "|" + CALL_TERMS + r"|bando|assunzione|audizion|audition|casting|selezion|concorso|competition|open call|"
     r"master.?class|iscrizion|ammission|workshop|stage di canto|laboratorio vocale|"
     r"borsa di studio|premio|prova di ammissione|young artist",
     re.I,
@@ -74,14 +75,6 @@ SINGER_SPECIFIC_RE = re.compile(
     r"opera singer|singer|vocalist|voce lirica",
     re.I,
 )
-MONTH_PATTERN = "|".join(ITALIAN_MONTHS)
-DATE_MENTION_RE = re.compile(
-    rf"(?<!\d)(?:20\d{{2}}-\d{{1,2}}-\d{{1,2}}|"
-    rf"\d{{1,2}}[./-]\d{{1,2}}[./-]20\d{{2}}|"
-    rf"\d{{1,2}}(?:\s*(?:e|al|,|/|–|-)\s*\d{{1,2}})?\s+(?:di\s+)?"
-    rf"(?:{MONTH_PATTERN})\s+20\d{{2}})(?!\d)",
-    re.I,
-)
 DEADLINE_CONTEXT_RE = re.compile(
     r"scadenza|entro(?: e non oltre)?|termine ultimo|domande.{0,80}(?:entro|scadenz)|"
     r"iscrizioni.{0,80}(?:entro|scadenz)|presentare.{0,60}domand|invio.{0,60}domand|"
@@ -89,7 +82,7 @@ DEADLINE_CONTEXT_RE = re.compile(
     re.I,
 )
 EVENT_CONTEXT_RE = re.compile(
-    r"audizion|si terr|si svolger|avr[aà] luogo|dal.{0,30}al|master.?class|"
+    COURSE_TERMS + r"|kursbeginn|kursende|kurszeitraum|course dates|période du stage|auditions?|audizion|si terr|si svolger|avr[aà] luogo|dal.{0,30}al|master.?class|"
     r"corso|stage|lezion|svolgimento|date dell",
     re.I,
 )
@@ -342,6 +335,8 @@ def classify_date_mentions(text: str) -> list[dict]:
                        r"scadenza (?:dello |della |per lo )?(?:sconto|tariffa ridotta))\b"
                        r"[\s:·–-]*(?:on|il)?\s*$", local, re.I):
             role = "unknown"
+        elif NON_APPLICATION_RE.search(local[-110:]) or OPENING_RE.search(local[-90:]):
+            role = "unknown"
         elif repertoire_change_clause(local):
             role = "unknown"
         elif re.search(r"\b(?:dal|from|apertura|opens?|a partire dal)\s*(?:il\s*)?$", local, re.I):
@@ -349,6 +344,9 @@ def classify_date_mentions(text: str) -> list[dict]:
         elif (re.search(r"\b(?:scadenza|chiusura (?:delle )?iscrizioni|termine (?:ultimo|di iscrizione)|deadline|applications? close|apply by|iscrizioni (?:aperte )?fino al|iscrizioni (?:si )?chiuderanno il)\b", local[-115:], re.I)
               or re.search(r"(?:domand|iscrizion|candidatur|inoltrat|trasmess|presentat|pervenire|modulo|application|register|submit).{0,110}\b(?:entro|by|non oltre|no later than)\b", local, re.I)
               or re.match(r"\s*[-–:]?\s*(?:scadenza (?:domande|iscrizioni)|application deadline)\b", after, re.I)):
+            role = "application_deadline"
+        elif APPLICATION_RE.search(local[-115:]) or re.match(
+                r"\s*[-–:]?\s*(?:Bewerbungsschluss|Anmeldeschluss|date limite d.inscription)\b", after, re.I):
             role = "application_deadline"
         elif EVENT_CONTEXT_RE.search(local[-65:]):
             role = "event_date"
@@ -368,7 +366,7 @@ def classify_page(title: str, description: str, text: str, url: str) -> dict:
     primary_text = text if len(clean_text(text)) >= 80 else clean_text(description + " " + text)
     combined = " ".join((title, primary_text[:MAX_TEXT]))
     choir_call = bool(CHOIR_CALL_RE.search(title))
-    has_voice = choir_call or bool(VOICE_RE.search(combined))
+    has_voice = choir_call or bool(VOICE_RE.search(combined) or "vocal" in identify(title))
     has_singer_specific = choir_call or bool(SINGER_SPECIFIC_RE.search(combined))
     has_opportunity = bool(OPPORTUNITY_RE.search(combined))
     is_faculty_admin = bool(FACULTY_ADMIN_RE.search(combined))

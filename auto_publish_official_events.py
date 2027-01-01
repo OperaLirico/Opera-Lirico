@@ -8,6 +8,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 from discover_masterclasses import canonical_url, is_already_published, is_generic_candidate_title
 from discover_italian_vocal_web import ITALIAN_MONTHS, extract_event_dates
+from notice_dates import CANCELLED_RE as CANCELLED, APPLICATION_RE, NON_APPLICATION_RE, OPENING_RE
 from social_sources import untrusted_publisher
 from disciplines import disciplines, labels, specialist, last_deadline, past_local_day, notice_dates
 
@@ -46,12 +47,12 @@ def future(values,today):
         if d>=today: out.append(d.isoformat())
     return sorted(set(out))
 
-CANCELLED = re.compile(r"\b(?:evento annullato|audizione annullata|concorso annullato|bando revocato|masterclass annullata|event cancelled|event canceled|audition cancelled)\b", re.I)
 
 def course_dates(context):
     """Require a dated session, never a footer year or application date alone."""
     for line in context:
-        if re.search(r"deadline|apply by|scadenza|entro", line, re.I):
+        if (re.search(r"deadline|apply by|scadenza|entro", line, re.I) or APPLICATION_RE.search(line)
+                or NON_APPLICATION_RE.search(line) or OPENING_RE.search(line)):
             continue
         dates = extract_event_dates(line)
         match = re.search(r"(\d{1,2})\s*[-–]\s*(\d{1,2})\s+([a-z]+)\s+(20\d{2})",line,re.I)
@@ -66,6 +67,9 @@ def course_dates(context):
     return []
 
 def masterclass(c,today,stamp):
+    # International pilots are checked against the original notice before release.
+    # This legacy publisher assumes Rome and cannot infer foreign time zones.
+    if c.get("country", "IT") != "IT" or c.get("timezone", "Europe/Rome") != "Europe/Rome": return None
     if untrusted_publisher(c) or c.get("review_status") in {"rejected","needs_re_review"}: return None
     url=canonical_url(c.get("source_url","")); title=clean(c.get("title_hint"),240)
     excerpt=clean(c.get("evidence_excerpt"),2000)
@@ -200,6 +204,7 @@ def competition_period(text, dates):
 
 
 def opportunity(p,domains,today,stamp):
+    if p.get("country", "IT") != "IT" or p.get("timezone", "Europe/Rome") != "Europe/Rome": return None
     if untrusted_publisher(p): return None
     url=clean(p.get("final_url") or p.get("url"),2000); domain=host(url)
     title=clean(p.get("title"),300); excerpt=clean(p.get("content_excerpt"),2000); blob=title+" "+excerpt

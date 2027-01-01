@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "discover_italian_vocal_web.py"
+      - "notice_dates.py"
       - "social_*.py"
       - "tests/test_social*.py"
       - "build_italy_discovery_coverage.py"
@@ -28,6 +29,7 @@ on:
     branches: [main]
     paths:
       - "discover_italian_vocal_web.py"
+      - "notice_dates.py"
       - "social_*.py"
       - "tests/test_social*.py"
       - "build_italy_discovery_coverage.py"

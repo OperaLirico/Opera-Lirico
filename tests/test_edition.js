@@ -227,3 +227,32 @@ test('searching for artists uses application data rather than offered accompanim
   assert.equal(api.subjectQuery('pianosa').id,'');
   assert.equal(api.subjectQuery('男中音').text,'男中音');
 });
+
+test('European course searches match applicants and bilingual place names', () => {
+  const {api}=edition();
+  for(const [term,id] of [
+    ['Korrepetition','opera_coaching'],['Chef de chant','opera_coaching'],
+    ['Pianiste accompagnatrice','collaborative_piano'],['Liedbegleitung','collaborative_piano'],
+    ['钢伴','collaborative_piano'],['Klavier','piano'],['chant lyrique','vocal'],
+    ['Gesang','vocal'],['accompagnement au piano','collaborative_piano'],
+  ]) assert.equal(api.subjectQuery(term).id,id,term);
+  const course={id:'wien',country:'AT',city:'Wien',title:'Winter',disciplines:['piano','vocal']};
+  const item=api.catalog.get(api.course(course,'open'));
+  for(const query of ['Vienna Gesang','奥地利钢琴','Österreich Meisterkurs für Klavier','Masterclass de piano Wien']){
+    const subject=api.subjectQuery(query);
+    assert.ok(api.fits(item,subject.id));
+    assert.ok(api.termsFor(subject.text).every(term=>item.search.includes(term)),query);
+  }
+  assert.equal(api.fits(item,api.subjectQuery('Liedbegleitung').id),false);
+});
+
+test('course pages and the calendar share venue dates around midnight', async () => {
+  const {api}=edition();
+  const london={timezone:'Europe/London',start_at:'2027-07-19T23:15:00+01:00',end_at:'2027-07-22T23:59:00+01:00'};
+  assert.equal(api.courseDates(london),'2027年7月19日—22日');
+  assert.equal(api.localDay(london,new Date('2027-07-19T22:15:00Z')),'2027-07-19');
+  assert.equal(api.courseDay(london,'2027-07-19'),'2027-07-19');
+  const {event}=await import('../scripts/public-catalog.mjs');
+  const example=JSON.parse(fs.readFileSync('data/masterclasses.json')).items.find(x=>x.publication_status==='published');
+  assert.match(event({...example,...london},true).summary,/2027-07-19 至 2027-07-22/);
+});

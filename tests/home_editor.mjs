@@ -105,7 +105,7 @@ export async function checkHomeEditor(browser, base) {
     unavailable=true;
     await home.reload();
     await home.locator('.stage-pick:visible').nth(2).waitFor();
-    assert.equal(await home.innerText('#home-title'),'意大利古典音乐机会');
+    assert.equal(await home.innerText('#home-title'),'欧洲古典音乐机会');
     assert.deepEqual(errors,[]);
   } finally {
     // Finish local response handlers before disposing their request context.

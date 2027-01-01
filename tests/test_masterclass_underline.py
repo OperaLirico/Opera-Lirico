@@ -15,9 +15,9 @@ class MasterclassUnderlineTests(unittest.TestCase):
         self.assertIn('const eventEnd=x.end_at||x.start_at', PAGE)
         self.assertIn('eventNotPast', PAGE)
 
-    def test_date_only_application_deadlines_are_displayed_and_filtered_by_rome_date(self):
+    def test_date_only_application_deadlines_are_displayed_and_filtered_by_local_date(self):
         self.assertIn('deadlineRaw?fmt(deadlineRaw)', PAGE)
-        self.assertIn('String(deadlineRaw).slice(0,10)<romeTodayDate()', PAGE)
+        self.assertIn('String(deadlineRaw).slice(0,10)<Opera.localDay(x)', PAGE)
         self.assertIn('function romeTodayDate', (ROOT / "app.js").read_text(encoding="utf-8"))
         self.assertIn('String(raw).slice(0,10)<romeToday', PAGE)
         self.assertIn('x.application_deadline_at||x.application_deadline_date', PAGE)
