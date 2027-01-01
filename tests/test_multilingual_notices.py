@@ -103,3 +103,42 @@ class MultilingualNotices(unittest.TestCase):
         for changed in [text.replace("31.", "30."), text.replace("13.", "14."), text+" Kurs abgesagt",
                         text+" Neuer Termin 7.–13. März 2098"]:
             self.assertFalse(is_already_published(candidate(changed), published))
+
+    def test_application_windows_and_austrian_month_forms(self):
+        from watch_official_catalog import signals
+        for text, expected in [
+            ("Finalrunde 06. Februar 2027 Anmeldeschluss: 17. Jänner 2027. "
+             "Anmeldungsgebühr: € 105,- Eingang der Zahlung: 20. Jänner 2027", ["2027-01-17"]),
+            ("Die Anmeldung ist geöffnet vom 01.10.2026 bis zum 16.01.2027.", ["2027-01-16"]),
+            ("Anmeldung ab 2. Januar 2027. Kurs vom 10. bis zum 12. April 2027", []),
+            ("Épreuve finale : le 4 février 2027 Date limite d'inscription : le 24 janvier 2027", ["2027-01-24"]),
+            ("Inscriptions jusqu'au jeudi 14 janvier 2027", ["2027-01-14"]),
+            ("Asia-Pacific Application Deadline 30 March 2027 Preliminary Results 15 April 2027 "
+             "Other regions Application Deadline 15 May 2027 Preliminary Results 30 May 2027",
+             ["2027-03-30","2027-05-15"]),
+        ]:
+            self.assertEqual(signals(text)["deadlines"], expected, text)
+        self.assertEqual(signals("Anmeldegebühr beträgt € 30.-")["fees"], [30.0])
+
+    def test_role_titles_and_status_notices(self):
+        from watch_official_catalog import signals
+        self.assertEqual(identify("Pianiste - chef·fe de chant"), ["opera_coaching"])
+        self.assertEqual(identify("Concours international de chant-piano"), ["vocal","collaborative_piano"])
+        self.assertEqual(identify("Artistes des Chœurs"), ["vocal"])
+        for text in ("Wettbewerb wurde abgesagt", "Vorsingen fällt aus", "Auditions annulées", "Concours annulé"):
+            self.assertTrue(signals(text)["cancelled"], text)
+        for text in ("Anmeldefrist verlängert", "Inscriptions prolongées"):
+            self.assertTrue(signals(text)["extension"], text)
+        clause="No responsibility if such an event is cancelled."
+        self.assertFalse(signals(clause)["cancelled"])
+        self.assertTrue(signals(clause+" Competition is cancelled.")["cancelled"])
+
+    def test_course_metadata_does_not_open_unrelated_sidebars(self):
+        from extract_official_opportunity_pages import extract_html_page
+        from watch_official_catalog import signals
+        html = ('<main>Course <aside id="page-sidebar" class="o-sidebar-grid__sidebar">'
+                'Application deadline 13 January 2027, 18:00 (UK time)</aside>'
+                '<aside>Application deadline 18 January 2027</aside></main>')
+        for host, result in [("www.ram.ac.uk",["2027-01-13"]),("example.org",[])]:
+            page = extract_html_page(html, "https://"+host+"/courses/diploma")
+            self.assertEqual(signals(page["text"])["deadlines"], result)

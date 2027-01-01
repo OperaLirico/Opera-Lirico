@@ -26,7 +26,7 @@ import urllib.robotparser
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from notice_dates import DATE_MENTION_RE, APPLICATION_RE, NON_APPLICATION_RE, OPENING_RE
+from notice_dates import DATE_MENTION_RE, APPLICATION_RE, NON_APPLICATION_RE, OPENING_RE, REGISTRATION_WINDOW_RE
 from discover_italian_vocal_web import extract_event_dates, event_date_status
 
 ROOT = Path(__file__).resolve().parent
@@ -124,6 +124,7 @@ class PageParser(HTMLParser):
 
     def __init__(self, article_class=None) -> None:
         super().__init__(convert_charrefs=True)
+        self.course_metadata = False
         self.article_class = article_class
         self.article_count = 0
         self.og_urls = []
@@ -150,6 +151,10 @@ class PageParser(HTMLParser):
         classes = set(values.get("class", "").casefold().split())
         identifiers = set(values.get("id", "").casefold().split())
         is_skip = tag in self.SKIP_TAGS or bool(classes & self.SKIP_CLASSES) or bool(identifiers & self.SKIP_IDS)
+        # RAM publishes its official course deadline in this one metadata panel.
+        if (tag == "aside" and self.course_metadata and "page-sidebar" in identifiers
+                and "o-sidebar-grid__sidebar" in classes):
+            is_skip = False
         is_content = tag in {"main", "article"} or bool((classes | identifiers) & self.CONTENT_CLASSES)
         if self.article_class:
             is_content = self.article_class in classes and not self.skip_depth and not is_skip
@@ -237,6 +242,9 @@ def trento_notice(url):
 
 def extract_html_page(html: str, base_url: str = "", *, text_limit: int = MAX_TEXT) -> dict:
     parser = PageParser()
+    address = urllib.parse.urlsplit(base_url)
+    parser.course_metadata = (address.hostname in {"www.ram.ac.uk", "ram.ac.uk"}
+                              and address.path.startswith("/courses/"))
     if trento_notice(base_url):
         # The institute places student profiles and campus navigation inside <main>.
         # A prize mentioned there must not turn a lesson timetable into a call.
@@ -323,6 +331,7 @@ def classify_date_mentions(text: str) -> list[dict]:
         dates = extract_event_dates(match.group(0))
         # Bound each cue to its own date. Results, fees and opening dates also use "entro".
         before = text[max(0, match.start() - 230):match.start()]
+        closing_window = REGISTRATION_WINDOW_RE.search(before)
         before = DATE_MENTION_RE.split(before)[-1]
         local = re.split(r"[!?;\n]|(?<!\d)\.(?:\s|$)", before)[-1]
         after = re.split(r"[.!?;,\n]", text[match.end():match.end()+42])[0]
@@ -345,8 +354,9 @@ def classify_date_mentions(text: str) -> list[dict]:
               or re.search(r"(?:domand|iscrizion|candidatur|inoltrat|trasmess|presentat|pervenire|modulo|application|register|submit).{0,110}\b(?:entro|by|non oltre|no later than)\b", local, re.I)
               or re.match(r"\s*[-–:]?\s*(?:scadenza (?:domande|iscrizioni)|application deadline)\b", after, re.I)):
             role = "application_deadline"
-        elif APPLICATION_RE.search(local[-115:]) or re.match(
-                r"\s*[-–:]?\s*(?:Bewerbungsschluss|Anmeldeschluss|date limite d.inscription)\b", after, re.I):
+        elif closing_window or APPLICATION_RE.search(local[-115:]) or (
+                re.match(r"\s*[-–:]?\s*(?:Bewerbungsschluss|Anmeldeschluss|date limite d.inscription)\b", after, re.I)
+                and not DATE_MENTION_RE.search(text[match.end():match.end()+65])):
             role = "application_deadline"
         elif EVENT_CONTEXT_RE.search(local[-65:]):
             role = "event_date"

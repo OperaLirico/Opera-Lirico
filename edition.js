@@ -19,6 +19,7 @@
   const places = {
     ...cities, Kassel:'卡塞尔', Grassau:'格拉绍', 'La Réole':'拉雷奥勒', 'Great Elm':'大埃尔姆', Rome:'罗马', Milan:'米兰', Bologna:'博洛尼亚', Venezia:'威尼斯', Napoli:'那不勒斯',
     Florence:'佛罗伦萨', Venice:'威尼斯', Turin:'都灵', Genoa:'热那亚', Naples:'那不勒斯',
+    Dijon:'第戎', Nancy:'南锡', Kronberg:'克龙贝格', 'Maisons-Laffitte':'迈松拉菲特',
     Paris:'巴黎', Lyon:'里昂', Berlin:'柏林', Wien:'维也纳', Vienna:'维也纳', Salzburg:'萨尔茨堡',
     München:'慕尼黑', Munich:'慕尼黑', Leipzig:'莱比锡', Köln:'科隆', London:'伦敦',
     Madrid:'马德里', Barcelona:'巴塞罗那', Amsterdam:'阿姆斯特丹', Brussels:'布鲁塞尔',
@@ -41,6 +42,7 @@
     soprano:'女高音', mezzosoprano:'女中音', contralto:'女低音', countertenor:'假声男高音',
     tenor:'男高音', tenore:'男高音', baritono:'男中音', baritone:'男中音', bass:'男低音', basso:'男低音',
     auditions:'试镜', audizioni:'试镜', audizione:'试镜', casting:'试镜', audition:'试镜',
+    concours:'比赛', wettbewerb:'比赛', vorsingen:'试镜', recrutement:'招聘',
     competition:'比赛', concorso:'比赛', masterclass:'大师班', masterclasses:'大师班', choir:'合唱团',
     biennio:'硕士',triennio:'本科',bachelor:'本科',研究生:'硕士'
   };
@@ -210,10 +212,10 @@
     if(opens&&(at&&Date.parse(opens)>Date.parse(at)||date&&day(opens)>date))return false;
     if([r.start_at,r.end_at,r.audition_start_at,r.audition_end_at,r.performance_start_at,r.performance_end_at].some(x=>x&&!exact(x)))return false;
     if(r.start_at&&r.end_at&&Date.parse(r.start_at)>Date.parse(r.end_at))return false;
-    for(const key of ['performance_start','performance_end']){
+    for(const key of ['audition_start','audition_end','performance_start','performance_end']){
       if(r[key+'_date']&&(!validDate(r[key+'_date'])||r[key+'_at']))return false;
     }
-    if(r.performance_start_date>r.performance_end_date)return false;
+    if(r.audition_start_date>r.audition_end_date||r.performance_start_date>r.performance_end_date)return false;
     return true;
   }
   // A page number only identifies a passage together with the exact source PDF.
@@ -283,13 +285,17 @@
   // A role query must match an applicant discipline, even if a different
   // programme mentions the instrument in its accompaniment or prerequisites.
   const subjectQueries = [
-    ['opera_coaching', /声乐艺术指导|钢琴艺术指导|艺术指导|艺指|排练钢琴师?|\bopernkorrepetition\b|\b(?:maestr[oi] (?:collaborator[ei](?! pianistic)|preparator[ei]|sostitut[oi])|maestr[ae] (?:collaboratric[ei](?! pianistic)|preparatric[ei]|sostitut[ae])|repetiteurs?|(?:opera|vocal) coach(?:es|ing)?|korrepetition|korrepetitor(?:in|en|innen)?|solorepetitor(?:in|en|innen)?|chefs? de chant|rehearsal pianists?)\b/],
-    ['collaborative_piano', /\bliedgestaltung (?:fur )?klavier\b|钢琴伴奏|钢伴|钢琴合作|合作钢琴|\b(?:pianist[aei] (?:accompagnator[ei]|accompagnatric[ei]|collaborator[ei]|collaboratric[ei]|di accompagnamento)|(?:maestr[oi] )?collaborator[ei] pianistic[oi]|(?:maestr[ae] )?collaboratric[ei] pianistic(?:a|he)|accompagnamento pianistico|collaborative pian(?:o|ists?)|accompanists?|pianistes? accompagnat(?:eurs?|rices?)|accompagnement (?:au piano|pianistique)|liedbegleitung|liedbegleiter(?:in|innen)?|liedduos?|klavierbegleiter(?:in|innen)?|piano accompaniment|accompanying pianists?)\b/],
+    ['opera_coaching', /声乐艺术指导|钢琴艺术指导|艺术指导|艺指|排练钢琴师?|\bopernkorrepetition\b|\b(?:maestr[oi] (?:collaborator[ei](?! pianistic)|preparator[ei]|sostitut[oi])|maestr[ae] (?:collaboratric[ei](?! pianistic)|preparatric[ei]|sostitut[ae])|repetiteurs?|(?:opera|vocal) coach(?:es|ing)?|korrepetition|korrepetitor(?:in|en|innen)?|solorepetitor(?:in|en|innen)?|(?:pianiste\s*[-–]\s*)?chef(?:fe|·fe)?s? de chant|rehearsal pianists?)\b/],
+    ['collaborative_piano', /\bchant[- ]piano\b|\bliedgestaltung (?:fur )?klavier\b|钢琴伴奏|钢伴|钢琴合作|合作钢琴|\b(?:pianist[aei] (?:accompagnator[ei]|accompagnatric[ei]|collaborator[ei]|collaboratric[ei]|di accompagnamento)|(?:maestr[oi] )?collaborator[ei] pianistic[oi]|(?:maestr[ae] )?collaboratric[ei] pianistic(?:a|he)|accompagnamento pianistico|collaborative pian(?:o|ists?)|accompanists?|pianistes? accompagnat(?:eurs?|rices?)|accompagnement (?:au piano|pianistique)|liedbegleitung|liedbegleiter(?:in|innen)?|liedduos?|klavierbegleiter(?:in|innen)?|piano accompaniment|accompanying pianists?)\b/],
     ['piano', /钢琴独奏|钢琴演奏|钢琴|\b(?:pianoforte|cors[oi] pianistic[oi]|piano solo|solo piano|pianist[aei] solist[aei]|piano|pianists?|klavier(?:solo)?|klaviermeisterkurse?)\b/],
     ['vocal', /声乐|\b(?:gesang|gesangsmeisterkurs|operngesang|sanger(?:in|innen)?|chant(?: lyrique| baroque)?|chanteu(?:rs?|ses?)|canto(?: lirico)?|singers?|singing|voice|vocal)\b/]
   ];
   function subjectQuery(value) {
-    const text=canon(value).replace(/\b(?:meisterkurse?|meisterklassen?|master ?classes|master ?class|stage de|cours de maitre)(?: (?:fur|de|di|for|pour))?\b/g,' 大师班 ');
+    const text=canon(value)
+      .replace(/\b(klavier|gesangs)wettbewerb\b/g,(_,kind)=>kind==='klavier'?'klavier 比赛':'gesang 比赛')
+      .replace(/\bconcours(?: international)? (?:de |pour )?/g,'比赛 ')
+      .replace(/\b(?:vorsingen|auditions? pour)\b/g,'试镜 ')
+      .replace(/\b(?:meisterkurse?|meisterklassen?|master ?classes|master ?class|stage de|cours de maitre)(?: (?:fur|de|di|for|pour))?\b/g,' 大师班 ');
     for(const [id,pattern] of subjectQueries){
       if(pattern.test(text))return {id,text:text.replace(pattern,' ').replace(/\s+/g,' ').trim()};
     }
@@ -326,17 +332,38 @@
     if(!item.timezone || item.timezone==='Europe/Rome')return day(now);
     return new Intl.DateTimeFormat('sv-SE',{timeZone:item.timezone}).format(now);
   }
+  // The shared calendar uses Rome. Where a call also has a different
+  // local clock, display both dates from the same instant, including DST.
+  function localCutoff(item,raw){
+    if(!item?.timezone||!raw?.includes('T')||!exact(raw))return '';
+    const when=new Date(raw);
+    const clock=timeZone=>new Intl.DateTimeFormat('zh-CN',{timeZone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(when);
+    const date=localDay(item,when), time=clock(item.timezone);
+    if(date===day(raw)&&time===clock('Europe/Rome'))return '';
+    const [y,m,d]=date.split('-');
+    const zone=item.timezone==='Europe/London'?'英国时间':'当地时间';
+    return zone+' '+(y===day(raw).slice(0,4)?'':y+'年')+Number(m)+'月'+Number(d)+'日 '+time;
+  }
+  function deadlineLabel(item,raw){
+    const local=localCutoff(item,raw);
+    return label(raw)+(local?'（意大利时间） · '+local:'');
+  }
+  function cutoffClock(item){
+    if(!item.deadline?.includes('T'))return '';
+    const local=localCutoff(item,item.deadline);
+    return label(item.deadline).slice(-5)+(local?' 意大利时间 · '+local.replace(/ (\d\d:\d\d)$/,'\u00a0$1'):' 截止');
+  }
   // Directions inherit common terms unless the organizer specifies an exception.
   function directions(item,id=''){
     return (item.tracks||[]).filter(t=>fits(t,id)).map(t=>{
       const deadline=t.application_deadline_at||t.application_deadline_date||item.application_deadline_at||item.application_deadline_date;
       const opens=t.application_open_at||item.application_open_at;
       const closed=deadline && (deadline.includes('T')?Date.parse(deadline)<Date.now():deadline<localDay(item));
-      return {...t,deadline,opens,state:closed?'已截止':item.confirmation_required||item.deadline_conflict?'待确认':Date.parse(opens)>Date.now()?'预告中':deadline?'开放报名':'时间待公布'};
+      return {...t,deadline,opens,timezone:item.timezone,sharedDeadline:!t.application_deadline_at&&!t.application_deadline_date&&!t.application_open_at,state:closed?'已截止':item.confirmation_required||item.deadline_conflict?'待确认':Date.parse(opens)>Date.now()?'预告中':deadline?'开放报名':'时间待公布'};
     });
   }
   function directionText(t){
-    return [t.role,t.state,t.deadline&&'截止 '+t.deadline.replace('T',' '),t.fee_label_zh,t.age_label_zh,t.eligibility_summary,t.materials_zh,t.benefits_zh].filter(Boolean).join(' · ');
+    return [t.role,!t.sharedDeadline&&t.state,!t.sharedDeadline&&t.deadline&&'截止 '+(t.deadline.includes('T')?deadlineLabel(t,t.deadline):t.deadline),t.fee_label_zh,t.age_label_zh,t.eligibility_summary,t.materials_zh,t.benefits_zh].filter(Boolean).join(' · ');
   }
   function application(item,id=selectedSubject){
     if(!item.tracks?.length)return item;
@@ -368,7 +395,7 @@
     if(Date.parse(item.application_open_at)>Date.now())return '预告中';
     return remaining<=3*86400000?'即将截止':'开放报名';
   }
-  const filterApi={subjectQuery,subjectIds,subjectLabel,fits,selectSubject,localDay,directions,directionText,application,statusLabel,directoryMatches,programStatus,funding};
+  const filterApi={localCutoff,deadlineLabel,subjectQuery,subjectIds,subjectLabel,fits,selectSubject,localDay,directions,directionText,application,statusLabel,directoryMatches,programStatus,funding};
   // The static publisher uses the same source, date and evidence checks as the browser.
   if (typeof document === 'undefined') return {...filterApi,trusted, day, courseDay, safeLink, auditionText, parseBackup, backupText, studyLink, readStudy};
   function showBoardUpdate(stamps) {
@@ -446,7 +473,7 @@
     if(record.record?.confirmation_required)record={...record,state:'unconfirmed'};
     const group=record.kind==='歌剧院培训'?'培训':categories[record.type]||record.kind;
     const session=sessionOf(record);
-    const search=canon([funding(record.record||record.courseRecord),subjectLabel(record),...(record.tracks||[]).filter(t=>fits(t)).map(t=>[t.role,t.materials_zh].join(' ')),record.title,record.originalTitle,record.teacher,record.place,record.placeAliases,translated(record.place),cityNames(record.place),record.summary,record.source,record.voices?.join(" "),record.kind,group,session,record.repertoire,['opera_role','choir'].includes(record.type)?'试镜 audition audizione casting':''].join(' '));
+    const search=canon([funding(record.record||record.courseRecord),subjectLabel(record),...(record.tracks||[]).filter(t=>fits(t)).map(t=>[t.role,t.materials_zh].join(' ')),record.title,record.originalTitle,record.record?.role,record.teacher,record.place,record.placeAliases,translated(record.place),cityNames(record.place),record.summary,record.source,record.voices?.join(" "),record.kind,group,session,record.repertoire,['opera_role','choir'].includes(record.type)?'试镜 audition audizione casting':''].join(' '));
     catalog.set(record.id,{...record,group,session,search,url:safeLink(record.url)});
     return record.id;
   }
@@ -480,7 +507,7 @@
     if(details.hidden){details.replaceChildren();return;}
     details.innerHTML='<div class="day-heading"><h3>'+dayHeading(selected)+'</h3><span>报名截止</span></div>'+
       entries.map(e=>{
-        const time=e.deadline.includes('T')?label(e.deadline).slice(-5)+' 截止':'';
+        const time=cutoffClock(e);
         const context=[time,e.session].filter(Boolean).join(' · ');
         return '<a href="'+esc(e.path)+'"><strong>'+esc(e.title)+'</strong>'+
           (context?'<span>'+esc(context)+'</span>':'')+
@@ -542,11 +569,11 @@
     const row=e=>{
       const [year,m,d] = day(e.deadline).split('-');
       const place = (e.place||'').replace(/\s*[,·]?\s*(Italia|Italy)$/i,'').trim().replace(/^Online$/i,'线上');
-      const when = ready(e) ? '<time datetime="'+esc(e.deadline)+'" aria-label="截止于'+esc(label(e.deadline))+'"><b>'+d+'</b><span>'+Number(m)+' 月</span><small>'+year+'</small></time>' :
+      const when = ready(e) ? '<time datetime="'+esc(e.deadline)+'" aria-label="截止于'+esc(deadlineLabel(e,e.deadline))+'"><b>'+d+'</b><span>'+Number(m)+' 月</span><small>'+year+'</small></time>' :
         '<span class="agenda-state">'+(e.deadlineConflict?'注意':e.state==='unconfirmed'?'待确认':e.state==='preview'?'预告':'未定')+'</span>';
       const city=Object.entries(cities).sort(([a],[b])=>place.indexOf(a)-place.indexOf(b)).find(([name])=>!['Italia','Italy'].includes(name)&&place.includes(name));
       const where=city?city[1]+' '+city[0]:place;
-      const clock=ready(e)&&e.deadline.includes('T')?label(e.deadline).slice(-5)+' 截止':'';
+      const clock=ready(e)?cutoffClock(e):'';
       const courseFee=(e.feeLabel||'').replace(/^(正式学员|报名费|学费)[：\s]*/,'$1 ').split(/[（；]/)[0];
       const fee=e.type==='master'?(/尚未公布|待公布/.test(courseFee)?'':courseFee):(e.feeLabel||(e.feeEur==null?'':e.feeEur===0?'免报名费':'€'+e.feeEur));
       const metadata=[where,clock,funding(e.record||e.courseRecord,subject.id||selectedSubject),fee,e.state==='unconfirmed'&&'原公告截止 '+label(e.deadline)].filter(Boolean).map(t=>'<span>'+esc(t)+'</span>').join('');
@@ -639,7 +666,7 @@
     if(record.deadlineConflict)return '截止日期有出入，请向主办方确认';
     if(record.state==='unconfirmed')return '报名待确认 · 请查看主办方公告';
     if(record.state==='preview') return '课程预告';
-    return record.deadline ? '报名截止 '+label(record.deadline) : '报名时间见简章';
+    return record.deadline ? '报名截止 '+deadlineLabel(record,record.deadline) : '报名时间见简章';
   }
   function renderPlans() {
     const root = $('#planList');

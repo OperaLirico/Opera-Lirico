@@ -19,7 +19,7 @@ DATE_FIELDS = (
     "performance_start_at", "performance_end_at",
     "checked_at", "last_verified_at",
 )
-DATE_ONLY_FIELDS = ("application_deadline_date",)
+DATE_ONLY_FIELDS = ("application_deadline_date", "audition_start_date", "audition_end_date")
 
 
 def parse_dt(value):

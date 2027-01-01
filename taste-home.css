@@ -180,11 +180,9 @@ html body #front #agendaTabs button{font-weight:500;white-space:nowrap}
  #agendaTabs{gap:0 16px;justify-content:flex-start}
  #agendaTabs button{font-size:.92rem}
 }
-@media(max-width:399px){
- #agendaTabs{gap:0 10px;justify-content:space-between}
- #agendaTabs button{font-size:.88rem}
-
-
+@media(max-width:520px){
+ #front #agendaTabs{display:grid;grid-template-columns:repeat(5,max-content);gap:0;justify-content:space-between}
+ #front #agendaTabs button{font-size:.88rem;text-align:left}
 }
 
 /* The theatre, the issue date and the repertory index */
@@ -292,7 +290,6 @@ html body .quick-find input:focus-visible{outline:0!important}
  .quick-find input{font-size:1rem}
  .quick-find>svg{display:none}
  #board .spread-title{gap:9px}
- #front #agendaTabs{gap:0 6px}
  #front #agendaTabs button{font-size:.84rem}
 }
 
