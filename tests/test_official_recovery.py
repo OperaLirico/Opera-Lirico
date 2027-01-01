@@ -102,6 +102,36 @@ class PolicyEvidenceTests(unittest.TestCase):
                 self.addCleanup(robots_policy.fetch_robots.cache_clear)
                 self.assertFalse(robots_policy.check_url("https://example.it/news")["allowed"])
 
+    def test_interrupted_policy_does_not_authorize_any_reader(self):
+        import robots_policy
+        import discover_aiam_member_websites as members
+        from scripts.robots_evidence import InvalidPolicy, require_complete
+        from email.message import Message
+        raw = b"User-agent: *\nAllow: /news\n"
+        url = "https://example.it/closed"
+        length = str(len(raw))
+        require_complete(raw, {"content-length":length})
+        require_complete(raw, {})
+        duplicate = Message()
+        duplicate["Content-Length"] = duplicate["Content-Length"] = length
+        for headers in ({"Content-Length":str(len(raw)+18)}, {"content-range":"bytes 0-26/45"},
+                        {"content-length":"-1"}, duplicate):
+            response = MagicMock(status=200,headers=headers)
+            response.__enter__.return_value = response
+            response.read.return_value = raw
+            with self.assertRaises(InvalidPolicy):
+                require_complete(raw, headers)
+            with patch.object(pages.urllib.request, "urlopen", return_value=response):
+                self.assertIsNone(pages.get_robots(url)[0])
+                self.assertIsNone(members.get_aiam_robots()[0])
+                parser, cause = endpoints.robots_parser("https://example.it/robots.txt")
+                self.assertFalse(parser.can_fetch("Test",url))
+                self.assertIn("response",cause)
+            with patch.object(robots_policy._OPENER, "open", return_value=response):
+                robots_policy.fetch_robots.cache_clear()
+                self.addCleanup(robots_policy.fetch_robots.cache_clear)
+                self.assertFalse(robots_policy.check_url(url)["allowed"])
+
     def test_book_about_a_singer_is_not_a_call_for_singers(self):
         title = "Presentazione del libro Carlo Lonati, violinista e cantante"
         page = "In biblioteca. Iscrizioni al conservatorio e bandi di concorso."
