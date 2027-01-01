@@ -74,7 +74,20 @@ jobs:
         run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1 axe-core@4.14.1
 
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: |
+          # Keep the pinned Playwright browser as the default. Slow package mirrors
+          # must not consume the entire job before any browser tests can run.
+          if ! timeout --kill-after=15s 180s npx playwright install --with-deps chromium; then
+            echo "::warning::Chromium installation failed or timed out. Checking the runner browser."
+            for browser in /usr/bin/google-chrome /usr/bin/chromium; do
+              if [ -x "$browser" ] && "$browser" --version; then
+                echo "CHROMIUM_PATH=$browser" >> "$GITHUB_ENV"
+                exit 0
+              fi
+            done
+            echo "::error::No working browser available for the test suite."
+            exit 1
+          fi
 
       - name: Test offline review controls outside the Pages artifact
         run: |
