@@ -38,3 +38,21 @@ def policy_text(text):
     if not (agent or sitemap):
         raise InvalidPolicy("invalid_robots_response")
     return text
+
+
+def require_complete(data, headers):
+    """Reject partial HTTP 200 responses before trusting rules or metadata.
+
+    A bounded read may return fewer bytes than promised without raising.
+    A stream with no declared length must still pass the caller's size and
+    content checks. Match header names case-insensitively and reject ambiguity.
+    """
+    lengths = []
+    for key, value in (headers or {}).items():
+        if key.lower() == "content-range":
+            raise InvalidPolicy("partial_response")
+        if key.lower() == "content-length":
+            lengths.append(str(value).strip())
+    if lengths and (len(lengths) != 1 or not re.fullmatch(r"[0-9]+", lengths[0])
+                    or (lengths[0].lstrip("0") or "0") != str(len(data))):
+        raise InvalidPolicy("incomplete_response")

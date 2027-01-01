@@ -7,7 +7,7 @@ its visible identity matches the member name.
 """
 from __future__ import annotations
 
-from scripts.robots_evidence import InvalidPolicy, policy_text
+from scripts.robots_evidence import InvalidPolicy, policy_text, require_complete
 
 import argparse
 from datetime import datetime
@@ -202,6 +202,7 @@ def get_aiam_robots() -> tuple[urllib.robotparser.RobotFileParser | None, str]:
             raw = response.read(500_001)
             if len(raw) > 500_000:
                 return None, "oversize_robots"
+            require_complete(raw, getattr(response, "headers", {}))
             text = policy_text(raw.decode("utf-8", errors="replace"))
         parser.parse(text.splitlines())
         return parser, "loaded"

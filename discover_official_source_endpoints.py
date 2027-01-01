@@ -7,7 +7,7 @@ crawl arbitrary site paths or auto-publish content.
 """
 from __future__ import annotations
 
-from scripts.robots_evidence import InvalidPolicy, policy_text
+from scripts.robots_evidence import InvalidPolicy, policy_text, require_complete
 
 import argparse
 from discovery_queue import document_base
@@ -279,7 +279,10 @@ def fetch_text(url: str) -> tuple[str, int, str]:
     request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
-            return response.read(2_500_001).decode("utf-8", errors="replace"), response.status, response.geturl()
+            raw = response.read(2_500_001)
+            if response.status == 200 and urllib.parse.urlsplit(url).path == "/robots.txt":
+                require_complete(raw, getattr(response, "headers", {}))
+            return raw.decode("utf-8", errors="replace"), response.status, response.geturl()
     except urllib.error.HTTPError as exc:
         return "", exc.code, url
 
@@ -287,7 +290,11 @@ def fetch_text(url: str) -> tuple[str, int, str]:
 def robots_parser(robots_url: str) -> tuple[urllib.robotparser.RobotFileParser, str]:
     parser = urllib.robotparser.RobotFileParser()
     parser.set_url(robots_url)
-    text, status, _ = fetch_text(robots_url)
+    try:
+        text, status, _ = fetch_text(robots_url)
+    except InvalidPolicy as exc:
+        parser.parse(["User-agent: *", "Disallow: /"])
+        return parser, f"robots_unavailable_{exc}"
     if status == 404:
         parser.parse([])
         return parser, "robots_missing_assume_allowed"
