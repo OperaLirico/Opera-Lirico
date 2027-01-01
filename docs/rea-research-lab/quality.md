@@ -8,7 +8,9 @@ d4dc46b 对照 62c2352 的 125 个固定网址，18 条原址可读。怀疑部�
 
 用相同响应重放并按网址比对两份账本，其他网址、常规轮查和游标未变。单独复验 3 份历史附件。贝内文托比赛明列声乐与器乐，修复误排除，仅对原指纹相同的存档重算分类，仍为历史记录。费尔莫复试名单及维琴察报名结束新闻归为参考。三份附件都不抵扣父网页错误，也未新增发布。固定样本 19 条原址可读、104 条抓取错误、1 条规则未确认、1 条跳入另一篇公告。全库抓取错误 165 降至 164，含访问限制等未决项 450 降至 449。另查 58dc200 的 35 个阿雷佐共享摘录，到 d4dc46b 全部原址和标题相符且各有独立正文。
 
-复验 `python rea_weekly_check.py`、`python -m unittest discover -s tests`、`node --test --test-isolation=none tests/test_*.js` 与 `python tests/operalab_bench.py --html-dir <本地存档>`。Python 523 增至 528 项、前端 57 项、基准 50 项均通过，基准另有 6 条偏移警告。无新增依赖、工作流或付费接口，实际账单未测量。回滚时还原本次提取和校验规则，只恢复尚未再次观测或审核的记录，保留其余更新。整体 PARTIAL，优先追溯失效公告和缺失正文，未核实内容继续隔离。
+另查斯波莱托两个旧的 404。每周复查只在同站近期读过完全相同的文章短名时提出候选，排除跨站、重定向、失效日期与不同届次。另行核对两份 HTTP 200 响应的规范链接、已有标题、正文及网页声明的发布日期。[评委会公告](https://tls-belli.it/concorso-internazionale-di-canto/) 为 2025-02-17，[第 80 届比赛](https://tls-belli.it/80-concorso-internazionale-di-canto/) 为 2025-11-13。两条原网址仍记为失效，发布日期不作报名日期使用。
+
+复验 `python rea_weekly_check.py`、`python -m unittest discover -s tests`、`node --test --test-isolation=none tests/test_*.js` 与 `python tests/operalab_bench.py --html-dir <本地存档>`。Python 523 增至 529 项、前端 57 项、基准 50 项均通过，基准另有 6 条偏移警告。无新增依赖、工作流或付费接口，实际账单未测量。回滚时还原本次提取和校验规则，只恢复尚未再次观测或审核的记录，保留其余更新。整体 PARTIAL，优先追溯失效公告和缺失正文，未核实内容继续隔离。
 
 ## 2027-01-01 · E43 · 跨年招生、重复正文与访问规则
 

@@ -634,6 +634,25 @@ class OfficialRecoveryTests(unittest.TestCase):
                      url+"?section=1",url.replace("school.example","other.example")):
             self.assertFalse(repair_candidates([dict(bad,url=path),target],self.now))
 
+    def test_dated_article_suggestions_never_close_or_redirect_failures(self):
+        from rea_weekly_check import repair_candidates, open_failures
+        url = "https://school.example/2025/02/17/80-concorso-di-canto/"
+        current = "https://school.example/80-concorso-di-canto/"
+        failed = dict(self.old, url=url, fetch_error="HTTP 404")
+        article = dict(url=current, source_domain="school.example", final_url=current, title="Concorso",
+                       fetch_status="ok", extraction_status="html", content_excerpt="Concorso di canto. "*7,
+                       content_sha256="b"*64, last_seen_at=self.now.isoformat())
+        result = repair_candidates([failed, article], self.now)[url]
+        self.assertEqual(result["dated_article_candidate"], current)
+        self.assertEqual(result["expected_publication_day"], "2025-02-17")
+        self.assertIsNone(result["directory"])
+        self.assertEqual(open_failures([failed, article]), {url})
+        for path in (url.replace("2025", "2030"), url.replace("17/", "30/"), url+"?page=2",
+                     url.replace("80-", "81-"), url.replace("school.", "other."), url.rstrip("/")+".pdf"):
+            self.assertFalse(repair_candidates([dict(failed,url=path),article], self.now))
+        for change in (dict(stale=True),dict(title=""),dict(monitor_only=True),dict(review_status="rejected"),
+                       dict(last_seen_at=(self.now-timedelta(days=8)).isoformat()),dict(final_url=url)):
+            self.assertFalse(repair_candidates([failed, article|change], self.now))
 
     def document_case(self):
         url = self.url + "Bando-selezione-canto.pdf"

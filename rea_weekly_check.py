@@ -258,7 +258,7 @@ def repair_candidates(pages, now):
 
     broken = {p["url"]: p for p in pages if p.get("fetch_status") == "fetch_error"
               and p.get("fetch_error") == "HTTP 404" and safe(p["url"], p.get("source_domain"))}
-    reads, parents = {}, {}
+    reads, parents, articles = {}, {}, set()
     for page in pages:
         domain = page.get("source_domain")
         url = page["url"]
@@ -274,6 +274,9 @@ def repair_candidates(pages, now):
             continue
         if page.get("monitor_only") and page.get("classification") == "directory_only":
             reads[url] = page
+        elif (not page.get("monitor_only") and not page.get("robots_status") and page.get("title")
+              and not page.get("cached") and not page.get("stale") and page.get("review_status") != "rejected"):
+            articles.add(url)
         links = list(page.get("pdf_links", []))
         links.extend(r.get("url") for r in page.get("related_announcement_links", []) if isinstance(r, dict))
         for target in links:
@@ -293,9 +296,21 @@ def repair_candidates(pages, now):
                                            ("/" if u.path.endswith("/") else "")).geturl()
                     if candidate in reads:
                         matches.append(candidate)
-        if old in parents or len(matches) == 1:
+        # Archives sometimes drop a YYYY/MM/DD prefix. Only suggest an already-read
+        # exact slug. Check the original publication day separately, never an event date.
+        suggestion = {}
+        dated = re.fullmatch(r"/([0-9]{4}/[0-9]{2}/[0-9]{2})/([a-z0-9]+(?:-[a-z0-9]+)+/?)", u.path)
+        if dated and broken[old].get("review_status") == "pending_source_verification":
+            target = u._replace(path="/" + dated[2]).geturl()
+            try:
+                day = datetime.strptime(dated[1], "%Y/%m/%d").date()
+            except ValueError:
+                day = None
+            if target in articles and day and day <= now.date():
+                suggestion = {"dated_article_candidate": target, "expected_publication_day": day.isoformat()}
+        if old in parents or len(matches) == 1 or suggestion:
             result[old] = {"referrers": sorted(parents.get(old, ())),
-                           "directory": matches[0] if len(matches) == 1 else None}
+                           "directory": matches[0] if len(matches) == 1 else None, **suggestion}
     return result
 
 
@@ -481,6 +496,7 @@ if __name__ == '__main__':
         candidates = repair_candidates(reviews["pages"], now)
         result["broken_links_with_referrers"] = sum(bool(x["referrers"]) for x in candidates.values())
         result["alternate_directories"] = sum(bool(x["directory"]) for x in candidates.values())
+        result["dated_article_candidates"] = sum("dated_article_candidate" in x for x in candidates.values())
         result['priority'] = 'check official conflicts' if metrics['held'] else 'check fetch errors'
         result['decision'] = 'PARTIAL' if (metrics['held'] or sample['remaining'] or repeated
                                             or result['unresolved_including_policy_outages']) else 'PASS'
