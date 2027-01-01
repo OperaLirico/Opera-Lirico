@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-31T15:40:58+01:00",
+  "generated_at": "2027-01-01T12:24:23+01:00",
   "source_file": "data/opportunities.json",
-  "total_records": 31,
-  "published_records_in_file": 15,
-  "currently_open_public_records": 14,
+  "total_records": 33,
+  "published_records_in_file": 17,
+  "currently_open_public_records": 16,
   "deadline_conflicts": [
     {
       "id": "spoleto-libere-audizioni-2027",
@@ -18,6 +18,15 @@
   "published_evidence_or_link_gaps": [],
   "deadlines_within_7_days": [],
   "deadlines_within_30_days": [
+    {
+      "id": "agora-lyric-world-competition-2027",
+      "title": "Agorà Lyric World International Competition 2027",
+      "deadline": "2027-01-31",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": false,
+      "verification_timestamp": "2026-12-23T09:01:00+01:00"
+    },
     {
       "id": "umberto-borso-international-opera-singing-prize-2027",
       "title": "Concorso internazionale di canto lirico Umberto Borsò — 4ª edizione",
@@ -121,6 +130,15 @@
       "application_url_missing": false,
       "official_pdf_missing": true,
       "verification_timestamp": "2026-12-30T13:39:35+01:00"
+    },
+    {
+      "id": "artepiano-international-2027",
+      "title": "7th International ArtePiano Piano Competition 2027",
+      "deadline": "2027-03-16T00:59:00+01:00",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2026-12-31T11:01:52+01:00"
     }
   ],
   "published_missing_both_application_and_pdf": [],

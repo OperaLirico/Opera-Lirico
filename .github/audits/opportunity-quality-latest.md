@@ -1,15 +1,15 @@
 # Daily opportunity data quality
 
-- Generated: 2026-12-31T15:40:58+01:00 (Europe/Rome)
-- Records in file: 31
-- Published records in file: 15
+- Generated: 2027-01-01T12:24:23+01:00 (Europe/Rome)
+- Records in file: 33
+- Published records in file: 17
 - Conflicting deadlines (excluded from open count): 1
-- Currently open and publication-eligible: 14
+- Currently open and publication-eligible: 16
 - Deadline within 7 days: 0
-- Deadline within 30 days: 5
+- Deadline within 30 days: 6
 - Expired but still present as published: 0
 - Missing application URL: 1
-- Missing official PDF: 5
+- Missing official PDF: 6
 - Missing both application URL and PDF: 0
 - Missing deadline: 0
 - Missing source URL: 0
@@ -36,6 +36,7 @@ No issues.
 
 ## Deadlines within 30 days
 
+- Agorà Lyric World International Competition 2027 — 2027-01-31
 - Concorso internazionale di canto lirico Umberto Borsò — 4ª edizione — 2027-01-09
 - Audizione per Artisti del Coro — Mezzosoprani 2027 — 2027-01-19T23:59:00+01:00
 - Audizione per Artisti del Coro — Tenori 2027 — 2027-01-28T23:59:00+01:00

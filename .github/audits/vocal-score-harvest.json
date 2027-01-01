@@ -480,6 +480,51 @@
       "reason": "print attribution mismatch",
       "last": "2026-12-31",
       "retry": "2027-03-01"
+    },
+    "ia-b10007465": {
+      "reason": "undated/recent edition",
+      "last": "2027-01-01",
+      "retry": "2027-03-02"
+    },
+    "ia-b10007684": {
+      "reason": "undated/recent edition",
+      "last": "2027-01-01",
+      "retry": "2027-03-02"
+    },
+    "ia-b10008147": {
+      "reason": "no single public file",
+      "last": "2027-01-01",
+      "retry": "2027-03-02"
+    },
+    "ia-b10010269": {
+      "reason": "no single public file",
+      "last": "2027-01-01",
+      "retry": "2027-03-02"
+    },
+    "ia-gml-foster-early-02-foste-maggi": {
+      "reason": "undated/recent edition",
+      "last": "2027-01-01",
+      "retry": "2027-03-02"
+    },
+    "ia-gml-foster-early-04-foste-corad": {
+      "reason": "undated/recent edition",
+      "last": "2027-01-01",
+      "retry": "2027-03-02"
+    },
+    "ia-gml-foster-early-04-foste-myboy": {
+      "reason": "undated/recent edition",
+      "last": "2027-01-01",
+      "retry": "2027-03-02"
+    },
+    "ia-diezauberflteope00moza": {
+      "reason": "no ending evidence",
+      "last": "2027-01-01",
+      "retry": "2027-03-02"
+    },
+    "ia-andromaqueoeuvre00grtr": {
+      "reason": "print attribution mismatch",
+      "last": "2027-01-01",
+      "retry": "2027-03-02"
     }
   },
   "offsets": {
@@ -488,16 +533,17 @@
     "aria": 0,
     "song": 0
   },
-  "mutopia_start": 310,
+  "mutopia_start": 320,
   "held": {},
   "sources_failed": {},
   "library_rows": 8958,
   "added": [
-    "mutopia-1544",
-    "mutopia-1557",
-    "mutopia-1582",
-    "mutopia-1583",
-    "ia-tristanundisolde00wagn_2"
+    "mutopia-1052",
+    "mutopia-1053",
+    "mutopia-1054",
+    "mutopia-1548",
+    "mutopia-1549",
+    "ia-dercorregidorope00wolf_0"
   ],
   "archive": {
     "total": 456,
@@ -525,8 +571,8 @@
     },
     "unresolved": 443
   },
-  "archive_start": 200,
-  "run": "2026-12-31",
+  "archive_start": 220,
+  "run": "2027-01-01",
   "study": {
     "inventory": {
       "works": [
@@ -548,6 +594,8 @@
         "35f111ca118ef01ce8f8",
         "36bbc22bc5d28414befd",
         "3a7327d7e3e94f635c8a",
+        "3b1c47d99e7962ba4e5f",
+        "3d1ac305764d45329697",
         "3d436397020b6f163084",
         "463438301d0463082e53",
         "4727ff0df65f947ce7c9",
@@ -560,6 +608,7 @@
         "57462c273be6ed0898ca",
         "575a6f96c08b2b77e89f",
         "58c6584f1a781b0b7886",
+        "5a6223e4a174b19d9e72",
         "5a6b0571407f2adb11dd",
         "5c1f8cf682e09b8d0c54",
         "6008087ed744b7650228",
@@ -584,6 +633,7 @@
         "9682d47aa9e4a5180a39",
         "97080fa899d2a517f74d",
         "991fa5031829a19cb940",
+        "9c9fee33ebd08c25769e",
         "9ce689ce9498652171a6",
         "9f7c60c988bfdfc7fc52",
         "a3a2c8b6bf70f4d427c5",
@@ -605,6 +655,7 @@
         "c61f7abd80e69a5c1437",
         "c786db581e5ffff7b7fe",
         "cbe8763f865bf987cc3d",
+        "cbff54a0f7a0a9df8329",
         "ce93751b57d4c59085cd",
         "ce99e8f7ce6a0b8ecf29",
         "d1ecad09eb6e19a652f5",
@@ -672,6 +723,7 @@
         "08d2106443ece73378c5",
         "0a96fdbc8b7a3bac6370",
         "0c51cb275a9e1ec6ad1d",
+        "0ff9d16cbb81aa206991",
         "107473a3da36a33eb200",
         "10bbb83c26d5ed50d948",
         "1132d042d8cdb02b0b6e",
@@ -700,6 +752,7 @@
         "4354aa199dc87e0a57e3",
         "4476d50f340c3c767048",
         "4528a0619625d462e616",
+        "4a937feeba337ec1aa2f",
         "4d32fecb07d921f3238e",
         "4d72f6612b3abb847300",
         "4db1a002d11fc600a6a4",
@@ -722,6 +775,7 @@
         "8b68dfd37a55c259ef3b",
         "8db3f993404d241c9389",
         "8f58dc4f276ff58ae0b1",
+        "93cd5c6d4c504681e776",
         "947d27484abf5395d336",
         "9481293e0b97386482d5",
         "9573cd95033d3221e8f7",
@@ -740,10 +794,12 @@
         "ad7fa2a19443afb887ad",
         "af6e1f499afb8456c6fb",
         "b03c545d5f451349f882",
+        "b2472687743c9c174ce3",
         "b34d490d0d30e9f6c8f1",
         "b5ab04baf431503b10de",
         "b8e83fa8e1b7952e3664",
         "bbcbe42b60fd9d46e7a2",
+        "bbf232c9330ecda100f8",
         "bcf8b28959e0099acbcc",
         "be381cb8ead1a422ddf3",
         "c090b7590dafe959e5ec",
@@ -761,6 +817,7 @@
         "de2800be1979ae6c5211",
         "dfe4ba39e6006c5ae877",
         "e20a90edd939e8481377",
+        "e4700b0d1e89a6d7c2bd",
         "e7fad4f41e7370d72472",
         "e83407ac0f8b6ff83eb8",
         "e9ea51d14f7b961e14ac",
@@ -777,6 +834,7 @@
         "fd7469e5205a078d923b"
       ],
       "volumes": [
+        "1555eb255d3853421f24",
         "3d69634e40cb912afe6c",
         "42fda656fca54a83c66e",
         "5a3c295e0886e8d234aa",
@@ -810,24 +868,24 @@
     "additions": {
       "works": 5,
       "pdfWorks": 0,
-      "scores": 5,
-      "volumes": 0,
+      "scores": 6,
+      "volumes": 1,
       "terms": 0,
       "lyrics": 0,
       "handouts": 0,
       "sourceHosts": 0
     },
-    "libraryOnly": 74,
+    "libraryOnly": 80,
     "localAndLibrary": [
       "mutopia-368",
       "mutopia-435",
       "mutopia-580"
     ],
     "totals": {
-      "works": 93,
+      "works": 98,
       "pdfWorks": 37,
-      "scores": 111,
-      "volumes": 16,
+      "scores": 117,
+      "volumes": 17,
       "terms": 0,
       "lyrics": 0,
       "handouts": 1,
@@ -917,7 +975,7 @@
       "In der Ferne",
       "Bravons la mitraille"
     ],
-    "run": "2026-12-31",
+    "run": "2027-01-01",
     "anchors": {
       "mutopia-1001": {
         "terms": 7,
@@ -1459,8 +1517,8 @@
       }
     },
     "iiif": {
-      "day": "2026-12-31",
-      "checked": "bsb10580598",
+      "day": "2027-01-01",
+      "checked": "bsb11153546",
       "records": {
         "bsb00148461": {
           "attempt": "2026-12-29",
@@ -1489,6 +1547,16 @@
             "title": "Verdi, Giuseppe: Violetta",
             "canvases": 36,
             "sequence": "2c3a607886f0d5a3312c60f66b16886f9f177b21d28f330e52add1a78f7e7e8a",
+            "rights": "https://rightsstatements.org/vocab/NoC-NC/1.0/"
+          }
+        },
+        "bsb11153546": {
+          "attempt": "2027-01-01",
+          "status": "check_rights",
+          "baseline": {
+            "title": "Abt, Franz: Gute Nacht, du mein herziges Kind",
+            "canvases": 14,
+            "sequence": "4feeaa2cae9dc37f380da51d62f66ad02846a98abb4296df5182e3055409214d",
             "rights": "https://rightsstatements.org/vocab/NoC-NC/1.0/"
           }
         }
