@@ -54,6 +54,49 @@ def partition(rows, reviews, year):
     return active, deferred, dict(counts)
 
 
+def spread_publishers(selected, eligible, reserved, share=8):
+    """Spread a fixed budget across independent publishers, retaining the rotation anchor."""
+    if not selected:
+        return []
+    counts = Counter(x["source_domain"] for x in reserved)
+    chosen = {x["url"] for x in selected}
+    seen = chosen | {x["url"] for x in reserved}
+    # Keep one rotating URL even when this publisher already filled its priority slots.
+    first = next((x["url"] for x in selected if not x["_selected_as_priority"]), None)
+    ranked = []
+    def add(row):
+        host = row["source_domain"]
+        turn = 0 if row["url"] == first else counts[host] // share
+        counts[host] += 1
+        ranked.append((turn, row))
+
+    for row in selected:
+        add(row)
+    if not any(turn for turn, _ in ranked):
+        return selected
+    for row in eligible:
+        if row["url"] not in seen:
+            seen.add(row["url"])
+            add(row)
+    # Stable ties preserve the existing ranking. Excess capacity stays available
+    # to the next round, including when a single source is all that remains.
+    winners = {row["url"] for _, row in sorted(ranked, key=lambda x:x[0])[:len(selected)]}
+    result = []
+    advance = True
+    for _, row in ranked:
+        url = row["url"]
+        if url not in winners:
+            if url in chosen and not row["_selected_as_priority"]:
+                advance = False
+            continue
+        # A displaced rotating URL must be encountered on the next sweep. Extra
+        # reads beyond that gap do not advance the general cursor past it.
+        if url not in chosen or not advance:
+            row = dict(row, _selected_as_priority=True)
+        result.append(row)
+    return result
+
+
 def document_base(page, declared):
     """Use a publisher's first HTML base only within the original origin."""
     if not declared:
