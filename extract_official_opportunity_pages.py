@@ -128,6 +128,7 @@ class PageParser(HTMLParser):
         self.course_metadata = False
         self.article_class = article_class
         self.article_count = 0
+        self.featured_images = []
         self.og_urls = []
         self.og_types = []
         self.title_parts: list[str] = []
@@ -161,6 +162,10 @@ class PageParser(HTMLParser):
             is_content = self.article_class in classes and not self.skip_depth and not is_skip
             self.article_count += int(is_content)
         if tag in self.VOID_TAGS:
+            if (tag == "img" and self.article_class == "post-formats-wrapper" and self.content_depth
+                    and "wp-post-image" in classes and not is_skip and not self.skip_depth
+                    and {"main", "article"} <= {name for name, _, _ in self.tag_stack}):
+                self.featured_images.append(values)
             if tag == "meta" and values.get("property") == "og:url":
                 self.og_urls.append(values.get("content"))
             if tag == "meta" and values.get("property") == "og:type":
@@ -312,6 +317,38 @@ def extract_html_page(html: str, base_url: str = "", *, text_limit: int = MAX_TE
     }
 
 
+def poster_preview(body, url):
+    """Fermo sometimes has an empty article and a single poster. Record a lead only."""
+    if not url.startswith("https://conservatorio.net/"):
+        return None
+    parser = PageParser("post-formats-wrapper")
+    parser.feed(body.decode("utf-8", errors="replace"))
+    if parser.canonicals != [url] or parser.article_count != 1 or len(parser.featured_images) != 1:
+        return None
+    image = parser.featured_images[0]
+    source = image.get("src", "")
+    if not re.fullmatch(r"https://conservatorio\.net/wp-content/uploads/\d{4}/\d{2}/[\w°-]+\.(?:jpg|jpeg|png)", source):
+        return None
+    if not all(re.fullmatch(r"[1-9]\d{0,4}", image.get(k, "")) for k in ("width", "height")):
+        return None
+    width, height = int(image["width"]), int(image["height"])
+    stem, suffix = source.rsplit(".", 1)
+    choices = set()
+    for part in image.get("srcset", "").split(","):
+        link, _, label = part.strip().partition(" ")
+        variant = re.fullmatch(re.escape(stem) + r"-(\d{1,4})x(\d{1,4})\." + suffix, link)
+        if not variant:
+            continue
+        w, h = map(int, variant.groups())
+        if (320 <= w <= min(width, 1024) and 20 <= h <= min(height, 1600)
+                and label == f"{w}w" and abs(w * height / (h * width) - 1) < .01):
+            choices.add((w, h, link))
+    if choices:
+        w, h, link = max(choices)
+        return dict(url=link, width=w, height=h, page_sha256=sha256(body).hexdigest())
+    return None
+
+
 def repertoire_change_clause(local: str) -> bool:
     # Look only at the clause introducing this date, not at a neighboring
     # instruction. A repertoire update enclosed with an application is not
@@ -398,6 +435,10 @@ def classify_page(title: str, description: str, text: str, url: str) -> dict:
     orchestra_only = bool(ORCHESTRA_RE.search(combined)) and not has_singer_specific
     instrumental_only = (bool(INSTRUMENTAL_ONLY_RE.search(combined)) and not has_voice) or orchestra_only
     if has_voice and not is_faculty_admin and RESULT_NOTICE.search(combined[:700]) and not REOPENED.search(combined):
+        classification = "vocal_reference"
+    elif (has_voice and not is_faculty_admin
+          and re.search(r"\bsi conclude con il concerto finale del concorso\b", primary_text[:200], re.I)
+          and not re.search(r"bando|candidatur|possono iscriversi|scadenza|iscrizioni aperte|deadline|prorog|riapert", combined, re.I)):
         classification = "vocal_reference"
     elif choir_call and re.search(r"\b(?:sono convocat[ei]|hanno presentato domanda|elenco (?:degli )?idonei)\b", primary_text, re.I):
         classification = "vocal_reference"
@@ -729,6 +770,8 @@ def merge_page_reviews(existing: list[dict], incoming: list[dict]) -> list[dict]
             item.pop("retry_after", None)
         if row.get("fetch_status") in {"fetch_error", "ok", "text_pending"}:
             item.pop("robots_status", None)
+            if "pending_poster" not in row:
+                item.pop("pending_poster", None)
             if "pending_attachments" not in row:
                 item.pop("pending_attachments", None)
         if row.get("fetch_status") == "ok":
@@ -1242,6 +1285,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
         selected = select_page_batch([x for x in independent if x["url"] not in preferred], 0,
             batch_size=batch_size-len(audit)-len(reserved),
             reviewed_urls={x["url"] for x in previous.values() if is_currently_reviewed(x)})
+        selected = queue.spread_publishers(selected, independent, reserved + audit + extra)
         rotating_urls = {x["url"] for x in selected if not x.get("_selected_as_priority")}
         advance = max((i+1 for i, x in enumerate(ring) if x["url"] in rotating_urls), default=0)
         selected = [{**x, "monitor_only": True} if x["url"] == sources.get(x["source_domain"], {}).get("official_website") else x for x in selected]
@@ -1372,6 +1416,9 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                 incoming.append(dict(url=candidate["url"], source_domain=domain, regions=candidate.get("regions", []),
                                      source_names=candidate.get("source_names", []), extracted_at=extracted_at, last_seen_at=extracted_at, fetch_status="fetch_error",
                                      fetch_error=error, classification="not_reviewed", publication_status="not_publishable"))
+                if (error == "missing_article" and final_url == candidate["url"] and robot_status == "loaded"
+                        and domain == "conservatorio.net" and (preview := poster_preview(body, final_url))):
+                    incoming[-1]["pending_poster"] = dict(preview, checked_at=extracted_at)
                 if (isinstance(exc, IncompleteRecovery) and extracted.get("canonicals") == [candidate["url"]]
                         and final_url == candidate["url"] and extracted.get("article_pdfs")):
                     incoming[-1]["pending_attachments"] = extracted["article_pdfs"]

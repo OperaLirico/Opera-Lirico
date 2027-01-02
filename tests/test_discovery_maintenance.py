@@ -96,6 +96,73 @@ class MaintenanceTests(unittest.TestCase):
         self.assertNotIn("error",updated)
         self.assertIn(watch.CHANGED,watch.evaluate(self.item,[updated]))
 
+    def test_fee_transition_requires_exact_pinned_document_and_local_window(self):
+        web = "https://school.example/competition"
+        pdf = web + ".pdf"
+        periods = [{"from":"2026-10-15", "through":"2026-12-31", "amount":100},
+                   {"from":"2027-01-01", "through":"2027-01-31", "amount":150}]
+        proof = dict(url=pdf, content_sha256="b"*64, page=2, fee_periods_eur=periods)
+        record = dict(announcement_url=web, official_pdf_url=pdf, application_deadline_date="2027-01-31",
+                      timezone="Europe/Rome", evidence=[proof], last_verified_at="2026-12-14T12:00:00+01:00")
+        stamp = "2026-12-31T23:00:00+00:00"
+        current = dict(url=web, last_success=stamp, previous_signals={"fees":[100]},
+                       changed_at=stamp, signals={"fees":[150]}, digest="a"*64)
+        rules = dict(url=pdf, last_success=stamp, signals={"deadlines":["2027-01-31"]}, digest="b"*64)
+        self.assertEqual(watch.evaluate(record, [current, rules]), [])
+        self.assertIn(watch.CHANGED, watch.evaluate(dict(record,evidence=[]), [current, rules]))
+        early = "2026-12-31T22:59:59+00:00"
+        for change in (dict(changed_at=early), dict(last_success=early), dict(signals={"fees":[200]}),
+                       dict(signals={"fees":[150,50]}), dict(previous_signals={"fees":[80]}),
+                       dict(signals={"fees":[]}), dict(changed_at="2027-01-01")):
+            self.assertTrue(watch.HARD.intersection(watch.evaluate(record, [current|change, rules])), change)
+        for checks in ([current], [rules], [current, dict(rules,digest="c"*64)], [current,dict(rules,error="blocked")],
+                       [current, dict(rules,scan=True)], [current,current,rules], [dict(current,url=web+"/other"),rules]):
+            self.assertIn(watch.REPLACED, watch.evaluate(record,checks))
+        for change in (dict(page=None), dict(fee_periods_eur=[periods[0]]),
+                       dict(fee_periods_eur=[periods[0],dict(periods[1], **{"from":"2026-12-31"})]),
+                       dict(fee_periods_eur=[periods[0],dict(periods[1],through="2027-02-01")])):
+            self.assertIn(watch.REPLACED,watch.evaluate(dict(record,evidence=[proof|change]),[current,rules]))
+        self.assertIn(watch.CANCELLED,watch.evaluate(record,[dict(current,signals={"fees":[150],"cancelled":True}),rules]))
+        self.assertIn(watch.MISMATCH,watch.evaluate(record,[current,dict(rules,signals={"deadlines":["2027-01-29"]})]))
+        self.assertIn("报名费用与原文有出入",watch.evaluate(dict(record,fee_eur=100),[current,rules]))
+
+    def test_publisher_spread_protects_reserved_and_rotating_work(self):
+        def row(host, n, priority=False):
+            return dict(url=f"https://{host}/{n}", source_domain=host, _selected_as_priority=priority)
+        reserved = [row('A',0,True)]
+        regular = [row('A',i) for i in range(1,67)]+[row('B',0)]
+        pool = reserved+regular+[row(str(i%10), i) for i in range(100)]
+        selected = queue.spread_publishers(regular,pool,reserved)
+        self.assertEqual(len(selected),67)
+        self.assertEqual(len({r['url'] for r in selected}),67)
+        self.assertNotIn(reserved[0],selected)
+        self.assertEqual([x for x in selected if not x["_selected_as_priority"]],regular[:7])
+        self.assertEqual(len({r['source_domain'] for r in selected}),12)
+        self.assertEqual(sum(r['source_domain']=='A' for r in selected),7)
+        self.assertEqual(queue.spread_publishers(regular,regular,reserved),regular)
+        self.assertFalse(any(x["_selected_as_priority"] for x in regular))
+        protected = [row('A',i,True) for i in range(8)]
+        anchor = queue.spread_publishers(regular, pool[68:], protected)
+        self.assertEqual(anchor[0],regular[0])
+        self.assertFalse(anchor[0]["_selected_as_priority"])
+
+    def test_publisher_spread_never_starves_a_contiguous_backlog(self):
+        from collections import Counter
+        rows=[dict(url=f"{site}/{i}",source_domain=site,_selected_as_priority=False)
+              for site,count in (("big",66),("small",3),("school",15),("third",30)) for i in range(count)]
+        start=0
+        observed=Counter()
+        for _ in range(18):
+            pool=rows[start:]+rows[:start]
+            batch=queue.spread_publishers(pool[:18],pool,[])
+            self.assertEqual(len({r["url"] for r in batch}),18)
+            prefix=[r for r in batch if not r["_selected_as_priority"]]
+            self.assertTrue(prefix)
+            self.assertEqual(prefix,pool[:len(prefix)])
+            start=(start+len(prefix))%len(rows)
+            observed.update(r["url"] for r in batch)
+        self.assertEqual(set(observed),{r["url"] for r in rows})
+
     def test_next_direction_drives_watch_and_unreadable_is_reversible(self):
         record = dict(self.item, tracks=[
             {"application_deadline_at":"2026-12-16T10:00:00+01:00"},
@@ -667,6 +734,33 @@ class OfficialRecoveryTests(unittest.TestCase):
         for change in (dict(stale=True),dict(title=""),dict(monitor_only=True),dict(review_status="rejected"),
                        dict(last_seen_at=(self.now-timedelta(days=8)).isoformat()),dict(final_url=url)):
             self.assertFalse(repair_candidates([failed, article|change], self.now))
+
+    def test_featured_poster_is_only_a_same_article_hint(self):
+        from extract_official_opportunity_pages import poster_preview
+        site = "https://conservatorio.net"
+        page = site + "/masterclass-2027/"
+        stem = site + "/wp-content/uploads/2027/01/Locandina"
+        raw = (f'<link rel="canonical" href="{page}"><main><article><div class="post-formats-wrapper">'
+               f'<img class="wp-post-image" width="1600" height="2400" src="{stem}.jpg" '
+               f'srcset="{stem}-400x600.jpg 400w, {stem}-800x1200.jpg 800w, {stem}-1200x1800.jpg 1200w">'
+               '</div><img class="avatar" src="avatar.jpg"></article></main>')
+        found = poster_preview(raw.encode(),page)
+        self.assertEqual((found["url"],found["width"],found["height"]),(stem+"-800x1200.jpg",800,1200))
+        for bad in (raw.replace('canonical','alternate'),raw.replace('wp-post-image','avatar'),
+                    raw.replace('article','aside'),raw+raw,raw.replace('srcset','data-unused'),
+                    raw.replace('srcset="https://','srcset="https://elsewhere.example/').replace('800w','810w'),
+                    raw.replace('width="1600"','width="16000"'),raw.replace('/uploads/','/../'),
+                    raw.replace('Locandina','another?key=Locandina')):
+            self.assertIsNone(poster_preview(bad.encode(),page))
+        self.assertIsNone(poster_preview(raw.encode(),page+'other/'))
+        self.assertIsNone(poster_preview(raw.encode(),page.replace('conservatorio.net','elsewhere.example')))
+
+    def test_concert_report_is_distinct_from_open_competition(self):
+        from extract_official_opportunity_pages import classify_page
+        report = "La rassegna si conclude con il Concerto finale del Concorso di canto barocco."
+        self.assertEqual(classify_page("Canto", "", report, self.url)["classification"],"vocal_reference")
+        call = report + " Bando e regolamento. Possono iscriversi i cantanti."
+        self.assertEqual(classify_page("Canto", "", call, self.url)["classification"],"potential_vocal_opportunity")
 
     def document_case(self):
         url = self.url + "Bando-selezione-canto.pdf"
