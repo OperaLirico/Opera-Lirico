@@ -949,3 +949,168 @@ class FixedReferenceTests(unittest.TestCase):
                        dict(stale=True), dict(cached=True)):
             with self.subTest(change=change):
                 self.assertEqual(self.check([self.ok | change])["remaining"], 1)
+
+
+class AutonomousRepairTests(unittest.TestCase):
+    def setUp(self):
+        from hashlib import sha256
+        self.now = datetime(2027,1,2,12,tzinfo=watch.ROME)
+        self.stamp = self.now.isoformat()
+        self.site = "https://school.example"
+        self.bad = self.site+"/2026/08/02/vocal-workshop/"
+        self.target = self.site+"/vocal-workshop/"
+        self.earlier = (self.now-timedelta(days=2)).isoformat()
+        self.previous = {}
+        self.body = (f'<link rel="canonical" href="{self.target}"><title>Singing</title>'
+                     '<meta property="article:published_time" content="2026-08-02T18:43:01+02:00">'
+                     '<main>' + "Singing workshop at the music school for festival participants. "*3 + '</main>')
+        self.sha = lambda b: sha256(b).hexdigest()
+        self.previous[self.bad] = self.row(self.bad, fetch_status="fetch_error", fetch_error="HTTP 404")
+        self.previous[self.target] = self.row(self.target)
+
+    def row(self, url, **changes):
+        return dict(url=url, final_url=url, title="Singing", extraction_status="html",
+                    content_excerpt="Previously recorded official text. "*5, fetch_status="ok",
+                    last_seen_at=self.earlier, extracted_at=self.earlier,
+                    source_domain="school.example", review_status="pending_source_verification",
+                    publication_status="not_publishable", content_sha256="b"*64) | changes
+
+    def confirm(self, body, **change):
+        from rea_weekly_check import verify_routes
+        raw=body.encode()
+        fresh=dict(self.previous[self.target], content_sha256=self.sha(raw),
+                   extracted_at=self.stamp, last_seen_at=self.stamp) | change
+        return verify_routes(self.previous, [fresh,self.previous[self.bad]],
+                             {self.bad:(self.target,None)}, {self.target:raw}, self.now, {})
+
+    def test_article_route_rejects_mismatched_metadata_or_evidence(self):
+        live, log = self.confirm(self.body)
+        self.assertEqual((log["active"], log["confirmed"]), (1,1))
+        self.assertEqual(live[self.bad]["publication_day"], "2026-08-02")
+        for bad in (self.body.replace("08-02","08-03"), self.body.replace("published_time","modified_time"),
+                    self.body.replace("canonical","alternate"),self.body+self.body,
+                    self.body.replace("school.example","other.example"),
+                    self.body+'<meta property="og:url" content="https://elsewhere.example/">',
+                    self.body+'<time class="published" datetime="2026-08-03">'):
+            self.assertFalse(self.confirm(bad)[0])
+        for bad in (dict(title="Other"),dict(fetch_status="access_challenge"),dict(stale=True),
+                    dict(content_sha256="c"*64),dict(robots_status="http_403"),dict(extracted_at=self.earlier),
+                    dict(publication_status="published"), dict(final_url=self.site+"/other/")):
+            self.assertFalse(self.confirm(self.body, **bad)[0])
+
+    def test_route_withdrawal_and_read_budget(self):
+        from rea_weekly_check import active_routes, repair_candidates, verify_routes
+        live, _ = self.confirm(self.body)
+        fresh=dict(self.previous[self.target],content_sha256=self.sha(self.body.encode()),
+                   last_seen_at=self.stamp,extracted_at=self.stamp)
+        rows=self.previous|{self.target:fresh}
+        hints=repair_candidates(rows.values(),self.now)
+        source={"school.example":{}}
+        def picks(budget, attempts, reserved=()):
+            return queue.plan_route_checks(rows,hints,source,self.now,reserved,budget,live,attempts)[0]
+        self.assertEqual(len(picks(1, {})),1)
+        self.assertFalse(picks(1,{self.bad:self.stamp}))
+        self.assertFalse(picks(1,{},[fresh]))
+        self.assertEqual(active_routes(rows,hints,live,self.now),live)
+        self.assertFalse(active_routes(rows,hints,live,self.now+timedelta(days=7)))
+        for url,change in ((self.target,dict(content_sha256="9"*64)),(self.target,dict(fetch_status="robots_unavailable")),
+                           (self.bad,dict(fetch_status="ok")),(self.target,dict(cached=True))):
+            current=rows|{url:rows[url]|change}
+            valid,log=verify_routes(rows,list(current.values()),{},{},self.now,live)
+            self.assertFalse(valid)
+            self.assertEqual(log["withdrawn"],[self.bad])
+
+    def test_directory_requires_publisher_base_parent_and_readable_destination(self):
+        from rea_weekly_check import repair_candidates, verify_routes
+        old=self.site+"/it/5/it/20/bandi-di-concorso"
+        new=self.site+"/it/20/bandi-di-concorso"
+        ref=self.site+"/it/5/admissions"
+        broken=self.row(old,fetch_status="fetch_error",fetch_error="HTTP 404")
+        parent=self.row(ref, monitor_only=True, classification="directory_only",
+                        related_announcement_links=[dict(url=old)])
+        directory=self.row(new,monitor_only=True, classification="directory_only")
+        prior={p["url"]:p for p in (broken,parent,directory)}
+        hints=repair_candidates(prior.values(),self.now)
+        sources={"school.example":{}}
+        def plan(budget):
+            return queue.plan_route_checks(prior,hints,sources,self.now,[],budget,{}, {})
+        self.assertFalse(plan(1)[0])
+        selected,checks=plan(2)
+        self.assertEqual({p['url']for p in selected},{new,ref})
+        self.assertNotIn(old,[p['url'] for p in selected])
+        base='<base href="https://school.example/"><a href="it/20/bandi-di-concorso">Open</a>'
+        def try_route(raw):
+            responses={ref:raw.encode(),new:b"<title>Singing</title>"}
+            current=[broken]+[dict(prior[u],content_sha256=self.sha(b),last_seen_at=self.stamp,
+                                   extracted_at=self.stamp)for u,b in responses.items()]
+            return verify_routes(prior,current,checks,responses,self.now,{})[0]
+        self.assertEqual(try_route(base)[old]['target'],new)
+        for raw in (base+base,base.replace("example","example.org"),base.replace("20","21"),
+                    base.replace("<base","<span"),base.replace('href="it','href="/it')):
+            self.assertFalse(try_route(raw))
+
+    def test_real_extractor_keeps_404_and_reverts_after_a_failed_policy(self):
+        import extract_official_opportunity_pages as m
+        class Allow:
+            def can_fetch(self,agent,url): return True
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            catalog,ledger=root/"endpoints",root/"reviews"
+            pages=list(self.previous.values())
+            catalog.write_text(json.dumps(dict(sources=[dict(domain="school.example")],items=pages)))
+            ledger.write_text(json.dumps(dict(pages=pages)))
+            def observe(group):
+                self.assertEqual([x["url"]for x in group],[self.target])
+                return {self.target:(Allow(),"loaded",(self.body.encode(),200,"text/html",self.target,""))}
+            with patch.multiple(m,ROOT=root,ENDPOINTS=catalog,OUTPUT=ledger,fetch_domain=observe,
+                                now_iso=lambda:self.stamp,OPPORTUNITY_SEED_FILE=root/"absent"):
+                run=m.run_extraction(14,recovery_only=True)
+                self.assertEqual(run['route_repair']['confirmed'],1)
+                self.assertEqual(run['failure_balance']['after'],1)
+                self.assertFalse(run['recovery']['restored'])
+                result=json.loads(ledger.read_text())
+                self.assertEqual(result["pages"][0],self.previous[self.bad])
+                self.assertEqual(result['verified_routes'][self.bad]['target'],self.target)
+                self.assertEqual(m.run_extraction(14,recovery_only=True)["skipped_reason"],"no_due_rechecks")
+                self.stamp=(self.now+timedelta(days=5)).isoformat()
+                def failed(group):return {self.target:(None,"http_403",None)}
+                saved=ledger.read_bytes()
+                with patch.object(m,"fetch_domain",side_effect=failed), self.assertRaises(RuntimeError):
+                    m.run_extraction(14,recovery_only=True)
+                self.assertEqual(ledger.read_bytes(),saved)
+
+    def test_home_timeout_requires_previous_identity_and_current_permission(self):
+        import extract_official_opportunity_pages as m
+        from rea_weekly_check import verify_recovery
+        url=self.site+"/"
+        old=self.row(url,monitor_only=True,fetch_status="fetch_error",fetch_error="TimeoutError: read")
+        sources={"school.example":dict(official_website=url)}
+        def picks(row):return m.recovery_batch({url:row},{},sources,self.now,2)
+        self.assertTrue(picks(old)[0]['_home_retry'])
+        for bad in (dict(fetch_error="HTTP 404"),dict(monitor_only=False),dict(final_url=url+"new"),
+                    dict(last_seen_at=self.stamp),dict(content_sha256="")):
+            self.assertFalse(picks(old|bad))
+        fresh=self.row(url,monitor_only=True,classification="directory_only",
+                       last_seen_at=self.stamp,extracted_at=self.stamp)
+        def confirm(page,allowed):
+            return verify_recovery({url:old},[page],[page],{url},{url:(url,"b"*64)},allowed)
+        self.assertEqual(len(confirm(fresh,{url})["restored"]),1)
+        for bad,allowed in (({},set()),(dict(title="Other"),{url}),(dict(monitor_only=False),{url})):
+            with self.assertRaises(ValueError):
+                confirm(fresh|bad,allowed)
+
+    def test_scoped_recovery_excludes_shared_sidebar_and_sibling_links(self):
+        import extract_official_opportunity_pages as m
+        for domain in ("agisweb.it", "accademiabizantina.it"):
+            url=f"https://www.{domain}/announcement/"
+            unit='<div class="elementor-widget-theme-post-content"><p>Open call for a choir and a conductor.</p></div>'
+            head=(f'<title>Open call</title><link rel="canonical" href="{url}">'
+                  f'<meta property="og:url" content="{url}"><meta property="og:type" content="article">')
+            sidebar='<article>Other competition. Registration closes in 2027. <a href="/rules.pdf">PDF</a></article>'
+            def read(text):return m.extract_html_page(head+sidebar+text,url)
+            self.assertEqual(read(unit)["text"],"Open call for a choir and a conductor.")
+            self.assertTrue(read(unit)["article_scoped"])
+            self.assertEqual(read(unit)["pdf_links"],[])
+            for value in ("", unit+unit):
+                self.assertFalse(read(value)["article_scoped"])
+                self.assertFalse(read(value)["text"])

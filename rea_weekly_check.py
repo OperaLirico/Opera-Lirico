@@ -189,6 +189,11 @@ def verify_recovery(previous, merged, incoming, scheduled, receipts, confirmed_p
                 and new.get("extracted_at") == new["last_seen_at"]
                 and "fetch_error" not in new and "consecutive_failures" not in new,
                 "incomplete recovery evidence")
+        if not urlsplit(url).path.strip("/"):
+            require(url in confirmed_policies and old.get("monitor_only") and new.get("monitor_only")
+                    and old.get("final_url") == url and old.get("title") == new.get("title")
+                    and new.get("classification") == "directory_only" and not new.get("robots_status"),
+                    "unverified directory recovery")
         if url in repeated:
             require(url in confirmed_policies and new["final_url"] == url and not new.get("robots_status")
                     and new["content_excerpt"].strip() != old["content_excerpt"].strip()
@@ -312,6 +317,134 @@ def repair_candidates(pages, now):
             result[old] = {"referrers": sorted(parents.get(old, ())),
                            "directory": matches[0] if len(matches) == 1 else None, **suggestion}
     return result
+
+
+
+class RouteEvidence(HTMLParser):
+    """A second parser, independent of the body extractor. Keep only identity fields."""
+    def __init__(self, raw):
+        super().__init__()
+        self.bases, self.links, self.canonicals, self.og_urls, self.days = [], [], [], [], []
+        self.feed(raw.decode("utf-8", "replace"))
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        link = values.get("href") or ""
+        if tag == "base":
+            self.bases.append(link)
+        if tag == "a" and link:
+            self.links.append(link)
+        if tag == "link" and "canonical" in (values.get("rel") or "").lower().split():
+            self.canonicals.append(link)
+        if tag == "meta" and values.get("property") == "og:url":
+            self.og_urls.append(values.get("content"))
+        if tag == "meta" and values.get("property") == "article:published_time":
+            self.days.append((values.get("content") or "")[:10])
+        if tag == "time" and "published" in (values.get("class") or "").split():
+            self.days.append((values.get("datetime") or "")[:10])
+
+
+def active_routes(rows, suggestions, routes, now):
+    """Expire bindings independently of the raw 404 ledger and of the planner."""
+    from urllib.parse import urljoin, urlsplit
+    import re
+    def matches(page, digest, stamp):
+        return (page.get("content_sha256") == digest and re.fullmatch("[0-9a-f]{64}", digest or "")
+                and page.get("fetch_status") == "ok" and page.get("extraction_status") == "html"
+                and page.get("review_status") == "pending_source_verification"
+                and page.get("publication_status") == "not_publishable"
+                and not any(page.get(k) for k in ("robots_status","fetch_error","challenge_pending","cached","stale"))
+                and stamp <= datetime.fromisoformat(page["last_seen_at"]) <= now)
+
+    live = {}
+    for old, entry in routes.items():
+        try:
+            hint = suggestions.get(old, {})
+            origin = rows[old]
+            stamp = datetime.fromisoformat(entry["checked_at"])
+            target = entry["target"]
+            page = rows[target]
+            if (not timedelta(0) <= now-stamp < timedelta(days=7)
+                    or origin.get("fetch_error") != "HTTP 404" or origin.get("fetch_status") != "fetch_error"
+                    or origin.get("review_status") != "pending_source_verification"
+                    or origin.get("publication_status") != "not_publishable"
+                    or origin.get("last_seen_at") != entry["failed_at"]
+                    or not datetime.fromisoformat(entry["failed_at"]) < stamp
+                    or target != page.get("final_url") or page.get("title") != entry["title"]
+                    or not matches(page, entry["digest"], stamp)):
+                continue
+            if (hint.get("dated_article_candidate") == target
+                    and hint["expected_publication_day"] == entry.get("publication_day")):
+                live[old] = entry
+            elif hint.get("directory") == target:
+                ref = rows[entry["parent"]]
+                address = ref.get("final_url")
+                base, link = entry["base"], entry["href"]
+                if (matches(ref, entry["parent_digest"], stamp) and ref.get("monitor_only")
+                        and ref["source_domain"] == origin["source_domain"] and address == entry["parent_url"]
+                        and urlsplit(address).scheme == "https" and urlsplit(base).scheme == "https"
+                        and urlsplit(address).netloc == urlsplit(base).netloc == urlsplit(old).netloc
+                        and urljoin(address, link) == old and urljoin(base, link) == target):
+                    live[old] = entry
+        except (ValueError, KeyError, TypeError):
+            continue
+    return live
+
+
+def verify_routes(previous, merged, planned, responses, now, routes):
+    """Commit only fresh, independently checked bindings. Never edit a failure or a publication."""
+    from hashlib import sha256
+    from urllib.parse import urljoin
+    rows = {r["url"]: r for r in merged}
+    proposals = repair_candidates(merged, now)
+    retained = active_routes(rows, proposals, routes, now)
+    stamp = now.isoformat(timespec="seconds")
+    docs = {}
+    for url, raw in responses.items():
+        page = rows[url]
+        if (page.get("last_seen_at") != stamp or page.get("extracted_at") != stamp
+                or page.get("fetch_status") != "ok" or page.get("title") != previous[url].get("title")
+                or page.get("final_url") != previous[url].get("final_url")
+                or page.get("content_sha256") != sha256(raw).hexdigest()):
+            continue
+        try:
+            doc = RouteEvidence(raw)
+        except (ValueError, AssertionError):
+            continue
+        if ((doc.canonicals and doc.canonicals != [page["final_url"]])
+                or any(u != page["final_url"] for u in doc.og_urls)):
+            continue
+        docs[url] = doc
+    pending = []
+    for old, (target, parent) in planned.items():
+        retained.pop(old, None)
+        candidate = None
+        if target in docs and old in proposals and rows[old] == previous[old]:
+            dest = rows[target]
+            proof = dict(target=target, checked_at=stamp, failed_at=rows[old]["last_seen_at"],
+                         title=dest["title"], digest=dest["content_sha256"])
+            if parent is None:
+                day = proposals[old].get("expected_publication_day")
+                doc = docs[target]
+                if day and doc.canonicals == [target] and set(doc.days) == {day}:
+                    candidate = dict(proof, publication_day=day)
+            elif parent in docs and len(docs[parent].bases) == 1:
+                address = rows[parent]["final_url"]
+                base = docs[parent].bases[0]
+                for link in docs[parent].links:
+                    if (base.startswith("https://") and link and not link.startswith(("/", "http", "#"))
+                            and len(link) < 512 and "\\" not in link and ":" not in link
+                            and urljoin(address, link) == old and urljoin(base, link) == target):
+                        candidate = dict(proof, parent=parent, parent_url=address, base=base, href=link,
+                                         parent_digest=rows[parent]["content_sha256"])
+                        break
+        if candidate and active_routes(rows, proposals, {old: candidate}, now):
+            retained[old] = candidate
+        else:
+            pending.append(old)
+    return retained, dict(checked=len(planned), confirmed=len(planned)-len(pending), pending=pending,
+                          withdrawn=sorted(routes.keys()-retained.keys()), active=len(retained))
 
 
 def fixed_reference():
@@ -494,6 +627,11 @@ if __name__ == '__main__':
         repeated = repeated_excerpts(reviews["pages"])
         result["repeated_excerpt_candidates"] = len(repeated)
         candidates = repair_candidates(reviews["pages"], now)
+        live = active_routes({r["url"]:r for r in reviews["pages"]}, candidates,
+                             reviews.get("verified_routes", {}), now)
+        result["verified_alternatives"] = len(live)
+        from hashlib import sha256
+        result["original_with_alternative"] = len({sha256(u.encode()).hexdigest() for u in live} & fixed_reference())
         result["broken_links_with_referrers"] = sum(bool(x["referrers"]) for x in candidates.values())
         result["alternate_directories"] = sum(bool(x["directory"]) for x in candidates.values())
         result["dated_article_candidates"] = sum("dated_article_candidate" in x for x in candidates.values())

@@ -8,7 +8,7 @@ from scripts.robots_evidence import InvalidPolicy, policy_text, require_complete
 import argparse
 from social_sources import priority_domains
 from rea_weekly_check import (confirm_document, document_referrers, verify_recovery, reconcile_failures,
-                              verify_readable_batch, repeated_excerpts)
+                              verify_readable_batch, repeated_excerpts, repair_candidates, active_routes, verify_routes)
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
@@ -109,8 +109,9 @@ def now_iso() -> str:
 
 
 # On these sites <article> may be a teaser for an unrelated announcement.
-ARTICLE_BLOCKS = {"fondazioneguidodarezzo.com": "elementor-widget-theme-post-content",
-                  "turchini.it": "text-wrapper"}
+ARTICLE_BLOCKS = dict.fromkeys(("fondazioneguidodarezzo.com", "agisweb.it", "accademiabizantina.it"),
+                               "elementor-widget-theme-post-content")
+ARTICLE_BLOCKS["turchini.it"] = "text-wrapper"
 
 
 class PageParser(HTMLParser):
@@ -942,7 +943,12 @@ def recovery_batch(previous, candidates, sources, now, limit):
         u = urllib.parse.urlsplit(url)
         candidate = candidates.get(url, {})
         host = (u.hostname or "").removeprefix("www.")
-        if (u.scheme != "https" or u.netloc != u.hostname or not u.path.strip("/")
+        home = not u.path.strip("/")
+        if home and not (error.startswith("TimeoutError:") and old.get("monitor_only")
+                         and old.get("title") and old.get("content_sha256")
+                         and url == old.get("final_url") == sources[domain].get("official_website")):
+            continue
+        if (u.scheme != "https" or u.netloc != u.hostname
                 or u.query or u.fragment or email_link(url)
                 or "." in urllib.parse.unquote(u.path).rstrip("/").split("/")[-1]
                 or candidate.get("evidence_type") == "official_page_pdf_link"):
@@ -952,6 +958,8 @@ def recovery_batch(previous, candidates, sources, now, limit):
         item = {key: old[key] for key in ("url", "source_domain", "source_names", "regions") if key in old}
         item.update(_recheck=True, _expected=old.get("final_url"),
                     monitor_only=old.get("monitor_only", False) or candidate.get("monitor_only", False))
+        if home:
+            item.update(_home_retry=True, _policy_retry=True)
         by_domain.setdefault(domain, []).append((old["last_seen_at"], item))
     # Round robin so one institution cannot exhaust the recovery allocation.
     lanes = [sorted(rows, key=lambda x: (x[0], x[1]["url"]))[:8] for rows in by_domain.values()]
@@ -1168,7 +1176,7 @@ def fetch_domain(rows):
             if root not in robots:
                 robots[root] = get_robots(url)
             robot, status = robots[root]
-            if (x.get("_template_retry") or x.get("_document_retry")) and robot and status == "loaded":
+            if (x.get("_template_retry") or x.get("_document_retry") or x.get("_route_probe") or x.get("_home_retry")) and robot and status == "loaded":
                 rate = robot.request_rate(USER_AGENT)
                 delay = max(1.5, robot.crawl_delay(USER_AGENT) or 0,
                             rate.seconds / max(1, rate.requests) if rate else 0)
@@ -1182,7 +1190,7 @@ def fetch_domain(rows):
             if robot is None or not robot.can_fetch(USER_AGENT, url):
                 results[url] = (robot, status, None)
             else:
-                guard = RecoveryRedirect(x.get("_expected"), robot) if x.get("_recheck") else None
+                guard = RecoveryRedirect(x.get("_expected"), robot) if x.get("_recheck") or x.get("_route_probe") else None
                 response = fetch_page(url, recovery=guard) if guard else fetch_page(url)
                 results[url] = (robot, status, response)
         except Exception as exc:
@@ -1239,20 +1247,31 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     repairs.extend(template_rechecks(previous, candidates_by_url, sources, now, repairs, budget))
     repairs.extend(document_rechecks(previous, sources, now, repairs, budget))
     repair_urls = {x["url"] for x in repairs}
-    if recovery_only and not repairs:
+    hints = repair_candidates(previous.values(), now)
+    prior_routes = data.get("verified_routes", {})
+    routes = active_routes(previous, hints, prior_routes, now)
+    attempts = data.get("route_attempts", {})
+    probes, planned = queue.plan_route_checks(previous, hints, sources, now, repairs, budget, routes, attempts)
+    # Quarantine only while the replacement evidence is live. Keep the
+    # original in the ring. After max backoff it can return to ordinary rotation.
+    diverted = {u for u in routes if age_hours(previous[u], now) < 14 * 24}
+    probe_urls = {p["url"] for p in probes}
+    reserved_urls = repair_urls | probe_urls
+    unavailable = reserved_urls | diverted | set(planned)
+    if recovery_only and not reserved_urls:
         return {"pages_checked": 0, "skipped_reason": "no_due_rechecks"}
     if recovery_only:
-        selected, extra = repairs, []
+        selected, extra = repairs + probes, []
     else:
-        extra = coverage_batch([x for x in active if x["url"] not in repair_urls], sources, previous,
+        extra = coverage_batch([x for x in active if x["url"] not in unavailable], sources, previous,
                                coverage_limit, now) if coverage_limit else []
-        extra = [x for x in extra if x["url"] not in repair_urls]
+        extra = [x for x in extra if x["url"] not in unavailable]
         extra_domains = {x["source_domain"] for x in extra}
         start = extraction_start_index(data)
         # Keep the cursor anchored to the full list even as cooldowns expire.
         start %= max(1, len(active))
         ring = active[start:] + active[:start]
-        eligible = [x for x in ring if x["url"] not in repair_urls and not cooling(previous.get(x["url"], {}), now)
+        eligible = [x for x in ring if x["url"] not in unavailable and not cooling(previous.get(x["url"], {}), now)
                     and not (previous.get(x["url"], {}).get("fetch_status") == "ok"
                              and age_hours(previous[x["url"]], now) < 8)]
         # Prefer different hosts across the two queues. Keep the spare capacity
@@ -1273,7 +1292,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
         pending.sort(key=lambda x: (not x.get("_related_lead"), not (queue.VOCAL.search(x["url"]+" "+x.get("anchor_text","")) or specialist(x.get("anchor_text",""))),
                                     not bool(queue.PRIORITY.search(x["url"]+" "+x.get("anchor_text",""))),
                                     -int((x.get("sitemap_lastmod") or "0")[:4]) if (x.get("sitemap_lastmod") or "0")[:4].isdigit() else 0))
-        reserved, per_site = repairs + scans, {}
+        reserved, per_site = repairs + probes + scans, {}
         for x in pending:
             if len(reserved) >= batch_size//2:
                 break
@@ -1297,12 +1316,21 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
         groups.setdefault(x["source_domain"], []).append(x)
     with ThreadPoolExecutor(max_workers=8) as pool:
         fetched = {url: result for group in pool.map(fetch_domain, groups.values()) for url, result in group.items()}
+    route_bodies = {}
+    for url in probe_urls:
+        robot, policy, response = fetched[url]
+        if (policy == "loaded" and robot and robot.can_fetch(USER_AGENT, url) and response
+                and response[1] == 200 and response[0] and response[3] == previous[url]["final_url"]
+                and robot.can_fetch(USER_AGENT, response[3])
+                and response[2].partition(";")[0].strip().lower() == "text/html"):
+            route_bodies[url] = response[0]
     receipts = {}
+    home_urls = {p["url"] for p in repairs if p.get("_home_retry")}
     document_checks = {}
     confirmed_policies = set()
     for url in repair_urls:
         robot, status, _ = fetched[url]
-        if (status == "loaded" and robot and (not previous[url].get("fetch_error") or url.lower().endswith(".pdf"))
+        if (status == "loaded" and robot and (not previous[url].get("fetch_error") or url.lower().endswith(".pdf") or url in home_urls)
                 and robot.can_fetch(USER_AGENT, url)):
             confirmed_policies.add(url)
         response = fetched[url][2]
@@ -1360,6 +1388,8 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                         and previous.get(candidate["url"], {}).get("fetch_error") == "unconfirmed_document"):
                     # An ordinary rotation cannot overturn a previously failed identity check.
                     raise IncompleteRecovery("unconfirmed_document")
+                if candidate.get("_home_retry") and candidate["url"] not in confirmed_policies:
+                    raise IncompleteRecovery("unconfirmed_content")
                 if candidate.get("_document_retry") and (
                         final_url != candidate["url"] or final_url not in confirmed_policies
                         or content_type.partition(";")[0].strip().lower() != "application/pdf"
@@ -1392,8 +1422,11 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                 elif candidate.get("_recheck") or prior.get("fetch_error") in {"unconfirmed_content","missing_article"}:
                     if not readable_recovery(prior, extracted, final_url, extraction_status):
                         raise IncompleteRecovery
+                if candidate.get("_home_retry") and extracted["title"] != prior.get("title"):
+                    raise IncompleteRecovery("unconfirmed_content")
                 if candidate.get("_template_retry") and (
                         not extracted.get("article_scoped") or extracted["title"] != prior.get("title")
+                        or (domain in {"agisweb.it", "accademiabizantina.it"} and extracted["canonicals"] != [final_url])
                         or extracted["text"][:700].strip() == prior.get("content_excerpt", "").strip()):
                     raise IncompleteRecovery("missing_article")
                 classification = classify_page(extracted["title"] or extracted["heading"], extracted["meta_description"], extracted["text"], final_url)
@@ -1460,7 +1493,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
         raise RuntimeError("No readable official pages in batch. Keeping previous discovery data.")
     if recovery_only:
         # Keep the normal rotation, ordering, freshness timestamp and unrelated records unchanged.
-        changes = merge_page_reviews([previous[u] for u in repair_urls], incoming)
+        changes = merge_page_reviews([previous[u] for u in reserved_urls], incoming)
         updated = {r["url"]:r for r in changes}
         merged = [updated.get(r["url"], r) for r in data["pages"]]
     else:
@@ -1468,6 +1501,12 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
     flow = reconcile_failures(data["pages"], merged)
     recovery = verify_recovery(previous, merged, incoming, repair_urls, receipts,
                                confirmed_policies, document_checks)
+    verified, routing = verify_routes(previous, merged, planned, route_bodies, now, prior_routes)
+    routing["diverted"] = len(diverted)
+    if planned or prior_routes or attempts:
+        data["verified_routes"] = verified
+        data["route_attempts"] = {u: extracted_at if u in planned else attempts[u]
+                                  for u in sorted(hints) if u in planned or u in attempts}
     discovered_pdf_items = []
     discovered_related_items = []
     known_urls = {row.get("url") for row in endpoint_doc.get("items", [])}
@@ -1538,6 +1577,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
         "pdf_pages": sum(row.get("extraction_status") == "pdf_text" for row in incoming),
         "fetch_errors": len(errors),
         "recovery": recovery,
+        "route_repair": routing,
         "failure_balance": flow,
         "pdf_links_discovered": len(discovered_pdf_items),
         "related_announcement_links_discovered": len(discovered_related_items),
