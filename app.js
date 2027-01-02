@@ -763,7 +763,7 @@ function publishedOpportunity(record){
   const deadline=record.application_deadline_at||record.application_deadline_date||null;
   if(dateOnly&&(!/^\d{4}-\d{2}-\d{2}$/.test(deadline)||!Number.isFinite(Date.parse(deadline))||new Date(deadline).toISOString().slice(0,10)!==deadline))return null;
   if(deadline&&(dateOnly?deadline<Opera.localDay(record):!Number.isFinite(Date.parse(deadline))||Date.parse(deadline)<Date.now()))return null;
-  const categories={music_competition:'音乐比赛',music_call:'音乐招募',opera_role:'歌剧试镜',choir:'合唱团招募',vocal_competition:'国际声乐比赛',young_artist:'青年艺术家项目',conservatory_admission:'音乐学院招生',academy:'歌剧学院',theatre_recruitment:'剧院招聘',concert_performance:'音乐会与演出',other_vocal:'声乐机会'};
+  const categories={music_competition:'音乐比赛',music_call:'音乐招募',opera_role:'歌剧试镜',choir:'合唱团招募',vocal_competition:'国际声乐比赛',young_artist:'青年艺术家项目',conservatory_admission:'音乐学院招生',academy:'歌剧学院',theatre_recruitment:'剧院招聘',faculty_recruitment:'院校招聘',concert_performance:'音乐会与演出',other_vocal:'声乐机会'};
   const voices=(Opera.fits({disciplines:['vocal']})?record.voice_types||[]:[]).filter(v=>v!=='unspecified').map(v=>({soprano:'女高音',mezzo_soprano:'女中音',contralto:'女低音',countertenor:'假声男高音',tenor:'男高音',baritone:'男中音',bass:'男低音',all_voices:'不限声部',unspecified:'声部未注明'}[v]||v));
   const ageLabel=record.age_min!=null&&record.age_max!=null?`年龄要求：${record.age_min}–${record.age_max} 岁`:
     record.age_min!=null?`年龄要求：至少 ${record.age_min} 岁`:record.age_max!=null?`年龄要求：不超过 ${record.age_max} 岁`:'';
@@ -814,7 +814,7 @@ function parseOpportunityIntent(raw=''){
     ['vocal_competition',['声乐比赛','歌唱比赛','比赛','competition','concorso','concours','wettbewerb']],
     ['choir',['合唱团招募','合唱团','coro','choir','chorus']],
     ['opera_role',['歌剧角色试镜','歌剧角色试唱','歌剧角色','歌剧试镜','歌剧试唱','试镜','试唱','auditions','audition','audizioni','audizione','casting']],
-    ['academy',['歌剧学院','academy','accademia']],['young_artist',['青年艺术家项目','青年艺术家','young artist','yap']],['concert_performance',['音乐会','演出']],['theatre_recruitment',['剧院招聘']],
+    ['academy',['歌剧学院','academy','accademia']],['young_artist',['青年艺术家项目','青年艺术家','young artist','yap']],['concert_performance',['音乐会','演出']],['theatre_recruitment',['剧院招聘']],['faculty_recruitment',['院校招聘','高校招聘','faculty jobs']],
     ['conservatory_admission',['音乐学院招生','学院招生','入学考试','admission','ammissione']]
   ];
   for(const [type,aliases] of typeAliases){

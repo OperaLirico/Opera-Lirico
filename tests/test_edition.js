@@ -37,6 +37,17 @@ function edition(storage = new Map(), query = () => null) {
 }
 const key='operalab.applications.v1';
 
+test('chamber pianist job queries preserve the speciality and the employer filter',()=>{
+  const {api}=edition();
+  for(const name of ['Klavier-Kammermusik','piano chamber music','Musique de chambre – profil recherché pianiste']){
+    const q=api.subjectQuery(name+' jobs');
+    assert.equal(q.id,'collaborative_piano');
+    assert.deepEqual(Array.from(api.termsFor(q.text)),['室内乐','招聘']);
+  }
+  assert.equal(api.subjectQuery('钢琴教学岗').id,'piano');
+  assert.equal(api.subjectQuery('歌剧艺术指导').id,'opera_coaching');
+});
+
 test('one verified programme must match city, degree and discipline together',()=>{
   const {api}=edition();
   const rows=[{search:'罗马 roma',programs:[

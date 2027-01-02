@@ -8,7 +8,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 from discover_masterclasses import canonical_url, is_already_published, is_generic_candidate_title
 from discover_italian_vocal_web import ITALIAN_MONTHS, extract_event_dates
-from notice_dates import CANCELLED_RE as CANCELLED, APPLICATION_RE, NON_APPLICATION_RE, OPENING_RE
+from notice_dates import CANCELLED_RE as CANCELLED, APPLICATION_RE, NON_APPLICATION_RE, REFERENCE_DUE_RE, OPENING_RE
 from social_sources import untrusted_publisher
 from disciplines import disciplines, labels, specialist, last_deadline, past_local_day, notice_dates
 
@@ -266,6 +266,12 @@ def opportunity(p,domains,today,stamp):
         proof = next((clean(m.get("evidence"), 220) for m in p.get("date_mentions", [])
                       if m.get("date") == deadlines[0] and m.get("role") == "application_deadline"), "")
         if not proof: return None
+        # A cached pre-fix recommendation cutoff must not re-open an expired call.
+        if REFERENCE_DUE_RE.search(proof):
+            from extract_official_opportunity_pages import classify_date_mentions
+            if not any(m["date"] == deadlines[0] and m["role"] == "application_deadline"
+                       for m in classify_date_mentions(proof)):
+                return None
         if proof not in excerpt: excerpt = excerpt + " … " + proof
     names=p.get("source_names") or []; name=clean(names[0] if names else domain,180)
     voices=[v for pat,v in VOICE_MAP if pat.search(blob)] or ["unspecified"]
@@ -343,6 +349,7 @@ def exclude_curated_opportunities(candidates, published_items):
                   for day in notice_dates(x)
                   for url in [x.get("source_url"), x.get("official_pdf_url"), *(e.get("url") for e in x.get("evidence",[])), *(t.get("source_url") for t in x.get("tracks",[]))] if url}
     competition_forms = set()
+    translations = set()
     for item in published_items:
         if (item.get("id", "").startswith("auto-") or item.get("publisher_status") != "official"
                 or item.get("review_status") != "verified"
@@ -351,6 +358,12 @@ def exclude_curated_opportunities(candidates, published_items):
         kind = item.get("opportunity_type")
         curated.update((kind, key) for key in opportunity_notice_keys(item))
         deadline = item.get("application_deadline_date") or (item.get("application_deadline_at") or "")[:10]
+        # A reviewed language switch identifies this edition only. Other
+        # evidence (including shared rules or FAQs) cannot establish identity.
+        for proof in item.get("evidence", []):
+            if (proof.get("notice_translation") is True and deadline
+                    and proof.get("verified_deadline_date") == deadline and https(proof.get("url", ""))):
+                translations.add((kind, notice_identity(proof["url"]), deadline))
         if kind in {"vocal_competition", "music_competition"} and deadline:
             for key in opportunity_notice_keys(item, ("application_url",)):
                 if re.search(r"(?:domanda-di-ammissione|entry-form|application-form|modulo-di-iscrizione)",
@@ -358,6 +371,9 @@ def exclude_curated_opportunities(candidates, published_items):
                     competition_forms.add((kind, competition_form_key(key), deadline))
 
     def is_duplicate(item):
+        if (item.get("opportunity_type"), notice_identity(item["source_url"]),
+                item.get("application_deadline_date")) in translations:
+            return True
         if (canonical_url(item["source_url"]),item.get("application_deadline_date")) in directions:
             return True
         # The candidate primary URL is its identity. A linked regulation can
@@ -441,7 +457,17 @@ def official_domains():
     domains={clean(x.get("domain")).lower().removeprefix("www.") for x in endpoints.get("sources",[]) if x.get("domain")}
     if OPPORTUNITY_SEED_FILE.exists():
         seed_doc=json.loads(OPPORTUNITY_SEED_FILE.read_text(encoding="utf-8"))
-        domains.update(clean(x.get("domain")).lower().removeprefix("www.") for x in seed_doc.get("sources",[]) if x.get("domain"))
+        # A registered directory enables discovery only, even if a crawler also lists its domain.
+        monitor_only = set()
+        for source in seed_doc.get("sources", []):
+            domain = clean(source.get("domain")).lower().removeprefix("www.")
+            if not domain:
+                continue
+            if source.get("monitor_only"):
+                monitor_only.add(domain)
+            else:
+                domains.add(domain)
+        domains.difference_update(monitor_only)
     return domains
 
 

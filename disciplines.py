@@ -18,7 +18,7 @@ RULES["opera_coaching"] += (
     r"|korrepetition|korrepetitor(?:in|en|innen)?|solorepetitor(?:in|en|innen)?|"
     r"chef(?:fe|·fe)?s? de chant|vocal coaching|opera repetiteurs?|rehearsal pianists?")
 RULES["collaborative_piano"] += (
-    r"|liedbegleitung|liedbegleiter(?:in|innen)?|klavierbegleiter(?:in|innen)?|"
+    r"|klavier ?kammermusik|piano chamber music|musique de chambre (?:profil recherche )?pianiste|liedbegleitung|liedbegleiter(?:in|innen)?|klavierbegleiter(?:in|innen)?|"
     r"chant piano|liedduos?|gesang und klavier im duo|pianistes? accompagnat(?:eurs?|rices?)|"
     r"accompagnement (?:au piano|pianistique)|piano accompaniment|accompanying pianists?")
 RULES["piano"] += (
@@ -29,7 +29,7 @@ RULES["vocal"] += (
     r"|gesang|gesangs(?:kurs|wettbewerb|meisterkurs)|opern?gesang|sanger(?:in|innen)?|sanger[:*]innen|"
     r"chant(?: lyrique| baroque)?|chanteu(?:rs?|ses?)|artistes? (?:lyriques?|des ch(?:œ|oe)urs)|barytons?|song recital")
 COURSE_TERMS = r"meisterkurse?|meisterklasse[n]?|sommerakademie|klaviermeisterkurs|gesangsmeisterkurs|stage de (?:piano|chant)|cours de ma[iî]tre|acad[eé]mie de (?:chant|piano)|(?:piano )?summer school"
-CALL_TERMS = r"vorsingen|wettbewerb|ausschreibung|bewerbungsschluss|anmeldeschluss|concours|candidatures?|inscriptions?|auditions?"
+CALL_TERMS = r"bewerbungsfrist|professorship|vorsingen|wettbewerb|ausschreibung|bewerbungsschluss|anmeldeschluss|concours|candidatures?|inscriptions?|auditions?"
 SUPPLIED = re.compile(
     r"\b(?:mit (?:klavierbegleitung|korrepetition)|avec (?:un[e]? )?(?:pianiste accompagnat(?:eur|rice)|accompagnement au piano)|"
     r"(?:klavierbegleiter(?:in)?|korrepetitor(?:in)?|korrepetition) (?:wird gestellt|vorhanden|steht zur verfugung)|"
@@ -45,7 +45,7 @@ SUPPORT = re.compile(r"\b(?:con|incluso|compreso|fornito|disponibile|previsto|a 
 
 def identify(label):
     text = ''.join(c for c in unicodedata.normalize("NFKD", label.casefold()) if not unicodedata.combining(c))
-    text = SUPPORT.sub(" ", SUPPLIED.sub(" ", re.sub(r"[-_\s]+", " ", text)))
+    text = SUPPORT.sub(" ", SUPPLIED.sub(" ", re.sub(r"[-–—_\s]+", " ", text)))
     text = re.sub(r"\b(liedduos? aus gesang und )klavier\b", r"\1", text)
     if re.search(r"\bcantanti esterni\b",text) and "supporto della didattica" in text:
         return ["vocal"]

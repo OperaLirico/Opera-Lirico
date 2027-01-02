@@ -103,7 +103,7 @@ def catalogue():
         ("opportunity", ROOT / "data" / "opportunities.json"),
         ("masterclass", ROOT / "data" / "masterclasses.json"),
     ]
-    labels = {"vocal_competition": "国际声乐比赛", "audition": "歌剧院招聘", "choir_audition": "合唱团招聘", "academy": "青年艺术家项目", "masterclass": "声乐大师班"}
+    labels = {"faculty_recruitment": "院校招聘", "vocal_competition": "国际声乐比赛", "audition": "歌剧院招聘", "choir_audition": "合唱团招聘", "academy": "青年艺术家项目", "masterclass": "声乐大师班"}
     for kind, path in sources:
         data = load(path, {"items": []})
         for item in data.get("items", []):

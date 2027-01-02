@@ -60,6 +60,13 @@ class AutoPublishTests(unittest.TestCase):
             seeds.write_text(json.dumps(config))
             with patch.object(p, "ENDPOINTS", endpoints), patch.object(p, "OPPORTUNITY_SEED_FILE", seeds):
                 self.assertIsNone(p.opportunity(page, p.official_domains(), date(2026,12,7), "now"))
+                seeds.write_text(json.dumps({"sources":[{"domain":domain, "monitor_only":True}]}))
+                self.assertNotIn(domain, p.official_domains())
+                endpoints.write_text(json.dumps({"sources":[{"domain":domain}]}))
+                self.assertNotIn(domain, p.official_domains())
+                seeds.write_text(json.dumps({"sources":[{"domain":domain, "monitor_only":True},{"domain":domain}]}))
+                self.assertNotIn(domain, p.official_domains())
+                endpoints.write_text(json.dumps({"sources":[]}))
                 # Positive control: publication requires separate, explicit source registration.
                 seeds.write_text(json.dumps({**config, "sources":[{"domain":domain}]}))
                 self.assertIsNotNone(p.opportunity(page, p.official_domains(), date(2026,12,7), "now"))
@@ -133,6 +140,14 @@ class AutoPublishTests(unittest.TestCase):
         self.assertEqual(result["official_pdf_url"], "https://conservatorio.example/bando-cantanti.pdf")
 
 
+
+    def test_cached_reference_deadline_cannot_reopen_applications(self):
+        proof = "Applications close: 13 December 2026 at 11:59pm Deadline for references: 4 January 2027"
+        page = self.page(extractor_version=6, application_deadline_candidates=["2027-01-04"],
+                         date_mentions=[dict(date="2027-01-04", role="application_deadline", evidence=proof)])
+        self.assertIsNone(p.opportunity(page, {"conservatorio.example"}, date(2027, 1, 2), "now"))
+        page["date_mentions"][0]["evidence"] = "Application deadline: 4 January 2027. References due: 10 January 2027"
+        self.assertIsNotNone(p.opportunity(page, {"conservatorio.example"}, date(2027, 1, 2), "now"))
 
     def test_english_competitions_and_italian_plural_voice_names_are_recognized(self):
         competition = self.page(
@@ -428,6 +443,21 @@ class DisciplineTests(unittest.TestCase):
         self.assertIsNone(publish(review_status="rejected"))
         self.assertIsNone(publish(title="Concorso di pianoforte"))
         self.assertIsNone(publish(publisher_type="social_media"))
+
+    def test_translated_notice_only_matches_verified_section_and_edition(self):
+        url = "https://example.org/en/cocorso-cantanti-lirici-ing/"
+        row = dict(id="original", publisher_status="official", review_status="verified",
+                   publication_status="published", source_url="https://example.org/premio-lirico/",
+                   opportunity_type="vocal_competition", application_deadline_date="2027-03-22",
+                   evidence=[dict(url=url, notice_translation=True, verified_deadline_date="2027-03-22")])
+        other = dict(row, id="automatic", source_url=url + "?utm_source=directory")
+        self.assertEqual(p.exclude_curated_opportunities([other], [row]), [])
+        for change in (dict(application_deadline_date="2028-03-22"),
+                       dict(opportunity_type="music_competition"), dict(source_url=url+"?section=duo")):
+            candidate = {**other, **change}
+            self.assertEqual(p.exclude_curated_opportunities([candidate], [row]), [candidate])
+        row["evidence"][0].pop("notice_translation")
+        self.assertEqual(p.exclude_curated_opportunities([other], [row]), [other])
 
     def test_titles_do_not_split_same_application(self):
         row={"id":"original","source_url":"https://school.example/academy-2027","disciplines":["vocal","piano"],

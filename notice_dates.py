@@ -78,6 +78,7 @@ REGISTRATION_WINDOW_RE = re.compile(
 APPLICATION_RE = re.compile(
     r"\b(?:anmelde(?:schluss|schluß|frist)|bewerbungs(?:schluss|schluß|frist)|einsendeschluss|"
     r"(?:anmeld\w*|bewerb\w*|einreich\w*)[^.;!?]{0,50}?\bbis(?: zum)?|"
+    r"candidatures? (?:doivent être |sont )?(?:déposées?|adressées?)(?: via [^.;!?]{1,48})? au plus tard le|"
     r"date limite (?:de |des |d['’])?(?:dépôt|envoi|inscription|candidature)\w*|"
     r"cl[oô]ture des? (?:inscriptions?|candidatures?)|(?:inscriptions?|candidature[s]?|postuler)"
     r".{0,55}?(?:jusqu['’]au|avant le|au plus tard le)|"
@@ -87,6 +88,13 @@ NON_APPLICATION_RE = re.compile(
     r"programmänderung\w*|bekanntgabe|geburtsdatum|tarif (?:préférentiel|réduit)|"
     r"réduction|résultats?|paiement|acompte|modification du programme|date de naissance|"
     r"early[ -]bird|discount|payment|repertoire changes?|results?|notification)\b", re.I)
+# Supporting documents often close later than the initial application.
+# Keep these cues specific so a request to include references in a full application stays eligible.
+REFERENCE_DUE_RE = re.compile(
+    r"\b(?:deadline for (?:submitting )?(?:references?|referees?|(?:letters? of )?recommendations?|reference letters?)|"
+    r"(?:references?|referees?|(?:letters? of )?recommendations?|reference letters?) (?:submission deadline|deadline|due|must be (?:sent|received|submitted) by)|"
+    r"scadenza (?:per )?(?:le |delle )?lettere di referenza|frist für empfehlungsschreiben|"
+    r"date limite (?:de dépôt )?des lettres de recommandation)\b", re.I)
 OPENING_RE = re.compile(
     r"\b(?:anmeldebeginn|bewerbungsbeginn|(?:anmeldung|bewerbung) ab|ouverture des (?:inscriptions|candidatures)|"
     r"inscriptions? à partir du|applications? open)\b", re.I)

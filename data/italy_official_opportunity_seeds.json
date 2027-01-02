@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-31T11:01:52+01:00",
+  "updated_at": "2027-01-02T09:37:24+01:00",
   "sources": [
     {
       "domain": "agoralyricworld.com",
@@ -317,6 +317,28 @@
         "Lazio"
       ],
       "social_profiles": []
+    },
+    {
+      "domain": "mdw.ac.at",
+      "official_website": "https://www.mdw.ac.at/bewerbungsportal/",
+      "source_names": [
+        "Universität für Musik und darstellende Kunst Wien"
+      ],
+      "regions": [
+        "Wien"
+      ],
+      "monitor_only": true
+    },
+    {
+      "domain": "conservatoiredeparis.fr",
+      "official_website": "https://www.conservatoiredeparis.fr/fr/recrutement",
+      "source_names": [
+        "Conservatoire national supérieur de musique et de danse de Paris"
+      ],
+      "regions": [
+        "Paris"
+      ],
+      "monitor_only": true
     }
   ],
   "pages": [
@@ -984,6 +1006,38 @@
       "evidence_type": "manual_official_opportunity_seed",
       "verification_status": "pending_official_page_review",
       "publication_status": "not_publishable"
+    },
+    {
+      "url": "https://www.mdw.ac.at/bewerbungsportal/",
+      "source_domain": "mdw.ac.at",
+      "source_names": [
+        "Universität für Musik und darstellende Kunst Wien"
+      ],
+      "regions": [
+        "Wien"
+      ],
+      "monitor_only": true,
+      "evidence_type": "manual_official_opportunity_seed",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable",
+      "first_discovered_at": "2027-01-02T09:37:24+01:00",
+      "last_seen_at": "2027-01-02T09:37:24+01:00"
+    },
+    {
+      "url": "https://www.conservatoiredeparis.fr/fr/recrutement",
+      "source_domain": "conservatoiredeparis.fr",
+      "source_names": [
+        "Conservatoire national supérieur de musique et de danse de Paris"
+      ],
+      "regions": [
+        "Paris"
+      ],
+      "monitor_only": true,
+      "evidence_type": "manual_official_opportunity_seed",
+      "verification_status": "pending_official_page_review",
+      "publication_status": "not_publishable",
+      "first_discovered_at": "2027-01-02T09:37:24+01:00",
+      "last_seen_at": "2027-01-02T09:37:24+01:00"
     }
   ]
 }

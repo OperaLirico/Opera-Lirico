@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T19:04:39+01:00",
+  "updated_at": "2027-01-02T09:40:46+01:00",
   "items": [
     {
       "id": "aslico-2027-78th-young-singers",
@@ -787,8 +787,8 @@
       "publisher_status": "official",
       "review_status": "verified",
       "publication_status": "published",
-      "checked_at": "2026-12-15T22:03:00+01:00",
-      "last_verified_at": "2026-12-23T09:01:00+01:00",
+      "checked_at": "2027-01-02T09:40:46+01:00",
+      "last_verified_at": "2027-01-02T09:40:46+01:00",
       "evidence": [
         {
           "url": "https://www.agoralyricworld.com/competition",
@@ -807,8 +807,15 @@
         },
         {
           "url": "https://www.agoralyricworld.com/_files/ugd/51fee6_24bd807e89544d648e8ffec08d7e841b.pdf",
-          "excerpt": "第三届比赛简章明确写明报名至 2027 年 1 月 31 日 24 时。",
-          "checked_at": "2026-12-23T09:01:00+01:00"
+          "checked_at": "2027-01-02T09:40:46+01:00",
+          "excerpt": "24:00 del giorno 31/01/2027. … 1 gennaio – 31 gennaio 2027   € 150   € 50   € 200",
+          "pdf_page": 2,
+          "content_sha256": "279682941d28d5e0768b739283cfe91708007c2e926e7e2fc58402f85e78d57c"
+        },
+        {
+          "url": "https://www.agoralyricworld.com/iscrizione-1",
+          "checked_at": "2027-01-02T09:40:46+01:00",
+          "excerpt": "ISCRIZIONE CON PRENOTAZIONE SLOT … Con un supplemento di €50 rispetto alla normale quota di iscrizione"
         }
       ],
       "title_zh": "Agorà Lyric World 国际声乐比赛（2027）",
@@ -819,7 +826,9 @@
       "audition_start_at": "2027-03-01T14:00:00+01:00",
       "audition_end_at": "2027-03-06T23:59:00+01:00",
       "age_max": 39,
-      "eligibility_summary": "面向各国歌剧歌唱家；须在2027年1月31日时未满40岁。报名需提交5首歌剧咏叹调（至少3首意大利语）及规定材料。比赛含初选、半决赛和3月6日决赛。"
+      "eligibility_summary": "面向各国歌剧歌唱家；须在2027年1月31日时未满40岁。报名需提交5首歌剧咏叹调（至少3首意大利语）及规定材料。比赛含初选、半决赛和3月6日决赛。",
+      "fee_eur": 150,
+      "fee_label_zh": "1 月报名费 €150，自选初选日期和时段另加 €50"
     },
     {
       "id": "gaetano-zinetti-opera-singing-competition-2027",
@@ -841,12 +850,14 @@
       "review_status": "verified",
       "publication_status": "published",
       "checked_at": "2026-12-14T16:00:00+01:00",
-      "last_verified_at": "2026-12-14T20:06:56+01:00",
+      "last_verified_at": "2027-01-02T09:46:31+01:00",
       "evidence": [
         {
-          "url": "https://concorsogaetanozinetti.it/premio-zinetti-lirico/",
-          "excerpt": "主办方2027年比赛页面明确公布比赛日期2027年5月21日至22日、报名截止2027年3月22日及报名入口。",
-          "checked_at": "2026-12-14T16:00:00+01:00"
+          "url": "https://concorsogaetanozinetti.it/en/cocorso-cantanti-lirici-ing/",
+          "notice_translation": true,
+          "verified_deadline_date": "2027-03-22",
+          "excerpt": "英文公告的语言切换链接指向意大利语原公告。两版均列明 Sanguinetto，2027 年 5 月 21 至 22 日比赛，3 月 22 日报名截止。",
+          "checked_at": "2027-01-02T09:46:28+01:00"
         },
         {
           "url": "https://concorsogaetanozinetti.it/domande-frequenti/",
@@ -861,7 +872,7 @@
         {
           "url": "https://concorsogaetanozinetti.it/premio-zinetti-lirico/",
           "excerpt": "Concorso Internazionale per Cantanti Lirici, 31ª edizione. Sanguinetto (Verona), 21–22 maggio 2027. Iscrizioni entro il 22 marzo 2027. Cantanti di tutte le nazionalità, 18–40 anni, tutte le vocalità.",
-          "checked_at": "2026-12-14T20:06:56+01:00"
+          "checked_at": "2027-01-02T09:46:31+01:00"
         }
       ],
       "title_zh": "第31届 Gaetano Zinetti 国际歌剧演唱比赛（2027）",
@@ -2330,6 +2341,282 @@
           "checked_at": "2027-01-01T19:04:39+01:00"
         }
       ]
+    },
+    {
+      "id": "bruckner-linz-piano-chamber-2027",
+      "title": "University professorship in Piano Chamber Music (f/m/d)",
+      "title_zh": "林茨布鲁克纳大学 · 钢琴室内乐教授",
+      "opportunity_type": "faculty_recruitment",
+      "disciplines": [
+        "collaborative_piano",
+        "piano"
+      ],
+      "voice_types": [],
+      "country": "AT",
+      "city": "Linz",
+      "location": "奥地利 · 林茨 Linz",
+      "timezone": "Europe/Vienna",
+      "source_name": "Anton Bruckner Privatuniversität",
+      "source_url": "https://jobs.bruckneruni.at/Job/262",
+      "announcement_url": "https://jobs.bruckneruni.at/Job/262",
+      "publisher_status": "official",
+      "review_status": "verified",
+      "publication_status": "published",
+      "application_deadline_date": "2027-01-03",
+      "eligibility_summary": "须具备钢琴演奏与教学能力、国际室内乐演出经验、多年高校或同等教学经验，以及相关学位或同等艺术资历。德语 C1 及以上为优先条件。未在认可高校担任相关教授职务者，另须按公告提供额外资历证明。",
+      "role": "钢琴室内乐教授，半职，每周 20 小时（含 11 个教学课时），2027 年 10 月 1 日起聘。",
+      "materials_zh": "仅限在线申请。提交表格式履历、学历与资格证明、教学和艺术研究成果、出版物清单或链接、动机信及教学构想。面试暂定 2027 年 3 月 19 日。",
+      "benefits_zh": "税前月薪至少 €2,821.10，按本岗位半职工作量计算，具体取决于既往资历。",
+      "checked_at": "2027-01-02T09:37:24+01:00",
+      "last_verified_at": "2027-01-02T09:37:24+01:00",
+      "evidence": [
+        {
+          "url": "https://jobs.bruckneruni.at/Job/262",
+          "excerpt": "Application deadline: January 3, 2027; applications must be submitted exclusively online via our job portal",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        },
+        {
+          "url": "https://jobs.bruckneruni.at/Job/262",
+          "excerpt": "20 hours per week, 11 teaching hours (50% of full-time employment)",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        },
+        {
+          "url": "https://jobs.bruckneruni.at/Job/262",
+          "excerpt": "International concert experience, particularly in the field of chamber music",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        },
+        {
+          "url": "https://jobs.bruckneruni.at/Job/262",
+          "excerpt": "The salary, based on 11 teaching hours per week, is at least €2,821.10 gross per month",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        },
+        {
+          "url": "https://jobs.bruckneruni.at/Job/262",
+          "excerpt": "Proficiency in German (at least C1)",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        }
+      ],
+      "application_url": "https://bruckneruni.bewerberportal.at/Login?job=262"
+    },
+    {
+      "id": "mdw-piano-senior-artist-2027",
+      "title": "Senior Artist (w/m/d) für Klavier",
+      "title_zh": "维也纳音乐与表演艺术大学 · 钢琴教学岗（Senior Artist）",
+      "opportunity_type": "faculty_recruitment",
+      "disciplines": [
+        "piano"
+      ],
+      "voice_types": [],
+      "country": "AT",
+      "city": "Wien",
+      "location": "奥地利 · 维也纳 Wien",
+      "timezone": "Europe/Vienna",
+      "source_name": "Universität für Musik und darstellende Kunst Wien (mdw)",
+      "source_url": "https://www.mdw.ac.at/bewerbungsportal/mittelbau/416",
+      "announcement_url": "https://www.mdw.ac.at/bewerbungsportal/mittelbau/416",
+      "publisher_status": "official",
+      "review_status": "verified",
+      "publication_status": "published",
+      "application_deadline_date": "2027-01-10",
+      "eligibility_summary": "须具备相关高等教育学历或同等艺术能力、钢琴教学业绩及丰富的钢琴曲目储备，尤其重视二十和二十一世纪作品。负责钢琴教学、考试和学生指导。",
+      "role": "贝多芬钢琴教育研究所全职无固定期限岗位，预计 2027 年 3 月 1 日到岗。",
+      "materials_zh": "仅限通过 mdw 招聘平台申请。注册并验证邮箱后，在平台上传 PDF 材料。遴选产生的差旅与住宿费用自理。",
+      "benefits_zh": "税前月薪 €4,536.50 为计入至少 3 年相关经验时的标准，每年发放 14 次。",
+      "checked_at": "2027-01-02T09:37:24+01:00",
+      "last_verified_at": "2027-01-02T09:37:24+01:00",
+      "evidence": [
+        {
+          "url": "https://www.mdw.ac.at/bewerbungsportal/mittelbau/416",
+          "excerpt": "Bewerbungsfrist: Sonntag, 10.01.2027",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        },
+        {
+          "url": "https://www.mdw.ac.at/bewerbungsportal/mittelbau/416",
+          "excerpt": "vollbeschäftigtVertrag: unbefristetes Arbeitsverhältnis",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        },
+        {
+          "url": "https://www.mdw.ac.at/bewerbungsportal/mittelbau/416",
+          "excerpt": "Unter Berücksichtigung von tätigkeitsbezogenen Vorerfahrungen im Ausmaß von zumindest 3 Jahren beträgt das monatliche Bruttoentgelt € 4.536,50 (14-mal).",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        },
+        {
+          "url": "https://www.mdw.ac.at/bewerbungsportal/mittelbau/416",
+          "excerpt": "eine hervorragende künstlerische Qualifikation als Pianist_in mit einem vielfältigen Repertoire, in dem die Musik des 20. und 21. Jahrhunderts deutlich vertreten ist",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        },
+        {
+          "url": "https://www.mdw.ac.at/bewerbungsportal/",
+          "excerpt": "Senior Artist (w/m/d) für Klavier Bewerbungsfrist: 10.01.2027",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        }
+      ],
+      "application_url": "https://www.mdw.ac.at/bewerbungsportal/login"
+    },
+    {
+      "id": "mdw-piano-chamber-professor-2027",
+      "title": "Klavier-Kammermusik",
+      "title_zh": "维也纳音乐与表演艺术大学 · 钢琴室内乐教授",
+      "opportunity_type": "faculty_recruitment",
+      "disciplines": [
+        "collaborative_piano",
+        "piano"
+      ],
+      "voice_types": [],
+      "country": "AT",
+      "city": "Wien",
+      "location": "奥地利 · 维也纳 Wien",
+      "timezone": "Europe/Vienna",
+      "source_name": "Universität für Musik und darstellende Kunst Wien (mdw)",
+      "source_url": "https://www.mdw.ac.at/bewerbungsportal/professur/122",
+      "announcement_url": "https://www.mdw.ac.at/bewerbungsportal/professur/122",
+      "publisher_status": "official",
+      "review_status": "verified",
+      "publication_status": "published",
+      "application_deadline_date": "2027-01-15",
+      "eligibility_summary": "须具备相关高等教育学历或同等艺术资历、出色的演奏能力及授课经验。看重钢琴室内乐和独奏教学经验、国际演出经历以及维也纳演奏传统的传授能力，遴选含试讲。",
+      "role": "海顿室内乐与新音乐研究所全职无固定期限教授，预计 2027 年 10 月 1 日到岗。",
+      "materials_zh": "仅限通过 mdw 招聘平台申请。注册并验证邮箱后，在平台上传 PDF 材料。遴选产生的差旅与住宿费用自理。",
+      "benefits_zh": "税前月薪至少 €6,800.60，每年发放 14 次，具体可根据资历协商。",
+      "checked_at": "2027-01-02T09:37:24+01:00",
+      "last_verified_at": "2027-01-02T09:37:24+01:00",
+      "evidence": [
+        {
+          "url": "https://www.mdw.ac.at/bewerbungsportal/professur/122",
+          "excerpt": "Ende der Bewerbungsfrist: 15. Jänner 2027",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        },
+        {
+          "url": "https://www.mdw.ac.at/bewerbungsportal/professur/122",
+          "excerpt": "vollbeschäftigtVertrag: unbefristetes Arbeitsverhältnis",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        },
+        {
+          "url": "https://www.mdw.ac.at/bewerbungsportal/professur/122",
+          "excerpt": "das monatliche Bruttoentgelt mind. € 6.800,60 (14-mal).",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        },
+        {
+          "url": "https://www.mdw.ac.at/bewerbungsportal/professur/122",
+          "excerpt": "Unterrichtserfahrung auf höchstem künstlerisch-pädagogischen Niveau im Bereich Kammermusik sowie Klavier-Solo-Literatur",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        },
+        {
+          "url": "https://www.mdw.ac.at/bewerbungsportal/",
+          "excerpt": "Klavier-Kammermusik Bewerbungsfrist: 15.01.2027",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        }
+      ],
+      "application_url": "https://www.mdw.ac.at/bewerbungsportal/login"
+    },
+    {
+      "id": "mdw-voice-professor-2027",
+      "title": "Gesang",
+      "title_zh": "维也纳音乐与表演艺术大学 · 声乐教授",
+      "opportunity_type": "faculty_recruitment",
+      "disciplines": [
+        "vocal"
+      ],
+      "voice_types": [
+        "unspecified"
+      ],
+      "country": "AT",
+      "city": "Wien",
+      "location": "奥地利 · 维也纳 Wien",
+      "timezone": "Europe/Vienna",
+      "source_name": "Universität für Musik und darstellende Kunst Wien (mdw)",
+      "source_url": "https://www.mdw.ac.at/bewerbungsportal/professur/124",
+      "announcement_url": "https://www.mdw.ac.at/bewerbungsportal/professur/124",
+      "publisher_status": "official",
+      "review_status": "verified",
+      "publication_status": "published",
+      "application_deadline_date": "2027-01-20",
+      "eligibility_summary": "须有音乐会与歌剧演唱职业经历、教学经验及相关高等教育学历，杰出艺术成就可作为同等资历。国际演出经历、广泛的曲目知识及德语能力为优先条件，遴选含试讲。",
+      "role": "声乐与音乐剧场研究所全职无固定期限教授，预计 2027 年 10 月 1 日到岗。",
+      "materials_zh": "仅限通过 mdw 招聘平台申请。注册并验证邮箱后，在平台上传 PDF 材料。遴选产生的差旅与住宿费用自理。",
+      "benefits_zh": "税前月薪至少 €6,800.60，每年发放 14 次，具体可根据资历协商。",
+      "checked_at": "2027-01-02T09:37:24+01:00",
+      "last_verified_at": "2027-01-02T09:37:24+01:00",
+      "evidence": [
+        {
+          "url": "https://www.mdw.ac.at/bewerbungsportal/professur/124",
+          "excerpt": "Ende der Bewerbungsfrist: 20. Jänner 2027",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        },
+        {
+          "url": "https://www.mdw.ac.at/bewerbungsportal/professur/124",
+          "excerpt": "vollbeschäftigtVertrag: unbefristetes Arbeitsverhältnis",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        },
+        {
+          "url": "https://www.mdw.ac.at/bewerbungsportal/professur/124",
+          "excerpt": "das monatliche Bruttoentgelt mind. € 6.800,60 (14-mal).",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        },
+        {
+          "url": "https://www.mdw.ac.at/bewerbungsportal/professur/124",
+          "excerpt": "eine hervorragende künstlerische Qualifikation mit entsprechender beruflicher Tätigkeit als Konzert- und Opernsänger_in",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        },
+        {
+          "url": "https://www.mdw.ac.at/bewerbungsportal/",
+          "excerpt": "Gesang Bewerbungsfrist: 20.01.2027",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        }
+      ],
+      "application_url": "https://www.mdw.ac.at/bewerbungsportal/login"
+    },
+    {
+      "id": "stuttgart-opera-chorus-first-bass-2027",
+      "title": "Chorsänger I. Bass für den Staatsopernchor Stuttgart",
+      "title_zh": "斯图加特国家歌剧院 · 合唱团第一男低音招聘",
+      "opportunity_type": "choir",
+      "disciplines": [
+        "vocal"
+      ],
+      "voice_types": [
+        "bass"
+      ],
+      "country": "DE",
+      "city": "Stuttgart",
+      "location": "德国 · 斯图加特 Stuttgart",
+      "timezone": "Europe/Berlin",
+      "source_name": "Staatsoper Stuttgart",
+      "source_url": "https://jobs.staatstheater-stuttgart.de/Stellenanzeige/1005X5e7ec4ec-1097-4d5c-9bd4-91a64412ac10",
+      "announcement_url": "https://jobs.staatstheater-stuttgart.de/Stellenanzeige/1005X5e7ec4ec-1097-4d5c-9bd4-91a64412ac10",
+      "publisher_status": "official",
+      "review_status": "verified",
+      "publication_status": "published",
+      "application_deadline_date": "2027-01-31",
+      "eligibility_summary": "须完成高校声乐专业学业，并具备德语能力。",
+      "role": "合唱团第一男低音（I. Bass），尽早到岗。",
+      "materials_zh": "准备完整申请材料并附近期演唱视频。从剧院招聘公告点击「Jetzt bewerben」进入申请。",
+      "benefits_zh": "适用德国舞台集体合同 NV Bühne（SR Chor），公告未列出具体薪资。",
+      "checked_at": "2027-01-02T09:37:24+01:00",
+      "last_verified_at": "2027-01-02T09:37:24+01:00",
+      "evidence": [
+        {
+          "url": "https://jobs.staatstheater-stuttgart.de/Stellenanzeige/1005X5e7ec4ec-1097-4d5c-9bd4-91a64412ac10",
+          "excerpt": "Die Staatsoper Stuttgart sucht für den Staatsopernchor - Chordirektor Jeremy Bines - zum nächstmöglichen Zeiptunkt einen Chorsänger I. Bass.",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        },
+        {
+          "url": "https://jobs.staatstheater-stuttgart.de/Stellenanzeige/1005X5e7ec4ec-1097-4d5c-9bd4-91a64412ac10",
+          "excerpt": "Abgeschlossenes Hochschulstudium in der Fachrichtung Gesang",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        },
+        {
+          "url": "https://jobs.staatstheater-stuttgart.de/Stellenanzeige/1005X5e7ec4ec-1097-4d5c-9bd4-91a64412ac10",
+          "excerpt": "Beherrschung der deutschen Sprache",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        },
+        {
+          "url": "https://jobs.staatstheater-stuttgart.de/Stellenanzeige/1005X5e7ec4ec-1097-4d5c-9bd4-91a64412ac10",
+          "excerpt": "eine aktuelle Videoaufnahme Ihres Gesangs beizufügen. Bitte reichen Sie Ihre vollständige Bewerbung bis zum 31.01.2027 über den Button Jetzt bewerben ein.",
+          "checked_at": "2027-01-02T09:37:24+01:00"
+        }
+      ],
+      "application_url": "https://jobs.staatstheater-stuttgart.de/Stellenanzeige/1005X5e7ec4ec-1097-4d5c-9bd4-91a64412ac10"
     }
   ]
 }

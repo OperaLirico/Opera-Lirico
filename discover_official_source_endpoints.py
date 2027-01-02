@@ -65,7 +65,8 @@ def load_sources() -> list[dict]:
     conservatories = json.loads(CONSERVATORY_FILE.read_text(encoding="utf-8")).get("institutions", [])
     network = json.loads(NETWORK_FILE.read_text(encoding="utf-8")).get("organizations", [])
     opportunity_seeds = json.loads(OPPORTUNITY_SEED_FILE.read_text(encoding="utf-8")) if OPPORTUNITY_SEED_FILE.exists() else {}
-    seed_sources = opportunity_seeds.get("sources", [])
+    # Directory-only sources use their pinned pages in the extraction queue.
+    seed_sources = [row for row in opportunity_seeds.get("sources", []) if not row.get("monitor_only")]
     by_host: dict[str, dict] = {}
     for row in conservatories + network + seed_sources:
         url = row.get("official_website", "")
