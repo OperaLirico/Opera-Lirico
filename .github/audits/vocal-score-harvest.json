@@ -525,6 +525,61 @@
       "reason": "print attribution mismatch",
       "last": "2027-01-01",
       "retry": "2027-03-02"
+    },
+    "mutopia-2046": {
+      "reason": "insufficient staff evidence",
+      "last": "2027-01-02",
+      "retry": "2027-03-03"
+    },
+    "mutopia-2210": {
+      "reason": "title, composer, ID or license mismatch",
+      "last": "2027-01-02",
+      "retry": "2027-03-03"
+    },
+    "ia-b10011699": {
+      "reason": "no single public file",
+      "last": "2027-01-02",
+      "retry": "2027-03-03"
+    },
+    "ia-b10107903": {
+      "reason": "no single public file",
+      "last": "2027-01-02",
+      "retry": "2027-03-03"
+    },
+    "ia-b10132454": {
+      "reason": "no single public file",
+      "last": "2027-01-02",
+      "retry": "2027-03-03"
+    },
+    "ia-b10144262": {
+      "reason": "no single public file",
+      "last": "2027-01-02",
+      "retry": "2027-03-03"
+    },
+    "ia-gml-foster-early-06-foste-myold": {
+      "reason": "undated/recent edition",
+      "last": "2027-01-02",
+      "retry": "2027-03-03"
+    },
+    "ia-gml-foster-early-08-foste-eulal": {
+      "reason": "undated/recent edition",
+      "last": "2027-01-02",
+      "retry": "2027-03-03"
+    },
+    "ia-gml-foster-early-09-foste-fairy": {
+      "reason": "undated/recent edition",
+      "last": "2027-01-02",
+      "retry": "2027-03-03"
+    },
+    "ia-ernanitragicoper00verd_0": {
+      "reason": "undated/recent edition",
+      "last": "2027-01-02",
+      "retry": "2027-03-03"
+    },
+    "ia-antigoneoprain3a00zing": {
+      "reason": "HTTPError",
+      "last": "2027-01-02",
+      "retry": "2027-01-09"
     }
   },
   "offsets": {
@@ -533,17 +588,15 @@
     "aria": 0,
     "song": 0
   },
-  "mutopia_start": 320,
+  "mutopia_start": 340,
   "held": {},
   "sources_failed": {},
   "library_rows": 8958,
   "added": [
-    "mutopia-1052",
-    "mutopia-1053",
-    "mutopia-1054",
-    "mutopia-1548",
-    "mutopia-1549",
-    "ia-dercorregidorope00wolf_0"
+    "mutopia-1813",
+    "mutopia-1827",
+    "mutopia-309",
+    "ia-donjuanoperabuff00moza"
   ],
   "archive": {
     "total": 456,
@@ -571,8 +624,8 @@
     },
     "unresolved": 443
   },
-  "archive_start": 220,
-  "run": "2027-01-01",
+  "archive_start": 240,
+  "run": "2027-01-02",
   "study": {
     "inventory": {
       "works": [
@@ -619,6 +672,7 @@
         "6cea4c7dc4f9d1f62e3f",
         "6e362bac27d3fdda6538",
         "707c8a49b2e55cc5ba4b",
+        "742e8c397ee05d3fb8eb",
         "75477d8fffa203b9309e",
         "7691f4970fccf145e618",
         "774ec16f69f17c4955b7",
@@ -637,6 +691,7 @@
         "9ce689ce9498652171a6",
         "9f7c60c988bfdfc7fc52",
         "a3a2c8b6bf70f4d427c5",
+        "a72dac0f8261922477c7",
         "a7f7459fea805b23de98",
         "a896e5bc05a978c7b344",
         "a9578ff00c4f1586c944",
@@ -658,6 +713,7 @@
         "cbff54a0f7a0a9df8329",
         "ce93751b57d4c59085cd",
         "ce99e8f7ce6a0b8ecf29",
+        "d09dbf8e55a0aac87695",
         "d1ecad09eb6e19a652f5",
         "d2ffbc24ad730b54ab78",
         "d695caadf9d2c2cf938d",
@@ -760,6 +816,8 @@
         "53e338583fe5e6a70410",
         "55796c840af3b579b096",
         "5778066b00ed7b75e33e",
+        "5a88c831fafbc47619bb",
+        "5be01a53984b729fe10f",
         "641abbfbfb304a851bdb",
         "6717f71296da20b3c86e",
         "6c5896a7d6af9bea3ba9",
@@ -807,6 +865,7 @@
         "c2cbcbf72b7dd7c112a5",
         "c5f59f3776099ace8bc6",
         "ced92985a8383eebf574",
+        "d11ac05d2381155e966e",
         "d14c9580d2f18b76f764",
         "d28feb010fd9ceba0f3c",
         "da893fb3876da7149767",
@@ -818,6 +877,7 @@
         "dfe4ba39e6006c5ae877",
         "e20a90edd939e8481377",
         "e4700b0d1e89a6d7c2bd",
+        "e5d320455ac39168c6bb",
         "e7fad4f41e7370d72472",
         "e83407ac0f8b6ff83eb8",
         "e9ea51d14f7b961e14ac",
@@ -838,6 +898,7 @@
         "3d69634e40cb912afe6c",
         "42fda656fca54a83c66e",
         "5a3c295e0886e8d234aa",
+        "6fe66f075a4406cc5853",
         "77a88a4e702cebd6efb3",
         "7fc8cfe37763f67f5f30",
         "87f251b7f1e5ae51d6da",
@@ -866,26 +927,26 @@
       ]
     },
     "additions": {
-      "works": 5,
+      "works": 3,
       "pdfWorks": 0,
-      "scores": 6,
+      "scores": 4,
       "volumes": 1,
       "terms": 0,
       "lyrics": 0,
       "handouts": 0,
       "sourceHosts": 0
     },
-    "libraryOnly": 80,
+    "libraryOnly": 84,
     "localAndLibrary": [
       "mutopia-368",
       "mutopia-435",
       "mutopia-580"
     ],
     "totals": {
-      "works": 98,
+      "works": 101,
       "pdfWorks": 37,
-      "scores": 117,
-      "volumes": 17,
+      "scores": 121,
+      "volumes": 18,
       "terms": 0,
       "lyrics": 0,
       "handouts": 1,
@@ -975,7 +1036,7 @@
       "In der Ferne",
       "Bravons la mitraille"
     ],
-    "run": "2027-01-01",
+    "run": "2027-01-02",
     "anchors": {
       "mutopia-1001": {
         "terms": 7,
@@ -1517,8 +1578,8 @@
       }
     },
     "iiif": {
-      "day": "2027-01-01",
-      "checked": "bsb11153546",
+      "day": "2027-01-02",
+      "checked": "bsb11363027",
       "records": {
         "bsb00148461": {
           "attempt": "2026-12-29",
@@ -1557,6 +1618,16 @@
             "title": "Abt, Franz: Gute Nacht, du mein herziges Kind",
             "canvases": 14,
             "sequence": "4feeaa2cae9dc37f380da51d62f66ad02846a98abb4296df5182e3055409214d",
+            "rights": "https://rightsstatements.org/vocab/NoC-NC/1.0/"
+          }
+        },
+        "bsb11363027": {
+          "attempt": "2027-01-02",
+          "status": "check_rights",
+          "baseline": {
+            "title": "Hasse, Johann Adolf: Meisterstücke des italiänischen Gesanges, in Arien, Duetten und Chören, mit deutschen geistlichen Texten",
+            "canvases": 72,
+            "sequence": "ff4b9f738f070d99d50690da2282f8d51f92f0efc5430ff1f75355624145c7fe",
             "rights": "https://rightsstatements.org/vocab/NoC-NC/1.0/"
           }
         }

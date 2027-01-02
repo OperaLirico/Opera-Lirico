@@ -1,9 +1,9 @@
 {
-  "generated_at": "2027-01-01T19:28:36+01:00",
+  "generated_at": "2027-01-02T14:51:49+01:00",
   "source_file": "data/opportunities.json",
-  "total_records": 42,
-  "published_records_in_file": 26,
-  "currently_open_public_records": 25,
+  "total_records": 47,
+  "published_records_in_file": 31,
+  "currently_open_public_records": 30,
   "deadline_conflicts": [
     {
       "id": "spoleto-libere-audizioni-2027",
@@ -18,6 +18,15 @@
   "published_evidence_or_link_gaps": [],
   "deadlines_within_7_days": [
     {
+      "id": "umberto-borso-international-opera-singing-prize-2027",
+      "title": "Concorso internazionale di canto lirico Umberto Borsò — 4ª edizione",
+      "deadline": "2027-01-09",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": false,
+      "verification_timestamp": "2026-12-23T09:01:00+01:00"
+    },
+    {
       "id": "dijon-choeur-2027",
       "title": "Chœur de l’Opéra de Dijon · Alto, Soprano 2, Ténor 2 et Baryton-Basse",
       "deadline": "2027-01-08",
@@ -25,6 +34,15 @@
       "application_url_missing": false,
       "official_pdf_missing": true,
       "verification_timestamp": "2027-01-01T19:04:39+01:00"
+    },
+    {
+      "id": "bruckner-linz-piano-chamber-2027",
+      "title": "University professorship in Piano Chamber Music (f/m/d)",
+      "deadline": "2027-01-03",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2027-01-02T09:37:24+01:00"
     }
   ],
   "deadlines_within_30_days": [
@@ -35,7 +53,7 @@
       "source_url_missing": false,
       "application_url_missing": false,
       "official_pdf_missing": false,
-      "verification_timestamp": "2026-12-23T09:01:00+01:00"
+      "verification_timestamp": "2027-01-02T09:31:47+01:00"
     },
     {
       "id": "umberto-borso-international-opera-singing-prize-2027",
@@ -72,6 +90,15 @@
       "application_url_missing": false,
       "official_pdf_missing": false,
       "verification_timestamp": "2026-12-23T09:01:00+01:00"
+    },
+    {
+      "id": "spoleto-maestri-collaboratori-2027",
+      "title": "Assunzione di n. 2 pianisti – maestri collaboratori",
+      "deadline": "2027-01-31T23:59:00+01:00",
+      "source_url_missing": false,
+      "application_url_missing": true,
+      "official_pdf_missing": false,
+      "verification_timestamp": "2026-12-30T13:39:35+01:00"
     },
     {
       "id": "opera-lucca-summer-2027",
@@ -144,6 +171,51 @@
       "application_url_missing": true,
       "official_pdf_missing": false,
       "verification_timestamp": "2027-01-01T19:04:39+01:00"
+    },
+    {
+      "id": "bruckner-linz-piano-chamber-2027",
+      "title": "University professorship in Piano Chamber Music (f/m/d)",
+      "deadline": "2027-01-03",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2027-01-02T09:37:24+01:00"
+    },
+    {
+      "id": "mdw-piano-senior-artist-2027",
+      "title": "Senior Artist (w/m/d) für Klavier",
+      "deadline": "2027-01-10",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2027-01-02T09:37:24+01:00"
+    },
+    {
+      "id": "mdw-piano-chamber-professor-2027",
+      "title": "Klavier-Kammermusik",
+      "deadline": "2027-01-15",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2027-01-02T09:37:24+01:00"
+    },
+    {
+      "id": "mdw-voice-professor-2027",
+      "title": "Gesang",
+      "deadline": "2027-01-20",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2027-01-02T09:37:24+01:00"
+    },
+    {
+      "id": "stuttgart-opera-chorus-first-bass-2027",
+      "title": "Chorsänger I. Bass für den Staatsopernchor Stuttgart",
+      "deadline": "2027-01-31",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2027-01-02T09:37:24+01:00"
     }
   ],
   "expired_but_still_published_in_file": [],
@@ -275,6 +347,51 @@
       "application_url_missing": false,
       "official_pdf_missing": true,
       "verification_timestamp": "2027-01-01T19:04:39+01:00"
+    },
+    {
+      "id": "bruckner-linz-piano-chamber-2027",
+      "title": "University professorship in Piano Chamber Music (f/m/d)",
+      "deadline": "2027-01-03",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2027-01-02T09:37:24+01:00"
+    },
+    {
+      "id": "mdw-piano-senior-artist-2027",
+      "title": "Senior Artist (w/m/d) für Klavier",
+      "deadline": "2027-01-10",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2027-01-02T09:37:24+01:00"
+    },
+    {
+      "id": "mdw-piano-chamber-professor-2027",
+      "title": "Klavier-Kammermusik",
+      "deadline": "2027-01-15",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2027-01-02T09:37:24+01:00"
+    },
+    {
+      "id": "mdw-voice-professor-2027",
+      "title": "Gesang",
+      "deadline": "2027-01-20",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2027-01-02T09:37:24+01:00"
+    },
+    {
+      "id": "stuttgart-opera-chorus-first-bass-2027",
+      "title": "Chorsänger I. Bass für den Staatsopernchor Stuttgart",
+      "deadline": "2027-01-31",
+      "source_url_missing": false,
+      "application_url_missing": false,
+      "official_pdf_missing": true,
+      "verification_timestamp": "2027-01-02T09:37:24+01:00"
     }
   ],
   "published_missing_both_application_and_pdf": [],
@@ -334,15 +451,6 @@
       "id": "spoleto-81st-international-singing-competition-2027",
       "title": "International Singing Competition — 81st Edition",
       "deadline": "2027-02-01T23:59:00+01:00",
-      "source_url_missing": false,
-      "application_url_missing": false,
-      "official_pdf_missing": false,
-      "verification_timestamp": "2026-12-23T09:01:00+01:00"
-    },
-    {
-      "id": "agora-lyric-world-competition-2027",
-      "title": "Agorà Lyric World International Competition 2027",
-      "deadline": "2027-01-31",
       "source_url_missing": false,
       "application_url_missing": false,
       "official_pdf_missing": false,
