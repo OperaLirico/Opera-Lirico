@@ -347,7 +347,9 @@ def exclude_curated_opportunities(candidates, published_items):
     directions = {(canonical_url(url), day)
                   for x in published_items if x.get("tracks") and x.get("review_status")=="verified"
                   for day in notice_dates(x)
-                  for url in [x.get("source_url"), x.get("official_pdf_url"), *(e.get("url") for e in x.get("evidence",[])), *(t.get("source_url") for t in x.get("tracks",[]))] if url}
+                  for url in [x.get("source_url"), x.get("official_pdf_url"),
+                              *(e.get("url") for e in x.get("evidence",[]) if not e.get("alternate_announcement")),
+                              *(t.get("source_url") for t in x.get("tracks",[]))] if url}
     competition_forms = set()
     translations = set()
     for item in published_items:
@@ -358,23 +360,28 @@ def exclude_curated_opportunities(candidates, published_items):
         kind = item.get("opportunity_type")
         curated.update((kind, key) for key in opportunity_notice_keys(item))
         deadline = item.get("application_deadline_date") or (item.get("application_deadline_at") or "")[:10]
-        # A reviewed language switch identifies this edition only. Other
-        # evidence (including shared rules or FAQs) cannot establish identity.
-        for proof in item.get("evidence", []):
-            if (proof.get("notice_translation") is True and deadline
-                    and proof.get("verified_deadline_date") == deadline and https(proof.get("url", ""))):
-                translations.add((kind, notice_identity(proof["url"]), deadline))
         if kind in {"vocal_competition", "music_competition"} and deadline:
+            # A translated slug can be unrelated to the primary path. Only an
+            # explicitly checked alternate, not a shared regulation or FAQ, qualifies.
+            source = clean(item.get("source_url"))
+            if not item.get("tracks") and https(source):
+                for proof in item.get("evidence", []):
+                    url, title = clean(proof.get("url")), clean(proof.get("page_title"))
+                    if (proof.get("alternate_announcement") is True and title and https(url)
+                            and urlsplit(url).netloc == urlsplit(source).netloc and urlsplit(url).path.strip("/")
+                            and proof.get("verified_deadline_date") == deadline
+                            and re.fullmatch(r"[a-f0-9]{64}", proof.get("content_sha256") or "")):
+                        translations.add((kind, notice_identity(url), deadline, title))
             for key in opportunity_notice_keys(item, ("application_url",)):
                 if re.search(r"(?:domanda-di-ammissione|entry-form|application-form|modulo-di-iscrizione)",
                              urlsplit(key).path, re.I):
                     competition_forms.add((kind, competition_form_key(key), deadline))
 
     def is_duplicate(item):
-        if (item.get("opportunity_type"), notice_identity(item["source_url"]),
-                item.get("application_deadline_date")) in translations:
-            return True
         if (canonical_url(item["source_url"]),item.get("application_deadline_date")) in directions:
+            return True
+        if (item.get("opportunity_type"), notice_identity(item["source_url"]),
+                item.get("application_deadline_date"), clean(item.get("title"))) in translations:
             return True
         # The candidate primary URL is its identity. A linked regulation can
         # be shared by distinct notices, roles or voice-specific forms.

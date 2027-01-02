@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T09:46:31+01:00",
+  "updated_at": "2027-01-02T09:51:07+01:00",
   "items": [
     {
       "id": "aslico-2027-78th-young-singers",
@@ -862,14 +862,12 @@
       "review_status": "verified",
       "publication_status": "published",
       "checked_at": "2026-12-14T16:00:00+01:00",
-      "last_verified_at": "2027-01-02T09:46:31+01:00",
+      "last_verified_at": "2026-12-14T20:06:56+01:00",
       "evidence": [
         {
-          "url": "https://concorsogaetanozinetti.it/en/cocorso-cantanti-lirici-ing/",
-          "notice_translation": true,
-          "verified_deadline_date": "2027-03-22",
-          "excerpt": "英文公告的语言切换链接指向意大利语原公告。两版均列明 Sanguinetto，2027 年 5 月 21 至 22 日比赛，3 月 22 日报名截止。",
-          "checked_at": "2027-01-02T09:46:28+01:00"
+          "url": "https://concorsogaetanozinetti.it/premio-zinetti-lirico/",
+          "excerpt": "主办方2027年比赛页面明确公布比赛日期2027年5月21日至22日、报名截止2027年3月22日及报名入口。",
+          "checked_at": "2026-12-14T16:00:00+01:00"
         },
         {
           "url": "https://concorsogaetanozinetti.it/domande-frequenti/",
@@ -884,7 +882,16 @@
         {
           "url": "https://concorsogaetanozinetti.it/premio-zinetti-lirico/",
           "excerpt": "Concorso Internazionale per Cantanti Lirici, 31ª edizione. Sanguinetto (Verona), 21–22 maggio 2027. Iscrizioni entro il 22 marzo 2027. Cantanti di tutte le nazionalità, 18–40 anni, tutte le vocalità.",
-          "checked_at": "2027-01-02T09:46:31+01:00"
+          "checked_at": "2026-12-14T20:06:56+01:00"
+        },
+        {
+          "url": "https://concorsogaetanozinetti.it/en/cocorso-cantanti-lirici-ing/",
+          "alternate_announcement": true,
+          "page_title": "Opera Singers Competition - Concorso Gaetano Zinetti",
+          "checked_at": "2027-01-02T09:51:07+01:00",
+          "content_sha256": "db4da2d16bb6e70f83a917bbce5641dd351e5ced13824f6694d38ada2da02eed",
+          "verified_deadline_date": "2027-03-22",
+          "excerpt": "官网英文公告与意大利文公告互链。比赛于 2027 年 5 月 21 至 22 日在 Sanguinetto 举行，报名截止 3 月 22 日。"
         }
       ],
       "title_zh": "第31届 Gaetano Zinetti 国际歌剧演唱比赛（2027）",

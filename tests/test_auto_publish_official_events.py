@@ -257,6 +257,33 @@ class AutoPublishTests(unittest.TestCase):
         shared = dict(curated, application_url=other[-1]["source_url"])
         self.assertEqual(p.exclude_curated_opportunities([other[-1]],[shared]),[other[-1]])
 
+    def test_confirmed_translation_needs_the_exact_event_and_edition(self):
+        root = "https://concorsogaetanozinetti.it/"
+        url = root + "en/cocorso-cantanti-lirici-ing/"
+        deadline = "2027-03-22"
+        title = "Opera Singers Competition - Concorso Gaetano Zinetti"
+        proof = dict(url=url, alternate_announcement=True, page_title=title,
+                     content_sha256="b"*64, verified_deadline_date=deadline)
+        official = dict(id="zinetti", opportunity_type="vocal_competition",
+                        publisher_status="official", review_status="verified",
+                        publication_status="published", source_url=root+"premio-zinetti-lirico/",
+                        application_deadline_date=deadline, evidence=[proof])
+        candidate = dict(source_url=url, title=title, opportunity_type="vocal_competition",
+                         application_deadline_date=deadline)
+        aliases = [candidate, dict(candidate, source_url=url+"?utm_source=ig#rules")]
+        other = [dict(candidate, application_deadline_date="2028-03-22"),
+                 dict(candidate, title="Competition for young singers"),
+                 dict(candidate, opportunity_type="music_competition"),
+                 dict(candidate, source_url=url+"?section=duo"),
+                 dict(candidate, source_url=root+"en/futuri-interpreti/")]
+        self.assertEqual(p.exclude_curated_opportunities(aliases+other, [official]), other)
+        for change in (dict(alternate_announcement=False), dict(content_sha256=""),
+                       dict(page_title=""), dict(verified_deadline_date="2026-03-22")):
+            self.assertEqual(p.exclude_curated_opportunities(aliases, [dict(official,evidence=[proof|change])]), aliases)
+        for change in (dict(source_url="https://elsewhere.example/"), dict(tracks=[{}]),
+                       dict(review_status="pending"), dict(id="auto-123")):
+            self.assertEqual(p.exclude_curated_opportunities(aliases, [official|change]), aliases)
+
     def test_translated_form_is_not_a_second_zinetti_competition(self):
         root = "https://concorsogaetanozinetti.it/"
         slug = "domanda-di-ammissione-concorso-lirico"
@@ -443,21 +470,6 @@ class DisciplineTests(unittest.TestCase):
         self.assertIsNone(publish(review_status="rejected"))
         self.assertIsNone(publish(title="Concorso di pianoforte"))
         self.assertIsNone(publish(publisher_type="social_media"))
-
-    def test_translated_notice_only_matches_verified_section_and_edition(self):
-        url = "https://example.org/en/cocorso-cantanti-lirici-ing/"
-        row = dict(id="original", publisher_status="official", review_status="verified",
-                   publication_status="published", source_url="https://example.org/premio-lirico/",
-                   opportunity_type="vocal_competition", application_deadline_date="2027-03-22",
-                   evidence=[dict(url=url, notice_translation=True, verified_deadline_date="2027-03-22")])
-        other = dict(row, id="automatic", source_url=url + "?utm_source=directory")
-        self.assertEqual(p.exclude_curated_opportunities([other], [row]), [])
-        for change in (dict(application_deadline_date="2028-03-22"),
-                       dict(opportunity_type="music_competition"), dict(source_url=url+"?section=duo")):
-            candidate = {**other, **change}
-            self.assertEqual(p.exclude_curated_opportunities([candidate], [row]), [candidate])
-        row["evidence"][0].pop("notice_translation")
-        self.assertEqual(p.exclude_curated_opportunities([other], [row]), [other])
 
     def test_titles_do_not_split_same_application(self):
         row={"id":"original","source_url":"https://school.example/academy-2027","disciplines":["vocal","piano"],

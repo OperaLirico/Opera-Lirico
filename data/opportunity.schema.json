@@ -190,7 +190,6 @@
             "format": "date-time"
           },
           "page_title": {"type": "string"},
-          "notice_translation": {"type": "boolean", "description": "Verified translation of this specific notice, not a shared form or directory."},
           "content_sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
           "page": {"type": "integer", "minimum": 1},
           "fee_periods_eur": {
@@ -205,6 +204,10 @@
                 "amount": {"type": "number", "minimum": 0}
               }
             }
+          },
+          "alternate_announcement": {
+            "description": "Reviewed alternate-language announcement for this edition only.",
+            "type": "boolean"
           },
           "verified_deadline_date": {"type":"string","format":"date"},
           "disciplines": {"$ref": "#/properties/disciplines"},
