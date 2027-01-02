@@ -204,6 +204,10 @@
               }
             }
           },
+          "alternate_announcement": {
+            "description": "Reviewed alternate-language announcement for this edition only.",
+            "type": "boolean"
+          },
           "verified_deadline_date": {"type":"string","format":"date"},
           "disciplines": {"$ref": "#/properties/disciplines"},
           "verified_deadline_at": {"type": "string", "format": "date-time"},
