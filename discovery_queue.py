@@ -112,3 +112,64 @@ def document_base(page, declared):
     except ValueError:
         pass
     return page
+
+
+def plan_route_checks(previous, suggestions, sources, now, reserved, budget, active, attempts):
+    """Use existing review slots, never issue a request to a guessed address."""
+    from datetime import datetime, timedelta
+
+    blocked = {r["url"] for r in reserved}
+    limit = min(6, budget - len(blocked))
+    probes, plans = {}, {}
+    if limit <= 0:
+        return [], plans
+
+    def available(url, domain):
+        p = previous.get(url, {})
+        return (url not in blocked and p.get("source_domain") == domain and p.get("fetch_status") == "ok"
+                and p.get("review_status") == "pending_source_verification"
+                and p.get("publication_status") == "not_publishable"
+                and not any(p.get(f) for f in ("robots_status", "challenge_pending", "fetch_error", "retry_after"))
+                and p.get("title") and p.get("extraction_status") == "html")
+
+    for old in sorted(suggestions, key=lambda u: (attempts.get(u, ""), u)):
+        hint = suggestions[old]
+        target = hint.get("directory") or hint.get("dated_article_candidate")
+        domain = previous[old].get("source_domain")
+        if not target or domain not in sources or not available(target, domain):
+            continue
+        if (previous[old].get("publication_status") != "not_publishable"
+                or previous[old].get("review_status") != "pending_source_verification"):
+            continue
+        # A failed check must not consume the next rotation. Renew a good
+        # reference before the seven-day evidence window closes.
+        if old in attempts:
+            try:
+                if now - datetime.fromisoformat(attempts[old]) < timedelta(days=4 if old in active else 1):
+                    continue
+            except (TypeError, ValueError):
+                continue
+        required = {target}
+        if hint.get("directory"):
+            # Replay a real relative link from an admissions page or its
+            # registered home, not just a plausible-looking shorter path.
+            home = sources[domain].get("official_website")
+            parents = [u for u in hint["referrers"] if u != target] or [home]
+            parent = next((u for u in parents if u and available(u, domain)
+                           and previous[u].get("monitor_only")
+                           and urlsplit(u).scheme == "https"
+                           and urlsplit(u).netloc == urlsplit(old).netloc
+                           and previous[u].get("final_url")), None)
+            if not parent:
+                continue
+            required.add(parent)
+        else:
+            parent = None
+        if len(required | probes.keys()) > limit:
+            continue
+        for url in sorted(required):
+            row = previous[url]
+            picked = {k: row[k] for k in ("url","source_domain","source_names","regions","monitor_only") if k in row}
+            probes[url] = dict(picked, _route_probe=True, _policy_retry=True, _expected=row["final_url"])
+        plans[old] = (target, parent)
+    return list(probes.values()), plans
