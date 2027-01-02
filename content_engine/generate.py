@@ -144,11 +144,7 @@ def main():
         location = item.get("location", "")
         deadline_raw = application_windows(item)[0][0]
         tracks = directions(item)
-        try:
-            deadline_dt = datetime.fromisoformat(str(deadline_raw).replace("Z", "+00:00"))
-            deadline = deadline_dt.strftime("%Y-%m-%d %H:%M") if "T" in deadline_raw else deadline_raw
-        except (TypeError, ValueError):
-            deadline = str(deadline_raw)[:10]
+        deadline = format_cutoff(deadline_raw)
         source = item.get("source_name", "")
         url, application = draft_links(item)
         voices = "、".join(VOICE.get(v, v) for v in item.get("voice_types", []) if v)
@@ -156,8 +152,9 @@ def main():
         if item.get("teacher"): facts.append(f"导师：{item['teacher']}")
         if voices: facts.append(f"声部：{voices}")
         if tracks: facts.extend(f"分组截止：{t}" for t in tracks)
-        elif deadline: facts.append(f"申请截止：{deadline}（意大利当地时间）")
-        if item.get("fee_eur") is not None: facts.append(f"报名费用：€{item['fee_eur']}")
+        elif deadline: facts.append(f"申请截止：{deadline}")
+        if item.get("fee_label_zh"): facts.append(f"费用：{item['fee_label_zh']}")
+        elif item.get("fee_eur") is not None: facts.append(f"报名费用：€{item['fee_eur']}")
         if item.get("start_at"): facts.append(f"活动开始：{str(item['start_at'])[:10]}")
         if item.get("eligibility_summary"): facts.append(f"申请要求：{item['eligibility_summary']}")
         facts += [f"官方来源：{source}", f"官方链接：{url}"]
