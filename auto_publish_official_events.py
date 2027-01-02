@@ -8,7 +8,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from zoneinfo import ZoneInfo
 from discover_masterclasses import canonical_url, is_already_published, is_generic_candidate_title
 from discover_italian_vocal_web import ITALIAN_MONTHS, extract_event_dates
-from notice_dates import CANCELLED_RE as CANCELLED, APPLICATION_RE, NON_APPLICATION_RE, OPENING_RE
+from notice_dates import CANCELLED_RE as CANCELLED, APPLICATION_RE, NON_APPLICATION_RE, REFERENCE_DUE_RE, OPENING_RE
 from social_sources import untrusted_publisher
 from disciplines import disciplines, labels, specialist, last_deadline, past_local_day, notice_dates
 
@@ -266,6 +266,12 @@ def opportunity(p,domains,today,stamp):
         proof = next((clean(m.get("evidence"), 220) for m in p.get("date_mentions", [])
                       if m.get("date") == deadlines[0] and m.get("role") == "application_deadline"), "")
         if not proof: return None
+        # A cached pre-fix recommendation cutoff must not re-open an expired call.
+        if REFERENCE_DUE_RE.search(proof):
+            from extract_official_opportunity_pages import classify_date_mentions
+            if not any(m["date"] == deadlines[0] and m["role"] == "application_deadline"
+                       for m in classify_date_mentions(proof)):
+                return None
         if proof not in excerpt: excerpt = excerpt + " … " + proof
     names=p.get("source_names") or []; name=clean(names[0] if names else domain,180)
     voices=[v for pat,v in VOICE_MAP if pat.search(blob)] or ["unspecified"]
@@ -458,7 +464,17 @@ def official_domains():
     domains={clean(x.get("domain")).lower().removeprefix("www.") for x in endpoints.get("sources",[]) if x.get("domain")}
     if OPPORTUNITY_SEED_FILE.exists():
         seed_doc=json.loads(OPPORTUNITY_SEED_FILE.read_text(encoding="utf-8"))
-        domains.update(clean(x.get("domain")).lower().removeprefix("www.") for x in seed_doc.get("sources",[]) if x.get("domain"))
+        # A registered directory enables discovery only, even if a crawler also lists its domain.
+        monitor_only = set()
+        for source in seed_doc.get("sources", []):
+            domain = clean(source.get("domain")).lower().removeprefix("www.")
+            if not domain:
+                continue
+            if source.get("monitor_only"):
+                monitor_only.add(domain)
+            else:
+                domains.add(domain)
+        domains.difference_update(monitor_only)
     return domains
 
 

@@ -41,7 +41,7 @@ export const sections = {
   music: ['歌剧乐谱、咏叹调与艺术歌曲', '#music-library', 'Opera Scores']
 };
 const types = {music_competition:'音乐比赛',music_call:'音乐招募',opera_role:'歌剧试镜', choir:'合唱团招募', vocal_competition:'国际声乐比赛',
-  concert_performance:'演出', young_artist:'青年艺术家计划', academy:'歌剧学院', theatre_recruitment:'剧院招聘', conservatory_admission:'音乐学院招生'};
+  concert_performance:'演出', young_artist:'青年艺术家计划', academy:'歌剧学院', theatre_recruitment:'剧院招聘', faculty_recruitment:'院校招聘', conservatory_admission:'音乐学院招生'};
 const voices = {soprano:'女高音',mezzo_soprano:'女中音',contralto:'女低音',countertenor:'假声男高音',tenor:'男高音',baritone:'男中音',bass:'男低音',all_voices:'不限声部'};
 const join = (...items) => items.filter(Boolean).join(' · ');
 const digest = s => createHash('sha256').update(s).digest('hex').slice(0,14);

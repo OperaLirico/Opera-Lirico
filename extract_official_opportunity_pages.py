@@ -27,7 +27,7 @@ import urllib.robotparser
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from notice_dates import DATE_MENTION_RE, APPLICATION_RE, NON_APPLICATION_RE, OPENING_RE, REGISTRATION_WINDOW_RE
+from notice_dates import DATE_MENTION_RE, APPLICATION_RE, NON_APPLICATION_RE, REFERENCE_DUE_RE, OPENING_RE, REGISTRATION_WINDOW_RE
 from discover_italian_vocal_web import extract_event_dates, event_date_status
 
 ROOT = Path(__file__).resolve().parent
@@ -382,6 +382,9 @@ def classify_date_mentions(text: str) -> list[dict]:
                        r"scadenza (?:dello |della |per lo )?(?:sconto|tariffa ridotta))\b"
                        r"[\s:·–-]*(?:on|il)?\s*$", local, re.I):
             role = "unknown"
+        elif (REFERENCE_DUE_RE.search(local[-100:])
+              or REFERENCE_DUE_RE.match(after.lstrip(" :–—-"))):
+            role = "unknown"
         elif NON_APPLICATION_RE.search(local[-110:]) or OPENING_RE.search(local[-90:]):
             role = "unknown"
         elif repertoire_change_clause(local):
@@ -391,6 +394,8 @@ def classify_date_mentions(text: str) -> list[dict]:
         elif (re.search(r"\b(?:scadenza|chiusura (?:delle )?iscrizioni|termine (?:ultimo|di iscrizione)|deadline|applications? close|apply by|iscrizioni (?:aperte )?fino al|iscrizioni (?:si )?chiuderanno il)\b", local[-115:], re.I)
               or re.search(r"(?:domand|iscrizion|candidatur|inoltrat|trasmess|presentat|pervenire|modulo|application|register|submit).{0,110}\b(?:entro|by|non oltre|no later than)\b", local, re.I)
               or re.match(r"\s*[-–:]?\s*(?:scadenza (?:domande|iscrizioni)|application deadline)\b", after, re.I)):
+            role = "application_deadline"
+        elif re.match(r"\s*[–—:-]\s*deadline for submitting applications\b", after, re.I):
             role = "application_deadline"
         elif closing_window or APPLICATION_RE.search(local[-115:]) or (
                 re.match(r"\s*[-–:]?\s*(?:Bewerbungsschluss|Anmeldeschluss|date limite d.inscription)\b", after, re.I)
@@ -876,6 +881,18 @@ def coverage_batch(candidates, sources, previous, limit, now):
     return [x for _, x in sorted(picks, key=lambda pair: pair[0])[:limit]]
 
 
+def directory_notice_pdf(url):
+    # Some conservatories use the same "Avis de recrutement" label for every
+    # position. Match the discipline in the document name, not just its folder.
+    filename = urllib.parse.unquote(urllib.parse.urlsplit(url).path.rsplit("/", 1)[-1])
+    if re.search(r"planification[-_ ](?:des[-_ ])?concours[-_ ]examens", filename, re.I):
+        return False
+    if OPPORTUNITY_RE.search(url) or VOICE_RE.search(url) or specialist(url):
+        return True
+    return bool(re.search(r"(?:^|[-_])(?:[ée]tudes?[-_]r[oô]les?|technique[-_]vocale|"
+                          r"pianiste|piano(?:\d+h)?|korrepetition|klavier)(?:[-_.]|$)", filename, re.I))
+
+
 def navigation_links(html, base):
     parser = PageParser()
     parser.feed(html)
@@ -889,7 +906,10 @@ def navigation_links(html, base):
         label = clean_text(a["text"] + " " + a["title"])
         if url.rstrip("/") == base.rstrip("/") or PDF_CANDIDATE_RE.search(url):
             continue
-        if re.search(r"audizion|audition|casting|ammission|bandi|bando|concor[sz]|master.?class|opera.?studio|iscrizion|open.call|selezion|lavora.con.noi|candidatur|young.artist|canto.lirico|avvisi.studenti", label+" "+parts.path, re.I):
+        # Campus portals often give individual jobs opaque numeric paths.
+        faculty = (re.search(r"/(?:bewerbungsportal/(?:professur|mittelbau)|job)/\d+/?$", parts.path, re.I)
+                   and bool(identify(label)))
+        if faculty or re.search(r"audizion|audition|casting|ammission|bandi|bando|concor[sz]|master.?class|opera.?studio|iscrizion|open.call|selezion|lavora.con.noi|candidatur|young.artist|canto.lirico|avvisi.studenti", label+" "+parts.path, re.I):
             links[url] = {"url": url, "anchor_text": label[:240]}
     return sorted(links.values(), key=lambda x: (
         not (queue.VOCAL.search(x["url"]+" "+x["anchor_text"]) or specialist(x["anchor_text"])),
@@ -1388,7 +1408,7 @@ def run_extraction(batch_size: int = BATCH_SIZE, coverage_limit: int = 0, dry_ru
                     more = navigation_links(body.decode("utf8", "replace"), final_url)
                     links = {x["url"]:x for x in extracted["related_announcement_links"] + more}
                     extracted["related_announcement_links"] = list(links.values())[:20]
-                    extracted["pdf_links"] = [url for url in extracted["pdf_links"] if OPPORTUNITY_RE.search(url) or VOICE_RE.search(url) or specialist(url)]
+                    extracted["pdf_links"] = [url for url in extracted["pdf_links"] if directory_notice_pdf(url)]
                     candidate = {**candidate, "monitor_only": True}
             except Exception as exc:
                 error = (str(exc) or "unconfirmed_content") if isinstance(exc, IncompleteRecovery) else "parse: " + type(exc).__name__

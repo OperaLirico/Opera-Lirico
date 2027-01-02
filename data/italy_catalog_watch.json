@@ -1,6 +1,6 @@
 {
-  "generated_at": "2027-01-02T09:50:18+01:00",
-  "requests": 4,
+  "generated_at": "2027-01-02T09:52:44+01:00",
+  "requests": 0,
   "records": [
     {
       "verified_scans": {},
@@ -34,6 +34,19 @@
       "hold": false,
       "readable": 0,
       "last_success": null
+    },
+    {
+      "verified_scans": {},
+      "id": "bruckner-linz-piano-chamber-2027",
+      "name": "林茨布鲁克纳大学 · 钢琴室内乐教授",
+      "urgent": true,
+      "urls": [
+        "https://jobs.bruckneruni.at/Job/262"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 1,
+      "last_success": "2027-01-02T09:38:59+01:00"
     },
     {
       "verified_scans": {},
@@ -506,6 +519,45 @@
     },
     {
       "verified_scans": {},
+      "id": "mdw-piano-chamber-professor-2027",
+      "name": "维也纳音乐与表演艺术大学 · 钢琴室内乐教授",
+      "urgent": false,
+      "urls": [
+        "https://www.mdw.ac.at/bewerbungsportal/professur/122"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 1,
+      "last_success": "2027-01-02T09:38:59+01:00"
+    },
+    {
+      "verified_scans": {},
+      "id": "mdw-piano-senior-artist-2027",
+      "name": "维也纳音乐与表演艺术大学 · 钢琴教学岗（Senior Artist）",
+      "urgent": false,
+      "urls": [
+        "https://www.mdw.ac.at/bewerbungsportal/mittelbau/416"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 1,
+      "last_success": "2027-01-02T09:38:59+01:00"
+    },
+    {
+      "verified_scans": {},
+      "id": "mdw-voice-professor-2027",
+      "name": "维也纳音乐与表演艺术大学 · 声乐教授",
+      "urgent": false,
+      "urls": [
+        "https://www.mdw.ac.at/bewerbungsportal/professur/124"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 1,
+      "last_success": "2027-01-02T09:38:59+01:00"
+    },
+    {
+      "verified_scans": {},
       "id": "music-fest-perugia-opera-gala-2027",
       "name": "佩鲁贾音乐节｜歌剧晚会演出申请",
       "urgent": false,
@@ -658,6 +710,19 @@
       "hold": false,
       "readable": 2,
       "last_success": "2027-01-02T02:59:34+01:00"
+    },
+    {
+      "verified_scans": {},
+      "id": "stuttgart-opera-chorus-first-bass-2027",
+      "name": "斯图加特国家歌剧院 · 合唱团第一男低音招聘",
+      "urgent": false,
+      "urls": [
+        "https://jobs.staatstheater-stuttgart.de/Stellenanzeige/1005X5e7ec4ec-1097-4d5c-9bd4-91a64412ac10"
+      ],
+      "issues": [],
+      "hold": false,
+      "readable": 1,
+      "last_success": "2027-01-02T09:38:59+01:00"
     },
     {
       "verified_scans": {},
@@ -1575,6 +1640,91 @@
       },
       "scan": false,
       "digest": "a4ec89677dadef35a74253ea9da9b19b766caa21cb6d4ce4a4a365b76136d54b",
+      "signal_version": 6,
+      "dated_tracks": false
+    },
+    "https://jobs.bruckneruni.at/Job/262": {
+      "last_seen_at": "2027-01-02T09:38:59+01:00",
+      "url": "https://jobs.bruckneruni.at/Job/262",
+      "last_success": "2027-01-02T09:38:59+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-01-03"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "b7bcc4f60e649f5d2cd6cb5a39cc1223429afd884c30ba3d08c1704b93368a7b",
+      "signal_version": 6,
+      "dated_tracks": false
+    },
+    "https://www.mdw.ac.at/bewerbungsportal/mittelbau/416": {
+      "last_seen_at": "2027-01-02T09:38:59+01:00",
+      "url": "https://www.mdw.ac.at/bewerbungsportal/mittelbau/416",
+      "last_success": "2027-01-02T09:38:59+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-01-10"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "50994276e9fdddc81ffc00c5aaa6eab985ba1f12f2247be655d6283dfa36bf6e",
+      "signal_version": 6,
+      "dated_tracks": false
+    },
+    "https://www.mdw.ac.at/bewerbungsportal/professur/122": {
+      "last_seen_at": "2027-01-02T09:38:59+01:00",
+      "url": "https://www.mdw.ac.at/bewerbungsportal/professur/122",
+      "last_success": "2027-01-02T09:38:59+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-01-15"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "aab3eb5c14a6730bc4ff1e8a6bafe95f2e6970ad838e36d86b642b5eec875a6d",
+      "signal_version": 6,
+      "dated_tracks": false
+    },
+    "https://www.mdw.ac.at/bewerbungsportal/professur/124": {
+      "last_seen_at": "2027-01-02T09:38:59+01:00",
+      "url": "https://www.mdw.ac.at/bewerbungsportal/professur/124",
+      "last_success": "2027-01-02T09:38:59+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-01-20"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "a19a54a64abd395d82ef225c09d795177b779af66af92bec7cea0da53113cc3d",
+      "signal_version": 6,
+      "dated_tracks": false
+    },
+    "https://jobs.staatstheater-stuttgart.de/Stellenanzeige/1005X5e7ec4ec-1097-4d5c-9bd4-91a64412ac10": {
+      "last_seen_at": "2027-01-02T09:38:59+01:00",
+      "url": "https://jobs.staatstheater-stuttgart.de/Stellenanzeige/1005X5e7ec4ec-1097-4d5c-9bd4-91a64412ac10",
+      "last_success": "2027-01-02T09:38:59+01:00",
+      "signals": {
+        "deadlines": [
+          "2027-01-31"
+        ],
+        "fees": [],
+        "cancelled": false,
+        "extension": false
+      },
+      "scan": false,
+      "digest": "6fc0fe81514c4c412784b67da43d7278738e3087443aab74e672cbc49f61d564",
       "signal_version": 6,
       "dated_tracks": false
     },

@@ -70,6 +70,49 @@ class MultilingualNotices(unittest.TestCase):
             self.assertEqual(deadlines, ["2027-01-31"], text)
         self.assertEqual(course_dates(["Anmeldeschluss: 31. Januar 2027"]), [])
 
+    def test_application_cutoff_and_reference_deadline_are_distinct(self):
+        from watch_official_catalog import signals
+        for notice, expected in [
+            ("Applications close: 13 December 2026 at 11:59pm Deadline for references: 4 January 2027",
+             ["2026-12-13"]),
+            ("Application deadline 1 May 2027. Reference letters due 4 May 2027", ["2027-05-01"]),
+            ("6 January 2027 – deadline for submitting applications (23:59 Warsaw time)", ["2027-01-06"]),
+            ("4 January 2027 – deadline for references", []),
+            ("Scadenza delle lettere di referenza: 7 gennaio 2027", []),
+            ("Submit CV and references by 10 January 2027", ["2027-01-10"]),
+            ("Bewerbungsfrist: Sonntag, 10.01.2027. Arbeitsbeginn: 1. März 2027", ["2027-01-10"]),
+            ("Les candidatures doivent être déposées via le site internet du Conservatoire "
+             "au plus tard le 5 janvier 2027 avant minuit heure de Paris.", ["2027-01-05"]),
+        ]:
+            with self.subTest(notice=notice):
+                self.assertEqual(signals(notice)["deadlines"], expected)
+
+    def test_faculty_directory_selects_music_documents_by_filename(self):
+        from extract_official_opportunity_pages import directory_notice_pdf
+        stem = "https://www.conservatoiredeparis.fr/sites/default/files/Recrutement/2026Dec_CNSMDP_"
+        for name in ("DV_Etudes-roles", "DICC_Musique-chambre-profil-pianiste",
+                     "DICC_Piano8h", "DV_Technique-vocale-instrumentistes"):
+            self.assertTrue(directory_notice_pdf(stem + name + ".pdf"))
+        self.assertFalse(directory_notice_pdf(stem + "DICC_Flute.pdf"))
+        self.assertFalse(directory_notice_pdf(stem + "2026Poste_Charge-planification-concours-examens.pdf"))
+
+    def test_university_postings_are_not_solo_piano_competitions(self):
+        from extract_official_opportunity_pages import navigation_links
+        for label in ["Klavier-Kammermusik", "Professorship in Piano Chamber Music",
+                      "Musique de chambre – profil recherché pianiste"]:
+            self.assertEqual(identify(label), ["collaborative_piano"])
+        host = "https://www.mdw.ac.at/bewerbungsportal/"
+        links = navigation_links("""
+            <a href="professur/122">Klavier-Kammermusik</a>
+            <a href="mittelbau/416">Senior Artist für Klavier</a>
+            <a href="professur/124">Gesang</a>
+            <a href="professur/123">Fagott</a>
+            <a href="verwaltung/77">Administrative Assistenz</a>
+            <a href="https://example.org/job/262">Piano chamber music</a>
+            <a href="login">Gesang</a>""", host)
+        self.assertEqual({x["url"] for x in links},
+                         {host + p for p in ("professur/122", "mittelbau/416", "professur/124")})
+
     def test_discovery_and_page_review_agree_on_roles(self):
         for title, role in [("Concours de chant lyrique", "vocal"), ("Gesangswettbewerb", "vocal"),
                             ("Klavierwettbewerb", "piano"), ("Auditions pour chef de chant", "opera_coaching")]:

@@ -60,6 +60,13 @@ class AutoPublishTests(unittest.TestCase):
             seeds.write_text(json.dumps(config))
             with patch.object(p, "ENDPOINTS", endpoints), patch.object(p, "OPPORTUNITY_SEED_FILE", seeds):
                 self.assertIsNone(p.opportunity(page, p.official_domains(), date(2026,12,7), "now"))
+                seeds.write_text(json.dumps({"sources":[{"domain":domain, "monitor_only":True}]}))
+                self.assertNotIn(domain, p.official_domains())
+                endpoints.write_text(json.dumps({"sources":[{"domain":domain}]}))
+                self.assertNotIn(domain, p.official_domains())
+                seeds.write_text(json.dumps({"sources":[{"domain":domain, "monitor_only":True},{"domain":domain}]}))
+                self.assertNotIn(domain, p.official_domains())
+                endpoints.write_text(json.dumps({"sources":[]}))
                 # Positive control: publication requires separate, explicit source registration.
                 seeds.write_text(json.dumps({**config, "sources":[{"domain":domain}]}))
                 self.assertIsNotNone(p.opportunity(page, p.official_domains(), date(2026,12,7), "now"))
@@ -133,6 +140,14 @@ class AutoPublishTests(unittest.TestCase):
         self.assertEqual(result["official_pdf_url"], "https://conservatorio.example/bando-cantanti.pdf")
 
 
+
+    def test_cached_reference_deadline_cannot_reopen_applications(self):
+        proof = "Applications close: 13 December 2026 at 11:59pm Deadline for references: 4 January 2027"
+        page = self.page(extractor_version=6, application_deadline_candidates=["2027-01-04"],
+                         date_mentions=[dict(date="2027-01-04", role="application_deadline", evidence=proof)])
+        self.assertIsNone(p.opportunity(page, {"conservatorio.example"}, date(2027, 1, 2), "now"))
+        page["date_mentions"][0]["evidence"] = "Application deadline: 4 January 2027. References due: 10 January 2027"
+        self.assertIsNotNone(p.opportunity(page, {"conservatorio.example"}, date(2027, 1, 2), "now"))
 
     def test_english_competitions_and_italian_plural_voice_names_are_recognized(self):
         competition = self.page(

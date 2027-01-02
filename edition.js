@@ -20,7 +20,7 @@
     ...cities, Kassel:'卡塞尔', Grassau:'格拉绍', 'La Réole':'拉雷奥勒', 'Great Elm':'大埃尔姆', Rome:'罗马', Milan:'米兰', Bologna:'博洛尼亚', Venezia:'威尼斯', Napoli:'那不勒斯',
     Florence:'佛罗伦萨', Venice:'威尼斯', Turin:'都灵', Genoa:'热那亚', Naples:'那不勒斯',
     Dijon:'第戎', Nancy:'南锡', Kronberg:'克龙贝格', 'Maisons-Laffitte':'迈松拉菲特',
-    Paris:'巴黎', Lyon:'里昂', Berlin:'柏林', Wien:'维也纳', Vienna:'维也纳', Salzburg:'萨尔茨堡',
+    Paris:'巴黎', Lyon:'里昂', Berlin:'柏林', Wien:'维也纳', Vienna:'维也纳', Linz:'林茨', Stuttgart:'斯图加特', Salzburg:'萨尔茨堡',
     München:'慕尼黑', Munich:'慕尼黑', Leipzig:'莱比锡', Köln:'科隆', London:'伦敦',
     Madrid:'马德里', Barcelona:'巴塞罗那', Amsterdam:'阿姆斯特丹', Brussels:'布鲁塞尔',
     Dublin:'都柏林', Prague:'布拉格', Copenhagen:'哥本哈根', Helsinki:'赫尔辛基', Zürich:'苏黎世'
@@ -42,13 +42,13 @@
     soprano:'女高音', mezzosoprano:'女中音', contralto:'女低音', countertenor:'假声男高音',
     tenor:'男高音', tenore:'男高音', baritono:'男中音', baritone:'男中音', bass:'男低音', basso:'男低音',
     auditions:'试镜', audizioni:'试镜', audizione:'试镜', casting:'试镜', audition:'试镜',
-    concours:'比赛', wettbewerb:'比赛', vorsingen:'试镜', recrutement:'招聘',
+    concours:'比赛', wettbewerb:'比赛', vorsingen:'试镜', recrutement:'招聘',job:'招聘',jobs:'招聘',stellenangebote:'招聘',高校:'院校',
     competition:'比赛', concorso:'比赛', masterclass:'大师班', masterclasses:'大师班', choir:'合唱团',
     biennio:'硕士',triennio:'本科',bachelor:'本科',研究生:'硕士'
   };
   function termsFor(query) {
     return canon(auditionText(query)).replace(/(德国|法国|英国|奥地利|意大利|西班牙|荷兰|瑞士|俄罗斯)(?=[一-龥])/g,'$1 ').replace(/\bmezzo[ -]soprano\b/g,'mezzosoprano')
-      .replace(/(大师班|女高音|女中音|女低音|假声男高音|男高音|男中音|男低音|比赛|试镜|合唱团|院校|音乐学院|招生|免费|本科|硕士|研究生)/g,' $1 ')
+      .replace(/(大师班|女高音|女中音|女低音|假声男高音|男高音|男中音|男低音|比赛|试镜|合唱团|院校|音乐学院|招聘|高校|招生|免费|本科|硕士|研究生)/g,' $1 ')
       .split(/\s+/).filter(Boolean).map(t=>Object.hasOwn(synonyms,t)?synonyms[t]:t);
   }
   function matchesTerms(entry,terms){
@@ -292,6 +292,7 @@
   ];
   function subjectQuery(value) {
     const text=canon(value)
+      .replace(/\b(?:klavier[ -]?kammermusik|piano chamber music|musique de chambre [–-]? ?(?:profil recherche )?pianiste)\b/g,'合作钢琴 室内乐')
       .replace(/\b(klavier|gesangs)wettbewerb\b/g,(_,kind)=>kind==='klavier'?'klavier 比赛':'gesang 比赛')
       .replace(/\bconcours(?: international)? (?:de |pour )?/g,'比赛 ')
       .replace(/\b(?:vorsingen|auditions? pour)\b/g,'试镜 ')

@@ -165,7 +165,10 @@ def drafts(items, today):
         "七日截止提醒": [r for r in items if datetime.fromisoformat(generate.application_windows(r)[0][0]).date() < stop],
         "艺术指导与排练钢琴": [r for r in items if "opera_coaching" in r.get("disciplines", [])],
         "合作钢琴": [r for r in items if "collaborative_piano" in r.get("disciplines", [])],
-        "钢琴比赛与大师班": [r for r in items if "piano" in r.get("disciplines", [])],
+        "院校招聘": [r for r in items if r.get("opportunity_type") == "faculty_recruitment"],
+        # Masterclasses have a separate schema without opportunity_type.
+        "钢琴比赛与大师班": [r for r in items if "piano" in r.get("disciplines", [])
+                       and r.get("opportunity_type") in {None, "music_competition", "vocal_competition"}],
     }
     out = {k:copy_for(k, [entry(r) for r in group]) for k, group in selected.items()}
     school = feed("conservatori_manual")

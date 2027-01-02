@@ -70,6 +70,22 @@ class DraftEvidenceTests(unittest.TestCase):
         self.row["application_open_at"]="2099-04-01T10:00:00+02:00"
         self.assertFalse(generate.eligible(self.row, "音乐机会"))
 
+    def test_teaching_jobs_do_not_displace_piano_contests_and_courses(self):
+        from content_engine import market
+        job = dict(self.row, title_zh="钢琴室内乐教授", disciplines=["piano","collaborative_piano"],
+                   opportunity_type="faculty_recruitment")
+        contest = dict(self.row, title_zh="钢琴比赛项目", disciplines=["piano"], opportunity_type="music_competition")
+        course = dict(self.row, title_zh="钢琴进修课", disciplines=["piano"])
+        drafts = market.drafts([job,contest,course], generate.TODAY)
+        self.assertIn(job["title_zh"], drafts["院校招聘"])
+        self.assertIn(job["title_zh"], drafts["合作钢琴"])
+        piano = drafts["钢琴比赛与大师班"]
+        self.assertNotIn(job["title_zh"], piano)
+        self.assertIn(course["title_zh"], piano)
+        self.assertIn(contest["title_zh"], piano)
+        self.assertEqual(generate.format_cutoff("2027-01-03"), "2027-01-03")
+        self.assertEqual(generate.format_cutoff("2027-01-03T23:00:00Z"), "2027-01-04 00:00（意大利时间）")
+
     def test_operating_report_is_private_and_evidence_based(self):
         from content_engine import market
         with patch.object(market,"fetch_bytes_with_robots") as fetch:
