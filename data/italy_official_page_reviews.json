@@ -72052,7 +72052,14 @@
       "publication_status": "not_publishable",
       "consecutive_failures": 1,
       "first_seen_at": "2027-01-01T14:39:16+01:00",
-      "review_status": "pending_source_verification"
+      "review_status": "pending_source_verification",
+      "pending_poster": {
+        "url": "https://conservatorio.net/wp-content/uploads/2026/04/M°-STORTONI-28-APRILE-2026-1-768x1086.png",
+        "width": 768,
+        "height": 1086,
+        "page_sha256": "866b21e5b7d4104e762f5dacbcaefafcdb9104d16b5e6cc4bb7c3f9e41a33c55",
+        "checked_at": "2027-01-02T09:36:02+01:00"
+      }
     },
     {
       "url": "https://www.madernalettimi.it/didattica/tastiere-e-percussioni/maestro-collaboratore-triennio",
@@ -103657,7 +103664,14 @@
       "publication_status": "not_publishable",
       "consecutive_failures": 1,
       "first_seen_at": "2027-01-01T12:13:30+01:00",
-      "review_status": "pending_source_verification"
+      "review_status": "pending_source_verification",
+      "pending_poster": {
+        "url": "https://conservatorio.net/wp-content/uploads/2026/05/Laboratorio-Claudia-Foresi-2026-1-768x1086.jpg",
+        "width": 768,
+        "height": 1086,
+        "page_sha256": "d94a207452bdffbc9194670634ca510e475afef6b529e43e53005c0d4915cc32",
+        "checked_at": "2027-01-02T09:36:06+01:00"
+      }
     },
     {
       "url": "https://conservatoriocagliari.it/download/p1dmmafgn7h111aln73h1t1j1da83.pdf",
@@ -117715,21 +117729,30 @@
       "source_names": [
         "Fondazione Pietà de’ Turchini"
       ],
-      "extracted_at": "2026-12-30T09:08:18+01:00",
-      "last_seen_at": "2027-01-01T11:58:25+01:00",
+      "extracted_at": "2027-01-02T09:40:15+01:00",
+      "last_seen_at": "2027-01-02T09:40:15+01:00",
       "last_modified": "",
-      "fetch_status": "fetch_error",
+      "fetch_status": "ok",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
       "monitor_only": false,
       "title": "Con il concorso di canto barocco celebriamo i giovani talenti vocali",
       "meta_description": "Il 30 novembre il concerto finale della rassegna A Corde Spiegate, con il concerto finale del Concorso Internazionale di Canto Barocco.",
-      "content_excerpt": "Con il concorso di canto barocco celebriamo i giovani talenti vocali Stampa comunicati stampa dicono di noi Contattaci La Fondazione organi statutari storia chi siamo La Stagione Timeless Turchini Shop Turchini Social Project Poliorama Musicale Turchini Edizioni Biblioteca e Fonoteca Turchini Live Turchini Productions Turchini Academy Turchini Records Re.Crea. Residenza Creativa Ricerca Scientifica e Convegni Talenti Vulcanici – Youth ensemble Prendi Nota: Napoli in frequenza News Iscriviti alla newsletter Indirizzo mail * Consenso * Acconsento al Trattamento dati per l'invio di comunicazione via newsletter come da Informativa sulla Tutela della Privacy* Invia La rassegna A Corde Spiegate si",
+      "content_excerpt": "La rassegna A Corde Spiegate si conclude con il Concerto finale del Concorso Internazionale di Canto Barocco “Francesco Provenzale” Dal 28 al 30 novembre 2024 presso la Chiesa di Santa Caterina a Napoli è in programma la tredicesima edizione del Concorso Internazionale di Canto Barocco “Francesco Provenzale” . I finalisti, selezionati durante le prime due serate della competizione, prenderanno parte al Concerto Finale . Sabato 30 novembre 2024 proprio questa competizione tra giovani voci barocche costituisce il concerto conclusivo della rassegna A Corde Spiegate – ideata dalla Fondazione Pietà de’ Turchini, promossa e finanziata dal Comune di Napoli nell’ambito del progetto Napoli Città dell",
       "pdf_links": [],
-      "related_announcement_links": [],
-      "content_sha256": "e01a5b7d25c11b9ccd2355523d7e2446eb8a437cd118a1d6b703b3013c998c9a",
-      "classification": "not_reviewed",
+      "related_announcement_links": [
+        {
+          "url": "https://www.turchini.it/13th-international-baroque-singing-competition-f-provenzale/",
+          "anchor_text": "Concorso Internazionale di Canto Barocco “Francesco Provenzale”"
+        },
+        {
+          "url": "https://www.turchini.it/event/concerto-finale-del-concorso-internazionale-di-canto-barocco-francesco-provenzale/",
+          "anchor_text": "Concerto Finale"
+        }
+      ],
+      "content_sha256": "d37d7efe3496afea8bed0109abed38aefc83850125f370deac4ed360ec326395",
+      "classification": "vocal_reference",
       "has_voice_signal": true,
       "has_singer_specific_signal": true,
       "has_opportunity_signal": true,
@@ -117755,8 +117778,10 @@
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_seen_at": "2026-12-19T14:06:03+01:00",
-      "consecutive_failures": 2,
-      "fetch_error": "HTTP 503"
+      "article_scoped": true,
+      "disciplines": [
+        "vocal"
+      ]
     },
     {
       "url": "https://www.fondazioneguidodarezzo.com/bando-del-71-concorso-polifonico-internazionale-guido-darezzo/",
@@ -118180,21 +118205,21 @@
       "source_names": [
         "Fondazione Pietà de’ Turchini"
       ],
-      "extracted_at": "2026-12-22T13:41:32+01:00",
-      "last_seen_at": "2027-01-01T11:52:05+01:00",
+      "extracted_at": "2027-01-02T09:40:15+01:00",
+      "last_seen_at": "2027-01-02T09:40:15+01:00",
       "last_modified": "",
-      "fetch_status": "fetch_error",
+      "fetch_status": "ok",
       "content_type": "text/html; charset=UTF-8",
       "extractor_version": 6,
       "extraction_status": "html",
       "monitor_only": false,
       "title": "Via al XIV Concorso Internazionale di Canto Barocco F. Provenzale",
       "meta_description": "Il 14° Concorso internazionale “Francesco Provenzale” si svolgerà a Napoli dal 26 al 28 novembre 2026.",
-      "content_excerpt": "Via al XIV Concorso Internazionale di Canto Barocco F. Provenzale Stampa comunicati stampa dicono di noi Contattaci La Fondazione organi statutari storia chi siamo La Stagione Timeless Turchini Shop Turchini Social Project Poliorama Musicale Turchini Edizioni Biblioteca e Fonoteca Turchini Live Turchini Productions Turchini Academy Turchini Records Re.Crea. Residenza Creativa Ricerca Scientifica e Convegni Talenti Vulcanici – Youth ensemble Prendi Nota: Napoli in frequenza News Iscriviti alla newsletter Indirizzo mail * Consenso * Acconsento al Trattamento dati per l'invio di comunicazione via newsletter come da Informativa sulla Tutela della Privacy* Invia Deadline > 31 luglio 2026 BANDO E ",
+      "content_excerpt": "Deadline > 31 luglio 2026 BANDO E REGOLAMENTO Il 14° Concorso internazionale “Francesco Provenzale” si svolgerà a Napoli dal 26 al 28 novembre 2026 , presso la sede del Centro di Musica Antica Pietà de’ Turchini, in via Santa Caterina da Siena 38. Possono iscriversi al concorso cantanti di età non superiore ai 35 anni, nello specifico nati dopo il 26 novembre 1991, senza distinzioni di registro vocale. I concorrenti dovranno compilare il modulo d’iscrizione e corredarlo dei seguenti allegati : Copia di un documento d’identità in corso di validità fronte/retro; codice fiscale (per i candidati italiani); curriculum vitae con foto; link di due esecuzioni dal vivo (audio/video); programma musica",
       "pdf_links": [],
       "related_announcement_links": [],
-      "content_sha256": "c8d5335cff81e35a20994d72925d8faa19d0155aa2cefe22bf362b55c5830a38",
-      "classification": "not_reviewed",
+      "content_sha256": "98c3ba8f6b79e0426a0578edf0c2d03f0f7ce162fd703fd6e485d89692db0c65",
+      "classification": "potential_vocal_opportunity",
       "has_voice_signal": true,
       "has_singer_specific_signal": true,
       "has_opportunity_signal": true,
@@ -118211,7 +118236,7 @@
         {
           "date": "2026-07-31",
           "role": "application_deadline",
-          "evidence": "nicazione via newsletter come da Informativa sulla Tutela della Privacy* Invia Deadline > 31 luglio 2026 BANDO E REGOLAMENTO Il 14° Concorso internazionale “Francesco Provenzale” si svolgerà a N"
+          "evidence": "Via al XIV Concorso Internazionale di Canto Barocco F. Provenzale Deadline > 31 luglio 2026 BANDO E REGOLAMENTO Il 14° Concorso internazionale “Francesco Provenzale” si svolgerà a N"
         },
         {
           "date": "2026-11-26",
@@ -118228,8 +118253,10 @@
       "review_status": "pending_source_verification",
       "publication_status": "not_publishable",
       "first_seen_at": "2026-12-22T13:41:32+01:00",
-      "consecutive_failures": 2,
-      "fetch_error": "HTTP 503"
+      "article_scoped": true,
+      "disciplines": [
+        "vocal"
+      ]
     },
     {
       "url": "https://www.turchini.it/alla-scoperta-dei-talenti-vocali-di-domani/",
@@ -168462,7 +168489,7 @@
         "Conservatorio statale di musica di Terni “Giulio Briccialdi”"
       ],
       "extracted_at": "2026-12-16T22:42:57+01:00",
-      "last_seen_at": "2026-12-31T19:03:14+01:00",
+      "last_seen_at": "2027-01-02T09:40:15+01:00",
       "last_modified": "",
       "fetch_status": "robots_unavailable",
       "content_type": "text/html; charset=UTF-8",
@@ -168488,7 +168515,7 @@
       "publication_status": "not_publishable",
       "first_seen_at": "2026-12-16T22:42:57+01:00",
       "robots_status": "html_instead_of_robots",
-      "consecutive_failures": 3
+      "consecutive_failures": 4
     },
     {
       "url": "https://www.briccialditerni.it/ita/15/triennio-ammissione-studenti-stranieri/",
@@ -168501,7 +168528,7 @@
         "Conservatorio statale di musica di Terni “Giulio Briccialdi”"
       ],
       "extracted_at": "2026-12-15T22:34:45+01:00",
-      "last_seen_at": "2026-12-31T19:03:14+01:00",
+      "last_seen_at": "2027-01-02T09:40:15+01:00",
       "last_modified": "",
       "fetch_status": "robots_unavailable",
       "content_type": "text/html; charset=UTF-8",
@@ -168527,7 +168554,7 @@
       "publication_status": "not_publishable",
       "first_seen_at": "2026-12-15T22:34:45+01:00",
       "robots_status": "html_instead_of_robots",
-      "consecutive_failures": 3
+      "consecutive_failures": 4
     },
     {
       "url": "https://www.briccialditerni.it/data/erasmus/202608311434493273_2-nomina-e-convocazione-commissione-bando-erasmus-teaching-and-staff-mobility-terni-aa-2026-2027_signed-1.pdf",
@@ -174445,7 +174472,14 @@
       "first_seen_at": "2026-12-15T22:34:45+01:00",
       "fetch_error": "missing_article",
       "consecutive_failures": 2,
-      "robots_status": "html_instead_of_robots"
+      "robots_status": "html_instead_of_robots",
+      "pending_poster": {
+        "url": "https://conservatorio.net/wp-content/uploads/2025/05/throat-voice-1024x723.jpg",
+        "width": 1024,
+        "height": 723,
+        "page_sha256": "40743041bf218c2d2bb8bbca9c52803f76bb55dddc666f2728a13076cd9ebbde",
+        "checked_at": "2027-01-02T09:36:10+01:00"
+      }
     },
     {
       "url": "https://issmpuccinigallarate.it/avvisi-e-comunicazioni/bando-dsu-26-27/",
@@ -549231,58 +549265,62 @@
   "next_page_index": 1334,
   "extractor_version": 6,
   "last_targeted_recheck": {
-    "started_at": "2027-01-01T19:05:48+01:00",
-    "candidate_pages_available": 10112,
+    "started_at": "2027-01-02T09:40:15+01:00",
+    "candidate_pages_available": 10136,
     "backlog_before": {
-      "active": 434,
-      "results_or_admin": 981,
-      "historic": 1874,
-      "duplicate": 55,
-      "instrumental": 527
+      "historic": 1818,
+      "instrumental": 529,
+      "results_or_admin": 991,
+      "active": 436,
+      "duplicate": 54
     },
-    "new_reads": 0,
-    "pages_checked": 2,
-    "pages_read": 1,
+    "new_reads": 2,
+    "pages_checked": 4,
+    "pages_read": 2,
     "text_pending": 0,
-    "access_limited": 0,
+    "access_limited": 2,
     "additional_sources": 0,
     "successful_domains": 1,
     "directory_reads": 0,
-    "potential_vocal_opportunities": 0,
-    "vocal_references": 0,
-    "pdf_pages": 1,
-    "fetch_errors": 1,
+    "potential_vocal_opportunities": 1,
+    "vocal_references": 1,
+    "pdf_pages": 0,
+    "fetch_errors": 0,
     "recovery": {
-      "scheduled": 2,
+      "scheduled": 4,
       "restored": [
         {
-          "url": "https://conservatoriorovigo.it/wp-content/uploads/2026/09/Verbale-n.-1-criteri-di-valutazione-Bibliografia-AFAM040.pdf",
-          "before": "HTTP 200",
-          "sha256": "f3979b6d2c7b71e64b74accda6d7154ee380bd3309092a91eb92b743c8bec6c7"
+          "url": "https://www.turchini.it/14th-international-baroque-singing-competition-f-provenzale/",
+          "before": "HTTP 503",
+          "sha256": "98c3ba8f6b79e0426a0578edf0c2d03f0f7ce162fd703fd6e485d89692db0c65"
+        },
+        {
+          "url": "https://www.turchini.it/canto-barocco/",
+          "before": "HTTP 503",
+          "sha256": "d37d7efe3496afea8bed0109abed38aefc83850125f370deac4ed360ec326395"
         }
       ],
       "pending": [
         {
-          "url": "https://www.turchini.it/mandolin-canto-concerto/",
-          "result": "HTTP 503"
+          "url": "https://www.briccialditerni.it/ita/15/triennio-ammissione-studenti-stranieri/",
+          "result": "robots_unavailable"
+        },
+        {
+          "url": "https://www.briccialditerni.it/ita/43/masterclass-e-seminari/",
+          "result": "robots_unavailable"
         }
       ]
     },
     "failure_balance": {
-      "before": 169,
+      "before": 171,
       "added": 0,
-      "read": 1,
+      "read": 2,
       "missing": 0,
-      "after": 168,
+      "after": 169,
       "waiting_for_policy": 4
     },
     "pdf_links_discovered": 0,
-    "related_announcement_links_discovered": 0,
-    "errors": [
-      {
-        "url": "https://www.turchini.it/mandolin-canto-concerto/",
-        "error": "HTTP 503"
-      }
-    ]
+    "related_announcement_links_discovered": 2,
+    "errors": []
   }
 }

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from concurrent.futures import ThreadPoolExecutor
-from datetime import datetime
+from datetime import date, datetime, timedelta
 import calendar
 import hashlib
 import json
@@ -154,6 +154,52 @@ def verified_deadline(record, check):
     return None
 
 
+def fee_period_evidence(record, checks):
+    """Match the current base fee to a reviewed table, never to the optional total."""
+    proof = next((e for e in reversed(record.get("evidence", [])) if "fee_periods_eur" in e), None)
+    if proof is None:
+        return None, None
+    pdf = record.get("official_pdf_url")
+    site = record.get("announcement_url") or record.get("source_url")
+    documents = [c for c in checks if c.get("url") == pdf]
+    notices = [c for c in checks if c.get("url") == site]
+    if (not pdf or proof.get("url") != pdf or len(documents) != 1 or len(notices) != 1 or site == pdf
+            or not proof.get("page") or not re.fullmatch(r"[a-f0-9]{64}", proof.get("content_sha256") or "")
+            or documents[0].get("digest") != proof["content_sha256"]
+            or any(c.get("error") or c.get("scan") or not c.get("last_success")
+                   for c in documents + notices)):
+        return None, REPLACED
+    notice = notices[0]
+    try:
+        zone = ZoneInfo(record.get("timezone") or "Europe/Rome")
+
+        def local_day(stamp):
+            moment = datetime.fromisoformat(stamp)
+            if moment.utcoffset() is None:
+                raise ValueError("ambiguous time")
+            return moment.astimezone(zone).date()
+
+        periods = [(date.fromisoformat(p["from"]), date.fromisoformat(p["through"]), p["amount"])
+                   for p in proof["fee_periods_eur"]]
+        if (len(periods) < 2 or any(a > b or type(f) not in (int, float) or not 0 <= f < float("inf")
+                                   for a, b, f in periods)
+                or any(right[0] - left[1] != timedelta(days=1) for left, right in zip(periods, periods[1:]))
+                or periods[-1][1].isoformat() != record.get("application_deadline_date")):
+            return None, REPLACED
+        day = local_day(notice["last_success"])
+        for i, (start, end, amount) in enumerate(periods):
+            if start <= day <= end:
+                if notice.get("signals", {}).get("fees") != [amount]:
+                    return None, CHANGED
+                if (i and notice.get("previous_signals", {}).get("fees") == [periods[i-1][2]]
+                        and start <= local_day(notice["changed_at"]) <= day):
+                    return notice, None
+                return None, None
+    except (ValueError, KeyError, TypeError):
+        return None, REPLACED
+    return None, CHANGED
+
+
 def evaluate(record, checks):
     issues = set()
     if record.get("window_evidence"):
@@ -164,6 +210,9 @@ def evaluate(record, checks):
     when = (record.get("application_deadline_at") or record.get("application_deadline_date") or "")[:10]
     if record.get("deadline_conflict"):
         issues.add(CONFLICT)
+    scheduled, fee_issue = fee_period_evidence(record, checks)
+    if fee_issue:
+        issues.add(fee_issue)
     expected = notice_dates(record)
     observed = [set(x["signals"]["deadlines"]) for x in checks if x.get("signals",{}).get("deadlines") and not x.get("scan")]
     if len(observed)>1 and all(len(x)==1 for x in observed) and not set.intersection(*observed) and not all(s <= expected for s in observed):
@@ -196,7 +245,8 @@ def evaluate(record, checks):
             issues.add(MISMATCH)
         fees = facts.get("fees", [])
         old = check.get("previous_signals", {})
-        if fees and old.get("fees") and fees != old["fees"] and check.get("changed_at","") > (record.get("last_verified_at") or ""):
+        if (check is not scheduled and fees and old.get("fees") and fees != old["fees"]
+                and check.get("changed_at","") > (record.get("last_verified_at") or "")):
             issues.add(CHANGED)
         if len(fees)==1 and record.get("fee_eur") is not None and fees[0] != record["fee_eur"]:
             issues.add("报名费用与原文有出入")
